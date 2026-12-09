@@ -319,8 +319,8 @@ def bake(job):
 
 def main():
     command=unreal.SystemLibrary.get_command_line()
-    if not unreal.SystemLibrary.get_engine_version().startswith("5.8.2-56702186") or not all(x in command.lower() for x in ["-run=pythonscript","-unattended","-nullrhi"]):
-        raise RuntimeError("Requires fresh unattended nullrhi UE5.8.2 Python commandlet")
+    if not unreal.SystemLibrary.get_engine_version().startswith("5.9.0-60738873") or not all(x in command.lower() for x in ["-run=pythonscript","-unattended","-nullrhi"]):
+        raise RuntimeError("Requires fresh unattended nullrhi UE5.9.0 Python commandlet")
     preparation_path=PROJECT/"Saved/SirisYouyouAnimation/lyra-preparation-input.json"
     mapping_path=PROJECT/"Saved/SirisYouyouAnimation/snowbreak-deployment-mapping.json"
     basis_path=OUT/"BasisProbe/basis-probe-report.json"

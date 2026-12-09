@@ -35,7 +35,7 @@ def successful(report, name):
 
 def requested_version():
     command = unreal.SystemLibrary.get_command_line()
-    require(unreal.SystemLibrary.get_engine_version().startswith('5.8.2-56702186'), 'Requires project UE 5.8.2 build 56702186')
+    require(unreal.SystemLibrary.get_engine_version().startswith('5.9.0-60738873'), 'Requires project UE 5.9.0 build 60738873')
     require(all(x in command.lower() for x in ['-run=pythonscript', '-unattended', '-nullrhi']), 'Requires unattended background commandlet')
     matches = re.findall(r'(?:^|\s)-SirisQualityVersion=(\d+)(?=\s|$)', command, re.I)
     require(len(matches) == 1 and int(matches[0]) >= 2, 'Explicit -SirisQualityVersion=2 (or newer) is required')

@@ -77,6 +77,18 @@ public:
 		return MaxDamageRange;
 	}
 
+	/** Distance from the camera at which the bullet path becomes parallel to the reticle ray. */
+	float GetCorrectedPointDistance() const
+	{
+		return CorrectedPointDistance;
+	}
+
+	/** Maximum distance used by the camera visibility probe. */
+	float GetMaxTraceDistance() const
+	{
+		return FMath::Max(MaxTraceDistance, MaxDamageRange);
+	}
+
 	float GetBulletTraceSweepRadius() const
 	{
 		return BulletTraceSweepRadius;
@@ -301,6 +313,15 @@ protected:
 	// The maximum distance at which this weapon can deal damage
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Weapon Config", meta=(ForceUnits=cm))
 	float MaxDamageRange = 25000.0f;
+
+	// Distance from the camera at which the bullet path is corrected to the reticle direction.
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Weapon Config|TPS Ballistics", meta=(ForceUnits=cm, ClampMin=0.0))
+	float CorrectedPointDistance = 1000.0f;
+
+	// Maximum distance for the camera visibility probe. It is automatically kept at least as
+	// large as MaxDamageRange when queried.
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Weapon Config|TPS Ballistics", meta=(ForceUnits=cm, ClampMin=0.0))
+	float MaxTraceDistance = 100000.0f;
 
 	// The radius for bullet traces sweep spheres (0.0 will result in a line trace)
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Weapon Config", meta=(ForceUnits=cm))

@@ -66,6 +66,7 @@ public class LyraEditor : ModuleRules
 				"DataValidation",
 				"MessageLog",
 				"Projects",
+				"PythonScriptPlugin",
 				"DeveloperToolSettings",
 				"CollectionManager",
 				"SourceControl",

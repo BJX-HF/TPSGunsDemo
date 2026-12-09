@@ -10,6 +10,22 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <WarningsNotAsErrors>612,618</WarningsNotAsErrors>
   </PropertyGroup>
+  <!--
+    UAT builds use uatobj as the intermediate directory.  This project lives
+    outside the engine checkout, so it does not inherit the engine's
+    Directory.Build.targets rule that removes generated files from the
+    default Compile glob.  Without this exclusion, the generated
+    AssemblyInfo.cs is included once by the SDK and once by the assembly-info
+    target, producing duplicate CS0579 attributes on the first Turnkey run.
+  -->
+  <ItemGroup>
+    <Compile Remove="uatobj\**" />
+    <EmbeddedResource Remove="uatobj\**" />
+    <None Remove="uatobj\**" />
+    <Compile Remove="uatbin\**" />
+    <EmbeddedResource Remove="uatbin\**" />
+    <None Remove="uatbin\**" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="$(EngineDir)\Source\Programs\AutomationTool\AutomationUtils\AutomationUtils.Automation.csproj" />
     <ProjectReference Include="$(EngineDir)\Source\Programs\AutomationTool\CrowdinLocalization\CrowdinLocalization.Automation.csproj" />

@@ -9,9 +9,15 @@
 #include "AIController.h"
 #include "NativeGameplayTags.h"
 #include "Weapons/LyraWeaponStateComponent.h"
+#include "Teams/LyraTeamSubsystem.h"
 #include "AbilitySystemComponent.h"
 #include "AbilitySystem/LyraGameplayAbilityTargetData_SingleTargetHit.h"
 #include "DrawDebugHelpers.h"
+#include "Components/AudioComponent.h"
+#include "Components/SceneComponent.h"
+#include "GameFramework/Actor.h"
+#include "GameFramework/PlayerController.h"
+#include "UObject/UObjectIterator.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(LyraGameplayAbility_RangedWeapon)
 
@@ -201,18 +207,56 @@ FHitResult ULyraGameplayAbility_RangedWeapon::WeaponTrace(const FVector& StartTr
 
 FVector ULyraGameplayAbility_RangedWeapon::GetWeaponTargetingSourceLocation() const
 {
-	// Use Pawn's location as a base
 	APawn* const AvatarPawn = Cast<APawn>(GetAvatarActorFromActorInfo());
 	check(AvatarPawn);
 
-	const FVector SourceLoc = AvatarPawn->GetActorLocation();
-	const FQuat SourceRot = AvatarPawn->GetActorQuat();
+	// Equipment actors are attached to the character mesh. Prefer a real Muzzle socket so
+	// the first leg of the TPS path starts at the visible barrel, while keeping a safe
+	// fallback for weapons that do not expose a socket yet.
+	if (const ULyraRangedWeaponInstance* WeaponData = GetWeaponInstance())
+	{
+		static const FName MuzzleSocketName(TEXT("Muzzle"));
+		FVector WeaponFallbackLocation = AvatarPawn->GetActorLocation();
+		bool bHasWeaponFallback = false;
+		for (AActor* WeaponActor : WeaponData->GetSpawnedActors())
+		{
+			if (WeaponActor == nullptr)
+			{
+				continue;
+			}
 
-	FVector TargetingSourceLocation = SourceLoc;
+			TArray<USceneComponent*> SceneComponents;
+			WeaponActor->GetComponents<USceneComponent>(SceneComponents);
+			for (USceneComponent* Component : SceneComponents)
+			{
+				if (Component && Component->DoesSocketExist(MuzzleSocketName))
+				{
+					return Component->GetSocketLocation(MuzzleSocketName);
+				}
+			}
 
-	//@TODO: Add an offset from the weapon instance and adjust based on pawn crouch/aiming/etc...
+			if (!bHasWeaponFallback)
+			{
+				if (USceneComponent* RootComponent = WeaponActor->GetRootComponent())
+				{
+					WeaponFallbackLocation = RootComponent->GetComponentLocation();
+				}
+				else
+				{
+					WeaponFallbackLocation = WeaponActor->GetActorLocation();
+				}
+				bHasWeaponFallback = true;
+			}
+		}
 
-	return TargetingSourceLocation;
+		if (bHasWeaponFallback)
+		{
+			return WeaponFallbackLocation;
+		}
+	}
+
+	// Existing weapons without a spawned actor continue to use the pawn location.
+	return AvatarPawn->GetActorLocation();
 }
 
 FTransform ULyraGameplayAbility_RangedWeapon::GetTargetingTransform(APawn* SourcePawn, ELyraAbilityTargetingSource Source) const
@@ -369,18 +413,31 @@ void ULyraGameplayAbility_RangedWeapon::PerformLocalTargeting(OUT TArray<FHitRes
 		InputData.WeaponData = WeaponData;
 		InputData.bCanPlayBulletFX = (AvatarPawn->GetNetMode() != NM_DedicatedServer);
 
-		//@TODO: Should do more complicated logic here when the player is close to a wall, etc...
-		const FTransform TargetTransform = GetTargetingTransform(AvatarPawn, ELyraAbilityTargetingSource::CameraTowardsFocus);
-		InputData.AimDir = TargetTransform.GetUnitAxis(EAxis::X);
-		InputData.StartTrace = TargetTransform.GetTranslation();
+		// The reticle ray must originate at the actual camera. The physical bullet path is
+		// solved separately from the muzzle in TraceBulletsInCartridge.
+		FVector CameraLocation;
+		FRotator CameraRotation;
+		if (APlayerController* PlayerController = Cast<APlayerController>(AvatarPawn->GetController()))
+		{
+			PlayerController->GetPlayerViewPoint(/*out*/ CameraLocation, /*out*/ CameraRotation);
+		}
+		else
+		{
+			CameraLocation = AvatarPawn->GetPawnViewLocation();
+			CameraRotation = AvatarPawn->GetControlRotation();
+		}
 
-		InputData.EndAim = InputData.StartTrace + InputData.AimDir * WeaponData->GetMaxDamageRange();
+		InputData.CameraLocation = CameraLocation;
+		InputData.MuzzleLocation = GetWeaponTargetingSourceLocation();
+		InputData.AimDir = CameraRotation.Vector().GetSafeNormal();
+		InputData.EndAim = CameraLocation + InputData.AimDir * WeaponData->GetMaxTraceDistance();
 
 #if ENABLE_DRAW_DEBUG
 		if (LyraConsoleVariables::DrawBulletTracesDuration > 0.0f)
 		{
 			static float DebugThickness = 2.0f;
-			DrawDebugLine(GetWorld(), InputData.StartTrace, InputData.StartTrace + (InputData.AimDir * 100.0f), FColor::Yellow, false, LyraConsoleVariables::DrawBulletTracesDuration, 0, DebugThickness);
+			DrawDebugLine(GetWorld(), InputData.CameraLocation, InputData.CameraLocation + (InputData.AimDir * 100.0f), FColor::Yellow, false, LyraConsoleVariables::DrawBulletTracesDuration, 0, DebugThickness);
+			DrawDebugPoint(GetWorld(), InputData.MuzzleLocation, 5.0f, FColor::Blue, false, LyraConsoleVariables::DrawBulletTracesDuration);
 		}
 #endif
 
@@ -420,42 +477,104 @@ void ULyraGameplayAbility_RangedWeapon::TraceBulletsInCartridge(const FRangedWea
 		// The camera kick then affects the aim direction sampled by the next shot.
 		const FVector BulletDir = VRandConeNormalDistribution(InputData.AimDir, HalfSpreadAngleInRadians, WeaponData->GetSpreadExponent());
 
-		const FVector EndTrace = InputData.StartTrace + (BulletDir * WeaponData->GetMaxDamageRange());
-		FVector HitLocation = EndTrace;
+		// Step 1: probe from the camera along the (spread-adjusted) reticle direction.
+		const float MaxTraceDistance = WeaponData->GetMaxTraceDistance();
+		const FVector CameraTraceEnd = InputData.CameraLocation + (BulletDir * MaxTraceDistance);
+		TArray<FHitResult> CameraHits;
+		WeaponTrace(InputData.CameraLocation, CameraTraceEnd, /*SweepRadius=*/ 0.0f, /*bIsSimulated=*/ false, CameraHits);
 
-		TArray<FHitResult> AllImpacts;
-
-		FHitResult Impact = DoSingleBulletTrace(InputData.StartTrace, EndTrace, WeaponData->GetBulletTraceSweepRadius(), /*bIsSimulated=*/ false, /*out*/ AllImpacts);
-
-		const AActor* HitActor = Impact.GetActor();
-
-		if (HitActor)
+		float IntersectionDistance = MaxTraceDistance;
+		FVector IntersectionPoint = CameraTraceEnd;
+		float ClosestHitDistanceSquared = TNumericLimits<float>::Max();
+		for (const FHitResult& CameraHit : CameraHits)
 		{
+			// A friendly pawn should not become the camera intersection that bends the
+			// bullet toward it. World geometry and hostile pawns remain valid blockers.
+			if (APawn* HitPawn = Cast<APawn>(CameraHit.GetActor()))
+			{
+				if (ULyraTeamSubsystem* TeamSubsystem = UWorld::GetSubsystem<ULyraTeamSubsystem>(GetWorld()))
+				{
+					if (!TeamSubsystem->CanCauseDamage(GetControllerFromActorInfo(), HitPawn))
+					{
+						continue;
+					}
+				}
+			}
+
+			const float HitDistanceSquared = FVector::DistSquared(InputData.CameraLocation, CameraHit.ImpactPoint);
+			if (HitDistanceSquared < ClosestHitDistanceSquared)
+			{
+				ClosestHitDistanceSquared = HitDistanceSquared;
+				IntersectionPoint = CameraHit.ImpactPoint;
+				IntersectionDistance = FMath::Sqrt(HitDistanceSquared);
+			}
+		}
+
+		// Step 2: define the point where the physical path becomes parallel to the reticle.
+		const float CorrectedPointDistance = FMath::Max(0.0f, WeaponData->GetCorrectedPointDistance());
+		const FVector CorrectedPoint = InputData.CameraLocation + (BulletDir * CorrectedPointDistance);
+		const FVector BulletEnd = InputData.CameraLocation + (BulletDir * WeaponData->GetMaxDamageRange());
+
+		TArray<FHitResult> SegmentHits;
+		FHitResult Impact(ForceInit);
+		bool bBulletWasBlocked = false;
+
+		if (CorrectedPointDistance <= KINDA_SMALL_NUMBER)
+		{
+			// Explicit zero is the documented degenerate case: fire directly from the
+			// reticle ray and do not create a muzzle-to-camera segment.
+			Impact = DoSingleBulletTrace(InputData.CameraLocation, BulletEnd, WeaponData->GetBulletTraceSweepRadius(), /*bIsSimulated=*/ false, SegmentHits);
+			bBulletWasBlocked = SegmentHits.Num() > 0;
+			if (!bBulletWasBlocked)
+			{
+				Impact.Location = BulletEnd;
+				Impact.ImpactPoint = BulletEnd;
+				Impact.TraceStart = InputData.CameraLocation;
+				Impact.TraceEnd = BulletEnd;
+			}
+		}
+		else if (IntersectionDistance <= CorrectedPointDistance)
+		{
+			// The camera sees an obstacle before the correction point: the muzzle-to-wall
+			// segment is the complete bullet path, so the projectile cannot pass the wall.
+			Impact = DoSingleBulletTrace(InputData.MuzzleLocation, IntersectionPoint, WeaponData->GetBulletTraceSweepRadius(), /*bIsSimulated=*/ false, SegmentHits);
+			bBulletWasBlocked = SegmentHits.Num() > 0;
+		}
+		else
+		{
+			// Normal distance: first validate the visible muzzle-to-correction segment.
+			Impact = DoSingleBulletTrace(InputData.MuzzleLocation, CorrectedPoint, WeaponData->GetBulletTraceSweepRadius(), /*bIsSimulated=*/ false, SegmentHits);
+			bBulletWasBlocked = SegmentHits.Num() > 0;
+
+			if (!bBulletWasBlocked)
+			{
+				// Then continue from the correction point along the reticle direction.
+				TArray<FHitResult> FinalSegmentHits;
+				Impact = DoSingleBulletTrace(CorrectedPoint, BulletEnd, WeaponData->GetBulletTraceSweepRadius(), /*bIsSimulated=*/ false, FinalSegmentHits);
+				SegmentHits = MoveTemp(FinalSegmentHits);
+				if (SegmentHits.Num() == 0)
+				{
+					Impact.Location = BulletEnd;
+					Impact.ImpactPoint = BulletEnd;
+					Impact.TraceStart = CorrectedPoint;
+					Impact.TraceEnd = BulletEnd;
+				}
+			}
+		}
+
+		if (SegmentHits.Num() > 0)
+		{
+			OutHits.Append(SegmentHits);
 #if ENABLE_DRAW_DEBUG
 			if (LyraConsoleVariables::DrawBulletHitDuration > 0.0f)
 			{
-				DrawDebugPoint(GetWorld(), Impact.ImpactPoint, LyraConsoleVariables::DrawBulletHitRadius, FColor::Red, false, LyraConsoleVariables::DrawBulletHitRadius);
+				DrawDebugPoint(GetWorld(), Impact.ImpactPoint, LyraConsoleVariables::DrawBulletHitRadius, FColor::Red, false, LyraConsoleVariables::DrawBulletHitDuration);
 			}
 #endif
-
-			if (AllImpacts.Num() > 0)
-			{
-				OutHits.Append(AllImpacts);
-			}
-
-			HitLocation = Impact.ImpactPoint;
 		}
-
-		// Make sure there's always an entry in OutHits so the direction can be used for tracers, etc...
-		if (OutHits.Num() == 0)
+		else
 		{
-			if (!Impact.bBlockingHit)
-			{
-				// Locate the fake 'impact' at the end of the trace
-				Impact.Location = EndTrace;
-				Impact.ImpactPoint = EndTrace;
-			}
-
+			// Keep one synthetic result per bullet so tracer/FX code still has a path.
 			OutHits.Add(Impact);
 		}
 	}
@@ -493,6 +612,77 @@ void ULyraGameplayAbility_RangedWeapon::EndAbility(const FGameplayAbilitySpecHan
 		// When ability ends, consume target data and remove delegate
 		MyAbilityComponent->AbilityTargetDataSetDelegate(CurrentSpecHandle, CurrentActivationInfo.GetActivationPredictionKey()).Remove(OnTargetDataReadyCallbackDelegateHandle);
 		MyAbilityComponent->ConsumeClientReplicatedTargetData(CurrentSpecHandle, CurrentActivationInfo.GetActivationPredictionKey());
+
+		// Automatic-weapon audio can be emitted by a persistent component on the weapon,
+		// or by transient components spawned by a GameplayCue.  The latter are often
+		// owned by the world rather than the weapon actor, so walking attached actors
+		// alone misses them.  Build the complete avatar/weapon actor set, then stop
+		// every audio component in this world that is owned by (or attached to) one of
+		// those actors.  This also catches shell/eject and other continuous layers.
+		if (AActor* Avatar = GetAvatarActorFromActorInfo())
+		{
+			TArray<AActor*> AttachedActors;
+			Avatar->GetAttachedActors(AttachedActors, /*bResetArray=*/true, /*bIncludeDescendants=*/true);
+			TSet<AActor*> RelevantActors;
+			RelevantActors.Add(Avatar);
+			for (AActor* AttachedActor : AttachedActors)
+			{
+				if (AttachedActor)
+				{
+					RelevantActors.Add(AttachedActor);
+				}
+			}
+
+			auto StopAudioComponent = [](UAudioComponent* AudioComponent)
+			{
+				if (AudioComponent)
+				{
+					// Stop even when IsPlaying() is false: MetaSound and queued wave
+					// instances can still have a pending release after playback stops.
+					AudioComponent->Stop();
+				}
+			};
+
+			for (TObjectIterator<UAudioComponent> It; It; ++It)
+			{
+				UAudioComponent* AudioComponent = *It;
+				if (!AudioComponent || AudioComponent->GetWorld() != Avatar->GetWorld())
+				{
+					continue;
+				}
+
+				const bool bOwnedByWeaponActor = RelevantActors.Contains(AudioComponent->GetOwner());
+				const bool bAttachedToWeaponActor = AudioComponent->GetAttachParent()
+					&& RelevantActors.Contains(AudioComponent->GetAttachParent()->GetOwner());
+				if (bOwnedByWeaponActor || bAttachedToWeaponActor)
+				{
+					StopAudioComponent(AudioComponent);
+				}
+			}
+
+			// Also stop components returned directly by the actor in case they are
+			// not visible to the global iterator during teardown.
+			TArray<AActor*> ActorsToScan;
+			ActorsToScan.Reserve(RelevantActors.Num());
+			for (AActor* RelevantActor : RelevantActors)
+			{
+				ActorsToScan.Add(RelevantActor);
+			}
+			for (AActor* AttachedActor : ActorsToScan)
+			{
+				if (!AttachedActor)
+				{
+					continue;
+				}
+
+				TArray<UAudioComponent*> AudioComponents;
+				AttachedActor->GetComponents<UAudioComponent>(AudioComponents);
+				for (UAudioComponent* AudioComponent : AudioComponents)
+				{
+					StopAudioComponent(AudioComponent);
+				}
+			}
+		}
 
 		Super::EndAbility(Handle, ActorInfo, ActivationInfo, bReplicateEndAbility, bWasCancelled);
 	}

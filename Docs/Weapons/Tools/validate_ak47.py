@@ -15,7 +15,10 @@ assert cdo(wid).get_editor_property('instance_type')==instance.generated_class()
 spawn=cdo(wid).get_editor_property('actors_to_spawn')[0]
 assert spawn.get_editor_property('actor_to_spawn')==actor.generated_class()
 assert str(spawn.get_editor_property('attach_socket'))=='weapon_r'
-assert profile.get_editor_property('weapon_item_definition')==item.generated_class()
+# The project Content recoil DA must not retain a reverse reference into the
+# ShooterCore plugin. Runtime binding is validated through the weapon instance
+# below; this field is migration-only and should remain empty.
+assert profile.get_editor_property('weapon_item_definition') is None
 assert str(cdo(item).get_editor_property('display_name'))=='ak47'
 for f in cdo(item).get_editor_property('fragments'):
  if isinstance(f,unreal.InventoryFragment_PickupIcon):
@@ -40,5 +43,6 @@ for name in ['Muzzle','ShellEject','ShellEject_0']:
  assert socket.get_outer()==mesh
  assert str(socket.get_editor_property('bone_name'))=='Grip'
 report={'result':'PASS','loadout':loadout,'assets':paths,'weapon_parameters':{k:str(profile.get_editor_property(k)) for k in ['magazine_size','spare_ammo','fire_rate_rpm','b_enable_profile_spread'] if k!='b_enable_profile_spread'},'skeleton':mesh.skeleton.get_path_name()}
+(ROOT/'Saved/AK47Work').mkdir(parents=True,exist_ok=True)
 (ROOT/'Saved/AK47Work/validation.json').write_text(json.dumps(report,indent=2))
 unreal.log('AK47_VALIDATION_SUCCESS '+json.dumps(report))

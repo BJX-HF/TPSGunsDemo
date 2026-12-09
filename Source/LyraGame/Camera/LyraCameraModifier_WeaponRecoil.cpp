@@ -89,6 +89,21 @@ void UCameraModifier_WeaponRecoil::ClearRecoilOffset()
 	ReleaseStartRoll = AppliedRollDegrees;
 }
 
+void UCameraModifier_WeaponRecoil::ClearRecoilOffsetImmediate()
+{
+	PitchOffsetDegrees = 0.0f;
+	YawOffsetDegrees = 0.0f;
+	RollOffsetDegrees = 0.0f;
+	AppliedPitchDegrees = 0.0f;
+	AppliedYawDegrees = 0.0f;
+	AppliedRollDegrees = 0.0f;
+	ReleaseStartPitch = 0.0f;
+	ReleaseStartYaw = 0.0f;
+	ReleaseStartRoll = 0.0f;
+	ReleaseElapsedSeconds = 0.0f;
+	bReleasing = false;
+}
+
 bool UCameraModifier_WeaponRecoil::ModifyCamera(float DeltaTime, FMinimalViewInfo& InOutPOV)
 {
 	Super::ModifyCamera(DeltaTime, InOutPOV);

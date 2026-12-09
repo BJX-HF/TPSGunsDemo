@@ -1,6 +1,6 @@
 """Prepare/apply Siris-only Lyra layer overrides from an explicit clip manifest.
 
-UE 5.8.2 commandlet switches:
+UE 5.9.0 commandlet switches:
   -SirisMapping=<absolute JSON> [-SirisMode=plan|apply]
 Default plan is read-only. Apply is intentionally never inferred. No import,
 retarget, tag registration, metadata fabrication or global consolidation occurs.
@@ -417,8 +417,8 @@ def apply(prepared, command_line):
 
 
 def main():
-    if not unreal.SystemLibrary.get_engine_version().startswith("5.8.2-56702186"):
-        raise RuntimeError("Requires UE 5.8.2-56702186")
+    if not unreal.SystemLibrary.get_engine_version().startswith("5.9.0-60738873"):
+        raise RuntimeError("Requires UE 5.9.0-60738873")
     command_line = unreal.SystemLibrary.get_command_line()
     _, _, arguments = unreal.SystemLibrary.parse_command_line(command_line)
     arguments = {str(k).lower(): str(v) for k, v in arguments.items()}

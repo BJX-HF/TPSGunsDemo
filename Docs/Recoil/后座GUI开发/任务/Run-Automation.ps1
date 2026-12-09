@@ -1,14 +1,15 @@
 ﻿param(
     [string]$Phase = 'P0-Baseline',
-    [string]$Filter = 'Lyra.Recoil'
+    [string]$Filter = 'Lyra.Recoil',
+    [string]$EngineRoot = 'E:\UE_5.9'
 )
 $ErrorActionPreference = 'Stop'
 trap { [Console]::Error.WriteLine($_); exit 1 }
-$projectRoot = 'D:\TPSGunsDemo\TPSGunsDemo'
+$projectRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\..\..\.."))
 $runTag = Get-Date -Format 'yyyyMMdd-HHmmss'
 $reportPath = Join-Path $projectRoot "Saved\Automation\RecoilGUI-$Phase-$runTag"
 $logPath = Join-Path $projectRoot "Saved\Logs\RecoilGUI-$Phase-$runTag.log"
-& 'D:\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe' (Join-Path $projectRoot 'TPSGunsDemo.uproject') "-ExecCmds=Automation RunTests $Filter" '-TestExit=Automation Test Queue Empty' "-ReportExportPath=$reportPath" "-abslog=$logPath" -unattended -nopause -nullrhi -nosplash
+& (Join-Path $EngineRoot "Engine\Binaries\Win64\UnrealEditor-Cmd.exe") (Join-Path $projectRoot 'TPSGunsDemo.uproject') "-ExecCmds=Automation RunTests $Filter" '-TestExit=Automation Test Queue Empty' "-ReportExportPath=$reportPath" "-abslog=$logPath" -unattended -nopause -nullrhi -nosplash
 $editorExit = $LASTEXITCODE
 $indexPath = Join-Path $reportPath 'index.json'
 if (-not (Test-Path -LiteralPath $indexPath)) { throw "Missing current report: $indexPath; process exit $editorExit" }

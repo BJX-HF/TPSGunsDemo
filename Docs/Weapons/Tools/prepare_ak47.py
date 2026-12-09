@@ -69,9 +69,12 @@ bpy.context.collection.objects.link(mesh)
 # Source points backwards (-X), with an arbitrary author origin. Convert to the
 # existing rig's centimetre coordinates, placing the pistol-grip palm centre at 0.
 # A 10.0 scale gives the 94 cm overall length; turning both X/Y preserves handedness.
+# Keep the correction in the source conversion so a future FBX rebuild does not
+# regress to the floating-hand pose seen in the HUD preview.
+HAND_ALIGNMENT_OFFSET = Vector((0.0, 0.0, -1.5))
 for v in mesh_data.vertices:
     x,y,z = v.co
-    v.co = (18.5 - 10*x, -10*(y + .02225), 10*z - 13.0)
+    v.co = Vector((18.5 - 10*x, -10*(y + .02225), 10*z - 13.0)) + HAND_ALIGNMENT_OFFSET
 mesh.matrix_world = rig.matrix_world.copy()
 mesh.parent = rig
 mesh.matrix_parent_inverse = rig.matrix_world.inverted()

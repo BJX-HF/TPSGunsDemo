@@ -41,7 +41,15 @@ build = (out / "final-runtime-build.stdout.txt").read_text(encoding="utf-8-sig")
 if "Result: Succeeded" not in build:
     result["errors"].append("Missing successful final UE build")
 mapping = json.loads((out / "snowbreak-deployment-mapping.json").read_text(encoding="utf-8"))
-result.update({"engine":"5.8.2-56702186","runtime":counts,
+# Derive the version from the input evidence, including historical 5.8 reports.
+# A migrated tool must not relabel older validations as checks run on UE 5.9.
+engine_versions = sorted({report["engine"] for report in reports.values()
+    if isinstance(report.get("engine"), str) and report["engine"]})
+if len(engine_versions) != 1:
+    result["errors"].append("Expected one engine version across input evidence; got: " + repr(engine_versions))
+result["engine_versions_in_evidence"] = engine_versions
+engine_version = engine_versions[0] if len(engine_versions) == 1 else None
+result.update({"engine":engine_version,"runtime":counts,
     "runtime_report_sha256":hashlib.sha256(runtime_path.read_bytes()).hexdigest(),
     "deployed_slots":len(mapping["mappings"]),"distinct_native_sources":len({x["original_game_asset"] for x in mapping["mappings"]}),
     "final_snapshot_asset_hashes_checked":len(hashes),"routing_assertions":len(reports["deployed-routing-verification.json"]["checks"]),

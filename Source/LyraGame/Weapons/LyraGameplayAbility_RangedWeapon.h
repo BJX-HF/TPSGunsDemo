@@ -68,8 +68,11 @@ public:
 protected:
 	struct FRangedWeaponFiringInput
 	{
-		// Start of the trace
-		FVector StartTrace;
+		// Camera position used for the reticle ray.
+		FVector CameraLocation;
+
+		// Muzzle position used for the physical bullet path.
+		FVector MuzzleLocation;
 
 		// End of the trace if aim were perfect
 		FVector EndAim;
@@ -84,7 +87,8 @@ protected:
 		bool bCanPlayBulletFX = false;
 
 		FRangedWeaponFiringInput()
-			: StartTrace(ForceInitToZero)
+			: CameraLocation(ForceInitToZero)
+			, MuzzleLocation(ForceInitToZero)
 			, EndAim(ForceInitToZero)
 			, AimDir(ForceInitToZero)
 		{

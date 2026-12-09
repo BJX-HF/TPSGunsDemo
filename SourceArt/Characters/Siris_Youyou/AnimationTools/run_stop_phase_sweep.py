@@ -33,7 +33,7 @@ out.mkdir(parents=True,exist_ok=True)
 records=[]
 for i in range(7):
     name=f'{args.label}-{i}'
-    command=['D:/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe',str(root/'TPSGunsDemo.uproject'),
+    command=['E:/UE_5.9/Engine/Binaries/Win64/UnrealEditor-Cmd.exe',str(root/'TPSGunsDemo.uproject'),
         '-run=LyraSirisPhysics','-ValidateTransitions','-SirisOnlyStopPhase',f'-SirisStopPhaseOffset={i/10:.1f}',
         '-SirisReviewOutput='+str(out/(name+'.json')),
         '-ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocolEngine.ModelContextProtocolSettings]:bAutoStartServer=False',

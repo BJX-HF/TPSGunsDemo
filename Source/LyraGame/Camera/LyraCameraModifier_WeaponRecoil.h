@@ -69,10 +69,19 @@ public:
 	/**
 	 * 让相机偏移**归零**，但不是一帧砍断 —— 而是从当前值走一段释放衰减。
 	 *
-	 * 用于：卸下武器 / 切换武器 / 总开关关闭。这几处的共同点是"偏移应该消失"，
-	 * 但此时相机上往往还有残留，硬清零就是玩家口中的"震屏"。
+	 * 用于：总开关关闭或其它需要让偏移自然退出的路径。
+	 * 切换武器由 ClearRecoilOffsetImmediate 配合控制旋转重定位处理，
+	 * 以避免压枪后的视野下移。
 	 */
 	void ClearRecoilOffset();
+
+	/**
+	 * 立即清除当前显示偏移，不执行释放衰减。
+	 *
+	 * 切枪时由武器实例先把 Applied 偏移折算回 ControlRotation，
+	 * 再调用此函数，保证视线连续而不会把旧枪的后坐力带到新枪。
+	 */
+	void ClearRecoilOffsetImmediate();
 
 	float GetPitchOffsetDegrees() const { return PitchOffsetDegrees; }
 	float GetYawOffsetDegrees() const { return YawOffsetDegrees; }

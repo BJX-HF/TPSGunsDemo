@@ -1,6 +1,6 @@
 """Bake reviewed Freefin clips with Lyra event/IK and rifle grip adaptations.
 
-UE5.8.2 unattended commandlet: -SirisPreparation=<absolute JSON>.
+UE5.9.0 unattended commandlet: -SirisPreparation=<absolute JSON>.
 Source imports and original Lyra clips are immutable. New assets only.
 Root velocity must come from measured stance-foot motion, never guessed speed.
 """
@@ -242,8 +242,8 @@ def prepare(entry, mesh, names, parents):
 
 def main():
     global prior_results
-    if not unreal.SystemLibrary.get_engine_version().startswith("5.8.2-56702186"):
-        raise RuntimeError("Requires UE 5.8.2")
+    if not unreal.SystemLibrary.get_engine_version().startswith("5.9.0-60738873"):
+        raise RuntimeError("Requires UE 5.9.0")
     _,_,args = unreal.SystemLibrary.parse_command_line(unreal.SystemLibrary.get_command_line())
     args = {str(k).lower():str(v) for k,v in args.items()}
     config = json.loads(Path(args["sirispreparation"]).read_text(encoding="utf-8"))

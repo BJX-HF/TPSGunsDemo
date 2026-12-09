@@ -246,8 +246,8 @@ def sample_frames(sequence, mesh, requested):
 
 
 def main():
-    if not unreal.SystemLibrary.get_engine_version().startswith("5.8.2-56702186"):
-        raise RuntimeError("Requires UE 5.8.2-56702186")
+    if not unreal.SystemLibrary.get_engine_version().startswith("5.9.0-60738873"):
+        raise RuntimeError("Requires UE 5.9.0-60738873")
     _, _, params = unreal.SystemLibrary.parse_command_line(unreal.SystemLibrary.get_command_line())
     args = {str(k).lower(): str(v) for k, v in params.items()}
     if args.get("sirisidentityconfirmed") != "girl013b":

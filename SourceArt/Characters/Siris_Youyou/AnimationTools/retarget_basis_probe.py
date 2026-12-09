@@ -1,4 +1,4 @@
-"""Isolated UE5.8.2 import-yaw probe for Freefin -> Manny basis normalization.
+"""Isolated UE5.9.0 import-yaw probe for Freefin -> Manny basis normalization.
 
 Run with -run=pythonscript -script=<this file>. No runtime layers are changed.
 Creates only QualityReview20261209/BasisSource and BasisManny assets; outputs
@@ -172,8 +172,8 @@ def make_retargeter(mesh, manny):
 
 
 def main():
-    if not unreal.SystemLibrary.get_engine_version().startswith("5.8.2-56702186"):
-        raise RuntimeError("Requires UE5.8.2-56702186")
+    if not unreal.SystemLibrary.get_engine_version().startswith("5.9.0-60738873"):
+        raise RuntimeError("Requires UE5.9.0-60738873")
     OUT.mkdir(parents=True,exist_ok=True)
     _,_,params = unreal.SystemLibrary.parse_command_line(unreal.SystemLibrary.get_command_line())
     args = {str(k).lower():str(v) for k,v in params.items()}

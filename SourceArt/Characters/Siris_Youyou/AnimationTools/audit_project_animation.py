@@ -1,4 +1,4 @@
-"""Read-only UE 5.8.2 audit. Writes reports under Saved; never saves assets.
+"""Read-only UE 5.9.0 audit. Writes reports under Saved; never saves assets.
 
 Run with UnrealEditor-Cmd -run=pythonscript -script=<this file> -unattended
 -nullrhi -NoSound. No map, PIE session or editor UI is opened.
@@ -16,8 +16,8 @@ PROJECT = Path(unreal.Paths.project_dir()).resolve()
 OUT = PROJECT / "Saved" / "SirisYouyouAnimation"
 OUT.mkdir(parents=True, exist_ok=True)
 VERSION = unreal.SystemLibrary.get_engine_version()
-if not VERSION.startswith("5.8.2-56702186"):
-    raise RuntimeError("Expected UE 5.8.2-56702186; got " + VERSION)
+if not VERSION.startswith("5.9.0-60738873"):
+    raise RuntimeError("Expected UE 5.9.0-60738873; got " + VERSION)
 
 report = {"timestamp_utc": datetime.now(timezone.utc).isoformat(),
           "engine": VERSION, "read_only": True, "errors": [], "assets": {},

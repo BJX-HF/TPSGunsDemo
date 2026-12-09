@@ -1,4 +1,4 @@
-"""Read-only persisted-pose verification in a fresh UE5.8.2 Python commandlet.
+"""Read-only persisted-pose verification in a fresh UE5.9.0 Python commandlet.
 
 Defaults: Saved/SirisYouyouAnimation/{lyra-preparation-report,snowbreak-deployment-mapping}.json.
 Optional: -SirisDeployed -SirisPreparationReport=<json> -SirisMapping=<json>
@@ -340,8 +340,8 @@ def main():
     _, switches, parameters = unreal.SystemLibrary.parse_command_line(command)
     parameters = {str(k).lower(): str(v) for k, v in parameters.items()}
     switches = {str(value).lower() for value in switches}
-    if not unreal.SystemLibrary.get_engine_version().startswith('5.8.2-56702186'):
-        raise RuntimeError('Requires UE 5.8.2-56702186')
+    if not unreal.SystemLibrary.get_engine_version().startswith('5.9.0-60738873'):
+        raise RuntimeError('Requires UE 5.9.0-60738873')
     if not all(token in command.lower() for token in ['-run=pythonscript', '-unattended', '-nullrhi']):
         raise RuntimeError('Run in a fresh unattended nullrhi Python commandlet')
     deployed = 'sirisdeployed' in switches or parameters.get('sirisdeployed', '').lower() in {'1', 'true', 'yes'}

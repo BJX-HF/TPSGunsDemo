@@ -8,6 +8,9 @@ public class LyraGame : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
+		// UE 5.9 excludes Tests by default, but Lyra runtime code references its RPC and boot classes.
+		bForceIncludeTestsFolder = true;
+
 		PublicIncludePaths.AddRange(
 			new string[] {
 				"LyraGame"

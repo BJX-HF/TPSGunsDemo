@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>万物皆可换弹 · 原画浏览</title>
+<style>
+:root{color-scheme:dark;--bg:#12191b;--panel:#1c272a;--ink:#f3eedf;--muted:#b9c4c3;--line:#34484b;--accent:#ffae62;--teal:#8dd7cd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Microsoft YaHei","PingFang SC",sans-serif}main{max-width:1440px;margin:auto;padding:48px 28px 64px}header{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:28px}h1{font-size:clamp(28px,4vw,46px);line-height:1.25;margin:8px 0 14px}h2{font-size:26px;margin:0 0 8px}h3{font-size:20px;margin:0 0 6px}p{margin:8px 0}.eyebrow{color:var(--accent);letter-spacing:.13em;font-size:13px}.lead,.note,.meta{color:var(--muted)}.lead{max-width:850px}.note{font-size:14px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button,.download{font:inherit;border:1px solid var(--line);background:#26373b;border-radius:8px;padding:9px 15px;color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}button:hover,.download:hover{border-color:var(--teal)}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}nav{display:flex;gap:22px;flex-wrap:wrap;margin:24px 0}a{color:var(--teal)}section{margin-top:46px;scroll-margin-top:24px}.section-intro{margin-bottom:20px;max-width:920px}.grid{display:grid;gap:20px}.styles{grid-template-columns:repeat(3,minmax(0,1fr))}.weapon{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.card-body{padding:20px}.tag{display:inline-block;font-size:12px;color:var(--accent);margin-bottom:8px}.media{background:#0a1012;min-height:230px;display:flex;align-items:center;justify-content:center;position:relative}.media img{display:block;width:100%;height:auto;max-height:760px;object-fit:contain}.media a{display:block;width:100%}.pending{padding:55px 18px;text-align:center;color:var(--muted)}.pending strong{display:block;font-size:18px;color:var(--ink);margin-bottom:8px}.file{overflow-wrap:anywhere;font-family:Consolas,monospace;font-size:12px;color:var(--muted)}.state{font-size:13px;color:var(--teal);margin-top:10px}.checks{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:20px 0;color:var(--muted)}.checks p{margin:5px 0}.footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}[hidden]{display:none!important}#status{font-size:13px;color:var(--muted);margin-top:10px}noscript{display:block;padding:16px;border:1px solid var(--accent)}@media(max-width:1050px){.styles{grid-template-columns:1fr}.styles .media img{max-height:600px}}@media(max-width:700px){main{padding:28px 16px}header{display:block}.actions{margin-top:20px}.weapon{grid-template-columns:1fr}section{margin-top:34px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="eyebrow">HOUSEHOLD ARSENAL / CONCEPT ART V01</div><h1>万物皆可换弹</h1><p class="lead">用日用品原本的形状、操作和装填方式，建立各不相同的射击节奏。以下为 GameBuddy 生成图片的本地浏览页，供比较像素美术方向，以及讨论枪械外形、射击、换弹和特效。</p><p class="note">这些是概念参考，非精确建模图纸。生成图仍需核对多视图、部件、枢轴和手部接触，不能直接视为通过制作验收。</p></div>
+<div><div class="actions"><button type="button" id="refresh">刷新图片</button><a class="download" href="设计与参考研究.md">设计文档</a></div><div id="status" role="status" aria-live="polite">正在检查本地图片…</div></div>
+</header>
+<nav aria-label="页面导航"><a href="#styles">整体风格</a><a href="#toaster">早餐双响</a><a href="#stapler">装订员</a><a href="#vacuum">倒垃圾</a></nav>
+<noscript>此页需要 JavaScript 检测图片是否生成。也可从下方文件名直接打开各张 PNG。</noscript>
+<section id="styles"><div class="section-intro"><h2>01 / 三版像素风格</h2><p class="meta">以相同的第三人称家居卖场战斗概念比较表现路线。场景、维修工和家电敌人均为候选设定；图片不是游戏实机截图。</p></div><div class="grid styles" id="style-grid"></div><div class="checks"><p>比较重点：角色、敌人和弹体是否清楚；像素颗粒是否吞掉换弹细节；材质与轮廓能否统一制作。</p><p>B 为优先探索建议，尚未确定最终风格，也未验证实际渲染成本。</p></div></section>
+<section id="toaster"><div class="section-intro"><h2>02 / 早餐双响 · 烤面包机</h2><p class="meta">近中距离两发吐司爆发。通过短暂探身、预判弹道和装填间隙形成战斗节奏。</p></div><div class="grid weapon" id="toaster-grid"></div><div class="checks"><p><strong>结构验收：</strong>射击时双槽朝前；吐司薄边出槽后才翻滚。装填复用同一组槽，不增加凭空出现的入口。</p><p><strong>动作验收：</strong>抬起机身 → 插入两片面包 → 压侧杆 → 回到水平托持。右手保持握位，左右槽状态独立。</p></div></section>
+<section id="stapler"><div class="section-intro"><h2>03 / 装订员 · 电动订书机</h2><p class="meta">中距离精准点射。长条上颚、后铰链和银色钉条保留日用品识别度。</p></div><div class="grid weapon" id="stapler-grid"></div><div class="checks"><p><strong>结构验收：</strong>明确画出前向导钉口，出口与投射方向一致；不是普通订书机向下出钉的结构。</p><p><strong>动作验收：</strong>开盖并拉回推钉块 → 放钉条 → 释放推钉块 → 合盖。射击只有小幅冲击与复位，大幅开盖仅用于换弹。</p></div></section>
+<section id="vacuum"><div class="section-intro"><h2>04 / 倒垃圾 · 反吹吸尘器</h2><p class="meta">近距离持续碎屑喷流。透明尘盒表达剩余资源，用持续跟枪和站位体现操作。</p></div><div class="grid weapon" id="vacuum-grid"></div><div class="checks"><p><strong>结构验收：</strong>前喷嘴、后电机、上后握把和下置尘盒清楚分开；尘盒向下拆出，释放扣可触及。</p><p><strong>动作验收：</strong>停火 → 解扣取下空盒 → 装入新盒 → 卡紧并恢复托持。左手托固定护罩，不能把可拆尘盒当作固定前握把。</p></div></section>
+<footer class="footer"><p>修订对照：<a href="gamebuddy-w01-toaster-action.png">烤面包机动作首版</a> · <a href="gamebuddy-w02-stapler-form.png">订书机外形首版</a> · <a href="gamebuddy-w02-stapler-action.png">订书机动作首版</a> · <a href="gamebuddy-generation-log.md">生成与验收记录</a></p><p>使用：点击已生成图片查看原尺寸；新图片保存到本目录后，点击“刷新图片”。页面只加载真实 PNG，不以占位插画替代尚未完成的原画。</p><p>共通检查：外形页与动作页的造型、颜色和部件数一致；手部不穿模、不遮挡拆件路径；吐司、U 形钉及纸团/瓶盖可辨，闪光与碎屑不过度遮挡。</p></footer>
+</main>
+<script>
+const entries=[
+{group:'style-grid',file:'gamebuddy-style-a.png',title:'A · 粗颗粒低分辨率 3D',tag:'整体美术探索',desc:'大色块、阶梯轮廓与较粗像素颗粒。重点观察远处敌人、弱点和小动作是否仍可辨认。'},
+{group:'style-grid',file:'gamebuddy-style-b.png',title:'B · 低模 + 像素贴图',tag:'优先探索建议',desc:'保留明确三维轮廓，以像素贴图和有限明暗阶建立风格，便于继续讨论现有 TPS 相机与动作的复用。'},
+{group:'style-grid',file:'gamebuddy-style-c.png',title:'C · 精绘像素 / 2.5D',tag:'整体美术探索',desc:'强调人工像素簇与选择性描边。需要额外考虑自由转身、多角度角色与武器动作的制作成本。'},
+{group:'toaster-grid',file:'gamebuddy-w01-toaster-form.png',title:'外形与结构',tag:'W01 / FORM',desc:'双槽盒体、侧压杆、独立托架、两片弹药和状态灯；核对多视图与射击、装填朝向。'},
+{group:'toaster-grid',file:'gamebuddy-w01-toaster-action-v2.png',title:'射击与换弹分镜',tag:'W01 / ACTION',desc:'修订 v2：吐司飞行方向更明确，但 F3 的机身比例、握把可见性与手位相对 F1/F2 发生变化；不能直接据此制作连续动画。'},
+{group:'stapler-grid',file:'gamebuddy-w02-stapler-form-v2.png',title:'外形与结构',tag:'W02 / FORM',desc:'修订 v2：增加固定后握环，前向出钉口与银色导钉带移至底座。此结构方案尚需补充可靠剖面。'},
+{group:'stapler-grid',file:'gamebuddy-w02-stapler-action-v2.png',title:'射击与换弹分镜',tag:'W02 / ACTION',desc:'修订 v2：握环与底座出口更加一致；R2/R3 活动钉条与外侧导钉带衔接仍不清楚，F3 补钉动作不明显。'},
+{group:'vacuum-grid',file:'gamebuddy-w03-vacuum-form.png',title:'外形与结构',tag:'W03 / FORM',desc:'固定风道、下置可拆尘盒、释放扣、叶轮与握位；检查尘盒抽出空间。'},
+{group:'vacuum-grid',file:'gamebuddy-w03-vacuum-action.png',title:'射击与换弹分镜',tag:'W03 / ACTION',desc:'射击三格与换弹四格；前向喷流、下取上装尘盒、固定护罩托持及清楚的碎屑形状。'}
+];
+for(const entry of entries){
+ const card=document.createElement('article');card.className='card';
+ const media=document.createElement('div');media.className='media';
+ const pending=document.createElement('div');pending.className='pending';pending.innerHTML='<strong>尚未生成</strong><span>图片保存后，点击上方刷新。</span>';
+ const link=document.createElement('a');link.href=entry.file;link.target='_blank';link.rel='noopener';link.hidden=true;link.setAttribute('aria-label','查看原图：'+entry.title);
+ const img=document.createElement('img');img.alt=entry.tag+' '+entry.title;img.decoding='async';link.append(img);media.append(pending,link);
+ const body=document.createElement('div');body.className='card-body';
+ const tag=document.createElement('span');tag.className='tag';tag.textContent=entry.tag;
+ const title=document.createElement('h3');title.textContent=entry.title;
+ const desc=document.createElement('p');desc.className='meta';desc.textContent=entry.desc;
+ const file=document.createElement('a');file.className='file';file.href=entry.file;file.textContent=entry.file;
+ const state=document.createElement('div');state.className='state';state.textContent='检查中';
+ body.append(tag,title,desc,file,state);card.append(media,body);document.getElementById(entry.group).append(card);
+ Object.assign(entry,{img,link,pending,state,loaded:false});
+}
+let refreshId=0;
+function refreshImages(){
+ const current=++refreshId;let finished=0;let loaded=0;
+ document.getElementById('status').textContent='正在检查 9 张本地图片…';
+ for(const entry of entries){
+  entry.state.textContent='检查中';
+  const probe=new Image();
+  const done=ok=>{
+   if(current!==refreshId)return;
+   finished++;if(ok)loaded++;
+   entry.loaded=ok;entry.link.hidden=!ok;entry.pending.hidden=ok;
+   entry.state.textContent=ok?'已生成 · 点击图片查看原尺寸':'尚未生成或图片无法读取';
+   if(ok)entry.img.src=probe.src;
+   document.getElementById('status').textContent='已生成 '+loaded+' / 9 张'+(finished<entries.length?' · 检查中…':' · '+new Date().toLocaleTimeString('zh-CN'));
+  };
+  probe.onload=()=>done(true);probe.onerror=()=>done(false);probe.src=entry.file+'?refresh='+Date.now()+'-'+current;
+ }
+}
+document.getElementById('refresh').addEventListener('click',refreshImages);
+refreshImages();
+</script>
+</body>
+</html>

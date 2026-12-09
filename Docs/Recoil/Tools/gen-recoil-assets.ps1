@@ -8,8 +8,8 @@
 #   powershell -ExecutionPolicy Bypass -File .\gen-recoil-assets.ps1 -Force
 
 param(
-    [string]$EngineRoot = "E:\UE_5.8",
-    [string]$Project    = "E:\TPSGunsDemo\TPSGunsDemo.uproject",
+    [string]$EngineRoot = "E:\UE_5.9",
+    [string]$Project    = ([System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\..\..\TPSGunsDemo.uproject"))),
     [switch]$Force
 )
 

@@ -1,6 +1,6 @@
 """Read-only persisted layer verification after an explicit quality deployment.
 
-UE 5.8.2 commandlet: -run=pythonscript -unattended -nullrhi
+UE 5.9.0 commandlet: -run=pythonscript -unattended -nullrhi
 -SirisQualityVersion=2 (or newer). No save, compile, import or asset mutations.
 """
 import importlib.util

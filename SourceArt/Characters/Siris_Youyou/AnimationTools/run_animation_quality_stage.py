@@ -29,7 +29,7 @@ def main():
         report = json.loads((out / name).read_text(encoding='utf-8-sig'))
         if report.get('success') is not True or report.get('errors'):
             raise RuntimeError('Unsuccessful prerequisite: ' + name)
-    cmd = ['D:/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe', str(root / 'TPSGunsDemo.uproject'),
+    cmd = ['E:/UE_5.9/Engine/Binaries/Win64/UnrealEditor-Cmd.exe', str(root / 'TPSGunsDemo.uproject'),
            '-unattended', '-nullrhi', '-NoSound', '-stdout', '-abslog=' + str(out / (label + '.log')),
            '-ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocolEngine.ModelContextProtocolSettings]:bAutoStartServer=False',
            f'-SirisQualityVersion={args.version}']

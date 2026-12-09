@@ -1,6 +1,6 @@
 """Read-only compressed-pose and Lyra-contract checks for isolated quality candidates.
 
-UE 5.8.2: -run=pythonscript -unattended -nullrhi -script=<this file>
+UE 5.9.0: -run=pythonscript -unattended -nullrhi -script=<this file>
 Never imports a preparation script or saves/compiles an animation asset. Sampling
 uses explicit COMPRESSED evaluation and Unreal's component transforms. The old
 routing script has top-level execution, so only its pure event_records function
@@ -256,8 +256,8 @@ def verify_clip(item, entry, mesh, names):
 
 def main():
     command=unreal.SystemLibrary.get_command_line().lower()
-    if not unreal.SystemLibrary.get_engine_version().startswith("5.8.2-56702186") or not all(x in command for x in ["-run=pythonscript","-unattended","-nullrhi"]):
-        raise RuntimeError("Requires unattended nullrhi UE5.8.2 commandlet")
+    if not unreal.SystemLibrary.get_engine_version().startswith("5.9.0-60738873") or not all(x in command for x in ["-run=pythonscript","-unattended","-nullrhi"]):
+        raise RuntimeError("Requires unattended nullrhi UE5.9.0 commandlet")
     report={"success":False,"errors":[],"checks":[],"clips":[],"layers":[],"thresholds":LIMITS,
             "read_only":True,"visual_inspection_performed":False,"sampling":"Explicit COMPRESSED AnimPose API; Unreal native component-space/relative transforms",
             "scope":"Asset poses and layer contracts; this is not a full input-driven Lyra state machine playthrough."}

@@ -10,8 +10,8 @@ module_path = Path(__file__).with_name("deploy_snowbreak_animation_layers.py")
 spec = importlib.util.spec_from_file_location("siris_contract_deployment", module_path)
 deploy = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(deploy)
-if not unreal.SystemLibrary.get_engine_version().startswith("5.8.2-56702186"):
-    raise RuntimeError("Requires UE 5.8.2-56702186")
+if not unreal.SystemLibrary.get_engine_version().startswith("5.9.0-60738873"):
+    raise RuntimeError("Requires UE 5.9.0-60738873")
 
 
 def optional(obj, prop):

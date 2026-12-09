@@ -185,11 +185,8 @@ void ULyraRangedWeaponInstance::OnUnequipped()
 
 	// 后坐力：卸下时做两件事 ——
 	//  1) 清零状态，否则再装备会从旧偏移开始；
-	//  2) 让相机上可能残留的偏移走一段释放衰减。
-	//
-	// 注意这里**不再摘掉相机修改器**。摘掉等于让残留偏移在同一帧内消失，
-	// 玩家看到的就是一次跳变（反馈里的"切枪震屏"）。
-	// 修改器常驻在相机管理器上，由它自己把偏移衰减回 0 —— 详见 UCameraModifier_WeaponRecoil 的类注释。
+	//  2) 将显示层偏移折算回 ControlRotation 后清掉相机偏移，保持视线连续。
+	// 相机修改器本身仍常驻在相机管理器上，只清理当前武器的显示偏移。
 	ResetRecoilState();
 	ClearRecoilCameraOffset();
 }
@@ -746,19 +743,40 @@ void ULyraRangedWeaponInstance::UpdateRecoilCameraModifier()
 
 void ULyraRangedWeaponInstance::ClearRecoilCameraOffset()
 {
-	// 目的：让相机上可能残留的偏移**平滑归零**，而不是一帧砍断。
-	//
-	// 为什么不再 RemoveCameraModifier：
-	//   摘掉修改器的瞬间，它正在施加的偏移会立刻消失。若此时玩家刚打完一轮、
-	//   相机上还挂着几度残留（Rifle 的 MaxVerticalKick 是 8 度），
-	//   这一点残留在一帧内归零就是一次可见的跳变 —— 也就是反馈里的"切枪震屏"。
-	//   修改器本身是常驻在 PlayerCameraManager 上的，让它自己衰减回 0 即可。
-	if (RecoilCameraModifier != nullptr)
+	// 切枪时，玩家可能已经用鼠标压低了 ControlRotation，而当前显示层
+	// 仍靠后坐力偏移把视线抬回去。若只清掉显示层，视野就会突然下移。
+	// 先把实际显示偏移折算回控制旋转，再立即清空修改器，切枪前后的
+	// 最终视线保持一致；这只发生在武器卸下的边界，不影响正常回正逻辑。
+	ALyraPlayerCameraManager* CameraManager = GetOwningPlayerCameraManager();
+	if ((CameraManager != nullptr) && (RecoilCameraModifier == nullptr))
 	{
-		RecoilCameraModifier->ClearRecoilOffset();
+		RecoilCameraModifier = Cast<UCameraModifier_WeaponRecoil>(
+			CameraManager->FindCameraModifierByClass(UCameraModifier_WeaponRecoil::StaticClass()));
 	}
 
-	// 缓存指针可以丢掉：下一个武器实例会通过 FindCameraModifierByClass 重新拿到同一个修改器。
+	if (RecoilCameraModifier != nullptr)
+	{
+		if (APawn* Pawn = GetPawn())
+		{
+			if (APlayerController* PC = Cast<APlayerController>(Pawn->GetController()))
+			{
+				FRotator ControlRotation = PC->GetControlRotation();
+				const float ViewPitchMin = CameraManager ? CameraManager->ViewPitchMin : -89.0f;
+				const float ViewPitchMax = CameraManager ? CameraManager->ViewPitchMax : 89.0f;
+				ControlRotation.Pitch = FMath::ClampAngle(
+					ControlRotation.Pitch + RecoilCameraModifier->GetAppliedPitchOffsetDegrees(),
+					ViewPitchMin,
+					ViewPitchMax);
+				ControlRotation.Yaw = FRotator::NormalizeAxis(
+					ControlRotation.Yaw + RecoilCameraModifier->GetAppliedYawOffsetDegrees());
+				PC->SetControlRotation(ControlRotation);
+			}
+		}
+
+		RecoilCameraModifier->ClearRecoilOffsetImmediate();
+	}
+
+	// 不移除常驻修改器；下一个武器实例会通过 FindCameraModifierByClass 重新拿到同一个修改器。
 	RecoilCameraModifier = nullptr;
 }
 

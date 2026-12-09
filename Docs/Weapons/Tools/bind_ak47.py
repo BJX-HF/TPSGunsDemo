@@ -4,6 +4,10 @@ ROOT=Path(unreal.Paths.project_dir()).resolve()
 lib=unreal.EditorAssetLibrary
 mesh=unreal.load_asset('/Game/Weapons/ak47/Mesh/SK_ak47')
 assert mesh
+# Match the mannequin hand target. The source conversion applies the same
+# offset for regenerated FBX files; setting it here also repairs an already
+# imported mesh when this binding script is rerun on an existing project.
+AK_HAND_ALIGNMENT_OFFSET = unreal.Vector(0.0, 0.0, -1.5)
 # Socket overrides are applied with -run=LyraWeaponConfig -ak47sockets.
 # The FBX contains solid material regions; set physically sensible UE materials.
 mel=unreal.MaterialEditingLibrary
@@ -29,6 +33,11 @@ unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([icon_task])
 icon=unreal.load_asset('/Game/Weapons/ak47/UI/T_ak47_Icon')
 icon.set_editor_property('lod_group',unreal.TextureGroup.TEXTUREGROUP_UI)
 icon.set_editor_property('compression_settings',unreal.TextureCompressionSettings.TC_EDITOR_ICON)
+# The quick-bar renders the icon at a small fixed size. Avoid mip generation
+# and bilinear filtering turning the thin silhouette into a blurred blob.
+icon.set_editor_property('mip_gen_settings',unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+icon.set_editor_property('filter',unreal.TextureFilter.TF_NEAREST)
+icon.set_editor_property('never_stream',True)
 assert lib.save_loaded_asset(icon,False)
 actor_path='/ShooterCore/Weapons/Rifle/B_ak47'
 actor=unreal.load_asset(actor_path) if lib.does_asset_exist(actor_path) else lib.duplicate_asset('/ShooterCore/Weapons/Rifle/B_Rifle',actor_path)
@@ -38,7 +47,9 @@ changed=0
 for h in sys.k2_gather_subobject_data_for_blueprint(actor):
  o=bfl.get_object_for_blueprint(bfl.get_data(h),actor)
  if isinstance(o,unreal.SkeletalMeshComponent):
-  o.set_editor_property('skeletal_mesh',mesh);changed+=1
+  o.set_editor_property('skeletal_mesh',mesh)
+  o.set_editor_property('relative_location',AK_HAND_ALIGNMENT_OFFSET)
+  changed+=1
 assert changed==1,changed
 unreal.BlueprintEditorLibrary.compile_blueprint(actor)
 assert lib.save_loaded_asset(actor,False)

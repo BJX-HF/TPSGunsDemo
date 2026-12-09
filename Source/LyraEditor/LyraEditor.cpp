@@ -16,6 +16,7 @@
 #include "GameplayCueNotify_Burst.h"
 #include "GameplayCueNotify_BurstLatent.h"
 #include "GameplayCueNotify_Looping.h"
+#include "IPythonScriptPlugin.h"
 #include "Private/AssetTypeActions_LyraContextEffectsLibrary.h"
 #include "Private/AssetDefinition_LyraRecoilProfile.h"
 #include "Private/Recoil/LyraRecoilEditorRouting.h"
@@ -101,6 +102,32 @@ static bool HasNoPlayWorld()
 static bool HasPlayWorldAndRunning()
 {
 	return HasPlayWorld() && !GUnrealEd->PlayWorld->bDebugPauseExecution;
+}
+
+static void PurgePythonPIEReferences()
+{
+	IPythonScriptPlugin* PythonScriptPlugin = IPythonScriptPlugin::Get();
+	if (!PythonScriptPlugin || !PythonScriptPlugin->IsPythonInitialized())
+	{
+		return;
+	}
+
+	// Python wrappers are registered as GC roots. A world kept in a Python
+	// variable also keeps its transient game instance alive after PIE ends.
+	// Purge only PIE worlds; editor worlds and loaded assets remain available to
+	// editor scripts.
+	const bool bExecuted = PythonScriptPlugin->ExecPythonCommand(
+		TEXT("import unreal\n"
+		     "def _lyra_purge_pie_world_references():\n"
+		     "    for _world in unreal.ObjectIterator(unreal.World):\n"
+		     "        if '/UEDPIE_' in _world.get_path_name():\n"
+		     "            unreal.purge_object_references(_world)\n"
+		     "_lyra_purge_pie_world_references()\n"
+		     "del _lyra_purge_pie_world_references"));
+	if (!bExecuted)
+	{
+		UE_LOG(LogLyraEditor, Warning, TEXT("Failed to purge Python references to PIE worlds."));
+	}
 }
 
 static void OpenCommonMap_Clicked(const FString MapPath)
@@ -248,6 +275,7 @@ class FLyraEditorModule : public FDefaultGameModuleImpl
 
 	void OnEndPIE(bool bIsSimulating)
 	{
+		PurgePythonPIEReferences();
 	}
 
 	virtual void ShutdownModule() override

@@ -76,3 +76,10 @@ __pycache__/
 /Tools/SirisYouyouAnimation/synthetic-smoke/
 /SourceArt/Characters/Siris_Youyou/Tools/blender_mmd_tools-main/
 /SourceArt/Characters/Siris_Youyou/Tools/opencc/
+
+# UE-generated local IDE solutions and engine-path properties.
+/TPSGunsDemo.sln
+/TPSGunsDemo.slnx
+/Automation_TPSGunsDemo.sln
+/Automation_TPSGunsDemo.slnx
+/Build/Scripts/Lyra.Automation.csproj.props

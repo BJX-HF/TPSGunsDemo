@@ -1,6 +1,6 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "5.8",
+	"EngineAssociation": "E:/UE_5.9",
 	"Category": "Samples",
 	"Description": "",
 	"Modules": [
@@ -20,6 +20,10 @@
 		}
 	],
 	"Plugins": [
+		{
+			"Name": "PixelStreaming2",
+			"Enabled": false
+		},
 		{
 			"Name": "ActorPalette",
 			"Enabled": true
@@ -188,9 +192,7 @@
 				"WinGDK"
 			],
 			"SupportedTargetPlatforms": [
-				"XB1",
-				"XSX",
-				"WinGDK"
+				"Win64"
 			]
 		},
 		{
@@ -351,16 +353,14 @@
 			"Name": "XInputDevice",
 			"Enabled": true,
 			"SupportedTargetPlatforms": [
-				"Win64",
-				"WinGDK"
+				"Win64"
 			]
 		},
 		{
 			"Name": "GameInputWindows",
 			"Enabled": true,
 			"SupportedTargetPlatforms": [
-				"Win64",
-				"WinGDK"
+				"Win64"
 			]
 		},
 		{
