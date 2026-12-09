@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "purpose": "Bounded direction-transition experiment; preserve V2 geometry and all Z motion.",
+  "style": "Rifle",
+  "source_suffixes": ["shoot_run_b_Manny", "shoot_run_l_Manny"],
+  "side": "r",
+  "planar_correction_strength": 0.5,
+  "default_strength": 1.0
+}

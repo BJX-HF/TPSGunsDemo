@@ -1,0 +1,965 @@
+{
+  "scope": "Common identical frame indices and common low-ankle gates across all three versions.",
+  "input_sha256": {
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-comparison-v2.json": "355201e3c832679f85608617c18694c740fa35ee7097d4564cd4a1690356b74f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-comparison-v3.json": "260ffb3c3f3ad0cfbe742791f809e18c2f38cebe1b075849450356f30140ffa3",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-v3.json": "29f6a80febf2e42f2e5066af69029d3849f3bcc5d465bdce749088f611e91ac2"
+  },
+  "rows": [
+    {
+      "style": "Rifle",
+      "direction": "backward",
+      "bone": "足首D_L",
+      "groups": {
+        "settled_velocity": {
+          "frames": [
+            509,
+            510,
+            511,
+            512,
+            513,
+            543,
+            544,
+            545,
+            546,
+            576,
+            577,
+            578,
+            579,
+            580,
+            609,
+            610,
+            611,
+            612,
+            613,
+            643,
+            644,
+            645,
+            646
+          ],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 23,
+                "min": 11.688973797742683,
+                "median": 64.07315199173232,
+                "p95": 100.74040157518846,
+                "p99": 103.84000228297909,
+                "max": 104.09993941964967,
+                "mean": 57.430672204789005
+              },
+              "sampled_travel_proxy_cm": 22.014965552838134
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 23,
+                "min": 1.1067344617963844,
+                "median": 28.208251477626384,
+                "p95": 52.112064787451175,
+                "p99": 53.67706790408106,
+                "max": 53.98923689067196,
+                "mean": 24.59817071637484
+              },
+              "sampled_travel_proxy_cm": 9.429246080134876
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 23,
+                "min": 1.1067344617964932,
+                "median": 28.211036832144877,
+                "p95": 52.112245534614466,
+                "p99": 53.67450544092514,
+                "max": 53.985951681497696,
+                "mean": 24.5989446502207
+              },
+              "sampled_travel_proxy_cm": 9.429542750378873
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "mean": null
+              },
+              "sampled_travel_proxy_cm": 0
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "mean": null
+              },
+              "sampled_travel_proxy_cm": 0
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "mean": null
+              },
+              "sampled_travel_proxy_cm": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "style": "Rifle",
+      "direction": "backward",
+      "bone": "足首D_R",
+      "groups": {
+        "settled_velocity": {
+          "frames": [
+            525,
+            526,
+            527,
+            528,
+            529,
+            530,
+            559,
+            560,
+            561,
+            562,
+            563,
+            592,
+            593,
+            594,
+            595,
+            596,
+            597,
+            625,
+            626,
+            627,
+            628,
+            629,
+            630,
+            659,
+            660,
+            661,
+            662,
+            663
+          ],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 28,
+                "min": 30.52526371447599,
+                "median": 104.83689804135054,
+                "p95": 119.54835841022263,
+                "p99": 121.98268190494113,
+                "max": 121.98846650378428,
+                "mean": 89.73086439237979
+              },
+              "sampled_travel_proxy_cm": 41.87454999811134
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 28,
+                "min": 29.249960724950608,
+                "median": 29.314732173471967,
+                "p95": 81.65465311223339,
+                "p99": 107.71317343258765,
+                "max": 117.35014091962462,
+                "mean": 39.411315847908625
+              },
+              "sampled_travel_proxy_cm": 18.3919806370477
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 28,
+                "min": 44.42065039187431,
+                "median": 67.40156441910754,
+                "p95": 81.27813648153956,
+                "p99": 81.4350039155893,
+                "max": 81.49061451953465,
+                "mean": 64.40927984524767
+              },
+              "sampled_travel_proxy_cm": 30.057750806233457
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [
+            489,
+            490,
+            491,
+            492,
+            493,
+            494,
+            495,
+            496,
+            497
+          ],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 9,
+                "min": 93.16995693296222,
+                "median": 168.59037436345352,
+                "p95": 225.11669671300564,
+                "p99": 243.42489469623212,
+                "max": 248.00194419203874,
+                "mean": 160.7075163211953
+              },
+              "sampled_travel_proxy_cm": 24.10603988469943
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 9,
+                "min": 33.27661757419119,
+                "median": 244.712784135512,
+                "p95": 333.6551453210351,
+                "p99": 339.8487993158563,
+                "max": 341.39721281456167,
+                "mean": 226.50575796930303
+              },
+              "sampled_travel_proxy_cm": 33.97580540353424
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 9,
+                "min": 38.08117892963413,
+                "median": 197.6562146821062,
+                "p95": 267.59356925930314,
+                "p99": 284.3178571739153,
+                "max": 288.4989291525683,
+                "mean": 185.81706449392902
+              },
+              "sampled_travel_proxy_cm": 27.87248704970803
+            }
+          }
+        }
+      }
+    },
+    {
+      "style": "Rifle",
+      "direction": "left",
+      "bone": "足首D_L",
+      "groups": {
+        "settled_velocity": {
+          "frames": [
+            341,
+            342,
+            343,
+            344,
+            375,
+            376,
+            377,
+            378,
+            408,
+            409,
+            410,
+            411,
+            441,
+            442,
+            443,
+            444,
+            475,
+            476,
+            477,
+            478
+          ],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 20,
+                "min": 6.292857128972322,
+                "median": 61.55102708951944,
+                "p95": 89.62736850763937,
+                "p99": 89.627792451358,
+                "max": 89.62789843728767,
+                "mean": 54.755426265000025
+              },
+              "sampled_travel_proxy_cm": 18.251824885092635
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 20,
+                "min": 1.3814993389422778,
+                "median": 22.46977729816372,
+                "p95": 39.24537988123516,
+                "p99": 39.24643267745252,
+                "max": 39.246695876506855,
+                "mean": 19.816579859584262
+              },
+              "sampled_travel_proxy_cm": 6.605539234584587
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 20,
+                "min": 1.3840269105062297,
+                "median": 22.47229531828884,
+                "p95": 39.24676436728717,
+                "p99": 39.248644104467395,
+                "max": 39.24911403876245,
+                "mean": 19.817041763871508
+              },
+              "sampled_travel_proxy_cm": 6.605693199139269
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [
+            307,
+            308,
+            309,
+            310
+          ],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 4,
+                "min": 91.01661938721173,
+                "median": 106.75937113233982,
+                "p95": 113.27655618912982,
+                "p99": 114.03082742952105,
+                "max": 114.21939523961886,
+                "mean": 104.68868922287757
+              },
+              "sampled_travel_proxy_cm": 6.979234320303451
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 4,
+                "min": 91.01661938721173,
+                "median": 106.75937113233982,
+                "p95": 113.27655618912982,
+                "p99": 114.03082742952105,
+                "max": 114.21939523961886,
+                "mean": 104.68868922287757
+              },
+              "sampled_travel_proxy_cm": 6.979234320303451
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 4,
+                "min": 91.01661938721173,
+                "median": 106.75937113233982,
+                "p95": 113.27655618912982,
+                "p99": 114.03082742952105,
+                "max": 114.21939523961886,
+                "mean": 104.68868922287757
+              },
+              "sampled_travel_proxy_cm": 6.979234320303451
+            }
+          }
+        }
+      }
+    },
+    {
+      "style": "Rifle",
+      "direction": "left",
+      "bone": "足首D_R",
+      "groups": {
+        "settled_velocity": {
+          "frames": [
+            324,
+            325,
+            326,
+            327,
+            328,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            390,
+            391,
+            392,
+            393,
+            394,
+            395,
+            424,
+            425,
+            426,
+            427,
+            428,
+            457,
+            458,
+            459,
+            460,
+            461,
+            462
+          ],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 28,
+                "min": 37.58810990572167,
+                "median": 120.60892274191903,
+                "p95": 132.1358643448919,
+                "p99": 148.96348237880156,
+                "max": 154.61501235791405,
+                "mean": 101.80785162492211
+              },
+              "sampled_travel_proxy_cm": 47.51034026960545
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 28,
+                "min": 22.4752245212348,
+                "median": 22.537894386324652,
+                "p95": 139.14639631922722,
+                "p99": 153.6025635500862,
+                "max": 153.60424817901634,
+                "mean": 42.48977743656145
+              },
+              "sampled_travel_proxy_cm": 19.82858162575855
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 28,
+                "min": 49.01667006286968,
+                "median": 72.1690149716328,
+                "p95": 105.57890842598206,
+                "p99": 106.33882201520852,
+                "max": 106.61975131736851,
+                "mean": 71.82030136482264
+              },
+              "sampled_travel_proxy_cm": 33.51615491030229
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "mean": null
+              },
+              "sampled_travel_proxy_cm": 0
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "mean": null
+              },
+              "sampled_travel_proxy_cm": 0
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "mean": null
+              },
+              "sampled_travel_proxy_cm": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "style": "Unarmed",
+      "direction": "backward",
+      "bone": "足首D_L",
+      "groups": {
+        "settled_velocity": {
+          "frames": [
+            513,
+            514,
+            515,
+            516,
+            517,
+            546,
+            547,
+            548,
+            549,
+            550,
+            580,
+            581,
+            582,
+            583,
+            613,
+            614,
+            615,
+            616,
+            617,
+            646,
+            647,
+            648,
+            649,
+            650
+          ],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 24,
+                "min": 11.8075183722379,
+                "median": 56.6552327364989,
+                "p95": 80.12388073115409,
+                "p99": 80.4323355791298,
+                "max": 80.52302425474996,
+                "mean": 52.70372276113462
+              },
+              "sampled_travel_proxy_cm": 21.081359746000345
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 24,
+                "min": 1.4928598128457475,
+                "median": 29.270868741101776,
+                "p95": 57.637093223259136,
+                "p99": 60.2718698967135,
+                "max": 60.36635626838333,
+                "mean": 26.354280063660408
+              },
+              "sampled_travel_proxy_cm": 10.541698734431415
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 24,
+                "min": 1.4928598128457475,
+                "median": 29.270868741101776,
+                "p95": 57.637093223259136,
+                "p99": 60.2718698967135,
+                "max": 60.36635626838333,
+                "mean": 26.354280063660408
+              },
+              "sampled_travel_proxy_cm": 10.541698734431415
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "mean": null
+              },
+              "sampled_travel_proxy_cm": 0
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "mean": null
+              },
+              "sampled_travel_proxy_cm": 0
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "mean": null
+              },
+              "sampled_travel_proxy_cm": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "style": "Unarmed",
+      "direction": "backward",
+      "bone": "足首D_R",
+      "groups": {
+        "settled_velocity": {
+          "frames": [
+            498,
+            499,
+            500,
+            529,
+            530,
+            531,
+            532,
+            533,
+            562,
+            563,
+            564,
+            565,
+            566,
+            567,
+            596,
+            597,
+            598,
+            599,
+            600,
+            629,
+            630,
+            631,
+            632,
+            633,
+            662,
+            663,
+            664
+          ],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 27,
+                "min": 28.985655352072055,
+                "median": 105.85894058151057,
+                "p95": 153.76039634568377,
+                "p99": 245.83590812514672,
+                "max": 272.4486242353892,
+                "mean": 100.4196067207142
+              },
+              "sampled_travel_proxy_cm": 45.18906421952334
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 27,
+                "min": 29.243083088284678,
+                "median": 29.311874119207413,
+                "p95": 129.74065651616732,
+                "p99": 197.10213911740374,
+                "max": 217.89721056058198,
+                "mean": 49.85912916947438
+              },
+              "sampled_travel_proxy_cm": 22.436726640017714
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 27,
+                "min": 29.243083088284678,
+                "median": 29.311874119207413,
+                "p95": 129.74065651616732,
+                "p99": 197.10213911740374,
+                "max": 217.89721056058198,
+                "mean": 49.85912916947438
+              },
+              "sampled_travel_proxy_cm": 22.436726640017714
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [
+            494,
+            495,
+            496,
+            497,
+            665
+          ],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 5,
+                "min": 90.70152724837641,
+                "median": 342.82889827356775,
+                "p95": 375.61859001318817,
+                "p99": 377.3261436479533,
+                "max": 377.7530320566446,
+                "mean": 302.26451845402687
+              },
+              "sampled_travel_proxy_cm": 25.188675597510063
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 5,
+                "min": 17.85340047257685,
+                "median": 308.82274592381225,
+                "p95": 340.2248268023443,
+                "p99": 343.46543402011923,
+                "max": 344.27558582456294,
+                "mean": 257.60468322915443
+              },
+              "sampled_travel_proxy_cm": 21.467023890790408
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 5,
+                "min": 17.85340047257685,
+                "median": 308.82274592381225,
+                "p95": 340.2248268023443,
+                "p99": 343.46543402011923,
+                "max": 344.27558582456294,
+                "mean": 257.60468322915443
+              },
+              "sampled_travel_proxy_cm": 21.467023890790408
+            }
+          }
+        }
+      }
+    },
+    {
+      "style": "Unarmed",
+      "direction": "left",
+      "bone": "足首D_L",
+      "groups": {
+        "settled_velocity": {
+          "frames": [
+            344,
+            345,
+            346,
+            347,
+            378,
+            379,
+            380,
+            381,
+            411,
+            412,
+            413,
+            414,
+            444,
+            445,
+            446,
+            447,
+            478,
+            479,
+            480,
+            481
+          ],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 20,
+                "min": 6.258716499806411,
+                "median": 61.602730571495556,
+                "p95": 89.93778870110586,
+                "p99": 89.96166157590231,
+                "max": 89.96762979460142,
+                "mean": 54.913512664688085
+              },
+              "sampled_travel_proxy_cm": 18.30449073119125
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 20,
+                "min": 2.0790765248445826,
+                "median": 22.478690376995978,
+                "p95": 42.2659202631637,
+                "p99": 42.28830918036196,
+                "max": 42.293906409661524,
+                "mean": 19.953452043845456
+              },
+              "sampled_travel_proxy_cm": 6.651141964130218
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 20,
+                "min": 2.0790765248445826,
+                "median": 22.478690376995978,
+                "p95": 42.2659202631637,
+                "p99": 42.28830918036196,
+                "max": 42.293906409661524,
+                "mean": 19.953452043845456
+              },
+              "sampled_travel_proxy_cm": 6.651141964130218
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [
+            313,
+            314
+          ],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 2,
+                "min": 219.23184914148848,
+                "median": 221.08081461539743,
+                "p95": 222.74488354191547,
+                "p99": 222.89280077982818,
+                "max": 222.92978008930638,
+                "mean": 221.08081461539743
+              },
+              "sampled_travel_proxy_cm": 7.369354340865531
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 2,
+                "min": 209.93726867704683,
+                "median": 211.50349301551182,
+                "p95": 212.91309492013028,
+                "p99": 213.03839286720748,
+                "max": 213.06971735397678,
+                "mean": 211.50349301551182
+              },
+              "sampled_travel_proxy_cm": 7.05010896350146
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 2,
+                "min": 209.93726867704683,
+                "median": 211.50349301551182,
+                "p95": 212.91309492013028,
+                "p99": 213.03839286720748,
+                "max": 213.06971735397678,
+                "mean": 211.50349301551182
+              },
+              "sampled_travel_proxy_cm": 7.05010896350146
+            }
+          }
+        }
+      }
+    },
+    {
+      "style": "Unarmed",
+      "direction": "left",
+      "bone": "足首D_R",
+      "groups": {
+        "settled_velocity": {
+          "frames": [
+            327,
+            328,
+            329,
+            330,
+            331,
+            360,
+            361,
+            362,
+            363,
+            364,
+            393,
+            394,
+            395,
+            396,
+            397,
+            398,
+            427,
+            428,
+            429,
+            430,
+            431,
+            460,
+            461,
+            462,
+            463,
+            464
+          ],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 26,
+                "min": 36.21993110822938,
+                "median": 120.62069836118548,
+                "p95": 129.05186248109845,
+                "p99": 131.90846963010807,
+                "max": 132.8597118582979,
+                "mean": 103.46481877992349
+              },
+              "sampled_travel_proxy_cm": 44.834740190388835
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 26,
+                "min": 22.456251464376567,
+                "median": 22.535341503541332,
+                "p95": 71.46825412276644,
+                "p99": 104.74161276783413,
+                "max": 115.77751459139844,
+                "mean": 32.51277204901996
+              },
+              "sampled_travel_proxy_cm": 14.088891381023029
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 26,
+                "min": 22.456251464376567,
+                "median": 22.535341503541332,
+                "p95": 71.46825412276644,
+                "p99": 104.74161276783413,
+                "max": 115.77751459139844,
+                "mean": 32.51277204901996
+              },
+              "sampled_travel_proxy_cm": 14.088891381023029
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [],
+          "values": {
+            "v1": {
+              "speed_cm_s": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "mean": null
+              },
+              "sampled_travel_proxy_cm": 0
+            },
+            "v2": {
+              "speed_cm_s": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "mean": null
+              },
+              "sampled_travel_proxy_cm": 0
+            },
+            "v3": {
+              "speed_cm_s": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "mean": null
+              },
+              "sampled_travel_proxy_cm": 0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "distance_proxy_definition": "Sum of sampled planar world speed times each frame interval. Disjoint low-ankle samples are allowed. This is a rectangular sampled travel proxy, not net displacement, sole-contact slip distance or visual proof.",
+  "recommendation": "V3 is the more conservative final candidate given the requested emphasis on transitions. It reduces V2 directional peaks and the Rifle left steady tail, retaining a smaller stable-support benefit over V1. V2 has lower typical stable sliding; V3 does not eliminate the Rifle left-to-backward regression versus V1.",
+  "acceptance_limit": "Do not mark the directional-transition issue fully fixed: V3 remains above V1 on the same nine changing-velocity right-foot samples. No further candidate iteration is proposed.",
+  "sum_across_eight_feet_sampled_travel_proxy_cm": {
+    "settled_velocity": {
+      "v1": 259.06133559275133,
+      "v2": 107.97380629712809,
+      "v3": 133.32760038565627
+    },
+    "changing_velocity": {
+      "v1": 63.64330414337847,
+      "v2": 69.47217257812956,
+      "v3": 63.36885422430335
+    }
+  }
+}

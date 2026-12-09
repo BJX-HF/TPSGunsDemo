@@ -1,0 +1,61 @@
+[
+  {
+    "Type": "AnimSequence",
+    "Name": "girl013b_prop01_wp04a_skill04_base_add",
+    "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Class": "UScriptClass'AnimSequence'",
+    "Package": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill04_base_add",
+    "Properties": {
+      "NumFrames": 1,
+      "TrackToSkeletonMapTable": [
+        {
+          "BoneTreeIndex": 0
+        },
+        {
+          "BoneTreeIndex": 1
+        },
+        {
+          "BoneTreeIndex": 2
+        },
+        {
+          "BoneTreeIndex": 4
+        },
+        {
+          "BoneTreeIndex": 3
+        }
+      ],
+      "BoneCompressionSettings": {
+        "ObjectName": "AnimBoneCompressionSettings'DefaultAnimBoneCompressionSettings'",
+        "ObjectPath": "Engine/Content/Animation/DefaultAnimBoneCompressionSettings.0"
+      },
+      "CurveCompressionSettings": {
+        "ObjectName": "AnimCurveCompressionSettings'DefaultAnimCurveCompressionSettings'",
+        "ObjectPath": "Engine/Content/Animation/DefaultAnimCurveCompressionSettings.1"
+      },
+      "AdditiveAnimType": "AAT_LocalSpaceBase",
+      "RefPoseType": "ABPT_AnimFrame",
+      "RefPoseSeq": {
+        "ObjectName": "AnimSequence'girl013b_prop01_wp04a_skill04_base'",
+        "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill04_base.0"
+      },
+      "bForceRootLock": true,
+      "SequenceLength": 0.032679737,
+      "Skeleton": {
+        "ObjectName": "Skeleton'girl013b_prop01_skm_Skeleton'",
+        "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/girl013b_prop01_skm_Skeleton.2"
+      }
+    },
+    "SkeletonGuid": "FBE2DA17-4D2F1FAA-A3E04B82-C81EF2D0",
+    "CompressedTrackToSkeletonMapTable": [
+      0
+    ],
+    "CompressedDataStructure": {
+      "CompressedNumberOfFrames": 1,
+      "KeyEncodingFormat": "AKF_PerTrackCompression",
+      "TranslationCompressionFormat": "ACF_Identity",
+      "RotationCompressionFormat": "ACF_Identity",
+      "ScaleCompressionFormat": "ACF_Identity"
+    },
+    "CompressedRawDataSize": 88
+  }
+]

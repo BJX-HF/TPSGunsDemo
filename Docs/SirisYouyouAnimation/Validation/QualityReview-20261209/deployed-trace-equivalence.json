@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "errors": [],
+  "candidate_version": 3,
+  "numeric_tolerance": 0.0001,
+  "scope": "All captured pose, curve, state, transition and stimulus fields; only the expected layer-class namespace is normalized.",
+  "visual_inspection_performed": false,
+  "input_sha256": {
+    "extended-v3.json": "29f6a80febf2e42f2e5066af69029d3849f3bcc5d465bdce749088f611e91ac2",
+    "deployed-extended-v3.json": "942bddf7e4c3d898ae85fb739a71749c1e024841455fe5b7dd51ff67492a20e8"
+  },
+  "numeric_values_checked": 1190264,
+  "maximum_numeric_difference": 0.0,
+  "maximum_difference_path": null
+}

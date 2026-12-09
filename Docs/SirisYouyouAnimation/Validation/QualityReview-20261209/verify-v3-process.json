@@ -1,0 +1,20 @@
+{
+  "stage": "verify",
+  "version": 3,
+  "command": [
+    "D:/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\TPSGunsDemo.uproject",
+    "-unattended",
+    "-nullrhi",
+    "-NoSound",
+    "-stdout",
+    "-abslog=D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\verify-v3.log",
+    "-ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocolEngine.ModelContextProtocolSettings]:bAutoStartServer=False",
+    "-SirisQualityVersion=3",
+    "-run=pythonscript",
+    "-script=D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\AnimationTools\\verify_animation_quality_candidates_v3.py"
+  ],
+  "started_utc": "2026-12-09T03:54:46.447288+00:00",
+  "finished_utc": "2026-12-09T03:55:29.740923+00:00",
+  "exit_code": 0
+}

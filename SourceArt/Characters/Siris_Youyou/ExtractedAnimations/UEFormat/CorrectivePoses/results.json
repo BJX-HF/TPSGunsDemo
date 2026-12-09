@@ -1,0 +1,53 @@
+{
+  "successes": [
+    {
+      "path": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Calf_L_POSE.girl013b_Calf_L_POSE",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\CorrectivePoses\\Game\\Content\\Characters\\Girl\\girl013b\\POSE\\girl013b_Calf_L_POSE.ueanim"
+      ]
+    },
+    {
+      "path": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.girl013b_body01_skm_Skeleton",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\CorrectivePoses\\Game\\Content\\Characters\\Girl\\girl013b\\girl013b_body01_skm_Skeleton.uemodel"
+      ]
+    },
+    {
+      "path": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Calf_R_POSE.girl013b_Calf_R_POSE",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\CorrectivePoses\\Game\\Content\\Characters\\Girl\\girl013b\\POSE\\girl013b_Calf_R_POSE.ueanim"
+      ]
+    },
+    {
+      "path": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.girl013b_body01_skm_Skeleton",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\CorrectivePoses\\Game\\Content\\Characters\\Girl\\girl013b\\girl013b_body01_skm_Skeleton.uemodel"
+      ]
+    },
+    {
+      "path": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Forearm_L_POSE.girl013b_Forearm_L_POSE",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\CorrectivePoses\\Game\\Content\\Characters\\Girl\\girl013b\\POSE\\girl013b_Forearm_L_POSE.ueanim"
+      ]
+    },
+    {
+      "path": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.girl013b_body01_skm_Skeleton",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\CorrectivePoses\\Game\\Content\\Characters\\Girl\\girl013b\\girl013b_body01_skm_Skeleton.uemodel"
+      ]
+    },
+    {
+      "path": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Forearm_R_POSE.girl013b_Forearm_R_POSE",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\CorrectivePoses\\Game\\Content\\Characters\\Girl\\girl013b\\POSE\\girl013b_Forearm_R_POSE.ueanim"
+      ]
+    },
+    {
+      "path": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.girl013b_body01_skm_Skeleton",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\CorrectivePoses\\Game\\Content\\Characters\\Girl\\girl013b\\girl013b_body01_skm_Skeleton.uemodel"
+      ]
+    }
+  ],
+  "failures": []
+}

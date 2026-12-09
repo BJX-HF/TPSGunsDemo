@@ -1,0 +1,565 @@
+{
+  "success": true,
+  "errors": [],
+  "modified_assets": [
+    {
+      "path": "/Game/Characters/Siris_Youyou/Animations/SnowbreakLayers/ABP_Siris_Rifle",
+      "sha256": "950060c7282a5f942a6f878b8887abfbf0ebeb6d76d41b3094b315ea100a8f4e"
+    },
+    {
+      "path": "/Game/Characters/Siris_Youyou/Animations/SnowbreakLayers/ABP_Siris_Unarmed",
+      "sha256": "5556dfca7751bd86ae528dadf98afb7fe030d45f61ebd0ee0d088f0ca5d54532"
+    }
+  ],
+  "candidate_version": 3,
+  "layer_snapshots_before": {
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakLayers/ABP_Siris_Rifle": {
+      "parent": "/Game/Characters/Heroes/Mannequin/Animations/LinkedLayers/ABP_ItemAnimLayersBase.ABP_ItemAnimLayersBase_C",
+      "local_animation_node_count": 0,
+      "exposed_graph_inventory": {
+        "ubergraph_pages": null,
+        "function_graphs": null,
+        "macro_graphs": null,
+        "delegate_signature_graphs": null
+      },
+      "configuration": {
+        "ADS_Pivot_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "ADS_Start_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "ADS_Stop_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "AimOffsetBlendWeight": "1.0",
+        "Aim_HipFirePose": "<animation-reference>",
+        "Aim_HipFirePose_Crouch": "<animation-reference>",
+        "Crouch_Idle": "<animation-reference>",
+        "Crouch_Idle_Entry": "<animation-reference>",
+        "Crouch_Idle_Exit": "<animation-reference>",
+        "Crouch_Pivot_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "Crouch_Start_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "Crouch_Stop_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "Crouch_TurnInPlace_Left": "<animation-reference>",
+        "Crouch_TurnInPlace_Right": "<animation-reference>",
+        "Crouch_Walk_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "CurrentIdleBreakIndex": "0",
+        "DisableHandIK": "False",
+        "EnableLeftHandPoseOverride": "False",
+        "GunKickAlpha": "0.0",
+        "GunKickDirectHandAlpha": "0.0",
+        "GunKickHandRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+        "GunKickHandTranslation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+        "GunKickLeftHandAlpha": "0.0",
+        "GunKickTargetAlpha": "0.0",
+        "GunKickTargetRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+        "GunKickTargetTranslation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+        "Hand FKWeight": "1.0",
+        "HandIK_Left_Alpha": "1.0",
+        "HandIK_Right_Alpha": "1.0",
+        "HipFireUpperBodyOverrideWeight": "0.0",
+        "IdleAimOffset": "<animation-reference>",
+        "IdleBreakDelayTime": "0.0",
+        "Idle_ADS": "<animation-reference>",
+        "Idle_Breaks": [
+          "<animation-reference>",
+          "<animation-reference>"
+        ],
+        "Idle_Hipfire": "<animation-reference>",
+        "Jog_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "Jog_Pivot_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "Jog_Start_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "Jog_Stop_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "JumpDistanceCurveName": "GroundDistance",
+        "Jump_Apex": "<animation-reference>",
+        "Jump_FallLand": "<animation-reference>",
+        "Jump_FallLoop": "<animation-reference>",
+        "Jump_RecoveryAdditive": "<animation-reference>",
+        "Jump_Start": "<animation-reference>",
+        "Jump_StartLoop": "<animation-reference>",
+        "LandRecoveryAlpha": "0.0",
+        "LeftHandPoseOverrideWeight": "0.0",
+        "LeftHandPose_Override": "None",
+        "LocomotionDistanceCurveName": "Distance",
+        "OnAllMontageInstancesEnded": {
+          "delegate_type": "OnAllMontageInstancesEndedMCDelegate",
+          "is_bound": false
+        },
+        "OnMontageBlendedIn": {
+          "delegate_type": "OnMontageBlendedInEndedMCDelegate",
+          "is_bound": false
+        },
+        "OnMontageBlendingOut": {
+          "delegate_type": "OnMontageBlendingOutStartedMCDelegate",
+          "is_bound": false
+        },
+        "OnMontageEnded": {
+          "delegate_type": "OnMontageEndedMCDelegate",
+          "is_bound": false
+        },
+        "OnMontageSectionChanged": {
+          "delegate_type": "OnMontageSectionChangedMCDelegate",
+          "is_bound": false
+        },
+        "OnMontageStarted": {
+          "delegate_type": "OnMontageStartedMCDelegate",
+          "is_bound": false
+        },
+        "PivotStartingAcceleration": "(X=0.000000,Y=0.000000,Z=0.000000)",
+        "PlayRateClampCycle": "(X=0.800000,Y=1.200000)",
+        "PlayRateClampStartsPivots": "(X=0.600000,Y=5.000000)",
+        "RaiseWeaponAfterFiringDuration": "0.5",
+        "RaiseWeaponAfterFiringWhenCrouched": "True",
+        "RelaxedAimOffset": "<animation-reference>",
+        "RootMotionMode": "<RootMotionMode.ROOT_MOTION_FROM_MONTAGES_ONLY: 3>",
+        "StrideWarpingBlendInDurationScaled": "0.20000000298023224",
+        "StrideWarpingBlendInStartOffset": "0.15000000596046448",
+        "StrideWarpingCycleAlpha": "0.0",
+        "StrideWarpingPivotAlpha": "0.0",
+        "StrideWarpingStartAlpha": "0.0",
+        "TimeAtPivotStop": "0.0",
+        "TimeFalling": "0.0",
+        "TimeUntilNextIdleBreak": "0.0",
+        "TurnInPlaceAnimTime": "0.0",
+        "TurnInPlaceRecoveryDirection": "0.0",
+        "TurnInPlaceRotationDirection": "0.0",
+        "TurnInPlace_Left": "<animation-reference>",
+        "TurnInPlace_Right": "<animation-reference>",
+        "Walk_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "WantsIdleBreak": "False",
+        "bPropagateNotifiesToLinkedInstances": "False",
+        "bReceiveNotifiesFromLinkedInstances": "False",
+        "bUseMainInstanceMontageEvaluationData": "False",
+        "root_motion_mode": "<RootMotionMode.ROOT_MOTION_FROM_MONTAGES_ONLY: 3>"
+      },
+      "unreadable_properties": [
+        "ActiveAnimNotifyEventReference",
+        "ActiveAnimNotifyState",
+        "CurrentSkeleton",
+        "NotifyQueue",
+        "PostCompileValidationClassName",
+        "SlotGroupInertializationRequestDataMap",
+        "bQueueMontageEvents",
+        "bUseMultiThreadedAnimationUpdate",
+        "bUsingCopyPoseFromMesh"
+      ],
+      "references": {
+        "ADS_Pivot_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Fwd_Pivot.MM_Rifle_Walk_Fwd_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Bwd_Pivot.MM_Rifle_Walk_Bwd_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Left_Pivot.MM_Rifle_Walk_Left_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Right_Pivot.MM_Rifle_Walk_Right_Pivot"
+        ],
+        "ADS_Start_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Fwd_Start.MM_Rifle_Walk_Fwd_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Bwd_Start.MM_Rifle_Walk_Bwd_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Left_Start.MM_Rifle_Walk_Left_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Right_Start.MM_Rifle_Walk_Right_Start"
+        ],
+        "ADS_Stop_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Fwd_Stop.MM_Rifle_Walk_Fwd_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Bwd_Stop.MM_Rifle_Walk_Bwd_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Left_Stop.MM_Rifle_Walk_Left_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Right_Stop.MM_Rifle_Walk_Right_Stop"
+        ],
+        "Aim_HipFirePose": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Hipfire_OverridePose.MM_Rifle_Hipfire_OverridePose"
+        ],
+        "Aim_HipFirePose_Crouch": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_OverridePose.MM_Rifle_Crouch_OverridePose"
+        ],
+        "Crouch_Idle": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Idle.MM_Rifle_Crouch_Idle"
+        ],
+        "Crouch_Idle_Entry": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Entry.MM_Rifle_Crouch_Entry"
+        ],
+        "Crouch_Idle_Exit": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Exit.MM_Rifle_Crouch_Exit"
+        ],
+        "Crouch_Pivot_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Fwd_Pivot.MM_Rifle_Crouch_Walk_Fwd_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Bwd_Pivot.MM_Rifle_Crouch_Walk_Bwd_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Left_Pivot.MM_Rifle_Crouch_Walk_Left_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Right_Pivot.MM_Rifle_Crouch_Walk_Right_Pivot"
+        ],
+        "Crouch_Start_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Fwd_Start.MM_Rifle_Crouch_Walk_Fwd_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Bwd_Start.MM_Rifle_Crouch_Walk_Bwd_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Left_Start.MM_Rifle_Crouch_Walk_Left_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Right_Start.MM_Rifle_Crouch_Walk_Right_Start"
+        ],
+        "Crouch_Stop_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Fwd_Stop.MM_Rifle_Crouch_Walk_Fwd_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Bwd_Stop.MM_Rifle_Crouch_Walk_Bwd_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Left_Stop.MM_Rifle_Crouch_Walk_Left_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Right_Stop.MM_Rifle_Crouch_Walk_Right_Stop"
+        ],
+        "Crouch_TurnInPlace_Left": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_TurnLeft_90.MM_Rifle_Crouch_TurnLeft_90"
+        ],
+        "Crouch_TurnInPlace_Right": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_TurnRight_90.MM_Rifle_Crouch_TurnRight_90"
+        ],
+        "Crouch_Walk_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Fwd.MM_Rifle_Crouch_Walk_Fwd",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Bwd.MM_Rifle_Crouch_Walk_Bwd",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Left.MM_Rifle_Crouch_Walk_Left",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Crouch_Walk_Right.MM_Rifle_Crouch_Walk_Right"
+        ],
+        "IdleAimOffset": [
+          "/Game/Characters/Heroes/Mannequin/Animations/AimOffsets/AO_MM_Rifle_Idle_Hipfire.AO_MM_Rifle_Idle_Hipfire"
+        ],
+        "Idle_ADS": [
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS.SF_Rifle_Idle_ADS"
+        ],
+        "Idle_Breaks": [
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget.SF_Rifle_IdleBreak_Fidget",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_IdleBreak_Scan.MM_Rifle_IdleBreak_Scan"
+        ],
+        "Idle_Hipfire": [
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire.SF_Rifle_Idle_Hipfire"
+        ],
+        "Jog_Cardinals": [
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd.SF_Rifle_Jog_Fwd",
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd.SF_Rifle_Jog_Bwd",
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left.SF_Rifle_Jog_Left",
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right.SF_Rifle_Jog_Right"
+        ],
+        "Jog_Pivot_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Fwd_Pivot.MM_Rifle_Jog_Fwd_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Bwd_Pivot.MM_Rifle_Jog_Bwd_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Left_Pivot.MM_Rifle_Jog_Left_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Right_Pivot.MM_Rifle_Jog_Right_Pivot"
+        ],
+        "Jog_Start_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Fwd_Start.MM_Rifle_Jog_Fwd_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Bwd_Start.MM_Rifle_Jog_Bwd_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Left_Start.MM_Rifle_Jog_Left_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Right_Start.MM_Rifle_Jog_Right_Start"
+        ],
+        "Jog_Stop_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Fwd_Stop.MM_Rifle_Jog_Fwd_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Bwd_Stop.MM_Rifle_Jog_Bwd_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Left_Stop.MM_Rifle_Jog_Left_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Right_Stop.MM_Rifle_Jog_Right_Stop"
+        ],
+        "Jump_Apex": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jump_Apex.MM_Rifle_Jump_Apex"
+        ],
+        "Jump_FallLand": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jump_Fall_Land.MM_Rifle_Jump_Fall_Land"
+        ],
+        "Jump_FallLoop": [
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop.SF_Rifle_Jump_Fall_Loop"
+        ],
+        "Jump_RecoveryAdditive": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jump_RecoveryAdditive.MM_Rifle_Jump_RecoveryAdditive"
+        ],
+        "Jump_Start": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jump_Start.MM_Rifle_Jump_Start"
+        ],
+        "Jump_StartLoop": [
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop.SF_Rifle_Jump_Start_Loop"
+        ],
+        "RelaxedAimOffset": [
+          "/Game/Characters/Heroes/Mannequin/Animations/AimOffsets/AO_MM_Unarmed_Idle_Ready.AO_MM_Unarmed_Idle_Ready"
+        ],
+        "TurnInPlace_Left": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_TurnLeft_90.MM_Rifle_TurnLeft_90"
+        ],
+        "TurnInPlace_Right": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_TurnRight_90.MM_Rifle_TurnRight_90"
+        ],
+        "Walk_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Fwd.MM_Rifle_Walk_Fwd",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Bwd.MM_Rifle_Walk_Bwd",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Left.MM_Rifle_Walk_Left",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Walk_Right.MM_Rifle_Walk_Right"
+        ]
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakLayers/ABP_Siris_Unarmed": {
+      "parent": "/Game/Characters/Heroes/Mannequin/Animations/LinkedLayers/ABP_ItemAnimLayersBase.ABP_ItemAnimLayersBase_C",
+      "local_animation_node_count": 0,
+      "exposed_graph_inventory": {
+        "ubergraph_pages": null,
+        "function_graphs": null,
+        "macro_graphs": null,
+        "delegate_signature_graphs": null
+      },
+      "configuration": {
+        "ADS_Pivot_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "ADS_Start_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "ADS_Stop_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "AimOffsetBlendWeight": "1.0",
+        "Aim_HipFirePose": "<animation-reference>",
+        "Aim_HipFirePose_Crouch": "<animation-reference>",
+        "Crouch_Idle": "<animation-reference>",
+        "Crouch_Idle_Entry": "<animation-reference>",
+        "Crouch_Idle_Exit": "<animation-reference>",
+        "Crouch_Pivot_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "Crouch_Start_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "Crouch_Stop_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "Crouch_TurnInPlace_Left": "<animation-reference>",
+        "Crouch_TurnInPlace_Right": "<animation-reference>",
+        "Crouch_Walk_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "CurrentIdleBreakIndex": "0",
+        "DisableHandIK": "True",
+        "EnableLeftHandPoseOverride": "False",
+        "GunKickAlpha": "0.0",
+        "GunKickDirectHandAlpha": "0.0",
+        "GunKickHandRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+        "GunKickHandTranslation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+        "GunKickLeftHandAlpha": "0.0",
+        "GunKickTargetAlpha": "0.0",
+        "GunKickTargetRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+        "GunKickTargetTranslation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+        "Hand FKWeight": "1.0",
+        "HandIK_Left_Alpha": "1.0",
+        "HandIK_Right_Alpha": "1.0",
+        "HipFireUpperBodyOverrideWeight": "0.0",
+        "IdleAimOffset": "<animation-reference>",
+        "IdleBreakDelayTime": "0.0",
+        "Idle_ADS": "<animation-reference>",
+        "Idle_Breaks": [
+          "<animation-reference>",
+          "<animation-reference>"
+        ],
+        "Idle_Hipfire": "<animation-reference>",
+        "Jog_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "Jog_Pivot_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "Jog_Start_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "Jog_Stop_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "JumpDistanceCurveName": "GroundDistance",
+        "Jump_Apex": "<animation-reference>",
+        "Jump_FallLand": "<animation-reference>",
+        "Jump_FallLoop": "<animation-reference>",
+        "Jump_RecoveryAdditive": "<animation-reference>",
+        "Jump_Start": "<animation-reference>",
+        "Jump_StartLoop": "<animation-reference>",
+        "LandRecoveryAlpha": "0.0",
+        "LeftHandPoseOverrideWeight": "0.0",
+        "LeftHandPose_Override": "None",
+        "LocomotionDistanceCurveName": "Distance",
+        "OnAllMontageInstancesEnded": {
+          "delegate_type": "OnAllMontageInstancesEndedMCDelegate",
+          "is_bound": false
+        },
+        "OnMontageBlendedIn": {
+          "delegate_type": "OnMontageBlendedInEndedMCDelegate",
+          "is_bound": false
+        },
+        "OnMontageBlendingOut": {
+          "delegate_type": "OnMontageBlendingOutStartedMCDelegate",
+          "is_bound": false
+        },
+        "OnMontageEnded": {
+          "delegate_type": "OnMontageEndedMCDelegate",
+          "is_bound": false
+        },
+        "OnMontageSectionChanged": {
+          "delegate_type": "OnMontageSectionChangedMCDelegate",
+          "is_bound": false
+        },
+        "OnMontageStarted": {
+          "delegate_type": "OnMontageStartedMCDelegate",
+          "is_bound": false
+        },
+        "PivotStartingAcceleration": "(X=0.000000,Y=0.000000,Z=0.000000)",
+        "PlayRateClampCycle": "(X=0.800000,Y=1.200000)",
+        "PlayRateClampStartsPivots": "(X=0.600000,Y=5.000000)",
+        "RaiseWeaponAfterFiringDuration": "0.5",
+        "RaiseWeaponAfterFiringWhenCrouched": "False",
+        "RelaxedAimOffset": "<animation-reference>",
+        "RootMotionMode": "<RootMotionMode.ROOT_MOTION_FROM_MONTAGES_ONLY: 3>",
+        "StrideWarpingBlendInDurationScaled": "0.20000000298023224",
+        "StrideWarpingBlendInStartOffset": "0.15000000596046448",
+        "StrideWarpingCycleAlpha": "0.0",
+        "StrideWarpingPivotAlpha": "0.0",
+        "StrideWarpingStartAlpha": "0.0",
+        "TimeAtPivotStop": "0.0",
+        "TimeFalling": "0.0",
+        "TimeUntilNextIdleBreak": "0.0",
+        "TurnInPlaceAnimTime": "0.0",
+        "TurnInPlaceRecoveryDirection": "0.0",
+        "TurnInPlaceRotationDirection": "0.0",
+        "TurnInPlace_Left": "<animation-reference>",
+        "TurnInPlace_Right": "<animation-reference>",
+        "Walk_Cardinals": "(Forward_12_1A70C7D74223ECC610B8E0B7CEA98DEB=\"/Script/Engine.AnimSequence'<animation-reference>'\",Backward_13_CF59C8D94DCBEFE2AF1A66ADEB6EE2AE=\"/Script/Engine.AnimSequence'<animation-reference>'\",Left_14_A3A742054C2C89979F0DD685FCC7ED04=\"/Script/Engine.AnimSequence'<animation-reference>'\",Right_15_77966216476637C79AA24E9C31ACA6C4=\"/Script/Engine.AnimSequence'<animation-reference>'\")",
+        "WantsIdleBreak": "False",
+        "bPropagateNotifiesToLinkedInstances": "False",
+        "bReceiveNotifiesFromLinkedInstances": "False",
+        "bUseMainInstanceMontageEvaluationData": "False",
+        "root_motion_mode": "<RootMotionMode.ROOT_MOTION_FROM_MONTAGES_ONLY: 3>"
+      },
+      "unreadable_properties": [
+        "ActiveAnimNotifyEventReference",
+        "ActiveAnimNotifyState",
+        "CurrentSkeleton",
+        "NotifyQueue",
+        "PostCompileValidationClassName",
+        "SlotGroupInertializationRequestDataMap",
+        "bQueueMontageEvents",
+        "bUseMultiThreadedAnimationUpdate",
+        "bUsingCopyPoseFromMesh"
+      ],
+      "references": {
+        "ADS_Pivot_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Fwd_Pivot.MM_Unarmed_Walk_Fwd_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Bwd_Pivot.MM_Unarmed_Walk_Bwd_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Left_Pivot.MM_Unarmed_Walk_Left_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Right_Pivot.MM_Unarmed_Walk_Right_Pivot"
+        ],
+        "ADS_Start_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Fwd_Start.MM_Unarmed_Walk_Fwd_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Bwd_Start.MM_Unarmed_Walk_Bwd_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Left_Start.MM_Unarmed_Walk_Left_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Right_Start.MM_Unarmed_Walk_Right_Start"
+        ],
+        "ADS_Stop_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Fwd_Stop.MM_Unarmed_Walk_Fwd_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Bwd_Stop.MM_Unarmed_Walk_Bwd_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Left_Stop.MM_Unarmed_Walk_Left_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Right_Stop.MM_Unarmed_Walk_Right_Stop"
+        ],
+        "Aim_HipFirePose": [
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready.SF_Unarmed_Idle_Ready"
+        ],
+        "Aim_HipFirePose_Crouch": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Pistol/MM_Pistol_Crouch_Idle.MM_Pistol_Crouch_Idle"
+        ],
+        "Crouch_Idle": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Idle.MM_Unarmed_Crouch_Idle"
+        ],
+        "Crouch_Idle_Entry": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Entry.MM_Unarmed_Crouch_Entry"
+        ],
+        "Crouch_Idle_Exit": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Exit.MM_Unarmed_Crouch_Exit"
+        ],
+        "Crouch_Pivot_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Fwd_Pivot.MM_Unarmed_Crouch_Walk_Fwd_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Bwd_Pivot.MM_Unarmed_Crouch_Walk_Bwd_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Left_Pivot.MM_Unarmed_Crouch_Walk_Left_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Right_Pivot.MM_Unarmed_Crouch_Walk_Right_Pivot"
+        ],
+        "Crouch_Start_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Fwd_Start.MM_Unarmed_Crouch_Walk_Fwd_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Bwd_Start.MM_Unarmed_Crouch_Walk_Bwd_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Left_Start.MM_Unarmed_Crouch_Walk_Left_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Right_Start.MM_Unarmed_Crouch_Walk_Right_Start"
+        ],
+        "Crouch_Stop_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Fwd_Stop.MM_Unarmed_Crouch_Walk_Fwd_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Bwd_Stop.MM_Unarmed_Crouch_Walk_Bwd_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Left_Stop.MM_Unarmed_Crouch_Walk_Left_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Right_Stop.MM_Unarmed_Crouch_Walk_Right_Stop"
+        ],
+        "Crouch_TurnInPlace_Left": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_TurnLeft_90.MM_Unarmed_Crouch_TurnLeft_90"
+        ],
+        "Crouch_TurnInPlace_Right": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_TurnRight_90.MM_Unarmed_Crouch_TurnRight_90"
+        ],
+        "Crouch_Walk_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Fwd.MM_Unarmed_Crouch_Walk_Fwd",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Bwd.MM_Unarmed_Crouch_Walk_Bwd",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Left.MM_Unarmed_Crouch_Walk_Left",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Crouch_Walk_Right.MM_Unarmed_Crouch_Walk_Right"
+        ],
+        "IdleAimOffset": [
+          "/Game/Characters/Heroes/Mannequin/Animations/AimOffsets/AO_MM_Unarmed_Idle_Ready.AO_MM_Unarmed_Idle_Ready"
+        ],
+        "Idle_ADS": [
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready.SF_Unarmed_Idle_Ready"
+        ],
+        "Idle_Breaks": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_IdleBreak_Scan.MM_Unarmed_IdleBreak_Scan",
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget.SF_Unarmed_IdleBreak_Fidget"
+        ],
+        "Idle_Hipfire": [
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready.SF_Unarmed_Idle_Ready"
+        ],
+        "Jog_Cardinals": [
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd.SF_Unarmed_Jog_Fwd",
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd.SF_Unarmed_Jog_Bwd",
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left.SF_Unarmed_Jog_Left",
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right.SF_Unarmed_Jog_Right"
+        ],
+        "Jog_Pivot_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Fwd_Pivot.MM_Unarmed_Jog_Fwd_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Bwd_Pivot.MM_Unarmed_Jog_Bwd_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Left_Pivot.MM_Unarmed_Jog_Left_Pivot",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Pivot_Right.MM_Unarmed_Jog_Pivot_Right"
+        ],
+        "Jog_Start_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Fwd_Start.MM_Unarmed_Jog_Fwd_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Bwd_Start.MM_Unarmed_Jog_Bwd_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Left_Start.MM_Unarmed_Jog_Left_Start",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Right_Start.MM_Unarmed_Jog_Right_Start"
+        ],
+        "Jog_Stop_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Fwd_Stop.MM_Unarmed_Jog_Fwd_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Bwd_Stop.MM_Unarmed_Jog_Bwd_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Left_Stop.MM_Unarmed_Jog_Left_Stop",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Right_Stop.MM_Unarmed_Jog_Right_Stop"
+        ],
+        "Jump_Apex": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jump_Apex.MM_Unarmed_Jump_Apex"
+        ],
+        "Jump_FallLand": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jump_Fall_Land.MM_Unarmed_Jump_Fall_Land"
+        ],
+        "Jump_FallLoop": [
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop.SF_Unarmed_Jump_Fall_Loop"
+        ],
+        "Jump_RecoveryAdditive": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jump_RecoveryAdditive.MM_Unarmed_Jump_RecoveryAdditive"
+        ],
+        "Jump_Start": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jump_Start.MM_Unarmed_Jump_Start"
+        ],
+        "Jump_StartLoop": [
+          "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop.SF_Unarmed_Jump_Start_Loop"
+        ],
+        "RelaxedAimOffset": [
+          "/Game/Characters/Heroes/Mannequin/Animations/AimOffsets/AO_MM_Unarmed_Idle_Ready.AO_MM_Unarmed_Idle_Ready"
+        ],
+        "TurnInPlace_Left": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_TurnLeft_90.MM_Unarmed_TurnLeft_90"
+        ],
+        "TurnInPlace_Right": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_TurnRight_90.MM_Unarmed_TurnRight_90"
+        ],
+        "Walk_Cardinals": [
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Fwd.MM_Unarmed_Walk_Fwd",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Bwd.MM_Unarmed_Walk_Bwd",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Left.MM_Unarmed_Walk_Left",
+          "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Walk_Right.MM_Unarmed_Walk_Right"
+        ]
+      }
+    }
+  },
+  "stage": "complete",
+  "scope": "Only two existing Siris concrete layer CDO animation references; Lyra architecture unchanged.",
+  "prerequisite_sha256": {
+    "quality-candidate-preparation-v3.json": "e8a3ffd773e9bae8b4bef2117271d32538cca169a6fc5c6755819428452e52a2",
+    "candidate-verification-v3.json": "24a9be5c487058e2b1694502f0645491bc629bee76b4e52c648b1ea91875438b",
+    "extended-v3.json": "29f6a80febf2e42f2e5066af69029d3849f3bcc5d465bdce749088f611e91ac2",
+    "StopSweep/v3-processes.json": "4c102cc23f2bf42c5dc4204fc3490785af3ff5bc84ae01a38f2e9d10d92b0212",
+    "StopSweep/comparison-v3-stock-v2.json": "36f527a6e43d22daa506d438b223584c2ad76408409cb0024c5bc064dc82da80",
+    "prepare-v3-process.json": "2353d1b8682b5231052ec0309f08baa3b04acd9be41068d16774c85e17a723c4",
+    "verify-v3-process.json": "66ca5cc68e9ff3cd13e83cec4533bd429f91d239689635cb6616ce4500725f73",
+    "extended-v3-process.json": "9a60562917b8a10e1b912cc2fb9ecd2e2ad355a874ad4c01b6a7e21d2b06220f"
+  },
+  "protected_assets_before": {
+    "/Game/Characters/Siris_Youyou/Blueprints/B_Siris_CharacterPart": "1b093477c34b8231292b3bc4244f321b682e1ac3d25d253fbc9ef1674cbd803e",
+    "/ShooterCore/Weapons/Rifle/B_WeaponInstance_ak47": "9d8ad8c7f0edd78d8280c9501e8ce14ca02d8a4d165c94090c36146fc1b04266",
+    "/ShooterCore/Weapons/Rifle/B_WeaponInstance_Rifle": "168e6e84bc886234337be4ddea03b364e9bcb3c39cb105655ecc68c210598260",
+    "/Game/Characters/Heroes/Mannequin/Animations/ABP_Mannequin_Base": "564b1a724a3527c3f2d0fa8b240ece1f6b509555d3708a8c3d6a78821c210233",
+    "/Game/Characters/Heroes/Mannequin/Animations/LinkedLayers/ABP_ItemAnimLayersBase": "0c64007d2fb41148cdfc625eb41c300048e296034ecb635afadf3ed1fcdcb916"
+  },
+  "protected_assets_unchanged": {
+    "/Game/Characters/Siris_Youyou/Blueprints/B_Siris_CharacterPart": "1b093477c34b8231292b3bc4244f321b682e1ac3d25d253fbc9ef1674cbd803e",
+    "/ShooterCore/Weapons/Rifle/B_WeaponInstance_ak47": "9d8ad8c7f0edd78d8280c9501e8ce14ca02d8a4d165c94090c36146fc1b04266",
+    "/ShooterCore/Weapons/Rifle/B_WeaponInstance_Rifle": "168e6e84bc886234337be4ddea03b364e9bcb3c39cb105655ecc68c210598260",
+    "/Game/Characters/Heroes/Mannequin/Animations/ABP_Mannequin_Base": "564b1a724a3527c3f2d0fa8b240ece1f6b509555d3708a8c3d6a78821c210233",
+    "/Game/Characters/Heroes/Mannequin/Animations/LinkedLayers/ABP_ItemAnimLayersBase": "0c64007d2fb41148cdfc625eb41c300048e296034ecb635afadf3ed1fcdcb916"
+  }
+}

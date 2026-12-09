@@ -1,0 +1,467 @@
+{
+  "game_version": "3.6.0.215",
+  "publish_id": "6a56e9da7014a79c03c0b119",
+  "localized_display_name_rows": {
+    "girl133": {
+      "source": "Saved\\SirisYouyouAnimation\\IdentityAudit\\ConfigRaw\\Game\\Content\\Settings\\all_language\\ui\\card.txt",
+      "line": 173,
+      "columns": [
+        "girl133",
+        "瑟瑞斯",
+        "瑟瑞斯",
+        "シーリス",
+        "세리스",
+        "Siris"
+      ]
+    },
+    "girl133_title": {
+      "source": "Saved\\SirisYouyouAnimation\\IdentityAudit\\ConfigRaw\\Game\\Content\\Settings\\all_language\\ui\\card.txt",
+      "line": 175,
+      "columns": [
+        "girl133_title",
+        "悠游",
+        "優游",
+        "天遊",
+        "프리핀",
+        "Freefin"
+      ]
+    },
+    "girl133_suits": {
+      "source": "Saved\\SirisYouyouAnimation\\IdentityAudit\\ConfigRaw\\Game\\Content\\Settings\\all_language\\ui\\card.txt",
+      "line": 177,
+      "columns": [
+        "girl133_suits",
+        "瑟瑞斯-悠游",
+        "瑟瑞斯-優游",
+        "シーリス-天遊",
+        "세리스-프리핀",
+        "Siris - Freefin"
+      ]
+    },
+    "skin13301": {
+      "source": "Saved\\SirisYouyouAnimation\\IdentityAudit\\ConfigRaw\\Game\\Content\\Settings\\all_language\\ui\\cardskin.txt",
+      "line": 351,
+      "columns": [
+        "skin13301",
+        "瑟瑞斯-悠游",
+        "瑟瑞斯-優游",
+        "シーリス-天遊",
+        "세리스-프리핀",
+        "Siris - Freefin"
+      ]
+    },
+    "skin13302": {
+      "source": "Saved\\SirisYouyouAnimation\\IdentityAudit\\ConfigRaw\\Game\\Content\\Settings\\all_language\\ui\\cardskin.txt",
+      "line": 354,
+      "columns": [
+        "skin13302",
+        "碧波浮游",
+        "碧波浮游",
+        "波に揺られて",
+        "청아한 표류",
+        "Azure Drift"
+      ]
+    },
+    "skin13303": {
+      "source": "Saved\\SirisYouyouAnimation\\IdentityAudit\\ConfigRaw\\Game\\Content\\Settings\\all_language\\ui\\cardskin.txt",
+      "line": 357,
+      "columns": [
+        "skin13303",
+        "霄倾君怀",
+        "霄傾君懷",
+        "蒼天の誓衣",
+        "실크의 포옹",
+        "Silkfin Embrace"
+      ]
+    }
+  },
+  "item_card_row": {
+    "Genre": "1",
+    "Detail": "13",
+    "Particular": "3",
+    "Level": "1",
+    "Close": "",
+    "StartTime": "",
+    "IsShow": "1",
+    "LuaType": "girl_card",
+    "I18n": "card.girl133",
+    "Color": "5",
+    "InitBreak": "1",
+    "Icon": "1210048",
+    "UseMode": "",
+    "CanStack": "",
+    "CanEnhance": "1",
+    "BreakMatID": "1047",
+    "LevelLimitID": "1001",
+    "BreakLimitID": "",
+    "SameConvert": "{{5,4,13,3,60},{5,13,1,4,25}}",
+    "Param1": "",
+    "Param2": "",
+    "Param3": "",
+    "ATime": "",
+    "GrowupID": "1047",
+    "AppearID": "1213",
+    "DefaultWeaponGPDL": "{2,4,255,1}",
+    "profile": "{{9,1,13,3,1}}",
+    "LimitWeapon": "4",
+    "SpineID": "10047",
+    "Pieces": "{{5,4,13,3,60}}",
+    "Attribute": "{2}",
+    "Positioning": "{4,8}",
+    "GMnum": "1",
+    "gachaid": "181",
+    "limitTime": ""
+  },
+  "default_card_skin_row": {
+    "Genre": "7",
+    "Detail": "13",
+    "Particular": "3",
+    "Level": "1",
+    "Close": "",
+    "LuaType": "card_skin",
+    "I18n": "cardskin.skin13301",
+    "Color": "5",
+    "Tag": "1",
+    "Icon": "1713031",
+    "UseMode": "",
+    "GetType": "1",
+    "GetWay": "",
+    "Param1": "",
+    "Param2": "",
+    "Param3": "",
+    "ATime": "",
+    "AppearID": "721301",
+    "SkinPartsID": "",
+    "SameConvert": "",
+    "IsShow": "",
+    "profile": "",
+    "GMnum": "1",
+    "ManifestationId": "",
+    "WeaponSkinID": "",
+    "Sort": ""
+  },
+  "character_template_1213": {
+    "ID": 1213,
+    "ResNameDec": "girl013b",
+    "Character_WwiseGroupName": "youyou",
+    "WeaponType": "EWeaponType::Pistal",
+    "GirlType": "girl013b",
+    "CharacterClass": {
+      "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b/BP_Girl013b.BP_Girl013b_C",
+      "SubPathString": ""
+    },
+    "Skeletal": {
+      "AssetPathName": "/Game/Characters/Girl/girl013b/girl013b_body01_skm.girl013b_body01_skm",
+      "SubPathString": ""
+    },
+    "MontagePath": {
+      "AssetPathName": "None",
+      "SubPathString": ""
+    }
+  },
+  "character_skin_rows": {
+    "瑟瑞斯-悠游-DLC32": {
+      "ID": 721301,
+      "CharacterID": 1213,
+      "CharacterAnimSuffix": "",
+      "CharacterSkinMesh_Body": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b/girl013b_h_body01_skm.girl013b_h_body01_skm",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Body_AllAges": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b/girl013b_h_body01_skm_a.girl013b_h_body01_skm_a",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Body_Gameplay": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b/girl013b_body01_skm.girl013b_body01_skm",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Body_Gameplay_AllAges": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b/girl013b_body01_skm_a.girl013b_body01_skm_a",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Body_Manifestation": {
+        "AssetPathName": "None",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Body_Manifestation_AllAges": {
+        "AssetPathName": "None",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Body_Preview": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b/ABP_Girl013b_Preview_Phy.ABP_Girl013b_Preview_Phy_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinLinkAnimInstanceClass_Body_Preview": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b/ABP_Girl013b_Preview.ABP_Girl013b_Preview_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Body_Gameplay": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b/ABP_Girl013b_Phy.ABP_Girl013b_Phy_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Body_Manifestation": {
+        "AssetPathName": "None",
+        "SubPathString": ""
+      },
+      "CharacterSkinLinkAnimInstanceClass_Body_Manifestation": {
+        "AssetPathName": "None",
+        "SubPathString": ""
+      },
+      "CharacterSkinMeshMaterialSlotMap_Body": [],
+      "CharacterSkinMesh_Head": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b/girl013b_face01_skm.girl013b_face01_skm",
+        "SubPathString": ""
+      },
+      "bOverridePhys": true,
+      "bOverridePhysicsAnimType": false,
+      "ControlGroupDataAsset": {
+        "ObjectName": "GamePhysicsControlGroupDataAsset'DA_PhyGroupData'",
+        "ObjectPath": "Game/Content/Blueprints/Character/Hero/Common/Phy/DA_PhyGroupData.0"
+      },
+      "PhysicsControlDataAsset": {
+        "ObjectName": "GamePhysicsControlDataAsset'DA_PhyControlData_Girl013b_Preview'",
+        "ObjectPath": "Game/Content/Blueprints/Character/Hero/girl013b/DA_PhyControlData_Girl013b_Preview.0"
+      },
+      "PhysicsAnimType": "EPhysicsAnimType::PhysicsControl",
+      "bIsOrigin": true,
+      "OriginalCharacterSkinMesh_Head": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b/girl013b_face01_skm.girl013b_face01_skm",
+        "SubPathString": ""
+      },
+      "OriginalCharacterSkinAnimInstanceClass_Head_Preview": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b/Head/ABP_Girl013b_Head_Preview.ABP_Girl013b_Head_Preview_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Head_Gameplay": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b/girl013b_face02_skm.girl013b_face02_skm",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Head_Preview": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b/Head/ABP_Girl013b_Head_Preview.ABP_Girl013b_Head_Preview_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Head_Gameplay": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b/Head/ABP_Girl013b_Head.ABP_Girl013b_Head_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Head_Manifestation": {
+        "AssetPathName": "None",
+        "SubPathString": ""
+      },
+      "CharacterSkinMeshMaterialOverrideContainer_Head": [],
+      "bAutoLoadFinishSequencerMesh": true,
+      "GamePhysicsControlClass": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b/BP_Girl013b_PhysicsControl.BP_Girl013b_PhysicsControl_C",
+        "SubPathString": ""
+      },
+      "FootPrintId": 1,
+      "ExtraMeshOffsetZ": 0.0,
+      "ExtraMeshOffsetZ_Preview": 0.0,
+      "BattleMinLOD": 0,
+      "bMultipleForms": false
+    },
+    "瑟瑞斯-悠游-碧波浮游-DLC32": {
+      "ID": 721302,
+      "CharacterID": 1213,
+      "CharacterAnimSuffix": "_02",
+      "CharacterSkinMesh_Body": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b_02/girl013b_02_h_body01_skm.girl013b_02_h_body01_skm",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Body_AllAges": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b_02/girl013b_02_h_body01_skm_a.girl013b_02_h_body01_skm_a",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Body_Gameplay": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b_02/girl013b_02_body01_skm.girl013b_02_body01_skm",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Body_Gameplay_AllAges": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b_02/girl013b_02_body01_skm_a.girl013b_02_body01_skm_a",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Body_Manifestation": {
+        "AssetPathName": "None",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Body_Manifestation_AllAges": {
+        "AssetPathName": "None",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Body_Preview": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b_02/ABP_Girl013b_02_Preview_Phy.ABP_Girl013b_02_Preview_Phy_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinLinkAnimInstanceClass_Body_Preview": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b_02/ABP_Girl013b_02_Preview.ABP_Girl013b_02_Preview_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Body_Gameplay": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b_02/ABP_Girl013b_02_Phy.ABP_Girl013b_02_Phy_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Body_Manifestation": {
+        "AssetPathName": "None",
+        "SubPathString": ""
+      },
+      "CharacterSkinLinkAnimInstanceClass_Body_Manifestation": {
+        "AssetPathName": "None",
+        "SubPathString": ""
+      },
+      "CharacterSkinMeshMaterialSlotMap_Body": [],
+      "CharacterSkinMesh_Head": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b_02/girl013b_02_face01_skm.girl013b_02_face01_skm",
+        "SubPathString": ""
+      },
+      "bOverridePhys": true,
+      "bOverridePhysicsAnimType": false,
+      "ControlGroupDataAsset": {
+        "ObjectName": "GamePhysicsControlGroupDataAsset'DA_PhyGroupData'",
+        "ObjectPath": "Game/Content/Blueprints/Character/Hero/Common/Phy/DA_PhyGroupData.0"
+      },
+      "PhysicsControlDataAsset": {
+        "ObjectName": "GamePhysicsControlDataAsset'DA_PhyControlData_Girl013b_02_Preview'",
+        "ObjectPath": "Game/Content/Blueprints/Character/Hero/girl013b_02/DA_PhyControlData_Girl013b_02_Preview.0"
+      },
+      "PhysicsAnimType": "EPhysicsAnimType::PhysicsControl",
+      "bIsOrigin": true,
+      "OriginalCharacterSkinMesh_Head": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b/girl013b_face01_skm.girl013b_face01_skm",
+        "SubPathString": ""
+      },
+      "OriginalCharacterSkinAnimInstanceClass_Head_Preview": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b/Head/ABP_Girl013b_Head_Preview.ABP_Girl013b_Head_Preview_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Head_Gameplay": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b_02/girl013b_02_face02_skm.girl013b_02_face02_skm",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Head_Preview": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b_02/Head/ABP_Girl013b_02_Head_Preview.ABP_Girl013b_02_Head_Preview_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Head_Gameplay": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b_02/Head/ABP_Girl013b_02_Head.ABP_Girl013b_02_Head_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Head_Manifestation": {
+        "AssetPathName": "None",
+        "SubPathString": ""
+      },
+      "CharacterSkinMeshMaterialOverrideContainer_Head": [],
+      "bAutoLoadFinishSequencerMesh": true,
+      "GamePhysicsControlClass": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b_02/BP_Girl013b_02_PhysicsControl.BP_Girl013b_02_PhysicsControl_C",
+        "SubPathString": ""
+      },
+      "FootPrintId": 1,
+      "ExtraMeshOffsetZ": 0.0,
+      "ExtraMeshOffsetZ_Preview": 0.0,
+      "BattleMinLOD": 0,
+      "bMultipleForms": false
+    },
+    "瑟瑞斯-悠游-霄倾君怀-DLC35": {
+      "ID": 721303,
+      "CharacterID": 1213,
+      "CharacterAnimSuffix": "_03",
+      "CharacterSkinMesh_Body": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b_03/girl013b_03_h_body01_skm.girl013b_03_h_body01_skm",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Body_AllAges": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b_03/girl013b_03_h_body01_skm_a.girl013b_03_h_body01_skm_a",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Body_Gameplay": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b_03/girl013b_03_body01_skm.girl013b_03_body01_skm",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Body_Gameplay_AllAges": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b_03/girl013b_03_body01_skm_a.girl013b_03_body01_skm_a",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Body_Manifestation": {
+        "AssetPathName": "None",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Body_Manifestation_AllAges": {
+        "AssetPathName": "None",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Body_Preview": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b_03/ABP_Girl013b_03_Preview_Phy.ABP_Girl013b_03_Preview_Phy_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinLinkAnimInstanceClass_Body_Preview": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b_03/ABP_Girl013b_03_Preview.ABP_Girl013b_03_Preview_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Body_Gameplay": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b_03/ABP_Girl013b_03_Phy.ABP_Girl013b_03_Phy_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Body_Manifestation": {
+        "AssetPathName": "None",
+        "SubPathString": ""
+      },
+      "CharacterSkinLinkAnimInstanceClass_Body_Manifestation": {
+        "AssetPathName": "None",
+        "SubPathString": ""
+      },
+      "CharacterSkinMeshMaterialSlotMap_Body": [],
+      "CharacterSkinMesh_Head": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b_03/girl013b_03_face01_skm.girl013b_03_face01_skm",
+        "SubPathString": ""
+      },
+      "bOverridePhys": true,
+      "bOverridePhysicsAnimType": false,
+      "ControlGroupDataAsset": {
+        "ObjectName": "GamePhysicsControlGroupDataAsset'DA_PhyGroupData'",
+        "ObjectPath": "Game/Content/Blueprints/Character/Hero/Common/Phy/DA_PhyGroupData.0"
+      },
+      "PhysicsControlDataAsset": {
+        "ObjectName": "GamePhysicsControlDataAsset'DA_PhyControlData_Girl013b_03_Preview'",
+        "ObjectPath": "Game/Content/Blueprints/Character/Hero/girl013b_03/DA_PhyControlData_Girl013b_03_Preview.0"
+      },
+      "PhysicsAnimType": "EPhysicsAnimType::PhysicsControl",
+      "bIsOrigin": true,
+      "OriginalCharacterSkinMesh_Head": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b/girl013b_face01_skm.girl013b_face01_skm",
+        "SubPathString": ""
+      },
+      "OriginalCharacterSkinAnimInstanceClass_Head_Preview": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b/Head/ABP_Girl013b_Head_Preview.ABP_Girl013b_Head_Preview_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinMesh_Head_Gameplay": {
+        "AssetPathName": "/Game/Characters/Girl/girl013b_03/girl013b_03_face02_skm.girl013b_03_face02_skm",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Head_Preview": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b_03/Head/ABP_Girl013b_03_Head_Preview.ABP_Girl013b_03_Head_Preview_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Head_Gameplay": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b_03/Head/ABP_Girl013b_03_Head.ABP_Girl013b_03_Head_C",
+        "SubPathString": ""
+      },
+      "CharacterSkinAnimInstanceClass_Head_Manifestation": {
+        "AssetPathName": "None",
+        "SubPathString": ""
+      },
+      "CharacterSkinMeshMaterialOverrideContainer_Head": [],
+      "bAutoLoadFinishSequencerMesh": true,
+      "GamePhysicsControlClass": {
+        "AssetPathName": "/Game/Blueprints/Character/Hero/girl013b_03/BP_Girl013b_03_PhysicsControl.BP_Girl013b_03_PhysicsControl_C",
+        "SubPathString": ""
+      },
+      "FootPrintId": 1,
+      "ExtraMeshOffsetZ": 0.0,
+      "ExtraMeshOffsetZ_Preview": 0.0,
+      "BattleMinLOD": 0,
+      "bMultipleForms": false
+    }
+  }
+}

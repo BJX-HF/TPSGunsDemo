@@ -1,0 +1,58 @@
+[
+  {
+    "Type": "AnimSequence",
+    "Name": "girl013b_prop01_a_stand01",
+    "Flags": "RF_Public | RF_Standalone | RF_WasLoaded | RF_LoadCompleted",
+    "Class": "UScriptClass'AnimSequence'",
+    "Package": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_a_stand01",
+    "Properties": {
+      "NumFrames": 61,
+      "TrackToSkeletonMapTable": [
+        {
+          "BoneTreeIndex": 0
+        },
+        {
+          "BoneTreeIndex": 1
+        },
+        {
+          "BoneTreeIndex": 2
+        },
+        {
+          "BoneTreeIndex": 3
+        },
+        {
+          "BoneTreeIndex": 4
+        }
+      ],
+      "BoneCompressionSettings": {
+        "ObjectName": "AnimBoneCompressionSettings'DefaultAnimBoneCompressionSettings'",
+        "ObjectPath": "Engine/Content/Animation/DefaultAnimBoneCompressionSettings.0"
+      },
+      "CurveCompressionSettings": {
+        "ObjectName": "AnimCurveCompressionSettings'DefaultAnimCurveCompressionSettings'",
+        "ObjectPath": "Engine/Content/Animation/DefaultAnimCurveCompressionSettings.1"
+      },
+      "SequenceLength": 2.0,
+      "Skeleton": {
+        "ObjectName": "Skeleton'girl013b_prop01_skm_Skeleton'",
+        "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/girl013b_prop01_skm_Skeleton.2"
+      }
+    },
+    "SkeletonGuid": "FBE2DA17-4D2F1FAA-A3E04B82-C81EF2D0",
+    "CompressedTrackToSkeletonMapTable": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "CompressedDataStructure": {
+      "CompressedNumberOfFrames": 61,
+      "KeyEncodingFormat": "AKF_PerTrackCompression",
+      "TranslationCompressionFormat": "ACF_Identity",
+      "RotationCompressionFormat": "ACF_Identity",
+      "ScaleCompressionFormat": "ACF_Identity"
+    },
+    "CompressedRawDataSize": 380
+  }
+]

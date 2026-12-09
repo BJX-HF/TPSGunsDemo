@@ -1,0 +1,159 @@
+{
+  "version": 3,
+  "config": {
+    "version": 3,
+    "purpose": "Bounded direction-transition experiment; preserve V2 geometry and all Z motion.",
+    "style": "Rifle",
+    "source_suffixes": [
+      "shoot_run_b_Manny",
+      "shoot_run_l_Manny"
+    ],
+    "side": "r",
+    "planar_correction_strength": 0.5,
+    "default_strength": 1.0
+  },
+  "visual_inspection_performed": false,
+  "assets_modified": false,
+  "limitations": [
+    "Reachability uses measured Basis pelvis and same-skeleton local leg offsets, not newly compressed V3 poses.",
+    "V3 right-foot solver preserves V2 geometry/guards but retains tiny rotations; actual V3 baked geometry and graph traces require separate UE verification."
+  ],
+  "clips": [
+    {
+      "suffix": "b",
+      "checks": [
+        {
+          "style": "Rifle",
+          "side": "l",
+          "strength": 1.0,
+          "sample_count": 40,
+          "maximum_correction_cm": 2.918925794926418,
+          "maximum_height_change_cm": 0.0,
+          "maximum_strength_contract_error_cm": 0.0,
+          "minimum_extension_margin_cm": 1.1229096236367013,
+          "minimum_fold_margin_cm": 62.626679364800644,
+          "all_targets_reachable": true
+        },
+        {
+          "style": "Rifle",
+          "side": "r",
+          "strength": 0.5,
+          "sample_count": 40,
+          "maximum_correction_cm": 2.0191862087926538,
+          "maximum_height_change_cm": 0.0,
+          "maximum_strength_contract_error_cm": 0.0,
+          "minimum_extension_margin_cm": 1.003724816806269,
+          "minimum_fold_margin_cm": 63.236293789237635,
+          "all_targets_reachable": true
+        },
+        {
+          "style": "Unarmed",
+          "side": "l",
+          "strength": 1.0,
+          "sample_count": 40,
+          "maximum_correction_cm": 2.918925794926418,
+          "maximum_height_change_cm": 0.0,
+          "maximum_strength_contract_error_cm": 0.0,
+          "minimum_extension_margin_cm": 1.1229096236367013,
+          "minimum_fold_margin_cm": 62.626679364800644,
+          "all_targets_reachable": true
+        },
+        {
+          "style": "Unarmed",
+          "side": "r",
+          "strength": 1.0,
+          "sample_count": 40,
+          "maximum_correction_cm": 4.038372417585311,
+          "maximum_height_change_cm": 0.0,
+          "maximum_strength_contract_error_cm": 0.0,
+          "minimum_extension_margin_cm": 1.003724816806269,
+          "minimum_fold_margin_cm": 63.236293789237635,
+          "all_targets_reachable": true
+        }
+      ]
+    },
+    {
+      "suffix": "l",
+      "checks": [
+        {
+          "style": "Rifle",
+          "side": "l",
+          "strength": 1.0,
+          "sample_count": 40,
+          "maximum_correction_cm": 2.879252838990715,
+          "maximum_height_change_cm": 0.0,
+          "maximum_strength_contract_error_cm": 0.0,
+          "minimum_extension_margin_cm": 0.9009303422353554,
+          "minimum_fold_margin_cm": 60.720953552384636,
+          "all_targets_reachable": true
+        },
+        {
+          "style": "Rifle",
+          "side": "r",
+          "strength": 0.5,
+          "sample_count": 40,
+          "maximum_correction_cm": 2.5490322605869093,
+          "maximum_height_change_cm": 0.0,
+          "maximum_strength_contract_error_cm": 0.0,
+          "minimum_extension_margin_cm": 1.5423800622077266,
+          "minimum_fold_margin_cm": 64.74813481382974,
+          "all_targets_reachable": true
+        },
+        {
+          "style": "Unarmed",
+          "side": "l",
+          "strength": 1.0,
+          "sample_count": 40,
+          "maximum_correction_cm": 2.879252838990715,
+          "maximum_height_change_cm": 0.0,
+          "maximum_strength_contract_error_cm": 0.0,
+          "minimum_extension_margin_cm": 0.9009303422353554,
+          "minimum_fold_margin_cm": 60.720953552384636,
+          "all_targets_reachable": true
+        },
+        {
+          "style": "Unarmed",
+          "side": "r",
+          "strength": 1.0,
+          "sample_count": 40,
+          "maximum_correction_cm": 5.098064521173819,
+          "maximum_height_change_cm": 0.0,
+          "maximum_strength_contract_error_cm": 0.0,
+          "minimum_extension_margin_cm": 1.0960924836762302,
+          "minimum_fold_margin_cm": 64.74813481382974,
+          "all_targets_reachable": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "input_sha256": {
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\AnimationTools\\support_strength_v3.json": "5bf7e65523f24e2fae976e1e78b6645315a014b877f91ab1e99794d317ab7d11",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\AnimationTools\\calibrate_support_trajectories.py": "719fffdb004b275602f782cc5000890ec5ffada6e1f0491b65c25de7fe837aa7",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\support-trajectory-calibration.json": "76f244b7f206165820a18f0f1f677c4445ebc380060c920183bec9fe8ea785de",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\SB_girl013b_wp04a_shoot_run_b.json": "a2e74c42ec93df74b504802e47c6e72a3791b835463b4fa898fcd78cc4de421c",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\SF_Rifle_Jog_Bwd.json": "3de855542a10a85f3f1d3aaa9625d202b827977167e84e967db6e9c7017777f3",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\SB_girl013b_wp04a_shoot_run_l.json": "bdc5eb83770d469cd28971ca7eddc3d60fdc0c2ae182948c314440e2a4424881",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\SF_Rifle_Jog_Left.json": "4546b556052e318507338a61ada9ca4a7f61f6f58ec47817fb9093a13a1521bd",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Rifle_Jog_Bwd.json": "4c14aeb5ee112ffd97898e6c8506f328fee385412e0d1911e338304457b927ff",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Rifle_Jog_Left.json": "8cd0167f648bcd7eab63dc44affdb4db4690541b4d4738090b19acf1c74c4b0a"
+  },
+  "small_rotation_regression": {
+    "checked": 441,
+    "old_residual_failures": 158,
+    "maximum_new_residual_cm": 2.31335954426011e-13,
+    "root_pelvis_unchanged": true,
+    "first_reproducer": {
+      "sample_file": "MM_Rifle_Jog_Bwd.json",
+      "frame_index": 0,
+      "time_seconds": 0.0,
+      "target_delta_cm": [
+        0.001,
+        -0.0005,
+        0
+      ],
+      "old_residual_cm": 0.0011180339887512613
+    }
+  },
+  "analysis_completed": true
+}

@@ -1,0 +1,172 @@
+{
+  "success": true,
+  "clips": [
+    {
+      "name": "girl013b_wp04a_001_aim_shoot_add",
+      "status": "reference_reconstructed",
+      "raw_metadata_matches_source": true,
+      "every_key_maximum_errors_against_archived_base": {
+        "position_cm": 0.0006457090377846082,
+        "rotation_degrees": 0.05867374944851481,
+        "scale": 0
+      },
+      "success": true
+    },
+    {
+      "name": "girl013b_wp04a_001_shoot_add",
+      "status": "reference_reconstructed",
+      "raw_metadata_matches_source": true,
+      "every_key_maximum_errors_against_archived_base": {
+        "position_cm": 0.0012228435398550265,
+        "rotation_degrees": 0.03775873634787222,
+        "scale": 0
+      },
+      "success": true
+    },
+    {
+      "name": "girl013b_wp04a_002_aim_shoot_add",
+      "status": "reference_reconstructed",
+      "raw_metadata_matches_source": true,
+      "every_key_maximum_errors_against_archived_base": {
+        "position_cm": 0.000643861293933799,
+        "rotation_degrees": 0.058674052331061065,
+        "scale": 0
+      },
+      "success": true
+    },
+    {
+      "name": "girl013b_wp04a_002_shoot_add",
+      "status": "reference_reconstructed",
+      "raw_metadata_matches_source": true,
+      "every_key_maximum_errors_against_archived_base": {
+        "position_cm": 0.001222828733768913,
+        "rotation_degrees": 0.03776333079417463,
+        "scale": 0
+      },
+      "success": true
+    },
+    {
+      "name": "girl013b_wp04a_base_run_pose_add",
+      "status": "raw_delta_only",
+      "raw_metadata_matches_source": true,
+      "reason": "Self-referenced base does not establish an absolute reference pose"
+    },
+    {
+      "name": "girl013b_wp04a_base_run_pose_b_add",
+      "status": "raw_delta_only",
+      "raw_metadata_matches_source": true,
+      "reason": "Reference sequence is itself additive; recursive base semantics are not established"
+    },
+    {
+      "name": "girl013b_wp04a_base_run_pose_f_add",
+      "status": "raw_delta_only",
+      "raw_metadata_matches_source": true,
+      "reason": "Reference sequence is itself additive; recursive base semantics are not established"
+    },
+    {
+      "name": "girl013b_wp04a_base_run_pose_l_add",
+      "status": "raw_delta_only",
+      "raw_metadata_matches_source": true,
+      "reason": "Reference sequence is itself additive; recursive base semantics are not established"
+    },
+    {
+      "name": "girl013b_wp04a_base_run_pose_r_add",
+      "status": "raw_delta_only",
+      "raw_metadata_matches_source": true,
+      "reason": "Reference sequence is itself additive; recursive base semantics are not established"
+    },
+    {
+      "name": "girl013b_wp04a_hit_add",
+      "status": "raw_delta_only",
+      "raw_metadata_matches_source": true,
+      "reason": "Self-referenced base does not establish an absolute reference pose"
+    },
+    {
+      "name": "girl013b_wp04a_skill01_dash_add",
+      "status": "reference_reconstructed",
+      "raw_metadata_matches_source": true,
+      "every_key_maximum_errors_against_archived_base": {
+        "position_cm": 2.8778204170930403e-06,
+        "rotation_degrees": 1.3336370687868314e-05,
+        "scale": 6.291337228958582e-08
+      },
+      "success": true
+    },
+    {
+      "name": "girl013b_wp04a_skill01_move_add",
+      "status": "reference_reconstructed",
+      "raw_metadata_matches_source": true,
+      "every_key_maximum_errors_against_archived_base": {
+        "position_cm": 3.5665139317384656e-07,
+        "rotation_degrees": 1.3336370687868314e-05,
+        "scale": 6.291337228958582e-08
+      },
+      "success": true
+    },
+    {
+      "name": "girl013b_wp04a_skill01_move_base_add",
+      "status": "reference_reconstructed",
+      "raw_metadata_matches_source": true,
+      "every_key_maximum_errors_against_archived_base": {
+        "position_cm": 3.2981675140695374e-07,
+        "rotation_degrees": 1.3336370687868314e-05,
+        "scale": 8.160406395063546e-08
+      },
+      "success": true
+    },
+    {
+      "name": "girl013b_wp04a_skill01_move_idle",
+      "status": "reference_reconstructed",
+      "raw_metadata_matches_source": true,
+      "every_key_maximum_errors_against_archived_base": {
+        "position_cm": 3.227340276919523e-06,
+        "rotation_degrees": 1.3976876963794275e-05,
+        "scale": 8.17832059851753e-08
+      },
+      "success": true
+    },
+    {
+      "name": "girl013b_wp04a_skill01_move_loop_base",
+      "status": "reference_reconstructed",
+      "raw_metadata_matches_source": true,
+      "every_key_maximum_errors_against_archived_base": {
+        "position_cm": 0,
+        "rotation_degrees": 3.4150945850063755e-06,
+        "scale": 0
+      },
+      "success": true
+    },
+    {
+      "name": "girl013b_wp04a_skill01_turn_l",
+      "status": "reference_reconstructed",
+      "raw_metadata_matches_source": true,
+      "every_key_maximum_errors_against_archived_base": {
+        "position_cm": 1.0655989404392749e-06,
+        "rotation_degrees": 8.189109132934075e-06,
+        "scale": 8.160406395063546e-08
+      },
+      "success": true
+    },
+    {
+      "name": "girl013b_wp04a_skill01_turn_r",
+      "status": "reference_reconstructed",
+      "raw_metadata_matches_source": true,
+      "every_key_maximum_errors_against_archived_base": {
+        "position_cm": 1.0713699304997795e-06,
+        "rotation_degrees": 6.613302226726412e-06,
+        "scale": 6.015889653099293e-08
+      },
+      "success": true
+    }
+  ],
+  "method": "Independent stdlib parser and double-precision quaternion math; every reconstructed key compared with original ordinary base UEAnim from archive",
+  "limits": {
+    "position_cm": 0.002,
+    "rotation_degrees": 0.1,
+    "scale": 0.001
+  },
+  "reference_resampling_note": "Original archive omits repeated constant keys; fractional-frame interpolation can differ slightly from sampling the original compressed base directly",
+  "visual_validation": "Not performed",
+  "archive": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations",
+  "repair": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3"
+}

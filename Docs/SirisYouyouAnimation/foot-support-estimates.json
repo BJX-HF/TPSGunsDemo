@@ -1,0 +1,2217 @@
+{
+  "read_only": true,
+  "generated_utc": "2026-10-23T23:39:54.799112+00:00",
+  "retarget_versions": [
+    "ContactV2"
+  ],
+  "mixed_versions": false,
+  "method": "Low-ankle-height, opposing planar velocity, vertical speed <=30cm/s, robust median/MAD; original root-relative samples; repeated loop endpoint excluded.",
+  "assumptions": [
+    "Input pose units are cm and sample times are seconds.",
+    "A planted foot has near-zero world velocity, so root velocity approximates negative root-relative foot velocity.",
+    "Ankle heights do not prove sole-ground collision.",
+    "Axis projection suppresses incidental lateral gait sway; raw vector is retained.",
+    "Speed is inferred, not an authored root-motion or Distance curve."
+  ],
+  "clips": [
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_aim_walk_b.json",
+      "sample_sha256": "70ebb751ceea23489d930a50837f973fb1701331d7064f099a25bba445ba661d",
+      "cycle_eligible": true,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_aim_walk_b_Manny",
+      "retarget_version": "ContactV2",
+      "modes": {
+        "native": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakSource/Animations/SB_girl013b_wp04a_aim_walk_b",
+          "duration_seconds": 0.9333333373069763,
+          "unique_cycle_samples": 28,
+          "sample_interval_seconds": 0.03333333347524915,
+          "expected_direction_component_space": [
+            -1.0,
+            0.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.0005226230560220182,
+          "feet": {
+            "L": {
+              "bone": "Bip001-L-Foot",
+              "min_ankle_height_cm": 12.50403911170389,
+              "max_ankle_height_cm": 24.354354551958522,
+              "height_band_cm": 2.9625788600636582,
+              "stable_sample_count": 10,
+              "stable_sample_frames": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "stable_support_phases": [
+                0.14285714285714285,
+                0.17857142857142858,
+                0.21428571428571427,
+                0.25,
+                0.2857142857142857,
+                0.32142857142857145,
+                0.35714285714285715,
+                0.39285714285714285,
+                0.42857142857142855,
+                0.4642857142857143
+              ],
+              "projected_support_speed_cm_s": 132.9652889110244,
+              "support_speed_mad_cm_s": 32.56221131054271,
+              "inferred_velocity_reversal_phase": 0.9127316952516955,
+              "ankle_height_at_frontmost_above_own_min_cm": 4.739979637685252,
+              "suggested_low_support_entry_phase": 0.11246357808291545,
+              "suggested_low_support_entry_seconds": 0.10496600665761119,
+              "minimum_height_phase": 0.2857142857142857
+            },
+            "R": {
+              "bone": "Bip001-R-Foot",
+              "min_ankle_height_cm": 12.644644267658606,
+              "max_ankle_height_cm": 24.439708119060015,
+              "height_band_cm": 2.948765962850352,
+              "stable_sample_count": 13,
+              "stable_sample_frames": [
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26
+              ],
+              "stable_support_phases": [
+                0.5,
+                0.5357142857142857,
+                0.5714285714285714,
+                0.6071428571428571,
+                0.6428571428571429,
+                0.6785714285714286,
+                0.7142857142857143,
+                0.75,
+                0.7857142857142857,
+                0.8214285714285714,
+                0.8571428571428571,
+                0.8928571428571429,
+                0.9285714285714286
+              ],
+              "projected_support_speed_cm_s": 119.65614095394636,
+              "support_speed_mad_cm_s": 28.558300662297256,
+              "inferred_velocity_reversal_phase": 0.4071494252822155,
+              "ankle_height_at_frontmost_above_own_min_cm": 5.8476051587801265,
+              "suggested_low_support_entry_phase": 0.48742662609717924,
+              "suggested_low_support_entry_seconds": 0.45493151962756,
+              "minimum_height_phase": 0.7857142857142857
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            -131.59185277773412,
+            0.5569280656137006,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            -131.59185277773412,
+            0.0,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            -122.81906311545089,
+            0.0,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 25.830782545722826,
+          "left_right_speed_relative_difference": 0.10009490496413724,
+          "minimum_ankle_height_asymmetry_cm": 0.14060515595471657,
+          "kinematic_speed_confidence": "medium",
+          "root_motion_speed_calibration_required": false,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        },
+        "manny": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_aim_walk_b_Manny",
+          "duration_seconds": 0.9333333373069763,
+          "unique_cycle_samples": 28,
+          "sample_interval_seconds": 0.03333333347524915,
+          "expected_direction_component_space": [
+            -1.0,
+            0.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.0005127898445788048,
+          "feet": {
+            "L": {
+              "bone": "foot_l",
+              "min_ankle_height_cm": 7.384872329959393,
+              "max_ankle_height_cm": 19.53360261657599,
+              "height_band_cm": 3.0371825716541494,
+              "stable_sample_count": 6,
+              "stable_sample_frames": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "stable_support_phases": [
+                0.25,
+                0.2857142857142857,
+                0.32142857142857145,
+                0.35714285714285715,
+                0.39285714285714285,
+                0.42857142857142855
+              ],
+              "projected_support_speed_cm_s": 165.08180283523632,
+              "support_speed_mad_cm_s": 7.037569962615649,
+              "inferred_velocity_reversal_phase": 0.9049143652084453,
+              "ankle_height_at_frontmost_above_own_min_cm": 8.416619338790355,
+              "suggested_low_support_entry_phase": 0.18782512318603328,
+              "suggested_low_support_entry_seconds": 0.17530344905331438,
+              "minimum_height_phase": 0.32142857142857145
+            },
+            "R": {
+              "bone": "foot_r",
+              "min_ankle_height_cm": 7.430034801245185,
+              "max_ankle_height_cm": 19.62181605985886,
+              "height_band_cm": 3.0479453146534183,
+              "stable_sample_count": 13,
+              "stable_sample_frames": [
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26
+              ],
+              "stable_support_phases": [
+                0.5,
+                0.5357142857142857,
+                0.5714285714285714,
+                0.6071428571428571,
+                0.6428571428571429,
+                0.6785714285714286,
+                0.7142857142857143,
+                0.75,
+                0.7857142857142857,
+                0.8214285714285714,
+                0.8571428571428571,
+                0.8928571428571429,
+                0.9285714285714286
+              ],
+              "projected_support_speed_cm_s": 123.6805678885107,
+              "support_speed_mad_cm_s": 29.518980622761745,
+              "inferred_velocity_reversal_phase": 0.407149344901693,
+              "ankle_height_at_frontmost_above_own_min_cm": 6.044297177103104,
+              "suggested_low_support_entry_phase": 0.4874267277488536,
+              "suggested_low_support_entry_seconds": 0.4549316145024565,
+              "minimum_height_phase": 0.7857142857142857
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            -139.0659271044651,
+            0.8912500211880052,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            -139.0659271044651,
+            0.0,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            -129.7948658500991,
+            0.0,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 23.65122141877177,
+          "left_right_speed_relative_difference": 0.2507922389728629,
+          "minimum_ankle_height_asymmetry_cm": 0.045162471285792094,
+          "kinematic_speed_confidence": "medium",
+          "root_motion_speed_calibration_required": true,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        }
+      }
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_aim_walk_f.json",
+      "sample_sha256": "0bef7604cc6887823d3e60bd4143b2c3d44b9952cbfbc20879ab03352a420de0",
+      "cycle_eligible": true,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_aim_walk_f_Manny",
+      "retarget_version": "ContactV2",
+      "modes": {
+        "native": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakSource/Animations/SB_girl013b_wp04a_aim_walk_f",
+          "duration_seconds": 0.9333333373069763,
+          "unique_cycle_samples": 28,
+          "sample_interval_seconds": 0.03333333347524915,
+          "expected_direction_component_space": [
+            1.0,
+            0.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.0008130521162930084,
+          "feet": {
+            "L": {
+              "bone": "Bip001-L-Foot",
+              "min_ankle_height_cm": 12.444153832956232,
+              "max_ankle_height_cm": 24.372824012874005,
+              "height_band_cm": 2.9821675449794434,
+              "stable_sample_count": 9,
+              "stable_sample_frames": [
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24
+              ],
+              "stable_support_phases": [
+                0.5714285714285714,
+                0.6071428571428571,
+                0.6428571428571429,
+                0.6785714285714286,
+                0.7142857142857143,
+                0.75,
+                0.7857142857142857,
+                0.8214285714285714,
+                0.8571428571428571
+              ],
+              "projected_support_speed_cm_s": 154.51252876369904,
+              "support_speed_mad_cm_s": 13.57505420269419,
+              "inferred_velocity_reversal_phase": 0.5180559639084065,
+              "ankle_height_at_frontmost_above_own_min_cm": 1.294069844587895,
+              "suggested_low_support_entry_phase": 0.5357142857142857,
+              "suggested_low_support_entry_seconds": 0.5000000021287373,
+              "minimum_height_phase": 0.7142857142857143
+            },
+            "R": {
+              "bone": "Bip001-R-Foot",
+              "min_ankle_height_cm": 12.518159728399965,
+              "max_ankle_height_cm": 24.388905891517425,
+              "height_band_cm": 2.967686540779365,
+              "stable_sample_count": 13,
+              "stable_sample_frames": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+              ],
+              "stable_support_phases": [
+                0.07142857142857142,
+                0.10714285714285714,
+                0.14285714285714285,
+                0.17857142857142858,
+                0.21428571428571427,
+                0.25,
+                0.2857142857142857,
+                0.32142857142857145,
+                0.35714285714285715,
+                0.39285714285714285,
+                0.42857142857142855,
+                0.4642857142857143,
+                0.5
+              ],
+              "projected_support_speed_cm_s": 118.53390630385786,
+              "support_speed_mad_cm_s": 27.397281989938563,
+              "inferred_velocity_reversal_phase": 0.996726717386592,
+              "ankle_height_at_frontmost_above_own_min_cm": 2.7035699452733724,
+              "suggested_low_support_entry_phase": 0.9797550256418764,
+              "suggested_low_support_entry_seconds": 0.9144380278256147,
+              "minimum_height_phase": 0.14285714285714285
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            133.9536626659413,
+            -0.718509488251549,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            133.9536626659413,
+            0.0,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            125.02341902049591,
+            0.0,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 26.00440484495678,
+          "left_right_speed_relative_difference": 0.23285246023553494,
+          "minimum_ankle_height_asymmetry_cm": 0.07400589544373304,
+          "kinematic_speed_confidence": "medium",
+          "root_motion_speed_calibration_required": true,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        },
+        "manny": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_aim_walk_f_Manny",
+          "duration_seconds": 0.9333333373069763,
+          "unique_cycle_samples": 28,
+          "sample_interval_seconds": 0.03333333347524915,
+          "expected_direction_component_space": [
+            1.0,
+            0.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.0008165652934497652,
+          "feet": {
+            "L": {
+              "bone": "foot_l",
+              "min_ankle_height_cm": 7.222805773837933,
+              "max_ankle_height_cm": 19.552689832901734,
+              "height_band_cm": 3.08247101476595,
+              "stable_sample_count": 5,
+              "stable_sample_frames": [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              "stable_support_phases": [
+                0.5714285714285714,
+                0.6071428571428571,
+                0.6428571428571429,
+                0.6785714285714286,
+                0.7142857142857143
+              ],
+              "projected_support_speed_cm_s": 171.24808644764454,
+              "support_speed_mad_cm_s": 2.492337907950372,
+              "inferred_velocity_reversal_phase": 0.518334478756954,
+              "ankle_height_at_frontmost_above_own_min_cm": 1.337605071588186,
+              "suggested_low_support_entry_phase": 0.5357142857142857,
+              "suggested_low_support_entry_seconds": 0.5000000021287373,
+              "minimum_height_phase": 0.7142857142857143
+            },
+            "R": {
+              "bone": "foot_r",
+              "min_ankle_height_cm": 7.299298678468759,
+              "max_ankle_height_cm": 19.569304021992124,
+              "height_band_cm": 3.0675013358808414,
+              "stable_sample_count": 13,
+              "stable_sample_frames": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+              ],
+              "stable_support_phases": [
+                0.07142857142857142,
+                0.10714285714285714,
+                0.14285714285714285,
+                0.17857142857142858,
+                0.21428571428571427,
+                0.25,
+                0.2857142857142857,
+                0.32142857142857145,
+                0.35714285714285715,
+                0.39285714285714285,
+                0.42857142857142855,
+                0.4642857142857143,
+                0.5
+              ],
+              "projected_support_speed_cm_s": 122.5207654084697,
+              "support_speed_mad_cm_s": 27.107822832756924,
+              "inferred_velocity_reversal_phase": 0.9966507720804271,
+              "ankle_height_at_frontmost_above_own_min_cm": 3.859883728117836,
+              "suggested_low_support_entry_phase": 0.01711386610080234,
+              "suggested_low_support_entry_seconds": 0.01597294176208658,
+              "minimum_height_phase": 0.14285714285714285
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            151.36946271339048,
+            -0.7429027248836633,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            151.36946271339048,
+            0.0,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            141.27816580065266,
+            0.0,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 20.28706563976972,
+          "left_right_speed_relative_difference": 0.2845422804421945,
+          "minimum_ankle_height_asymmetry_cm": 0.07649290463082536,
+          "kinematic_speed_confidence": "medium",
+          "root_motion_speed_calibration_required": true,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        }
+      }
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_aim_walk_l.json",
+      "sample_sha256": "dd18399016a10a158756f068d2020af0a5b7e34aff2c6fc043aa46776188a209",
+      "cycle_eligible": true,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_aim_walk_l_Manny",
+      "retarget_version": "ContactV2",
+      "modes": {
+        "native": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakSource/Animations/SB_girl013b_wp04a_aim_walk_l",
+          "duration_seconds": 0.9333333373069763,
+          "unique_cycle_samples": 28,
+          "sample_interval_seconds": 0.03333333347524915,
+          "expected_direction_component_space": [
+            0.0,
+            -1.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.0023571867242189845,
+          "feet": {
+            "L": {
+              "bone": "Bip001-L-Foot",
+              "min_ankle_height_cm": 13.008239280475152,
+              "max_ankle_height_cm": 23.81287463366347,
+              "height_band_cm": 2.7011588382970793,
+              "stable_sample_count": 12,
+              "stable_sample_frames": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "stable_support_phases": [
+                0.03571428571428571,
+                0.07142857142857142,
+                0.10714285714285714,
+                0.14285714285714285,
+                0.17857142857142858,
+                0.21428571428571427,
+                0.25,
+                0.2857142857142857,
+                0.32142857142857145,
+                0.35714285714285715,
+                0.39285714285714285,
+                0.42857142857142855
+              ],
+              "projected_support_speed_cm_s": 120.26046395111956,
+              "support_speed_mad_cm_s": 2.1467995518939773,
+              "inferred_velocity_reversal_phase": 0.888361343103207,
+              "ankle_height_at_frontmost_above_own_min_cm": 5.08117048627193,
+              "suggested_low_support_entry_phase": 0.9996649332882959,
+              "suggested_low_support_entry_seconds": 0.933020608374721,
+              "minimum_height_phase": 0.2857142857142857
+            },
+            "R": {
+              "bone": "Bip001-R-Foot",
+              "min_ankle_height_cm": 12.650405927955248,
+              "max_ankle_height_cm": 25.060028061398356,
+              "height_band_cm": 3.102405533360777,
+              "stable_sample_count": 7,
+              "stable_sample_frames": [
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                26
+              ],
+              "stable_support_phases": [
+                0.5357142857142857,
+                0.5714285714285714,
+                0.6071428571428571,
+                0.6428571428571429,
+                0.6785714285714286,
+                0.7142857142857143,
+                0.9285714285714286
+              ],
+              "projected_support_speed_cm_s": 103.57267024088034,
+              "support_speed_mad_cm_s": 3.0842210853923433,
+              "inferred_velocity_reversal_phase": 0.46079834106256873,
+              "ankle_height_at_frontmost_above_own_min_cm": 3.7057287744316483,
+              "suggested_low_support_entry_phase": 0.5209547872564707,
+              "suggested_low_support_entry_seconds": 0.4862244701761277,
+              "minimum_height_phase": 0.8571428571428571
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            -2.924567372071345,
+            -117.90739022257212,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            0.0,
+            -117.90739022257212,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            0.0,
+            -110.04689800958919,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 4.293599103787955,
+          "left_right_speed_relative_difference": 0.13876375628337884,
+          "minimum_ankle_height_asymmetry_cm": 0.3578333525199042,
+          "kinematic_speed_confidence": "high_for_kinematic_speed_only",
+          "root_motion_speed_calibration_required": false,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        },
+        "manny": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_aim_walk_l_Manny",
+          "duration_seconds": 0.9333333373069763,
+          "unique_cycle_samples": 28,
+          "sample_interval_seconds": 0.03333333347524915,
+          "expected_direction_component_space": [
+            0.0,
+            -1.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.0023283434465271795,
+          "feet": {
+            "L": {
+              "bone": "foot_l",
+              "min_ankle_height_cm": 7.8058559811546075,
+              "max_ankle_height_cm": 18.973909333092095,
+              "height_band_cm": 2.792013337984372,
+              "stable_sample_count": 6,
+              "stable_sample_frames": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "stable_support_phases": [
+                0.25,
+                0.2857142857142857,
+                0.32142857142857145,
+                0.35714285714285715,
+                0.39285714285714285,
+                0.42857142857142855
+              ],
+              "projected_support_speed_cm_s": 121.58631959327715,
+              "support_speed_mad_cm_s": 1.4588828225038952,
+              "inferred_velocity_reversal_phase": 0.8706737159333141,
+              "ankle_height_at_frontmost_above_own_min_cm": 10.64389993841175,
+              "suggested_low_support_entry_phase": 0.1817920276052274,
+              "suggested_low_support_entry_seconds": 0.16967255982058885,
+              "minimum_height_phase": 0.2857142857142857
+            },
+            "R": {
+              "bone": "foot_r",
+              "min_ankle_height_cm": 7.435983003223143,
+              "max_ankle_height_cm": 20.262985232863713,
+              "height_band_cm": 3.2067505574101425,
+              "stable_sample_count": 8,
+              "stable_sample_frames": [
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                25
+              ],
+              "stable_support_phases": [
+                0.5357142857142857,
+                0.5714285714285714,
+                0.6071428571428571,
+                0.6428571428571429,
+                0.6785714285714286,
+                0.7142857142857143,
+                0.75,
+                0.8928571428571429
+              ],
+              "projected_support_speed_cm_s": 109.52926628429154,
+              "support_speed_mad_cm_s": 4.774224061815595,
+              "inferred_velocity_reversal_phase": 0.4607984134236346,
+              "ankle_height_at_frontmost_above_own_min_cm": 3.830367198022884,
+              "suggested_low_support_entry_phase": 0.5209549146567912,
+              "suggested_low_support_entry_seconds": 0.48622458908309396,
+              "minimum_height_phase": 0.8571428571428571
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            -3.911241982355249,
+            -119.83077494089702,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            0.0,
+            -119.83077494089702,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            0.0,
+            -111.84205708766859,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 10.30150865660547,
+          "left_right_speed_relative_difference": 0.09916455526672825,
+          "minimum_ankle_height_asymmetry_cm": 0.3698729779314647,
+          "kinematic_speed_confidence": "high_for_kinematic_speed_only",
+          "root_motion_speed_calibration_required": false,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        }
+      }
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_aim_walk_r.json",
+      "sample_sha256": "406731ad81b2020065bf88db88a7d243437b77eef9a2324494581803213f24d5",
+      "cycle_eligible": true,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_aim_walk_r_Manny",
+      "retarget_version": "ContactV2",
+      "modes": {
+        "native": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakSource/Animations/SB_girl013b_wp04a_aim_walk_r",
+          "duration_seconds": 0.9333333373069763,
+          "unique_cycle_samples": 28,
+          "sample_interval_seconds": 0.03333333347524915,
+          "expected_direction_component_space": [
+            0.0,
+            1.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.0013265944130585253,
+          "feet": {
+            "L": {
+              "bone": "Bip001-L-Foot",
+              "min_ankle_height_cm": 12.7627379969028,
+              "max_ankle_height_cm": 23.670192282892273,
+              "height_band_cm": 2.7268635714973684,
+              "stable_sample_count": 11,
+              "stable_sample_frames": [
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27
+              ],
+              "stable_support_phases": [
+                0.6071428571428571,
+                0.6428571428571429,
+                0.6785714285714286,
+                0.7142857142857143,
+                0.75,
+                0.7857142857142857,
+                0.8214285714285714,
+                0.8571428571428571,
+                0.8928571428571429,
+                0.9285714285714286,
+                0.9642857142857143
+              ],
+              "projected_support_speed_cm_s": 120.72970578785528,
+              "support_speed_mad_cm_s": 1.009681717129169,
+              "inferred_velocity_reversal_phase": 0.4587566288941403,
+              "ankle_height_at_frontmost_above_own_min_cm": 2.2495263857728816,
+              "suggested_low_support_entry_phase": 0.4441720361913913,
+              "suggested_low_support_entry_seconds": 0.4145605688769463,
+              "minimum_height_phase": 0.6428571428571429
+            },
+            "R": {
+              "bone": "Bip001-R-Foot",
+              "min_ankle_height_cm": 12.583925007850326,
+              "max_ankle_height_cm": 24.988998681560616,
+              "height_band_cm": 3.1012684184275727,
+              "stable_sample_count": 8,
+              "stable_sample_frames": [
+                2,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "stable_support_phases": [
+                0.07142857142857142,
+                0.25,
+                0.2857142857142857,
+                0.32142857142857145,
+                0.35714285714285715,
+                0.39285714285714285,
+                0.42857142857142855,
+                0.4642857142857143
+              ],
+              "projected_support_speed_cm_s": 104.73779479844697,
+              "support_speed_mad_cm_s": 5.4643380530371815,
+              "inferred_velocity_reversal_phase": 0.9772912430566638,
+              "ankle_height_at_frontmost_above_own_min_cm": 3.1180133350886337,
+              "suggested_low_support_entry_phase": 0.9646130541980654,
+              "suggested_low_support_entry_seconds": 0.9003055210845556,
+              "minimum_height_phase": 0.14285714285714285
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            2.155003528901848,
+            118.38922542631411,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            0.0,
+            118.38922542631411,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            0.0,
+            110.49661086832968,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 4.155060231851635,
+          "left_right_speed_relative_difference": 0.13246044861162087,
+          "minimum_ankle_height_asymmetry_cm": 0.17881298905247434,
+          "kinematic_speed_confidence": "high_for_kinematic_speed_only",
+          "root_motion_speed_calibration_required": false,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        },
+        "manny": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_aim_walk_r_Manny",
+          "duration_seconds": 0.9333333373069763,
+          "unique_cycle_samples": 28,
+          "sample_interval_seconds": 0.03333333347524915,
+          "expected_direction_component_space": [
+            0.0,
+            1.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.0012909495187867221,
+          "feet": {
+            "L": {
+              "bone": "foot_l",
+              "min_ankle_height_cm": 7.552099711944763,
+              "max_ankle_height_cm": 18.82642603451987,
+              "height_band_cm": 2.8185815806437766,
+              "stable_sample_count": 5,
+              "stable_sample_frames": [
+                17,
+                18,
+                19,
+                20,
+                21
+              ],
+              "stable_support_phases": [
+                0.6071428571428571,
+                0.6428571428571429,
+                0.6785714285714286,
+                0.7142857142857143,
+                0.75
+              ],
+              "projected_support_speed_cm_s": 122.11498269372119,
+              "support_speed_mad_cm_s": 2.122853478133223,
+              "inferred_velocity_reversal_phase": 0.45875607986958195,
+              "ankle_height_at_frontmost_above_own_min_cm": 2.3251815311240733,
+              "suggested_low_support_entry_phase": 0.4441721898511353,
+              "suggested_low_support_entry_seconds": 0.414560712292708,
+              "minimum_height_phase": 0.6428571428571429
+            },
+            "R": {
+              "bone": "foot_r",
+              "min_ankle_height_cm": 7.367273919354673,
+              "max_ankle_height_cm": 20.18958690564621,
+              "height_band_cm": 3.205578246572884,
+              "stable_sample_count": 8,
+              "stable_sample_frames": [
+                3,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "stable_support_phases": [
+                0.10714285714285714,
+                0.25,
+                0.2857142857142857,
+                0.32142857142857145,
+                0.35714285714285715,
+                0.39285714285714285,
+                0.42857142857142855,
+                0.4642857142857143
+              ],
+              "projected_support_speed_cm_s": 111.49957298058857,
+              "support_speed_mad_cm_s": 7.487024780478748,
+              "inferred_velocity_reversal_phase": 0.9699117261423458,
+              "ankle_height_at_frontmost_above_own_min_cm": 4.6742142042186146,
+              "suggested_low_support_entry_phase": 0.008362742661534455,
+              "suggested_low_support_entry_seconds": 0.007805226517329378,
+              "minimum_height_phase": 0.14285714285714285
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            4.447729626974592,
+            119.01188751784393,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            0.0,
+            119.01188751784393,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            0.0,
+            111.07776215623176,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 5.22594865401048,
+          "left_right_speed_relative_difference": 0.08692962549695743,
+          "minimum_ankle_height_asymmetry_cm": 0.18482579259008958,
+          "kinematic_speed_confidence": "high_for_kinematic_speed_only",
+          "root_motion_speed_calibration_required": false,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        }
+      }
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_fall_end.json",
+      "sample_sha256": "78d6c18194de58323007a254289cdbd62386e14ede91b1f9c49ea7d867da710b",
+      "cycle_eligible": false,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_fall_end_Manny",
+      "retarget_version": "ContactV2",
+      "reason": "Idle/jump/start/stop/fall is not a supported steady planar loop; do not invent Distance or linear travel."
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_fall_loop.json",
+      "sample_sha256": "d924e1bbcc8f24eb65287f2ef5b85a6e73267cf1d9e164fe393ac75cc703af3f",
+      "cycle_eligible": false,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_fall_loop_Manny",
+      "retarget_version": "ContactV2",
+      "reason": "Idle/jump/start/stop/fall is not a supported steady planar loop; do not invent Distance or linear travel."
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_fall_start.json",
+      "sample_sha256": "a03710caff11ef3bb2ea04b1eaadbeb3498f04dd60149ba7c9484ae17ac001d5",
+      "cycle_eligible": false,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_fall_start_Manny",
+      "retarget_version": "ContactV2",
+      "reason": "Idle/jump/start/stop/fall is not a supported steady planar loop; do not invent Distance or linear travel."
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_idle01.json",
+      "sample_sha256": "22c771a6d4cdbeafbcb973a16140e24b3e165908994d43ae2abd19bfbf739895",
+      "cycle_eligible": false,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_idle01_Manny",
+      "retarget_version": "ContactV2",
+      "reason": "Idle/jump/start/stop/fall is not a supported steady planar loop; do not invent Distance or linear travel."
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_jump_end.json",
+      "sample_sha256": "cd894e36881dc2344363d488ef797a313f83a30398cf187d8547d1451aebc9ec",
+      "cycle_eligible": false,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_jump_end_Manny",
+      "retarget_version": "ContactV2",
+      "reason": "Idle/jump/start/stop/fall is not a supported steady planar loop; do not invent Distance or linear travel."
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_jump_loop.json",
+      "sample_sha256": "1c4be9ffdea3657ebed80d44c1886fe04cdd0eac168d809948deedbaceafa75e",
+      "cycle_eligible": false,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_jump_loop_Manny",
+      "retarget_version": "ContactV2",
+      "reason": "Idle/jump/start/stop/fall is not a supported steady planar loop; do not invent Distance or linear travel."
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_jump_start.json",
+      "sample_sha256": "d02c6b8444f5d0a9e270d6f536c97c6e01071fe310a2b00a8d2e1f05c7268190",
+      "cycle_eligible": false,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_jump_start_Manny",
+      "retarget_version": "ContactV2",
+      "reason": "Idle/jump/start/stop/fall is not a supported steady planar loop; do not invent Distance or linear travel."
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_run_end.json",
+      "sample_sha256": "46633a2e073d00d7b216dd27a97ab6ea552142394ecf7bbb58de570df827ac3b",
+      "cycle_eligible": false,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_run_end_Manny",
+      "retarget_version": "ContactV2",
+      "reason": "Idle/jump/start/stop/fall is not a supported steady planar loop; do not invent Distance or linear travel."
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_run_loop.json",
+      "sample_sha256": "a4797d1ded419b4ef792866763e2068751154d48f4f3e9086bc0929256fa68b9",
+      "cycle_eligible": true,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_run_loop_Manny",
+      "retarget_version": "ContactV2",
+      "modes": {
+        "native": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakSource/Animations/SB_girl013b_wp04a_base_run_loop",
+          "duration_seconds": 0.6666666865348816,
+          "unique_cycle_samples": 20,
+          "sample_interval_seconds": 0.03333333432674408,
+          "expected_direction_component_space": [
+            1.0,
+            0.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.0005175265181013216,
+          "feet": {
+            "L": {
+              "bone": "Bip001-L-Foot",
+              "min_ankle_height_cm": 11.240749772100983,
+              "max_ankle_height_cm": 66.86196697423287,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 1,
+              "stable_sample_frames": [
+                9
+              ],
+              "stable_support_phases": [
+                0.45
+              ],
+              "projected_support_speed_cm_s": 414.87921925270086,
+              "support_speed_mad_cm_s": 0.0,
+              "inferred_velocity_reversal_phase": 0.31333811643654835,
+              "ankle_height_at_frontmost_above_own_min_cm": 8.960518780933896,
+              "suggested_low_support_entry_phase": 0.3488958120661424,
+              "suggested_low_support_entry_seconds": 0.23259721497603192,
+              "minimum_height_phase": 0.45
+            },
+            "R": {
+              "bone": "Bip001-R-Foot",
+              "min_ankle_height_cm": 10.987418615703703,
+              "max_ankle_height_cm": 66.65800632491029,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 1,
+              "stable_sample_frames": [
+                19
+              ],
+              "stable_support_phases": [
+                0.95
+              ],
+              "projected_support_speed_cm_s": 415.3907818073175,
+              "support_speed_mad_cm_s": 0.0,
+              "inferred_velocity_reversal_phase": 0.8231694419602379,
+              "ankle_height_at_frontmost_above_own_min_cm": 8.848436183144017,
+              "suggested_low_support_entry_phase": 0.8438418428293822,
+              "suggested_low_support_entry_seconds": 0.5625612453185526,
+              "minimum_height_phase": 0.95
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            415.13500053000917,
+            -5.774804583628373,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            415.13500053000917,
+            0.0,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            276.75667526799754,
+            0.0,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 0.2557812773083299,
+          "left_right_speed_relative_difference": 0.0012315212012912514,
+          "minimum_ankle_height_asymmetry_cm": 0.2533311563972802,
+          "kinematic_speed_confidence": "low",
+          "root_motion_speed_calibration_required": true,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        },
+        "manny": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_run_loop_Manny",
+          "duration_seconds": 0.6666666865348816,
+          "unique_cycle_samples": 20,
+          "sample_interval_seconds": 0.03333333432674408,
+          "expected_direction_component_space": [
+            1.0,
+            0.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.000553690840408957,
+          "feet": {
+            "L": {
+              "bone": "foot_l",
+              "min_ankle_height_cm": 5.978935164725925,
+              "max_ankle_height_cm": 63.47092996453754,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 1,
+              "stable_sample_frames": [
+                9
+              ],
+              "stable_support_phases": [
+                0.45
+              ],
+              "projected_support_speed_cm_s": 428.8324087912677,
+              "support_speed_mad_cm_s": 0.0,
+              "inferred_velocity_reversal_phase": 0.3133381284528015,
+              "ankle_height_at_frontmost_above_own_min_cm": 9.261906462318677,
+              "suggested_low_support_entry_phase": 0.3516573523067493,
+              "suggested_low_support_entry_seconds": 0.23443824185797008,
+              "minimum_height_phase": 0.45
+            },
+            "R": {
+              "bone": "foot_r",
+              "min_ankle_height_cm": 5.717085600954292,
+              "max_ankle_height_cm": 63.260155719016915,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 1,
+              "stable_sample_frames": [
+                19
+              ],
+              "stable_support_phases": [
+                0.95
+              ],
+              "projected_support_speed_cm_s": 419.7670119309784,
+              "support_speed_mad_cm_s": 0.0,
+              "inferred_velocity_reversal_phase": 0.8149852312407198,
+              "ankle_height_at_frontmost_above_own_min_cm": 11.80026931599754,
+              "suggested_low_support_entry_phase": 0.882262624674734,
+              "suggested_low_support_entry_seconds": 0.5881751006454728,
+              "minimum_height_phase": 0.95
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            424.29971036112306,
+            -5.89697774791496,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            424.29971036112306,
+            0.0,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            282.8664820041599,
+            0.0,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 4.532698430144649,
+          "left_right_speed_relative_difference": 0.021139719560472493,
+          "minimum_ankle_height_asymmetry_cm": 0.2618495637716336,
+          "kinematic_speed_confidence": "low",
+          "root_motion_speed_calibration_required": true,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        }
+      }
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_run_start_f.json",
+      "sample_sha256": "53d444e03b97b54184316daa09a7531853ebc5c32309446935daca0ffb10276a",
+      "cycle_eligible": false,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_run_start_f_Manny",
+      "retarget_version": "ContactV2",
+      "reason": "Idle/jump/start/stop/fall is not a supported steady planar loop; do not invent Distance or linear travel."
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_run_start_l.json",
+      "sample_sha256": "f99ef94f89e40abc5f9ff1e728876dc906a64335bf4189c958b478d4d1e7a939",
+      "cycle_eligible": false,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_run_start_l_Manny",
+      "retarget_version": "ContactV2",
+      "reason": "Idle/jump/start/stop/fall is not a supported steady planar loop; do not invent Distance or linear travel."
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_run_start_r.json",
+      "sample_sha256": "8a3870c64b67da1907aca70d0170501668474e306c3b7dfcec56460801989985",
+      "cycle_eligible": false,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_run_start_r_Manny",
+      "retarget_version": "ContactV2",
+      "reason": "Idle/jump/start/stop/fall is not a supported steady planar loop; do not invent Distance or linear travel."
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_rush_loop.json",
+      "sample_sha256": "edcf4871e2f4707aa391bf854b04631bb1510ce3017e1c3c0c18fbbb72e41563",
+      "cycle_eligible": true,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_rush_loop_Manny",
+      "retarget_version": "ContactV2",
+      "modes": {
+        "native": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakSource/Animations/SB_girl013b_wp04a_base_rush_loop",
+          "duration_seconds": 0.6000000238418579,
+          "unique_cycle_samples": 18,
+          "sample_interval_seconds": 0.03333333465788099,
+          "expected_direction_component_space": [
+            1.0,
+            0.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.0002624931579812625,
+          "feet": {
+            "L": {
+              "bone": "Bip001-L-Foot",
+              "min_ankle_height_cm": 11.606857482546644,
+              "max_ankle_height_cm": 64.39279194439885,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 2,
+              "stable_sample_frames": [
+                16,
+                17
+              ],
+              "stable_support_phases": [
+                0.8888888888888888,
+                0.9444444444444444
+              ],
+              "projected_support_speed_cm_s": 506.5348925770729,
+              "support_speed_mad_cm_s": 35.46747303269592,
+              "inferred_velocity_reversal_phase": 0.7845028861174748,
+              "ankle_height_at_frontmost_above_own_min_cm": 3.9719781064781046,
+              "suggested_low_support_entry_phase": 0.8333333333333334,
+              "suggested_low_support_entry_seconds": 0.500000019868215,
+              "minimum_height_phase": 0.8888888888888888
+            },
+            "R": {
+              "bone": "Bip001-R-Foot",
+              "min_ankle_height_cm": 11.14922493829387,
+              "max_ankle_height_cm": 61.953416888808825,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 2,
+              "stable_sample_frames": [
+                7,
+                8
+              ],
+              "stable_support_phases": [
+                0.3888888888888889,
+                0.4444444444444444
+              ],
+              "projected_support_speed_cm_s": 519.084471867747,
+              "support_speed_mad_cm_s": 37.55828936360052,
+              "inferred_velocity_reversal_phase": 0.28523155057581095,
+              "ankle_height_at_frontmost_above_own_min_cm": 5.921207513811666,
+              "suggested_low_support_entry_phase": 0.3333333333333333,
+              "suggested_low_support_entry_seconds": 0.20000000794728595,
+              "minimum_height_phase": 0.3888888888888889
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            511.7642740569576,
+            0.9568766051665687,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            511.7642740569576,
+            0.0,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            307.05857663558567,
+            0.0,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 35.46747303269592,
+          "left_right_speed_relative_difference": 0.024176371998797616,
+          "minimum_ankle_height_asymmetry_cm": 0.45763254425277466,
+          "kinematic_speed_confidence": "high_for_kinematic_speed_only",
+          "root_motion_speed_calibration_required": false,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        },
+        "manny": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_rush_loop_Manny",
+          "duration_seconds": 0.6000000238418579,
+          "unique_cycle_samples": 18,
+          "sample_interval_seconds": 0.03333333465788099,
+          "expected_direction_component_space": [
+            1.0,
+            0.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.0002778377404264441,
+          "feet": {
+            "L": {
+              "bone": "foot_l",
+              "min_ankle_height_cm": 6.3573526759881815,
+              "max_ankle_height_cm": 60.91870320196721,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 2,
+              "stable_sample_frames": [
+                16,
+                17
+              ],
+              "stable_support_phases": [
+                0.8888888888888888,
+                0.9444444444444444
+              ],
+              "projected_support_speed_cm_s": 523.5718348151721,
+              "support_speed_mad_cm_s": 36.66021364470501,
+              "inferred_velocity_reversal_phase": 0.7845028892920873,
+              "ankle_height_at_frontmost_above_own_min_cm": 4.105578335001638,
+              "suggested_low_support_entry_phase": 0.8333333333333334,
+              "suggested_low_support_entry_seconds": 0.500000019868215,
+              "minimum_height_phase": 0.8888888888888888
+            },
+            "R": {
+              "bone": "foot_r",
+              "min_ankle_height_cm": 5.8843239358668455,
+              "max_ankle_height_cm": 58.397296991690745,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 1,
+              "stable_sample_frames": [
+                8
+              ],
+              "stable_support_phases": [
+                0.4444444444444444
+              ],
+              "projected_support_speed_cm_s": 575.3655100007439,
+              "support_speed_mad_cm_s": 0.0,
+              "inferred_velocity_reversal_phase": 0.28032264325258727,
+              "ankle_height_at_frontmost_above_own_min_cm": 7.26426939565593,
+              "suggested_low_support_entry_phase": 0.30690042131149575,
+              "suggested_low_support_entry_seconds": 0.1841402601039737,
+              "minimum_height_phase": 0.3888888888888889
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            560.2320484598771,
+            -11.889967105539116,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            560.2320484598771,
+            0.0,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            336.13924243289915,
+            0.0,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 15.133461540866847,
+          "left_right_speed_relative_difference": 0.09001873467442437,
+          "minimum_ankle_height_asymmetry_cm": 0.473028740121336,
+          "kinematic_speed_confidence": "low",
+          "root_motion_speed_calibration_required": true,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        }
+      }
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_stand.json",
+      "sample_sha256": "26f55c014c7ecac45b92c3a3013bb8c19e92aca245acc00865a0e20e63fa8764",
+      "cycle_eligible": false,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_stand_Manny",
+      "retarget_version": "ContactV2",
+      "reason": "Idle/jump/start/stop/fall is not a supported steady planar loop; do not invent Distance or linear travel."
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_walk_loop.json",
+      "sample_sha256": "86e3d8bcd646e24b70d5094f3c685608b0520a64533d06a85140e3435ffcb816",
+      "cycle_eligible": true,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_walk_loop_Manny",
+      "retarget_version": "ContactV2",
+      "modes": {
+        "native": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakSource/Animations/SB_girl013b_wp04a_base_walk_loop",
+          "duration_seconds": 0.6666666865348816,
+          "unique_cycle_samples": 20,
+          "sample_interval_seconds": 0.03333333432674408,
+          "expected_direction_component_space": [
+            1.0,
+            0.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.00018244426068193394,
+          "feet": {
+            "L": {
+              "bone": "Bip001-L-Foot",
+              "min_ankle_height_cm": 13.598115185094997,
+              "max_ankle_height_cm": 24.359707596345714,
+              "height_band_cm": 2.6903981028126793,
+              "stable_sample_count": 9,
+              "stable_sample_frames": [
+                0,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              "stable_support_phases": [
+                0.0,
+                0.6,
+                0.65,
+                0.7,
+                0.75,
+                0.8,
+                0.85,
+                0.9,
+                0.95
+              ],
+              "projected_support_speed_cm_s": 158.24223220519337,
+              "support_speed_mad_cm_s": 40.21183230039233,
+              "inferred_velocity_reversal_phase": 0.5053286625240998,
+              "ankle_height_at_frontmost_above_own_min_cm": 2.142104679600749,
+              "suggested_low_support_entry_phase": 0.55,
+              "suggested_low_support_entry_seconds": 0.3666666775941849,
+              "minimum_height_phase": 0.6
+            },
+            "R": {
+              "bone": "Bip001-R-Foot",
+              "min_ankle_height_cm": 13.639108047544937,
+              "max_ankle_height_cm": 24.306573186522016,
+              "height_band_cm": 2.6668662847442697,
+              "stable_sample_count": 8,
+              "stable_sample_frames": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "stable_support_phases": [
+                0.1,
+                0.15,
+                0.2,
+                0.25,
+                0.3,
+                0.35,
+                0.4,
+                0.45
+              ],
+              "projected_support_speed_cm_s": 162.05914876555005,
+              "support_speed_mad_cm_s": 16.389144275434404,
+              "inferred_velocity_reversal_phase": 0.993582988014811,
+              "ankle_height_at_frontmost_above_own_min_cm": 2.1237328031742493,
+              "suggested_low_support_entry_phase": 0.0,
+              "suggested_low_support_entry_seconds": 0.0,
+              "minimum_height_phase": 0.05
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            158.24223220519337,
+            0.3953237208253814,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            158.24223220519337,
+            0.0,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            105.4948246141196,
+            0.0,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 20.729740180490012,
+          "left_right_speed_relative_difference": 0.02355261390320261,
+          "minimum_ankle_height_asymmetry_cm": 0.04099286244994005,
+          "kinematic_speed_confidence": "high_for_kinematic_speed_only",
+          "root_motion_speed_calibration_required": false,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        },
+        "manny": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_walk_loop_Manny",
+          "duration_seconds": 0.6666666865348816,
+          "unique_cycle_samples": 20,
+          "sample_interval_seconds": 0.03333333432674408,
+          "expected_direction_component_space": [
+            1.0,
+            0.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.00018240690180791662,
+          "feet": {
+            "L": {
+              "bone": "foot_l",
+              "min_ankle_height_cm": 8.415568144843391,
+              "max_ankle_height_cm": 19.53914346452801,
+              "height_band_cm": 2.7808938299211547,
+              "stable_sample_count": 4,
+              "stable_sample_frames": [
+                12,
+                13,
+                14,
+                15
+              ],
+              "stable_support_phases": [
+                0.6,
+                0.65,
+                0.7,
+                0.75
+              ],
+              "projected_support_speed_cm_s": 227.9284175829627,
+              "support_speed_mad_cm_s": 19.028269298946967,
+              "inferred_velocity_reversal_phase": 0.5053274118893841,
+              "ankle_height_at_frontmost_above_own_min_cm": 2.2141821415108325,
+              "suggested_low_support_entry_phase": 0.55,
+              "suggested_low_support_entry_seconds": 0.3666666775941849,
+              "minimum_height_phase": 0.6
+            },
+            "R": {
+              "bone": "foot_r",
+              "min_ankle_height_cm": 8.507818148202645,
+              "max_ankle_height_cm": 19.48422189294942,
+              "height_band_cm": 2.744100936186694,
+              "stable_sample_count": 7,
+              "stable_sample_frames": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "stable_support_phases": [
+                0.15,
+                0.2,
+                0.25,
+                0.3,
+                0.35,
+                0.4,
+                0.45
+              ],
+              "projected_support_speed_cm_s": 160.69810943855904,
+              "support_speed_mad_cm_s": 13.623460896504355,
+              "inferred_velocity_reversal_phase": 0.9935987126728182,
+              "ankle_height_at_frontmost_above_own_min_cm": 5.7407821576018705,
+              "suggested_low_support_entry_phase": 0.04418544362105806,
+              "suggested_low_support_entry_seconds": 0.029456963291924595,
+              "minimum_height_phase": 0.2
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            183.18191575424052,
+            -4.976038661088083,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            183.18191575424052,
+            0.0,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            122.12128080899136,
+            0.0,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 31.21926509240268,
+          "left_right_speed_relative_difference": 0.2949623783525492,
+          "minimum_ankle_height_asymmetry_cm": 0.09225000335925415,
+          "kinematic_speed_confidence": "medium",
+          "root_motion_speed_calibration_required": true,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        }
+      }
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_shoot_run_b.json",
+      "sample_sha256": "2d2349d1401c4f5bbe8c00befc30a19c3ab2447c58d1fc4bfb3a792ceec864f2",
+      "cycle_eligible": true,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_b_Manny",
+      "retarget_version": "ContactV2",
+      "modes": {
+        "native": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakSource/Animations/SB_girl013b_wp04a_shoot_run_b",
+          "duration_seconds": 0.6666666865348816,
+          "unique_cycle_samples": 20,
+          "sample_interval_seconds": 0.03333333432674408,
+          "expected_direction_component_space": [
+            -1.0,
+            0.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.12636940626893362,
+          "feet": {
+            "L": {
+              "bone": "Bip001-L-Foot",
+              "min_ankle_height_cm": 13.68269941311415,
+              "max_ankle_height_cm": 28.8087584620437,
+              "height_band_cm": 3.781514762232387,
+              "stable_sample_count": 4,
+              "stable_sample_frames": [
+                7,
+                8,
+                9,
+                10
+              ],
+              "stable_support_phases": [
+                0.35,
+                0.4,
+                0.45,
+                0.5
+              ],
+              "projected_support_speed_cm_s": 339.374286668388,
+              "support_speed_mad_cm_s": 67.80448523361505,
+              "inferred_velocity_reversal_phase": 0.18871567141964907,
+              "ankle_height_at_frontmost_above_own_min_cm": 4.989177373303576,
+              "suggested_low_support_entry_phase": 0.23923271467553892,
+              "suggested_low_support_entry_seconds": 0.15948848120348627,
+              "minimum_height_phase": 0.5
+            },
+            "R": {
+              "bone": "Bip001-R-Foot",
+              "min_ankle_height_cm": 13.173378219611081,
+              "max_ankle_height_cm": 25.765383961946227,
+              "height_band_cm": 3.1480014355837866,
+              "stable_sample_count": 3,
+              "stable_sample_frames": [
+                17,
+                18,
+                19
+              ],
+              "stable_support_phases": [
+                0.85,
+                0.9,
+                0.95
+              ],
+              "projected_support_speed_cm_s": 272.8422215667287,
+              "support_speed_mad_cm_s": 3.488510796616765,
+              "inferred_velocity_reversal_phase": 0.6924879726783842,
+              "ankle_height_at_frontmost_above_own_min_cm": 5.476846754379295,
+              "suggested_low_support_entry_phase": 0.7491159712674839,
+              "suggested_low_support_entry_seconds": 0.499410662395253,
+              "minimum_height_phase": 0.9
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            -276.3307323633455,
+            0.7726250870932674,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            -276.3307323633455,
+            0.0,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            -184.2204937324287,
+            0.0,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 29.11327459501544,
+          "left_right_speed_relative_difference": 0.19604332948968994,
+          "minimum_ankle_height_asymmetry_cm": 0.5093211935030695,
+          "kinematic_speed_confidence": "medium",
+          "root_motion_speed_calibration_required": true,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        },
+        "manny": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_b_Manny",
+          "duration_seconds": 0.6666666865348816,
+          "unique_cycle_samples": 20,
+          "sample_interval_seconds": 0.03333333432674408,
+          "expected_direction_component_space": [
+            -1.0,
+            0.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.13061931224506768,
+          "feet": {
+            "L": {
+              "bone": "foot_l",
+              "min_ankle_height_cm": 8.503022699756656,
+              "max_ankle_height_cm": 24.1378308631802,
+              "height_band_cm": 3.9087020408558857,
+              "stable_sample_count": 2,
+              "stable_sample_frames": [
+                9,
+                10
+              ],
+              "stable_support_phases": [
+                0.45,
+                0.5
+              ],
+              "projected_support_speed_cm_s": 419.12454465841233,
+              "support_speed_mad_cm_s": 20.510839946881703,
+              "inferred_velocity_reversal_phase": 0.17079822313888315,
+              "ankle_height_at_frontmost_above_own_min_cm": 7.277325277364426,
+              "suggested_low_support_entry_phase": 0.36237225076392365,
+              "suggested_low_support_entry_seconds": 0.2415815077089722,
+              "minimum_height_phase": 0.5
+            },
+            "R": {
+              "bone": "foot_r",
+              "min_ankle_height_cm": 7.97654349994086,
+              "max_ankle_height_cm": 20.992080302418515,
+              "height_band_cm": 3.2538842006194137,
+              "stable_sample_count": 3,
+              "stable_sample_frames": [
+                17,
+                18,
+                19
+              ],
+              "stable_support_phases": [
+                0.85,
+                0.9,
+                0.95
+              ],
+              "projected_support_speed_cm_s": 282.01852824413754,
+              "support_speed_mad_cm_s": 3.6066531330139355,
+              "inferred_velocity_reversal_phase": 0.6924880477259331,
+              "ankle_height_at_frontmost_above_own_min_cm": 5.661060136330818,
+              "suggested_low_support_entry_phase": 0.749116057375453,
+              "suggested_low_support_entry_seconds": 0.49941071980056745,
+              "minimum_height_phase": 0.9
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            -285.6251813771515,
+            0.008397081952971671,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            -285.6251813771515,
+            0.0,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            -190.41679325963014,
+            0.0,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 30.092383366134698,
+          "left_right_speed_relative_difference": 0.327124760793994,
+          "minimum_ankle_height_asymmetry_cm": 0.526479199815796,
+          "kinematic_speed_confidence": "medium",
+          "root_motion_speed_calibration_required": true,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        }
+      }
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_shoot_run_f.json",
+      "sample_sha256": "bf953efdc890c79813c11a6a520a5c09bd723743d85e41b1280f8227f9e37c5c",
+      "cycle_eligible": true,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_f_Manny",
+      "retarget_version": "ContactV2",
+      "modes": {
+        "native": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakSource/Animations/SB_girl013b_wp04a_shoot_run_f",
+          "duration_seconds": 0.6666666865348816,
+          "unique_cycle_samples": 20,
+          "sample_interval_seconds": 0.03333333432674408,
+          "expected_direction_component_space": [
+            1.0,
+            0.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.00018680924865016257,
+          "feet": {
+            "L": {
+              "bone": "Bip001-L-Foot",
+              "min_ankle_height_cm": 12.459253831272164,
+              "max_ankle_height_cm": 57.07813338903684,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 1,
+              "stable_sample_frames": [
+                9
+              ],
+              "stable_support_phases": [
+                0.45
+              ],
+              "projected_support_speed_cm_s": 387.90153120795145,
+              "support_speed_mad_cm_s": 0.0,
+              "inferred_velocity_reversal_phase": 0.32711080413760146,
+              "ankle_height_at_frontmost_above_own_min_cm": 5.1272163843950125,
+              "suggested_low_support_entry_phase": 0.3296735430628809,
+              "suggested_low_support_entry_seconds": 0.2197823685919454,
+              "minimum_height_phase": 0.45
+            },
+            "R": {
+              "bone": "Bip001-R-Foot",
+              "min_ankle_height_cm": 13.1103319369995,
+              "max_ankle_height_cm": 57.237527052010044,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 2,
+              "stable_sample_frames": [
+                0,
+                19
+              ],
+              "stable_support_phases": [
+                0.0,
+                0.95
+              ],
+              "projected_support_speed_cm_s": 387.7070031641457,
+              "support_speed_mad_cm_s": 9.49099880468924,
+              "inferred_velocity_reversal_phase": 0.8312862791419541,
+              "ankle_height_at_frontmost_above_own_min_cm": 4.854373595205985,
+              "suggested_low_support_entry_phase": 0.8167709347045667,
+              "suggested_low_support_entry_seconds": 0.5445139726974917,
+              "minimum_height_phase": 0.95
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            387.90153120795145,
+            0.10810340990537701,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            387.90153120795145,
+            0.0,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            258.60102851221194,
+            0.0,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 9.296470760883494,
+          "left_right_speed_relative_difference": 0.0005014882081026419,
+          "minimum_ankle_height_asymmetry_cm": 0.6510781057273363,
+          "kinematic_speed_confidence": "low",
+          "root_motion_speed_calibration_required": true,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        },
+        "manny": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_f_Manny",
+          "duration_seconds": 0.6666666865348816,
+          "unique_cycle_samples": 20,
+          "sample_interval_seconds": 0.03333333432674408,
+          "expected_direction_component_space": [
+            1.0,
+            0.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.00019824771232325813,
+          "feet": {
+            "L": {
+              "bone": "foot_l",
+              "min_ankle_height_cm": 7.238430106092352,
+              "max_ankle_height_cm": 53.906220017616164,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 1,
+              "stable_sample_frames": [
+                9
+              ],
+              "stable_support_phases": [
+                0.45
+              ],
+              "projected_support_speed_cm_s": 400.9484767989706,
+              "support_speed_mad_cm_s": 0.0,
+              "inferred_velocity_reversal_phase": 0.327110865870076,
+              "ankle_height_at_frontmost_above_own_min_cm": 5.299668396172962,
+              "suggested_low_support_entry_phase": 0.3342204988520803,
+              "suggested_low_support_entry_seconds": 0.22281367254175158,
+              "minimum_height_phase": 0.45
+            },
+            "R": {
+              "bone": "foot_r",
+              "min_ankle_height_cm": 7.911396374437828,
+              "max_ankle_height_cm": 53.52279807134498,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 2,
+              "stable_sample_frames": [
+                0,
+                19
+              ],
+              "stable_support_phases": [
+                0.0,
+                0.95
+              ],
+              "projected_support_speed_cm_s": 400.74745922018155,
+              "support_speed_mad_cm_s": 9.81063263758844,
+              "inferred_velocity_reversal_phase": 0.8295730559468186,
+              "ankle_height_at_frontmost_above_own_min_cm": 7.2912955814547615,
+              "suggested_low_support_entry_phase": 0.8588824339508954,
+              "suggested_low_support_entry_seconds": 0.5725883063650578,
+              "minimum_height_phase": 0.95
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            400.9484767989706,
+            0.11180044761580585,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            400.9484767989706,
+            0.0,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            267.2989924987776,
+            0.0,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 9.60961505879942,
+          "left_right_speed_relative_difference": 0.0005013551376822814,
+          "minimum_ankle_height_asymmetry_cm": 0.6729662683454762,
+          "kinematic_speed_confidence": "low",
+          "root_motion_speed_calibration_required": true,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        }
+      }
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_shoot_run_l.json",
+      "sample_sha256": "9bb1ad4b617682241fec764b84407ef118894e9479b410f66acf6ed7d45f9972",
+      "cycle_eligible": true,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_l_Manny",
+      "retarget_version": "ContactV2",
+      "modes": {
+        "native": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakSource/Animations/SB_girl013b_wp04a_shoot_run_l",
+          "duration_seconds": 0.6666666865348816,
+          "unique_cycle_samples": 20,
+          "sample_interval_seconds": 0.03333333432674408,
+          "expected_direction_component_space": [
+            0.0,
+            -1.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.0005009071711876938,
+          "feet": {
+            "L": {
+              "bone": "Bip001-L-Foot",
+              "min_ankle_height_cm": 12.587608660772744,
+              "max_ankle_height_cm": 30.410297549454327,
+              "height_band_cm": 4.455672222170396,
+              "stable_sample_count": 4,
+              "stable_sample_frames": [
+                7,
+                8,
+                9,
+                10
+              ],
+              "stable_support_phases": [
+                0.35,
+                0.4,
+                0.45,
+                0.5
+              ],
+              "projected_support_speed_cm_s": 335.8922452319516,
+              "support_speed_mad_cm_s": 71.97574364036376,
+              "inferred_velocity_reversal_phase": 0.16617258706802818,
+              "ankle_height_at_frontmost_above_own_min_cm": 7.125497121757391,
+              "suggested_low_support_entry_phase": 0.2331880302110878,
+              "suggested_low_support_entry_seconds": 0.15545869144042176,
+              "minimum_height_phase": 0.5
+            },
+            "R": {
+              "bone": "Bip001-R-Foot",
+              "min_ankle_height_cm": 13.176880739930226,
+              "max_ankle_height_cm": 25.118805397564017,
+              "height_band_cm": 2.985481164408448,
+              "stable_sample_count": 3,
+              "stable_sample_frames": [
+                17,
+                18,
+                19
+              ],
+              "stable_support_phases": [
+                0.85,
+                0.9,
+                0.95
+              ],
+              "projected_support_speed_cm_s": 260.825356803028,
+              "support_speed_mad_cm_s": 3.8318031335051614,
+              "inferred_velocity_reversal_phase": 0.6700413801561254,
+              "ankle_height_at_frontmost_above_own_min_cm": 8.010386587336185,
+              "suggested_low_support_entry_phase": 0.7563812947549606,
+              "suggested_low_support_entry_seconds": 0.5042542115312533,
+              "minimum_height_phase": 0.9
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            1.6462777205125665,
+            -264.65715993653316,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            0.0,
+            -264.65715993653316,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            0.0,
+            -176.43811188262077,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 30.009987829844135,
+          "left_right_speed_relative_difference": 0.22348502978116064,
+          "minimum_ankle_height_asymmetry_cm": 0.5892720791574817,
+          "kinematic_speed_confidence": "medium",
+          "root_motion_speed_calibration_required": true,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        },
+        "manny": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_l_Manny",
+          "duration_seconds": 0.6666666865348816,
+          "unique_cycle_samples": 20,
+          "sample_interval_seconds": 0.03333333432674408,
+          "expected_direction_component_space": [
+            0.0,
+            -1.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.0005220238059467488,
+          "feet": {
+            "L": {
+              "bone": "foot_l",
+              "min_ankle_height_cm": 7.371088298609266,
+              "max_ankle_height_cm": 25.793229367957423,
+              "height_band_cm": 4.605535267337039,
+              "stable_sample_count": 1,
+              "stable_sample_frames": [
+                10
+              ],
+              "stable_support_phases": [
+                0.5
+              ],
+              "projected_support_speed_cm_s": 442.86397095101205,
+              "support_speed_mad_cm_s": 0.0,
+              "inferred_velocity_reversal_phase": 0.1547372712587764,
+              "ankle_height_at_frontmost_above_own_min_cm": 10.936710294141093,
+              "suggested_low_support_entry_phase": 0.3653749441762832,
+              "suggested_low_support_entry_seconds": 0.24358330337687004,
+              "minimum_height_phase": 0.5
+            },
+            "R": {
+              "bone": "foot_r",
+              "min_ankle_height_cm": 7.9801844969237266,
+              "max_ankle_height_cm": 20.323759779030695,
+              "height_band_cm": 3.085893820526742,
+              "stable_sample_count": 3,
+              "stable_sample_frames": [
+                17,
+                18,
+                19
+              ],
+              "stable_support_phases": [
+                0.85,
+                0.9,
+                0.95
+              ],
+              "projected_support_speed_cm_s": 269.5980430494807,
+              "support_speed_mad_cm_s": 3.9608428848145536,
+              "inferred_velocity_reversal_phase": 0.6700414848481453,
+              "ankle_height_at_frontmost_above_own_min_cm": 8.279796033535206,
+              "suggested_low_support_entry_phase": 0.7563811495837223,
+              "suggested_low_support_entry_seconds": 0.5042541147504248,
+              "minimum_height_phase": 0.9
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            2.2730792809871807,
+            -271.578464491888,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            0.0,
+            -271.578464491888,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            0.0,
+            -181.05231505703796,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 15.509935626987286,
+          "left_right_speed_relative_difference": 0.3912396114081211,
+          "minimum_ankle_height_asymmetry_cm": 0.6090961983144609,
+          "kinematic_speed_confidence": "low",
+          "root_motion_speed_calibration_required": true,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        }
+      }
+    },
+    {
+      "sample_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_shoot_run_r.json",
+      "sample_sha256": "b9c05315fc8c3ffdf232042a896e1ae4985720c5f840e99a64a917e31a054d51",
+      "cycle_eligible": true,
+      "manny_asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_r_Manny",
+      "retarget_version": "ContactV2",
+      "modes": {
+        "native": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakSource/Animations/SB_girl013b_wp04a_shoot_run_r",
+          "duration_seconds": 0.6666666865348816,
+          "unique_cycle_samples": 20,
+          "sample_interval_seconds": 0.03333333432674408,
+          "expected_direction_component_space": [
+            0.0,
+            1.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.00020121907612988146,
+          "feet": {
+            "L": {
+              "bone": "Bip001-L-Foot",
+              "min_ankle_height_cm": 14.132030120424687,
+              "max_ankle_height_cm": 54.56851195636803,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 2,
+              "stable_sample_frames": [
+                9,
+                10
+              ],
+              "stable_support_phases": [
+                0.45,
+                0.5
+              ],
+              "projected_support_speed_cm_s": 404.0282740296864,
+              "support_speed_mad_cm_s": 15.080138328361414,
+              "inferred_velocity_reversal_phase": 0.326223554827449,
+              "ankle_height_at_frontmost_above_own_min_cm": 2.8527615435469187,
+              "suggested_low_support_entry_phase": 0.35,
+              "suggested_low_support_entry_seconds": 0.23333334028720853,
+              "minimum_height_phase": 0.45
+            },
+            "R": {
+              "bone": "Bip001-R-Foot",
+              "min_ankle_height_cm": 14.312837921109818,
+              "max_ankle_height_cm": 53.47038646656816,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 2,
+              "stable_sample_frames": [
+                18,
+                19
+              ],
+              "stable_support_phases": [
+                0.9,
+                0.95
+              ],
+              "projected_support_speed_cm_s": 457.6698013598402,
+              "support_speed_mad_cm_s": 50.097012980913945,
+              "inferred_velocity_reversal_phase": 0.8260568436449539,
+              "ankle_height_at_frontmost_above_own_min_cm": 1.2224219081645202,
+              "suggested_low_support_entry_phase": 0.85,
+              "suggested_low_support_entry_seconds": 0.5666666835546493,
+              "minimum_height_phase": 0.9
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            4.678749066909404,
+            413.340600368487,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            0.0,
+            413.340600368487,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            0.0,
+            275.5604084579979,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 15.080138328361414,
+          "left_right_speed_relative_difference": 0.11720573909568158,
+          "minimum_ankle_height_asymmetry_cm": 0.18080780068513036,
+          "kinematic_speed_confidence": "high_for_kinematic_speed_only",
+          "root_motion_speed_calibration_required": false,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        },
+        "manny": {
+          "asset": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_r_Manny",
+          "duration_seconds": 0.6666666865348816,
+          "unique_cycle_samples": 20,
+          "sample_interval_seconds": 0.03333333432674408,
+          "expected_direction_component_space": [
+            0.0,
+            1.0
+          ],
+          "repeated_foot_endpoint_max_error_cm": 0.00020738434277275136,
+          "feet": {
+            "L": {
+              "bone": "foot_l",
+              "min_ankle_height_cm": 8.967461624222295,
+              "max_ankle_height_cm": 50.76398733413615,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 1,
+              "stable_sample_frames": [
+                9
+              ],
+              "stable_support_phases": [
+                0.45
+              ],
+              "projected_support_speed_cm_s": 433.20440340947357,
+              "support_speed_mad_cm_s": 0.0,
+              "inferred_velocity_reversal_phase": 0.32622359943380524,
+              "ankle_height_at_frontmost_above_own_min_cm": 2.9487012160537347,
+              "suggested_low_support_entry_phase": 0.35,
+              "suggested_low_support_entry_seconds": 0.23333334028720853,
+              "minimum_height_phase": 0.45
+            },
+            "R": {
+              "bone": "foot_r",
+              "min_ankle_height_cm": 9.154324845211136,
+              "max_ankle_height_cm": 49.628941249729536,
+              "height_band_cm": 6.0,
+              "stable_sample_count": 1,
+              "stable_sample_frames": [
+                19
+              ],
+              "stable_support_phases": [
+                0.95
+              ],
+              "projected_support_speed_cm_s": 421.2809530146369,
+              "support_speed_mad_cm_s": 0.0,
+              "inferred_velocity_reversal_phase": 0.8255747226609177,
+              "ankle_height_at_frontmost_above_own_min_cm": 4.872148970642513,
+              "suggested_low_support_entry_phase": 0.85,
+              "suggested_low_support_entry_seconds": 0.5666666835546493,
+              "minimum_height_phase": 0.9
+            }
+          },
+          "raw_robust_root_velocity_cm_s": [
+            4.83641393153621,
+            427.24267821205524,
+            0.0
+          ],
+          "recommended_axis_projected_root_velocity_cm_s": [
+            0.0,
+            427.24267821205524,
+            0.0
+          ],
+          "recommended_cycle_root_delta_cm": [
+            0.0,
+            284.8284606299195,
+            0.0
+          ],
+          "support_speed_mad_cm_s": 5.961725197418332,
+          "left_right_speed_relative_difference": 0.027523843942939743,
+          "minimum_ankle_height_asymmetry_cm": 0.18686322098884034,
+          "kinematic_speed_confidence": "low",
+          "root_motion_speed_calibration_required": true,
+          "retarget_height_review_required": false,
+          "event_confidence": "inferred_from_ankles_only; validate sole/toe contact before final notify authoring"
+        }
+      }
+    }
+  ]
+}

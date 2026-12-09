@@ -1,0 +1,51 @@
+{
+  "success": true,
+  "errors": [],
+  "reports": {
+    "lyra-preparation-report.json": {
+      "sha256": "311f8112120a26b480a178e0723a8ad631d220817fa20a83948d1e0d14263c49",
+      "success": true
+    },
+    "deployment-result.json": {
+      "sha256": "62b6cedd28371b355be77bab7973bf3f1a9e471bd51d00243aa3daa7841d5328",
+      "success": true
+    },
+    "deployed-routing-verification.json": {
+      "sha256": "8e87eface3a492c0159de7ee26f4ba5efd632668ceee53abaef8759043a329f7",
+      "success": true
+    },
+    "deployed-pose-verification.json": {
+      "sha256": "f0ec1434005ce017fbcf01bd577dc53566e3c10790529f7c8b7695fe98dee3b0",
+      "success": true
+    },
+    "post-root-adaptation-pose-verification.json": {
+      "sha256": "2f421ac066a4c627a7a75a626920ce848eb198b9cdc5efc4885e87801023974c",
+      "success": true
+    },
+    "cycle-provider-adaptation.json": {
+      "sha256": "c29646d0a8d51e9f993d2d5340222f02ddcf76e3414a38e469b995cc9120d15e",
+      "success": true
+    },
+    "final-original-asset-integrity.json": {
+      "sha256": "2815ed46f9bffa64d2f1ad9f9f18821d8362286b8ad12e97cda37e7874ded1f0",
+      "success": true
+    }
+  },
+  "visual_inspection_performed": false,
+  "engine": "5.8.2-56702186",
+  "runtime": {
+    "passed_assertions": 138,
+    "finite_mesh_sequences": 17,
+    "skin_sequences": 17,
+    "root_attribute_sequences": 8,
+    "locked_root_sequences": 8
+  },
+  "runtime_report_sha256": "620ec1d3b03fe623f858571b1f7870c5d80405369ad829726326365ec8a6b1ef",
+  "deployed_slots": 17,
+  "distinct_native_sources": 9,
+  "final_snapshot_asset_hashes_checked": 52,
+  "routing_assertions": 165,
+  "pose_scope": "17 complete deployed pose checks, followed by 2 targeted checks after enabling root attributes on those new copies; other poses unchanged.",
+  "fallbacks": "Crouch, start/stop/pivot/turn, ground jump transitions, rifle/AK47 fire/reload/equip and AimOffsets retain original Lyra behavior.",
+  "limitations": "Foot phases and root velocities inferred from ankle motion; no visual sole-ground inspection. Rifle upper-body retains original weapon grip. Six additive bases unresolved; raw deltas preserved."
+}

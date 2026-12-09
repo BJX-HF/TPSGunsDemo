@@ -1,0 +1,32 @@
+{
+  "mode": "apply",
+  "backup": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisSnowbreakDeploy_20261023T235656Z_612209ae",
+  "created_assets": [
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakLayers/ABP_Siris_Rifle",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakLayers/ABP_Siris_Unarmed"
+  ],
+  "saved_shared_assets": [
+    "/ShooterCore/Weapons/Rifle/B_WeaponInstance_ak47",
+    "/ShooterCore/Weapons/Rifle/B_WeaponInstance_Rifle",
+    "/Game/Characters/Siris_Youyou/Blueprints/B_Siris_CharacterPart"
+  ],
+  "success": true,
+  "requires_fresh_process_reload_and_runtime_numeric_validation": true
+}

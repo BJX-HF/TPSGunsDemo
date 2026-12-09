@@ -1,0 +1,81 @@
+{
+  "files": [
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Idle_Hipfire.uasset",
+      "sha256": "e212106527f844da4a7545cc198d40899e67f825623f458589a1e107158b7c43"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Idle_ADS.uasset",
+      "sha256": "f957a0246cd2b85f30d42a3382608cd8cef37104362ad64334415f8764e96bf8"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Idle_Ready.uasset",
+      "sha256": "6e1196cd34ffe195d8bbb8817a0b9ec8e6211ea0bd8411f3a2e713cbc32c9c18"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_IdleBreak_Fidget.uasset",
+      "sha256": "95914cb7659ec26c2841104ddfe6e223f3c5b3ad69512e5733294ec54e52dfef"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_IdleBreak_Fidget.uasset",
+      "sha256": "71007ec9b1d01cb41b948b0cdf02a53b10580a0e18dae3613e35a5c2f14d4edf"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jump_Start_Loop.uasset",
+      "sha256": "5ba00989f78039a437d6d108cf9dc3f066180bc0695cec4f69364af65d84b779"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jump_Fall_Loop.uasset",
+      "sha256": "cac2d3b06a460f35f3e02507cde89593778ca22f1cba0c2d52e2e13fe90f6055"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jump_Start_Loop.uasset",
+      "sha256": "322a582f5e374f0a61e08286caa9b3c624b05f13a249dbf169d487c385d750e8"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jump_Fall_Loop.uasset",
+      "sha256": "db45001add81a3e8bc014df9f19e7c8e4b39187d1864199e919a94e8a5de0606"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jog_Fwd.uasset",
+      "sha256": "59981042a6ae3c93946e853db38ffc3a74871eaf2cfe637f73b4b14b22079226"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jog_Bwd.uasset",
+      "sha256": "cffe3f0a7d581c1ceb12df6157dbba70797cfc35e49fdaf31b4526c8ab9d3545"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jog_Left.uasset",
+      "sha256": "ebe54d6e5fd2e5ffa60349115a1c6115463fd45d2bfc70c9ffb08ff5e3130f28"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jog_Right.uasset",
+      "sha256": "60ffcf83b34d29f29493eb585c02c10a3d604dc4e47a9d2f218959b034ca51bd"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jog_Fwd.uasset",
+      "sha256": "21befa5f7c6aaf56fc1189d7c7886cd2c3876e0f484391bde53f421c11cf86b1"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jog_Bwd.uasset",
+      "sha256": "6e28b026e2ecd1782caa032b24584732883da4ef4e62f4982b1ba539867e11d4"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jog_Left.uasset",
+      "sha256": "1bd3417f3fd8da633def304f01434125f7d803f8a4a9fb39db74faa1a469b196"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jog_Right.uasset",
+      "sha256": "cb5baeed2d1066b353a44b8b79cbcad2561e51d3d0309ee988e9cfabce78276f"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakLayers\\ABP_Siris_Rifle.uasset",
+      "sha256": "184d1d35ba8c42ade6834f6babd24d325cfc2161ecb2725734114460921507d6"
+    },
+    {
+      "path": "Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakLayers\\ABP_Siris_Unarmed.uasset",
+      "sha256": "e9151ff07c1be093c39408e7d2d20f3a0a9c853fc869f09b88bd4c01463514d9"
+    }
+  ],
+  "scope": "Pre-quality-review deployed animation assets and linked layers"
+}

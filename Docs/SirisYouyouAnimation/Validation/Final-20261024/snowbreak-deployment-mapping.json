@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "character": "Siris-Freefin",
+  "mappings": [
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Idle_Hipfire",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Rifle_Idle_Hipfire",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_stand.girl013b_wp04a_base_stand",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "source_file_sha256": "80903d5990b8c6a5bf10e40eef7e9f27417434422c3f62d0147ecc3e3d67fac8",
+      "semantic_review": {
+        "role": "idle",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; base_stand is the ordinary cyclic standing pose.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": "Preserved Lyra rifle spine_01 subtree; baked hand IK from actual hand transforms. Relative grip error cm=9.702002647043248e-14"
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Idle_ADS",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Rifle_Idle_ADS",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_stand.girl013b_wp04a_base_stand",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "source_file_sha256": "80903d5990b8c6a5bf10e40eef7e9f27417434422c3f62d0147ecc3e3d67fac8",
+      "semantic_review": {
+        "role": "aim",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; base_stand is the ordinary cyclic standing pose.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": "Preserved Lyra rifle spine_01 subtree; baked hand IK from actual hand transforms. Relative grip error cm=9.270329015350145e-14"
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Idle_Ready",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Unarmed_Idle_Ready",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_stand.girl013b_wp04a_base_stand",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "source_file_sha256": "80903d5990b8c6a5bf10e40eef7e9f27417434422c3f62d0147ecc3e3d67fac8",
+      "semantic_review": {
+        "role": "idle",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; base_stand is the ordinary cyclic standing pose.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": null
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_IdleBreak_Fidget",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Rifle_IdleBreak_Fidget",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_idle01.girl013b_wp04a_base_idle01",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx",
+      "source_file_sha256": "0447ac1392846f355b87109a6d6f5620970a62f5179c5636bc816d0e11044180",
+      "semantic_review": {
+        "role": "idle",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; base_idle01 is a 7.2-second idle break.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": "Preserved Lyra rifle spine_01 subtree; baked hand IK from actual hand transforms. Relative grip error cm=1.1253259133030263e-13"
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_IdleBreak_Fidget",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Unarmed_IdleBreak_Fidget",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_idle01.girl013b_wp04a_base_idle01",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx",
+      "source_file_sha256": "0447ac1392846f355b87109a6d6f5620970a62f5179c5636bc816d0e11044180",
+      "semantic_review": {
+        "role": "idle",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; base_idle01 is a 7.2-second idle break.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": null
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jump_Start_Loop",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Rifle_Jump_Start_Loop",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_jump_loop.girl013b_wp04a_base_jump_loop",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx",
+      "source_file_sha256": "7b216f6f0d1f91e431b046ec063ce008eca3e2c4222db7f2c9c93e5cce78f7c4",
+      "semantic_review": {
+        "role": "jump",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; sustained aerial loop, original endpoints equal; ground IK disabled throughout.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": "Preserved Lyra rifle spine_01 subtree; baked hand IK from actual hand transforms. Relative grip error cm=1.0259229704361359e-13"
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jump_Fall_Loop",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Rifle_Jump_Fall_Loop",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_fall_loop.girl013b_wp04a_base_fall_loop",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx",
+      "source_file_sha256": "ef42028e67db42827abe862c1cd0bb608b591dd3f312932043e655a66ff33466",
+      "semantic_review": {
+        "role": "jump",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; sustained aerial loop, original endpoints equal; ground IK disabled throughout.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": "Preserved Lyra rifle spine_01 subtree; baked hand IK from actual hand transforms. Relative grip error cm=9.143062404154891e-14"
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jump_Start_Loop",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Unarmed_Jump_Start_Loop",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_jump_loop.girl013b_wp04a_base_jump_loop",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx",
+      "source_file_sha256": "7b216f6f0d1f91e431b046ec063ce008eca3e2c4222db7f2c9c93e5cce78f7c4",
+      "semantic_review": {
+        "role": "jump",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; sustained aerial loop, original endpoints equal; ground IK disabled throughout.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": null
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jump_Fall_Loop",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Unarmed_Jump_Fall_Loop",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_fall_loop.girl013b_wp04a_base_fall_loop",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx",
+      "source_file_sha256": "ef42028e67db42827abe862c1cd0bb608b591dd3f312932043e655a66ff33466",
+      "semantic_review": {
+        "role": "jump",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; sustained aerial loop, original endpoints equal; ground IK disabled throughout.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": null
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Fwd",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Rifle_Jog_Fwd",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_f.girl013b_wp04a_shoot_run_f",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_f.fbx",
+      "source_file_sha256": "d825aa7f9e507415365e7f31ee01cdd8385bf17fb12bf379522a247b03ac394e",
+      "semantic_review": {
+        "role": "cycle",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": "Preserved Lyra rifle spine_01 subtree; baked hand IK from actual hand transforms. Relative grip error cm=1.2605877230392204e-13",
+        "root_motion_adaptation": "Cycles expose inferred velocity to the root-motion provider, with forced output-root locking under MontagesOnly."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Bwd",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Rifle_Jog_Bwd",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_b.girl013b_wp04a_shoot_run_b",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx",
+      "source_file_sha256": "3a6c341f28da7881ef2b06779958a942567de49cb73352d4481dce3945c3426c",
+      "semantic_review": {
+        "role": "cycle",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": "Preserved Lyra rifle spine_01 subtree; baked hand IK from actual hand transforms. Relative grip error cm=1.0141193036998325e-13",
+        "root_motion_adaptation": "Cycles expose inferred velocity to the root-motion provider, with forced output-root locking under MontagesOnly."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Left",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Rifle_Jog_Left",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_l.girl013b_wp04a_shoot_run_l",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx",
+      "source_file_sha256": "e62ccfabfdb5a7e8c665d91e80c07593574c2ed93d22cac38cc266a39857281e",
+      "semantic_review": {
+        "role": "cycle",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": "Preserved Lyra rifle spine_01 subtree; baked hand IK from actual hand transforms. Relative grip error cm=8.679757404494073e-14",
+        "root_motion_adaptation": "Cycles expose inferred velocity to the root-motion provider, with forced output-root locking under MontagesOnly."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Right",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Rifle_Jog_Right",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_r.girl013b_wp04a_shoot_run_r",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx",
+      "source_file_sha256": "587e8e5306514bddd71b3267b5a480ec5a24cdd4d7052525bd7ff5f7095f205f",
+      "semantic_review": {
+        "role": "cycle",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": "Preserved Lyra rifle spine_01 subtree; baked hand IK from actual hand transforms. Relative grip error cm=1.0081900993251589e-13",
+        "root_motion_adaptation": "Cycles expose inferred velocity to the root-motion provider, with forced output-root locking under MontagesOnly."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Fwd",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Unarmed_Jog_Fwd",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_loop.girl013b_wp04a_base_run_loop",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_run_loop.fbx",
+      "source_file_sha256": "7a23834378eb8d00bcc857c94b9fa9939f7d2c05f867ad3c34239b986aa0abd4",
+      "semantic_review": {
+        "role": "cycle",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": null,
+        "root_motion_adaptation": "Cycles expose inferred velocity to the root-motion provider, with forced output-root locking under MontagesOnly."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Bwd",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Unarmed_Jog_Bwd",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_b.girl013b_wp04a_shoot_run_b",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx",
+      "source_file_sha256": "3a6c341f28da7881ef2b06779958a942567de49cb73352d4481dce3945c3426c",
+      "semantic_review": {
+        "role": "cycle",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": null,
+        "root_motion_adaptation": "Cycles expose inferred velocity to the root-motion provider, with forced output-root locking under MontagesOnly."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Left",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Unarmed_Jog_Left",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_l.girl013b_wp04a_shoot_run_l",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx",
+      "source_file_sha256": "e62ccfabfdb5a7e8c665d91e80c07593574c2ed93d22cac38cc266a39857281e",
+      "semantic_review": {
+        "role": "cycle",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": null,
+        "root_motion_adaptation": "Cycles expose inferred velocity to the root-motion provider, with forced output-root locking under MontagesOnly."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Right",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Unarmed_Jog_Right",
+      "destination": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_r.girl013b_wp04a_shoot_run_r",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx",
+      "source_file_sha256": "587e8e5306514bddd71b3267b5a480ec5a24cdd4d7052525bd7ff5f7095f205f",
+      "semantic_review": {
+        "role": "cycle",
+        "reviewed": true,
+        "source_weapon": "pistol",
+        "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+        "timing_and_markers_reviewed": true,
+        "rifle_pose_fit_evidence": null,
+        "root_motion_adaptation": "Cycles expose inferred velocity to the root-motion provider, with forced output-root locking under MontagesOnly."
+      }
+    }
+  ]
+}

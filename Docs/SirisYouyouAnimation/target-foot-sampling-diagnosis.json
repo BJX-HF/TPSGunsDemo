@@ -1,0 +1,97 @@
+{
+  "diagnosis": "Target-foot motion/slip metrics were computed on MMD control bones rather than the configured deform-chain endpoints. These metrics cannot diagnose visible foot motion or retarget failure.",
+  "confirmed_harness_source": "Source/LyraEditor/Commandlets/LyraSirisTransitionValidation.cpp Bones(): target list foot names lack D suffix",
+  "audited_target_rig": {
+    "path": "/Game/Characters/Siris_Youyou/Rig/IKR_Siris_Youyou.IKR_Siris_Youyou",
+    "retarget_root": "腰",
+    "solver_count": 4,
+    "leg_and_toe_chains": [
+      {
+        "name": "LeftLeg",
+        "start": "足D_L",
+        "end": "足首D_L",
+        "goal": "LeftFootIK"
+      },
+      {
+        "name": "RightLeg",
+        "start": "足D_R",
+        "end": "足首D_R",
+        "goal": "RightFootIK"
+      },
+      {
+        "name": "LeftToe",
+        "start": "足先EX_L",
+        "end": "足先EX_L",
+        "goal": "None"
+      },
+      {
+        "name": "RightToe",
+        "start": "足先EX_R",
+        "end": "足先EX_R",
+        "goal": "None"
+      }
+    ]
+  },
+  "audited_assets_still_current": [
+    {
+      "path": "Content/Characters/Siris_Youyou/Rig/IKR_Siris_Youyou.uasset",
+      "audit_sha256": "e23d41625a3a2e9dc2fb42d24e91e3841174d2a9f1ab46906412fa786c7a34cf",
+      "current_sha256": "e23d41625a3a2e9dc2fb42d24e91e3841174d2a9f1ab46906412fa786c7a34cf",
+      "unchanged": true
+    },
+    {
+      "path": "Content/Characters/Siris_Youyou/Animations/RTG_Siris_Youyou.uasset",
+      "audit_sha256": "ff28c7d81692b6b502051669b2116e6b4b443d75b6b3089ebe506b761eb76afa",
+      "current_sha256": "ff28c7d81692b6b502051669b2116e6b4b443d75b6b3089ebe506b761eb76afa",
+      "unchanged": true
+    }
+  ],
+  "trace_coverage": [
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\transitions-stock.json",
+      "sha256": "37c80a2bc4aed0224f0a30f80f67a2794f7116f94359562aca3c44f039f85172",
+      "runs": [
+        {
+          "style": "Rifle",
+          "frames": 930,
+          "non_deform_ankles_present_every_frame": false,
+          "deform_ankles_present_any_frame": true
+        },
+        {
+          "style": "Unarmed",
+          "frames": 930,
+          "non_deform_ankles_present_every_frame": false,
+          "deform_ankles_present_any_frame": true
+        }
+      ]
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\transitions-candidate.json",
+      "sha256": "78039b495908f70021b2e26734945f27bc29d698e0848da84f6aac331eeed5bc",
+      "runs": [
+        {
+          "style": "Rifle",
+          "frames": 930,
+          "non_deform_ankles_present_every_frame": false,
+          "deform_ankles_present_any_frame": true
+        },
+        {
+          "style": "Unarmed",
+          "frames": 930,
+          "non_deform_ankles_present_every_frame": false,
+          "deform_ankles_present_any_frame": true
+        }
+      ]
+    }
+  ],
+  "required_probe": [
+    "Sample target ankle deform bones 足首D_L/R, optionally retain non-D 足首_L/R as explicitly labeled controls.",
+    "Add target 足D_L/R, ひざD_L/R and 足先EX_L/R; record component/world positions and quaternions with frame timestamps.",
+    "Compare target deform ankle component position against source foot_l/r component position plus [0,0,7.322] cm; quantify solver residual and height, not just nonzero motion.",
+    "Export source and target mesh component transforms to disambiguate component vs world coordinates.",
+    "Recompute floor slip only from deform ankles or skinned sole points. High-heel ankle Z is not sole clearance.",
+    "If D-bone results still fail, inspect active RTG node source mesh/processor, enabled Leg FK and RunIKRig goals, solver goal/end agreement and per-LOD skinweight influences."
+  ],
+  "asset_mutation": false,
+  "unreal_started": false
+}

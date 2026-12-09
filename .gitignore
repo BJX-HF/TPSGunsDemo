@@ -60,3 +60,19 @@ Desktop.ini
 *.crash
 AutoSDKInfo.json
 AutoSDKInfo.txt
+
+# Siris extraction tooling: local dependencies, credentials and generated caches.
+__pycache__/
+*.py[cod]
+/Build/Scripts/uatobj/
+/Build/Scripts/uatbin/
+/Tools/SirisYouyouAnimation/candidate-keys.json
+/Tools/SirisYouyouAnimation/CUE4Parse/
+/Tools/SirisYouyouAnimation/UEFormat/
+/Tools/SirisYouyouAnimation/io_scene_psk_psa/
+/Tools/SirisYouyouAnimation/**/bin/
+/Tools/SirisYouyouAnimation/**/obj/
+/Tools/SirisYouyouAnimation/smoke-*/
+/Tools/SirisYouyouAnimation/synthetic-smoke/
+/SourceArt/Characters/Siris_Youyou/Tools/blender_mmd_tools-main/
+/SourceArt/Characters/Siris_Youyou/Tools/opencc/

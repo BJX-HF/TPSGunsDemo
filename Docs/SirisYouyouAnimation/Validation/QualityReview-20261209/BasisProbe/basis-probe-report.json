@@ -1,0 +1,3688 @@
+{
+  "success": true,
+  "engine": "5.8.2-56702186+++UE5+Release-5.8",
+  "import_rotation_yaw_degrees": 90.0,
+  "source_model": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\girl013b_body01_skm.uemodel",
+  "source_model_sha256": "7031103d1b6f88c879139e3ee2def6b9729a6e154e3c5dccc3914d6d1bf133dd",
+  "scope": "Isolated source mesh+animations import basis experiment, identical ContactV2 retarget operations; no deployed assets changed.",
+  "protected_file_sha256_before": {
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_aim_walk_b.uasset": "27794d5a7ab80b65650aaf11d0fe99df493ecc7b919c5c51b2698d884dccd97f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_aim_walk_f.uasset": "fa172b5112a91af788a9edc0c224e8bab05a774757b3e13e91691870f5a0a48e",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_aim_walk_l.uasset": "f52f74bfe335d149620f25651f3a2dfc650f6767227b71b7ed0454ae1f4b957f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_aim_walk_r.uasset": "a16fd44f2b9075db093c0083afcd9e353ed70500464a4bdf4f0e36c2a2c68575",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_base_fall_end.uasset": "2591792e9c80c2c90849ed39b29d5f12695dd8dd35274b1f54426aac033b6234",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_base_fall_loop.uasset": "c1ac46500f9500f095bad97a7d4aa97738f962b1979112318e8d72beac400cc2",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_base_fall_start.uasset": "03f7c0980ace1a691f3e8829e22442e164cbab399c36643bbb3ca99cbdd379c6",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_base_idle01.uasset": "26825dcf459175b73da81044e7ccd6509bed7b0c3480ad66cc64cf67f860fb4c",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_base_jump_end.uasset": "f9ddf63051bcaef17f73cea1add4d68dc34d7fd260445fe7ef2b7123b8bb806d",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_base_jump_loop.uasset": "34d7b082c8d4814c061132d5eb2760244bf65e3e21e78e6ea4bf696ec750355a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_base_jump_start.uasset": "64a45fd3d7960b01ff27f6e44ad031de7345a674591bdc6c001ca9e06635ccfd",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_base_run_end.uasset": "ae154f0f1616e46375b200952554f0f73a4b469614d51017f8d6f94d5f8657e6",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_base_run_loop.uasset": "4b96b1fa62b4fabe58c88490dd8bdd21fcf4cbcddb865c3cf9489564319e2424",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_base_run_start_f.uasset": "6513e921da32991b2410502d9023c9cbd3400059138ce6d3c90e3472061388cd",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_base_run_start_l.uasset": "1ceabe14c8bed4fa804dee593d5ea87d993f6b6556943cb5426b6520f2dde61d",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_base_run_start_r.uasset": "27f776f4d1490e5cc6071f1a0ab7c2c84d1f9fc96a824ea6b6324d0b3bcc3fd5",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_base_rush_loop.uasset": "1e4e4a81863a00441785c0f9c5c55886bcb04f5b5242b1341f4c86812a147ea0",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_base_stand.uasset": "4cb89dd251feff9039b93edd6af697ed77df7d38ee6527d9229d24f39afcb6f2",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_base_walk_loop.uasset": "f379b30346cece6ddc6937b1adaf9f0dd4fbc9f2cf5071ffd04a7f585a89d06a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_shoot_run_b.uasset": "d74ff2e583320a9e90aae354afb3b100b880946cfa4162387c5510ad99726803",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_shoot_run_f.uasset": "6b784dbbb0adddd5e03423e30fa4619a75177ed7ea6809ffe4ed3d6c26989f48",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_shoot_run_l.uasset": "ebf0f22fb5452be3b7f06b98ba93d253eb628acad393d72cadf38dfe3c6fbd96",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Animations\\SB_girl013b_wp04a_shoot_run_r.uasset": "090c3fe1115b024eb413bbf16ad3cc0dca8fbe7b871a5800ce26337ddfdaae5e",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Mesh\\SK_Snowbreak_Freefin.uasset": "5c5a749038bdcabb6d42fdc951daa1a7e5ee4aa0f18b00426d4e13cf18bc612a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Mesh\\SK_Snowbreak_Freefin_Skeleton.uasset": "efef790a0168435b580774834fadb49e80e3774fcbb69a4f766a44c44a9011aa",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Rig\\IKR_Manny_SnowbreakTarget.uasset": "a432d0ab245a10a7f715423a9ff88824e0fce0229e1293221e1fc9ac328ebf9d",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Rig\\IKR_Snowbreak_Freefin.uasset": "d499973e3c76b91d73323732370b949a59771366802d97b9f6c89d31801434a4",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Rig\\RTG_Freefin_To_Manny.uasset": "fed4fd6458765bcbdca6d640ec6e415d2c4205b9da630975aa76abdda0dced0a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakSource\\Rig\\RTG_Freefin_To_Manny_ContactV2.uasset": "44665cb6898c3b54ff4be741faac2eb15b31ed5ba930035ba9ad075eaf467b96",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SB_girl013b_wp04a_aim_walk_b_Manny.uasset": "45a40e28e46391fba4f514d076507aa1fcc707af7ee6305a9da3e39785296fcf",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SB_girl013b_wp04a_aim_walk_f_Manny.uasset": "9ae5172fa0bb8422d7eca9c4800572b77c9c10d56cfb3966384ef25c973db057",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SB_girl013b_wp04a_aim_walk_l_Manny.uasset": "68c89e0c26c65ca6fa46c093459001936d46b3cb302a09f8f71ca8329fdaf4d5",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SB_girl013b_wp04a_aim_walk_r_Manny.uasset": "8f6b48c9f08760ced8a93e0213e10b2ae293763f148d4cdd41b3f74a749ca28b",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SB_girl013b_wp04a_base_idle01_Manny.uasset": "9093625db25b1b35b7bdeff0bbbe8155d59ea4244448113050ebed72cca8ad24",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SB_girl013b_wp04a_base_jump_end_Manny.uasset": "8fbeb7a900fdd493f3f7ffc1209fdc5dce66eb4d0862f2134a1af7b8023726e1",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SB_girl013b_wp04a_base_jump_loop_Manny.uasset": "eabddb0601735d5b572de9cef4f3cfecc018413a2d7fe945f55e5db409772b38",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SB_girl013b_wp04a_base_jump_start_Manny.uasset": "2843b4e792e8fa8f57bffbd141fae21aa11dc0042bfafb548f3bdbe20cfbaf98",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SB_girl013b_wp04a_base_rush_loop_Manny.uasset": "d1de8a0fac139c4ac6e3e04c1e41b28e3f26976d9bc9f290285a51cdf9ca417a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SB_girl013b_wp04a_base_stand_Manny.uasset": "dabf1bfd2cfce221e71faebdb2d36544b7d8e5ece28427b7035577077ff757d6",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_IdleBreak_Fidget.uasset": "95914cb7659ec26c2841104ddfe6e223f3c5b3ad69512e5733294ec54e52dfef",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Idle_ADS.uasset": "f957a0246cd2b85f30d42a3382608cd8cef37104362ad64334415f8764e96bf8",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Idle_Hipfire.uasset": "e212106527f844da4a7545cc198d40899e67f825623f458589a1e107158b7c43",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jog_Bwd.uasset": "cffe3f0a7d581c1ceb12df6157dbba70797cfc35e49fdaf31b4526c8ab9d3545",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jog_Fwd.uasset": "59981042a6ae3c93946e853db38ffc3a74871eaf2cfe637f73b4b14b22079226",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jog_Left.uasset": "ebe54d6e5fd2e5ffa60349115a1c6115463fd45d2bfc70c9ffb08ff5e3130f28",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jog_Right.uasset": "60ffcf83b34d29f29493eb585c02c10a3d604dc4e47a9d2f218959b034ca51bd",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jump_Fall_Loop.uasset": "cac2d3b06a460f35f3e02507cde89593778ca22f1cba0c2d52e2e13fe90f6055",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jump_Start_Loop.uasset": "5ba00989f78039a437d6d108cf9dc3f066180bc0695cec4f69364af65d84b779",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_IdleBreak_Fidget.uasset": "71007ec9b1d01cb41b948b0cdf02a53b10580a0e18dae3613e35a5c2f14d4edf",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Idle_Ready.uasset": "6e1196cd34ffe195d8bbb8817a0b9ec8e6211ea0bd8411f3a2e713cbc32c9c18",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jog_Bwd.uasset": "6e28b026e2ecd1782caa032b24584732883da4ef4e62f4982b1ba539867e11d4",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jog_Fwd.uasset": "21befa5f7c6aaf56fc1189d7c7886cd2c3876e0f484391bde53f421c11cf86b1",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jog_Left.uasset": "1bd3417f3fd8da633def304f01434125f7d803f8a4a9fb39db74faa1a469b196",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jog_Right.uasset": "cb5baeed2d1066b353a44b8b79cbcad2561e51d3d0309ee988e9cfabce78276f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jump_Fall_Loop.uasset": "db45001add81a3e8bc014df9f19e7c8e4b39187d1864199e919a94e8a5de0606",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jump_Start_Loop.uasset": "322a582f5e374f0a61e08286caa9b3c624b05f13a249dbf169d487c385d750e8",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_aim_walk_b_Manny.uasset": "75810388185713477dcea4364b48383be95823888ccd17c3ba6e598524af09f3",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_aim_walk_f_Manny.uasset": "31dd4acf055e10c5139afbc77ae3ca5ed33724620677ab8ac34d1dd785fba8c8",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_aim_walk_l_Manny.uasset": "3b7c5702c7aa27e642ea3a6ee6366390bdcf0f1608c39d13e1f4f3a1cd52746f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_aim_walk_r_Manny.uasset": "3af9f1d04724e079a3a8732d6fcf524030c496caf5dabb3c14af73278c9a295d",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_base_fall_end_Manny.uasset": "7b9439cfc565b3dc4f6f1e59fbe901ea139123bf491d4158a8e25c1165cd7847",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_base_fall_loop_Manny.uasset": "507450141cd8bd17833b8202ac0441a622befb6d1f28a8fe0503d1424f1f2b79",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_base_fall_start_Manny.uasset": "e497cb24433c0d20b2ee184154419f3f0555343a6f7380bf473743bf052db531",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_base_idle01_Manny.uasset": "3d87ece6babd460ff1f580301798653e29257b682f513cbaf47f7b24176a167e",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_base_jump_end_Manny.uasset": "69dcd1246c14022d8205da1036b71ab25a1ad85366705f1100a4cc18dec4b0f8",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_base_jump_loop_Manny.uasset": "34775b51df6f7ed4e4663bebe796f8d87a034d0563696f005e014aa97fa51e16",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_base_jump_start_Manny.uasset": "cfc21a27e04429213bf1c5421c2f2d5b82236f8ff225d1d7bb8cbc92e8646c54",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_base_run_end_Manny.uasset": "7628295b36f1ee69e20f151ce80a4cb2e8d1634c0fd22a2cc7febc6c7cf59834",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_base_run_loop_Manny.uasset": "5830a42d2ccdb11cf7a4c767bf83bb13163a83b55c4ac6637b6418478c0be73e",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_base_run_start_f_Manny.uasset": "dbb7619a7a327741660f3e2ac4f540db8132bdae19d9847fa50dd715e9713bd8",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_base_run_start_l_Manny.uasset": "84f9b5b27f5bae83be63737157b83b31dd3bba428d8f8ad1cb8f9779b339a4db",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_base_run_start_r_Manny.uasset": "a945d8fc1f17e312519a86655ce0628028bf7fbded104707de770a071402a536",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_base_rush_loop_Manny.uasset": "2e445b6a1a600f6576a49a422f0c5cafcb99dc0026edd7d83e263ccdec51ef1a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_base_stand_Manny.uasset": "47a109739fccb3013149077ead6c07f2eb344e5d8fe96b2a4ab38907bfc50c69",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_base_walk_loop_Manny.uasset": "e9138e579e8b844def2ebe8d61a117854e50cd9d28f31b6dcec19caac9219a6e",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_shoot_run_b_Manny.uasset": "0f44cf2e0b6608539109a910c8325794c16a4e4984db7e9c89dbee7e2a5bf7d2",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_shoot_run_f_Manny.uasset": "8aee8763d6777dcf7b78bde1a44663e7f3c8688e3fe698d633dab707ad26481c",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_shoot_run_l_Manny.uasset": "696ba0f10768c09d1184c8a2720b8fc7c24045e1fc3df44accfa10b1f0e86421",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\ContactV2\\SB_girl013b_wp04a_shoot_run_r_Manny.uasset": "24a510baabfc791ab409b6f970797ac7cc5a163848c98abf8b06c374d0e8adfd",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Rifle_IdleBreak_Fidget.uasset": "de6b24f448dd0388c79e744c59a92947f293c52d850c19c0d62094874dc16898",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Rifle_Idle_ADS.uasset": "04e7bd002f2a8cc7939edf266594ab6f078a21d36aabd52ac7daad0c23a722d8",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Rifle_Idle_Hipfire.uasset": "bda1682005985295ffe803826b2cddcac6e6fae33f4dff77ab10ee4a5c336b8a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Rifle_Jog_Bwd.uasset": "c230a956cd084eb660c919abdd2c549ec9c40dc97efd980ae0d32ffe61649653",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Rifle_Jog_Fwd.uasset": "8759870535079757411861054b17966648b314d50e038e6e8c92e80def967a8f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Rifle_Jog_Left.uasset": "80a6eb739c56eb3b783baff284c8a1e31a726a7051549aabce0befc34897bc42",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Rifle_Jog_Right.uasset": "5daec93ac408f6047d84033defe414f4a557211177aaee7bd29e5d49865ec1a4",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Rifle_Jump_Fall_Loop.uasset": "e0bc723e4ed0e1ac177e6131f53bf305e81152975fcaa541064778d881fb816b",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Rifle_Jump_Start_Loop.uasset": "eaa595e3c847633d23f14491f86844a6116141106873f978c4d4c5758c4344a1",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Unarmed_IdleBreak_Fidget.uasset": "ca50a29f50cff21d8f9b2a7bdc2d215f0f8d81eb812393fcacf4dc58ce00a864",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Unarmed_Idle_Ready.uasset": "e9c6309b91cd9e71dd961df61a14ac5f4fb56d22897559935fc111f6eb86d225",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Unarmed_Jog_Bwd.uasset": "70dabc86517746cc7b59bc0624124fb6aa765675590605d7226ff02749eec369",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Unarmed_Jog_Fwd.uasset": "9ee8357624ef5b695a9fa02e777861724b4c5d23db9e7557588587b29c019d98",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Unarmed_Jog_Left.uasset": "e169586b3b1344b28fcd50570ee07f389413fb234f44e21502780644d3e451e8",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Unarmed_Jog_Right.uasset": "939e7bb0ce772de288f10ccebc6b31fcd7e17c8b2e5d0b139f3b65131931dbea",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Unarmed_Jump_Fall_Loop.uasset": "497f52616b26567177cf00e35c0d098afbdf2ad301639e1aea4fb794bb73b393",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakPrepared\\SF_Unarmed_Jump_Start_Loop.uasset": "86ff3cb83ad83aca600dafe4eebe9550a1ce8d7bc0fd3d67862d0075ebdc3256",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakLayers\\ABP_Siris_Rifle.uasset": "184d1d35ba8c42ade6834f6babd24d325cfc2161ecb2725734114460921507d6",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakLayers\\ABP_Siris_Unarmed.uasset": "e9151ff07c1be093c39408e7d2d20f3a0a9c853fc869f09b88bd4c01463514d9",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Meshes\\SK_Mannequin.uasset": "e5a5ed75dbe45225e9f8728bd289d00f1af5695b2603fa4e82600fa21f086fd0",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Meshes\\SKM_Manny.uasset": "ffc87f61b3e35c5c110839d7fbbc08a85b1865a9a72cfb659cdb456fe83a52ee",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\source-import-retarget-report.json": "715f3e0da2f35b1c6e037a21667822bad37b95bef997a49c0f1f0277168abd15",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\combined-locomotion-conversion-report.json": "ad4b4b1a476d69929c992fd9ea43c1042ac3ab6f4eb6c2888ba973611282541a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_stand.fbx": "80903d5990b8c6a5bf10e40eef7e9f27417434422c3f62d0147ecc3e3d67fac8",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx": "0447ac1392846f355b87109a6d6f5620970a62f5179c5636bc816d0e11044180",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_run_loop.fbx": "7a23834378eb8d00bcc857c94b9fa9939f7d2c05f867ad3c34239b986aa0abd4",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_f.fbx": "d825aa7f9e507415365e7f31ee01cdd8385bf17fb12bf379522a247b03ac394e",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx": "3a6c341f28da7881ef2b06779958a942567de49cb73352d4481dce3945c3426c",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx": "e62ccfabfdb5a7e8c665d91e80c07593574c2ed93d22cac38cc266a39857281e",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx": "587e8e5306514bddd71b3267b5a480ec5a24cdd4d7052525bd7ff5f7095f205f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx": "7b216f6f0d1f91e431b046ec063ce008eca3e2c4222db7f2c9c93e5cce78f7c4",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx": "ef42028e67db42827abe862c1cd0bb608b591dd3f312932043e655a66ff33466",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\girl013b_body01_skm.uemodel": "7031103d1b6f88c879139e3ee2def6b9729a6e154e3c5dccc3914d6d1bf133dd"
+  },
+  "clips": [
+    {
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_stand.girl013b_wp04a_base_stand",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "fbx_sha256": "80903d5990b8c6a5bf10e40eef7e9f27417434422c3f62d0147ecc3e3d67fac8",
+      "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisSource/Animations/SB_girl013b_wp04a_base_stand",
+      "target_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_stand_Manny",
+      "pose_samples": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\SB_girl013b_wp04a_base_stand.json",
+      "animation_import_rotation": "<Struct 'Rotator' (0x00000121F883BE78) {pitch: 0.000000, yaw: 90.000000, roll: 0.000000}>",
+      "source_summary": {
+        "root_01": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ]
+        },
+        "Bip001": {
+          "axis_ranges_cm": [
+            0.7514889240264901,
+            1.7763568394002505e-15,
+            0.0
+          ],
+          "start_position_cm": [
+            3.546020984649659,
+            5.1436437527006555,
+            90.72940063476564
+          ],
+          "end_position_cm": [
+            3.546020984649659,
+            5.1436437527006555,
+            90.72940063476564
+          ],
+          "start_quaternion_xyzw": [
+            -0.059215152485548345,
+            -0.07069562423408432,
+            0.7084392615420804,
+            0.6997210209333279
+          ]
+        },
+        "Bip001-Pelvis": {
+          "axis_ranges_cm": [
+            0.7514889240264901,
+            3.093891116634495e-07,
+            3.5555967059508475e-06
+          ],
+          "start_position_cm": [
+            3.546023795490154,
+            5.143643973964137,
+            90.72939716707752
+          ],
+          "end_position_cm": [
+            3.546023795490154,
+            5.143643973964137,
+            90.72939716707752
+          ],
+          "start_quaternion_xyzw": [
+            0.6391149939027353,
+            -0.0006594279873555209,
+            0.7690364870526534,
+            -0.010699126373257761
+          ]
+        },
+        "Bip001-L-Foot": {
+          "axis_ranges_cm": [
+            0.07492771783447161,
+            0.05616827343314057,
+            0.027519536057113214
+          ],
+          "start_position_cm": [
+            10.305978583362078,
+            -7.539218358753577,
+            13.602013570638618
+          ],
+          "end_position_cm": [
+            10.306830394398588,
+            -7.541756170435417,
+            13.602539916002101
+          ],
+          "start_quaternion_xyzw": [
+            -0.6929948664865119,
+            -0.0669459679566689,
+            0.7142287384528062,
+            -0.07178900727688327
+          ]
+        },
+        "Bip001-R-Foot": {
+          "axis_ranges_cm": [
+            0.08164385354094605,
+            0.24761203253610553,
+            0.08985020625183893
+          ],
+          "start_position_cm": [
+            -18.445928609980996,
+            -6.972682770681422,
+            14.127620211735895
+          ],
+          "end_position_cm": [
+            -18.44672826463443,
+            -6.98042839829718,
+            14.130698642884312
+          ],
+          "start_quaternion_xyzw": [
+            -0.6538988213616564,
+            0.05698623319243846,
+            0.7544094246313491,
+            -0.005943120036755484
+          ]
+        }
+      },
+      "target_summary": {
+        "root": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pelvis": {
+          "axis_ranges_cm": [
+            0.7767648696899414,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            3.665292501449585,
+            5.316649913787842,
+            93.78103637695312
+          ],
+          "end_position_cm": [
+            3.665292501449585,
+            5.316649913787842,
+            93.78103637695312
+          ],
+          "start_quaternion_xyzw": [
+            0.039596375758678574,
+            -0.7680907383201141,
+            -0.024678796437069626,
+            0.6386389447411248
+          ]
+        },
+        "spine_03": {
+          "axis_ranges_cm": [
+            0.7871560245461469,
+            0.01762743989450044,
+            0.004019803504021979
+          ],
+          "start_position_cm": [
+            0.35103095028625964,
+            4.776191797726095,
+            111.15578391394119
+          ],
+          "end_position_cm": [
+            0.35103095028625964,
+            4.776191797726095,
+            111.15578391394119
+          ],
+          "start_quaternion_xyzw": [
+            0.10406157703146039,
+            -0.7400439275689474,
+            -0.011808091441317864,
+            0.6643543801545724
+          ]
+        },
+        "hand_l": {
+          "axis_ranges_cm": [
+            1.5568309657871495,
+            2.560616707369248,
+            0.6531537758929034
+          ],
+          "start_position_cm": [
+            36.36227506062932,
+            6.705182087169173,
+            91.43882066633978
+          ],
+          "end_position_cm": [
+            36.36227506062932,
+            6.705182087169173,
+            91.43882066633978
+          ],
+          "start_quaternion_xyzw": [
+            0.3500491978754627,
+            0.6340376227139869,
+            -0.30622942734891334,
+            0.617806919575606
+          ]
+        },
+        "hand_r": {
+          "axis_ranges_cm": [
+            1.928557265321821,
+            1.940726344802492,
+            1.0084142124137827
+          ],
+          "start_position_cm": [
+            -37.54100353151928,
+            7.215883203793052,
+            132.860040103823
+          ],
+          "end_position_cm": [
+            -37.54100353151928,
+            7.215883203793052,
+            132.860040103823
+          ],
+          "start_quaternion_xyzw": [
+            0.16412789481368417,
+            0.6225022907963814,
+            -0.19386552552030156,
+            0.7402493432026972
+          ]
+        },
+        "foot_l": {
+          "axis_ranges_cm": [
+            0.08109769919611409,
+            0.054537741404436346,
+            0.12590326191688206
+          ],
+          "start_position_cm": [
+            10.669889910082178,
+            -7.720520414092728,
+            8.87205086027258
+          ],
+          "end_position_cm": [
+            10.67076331218482,
+            -7.723151250346509,
+            8.872437995523313
+          ],
+          "start_quaternion_xyzw": [
+            -0.02151752717373035,
+            -0.6730993810192867,
+            0.05887297685028618,
+            0.736890895514775
+          ]
+        },
+        "foot_r": {
+          "axis_ranges_cm": [
+            0.08438533544602222,
+            0.25595128851719373,
+            0.09287319424228002
+          ],
+          "start_position_cm": [
+            -19.06632718929476,
+            -7.207173863438095,
+            8.962886791738732
+          ],
+          "end_position_cm": [
+            -19.067153135538355,
+            -7.215198660044667,
+            8.9660697507435
+          ],
+          "start_quaternion_xyzw": [
+            -0.6744690458872122,
+            0.034205433106491726,
+            0.7317285551587366,
+            -0.09216732637599746
+          ]
+        }
+      },
+      "target_direction_evidence": {
+        "foot_l": {
+          "minimum_ankle_height_cm": 8.790089862524404,
+          "support_samples": 160,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            2.7755575615628915e-18,
+            -2.0816681711721684e-18
+          ],
+          "component_xy_range_cm": [
+            0.08109769919611409,
+            0.054537741404436346
+          ]
+        },
+        "foot_r": {
+          "minimum_ankle_height_cm": 8.87319655650122,
+          "support_samples": 160,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            -7.632783294297952e-18,
+            -1.6653345369377347e-17
+          ],
+          "component_xy_range_cm": [
+            0.08438533544602222,
+            0.25595128851719373
+          ]
+        }
+      },
+      "original_contact_v2_summary": {
+        "root": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 0.0,
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pelvis": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 0.7767648696899414,
+          "axis_ranges_cm": [
+            0.0,
+            0.7767648696899414,
+            0.0
+          ]
+        },
+        "hand_l": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 1.4628778790707435,
+          "axis_ranges_cm": [
+            1.028283503427886,
+            2.5133136372361484,
+            0.778687313907227
+          ]
+        },
+        "hand_r": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 2.712356227575842,
+          "axis_ranges_cm": [
+            0.14870339907338348,
+            2.6031113947077547,
+            1.2330089032487024
+          ]
+        },
+        "foot_l": {
+          "start_to_end_delta_cm": [
+            -0.0025098941420615972,
+            -0.0008462476014905462,
+            0.0007672649444145918
+          ],
+          "max_excursion_from_first_cm": 0.1170056821152741,
+          "axis_ranges_cm": [
+            0.06665393293626387,
+            0.08227445564445901,
+            0.09767268701064324
+          ]
+        },
+        "foot_r": {
+          "start_to_end_delta_cm": [
+            -0.008011638655210263,
+            0.0008097467131662484,
+            0.0031882102445734972
+          ],
+          "max_excursion_from_first_cm": 0.20802659525833392,
+          "axis_ranges_cm": [
+            0.2559133555939379,
+            0.08442781659811516,
+            0.09286732659786878
+          ]
+        }
+      }
+    },
+    {
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_idle01.girl013b_wp04a_base_idle01",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx",
+      "fbx_sha256": "0447ac1392846f355b87109a6d6f5620970a62f5179c5636bc816d0e11044180",
+      "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisSource/Animations/SB_girl013b_wp04a_base_idle01",
+      "target_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_idle01_Manny",
+      "pose_samples": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\SB_girl013b_wp04a_base_idle01.json",
+      "animation_import_rotation": "<Struct 'Rotator' (0x00000121F883A478) {pitch: 0.000000, yaw: 90.000000, roll: 0.000000}>",
+      "source_summary": {
+        "root_01": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ]
+        },
+        "Bip001": {
+          "axis_ranges_cm": [
+            29.210768699646003,
+            14.837980270385746,
+            1.7154617309570455
+          ],
+          "start_position_cm": [
+            3.546020984649659,
+            5.14364518321213,
+            90.72940063476564
+          ],
+          "end_position_cm": [
+            3.546020984649659,
+            5.14364518321213,
+            90.72940063476564
+          ],
+          "start_quaternion_xyzw": [
+            -0.059215152485548345,
+            -0.07069562423408432,
+            0.7084392615420804,
+            0.6997210209333279
+          ]
+        },
+        "Bip001-Pelvis": {
+          "axis_ranges_cm": [
+            29.21076873884988,
+            14.837981199205739,
+            1.715461788078926
+          ],
+          "start_position_cm": [
+            3.54602309445267,
+            5.14364563300511,
+            90.72938925656437
+          ],
+          "end_position_cm": [
+            3.54602309445267,
+            5.14364563300511,
+            90.72938925656437
+          ],
+          "start_quaternion_xyzw": [
+            0.6391149939027353,
+            -0.0006594279873555209,
+            0.7690364870526534,
+            -0.010699126373257761
+          ]
+        },
+        "Bip001-L-Foot": {
+          "axis_ranges_cm": [
+            8.859937737905046,
+            5.073994885762778,
+            1.4258741907432508
+          ],
+          "start_position_cm": [
+            10.319222771915845,
+            -7.54101418602805,
+            13.602241731182623
+          ],
+          "end_position_cm": [
+            10.32013382069579,
+            -7.5435410824372235,
+            13.602766203561394
+          ],
+          "start_quaternion_xyzw": [
+            -0.6930345636130525,
+            -0.06692979831787621,
+            0.7141898757268731,
+            -0.07180750061121137
+          ]
+        },
+        "Bip001-R-Foot": {
+          "axis_ranges_cm": [
+            30.574819251866472,
+            53.41700104354624,
+            33.05037083433754
+          ],
+          "start_position_cm": [
+            -18.438764730313654,
+            -6.970577364472344,
+            14.125847772256222
+          ],
+          "end_position_cm": [
+            -18.438769442117717,
+            -6.970573764403786,
+            14.125847526389798
+          ],
+          "start_quaternion_xyzw": [
+            -0.6539361502511922,
+            0.05699287710720892,
+            0.7543767643948869,
+            -0.005917828554008908
+          ]
+        }
+      },
+      "target_summary": {
+        "root": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pelvis": {
+          "axis_ranges_cm": [
+            30.19325828552246,
+            15.337049961090088,
+            1.773162841796875
+          ],
+          "start_position_cm": [
+            3.6652917861938477,
+            5.316651821136475,
+            93.7810287475586
+          ],
+          "end_position_cm": [
+            3.6652917861938477,
+            5.316651821136475,
+            93.7810287475586
+          ],
+          "start_quaternion_xyzw": [
+            0.039596375758678574,
+            -0.7680907383201141,
+            -0.024678796437069626,
+            0.6386389447411248
+          ]
+        },
+        "spine_03": {
+          "axis_ranges_cm": [
+            28.615838284590723,
+            12.066463466731264,
+            1.4058336060230232
+          ],
+          "start_position_cm": [
+            0.3510269412165723,
+            4.776193545915013,
+            111.15577564898126
+          ],
+          "end_position_cm": [
+            0.3510269412165723,
+            4.776193545915013,
+            111.15577564898126
+          ],
+          "start_quaternion_xyzw": [
+            0.1040615851678178,
+            -0.740044006719594,
+            -0.011808079796217862,
+            0.6643542909188569
+          ]
+        },
+        "hand_l": {
+          "axis_ranges_cm": [
+            57.3094108029879,
+            27.448477550773262,
+            23.798678405834508
+          ],
+          "start_position_cm": [
+            36.35987320611931,
+            6.747882098705393,
+            91.44657330951128
+          ],
+          "end_position_cm": [
+            36.360018192935975,
+            6.740933054019045,
+            91.44534883226953
+          ],
+          "start_quaternion_xyzw": [
+            0.3504942976856365,
+            0.6340125923247997,
+            -0.3052525938935839,
+            0.6180636164543899
+          ]
+        },
+        "hand_r": {
+          "axis_ranges_cm": [
+            78.89542104089693,
+            26.373194207817214,
+            47.73061827184689
+          ],
+          "start_position_cm": [
+            -37.5385347623011,
+            7.24351071447515,
+            132.88013798924516
+          ],
+          "end_position_cm": [
+            -37.538521969775715,
+            7.243509619204117,
+            132.88013994183808
+          ],
+          "start_quaternion_xyzw": [
+            0.16448958314608683,
+            0.6226506374408287,
+            -0.19393926766564393,
+            0.7400249463283457
+          ]
+        },
+        "foot_l": {
+          "axis_ranges_cm": [
+            9.157528962339022,
+            5.2023127096834285,
+            1.4738550595128856
+          ],
+          "start_position_cm": [
+            10.683487555071489,
+            -7.722437126300942,
+            8.871832208405195
+          ],
+          "end_position_cm": [
+            10.68442083047204,
+            -7.725062516590736,
+            8.872216398896157
+          ],
+          "start_quaternion_xyzw": [
+            -0.021533417127852984,
+            -0.6731407652579556,
+            0.058886037487288156,
+            0.7368515838917482
+          ]
+        },
+        "foot_r": {
+          "axis_ranges_cm": [
+            31.6038459457879,
+            55.21533022100262,
+            34.161984737334485
+          ],
+          "start_position_cm": [
+            -19.058925356015664,
+            -7.205019408998385,
+            8.961061305349737
+          ],
+          "end_position_cm": [
+            -19.058930671116258,
+            -7.204998233281799,
+            8.961058843144613
+          ],
+          "start_quaternion_xyzw": [
+            -0.674506520071724,
+            0.034217258531717025,
+            0.7316964561739382,
+            -0.09214352729197732
+          ]
+        }
+      },
+      "target_direction_evidence": {
+        "foot_l": {
+          "minimum_ankle_height_cm": 8.286520534291135,
+          "support_samples": 432,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            2.1741867565575981e-16,
+            -5.54420835373069e-16
+          ],
+          "component_xy_range_cm": [
+            9.157528962339022,
+            5.2023127096834285
+          ]
+        },
+        "foot_r": {
+          "minimum_ankle_height_cm": 7.961497146508158,
+          "support_samples": 348,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            -1.84256968827093,
+            2.4317809860351187
+          ],
+          "component_xy_range_cm": [
+            31.6038459457879,
+            55.21533022100262
+          ]
+        }
+      },
+      "original_contact_v2_summary": {
+        "root": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 0.0,
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pelvis": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 20.004493115181802,
+          "axis_ranges_cm": [
+            15.337048530578613,
+            30.19325828552246,
+            1.773162841796875
+          ]
+        },
+        "hand_l": {
+          "start_to_end_delta_cm": [
+            -0.005240447633973133,
+            -0.0011616529228817285,
+            -0.0021658923702432276
+          ],
+          "max_excursion_from_first_cm": 61.27588048402572,
+          "axis_ranges_cm": [
+            24.483388224434023,
+            65.54808512771433,
+            22.499421908298558
+          ]
+        },
+        "hand_r": {
+          "start_to_end_delta_cm": [
+            6.5370994768443325e-06,
+            -5.75495490373612e-06,
+            8.409588019731018e-06
+          ],
+          "max_excursion_from_first_cm": 53.72288576389243,
+          "axis_ranges_cm": [
+            21.61768885693421,
+            70.39260964980873,
+            42.533231735476846
+          ]
+        },
+        "foot_l": {
+          "start_to_end_delta_cm": [
+            -0.0025086099787205995,
+            -0.0009071072302511141,
+            0.0007721986099227252
+          ],
+          "max_excursion_from_first_cm": 9.637807288529185,
+          "axis_ranges_cm": [
+            5.536290921628724,
+            9.275395388116937,
+            4.715440069124838
+          ]
+        },
+        "foot_r": {
+          "start_to_end_delta_cm": [
+            1.0202680931215014e-05,
+            2.4091877470766576e-06,
+            3.4318173902647686e-07
+          ],
+          "max_excursion_from_first_cm": 46.74998047179247,
+          "axis_ranges_cm": [
+            52.781054634282384,
+            31.603222637627074,
+            34.16199004428081
+          ]
+        }
+      }
+    },
+    {
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_loop.girl013b_wp04a_base_run_loop",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_run_loop.fbx",
+      "fbx_sha256": "7a23834378eb8d00bcc857c94b9fa9939f7d2c05f867ad3c34239b986aa0abd4",
+      "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisSource/Animations/SB_girl013b_wp04a_base_run_loop",
+      "target_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_run_loop_Manny",
+      "pose_samples": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\SB_girl013b_wp04a_base_run_loop.json",
+      "animation_import_rotation": "<Struct 'Rotator' (0x0000012293A52A78) {pitch: 0.000000, yaw: 90.000000, roll: 0.000000}>",
+      "source_summary": {
+        "root_01": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ]
+        },
+        "Bip001": {
+          "axis_ranges_cm": [
+            3.9714187383651742,
+            2.027520656585694,
+            6.745826721191406
+          ],
+          "start_position_cm": [
+            -2.000001192092896,
+            -1.7722779830364743e-06,
+            84.85079956054689
+          ],
+          "end_position_cm": [
+            -2.000001192092896,
+            -1.7722779830364743e-06,
+            84.85079956054689
+          ],
+          "start_quaternion_xyzw": [
+            -0.0037331530095625898,
+            0.09687204845497839,
+            0.7471688801795412,
+            0.6575260711850096
+          ]
+        },
+        "Bip001-Pelvis": {
+          "axis_ranges_cm": [
+            3.971417932555256,
+            2.0275211129101334,
+            6.745826841516191
+          ],
+          "start_position_cm": [
+            -1.9999999264722803,
+            -1.2788954763926047e-06,
+            84.85080274397475
+          ],
+          "end_position_cm": [
+            -1.9999999264722803,
+            -1.2788954763926047e-06,
+            84.85080274397475
+          ],
+          "start_quaternion_xyzw": [
+            0.7489193206614897,
+            0.09541993021996703,
+            0.655735034325805,
+            0.005143229966167229
+          ]
+        },
+        "Bip001-L-Foot": {
+          "axis_ranges_cm": [
+            5.24734527173348,
+            94.87406573266973,
+            55.62120433785928
+          ],
+          "start_position_cm": [
+            5.37194864901063,
+            -32.106143676494256,
+            62.86487667834376
+          ],
+          "end_position_cm": [
+            5.371959918998343,
+            -32.10613971708003,
+            62.864874675258974
+          ],
+          "start_quaternion_xyzw": [
+            -0.30880232060123913,
+            0.6162081494174887,
+            0.2863435237945523,
+            -0.6655343941252639
+          ]
+        },
+        "Bip001-R-Foot": {
+          "axis_ranges_cm": [
+            5.3751393163642405,
+            96.84422345623167,
+            55.670581877057394
+          ],
+          "start_position_cm": [
+            -2.0994057173904883,
+            -9.337787234466475,
+            13.433226191168266
+          ],
+          "end_position_cm": [
+            -2.099329386457156,
+            -9.337278027475032,
+            13.4331740810781
+          ],
+          "start_quaternion_xyzw": [
+            -0.7091185110692385,
+            -0.01126934356578027,
+            0.704889185380668,
+            -0.01245694536881456
+          ]
+        }
+      },
+      "target_summary": {
+        "root": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pelvis": {
+          "axis_ranges_cm": [
+            4.104994535446167,
+            2.095715864392936,
+            6.97271728515625
+          ],
+          "start_position_cm": [
+            -2.0672688484191895,
+            6.887860308779636e-07,
+            87.70471954345703
+          ],
+          "end_position_cm": [
+            -2.0672688484191895,
+            6.887860308779636e-07,
+            87.70471954345703
+          ],
+          "start_quaternion_xyzw": [
+            0.019507063833325566,
+            -0.6554644788725283,
+            0.06720576723255604,
+            0.7519768455528741
+          ]
+        },
+        "spine_03": {
+          "axis_ranges_cm": [
+            2.313971266010332,
+            4.070033003683922,
+            7.0867096485790455
+          ],
+          "start_position_cm": [
+            -0.32216668621237976,
+            3.979596866780386,
+            104.81411678572394
+          ],
+          "end_position_cm": [
+            -0.32216747767452736,
+            3.979596708462469,
+            104.81411690327472
+          ],
+          "start_quaternion_xyzw": [
+            0.0445000267608207,
+            -0.6641991908781704,
+            0.15206273996966505,
+            0.7305724505947297
+          ]
+        },
+        "hand_l": {
+          "axis_ranges_cm": [
+            8.054017997832297,
+            6.980016927897687,
+            7.372444013637832
+          ],
+          "start_position_cm": [
+            -5.730333564738469,
+            35.19463880947842,
+            117.44173834235043
+          ],
+          "end_position_cm": [
+            -5.730343314365033,
+            35.19463655136191,
+            117.44173981391788
+          ],
+          "start_quaternion_xyzw": [
+            0.22827283515797664,
+            0.9590310139041773,
+            0.0999028152963915,
+            -0.1347978285979451
+          ]
+        },
+        "hand_r": {
+          "axis_ranges_cm": [
+            5.857105528183968,
+            10.89859975710931,
+            9.319082146707117
+          ],
+          "start_position_cm": [
+            -24.939574343062773,
+            20.666807907730405,
+            118.02892682221372
+          ],
+          "end_position_cm": [
+            -24.940497355974784,
+            20.667527858448924,
+            118.02655193879414
+          ],
+          "start_quaternion_xyzw": [
+            0.027883898595138165,
+            0.2794194842502139,
+            -0.6234748102467949,
+            0.729675545025462
+          ]
+        },
+        "foot_l": {
+          "axis_ranges_cm": [
+            5.396590537714318,
+            98.03359371602271,
+            57.49201352800172
+          ],
+          "start_position_cm": [
+            5.5526306329611375,
+            -33.186001499640746,
+            59.33941493534516
+          ],
+          "end_position_cm": [
+            5.552636100917542,
+            -33.18600411357754,
+            59.33940208155452
+          ],
+          "start_quaternion_xyzw": [
+            -0.6728750251890492,
+            -0.3150892436886365,
+            0.6325206714915457,
+            0.21880486540395908
+          ]
+        },
+        "foot_r": {
+          "axis_ranges_cm": [
+            5.498200732347756,
+            100.10148183833468,
+            57.54304975168892
+          ],
+          "start_position_cm": [
+            -2.1700197833476826,
+            -9.651863433511355,
+            8.245156802416375
+          ],
+          "end_position_cm": [
+            -2.1699376863305018,
+            -9.65132576592277,
+            8.245105529519606
+          ],
+          "start_quaternion_xyzw": [
+            -0.7305725200651738,
+            -0.02769192744918688,
+            0.6752290702870012,
+            -0.09778881694306024
+          ]
+        }
+      },
+      "target_direction_evidence": {
+        "foot_l": {
+          "minimum_ankle_height_cm": 5.978938592878649,
+          "support_samples": 2,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            7.050366135916953,
+            429.7136477062335
+          ],
+          "component_xy_range_cm": [
+            5.396590537714318,
+            98.03359371602271
+          ]
+        },
+        "foot_r": {
+          "minimum_ankle_height_cm": 5.717089714935689,
+          "support_samples": 1,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            1.8334225335521275,
+            435.278434256781
+          ],
+          "component_xy_range_cm": [
+            5.498200732347756,
+            100.10148183833468
+          ]
+        }
+      },
+      "original_contact_v2_summary": {
+        "root": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 0.0,
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pelvis": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 7.882428574192346,
+          "axis_ranges_cm": [
+            2.0957159784364023,
+            4.104994535446167,
+            6.97271728515625
+          ]
+        },
+        "hand_l": {
+          "start_to_end_delta_cm": [
+            -1.2810283138264822e-05,
+            1.9055912908072514e-05,
+            5.363827241922081e-06
+          ],
+          "max_excursion_from_first_cm": 17.529500253750474,
+          "axis_ranges_cm": [
+            19.06285668339936,
+            16.968289206631987,
+            9.951439833436766
+          ]
+        },
+        "hand_r": {
+          "start_to_end_delta_cm": [
+            0.0006733625938721843,
+            0.0009418780636272217,
+            -0.0024095367378151877
+          ],
+          "max_excursion_from_first_cm": 8.548059593087645,
+          "axis_ranges_cm": [
+            8.873652601520442,
+            2.89180084640912,
+            7.7792991566647345
+          ]
+        },
+        "foot_l": {
+          "start_to_end_delta_cm": [
+            7.730076589496093e-06,
+            -1.602536544176303e-05,
+            -1.0188032646851752e-05
+          ],
+          "max_excursion_from_first_cm": 80.4776866885935,
+          "axis_ranges_cm": [
+            98.01684383342855,
+            5.388104693994563,
+            57.491994799811614
+          ]
+        },
+        "foot_r": {
+          "start_to_end_delta_cm": [
+            0.000539877309424952,
+            -0.000107836679633877,
+            -5.8968534375480886e-05
+          ],
+          "max_excursion_from_first_cm": 78.34209145787496,
+          "axis_ranges_cm": [
+            98.77468927817617,
+            5.399421172398803,
+            57.54307011806262
+          ]
+        }
+      }
+    },
+    {
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_f.girl013b_wp04a_shoot_run_f",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_f.fbx",
+      "fbx_sha256": "d825aa7f9e507415365e7f31ee01cdd8385bf17fb12bf379522a247b03ac394e",
+      "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisSource/Animations/SB_girl013b_wp04a_shoot_run_f",
+      "target_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_f_Manny",
+      "pose_samples": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\SB_girl013b_wp04a_shoot_run_f.json",
+      "animation_import_rotation": "<Struct 'Rotator' (0x0000012293A53078) {pitch: 0.000000, yaw: 90.000000, roll: 0.000000}>",
+      "source_summary": {
+        "root_01": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ]
+        },
+        "Bip001": {
+          "axis_ranges_cm": [
+            4.0174505710601816,
+            1.6833548545837402,
+            6.1329803466796875
+          ],
+          "start_position_cm": [
+            -2.000001430511475,
+            -1.7722779830364743e-06,
+            84.55750274658205
+          ],
+          "end_position_cm": [
+            -2.000001430511475,
+            -1.7722779830364743e-06,
+            84.55750274658205
+          ],
+          "start_quaternion_xyzw": [
+            0.030708248973342886,
+            0.057639847812530065,
+            0.751212163016179,
+            0.6568218461087403
+          ]
+        },
+        "Bip001-Pelvis": {
+          "axis_ranges_cm": [
+            4.017451544818729,
+            1.683354814726879,
+            6.1329802661135915
+          ],
+          "start_position_cm": [
+            -2.0000022619577806,
+            -2.0509798777281333e-06,
+            84.55749863275163
+          ],
+          "end_position_cm": [
+            -2.0000022619577806,
+            -2.0509798777281333e-06,
+            84.55749863275163
+          ],
+          "start_quaternion_xyzw": [
+            0.7489044120181385,
+            0.03825965840371898,
+            0.6615199748726217,
+            -0.008348834836286345
+          ]
+        },
+        "Bip001-L-Foot": {
+          "axis_ranges_cm": [
+            3.8240861354904183,
+            98.05769504925942,
+            44.6188744103113
+          ],
+          "start_position_cm": [
+            4.429935608242522,
+            -37.16004327783513,
+            47.653238517276264
+          ],
+          "end_position_cm": [
+            4.42976031155037,
+            -37.16008589023825,
+            47.653287020854705
+          ],
+          "start_quaternion_xyzw": [
+            0.30854166349102863,
+            -0.6163657684236332,
+            -0.28653286331457894,
+            0.6654278320347614
+          ]
+        },
+        "Bip001-R-Foot": {
+          "axis_ranges_cm": [
+            4.792792686774173,
+            96.52055704022605,
+            44.47175325332364
+          ],
+          "start_position_cm": [
+            -2.1027463170119702,
+            -9.322836025350716,
+            13.136422160906584
+          ],
+          "end_position_cm": [
+            -2.102724904611806,
+            -9.32294497230079,
+            13.136437621257457
+          ],
+          "start_quaternion_xyzw": [
+            0.7091579276925531,
+            0.010964214100173062,
+            -0.7048581908838983,
+            0.012237252299773682
+          ]
+        }
+      },
+      "target_summary": {
+        "root": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pelvis": {
+          "axis_ranges_cm": [
+            4.152576684951782,
+            1.73997358840856,
+            6.339256286621094
+          ],
+          "start_position_cm": [
+            -2.0672714710235596,
+            -1.0926703453151276e-07,
+            87.40155029296875
+          ],
+          "end_position_cm": [
+            -2.0672714710235596,
+            -1.0926703453151276e-07,
+            87.40155029296875
+          ],
+          "start_quaternion_xyzw": [
+            0.03320686193410535,
+            -0.6607382648425126,
+            0.010086176871605845,
+            0.7498136560036165
+          ]
+        },
+        "spine_03": {
+          "axis_ranges_cm": [
+            2.365116649390281,
+            2.691740539353858,
+            6.33303538501039
+          ],
+          "start_position_cm": [
+            -0.39897763179821366,
+            2.436501444726651,
+            104.77482818496074
+          ],
+          "end_position_cm": [
+            -0.39897763179821366,
+            2.436501444726651,
+            104.77482818496074
+          ],
+          "start_quaternion_xyzw": [
+            0.011350066678350052,
+            -0.66686692521361,
+            0.1599521954575945,
+            0.727719022158167
+          ]
+        },
+        "hand_l": {
+          "axis_ranges_cm": [
+            2.5888121880829082,
+            4.277087759243514,
+            3.3343344152782493
+          ],
+          "start_position_cm": [
+            2.7266536989052454,
+            62.75622526986254,
+            132.24788598524248
+          ],
+          "end_position_cm": [
+            2.7266536989052454,
+            62.75622526986254,
+            132.24788598524248
+          ],
+          "start_quaternion_xyzw": [
+            0.4221973077904735,
+            0.9000767925415644,
+            -0.027105294036343597,
+            -0.10429047826993018
+          ]
+        },
+        "hand_r": {
+          "axis_ranges_cm": [
+            2.677171839377598,
+            6.3573496902257745,
+            3.0059772968032235
+          ],
+          "start_position_cm": [
+            -13.644192503342433,
+            52.726627845033256,
+            136.7147439696782
+          ],
+          "end_position_cm": [
+            -13.6442105452515,
+            52.72662867264575,
+            136.7147415697382
+          ],
+          "start_quaternion_xyzw": [
+            -0.07551232167575023,
+            0.17076245143841695,
+            -0.6677511883065538,
+            0.7205875553803766
+          ]
+        },
+        "foot_l": {
+          "axis_ranges_cm": [
+            3.918063411631337,
+            101.35581381903566,
+            46.11960634321171
+          ],
+          "start_position_cm": [
+            4.578900427060423,
+            -38.40990031826152,
+            43.6161301526722
+          ],
+          "end_position_cm": [
+            4.5787217113322995,
+            -38.409941175422944,
+            43.61618206792532
+          ],
+          "start_quaternion_xyzw": [
+            -0.6730291720196265,
+            -0.3148073472144195,
+            0.6324370208784125,
+            0.21897826917946778
+          ]
+        },
+        "foot_r": {
+          "axis_ranges_cm": [
+            4.892623057161759,
+            99.76698673850422,
+            45.958919818563146
+          ],
+          "start_position_cm": [
+            -2.1734834291387264,
+            -9.636374014374583,
+            7.938366626841287
+          ],
+          "end_position_cm": [
+            -2.173463404285086,
+            -9.636504335545728,
+            7.93838544105639
+          ],
+          "start_quaternion_xyzw": [
+            -0.7306115608553314,
+            -0.027376162926366014,
+            0.6752296443190307,
+            -0.0975818645075065
+          ]
+        }
+      },
+      "target_direction_evidence": {
+        "foot_l": {
+          "minimum_ankle_height_cm": 7.23842114523471,
+          "support_samples": 3,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            2.05671516495511,
+            413.46351375793466
+          ],
+          "component_xy_range_cm": [
+            3.918063411631337,
+            101.35581381903566
+          ]
+        },
+        "foot_r": {
+          "minimum_ankle_height_cm": 7.563900375716088,
+          "support_samples": 4,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            -0.6265124685126807,
+            394.8636929090875
+          ],
+          "component_xy_range_cm": [
+            4.892623057161759,
+            99.76698673850422
+          ]
+        }
+      },
+      "original_contact_v2_summary": {
+        "root": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 0.0,
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pelvis": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 7.2481752256017185,
+          "axis_ranges_cm": [
+            1.7399737023466741,
+            4.152576684951782,
+            6.339256286621094
+          ]
+        },
+        "hand_l": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 6.5585143888912265,
+          "axis_ranges_cm": [
+            7.635107403456871,
+            3.8305461452097767,
+            3.5683683249451974
+          ]
+        },
+        "hand_r": {
+          "start_to_end_delta_cm": [
+            3.2450763143287986e-07,
+            9.953833849607463e-06,
+            -4.07209316222179e-06
+          ],
+          "max_excursion_from_first_cm": 6.098141587322592,
+          "axis_ranges_cm": [
+            4.718274340485728,
+            4.456103862982509,
+            5.203908073793173
+          ]
+        },
+        "foot_l": {
+          "start_to_end_delta_cm": [
+            -5.084862448967442e-05,
+            0.0001849246168861285,
+            5.019421180207928e-05
+          ],
+          "max_excursion_from_first_cm": 77.30492157623375,
+          "axis_ranges_cm": [
+            99.80270729412939,
+            3.836481081336629,
+            46.66778991152381
+          ]
+        },
+        "foot_r": {
+          "start_to_end_delta_cm": [
+            -0.00011288896171279816,
+            -2.1388416541867628e-05,
+            1.4342747959972257e-05
+          ],
+          "max_excursion_from_first_cm": 72.039960733748,
+          "axis_ranges_cm": [
+            98.58374483586,
+            4.847543653770241,
+            45.61140169690715
+          ]
+        }
+      }
+    },
+    {
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_b.girl013b_wp04a_shoot_run_b",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx",
+      "fbx_sha256": "3a6c341f28da7881ef2b06779958a942567de49cb73352d4481dce3945c3426c",
+      "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisSource/Animations/SB_girl013b_wp04a_shoot_run_b",
+      "target_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_b_Manny",
+      "pose_samples": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\SB_girl013b_wp04a_shoot_run_b.json",
+      "animation_import_rotation": "<Struct 'Rotator' (0x0000012293A53878) {pitch: 0.000000, yaw: 90.000000, roll: 0.000000}>",
+      "source_summary": {
+        "root_01": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ]
+        },
+        "Bip001": {
+          "axis_ranges_cm": [
+            4.0174505710601816,
+            0.8620591163635255,
+            4.867698669433594
+          ],
+          "start_position_cm": [
+            -2.000001192092896,
+            -2.010696562138037e-06,
+            84.89981842041017
+          ],
+          "end_position_cm": [
+            -2.000001192092896,
+            -2.010696562138037e-06,
+            84.89981842041017
+          ],
+          "start_quaternion_xyzw": [
+            0.15975571436803593,
+            -0.07848582325617823,
+            0.7808224387559091,
+            0.5988609240965996
+          ]
+        },
+        "Bip001-Pelvis": {
+          "axis_ranges_cm": [
+            4.017449543235521,
+            0.8620595697203932,
+            4.867698879565708
+          ],
+          "start_position_cm": [
+            -1.9999985577055266,
+            -3.4057922966119797e-06,
+            84.89982182960847
+          ],
+          "end_position_cm": [
+            -1.9999985577055266,
+            -3.4057922966119797e-06,
+            84.89982182960847
+          ],
+          "start_quaternion_xyzw": [
+            0.7210864895194313,
+            -0.001061136546208985,
+            0.6498154508280529,
+            -0.240360205705745
+          ]
+        },
+        "Bip001-L-Foot": {
+          "axis_ranges_cm": [
+            3.996266980929498,
+            67.4167466812091,
+            15.528835772079923
+          ],
+          "start_position_cm": [
+            5.215852858743591,
+            -13.195340106153918,
+            28.808760912163752
+          ],
+          "end_position_cm": [
+            5.328023109171282,
+            -13.137148414531417,
+            28.809649233654937
+          ],
+          "start_quaternion_xyzw": [
+            -0.5687733464939917,
+            0.4285440117815857,
+            0.5278902888037952,
+            -0.46279450436540004
+          ]
+        },
+        "Bip001-R-Foot": {
+          "axis_ranges_cm": [
+            5.60723972632095,
+            65.77975388851462,
+            12.907546106111774
+          ],
+          "start_position_cm": [
+            -1.9878467658150916,
+            10.242910757605424,
+            13.250848053649143
+          ],
+          "end_position_cm": [
+            -1.9396695577748586,
+            10.284721361989911,
+            13.256853352640341
+          ],
+          "start_quaternion_xyzw": [
+            -0.7091108259916449,
+            -0.010691585637225946,
+            0.7049123721110409,
+            -0.012086111980100164
+          ]
+        }
+      },
+      "target_summary": {
+        "root": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pelvis": {
+          "axis_ranges_cm": [
+            4.15257453918457,
+            0.8910545511431565,
+            5.0314178466796875
+          ],
+          "start_position_cm": [
+            -2.067267656326294,
+            -1.5096478591658524e-06,
+            87.75538635253906
+          ],
+          "end_position_cm": [
+            -2.067267656326294,
+            -1.5096478591658524e-06,
+            87.75538635253906
+          ],
+          "start_quaternion_xyzw": [
+            0.2646142900473492,
+            -0.6403221786057995,
+            -0.028161259698832708,
+            0.7205371111472572
+          ]
+        },
+        "spine_03": {
+          "axis_ranges_cm": [
+            2.626316592150188,
+            0.8235472002004522,
+            5.314927466623516
+          ],
+          "start_position_cm": [
+            0.3700381633479166,
+            -4.888002370849541,
+            104.55291026040231
+          ],
+          "end_position_cm": [
+            0.36743968426843243,
+            -4.8892400739171205,
+            104.55292688293116
+          ],
+          "start_quaternion_xyzw": [
+            0.23376223243129501,
+            -0.6665375397700044,
+            0.04850997351410287,
+            0.7062079787397959
+          ]
+        },
+        "hand_l": {
+          "axis_ranges_cm": [
+            3.047143820885534,
+            2.2340720334631996,
+            3.8322012822554825
+          ],
+          "start_position_cm": [
+            2.0403004819578605,
+            36.705972684878404,
+            131.4085941235328
+          ],
+          "end_position_cm": [
+            1.8601445648106747,
+            36.6946270085955,
+            131.43470603589924
+          ],
+          "start_quaternion_xyzw": [
+            0.40626572089642576,
+            0.9115554893136101,
+            0.0005876368713257918,
+            -0.06335936086830915
+          ]
+        },
+        "hand_r": {
+          "axis_ranges_cm": [
+            2.703907824711438,
+            3.8145626763986016,
+            5.3639116835092295
+          ],
+          "start_position_cm": [
+            -13.772138460520692,
+            26.501855614263086,
+            134.6375533189779
+          ],
+          "end_position_cm": [
+            -13.920075499283094,
+            26.433239613837195,
+            134.63919541785603
+          ],
+          "start_quaternion_xyzw": [
+            -0.08227099418329274,
+            0.16900150311037954,
+            -0.6604421691775705,
+            0.7269705060279614
+          ]
+        },
+        "foot_l": {
+          "axis_ranges_cm": [
+            4.129255446693726,
+            69.68424645818081,
+            16.010885183530867
+          ],
+          "start_position_cm": [
+            5.391276278511334,
+            -13.639159175089883,
+            24.13782936193934
+          ],
+          "end_position_cm": [
+            5.507219865320261,
+            -13.578999764587046,
+            24.13873703633712
+          ],
+          "start_quaternion_xyzw": [
+            -0.5090842547093383,
+            -0.5599278875098979,
+            0.4304154365397971,
+            0.49199241293336715
+          ]
+        },
+        "foot_r": {
+          "axis_ranges_cm": [
+            5.795815456684083,
+            67.9922158370135,
+            13.324324190892963
+          ],
+          "start_position_cm": [
+            -2.0547006359160784,
+            10.587409458976916,
+            8.056634927187531
+          ],
+          "end_position_cm": [
+            -2.0049144921211113,
+            10.630654473289374,
+            8.0628465337386
+          ],
+          "start_quaternion_xyzw": [
+            -0.7305641768582777,
+            -0.027105399393896282,
+            0.6753122875254923,
+            -0.09744021311641149
+          ]
+        }
+      },
+      "target_direction_evidence": {
+        "foot_l": {
+          "minimum_ankle_height_cm": 8.127851852806252,
+          "support_samples": 9,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            -0.7839599530307969,
+            -333.04074926591437
+          ],
+          "component_xy_range_cm": [
+            4.129255446693726,
+            69.68424645818081
+          ]
+        },
+        "foot_r": {
+          "minimum_ankle_height_cm": 7.6677532050954085,
+          "support_samples": 8,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            0.6178811675984477,
+            -295.3695547781291
+          ],
+          "component_xy_range_cm": [
+            5.795815456684083,
+            67.9922158370135
+          ]
+        }
+      },
+      "original_contact_v2_summary": {
+        "root": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 0.0,
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pelvis": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 6.032201945650563,
+          "axis_ranges_cm": [
+            0.8910546147571949,
+            4.15257453918457,
+            5.0314178466796875
+          ]
+        },
+        "hand_l": {
+          "start_to_end_delta_cm": [
+            -0.08329017909171199,
+            0.227865264737094,
+            0.009890762250250873
+          ],
+          "max_excursion_from_first_cm": 6.009272144204167,
+          "axis_ranges_cm": [
+            3.6070566768467245,
+            3.2653003518653065,
+            5.03657464852904
+          ]
+        },
+        "hand_r": {
+          "start_to_end_delta_cm": [
+            0.025905088420028477,
+            0.1395658919921452,
+            0.03189851887935902
+          ],
+          "max_excursion_from_first_cm": 4.191622885194268,
+          "axis_ranges_cm": [
+            2.554430780865946,
+            3.310323373576489,
+            3.080481004988144
+          ]
+        },
+        "foot_l": {
+          "start_to_end_delta_cm": [
+            0.060144065447264694,
+            -0.11594506662529014,
+            0.0009152311766200683
+          ],
+          "max_excursion_from_first_cm": 52.816196454228866,
+          "axis_ranges_cm": [
+            68.60348194988299,
+            4.318273790455101,
+            15.635723394600163
+          ]
+        },
+        "foot_r": {
+          "start_to_end_delta_cm": [
+            0.04320206625373757,
+            -0.04976624013421471,
+            0.006204987445215693
+          ],
+          "max_excursion_from_first_cm": 42.52032441695846,
+          "axis_ranges_cm": [
+            67.99221507332686,
+            5.7958669954344,
+            13.015536802477655
+          ]
+        }
+      }
+    },
+    {
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_l.girl013b_wp04a_shoot_run_l",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx",
+      "fbx_sha256": "e62ccfabfdb5a7e8c665d91e80c07593574c2ed93d22cac38cc266a39857281e",
+      "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisSource/Animations/SB_girl013b_wp04a_shoot_run_l",
+      "target_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_l_Manny",
+      "pose_samples": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\SB_girl013b_wp04a_shoot_run_l.json",
+      "animation_import_rotation": "<Struct 'Rotator' (0x0000012293A55078) {pitch: 0.000000, yaw: 90.000000, roll: 0.000000}>",
+      "source_summary": {
+        "root_01": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ]
+        },
+        "Bip001": {
+          "axis_ranges_cm": [
+            1.4768797755241396,
+            2.9898691177368164,
+            4.867698669433594
+          ],
+          "start_position_cm": [
+            -2.000001430511475,
+            -1.2501114042717809e-05,
+            84.57678222656251
+          ],
+          "end_position_cm": [
+            -2.000001430511475,
+            -1.2501114042717809e-05,
+            84.57678222656251
+          ],
+          "start_quaternion_xyzw": [
+            0.1728330321231452,
+            0.04257707422357944,
+            0.9830851203041318,
+            -0.04312287089574546
+          ]
+        },
+        "Bip001-Pelvis": {
+          "axis_ranges_cm": [
+            1.4768799228011555,
+            2.989867467467673,
+            4.867698812341914
+          ],
+          "start_position_cm": [
+            -1.9999988808341522,
+            -1.0801369508973644e-05,
+            84.57678809673678
+          ],
+          "end_position_cm": [
+            -1.9999988808341522,
+            -1.0801369508973644e-05,
+            84.57678809673678
+          ],
+          "start_quaternion_xyzw": [
+            0.6082886236914615,
+            0.4209433875781513,
+            0.3854659910954946,
+            -0.5515501649447191
+          ]
+        },
+        "Bip001-L-Foot": {
+          "axis_ranges_cm": [
+            73.33542404458092,
+            3.1149361249623535,
+            18.045208632644695
+          ],
+          "start_position_cm": [
+            15.862406789361938,
+            6.184077327537366,
+            30.410302504922317
+          ],
+          "end_position_cm": [
+            15.862457416415037,
+            6.18367082360678,
+            30.410311668127427
+          ],
+          "start_quaternion_xyzw": [
+            0.684940641966358,
+            0.0665581555698891,
+            -0.08217084304993733,
+            0.7208843745444282
+          ]
+        },
+        "Bip001-R-Foot": {
+          "axis_ranges_cm": [
+            69.28326380086904,
+            1.7445349649015638,
+            12.219898506858698
+          ],
+          "start_position_cm": [
+            -13.767652221682676,
+            -3.5787981236349227,
+            13.254128097788858
+          ],
+          "end_position_cm": [
+            -13.767157112909446,
+            -3.578798018561515,
+            13.254052103055564
+          ],
+          "start_quaternion_xyzw": [
+            0.5362736174178238,
+            0.4641663498356859,
+            -0.5321197722195262,
+            0.46239458793854604
+          ]
+        }
+      },
+      "target_summary": {
+        "root": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pelvis": {
+          "axis_ranges_cm": [
+            1.5265541076660156,
+            3.0904301153514098,
+            5.031425476074219
+          ],
+          "start_position_cm": [
+            -2.067267894744873,
+            -9.153971404884942e-06,
+            87.4214859008789
+          ],
+          "end_position_cm": [
+            -2.067267894744873,
+            -9.153971404884942e-06,
+            87.4214859008789
+          ],
+          "start_quaternion_xyzw": [
+            0.5656486343461882,
+            -0.3644629409844316,
+            0.3977845501319248,
+            0.6236792755796952
+          ]
+        },
+        "spine_03": {
+          "axis_ranges_cm": [
+            0.6221166380154379,
+            2.4353861865601325,
+            5.251687114365652
+          ],
+          "start_position_cm": [
+            3.2298016426584866,
+            0.4928645227683057,
+            104.24994112416576
+          ],
+          "end_position_cm": [
+            3.229799085175745,
+            0.49286817583021436,
+            104.24994182218917
+          ],
+          "start_quaternion_xyzw": [
+            0.485387510521438,
+            -0.5039595623472984,
+            0.35075396309111107,
+            0.6224109426451311
+          ]
+        },
+        "hand_l": {
+          "axis_ranges_cm": [
+            1.8860911780659997,
+            3.4036989172548857,
+            4.057712981635547
+          ],
+          "start_position_cm": [
+            2.3845303449212025,
+            46.480909113957296,
+            134.32351091530174
+          ],
+          "end_position_cm": [
+            2.384667531681931,
+            46.4809522852359,
+            134.32345511002794
+          ],
+          "start_quaternion_xyzw": [
+            0.4286088559096308,
+            0.8959471522731985,
+            -0.09973876057154392,
+            -0.06021070178163703
+          ]
+        },
+        "hand_r": {
+          "axis_ranges_cm": [
+            1.4979345257881196,
+            4.786275491156005,
+            4.709429460452071
+          ],
+          "start_position_cm": [
+            -13.841984852951565,
+            34.48583846206258,
+            137.3107173252178
+          ],
+          "end_position_cm": [
+            -13.841886776609584,
+            34.48593720471298,
+            137.31067221701582
+          ],
+          "start_quaternion_xyzw": [
+            0.08164955691028851,
+            -0.16634772736861103,
+            0.6613386016899322,
+            -0.7268376967180901
+          ]
+        },
+        "foot_l": {
+          "axis_ranges_cm": [
+            75.80203121750333,
+            3.2129229854016153,
+            18.633610921331456
+          ],
+          "start_position_cm": [
+            16.395929072699204,
+            6.392070217069293,
+            25.793234556253694
+          ],
+          "end_position_cm": [
+            16.395975783745968,
+            6.39164413694867,
+            25.793247325578545
+          ],
+          "start_quaternion_xyzw": [
+            0.0011626519242327535,
+            -0.7343167737864934,
+            0.6745998254338508,
+            0.07544931743175452
+          ]
+        },
+        "foot_r": {
+          "axis_ranges_cm": [
+            71.61353932881342,
+            1.8032040799785056,
+            12.589822893535295
+          ],
+          "start_position_cm": [
+            -14.230752830161487,
+            -3.6991615087320504,
+            8.060026938499185
+          ],
+          "end_position_cm": [
+            -14.230227662589371,
+            -3.699169523134376,
+            8.059934836521833
+          ],
+          "start_quaternion_xyzw": [
+            -0.5421597319921224,
+            -0.49052618456749775,
+            0.4545695596724209,
+            -0.5087370663506889
+          ]
+        }
+      },
+      "target_direction_evidence": {
+        "foot_l": {
+          "minimum_ankle_height_cm": 7.159636404247088,
+          "support_samples": 9,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            331.62248007444936,
+            -1.7853903702819152
+          ],
+          "component_xy_range_cm": [
+            75.80203121750333,
+            3.2129229854016153
+          ]
+        },
+        "foot_r": {
+          "minimum_ankle_height_cm": 7.733919136937722,
+          "support_samples": 8,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            283.9724831462635,
+            2.578900112949153
+          ],
+          "component_xy_range_cm": [
+            71.61353932881342,
+            1.8032040799785056
+          ]
+        }
+      },
+      "original_contact_v2_summary": {
+        "root": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 0.0,
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pelvis": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 5.700502149468204,
+          "axis_ranges_cm": [
+            3.0904302305516467,
+            1.5265542268753052,
+            5.031425476074219
+          ]
+        },
+        "hand_l": {
+          "start_to_end_delta_cm": [
+            0.00011584586812318776,
+            -0.00016287279190407844,
+            -7.022067482864713e-05
+          ],
+          "max_excursion_from_first_cm": 6.999035463432882,
+          "axis_ranges_cm": [
+            5.488964378760372,
+            2.1993120123291874,
+            6.292435570281327
+          ]
+        },
+        "hand_r": {
+          "start_to_end_delta_cm": [
+            7.640830489208383e-06,
+            -8.849733376514735e-05,
+            -3.06176122251145e-05
+          ],
+          "max_excursion_from_first_cm": 4.228733692018974,
+          "axis_ranges_cm": [
+            3.061058372056472,
+            2.208558662783661,
+            2.834296762229826
+          ]
+        },
+        "foot_l": {
+          "start_to_end_delta_cm": [
+            -0.0004193134294254719,
+            -7.498016541518382e-05,
+            9.77146294189879e-06
+          ],
+          "max_excursion_from_first_cm": 56.85769266609995,
+          "axis_ranges_cm": [
+            3.17506377403976,
+            73.59591255010605,
+            18.4221508408111
+          ]
+        },
+        "foot_r": {
+          "start_to_end_delta_cm": [
+            -9.96433765365623e-06,
+            -0.000516115181383725,
+            -7.768323818879708e-05
+          ],
+          "max_excursion_from_first_cm": 45.943372859440316,
+          "axis_ranges_cm": [
+            1.8032188063947618,
+            71.61356477968508,
+            12.343575282106968
+          ]
+        }
+      }
+    },
+    {
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_r.girl013b_wp04a_shoot_run_r",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx",
+      "fbx_sha256": "587e8e5306514bddd71b3267b5a480ec5a24cdd4d7052525bd7ff5f7095f205f",
+      "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisSource/Animations/SB_girl013b_wp04a_shoot_run_r",
+      "target_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_r_Manny",
+      "pose_samples": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\SB_girl013b_wp04a_shoot_run_r.json",
+      "animation_import_rotation": "<Struct 'Rotator' (0x0000012293A54E78) {pitch: 0.000000, yaw: 90.000000, roll: 0.000000}>",
+      "source_summary": {
+        "root_01": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ]
+        },
+        "Bip001": {
+          "axis_ranges_cm": [
+            2.194515824317932,
+            3.985384225845338,
+            6.132980346679673
+          ],
+          "start_position_cm": [
+            -2.000000953674317,
+            -1.7722779830364743e-06,
+            85.75479125976564
+          ],
+          "end_position_cm": [
+            -2.000000953674317,
+            -1.7722779830364743e-06,
+            85.75479125976564
+          ],
+          "start_quaternion_xyzw": [
+            -0.012839837594036943,
+            0.02902489669086185,
+            0.9992805183650935,
+            0.02076390037140996
+          ]
+        },
+        "Bip001-Pelvis": {
+          "axis_ranges_cm": [
+            2.1945160471442797,
+            3.985385549515154,
+            6.132972882479365
+          ],
+          "start_position_cm": [
+            -2.000000933531878,
+            -1.2966571072557455e-06,
+            85.75479123235968
+          ],
+          "end_position_cm": [
+            -2.000000933531878,
+            -1.2966571072557455e-06,
+            85.75479123235968
+          ],
+          "start_quaternion_xyzw": [
+            -0.5181147185694811,
+            -0.5101906645723765,
+            -0.5019303297294672,
+            0.4683252804222008
+          ]
+        },
+        "Bip001-L-Foot": {
+          "axis_ranges_cm": [
+            82.28814858107866,
+            3.763152776337474,
+            40.60949692792989
+          ],
+          "start_position_cm": [
+            22.33860770286146,
+            7.085424314290577,
+            53.47535451277857
+          ],
+          "end_position_cm": [
+            22.33858440020189,
+            7.0856219104555045,
+            53.47532448182733
+          ],
+          "start_quaternion_xyzw": [
+            -0.6594574869451995,
+            0.14090993797476412,
+            -0.11227691603108574,
+            -0.7298315603058145
+          ]
+        },
+        "Bip001-R-Foot": {
+          "axis_ranges_cm": [
+            83.9779120165328,
+            5.360518723033074,
+            39.51715486236875
+          ],
+          "start_position_cm": [
+            18.340605477018997,
+            -1.7646488509585323,
+            14.314888273453356
+          ],
+          "end_position_cm": [
+            18.34071482815687,
+            -1.764675854581352,
+            14.314916697260799
+          ],
+          "start_quaternion_xyzw": [
+            0.5362504135710982,
+            0.46418012991262503,
+            -0.5321369470042947,
+            0.4623879005467963
+          ]
+        }
+      },
+      "target_summary": {
+        "root": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pelvis": {
+          "axis_ranges_cm": [
+            2.268327474594116,
+            4.119432255750951,
+            6.3392486572265625
+          ],
+          "start_position_cm": [
+            -2.067270040512085,
+            6.704270276713942e-07,
+            88.63911437988281
+          ],
+          "end_position_cm": [
+            -2.067270040512085,
+            6.704270276713942e-07,
+            88.63911437988281
+          ],
+          "start_quaternion_xyzw": [
+            0.48685989957023246,
+            -0.4839729124889785,
+            0.4903581932104876,
+            0.5369231793457468
+          ]
+        },
+        "spine_03": {
+          "axis_ranges_cm": [
+            2.9556184862207324,
+            2.3738949697948146,
+            6.37122445382326
+          ],
+          "start_position_cm": [
+            -3.1535520186142962,
+            1.7739194856336238,
+            106.17732503154267
+          ],
+          "end_position_cm": [
+            -3.1535520186142962,
+            1.7739194856336238,
+            106.17732503154267
+          ],
+          "start_quaternion_xyzw": [
+            0.3407367701478009,
+            -0.6002891964717636,
+            0.44358861104358993,
+            0.5716471623483742
+          ]
+        },
+        "hand_l": {
+          "axis_ranges_cm": [
+            3.032482429823384,
+            4.334465431722009,
+            4.760387370423587
+          ],
+          "start_position_cm": [
+            -11.502619812778422,
+            56.480550793366966,
+            134.08256770578876
+          ],
+          "end_position_cm": [
+            -11.502619812778422,
+            56.480550793366966,
+            134.08256770578876
+          ],
+          "start_quaternion_xyzw": [
+            0.4152704268869618,
+            0.9075294826329575,
+            7.47796387816635e-05,
+            -0.06277503574737389
+          ]
+        },
+        "hand_r": {
+          "axis_ranges_cm": [
+            2.6923545575976675,
+            4.909877075429797,
+            5.218148288528312
+          ],
+          "start_position_cm": [
+            -27.497696788923065,
+            43.880910936664606,
+            136.41265337153504
+          ],
+          "end_position_cm": [
+            -27.497696788923065,
+            43.880910936664606,
+            136.41265337153504
+          ],
+          "start_quaternion_xyzw": [
+            0.0815068282377292,
+            -0.1688980518806727,
+            0.6677612331373485,
+            -0.7203645053307582
+          ]
+        },
+        "foot_l": {
+          "axis_ranges_cm": [
+            85.05588716788537,
+            3.889731461626311,
+            41.95804621536403
+          ],
+          "start_position_cm": [
+            23.089963772200548,
+            7.3237768775822145,
+            49.63407935556013
+          ],
+          "end_position_cm": [
+            23.08993876468393,
+            7.3239799020677125,
+            49.63404801598494
+          ],
+          "start_quaternion_xyzw": [
+            -0.19040324028097083,
+            -0.7062861516774516,
+            0.6684514172345238,
+            -0.13445884439604694
+          ]
+        },
+        "foot_r": {
+          "axis_ranges_cm": [
+            86.77225413466553,
+            5.5225764030593965,
+            40.75275441991364
+          ],
+          "start_position_cm": [
+            18.957491193227924,
+            -1.8239533831273853,
+            9.156464030835487
+          ],
+          "end_position_cm": [
+            18.957610318372566,
+            -1.8239803841356217,
+            9.15649817834695
+          ],
+          "start_quaternion_xyzw": [
+            -0.5421384918581561,
+            -0.49054205028409187,
+            0.45458639246056043,
+            -0.5087293625676987
+          ]
+        }
+      },
+      "target_direction_evidence": {
+        "foot_l": {
+          "minimum_ankle_height_cm": 8.805956061532527,
+          "support_samples": 7,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            -200.719505860005,
+            18.14975239690284
+          ],
+          "component_xy_range_cm": [
+            85.05588716788537,
+            3.889731461626311
+          ]
+        },
+        "foot_r": {
+          "minimum_ankle_height_cm": 8.876165154190062,
+          "support_samples": 4,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            -446.6353133797045,
+            1.8557924120963771
+          ],
+          "component_xy_range_cm": [
+            86.77225413466553,
+            5.5225764030593965
+          ]
+        }
+      },
+      "original_contact_v2_summary": {
+        "root": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 0.0,
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pelvis": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 7.248168004388939,
+          "axis_ranges_cm": [
+            4.11943213253204,
+            2.2683277130126953,
+            6.3392486572265625
+          ]
+        },
+        "hand_l": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 9.654593297555058,
+          "axis_ranges_cm": [
+            7.233754066658847,
+            4.224221418684145,
+            6.660885138263282
+          ]
+        },
+        "hand_r": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 7.075523586601292,
+          "axis_ranges_cm": [
+            6.876596979868168,
+            2.229498030808273,
+            2.9391201954695987
+          ]
+        },
+        "foot_l": {
+          "start_to_end_delta_cm": [
+            0.0002041853797649651,
+            2.903731677150745e-05,
+            -2.1758459325837975e-05
+          ],
+          "max_excursion_from_first_cm": 64.6760139138533,
+          "axis_ranges_cm": [
+            3.8404803578825977,
+            84.24202140393575,
+            41.79652570991385
+          ]
+        },
+        "foot_r": {
+          "start_to_end_delta_cm": [
+            -1.0862051198046174e-05,
+            -0.00011789480112156525,
+            3.0736029671629694e-05
+          ],
+          "max_excursion_from_first_cm": 50.346704716106316,
+          "axis_ranges_cm": [
+            5.507471673429276,
+            84.97770384275147,
+            40.4746164045184
+          ]
+        }
+      }
+    },
+    {
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_jump_loop.girl013b_wp04a_base_jump_loop",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx",
+      "fbx_sha256": "7b216f6f0d1f91e431b046ec063ce008eca3e2c4222db7f2c9c93e5cce78f7c4",
+      "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisSource/Animations/SB_girl013b_wp04a_base_jump_loop",
+      "target_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_jump_loop_Manny",
+      "pose_samples": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\SB_girl013b_wp04a_base_jump_loop.json",
+      "animation_import_rotation": "<Struct 'Rotator' (0x0000012293A53E78) {pitch: 0.000000, yaw: 90.000000, roll: 0.000000}>",
+      "source_summary": {
+        "root_01": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ]
+        },
+        "Bip001": {
+          "axis_ranges_cm": [
+            0.47306287288665794,
+            0.748834878206253,
+            4.7859954833984375
+          ],
+          "start_position_cm": [
+            0.6860312223434448,
+            0.20564471281227267,
+            106.27200317382814
+          ],
+          "end_position_cm": [
+            0.6860312223434448,
+            0.20564471281227267,
+            106.27200317382814
+          ],
+          "start_quaternion_xyzw": [
+            0.021083601286986553,
+            -0.049871009775716846,
+            0.7140089185553257,
+            0.6980398472610115
+          ]
+        },
+        "Bip001-Pelvis": {
+          "axis_ranges_cm": [
+            0.4730628728866579,
+            0.748834878206253,
+            4.785995483558295
+          ],
+          "start_position_cm": [
+            0.6860316117332677,
+            0.20564239930063052,
+            106.27200085098806
+          ],
+          "end_position_cm": [
+            0.6860316117332677,
+            0.20564239930063052,
+            106.27200085098806
+          ],
+          "start_quaternion_xyzw": [
+            0.685011345593985,
+            -0.026286665834511225,
+            0.7277432033176672,
+            -0.021407887139179294
+          ]
+        },
+        "Bip001-L-Foot": {
+          "axis_ranges_cm": [
+            2.115992579714411,
+            2.811794133875921,
+            5.5181599788951345
+          ],
+          "start_position_cm": [
+            7.61732513789089,
+            3.905568204558982,
+            53.58577691043762
+          ],
+          "end_position_cm": [
+            7.61732513789089,
+            3.905568204558982,
+            53.58577691043762
+          ],
+          "start_quaternion_xyzw": [
+            -0.6506507093188829,
+            0.3047268866881406,
+            0.629444701056763,
+            -0.29596376011895575
+          ]
+        },
+        "Bip001-R-Foot": {
+          "axis_ranges_cm": [
+            2.961019746984488,
+            4.798857815586043,
+            5.624956859258262
+          ],
+          "start_position_cm": [
+            0.724883854463485,
+            -9.316753028661807,
+            27.96967221820278
+          ],
+          "end_position_cm": [
+            0.724883854463485,
+            -9.316753028661807,
+            27.96967221820278
+          ],
+          "start_quaternion_xyzw": [
+            -0.7070550724386329,
+            0.1750602057685272,
+            0.654066592947322,
+            -0.20401946202596352
+          ]
+        }
+      },
+      "target_summary": {
+        "root": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pelvis": {
+          "axis_ranges_cm": [
+            0.48897409439086914,
+            0.774021565914154,
+            4.9469757080078125
+          ],
+          "start_position_cm": [
+            0.7091059684753418,
+            0.21256108582019806,
+            109.84640502929688
+          ],
+          "end_position_cm": [
+            0.7091059684753418,
+            0.21256108582019806,
+            109.84640502929688
+          ],
+          "start_quaternion_xyzw": [
+            0.04874579438884802,
+            -0.7264240991006724,
+            -0.052012991571270595,
+            0.683539702199502
+          ]
+        },
+        "spine_03": {
+          "axis_ranges_cm": [
+            0.3249106194765099,
+            0.9580974046354243,
+            4.944817291455678
+          ],
+          "start_position_cm": [
+            0.24912473249451228,
+            -0.9039701582027304,
+            127.4938449559865
+          ],
+          "end_position_cm": [
+            0.24912473249451228,
+            -0.9039701582027304,
+            127.4938449559865
+          ],
+          "start_quaternion_xyzw": [
+            0.15825658970825338,
+            -0.68385360198794,
+            0.08948488382308947,
+            0.7066056597772215
+          ]
+        },
+        "hand_l": {
+          "axis_ranges_cm": [
+            0.8143028509301331,
+            1.8390302466884272,
+            6.606920629585858
+          ],
+          "start_position_cm": [
+            -17.05203249272404,
+            31.488831303374297,
+            164.08761876303024
+          ],
+          "end_position_cm": [
+            -17.05203249272404,
+            31.488831303374297,
+            164.08761876303024
+          ],
+          "start_quaternion_xyzw": [
+            0.4073813420101926,
+            0.6590259547899915,
+            0.3812349058943732,
+            -0.504366116648238
+          ]
+        },
+        "hand_r": {
+          "axis_ranges_cm": [
+            0.47132858600292593,
+            1.9128663624095434,
+            5.215506045653768
+          ],
+          "start_position_cm": [
+            -31.2581342803713,
+            16.539691681570844,
+            167.20296752800337
+          ],
+          "end_position_cm": [
+            -31.2581342803713,
+            16.539691681570844,
+            167.20296752800337
+          ],
+          "start_quaternion_xyzw": [
+            -0.0025534522103843015,
+            0.6863773891195348,
+            -0.31311447552019334,
+            0.6563831844334334
+          ]
+        },
+        "foot_l": {
+          "axis_ranges_cm": [
+            2.1871629011870386,
+            2.90634038747703,
+            5.703763490109445
+          ],
+          "start_position_cm": [
+            7.873516005443783,
+            4.03696238062404,
+            49.748205651402515
+          ],
+          "end_position_cm": [
+            7.873516005443783,
+            4.03696238062404,
+            49.748205651402515
+          ],
+          "start_quaternion_xyzw": [
+            -0.39126869365877925,
+            -0.6318786455246194,
+            0.2677856374014098,
+            0.6131305237011494
+          ]
+        },
+        "foot_r": {
+          "axis_ranges_cm": [
+            3.0606154987371257,
+            4.960296188404659,
+            5.814153094933644
+          ],
+          "start_position_cm": [
+            0.7492727993055306,
+            -9.630109426141534,
+            23.270516822447064
+          ],
+          "end_position_cm": [
+            0.7492727993055306,
+            -9.630109426141534,
+            23.270516822447064
+          ],
+          "start_quaternion_xyzw": [
+            0.7037459706473159,
+            -0.15459400687527558,
+            -0.6287410672236999,
+            0.29244994823442566
+          ]
+        }
+      },
+      "target_direction_evidence": {
+        "foot_l": {
+          "minimum_ankle_height_cm": 49.748205651402515,
+          "support_samples": 28,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            4.4734741079827405,
+            5.9364278756827025
+          ],
+          "component_xy_range_cm": [
+            2.1871629011870386,
+            2.90634038747703
+          ]
+        },
+        "foot_r": {
+          "minimum_ankle_height_cm": 23.270516822447064,
+          "support_samples": 27,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            -6.4693908993454725,
+            9.29067327598969
+          ],
+          "component_xy_range_cm": [
+            3.0606154987371257,
+            4.960296188404659
+          ]
+        }
+      },
+      "original_contact_v2_summary": {
+        "root": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 0.0,
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pelvis": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 4.946975708007864,
+          "axis_ranges_cm": [
+            0.7740216255187988,
+            0.48897406458854675,
+            4.9469757080078125
+          ]
+        },
+        "hand_l": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 5.614306889863237,
+          "axis_ranges_cm": [
+            2.9416837757251315,
+            0.941316898816126,
+            7.241361956900192
+          ]
+        },
+        "hand_r": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 4.388408292140949,
+          "axis_ranges_cm": [
+            1.0961732027085382,
+            0.4647631173092579,
+            4.3980385416167
+          ]
+        },
+        "foot_l": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 5.951430798890956,
+          "axis_ranges_cm": [
+            2.906371019445265,
+            2.1871771228249894,
+            5.7037658723343085
+          ]
+        },
+        "foot_r": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 6.431989530641896,
+          "axis_ranges_cm": [
+            4.960272683098287,
+            3.0606003534385158,
+            5.814151761947201
+          ]
+        }
+      }
+    },
+    {
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_fall_loop.girl013b_wp04a_base_fall_loop",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx",
+      "fbx_sha256": "ef42028e67db42827abe862c1cd0bb608b591dd3f312932043e655a66ff33466",
+      "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisSource/Animations/SB_girl013b_wp04a_base_fall_loop",
+      "target_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_fall_loop_Manny",
+      "pose_samples": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\SB_girl013b_wp04a_base_fall_loop.json",
+      "animation_import_rotation": "<Struct 'Rotator' (0x0000012293A55E78) {pitch: 0.000000, yaw: 90.000000, roll: 0.000000}>",
+      "source_summary": {
+        "root_01": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            -2.010696562138037e-06,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ]
+        },
+        "Bip001": {
+          "axis_ranges_cm": [
+            1.7763568394002505e-15,
+            0.03132629394531339,
+            2.0834732055664062
+          ],
+          "start_position_cm": [
+            8.832578659057619,
+            6.025957957870333,
+            99.94022369384767
+          ],
+          "end_position_cm": [
+            8.832578659057619,
+            6.025957957870333,
+            99.94022369384767
+          ],
+          "start_quaternion_xyzw": [
+            0.06566748765094318,
+            -0.14909520159667536,
+            0.7120529763773386,
+            0.6829633670692986
+          ]
+        },
+        "Bip001-Pelvis": {
+          "axis_ranges_cm": [
+            1.7763568394002505e-15,
+            0.03132629394531339,
+            2.0834732055664062
+          ],
+          "start_position_cm": [
+            8.832580323095433,
+            6.025960985955583,
+            99.94020408102917
+          ],
+          "end_position_cm": [
+            8.832580323095433,
+            6.025960985955583,
+            99.94020408102917
+          ],
+          "start_quaternion_xyzw": [
+            0.6475185031727332,
+            -0.09902611500927111,
+            0.7498853372516592,
+            -0.09265849971847978
+          ]
+        },
+        "Bip001-L-Foot": {
+          "axis_ranges_cm": [
+            0.49158668346964873,
+            0.10837482909388996,
+            4.776896374568686
+          ],
+          "start_position_cm": [
+            19.319977802629833,
+            15.267806293312383,
+            59.67390167463046
+          ],
+          "end_position_cm": [
+            19.319977802629833,
+            15.267806293312383,
+            59.67390167463046
+          ],
+          "start_quaternion_xyzw": [
+            -0.6387070680532568,
+            0.1436001265727156,
+            0.6989424713319321,
+            -0.2879439296729915
+          ]
+        },
+        "Bip001-R-Foot": {
+          "axis_ranges_cm": [
+            0.22047486992048348,
+            0.02281234449322156,
+            4.0268480775566715
+          ],
+          "start_position_cm": [
+            1.7010202542414277,
+            4.7068943353929455,
+            21.17288358973797
+          ],
+          "end_position_cm": [
+            1.7010202542414277,
+            4.7068943353929455,
+            21.17288358973797
+          ],
+          "start_quaternion_xyzw": [
+            -0.730329205520519,
+            0.18410738974358482,
+            0.6360036797796119,
+            -0.16799714257202375
+          ]
+        }
+      },
+      "target_summary": {
+        "root": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_position_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pelvis": {
+          "axis_ranges_cm": [
+            0.0,
+            0.0323796272277832,
+            2.1535491943359375
+          ],
+          "start_position_cm": [
+            9.129659652709961,
+            6.228643417358398,
+            103.30164337158203
+          ],
+          "end_position_cm": [
+            9.129659652709961,
+            6.228643417358398,
+            103.30164337158203
+          ],
+          "start_quaternion_xyzw": [
+            0.12077815659860569,
+            -0.7458727281556946,
+            -0.1232917326962682,
+            0.6433394585527736
+          ]
+        },
+        "spine_03": {
+          "axis_ranges_cm": [
+            0.0038879096358837018,
+            0.04632209507192986,
+            2.1411387065279825
+          ],
+          "start_position_cm": [
+            6.953378835913437,
+            2.3238836646128744,
+            120.38505974347765
+          ],
+          "end_position_cm": [
+            6.953378835913437,
+            2.3238836646128744,
+            120.38505974347765
+          ],
+          "start_quaternion_xyzw": [
+            0.02817779117619077,
+            -0.7409568808625397,
+            -0.09718843196061777,
+            0.6638850212799835
+          ]
+        },
+        "hand_l": {
+          "axis_ranges_cm": [
+            0.11975701715017806,
+            0.7800802716565904,
+            4.218881172510834
+          ],
+          "start_position_cm": [
+            56.790943235279265,
+            1.6531591608708887,
+            141.31162111739496
+          ],
+          "end_position_cm": [
+            56.79093408874539,
+            1.653246043917651,
+            141.31161220065053
+          ],
+          "start_quaternion_xyzw": [
+            0.6539937723274852,
+            0.16672282930933696,
+            0.48199676417530096,
+            0.5587260180701225
+          ]
+        },
+        "hand_r": {
+          "axis_ranges_cm": [
+            3.0006391917718886,
+            3.61615286239196,
+            8.867157702878274
+          ],
+          "start_position_cm": [
+            -25.332310354622813,
+            26.34959685659136,
+            155.48823454384694
+          ],
+          "end_position_cm": [
+            -25.332349171494446,
+            26.349555988855556,
+            155.48825307098306
+          ],
+          "start_quaternion_xyzw": [
+            -0.06625590967989298,
+            0.6570724510713685,
+            -0.6671641335343464,
+            0.3446127789286407
+          ]
+        },
+        "foot_l": {
+          "axis_ranges_cm": [
+            0.5081253772799386,
+            0.11178582453871044,
+            4.937562156717476
+          ],
+          "start_position_cm": [
+            19.96977040105394,
+            15.781336892666015,
+            56.041091110515666
+          ],
+          "end_position_cm": [
+            19.96977040105394,
+            15.781336892666015,
+            56.041091110515666
+          ],
+          "start_quaternion_xyzw": [
+            -0.2350076776404884,
+            -0.6248632734885193,
+            0.2697820589777291,
+            0.6939271730873303
+          ]
+        },
+        "foot_r": {
+          "axis_ranges_cm": [
+            0.22788362580813382,
+            0.023557460941185937,
+            4.162296976718153
+          ],
+          "start_position_cm": [
+            1.7582218401584273,
+            4.865195941882593,
+            16.245120502276386
+          ],
+          "end_position_cm": [
+            1.7582215641057823,
+            4.865195540411985,
+            16.245120181554284
+          ],
+          "start_quaternion_xyzw": [
+            0.7284319288837098,
+            -0.1673223964819976,
+            -0.6123567360781924,
+            0.25770015211082575
+          ]
+        }
+      },
+      "target_direction_evidence": {
+        "foot_l": {
+          "minimum_ankle_height_cm": 54.702762716847225,
+          "support_samples": 32,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            -0.4056285059997433,
+            -0.18008712833784468
+          ],
+          "component_xy_range_cm": [
+            0.5081253772799386,
+            0.11178582453871044
+          ]
+        },
+        "foot_r": {
+          "minimum_ankle_height_cm": 16.245120502276386,
+          "support_samples": 31,
+          "inferred_support_opposing_velocity_xy_cm_s": [
+            -0.00959823705824218,
+            -0.0009306550127461829
+          ],
+          "component_xy_range_cm": [
+            0.22788362580813382,
+            0.023557460941185937
+          ]
+        }
+      },
+      "original_contact_v2_summary": {
+        "root": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 0.0,
+          "axis_ranges_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pelvis": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 2.153792602059069,
+          "axis_ranges_cm": [
+            0.0323796272277832,
+            0.0,
+            2.1535491943359375
+          ]
+        },
+        "hand_l": {
+          "start_to_end_delta_cm": [
+            6.434839350077937e-05,
+            5.2105782053502026e-05,
+            -2.8492666558577184e-05
+          ],
+          "max_excursion_from_first_cm": 2.3695228889705593,
+          "axis_ranges_cm": [
+            0.6370212450021562,
+            0.3182955216923773,
+            2.2709649397270653
+          ]
+        },
+        "hand_r": {
+          "start_to_end_delta_cm": [
+            -3.0613138630286585e-05,
+            1.2332454364383238e-05,
+            7.41719674124397e-06
+          ],
+          "max_excursion_from_first_cm": 7.118024424574362,
+          "axis_ranges_cm": [
+            0.6304985075830252,
+            2.9707850877593245,
+            6.486720134871746
+          ]
+        },
+        "foot_l": {
+          "start_to_end_delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_excursion_from_first_cm": 3.6059932344505756,
+          "axis_ranges_cm": [
+            0.11176374985788051,
+            0.5081142278699851,
+            4.937567641756829
+          ]
+        },
+        "foot_r": {
+          "start_to_end_delta_cm": [
+            4.3554898079278814e-06,
+            9.452117461172804e-06,
+            1.835295748264798e-06
+          ],
+          "max_excursion_from_first_cm": 4.165388311650974,
+          "axis_ranges_cm": [
+            0.02358638499487231,
+            0.2278779072293684,
+            4.162294837376422
+          ]
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "source_mesh_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisSource/Mesh/SK_Freefin_Yaw90",
+  "mesh_import_rotation": "<Struct 'Rotator' (0x00000122906307F8) {pitch: 0.000000, yaw: 90.000000, roll: 0.000000}>",
+  "retargeter": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisSource/Rig/RTG_Freefin_Yaw90_To_Manny",
+  "foot_contact_setup": {
+    "reused": true
+  },
+  "source_bone_count": 415,
+  "changed_protected_files": []
+}

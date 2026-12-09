@@ -1,0 +1,631 @@
+{
+  "scope": "Captured source upper-body Cycle-to-Stop angular motion; no visual acceptance claim.",
+  "baseline": "stock",
+  "traces": {
+    "stock": {
+      "0.0": {
+        "Rifle": {
+          "style": "Rifle",
+          "stimulus_sha256": "b5eb5507114643a92953738a89524aeccd3e346f2515ee56542e45a22059f3e0",
+          "episodes": [
+            {
+              "first_frame": 270,
+              "last_frame": 283,
+              "stimulus": "phase_stop",
+              "prior_stable_cycle_seconds": 0.7333331108093262,
+              "stable_cycle_requirement_met": true,
+              "metrics": {
+                "spine_03_component": {
+                  "count": 15,
+                  "p95_degrees_s": 173.86043234408118,
+                  "max_degrees_s": 186.37564116547787,
+                  "peak_frame": 281
+                },
+                "hand_l_component": {
+                  "count": 15,
+                  "p95_degrees_s": 266.12178138750573,
+                  "max_degrees_s": 277.4367870223282,
+                  "peak_frame": 277
+                },
+                "hand_l_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 265.46280506454457,
+                  "max_degrees_s": 272.2471590402339,
+                  "peak_frame": 280
+                },
+                "hand_r_component": {
+                  "count": 15,
+                  "p95_degrees_s": 278.3073165710303,
+                  "max_degrees_s": 281.20974774240244,
+                  "peak_frame": 279
+                },
+                "hand_r_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 255.76773438811483,
+                  "max_degrees_s": 264.1939407600795,
+                  "peak_frame": 280
+                }
+              }
+            }
+          ],
+          "valid_stop_capture": true,
+          "finite_observations": true,
+          "missing_bone_samples": 0
+        },
+        "Unarmed": {
+          "style": "Unarmed",
+          "stimulus_sha256": "b5eb5507114643a92953738a89524aeccd3e346f2515ee56542e45a22059f3e0",
+          "episodes": [
+            {
+              "first_frame": 270,
+              "last_frame": 283,
+              "stimulus": "phase_stop",
+              "prior_stable_cycle_seconds": 1.616666555404663,
+              "stable_cycle_requirement_met": true,
+              "metrics": {
+                "spine_03_component": {
+                  "count": 15,
+                  "p95_degrees_s": 251.25217354198523,
+                  "max_degrees_s": 261.07162412571734,
+                  "peak_frame": 277
+                },
+                "hand_l_component": {
+                  "count": 15,
+                  "p95_degrees_s": 620.4440489721184,
+                  "max_degrees_s": 623.1212326401583,
+                  "peak_frame": 275
+                },
+                "hand_l_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 453.12648207901833,
+                  "max_degrees_s": 456.4742948621051,
+                  "peak_frame": 274
+                },
+                "hand_r_component": {
+                  "count": 15,
+                  "p95_degrees_s": 678.4425868315768,
+                  "max_degrees_s": 755.401143942896,
+                  "peak_frame": 281
+                },
+                "hand_r_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 672.4646691624996,
+                  "max_degrees_s": 683.6863594822761,
+                  "peak_frame": 281
+                }
+              }
+            }
+          ],
+          "valid_stop_capture": true,
+          "finite_observations": true,
+          "missing_bone_samples": 0
+        }
+      },
+      "0.1": {
+        "Rifle": {
+          "style": "Rifle",
+          "stimulus_sha256": "51de6d20ae75ca1bd3d089f45a257a743a087dde92cf55227374ffaf814f2a36",
+          "episodes": [
+            {
+              "first_frame": 276,
+              "last_frame": 289,
+              "stimulus": "phase_stop",
+              "prior_stable_cycle_seconds": 0.8333334922790527,
+              "stable_cycle_requirement_met": true,
+              "metrics": {
+                "spine_03_component": {
+                  "count": 15,
+                  "p95_degrees_s": 187.4777444363237,
+                  "max_degrees_s": 205.75194769860033,
+                  "peak_frame": 287
+                },
+                "hand_l_component": {
+                  "count": 15,
+                  "p95_degrees_s": 299.94345027690974,
+                  "max_degrees_s": 300.7601586261113,
+                  "peak_frame": 283
+                },
+                "hand_l_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 298.7810428135271,
+                  "max_degrees_s": 309.3781093079697,
+                  "peak_frame": 283
+                },
+                "hand_r_component": {
+                  "count": 15,
+                  "p95_degrees_s": 320.2297161854023,
+                  "max_degrees_s": 321.21994644353356,
+                  "peak_frame": 286
+                },
+                "hand_r_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 292.93995295814545,
+                  "max_degrees_s": 295.3955343864936,
+                  "peak_frame": 285
+                }
+              }
+            }
+          ],
+          "valid_stop_capture": true,
+          "finite_observations": true,
+          "missing_bone_samples": 0
+        },
+        "Unarmed": {
+          "style": "Unarmed",
+          "stimulus_sha256": "51de6d20ae75ca1bd3d089f45a257a743a087dde92cf55227374ffaf814f2a36",
+          "episodes": [
+            {
+              "first_frame": 276,
+              "last_frame": 289,
+              "stimulus": "phase_stop",
+              "prior_stable_cycle_seconds": 1.7166669368743896,
+              "stable_cycle_requirement_met": true,
+              "metrics": {
+                "spine_03_component": {
+                  "count": 15,
+                  "p95_degrees_s": 226.87636931881593,
+                  "max_degrees_s": 227.13518352206725,
+                  "peak_frame": 282
+                },
+                "hand_l_component": {
+                  "count": 15,
+                  "p95_degrees_s": 411.54749294128084,
+                  "max_degrees_s": 490.68237292056995,
+                  "peak_frame": 277
+                },
+                "hand_l_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 362.46667440827656,
+                  "max_degrees_s": 383.5995512226974,
+                  "peak_frame": 277
+                },
+                "hand_r_component": {
+                  "count": 15,
+                  "p95_degrees_s": 732.4484323226444,
+                  "max_degrees_s": 786.6203338301212,
+                  "peak_frame": 287
+                },
+                "hand_r_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 677.1312270638508,
+                  "max_degrees_s": 717.2631004314551,
+                  "peak_frame": 287
+                }
+              }
+            }
+          ],
+          "valid_stop_capture": true,
+          "finite_observations": true,
+          "missing_bone_samples": 0
+        }
+      }
+    },
+    "v1": {
+      "0.0": {
+        "Rifle": {
+          "style": "Rifle",
+          "stimulus_sha256": "b5eb5507114643a92953738a89524aeccd3e346f2515ee56542e45a22059f3e0",
+          "episodes": [
+            {
+              "first_frame": 270,
+              "last_frame": 283,
+              "stimulus": "phase_stop",
+              "prior_stable_cycle_seconds": 0.7333331108093262,
+              "stable_cycle_requirement_met": true,
+              "metrics": {
+                "spine_03_component": {
+                  "count": 15,
+                  "p95_degrees_s": 206.88782945473636,
+                  "max_degrees_s": 222.22798150940133,
+                  "peak_frame": 281
+                },
+                "hand_l_component": {
+                  "count": 15,
+                  "p95_degrees_s": 335.6669657269792,
+                  "max_degrees_s": 341.0040705231772,
+                  "peak_frame": 280
+                },
+                "hand_l_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 303.31242051119835,
+                  "max_degrees_s": 319.21293410556837,
+                  "peak_frame": 277
+                },
+                "hand_r_component": {
+                  "count": 15,
+                  "p95_degrees_s": 368.8482314893002,
+                  "max_degrees_s": 371.5223785095595,
+                  "peak_frame": 279
+                },
+                "hand_r_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 321.27610654812185,
+                  "max_degrees_s": 321.27696709374084,
+                  "peak_frame": 277
+                }
+              }
+            }
+          ],
+          "valid_stop_capture": true,
+          "finite_observations": true,
+          "missing_bone_samples": 0
+        },
+        "Unarmed": {
+          "style": "Unarmed",
+          "stimulus_sha256": "b5eb5507114643a92953738a89524aeccd3e346f2515ee56542e45a22059f3e0",
+          "episodes": [
+            {
+              "first_frame": 270,
+              "last_frame": 283,
+              "stimulus": "phase_stop",
+              "prior_stable_cycle_seconds": 1.616666555404663,
+              "stable_cycle_requirement_met": true,
+              "metrics": {
+                "spine_03_component": {
+                  "count": 15,
+                  "p95_degrees_s": 195.19656761673016,
+                  "max_degrees_s": 204.08583383254128,
+                  "peak_frame": 277
+                },
+                "hand_l_component": {
+                  "count": 15,
+                  "p95_degrees_s": 458.3805207207695,
+                  "max_degrees_s": 535.6846297813264,
+                  "peak_frame": 271
+                },
+                "hand_l_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 505.067681172987,
+                  "max_degrees_s": 564.3373384372908,
+                  "peak_frame": 271
+                },
+                "hand_r_component": {
+                  "count": 15,
+                  "p95_degrees_s": 658.7827642314278,
+                  "max_degrees_s": 709.365266677571,
+                  "peak_frame": 281
+                },
+                "hand_r_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 613.4068107348953,
+                  "max_degrees_s": 626.5618571152472,
+                  "peak_frame": 281
+                }
+              }
+            }
+          ],
+          "valid_stop_capture": true,
+          "finite_observations": true,
+          "missing_bone_samples": 0
+        }
+      },
+      "0.1": {
+        "Rifle": {
+          "style": "Rifle",
+          "stimulus_sha256": "51de6d20ae75ca1bd3d089f45a257a743a087dde92cf55227374ffaf814f2a36",
+          "episodes": [
+            {
+              "first_frame": 276,
+              "last_frame": 289,
+              "stimulus": "phase_stop",
+              "prior_stable_cycle_seconds": 0.8333334922790527,
+              "stable_cycle_requirement_met": true,
+              "metrics": {
+                "spine_03_component": {
+                  "count": 15,
+                  "p95_degrees_s": 239.6798013350283,
+                  "max_degrees_s": 246.55570824967205,
+                  "peak_frame": 287
+                },
+                "hand_l_component": {
+                  "count": 15,
+                  "p95_degrees_s": 403.09679004266826,
+                  "max_degrees_s": 409.7178010720867,
+                  "peak_frame": 286
+                },
+                "hand_l_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 347.06864261214383,
+                  "max_degrees_s": 348.3678168685647,
+                  "peak_frame": 281
+                },
+                "hand_r_component": {
+                  "count": 15,
+                  "p95_degrees_s": 434.78001939940447,
+                  "max_degrees_s": 441.2942964725756,
+                  "peak_frame": 285
+                },
+                "hand_r_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 354.22671912344424,
+                  "max_degrees_s": 359.1083460040723,
+                  "peak_frame": 283
+                }
+              }
+            }
+          ],
+          "valid_stop_capture": true,
+          "finite_observations": true,
+          "missing_bone_samples": 0
+        },
+        "Unarmed": {
+          "style": "Unarmed",
+          "stimulus_sha256": "51de6d20ae75ca1bd3d089f45a257a743a087dde92cf55227374ffaf814f2a36",
+          "episodes": [
+            {
+              "first_frame": 276,
+              "last_frame": 289,
+              "stimulus": "phase_stop",
+              "prior_stable_cycle_seconds": 1.7166669368743896,
+              "stable_cycle_requirement_met": true,
+              "metrics": {
+                "spine_03_component": {
+                  "count": 15,
+                  "p95_degrees_s": 214.60254527821067,
+                  "max_degrees_s": 216.40364179887342,
+                  "peak_frame": 283
+                },
+                "hand_l_component": {
+                  "count": 15,
+                  "p95_degrees_s": 693.8773440793818,
+                  "max_degrees_s": 775.2287363858763,
+                  "peak_frame": 283
+                },
+                "hand_l_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 540.08098738373,
+                  "max_degrees_s": 559.3115477452294,
+                  "peak_frame": 283
+                },
+                "hand_r_component": {
+                  "count": 15,
+                  "p95_degrees_s": 529.1310761940204,
+                  "max_degrees_s": 564.509984719961,
+                  "peak_frame": 287
+                },
+                "hand_r_relative_spine_03": {
+                  "count": 15,
+                  "p95_degrees_s": 491.87636816185534,
+                  "max_degrees_s": 550.7326886445325,
+                  "peak_frame": 289
+                }
+              }
+            }
+          ],
+          "valid_stop_capture": true,
+          "finite_observations": true,
+          "missing_bone_samples": 0
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "variant": "v1",
+      "phase": "0.0",
+      "style": "Rifle",
+      "identical_stimuli": true,
+      "valid_stop_capture": true,
+      "episodes": [
+        {
+          "spine_03_component": {
+            "max_ratio": 1.1923660201500856,
+            "max_delta_degrees_s": 35.85234034392346,
+            "p95_delta_degrees_s": 33.02739711065519
+          },
+          "hand_l_component": {
+            "max_ratio": 1.229123484967886,
+            "max_delta_degrees_s": 63.56728350084899,
+            "p95_delta_degrees_s": 69.54518433947345
+          },
+          "hand_l_relative_spine_03": {
+            "max_ratio": 1.1725115341181345,
+            "max_delta_degrees_s": 46.96577506533447,
+            "p95_delta_degrees_s": 37.849615446653786
+          },
+          "hand_r_component": {
+            "max_ratio": 1.3211575398513085,
+            "max_delta_degrees_s": 90.31263076715703,
+            "p95_delta_degrees_s": 90.54091491826989
+          },
+          "hand_r_relative_spine_03": {
+            "max_ratio": 1.2160648581471432,
+            "max_delta_degrees_s": 57.08302633366134,
+            "p95_delta_degrees_s": 65.50837216000701
+          }
+        }
+      ]
+    },
+    {
+      "variant": "v1",
+      "phase": "0.0",
+      "style": "Unarmed",
+      "identical_stimuli": true,
+      "valid_stop_capture": true,
+      "episodes": [
+        {
+          "spine_03_component": {
+            "max_ratio": 0.7817235385729439,
+            "max_delta_degrees_s": -56.98579029317605,
+            "p95_delta_degrees_s": -56.055605925255065
+          },
+          "hand_l_component": {
+            "max_ratio": 0.8596796284916117,
+            "max_delta_degrees_s": -87.43660285883186,
+            "p95_delta_degrees_s": -162.06352825134888
+          },
+          "hand_l_relative_spine_03": {
+            "max_ratio": 1.2362959859717175,
+            "max_delta_degrees_s": 107.86304357518566,
+            "p95_delta_degrees_s": 51.94119909396869
+          },
+          "hand_r_component": {
+            "max_ratio": 0.9390577077696283,
+            "max_delta_degrees_s": -46.0358772653251,
+            "p95_delta_degrees_s": -19.659822600149027
+          },
+          "hand_r_relative_spine_03": {
+            "max_ratio": 0.9164463330666907,
+            "max_delta_degrees_s": -57.12450236702887,
+            "p95_delta_degrees_s": -59.05785842760429
+          }
+        }
+      ]
+    },
+    {
+      "variant": "v1",
+      "phase": "0.1",
+      "style": "Rifle",
+      "identical_stimuli": true,
+      "valid_stop_capture": true,
+      "episodes": [
+        {
+          "spine_03_component": {
+            "max_ratio": 1.1983153064040195,
+            "max_delta_degrees_s": 40.80376055107172,
+            "p95_delta_degrees_s": 52.2020568987046
+          },
+          "hand_l_component": {
+            "max_ratio": 1.3622741886548397,
+            "max_delta_degrees_s": 108.95764244597535,
+            "p95_delta_degrees_s": 103.15333976575852
+          },
+          "hand_l_relative_spine_03": {
+            "max_ratio": 1.1260260709712426,
+            "max_delta_degrees_s": 38.989707560595036,
+            "p95_delta_degrees_s": 48.287599798616725
+          },
+          "hand_r_component": {
+            "max_ratio": 1.3738072662002314,
+            "max_delta_degrees_s": 120.07435002904202,
+            "p95_delta_degrees_s": 114.55030321400216
+          },
+          "hand_r_relative_spine_03": {
+            "max_ratio": 1.215686441401031,
+            "max_delta_degrees_s": 63.71281161757872,
+            "p95_delta_degrees_s": 61.286766165298786
+          }
+        }
+      ]
+    },
+    {
+      "variant": "v1",
+      "phase": "0.1",
+      "style": "Unarmed",
+      "identical_stimuli": true,
+      "valid_stop_capture": true,
+      "episodes": [
+        {
+          "spine_03_component": {
+            "max_ratio": 0.9527526226593988,
+            "max_delta_degrees_s": -10.731541723193828,
+            "p95_delta_degrees_s": -12.273824040605263
+          },
+          "hand_l_component": {
+            "max_ratio": 1.5798992977303625,
+            "max_delta_degrees_s": 284.5463634653064,
+            "p95_delta_degrees_s": 282.329851138101
+          },
+          "hand_l_relative_spine_03": {
+            "max_ratio": 1.4580610064909147,
+            "max_delta_degrees_s": 175.711996522532,
+            "p95_delta_degrees_s": 177.6143129754534
+          },
+          "hand_r_component": {
+            "max_ratio": 0.7176397055124598,
+            "max_delta_degrees_s": -222.1103491101602,
+            "p95_delta_degrees_s": -203.31735612862406
+          },
+          "hand_r_relative_spine_03": {
+            "max_ratio": 0.7678252071147259,
+            "max_delta_degrees_s": -166.53041178692263,
+            "p95_delta_degrees_s": -185.25485890199548
+          }
+        }
+      ]
+    }
+  ],
+  "worst_phase_by_metric": {
+    "v1/Rifle/spine_03_component": {
+      "phase": "0.1",
+      "episode": 0,
+      "max_ratio": 1.1983153064040195,
+      "max_delta_degrees_s": 40.80376055107172,
+      "p95_delta_degrees_s": 52.2020568987046
+    },
+    "v1/Rifle/hand_l_component": {
+      "phase": "0.1",
+      "episode": 0,
+      "max_ratio": 1.3622741886548397,
+      "max_delta_degrees_s": 108.95764244597535,
+      "p95_delta_degrees_s": 103.15333976575852
+    },
+    "v1/Rifle/hand_l_relative_spine_03": {
+      "phase": "0.0",
+      "episode": 0,
+      "max_ratio": 1.1725115341181345,
+      "max_delta_degrees_s": 46.96577506533447,
+      "p95_delta_degrees_s": 37.849615446653786
+    },
+    "v1/Rifle/hand_r_component": {
+      "phase": "0.1",
+      "episode": 0,
+      "max_ratio": 1.3738072662002314,
+      "max_delta_degrees_s": 120.07435002904202,
+      "p95_delta_degrees_s": 114.55030321400216
+    },
+    "v1/Rifle/hand_r_relative_spine_03": {
+      "phase": "0.0",
+      "episode": 0,
+      "max_ratio": 1.2160648581471432,
+      "max_delta_degrees_s": 57.08302633366134,
+      "p95_delta_degrees_s": 65.50837216000701
+    },
+    "v1/Unarmed/spine_03_component": {
+      "phase": "0.1",
+      "episode": 0,
+      "max_ratio": 0.9527526226593988,
+      "max_delta_degrees_s": -10.731541723193828,
+      "p95_delta_degrees_s": -12.273824040605263
+    },
+    "v1/Unarmed/hand_l_component": {
+      "phase": "0.1",
+      "episode": 0,
+      "max_ratio": 1.5798992977303625,
+      "max_delta_degrees_s": 284.5463634653064,
+      "p95_delta_degrees_s": 282.329851138101
+    },
+    "v1/Unarmed/hand_l_relative_spine_03": {
+      "phase": "0.1",
+      "episode": 0,
+      "max_ratio": 1.4580610064909147,
+      "max_delta_degrees_s": 175.711996522532,
+      "p95_delta_degrees_s": 177.6143129754534
+    },
+    "v1/Unarmed/hand_r_component": {
+      "phase": "0.0",
+      "episode": 0,
+      "max_ratio": 0.9390577077696283,
+      "max_delta_degrees_s": -46.0358772653251,
+      "p95_delta_degrees_s": -19.659822600149027
+    },
+    "v1/Unarmed/hand_r_relative_spine_03": {
+      "phase": "0.0",
+      "episode": 0,
+      "max_ratio": 0.9164463330666907,
+      "max_delta_degrees_s": -57.12450236702887,
+      "p95_delta_degrees_s": -59.05785842760429
+    }
+  },
+  "input_sha256": {
+    "Saved\\SirisAnimationReview_20261209\\StopSweep\\stock-0.json": "daa1443a63dac359b603e0e58bdbd4cd6d5e4a9716ca4ea17d27f1a05fe0c1b8",
+    "Saved\\SirisAnimationReview_20261209\\StopSweep\\stock-1.json": "a8445b681a21272a0f3e2d4fe9ff20d52f7c01584813bdd6ad73a33dd78bd2f9",
+    "Saved\\SirisAnimationReview_20261209\\StopSweep\\v1-0.json": "5df10fb9fafbb5dfeb4e2acd7db77e8d95f22483dd42b7497e4c7465c0572309",
+    "Saved\\SirisAnimationReview_20261209\\StopSweep\\v1-1.json": "da0bcf2cb7b1aa79b77ec0111eb15bc14f005cd9e946da9430a95de1541c5c73"
+  },
+  "limitations": [
+    "Same stimuli do not guarantee same internal sync phase; this sweep compares the resulting behavior.",
+    "Angular velocity is a diagnostic, not an aesthetic pass/fail threshold.",
+    "Source bones do not prove target retarget output or final rendered weapon contact."
+  ]
+}

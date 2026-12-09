@@ -1,0 +1,3434 @@
+{
+  "version": 3,
+  "success": true,
+  "errors": [],
+  "assets": {
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Idle_Hipfire": {
+      "fingerprint": "3be3b9798f407b957076c64f94bd4a32abdf926412139445b0819f3d918a49ba",
+      "sha256": "3177a0281228ab84861e944feb37244ba306d99d797fff3e7d7bcfe6e3cc6b02",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_stand_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Idle_Hipfire",
+        "upper_template_cycle_L_R_L_seconds": null,
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": false,
+        "native_sync_phase": {},
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          0,
+          0,
+          0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 30,
+        "key_count": 81,
+        "length": 2.6666667461395264,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 7.24015242601537e-14,
+        "notify_records_preserved": [],
+        "sync_markers": [],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Idle_ADS": {
+      "fingerprint": "1b34766d2f9c291a947cedeb49973c0e9f62cc1101208e4ef69e322db4590067",
+      "sha256": "3a9ca30218db7801b896021ae949b840ad5ef91f9f44f6767ab436b9ff74e44c",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_stand_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Idle_ADS",
+        "upper_template_cycle_L_R_L_seconds": null,
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": false,
+        "native_sync_phase": {},
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          0,
+          0,
+          0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 30,
+        "key_count": 81,
+        "length": 2.6666667461395264,
+        "max_component_upper_rotation_error_degrees": 2.9575586669421963e-06,
+        "max_relative_grip_error_cm": 8.658714710175233e-14,
+        "notify_records_preserved": [],
+        "sync_markers": [],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_Idle_Ready": {
+      "fingerprint": "0ddd71be87d3ed234e9e3cdcce9502c4d139e7dadf074b1639b079cadcc21680",
+      "sha256": "c8e36212ddba441b1c166b120c80c5b1bb3e8e59dbc96db6b3f0c323c3cbe4b2",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_stand_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Idle_Ready",
+        "upper_template_cycle_L_R_L_seconds": null,
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": false,
+        "native_sync_phase": {},
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          0,
+          0,
+          0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 30,
+        "key_count": 81,
+        "length": 2.6666667461395264,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.1139117190433582e-13,
+        "notify_records_preserved": [],
+        "sync_markers": [],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_IdleBreak_Fidget": {
+      "fingerprint": "44ad0b9a5f1a4df785bbb98aefff289c9289f6d421c4451790c9fbab4c6f0160",
+      "sha256": "58d833cb1a8d5db9552d45555b41b165de6a52b8b7cb6011c8abd1268069470e",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_idle01_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Idle_Hipfire",
+        "upper_template_cycle_L_R_L_seconds": null,
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": false,
+        "native_sync_phase": {},
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          0,
+          0,
+          0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 60,
+        "key_count": 433,
+        "length": 7.199999809265137,
+        "max_component_upper_rotation_error_degrees": 2.9575586669421963e-06,
+        "max_relative_grip_error_cm": 9.723931316707945e-14,
+        "notify_records_preserved": [],
+        "sync_markers": [],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_IdleBreak_Fidget": {
+      "fingerprint": "3fe6a295b8b72697347f2062ce9425a8e4712b4a04c9c4ff0abfedb5e0d51076",
+      "sha256": "5fc79f8a32125f0b16a70cd5a4a31fa8cd7a32d0f664e418fc0455c7e2d4671a",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_idle01_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Idle_Ready",
+        "upper_template_cycle_L_R_L_seconds": null,
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": false,
+        "native_sync_phase": {},
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          0,
+          0,
+          0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 60,
+        "key_count": 433,
+        "length": 7.199999809265137,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.5098249427722268e-13,
+        "notify_records_preserved": [],
+        "sync_markers": [],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Jump_Start_Loop": {
+      "fingerprint": "af91afe98bb52b83cafab2544c37d0bddc58a5b016d552785ad6ad8482a83709",
+      "sha256": "a7cee05fabf76435f7a5fffff589783c112d22635557ec81cdc162c72cea94a6",
+      "detail": {
+        "mode": "original_lyra_aerial_loop_fallback",
+        "reason": "Current native StartLoop endpoint differs from original jump start by about 39cm pelvis/65cm foot; retain coherent Lyra aerial family.",
+        "fallback_source": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jump_Start_Loop"
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Jump_Fall_Loop": {
+      "fingerprint": "9a8366e382e80697527996bf97ecd9acbfdb65c8dd05b9ddd2900ae2c2492696",
+      "sha256": "4d31828b702d32e9c3437d77f33fe5391d0504ec2d09780e32cd709907ffd59a",
+      "detail": {
+        "mode": "original_lyra_aerial_loop_fallback",
+        "reason": "Current native StartLoop endpoint differs from original jump start by about 39cm pelvis/65cm foot; retain coherent Lyra aerial family.",
+        "fallback_source": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jump_Fall_Loop"
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_Jump_Start_Loop": {
+      "fingerprint": "d5ef1f0b63c2f799567f390e94512da9ba6ceed058342a0a0e6907da22b747da",
+      "sha256": "45dd219058a9ca7fefa6bb88fbf55a2310bf7977921d43cb9b66e4ace4a5f381",
+      "detail": {
+        "mode": "original_lyra_aerial_loop_fallback",
+        "reason": "Current native StartLoop endpoint differs from original jump start by about 39cm pelvis/65cm foot; retain coherent Lyra aerial family.",
+        "fallback_source": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jump_Start_Loop"
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_Jump_Fall_Loop": {
+      "fingerprint": "fbae453ee5a18bacda65ed700ca415e1b0338efd3fe48595abb05b5233d54433",
+      "sha256": "4c8efd990037c0a29b2cf2f5d4933d2000cff059528ca1ccc3135eee4dfbe73f",
+      "detail": {
+        "mode": "original_lyra_aerial_loop_fallback",
+        "reason": "Current native StartLoop endpoint differs from original jump start by about 39cm pelvis/65cm foot; retain coherent Lyra aerial family.",
+        "fallback_source": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jump_Fall_Loop"
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Jog_Fwd": {
+      "fingerprint": "566b53254e9a12255f0eb4c6aaf01315d9fcdb087b4a9f3a970af2c7e86f83cf",
+      "sha256": "8bd85cf9643eaeb8f7b063f2b741addd19a00ba09d1c8e4b4f0815207591d17d",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_f_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Fwd",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.8172656297683716,
+          1.1076430082321167,
+          1.379120111465454
+        ],
+        "upper_cycle_selection": {
+          "selected_interval": [
+            0.8172656297683716,
+            1.1076430082321167,
+            1.379120111465454
+          ],
+          "selected_score": 5.889236333519151,
+          "first_period_score": 19.323066090343882,
+          "candidate_periods": [
+            {
+              "interval": [
+                0.2725931704044342,
+                0.5457884669303894,
+                0.8172656297683716
+              ],
+              "score": 19.323066090343882,
+              "bones": {
+                "spine_05": {
+                  "endpoint_rotation_degrees": 6.9730222129245485,
+                  "endpoint_position_cm": 4.536365944265119,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 44.949654244333054
+                },
+                "head": {
+                  "endpoint_rotation_degrees": 3.4164469861314206,
+                  "endpoint_position_cm": 5.6700492433845735,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 53.526151787585675
+                },
+                "hand_l": {
+                  "endpoint_rotation_degrees": 22.799059723631558,
+                  "endpoint_position_cm": 8.545501292492057,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 68.11235648620664
+                },
+                "hand_r": {
+                  "endpoint_rotation_degrees": 17.52230346933047,
+                  "endpoint_position_cm": 9.53933976686509,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 65.56019249450065
+                }
+              }
+            },
+            {
+              "interval": [
+                0.8172656297683716,
+                1.1076430082321167,
+                1.379120111465454
+              ],
+              "score": 5.889236333519151,
+              "bones": {
+                "spine_05": {
+                  "endpoint_rotation_degrees": 5.307551066201498,
+                  "endpoint_position_cm": 10.01832037859804,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 25.347744501970347
+                },
+                "head": {
+                  "endpoint_rotation_degrees": 6.1259854077680735,
+                  "endpoint_position_cm": 11.644704796254047,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 49.72061595649965
+                },
+                "hand_l": {
+                  "endpoint_rotation_degrees": 4.343494814622333,
+                  "endpoint_position_cm": 6.283578395915671,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 35.72654309500485
+                },
+                "hand_r": {
+                  "endpoint_rotation_degrees": 3.100432752633889,
+                  "endpoint_position_cm": 6.778425584749207,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 30.493439962458623
+                }
+              }
+            },
+            {
+              "interval": [
+                1.379120111465454,
+                1.6591883897781372,
+                1.97259321808815
+              ],
+              "score": 16.315220622694408,
+              "bones": {
+                "spine_05": {
+                  "endpoint_rotation_degrees": 3.4022903395217,
+                  "endpoint_position_cm": 5.743380933617708,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 26.003907307017432
+                },
+                "head": {
+                  "endpoint_rotation_degrees": 6.66271580315984,
+                  "endpoint_position_cm": 6.59663424990962,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 26.475572245288873
+                },
+                "hand_l": {
+                  "endpoint_rotation_degrees": 19.16337768332217,
+                  "endpoint_position_cm": 10.000433448766525,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 55.83786667667604
+                },
+                "hand_r": {
+                  "endpoint_rotation_degrees": 14.92198565358784,
+                  "endpoint_position_cm": 5.106695337643005,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 72.83467170746906
+                }
+              }
+            }
+          ],
+          "selection": "Minimum weighted upper endpoint rotation plus 0.05s angular-velocity mismatch; no asset mutations.",
+          "sampling": "Exact UE AnimationLibrary poses during candidate preparation"
+        },
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.45,
+          "R": 0.95
+        },
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          -0.0,
+          400.8479680095761,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.9575586669421963e-06,
+        "max_relative_grip_error_cm": 1.9934016534003578e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.2228136658668518,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.2228136658668518,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.572588324546814,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.572588324546814,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.30000001192092896
+          },
+          {
+            "name": "R",
+            "time": 0.6333333253860474
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Jog_Bwd": {
+      "fingerprint": "0d8a58b44f8b5f3694351a4c7665bbc373f216caafa49662bca852e4fb79ff77",
+      "sha256": "ab273fa785e8695a4e1046ab2c6869392c0d2ac1cda062ac41cc5e9fb9d58f27",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_b_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Bwd",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.2520673871040344,
+          0.5046778917312622,
+          0.75263911485672
+        ],
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.45,
+          "R": 0.85
+        },
+        "support_calibration": {
+          "model": {
+            "version": 1,
+            "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_b_Manny",
+            "length": 0.6666666865348816,
+            "velocity_cm_s": [
+              -0.0,
+              -350.57153645127494,
+              0.0
+            ],
+            "core_height_band_cm": 0.75,
+            "core_vertical_speed_cm_s": 30,
+            "feather_seconds": 0.03333333432674408,
+            "maximum_correction_cm": 12.0,
+            "feet": {
+              "l": {
+                "core_start_seconds": 0.2833333417773247,
+                "core_end_seconds": 0.35000001043081286,
+                "center_seconds": 0.3166666761040688,
+                "anchor_root_relative_cm": [
+                  2.4406759664469817,
+                  5.003292727158708,
+                  8.261551751010934
+                ],
+                "minimum_ankle_height_cm": 8.127851852806252,
+                "support_sample_indices": [
+                  17,
+                  18,
+                  19,
+                  20,
+                  21
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    0.7995341132928918,
+                    20.723905552751944,
+                    -14.831169208550303
+                  ],
+                  [
+                    1.3685064008903902,
+                    50.521327411540824,
+                    -10.655332060251283
+                  ],
+                  [
+                    0.7973721354545934,
+                    82.35862925605,
+                    -4.131262219949436
+                  ],
+                  [
+                    -1.4680847313496153,
+                    87.55546406035688,
+                    -4.010996826603445
+                  ],
+                  [
+                    -2.470767699270298,
+                    95.77102495090202,
+                    7.6910541621950355
+                  ]
+                ]
+              },
+              "r": {
+                "core_start_seconds": 0.5666666835546494,
+                "core_end_seconds": 0.6833333536982537,
+                "center_seconds": 0.6250000186264515,
+                "anchor_root_relative_cm": [
+                  -2.042960261290505,
+                  -1.1997977572737932,
+                  7.989999832980331
+                ],
+                "minimum_ankle_height_cm": 7.6677532050954085,
+                "support_sample_indices": [
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  0,
+                  1
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    0.9316798167632337,
+                    -93.94120057241503,
+                    -20.1851729889477
+                  ],
+                  [
+                    0.7266469357693726,
+                    -75.85612616972833,
+                    -6.585914676216345
+                  ],
+                  [
+                    -0.9642168916763703,
+                    -67.97247982480167,
+                    -0.8329052281247745
+                  ],
+                  [
+                    -0.711854670533408,
+                    -61.24805266131136,
+                    3.8120914434513478
+                  ],
+                  [
+                    0.27292734590201023,
+                    -64.8421908897351,
+                    2.2103012119920233
+                  ],
+                  [
+                    -0.33805237316766734,
+                    -68.64520124190989,
+                    -1.4098020143407677
+                  ],
+                  [
+                    -2.1770602430871744,
+                    -27.475993446643145,
+                    -8.468844979448416
+                  ],
+                  [
+                    -2.683119260757578,
+                    18.36539142137815,
+                    1.1990624595875057
+                  ]
+                ]
+              }
+            }
+          },
+          "feet": {
+            "l": {
+              "corrected_frames": 14,
+              "max_weight": 1.0,
+              "max_correction_cm": 3.155831014045941,
+              "max_residual_cm": 5.241193458751421e-14,
+              "max_foot_orientation_error_degrees": 2.4148365394514667e-06,
+              "max_height_change_cm": 3.552713678800501e-14,
+              "max_segment_length_change_cm": 2.1316282072803006e-14
+            },
+            "r": {
+              "corrected_frames": 22,
+              "max_weight": 1,
+              "max_correction_cm": 2.10208550165116,
+              "max_residual_cm": 4.716553564546101e-14,
+              "max_foot_orientation_error_degrees": 2.9575586669421963e-06,
+              "max_height_change_cm": 6.394884621840902e-14,
+              "max_segment_length_change_cm": 4.973799150320701e-14
+            }
+          },
+          "report": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\support-trajectory-calibration.json",
+          "protected_local_channels_unchanged": true,
+          "strength_by_foot": {
+            "l": 1.0,
+            "r": 0.5
+          },
+          "status": "Precompression geometry only; requires independent compressed-pose and full-graph verification."
+        },
+        "root_velocity_cm_s": [
+          -0.0,
+          -350.57153645127494,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.0351756631858297e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.2415815144777298,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.2415815144777298,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.4994107186794281,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.4994107186794281,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.30000001192092896
+          },
+          {
+            "name": "R",
+            "time": 0.5666666626930237
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Jog_Left": {
+      "fingerprint": "14a4e4c04827f5c9629e27718a0354f83ce339f7439bf3f7c0b7267a0fb44c84",
+      "sha256": "97c907b690069a5c38a4796a0d22d174a113da5b28629e215901910537d6edcf",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_l_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Left",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.002611953765153885,
+          0.27179810404777527,
+          0.5333040952682495
+        ],
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.5,
+          "R": 0.85
+        },
+        "support_calibration": {
+          "model": {
+            "version": 1,
+            "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_l_Manny",
+            "length": 0.6666666865348816,
+            "velocity_cm_s": [
+              356.23100700024634,
+              0.0,
+              0.0
+            ],
+            "core_height_band_cm": 0.75,
+            "core_vertical_speed_cm_s": 30,
+            "feather_seconds": 0.03333333432674408,
+            "maximum_correction_cm": 12.0,
+            "feet": {
+              "l": {
+                "core_start_seconds": 0.2833333417773247,
+                "core_end_seconds": 0.35000001043081286,
+                "center_seconds": 0.3166666761040688,
+                "anchor_root_relative_cm": [
+                  -5.167077882633318,
+                  4.624280151940267,
+                  7.159636404247088
+                ],
+                "minimum_ankle_height_cm": 7.159636404247088,
+                "support_sample_indices": [
+                  17,
+                  18,
+                  19,
+                  20,
+                  21
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    -12.425292538815256,
+                    5.129535236269652,
+                    -19.429871060908496
+                  ],
+                  [
+                    -43.09108442014792,
+                    5.307748306528577,
+                    -14.612019980575937
+                  ],
+                  [
+                    -75.73007385392742,
+                    4.216024388579719,
+                    -6.20862929584157
+                  ],
+                  [
+                    -86.36299536498234,
+                    -1.5873898780922018,
+                    3.415172015298682
+                  ],
+                  [
+                    -97.53692219114549,
+                    -7.619204604510352,
+                    26.049778966459893
+                  ]
+                ]
+              },
+              "r": {
+                "core_start_seconds": 0.5666666835546494,
+                "core_end_seconds": 0.6833333536982537,
+                "center_seconds": 0.6250000186264515,
+                "anchor_root_relative_cm": [
+                  -2.9466621747846284,
+                  -3.6141660467340033,
+                  8.000358370254176
+                ],
+                "minimum_ankle_height_cm": 7.733919136937722,
+                "support_sample_indices": [
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  0,
+                  1
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    112.67495212930277,
+                    -4.915009525537701,
+                    -20.7003339324604
+                  ],
+                  [
+                    94.29749574296119,
+                    -2.7220909352901264,
+                    -6.662446486782471
+                  ],
+                  [
+                    86.01610761701818,
+                    -3.2519961667630564,
+                    -0.9603821964846667
+                  ],
+                  [
+                    78.9670835811263,
+                    -2.0232865605959636,
+                    3.850112881669191
+                  ],
+                  [
+                    83.15274776711249,
+                    -2.147093150232003,
+                    2.2632117157371
+                  ],
+                  [
+                    86.37661513723424,
+                    -2.323804394953551,
+                    -1.4544837119413012
+                  ],
+                  [
+                    42.354142625288716,
+                    -0.04982296998914263,
+                    -7.011847771071791
+                  ],
+                  [
+                    -5.770953768181414,
+                    -3.19809720023168,
+                    0.5402070197798106
+                  ]
+                ]
+              }
+            }
+          },
+          "feet": {
+            "l": {
+              "corrected_frames": 14,
+              "max_weight": 1.0,
+              "max_correction_cm": 3.1300863971024753,
+              "max_residual_cm": 4.325711579826191e-14,
+              "max_foot_orientation_error_degrees": 2.4148365394514667e-06,
+              "max_height_change_cm": 3.552713678800501e-14,
+              "max_segment_length_change_cm": 2.842170943040401e-14
+            },
+            "r": {
+              "corrected_frames": 22,
+              "max_weight": 1,
+              "max_correction_cm": 2.616636143291037,
+              "max_residual_cm": 5.984668516241897e-14,
+              "max_foot_orientation_error_degrees": 2.4148365394514667e-06,
+              "max_height_change_cm": 4.263256414560601e-14,
+              "max_segment_length_change_cm": 3.552713678800501e-14
+            }
+          },
+          "report": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\support-trajectory-calibration.json",
+          "protected_local_channels_unchanged": true,
+          "strength_by_foot": {
+            "l": 1.0,
+            "r": 0.5
+          },
+          "status": "Precompression geometry only; requires independent compressed-pose and full-graph verification."
+        },
+        "root_velocity_cm_s": [
+          356.23100700024634,
+          0.0,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.0048591735576161e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.2435833066701889,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.2435833066701889,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.5042541027069092,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.5042541027069092,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.3333333432674408
+          },
+          {
+            "name": "R",
+            "time": 0.5666666626930237
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Jog_Right": {
+      "fingerprint": "dbf2b5c7823d7a99d16fa7c9381d66263977f75c6116939745aed909fc0fc3b3",
+      "sha256": "88f444af7c45d7a92110465bead54e8680212b5fe753b129cd996762e61fa99b",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_r_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Right",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.1997312605381012,
+          0.5049420595169067,
+          0.7707341909408569
+        ],
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.45,
+          "R": 0.95
+        },
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          -427.24267821205524,
+          0.0,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.9575586669421963e-06,
+        "max_relative_grip_error_cm": 1.4823801596026745e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.23333333432674408,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.23333333432674408,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.5666666626930237,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.5666666626930237,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.30000001192092896
+          },
+          {
+            "name": "R",
+            "time": 0.6333333253860474
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_Jog_Fwd": {
+      "fingerprint": "747d42c63eddadbb34cf091e75caffb71802f5dc3897fbc7dad5f5ad87ef07b8",
+      "sha256": "33d6f21207cf48087b281d6de2d3a2bf6cf642d2a3f376b5a3fdf422da93455f",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_run_loop_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Fwd",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.23749999701976776,
+          0.5250000357627869,
+          0.800000011920929
+        ],
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.45,
+          "R": 0.95
+        },
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          -0.0,
+          424.29971036112306,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.8146682789850579e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.2344382405281067,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.2344382405281067,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.5881751179695129,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.5881751179695129,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.30000001192092896
+          },
+          {
+            "name": "R",
+            "time": 0.6333333253860474
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_Jog_Bwd": {
+      "fingerprint": "3da7ec9a7c00710c5a9a1cb9bec544330d0b1dd533d9ecd7110399b6dc072d2c",
+      "sha256": "dc5d7ad87a3519be8c40dc57fa7e6a2b6a4e6b225f07f069d49fcb38f2c1f8ee",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_b_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Bwd",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.512499988079071,
+          0.7750000357627869,
+          1.037500023841858
+        ],
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.45,
+          "R": 0.85
+        },
+        "support_calibration": {
+          "model": {
+            "version": 1,
+            "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_b_Manny",
+            "length": 0.6666666865348816,
+            "velocity_cm_s": [
+              -0.0,
+              -350.57153645127494,
+              0.0
+            ],
+            "core_height_band_cm": 0.75,
+            "core_vertical_speed_cm_s": 30,
+            "feather_seconds": 0.03333333432674408,
+            "maximum_correction_cm": 12.0,
+            "feet": {
+              "l": {
+                "core_start_seconds": 0.2833333417773247,
+                "core_end_seconds": 0.35000001043081286,
+                "center_seconds": 0.3166666761040688,
+                "anchor_root_relative_cm": [
+                  2.4406759664469817,
+                  5.003292727158708,
+                  8.261551751010934
+                ],
+                "minimum_ankle_height_cm": 8.127851852806252,
+                "support_sample_indices": [
+                  17,
+                  18,
+                  19,
+                  20,
+                  21
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    0.7995341132928918,
+                    20.723905552751944,
+                    -14.831169208550303
+                  ],
+                  [
+                    1.3685064008903902,
+                    50.521327411540824,
+                    -10.655332060251283
+                  ],
+                  [
+                    0.7973721354545934,
+                    82.35862925605,
+                    -4.131262219949436
+                  ],
+                  [
+                    -1.4680847313496153,
+                    87.55546406035688,
+                    -4.010996826603445
+                  ],
+                  [
+                    -2.470767699270298,
+                    95.77102495090202,
+                    7.6910541621950355
+                  ]
+                ]
+              },
+              "r": {
+                "core_start_seconds": 0.5666666835546494,
+                "core_end_seconds": 0.6833333536982537,
+                "center_seconds": 0.6250000186264515,
+                "anchor_root_relative_cm": [
+                  -2.042960261290505,
+                  -1.1997977572737932,
+                  7.989999832980331
+                ],
+                "minimum_ankle_height_cm": 7.6677532050954085,
+                "support_sample_indices": [
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  0,
+                  1
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    0.9316798167632337,
+                    -93.94120057241503,
+                    -20.1851729889477
+                  ],
+                  [
+                    0.7266469357693726,
+                    -75.85612616972833,
+                    -6.585914676216345
+                  ],
+                  [
+                    -0.9642168916763703,
+                    -67.97247982480167,
+                    -0.8329052281247745
+                  ],
+                  [
+                    -0.711854670533408,
+                    -61.24805266131136,
+                    3.8120914434513478
+                  ],
+                  [
+                    0.27292734590201023,
+                    -64.8421908897351,
+                    2.2103012119920233
+                  ],
+                  [
+                    -0.33805237316766734,
+                    -68.64520124190989,
+                    -1.4098020143407677
+                  ],
+                  [
+                    -2.1770602430871744,
+                    -27.475993446643145,
+                    -8.468844979448416
+                  ],
+                  [
+                    -2.683119260757578,
+                    18.36539142137815,
+                    1.1990624595875057
+                  ]
+                ]
+              }
+            }
+          },
+          "feet": {
+            "l": {
+              "corrected_frames": 14,
+              "max_weight": 1.0,
+              "max_correction_cm": 3.155831014045941,
+              "max_residual_cm": 5.241193458751421e-14,
+              "max_foot_orientation_error_degrees": 2.4148365394514667e-06,
+              "max_height_change_cm": 3.552713678800501e-14,
+              "max_segment_length_change_cm": 2.1316282072803006e-14
+            },
+            "r": {
+              "corrected_frames": 22,
+              "max_weight": 1,
+              "max_correction_cm": 4.204171003302317,
+              "max_residual_cm": 4.8698183706588755e-14,
+              "max_foot_orientation_error_degrees": 2.9575586669421963e-06,
+              "max_height_change_cm": 7.105427357601002e-14,
+              "max_segment_length_change_cm": 3.552713678800501e-14
+            }
+          },
+          "report": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\support-trajectory-calibration.json",
+          "protected_local_channels_unchanged": true,
+          "strength_by_foot": {
+            "l": 1.0,
+            "r": 1.0
+          },
+          "status": "Precompression geometry only; requires independent compressed-pose and full-graph verification."
+        },
+        "root_velocity_cm_s": [
+          -0.0,
+          -350.57153645127494,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.418974479857235e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.2415815144777298,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.2415815144777298,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.4994107186794281,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.4994107186794281,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.30000001192092896
+          },
+          {
+            "name": "R",
+            "time": 0.5666666626930237
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_Jog_Left": {
+      "fingerprint": "442749b0979927a1325a363a5817708426da2f928b834d61845ff241a561f507",
+      "sha256": "9e7d670aacdcf763f68ee54536309b42ad3b2fb3631d3f3973dd7c7bea3e2c37",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_l_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Left",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.012500000186264515,
+          0.26250001788139343,
+          0.5375000238418579
+        ],
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.5,
+          "R": 0.85
+        },
+        "support_calibration": {
+          "model": {
+            "version": 1,
+            "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_l_Manny",
+            "length": 0.6666666865348816,
+            "velocity_cm_s": [
+              356.23100700024634,
+              0.0,
+              0.0
+            ],
+            "core_height_band_cm": 0.75,
+            "core_vertical_speed_cm_s": 30,
+            "feather_seconds": 0.03333333432674408,
+            "maximum_correction_cm": 12.0,
+            "feet": {
+              "l": {
+                "core_start_seconds": 0.2833333417773247,
+                "core_end_seconds": 0.35000001043081286,
+                "center_seconds": 0.3166666761040688,
+                "anchor_root_relative_cm": [
+                  -5.167077882633318,
+                  4.624280151940267,
+                  7.159636404247088
+                ],
+                "minimum_ankle_height_cm": 7.159636404247088,
+                "support_sample_indices": [
+                  17,
+                  18,
+                  19,
+                  20,
+                  21
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    -12.425292538815256,
+                    5.129535236269652,
+                    -19.429871060908496
+                  ],
+                  [
+                    -43.09108442014792,
+                    5.307748306528577,
+                    -14.612019980575937
+                  ],
+                  [
+                    -75.73007385392742,
+                    4.216024388579719,
+                    -6.20862929584157
+                  ],
+                  [
+                    -86.36299536498234,
+                    -1.5873898780922018,
+                    3.415172015298682
+                  ],
+                  [
+                    -97.53692219114549,
+                    -7.619204604510352,
+                    26.049778966459893
+                  ]
+                ]
+              },
+              "r": {
+                "core_start_seconds": 0.5666666835546494,
+                "core_end_seconds": 0.6833333536982537,
+                "center_seconds": 0.6250000186264515,
+                "anchor_root_relative_cm": [
+                  -2.9466621747846284,
+                  -3.6141660467340033,
+                  8.000358370254176
+                ],
+                "minimum_ankle_height_cm": 7.733919136937722,
+                "support_sample_indices": [
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  0,
+                  1
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    112.67495212930277,
+                    -4.915009525537701,
+                    -20.7003339324604
+                  ],
+                  [
+                    94.29749574296119,
+                    -2.7220909352901264,
+                    -6.662446486782471
+                  ],
+                  [
+                    86.01610761701818,
+                    -3.2519961667630564,
+                    -0.9603821964846667
+                  ],
+                  [
+                    78.9670835811263,
+                    -2.0232865605959636,
+                    3.850112881669191
+                  ],
+                  [
+                    83.15274776711249,
+                    -2.147093150232003,
+                    2.2632117157371
+                  ],
+                  [
+                    86.37661513723424,
+                    -2.323804394953551,
+                    -1.4544837119413012
+                  ],
+                  [
+                    42.354142625288716,
+                    -0.04982296998914263,
+                    -7.011847771071791
+                  ],
+                  [
+                    -5.770953768181414,
+                    -3.19809720023168,
+                    0.5402070197798106
+                  ]
+                ]
+              }
+            }
+          },
+          "feet": {
+            "l": {
+              "corrected_frames": 14,
+              "max_weight": 1.0,
+              "max_correction_cm": 3.130086397102477,
+              "max_residual_cm": 4.325711579826191e-14,
+              "max_foot_orientation_error_degrees": 2.4148365394514667e-06,
+              "max_height_change_cm": 3.552713678800501e-14,
+              "max_segment_length_change_cm": 2.842170943040401e-14
+            },
+            "r": {
+              "corrected_frames": 22,
+              "max_weight": 1,
+              "max_correction_cm": 5.233272286582074,
+              "max_residual_cm": 4.2927602711964753e-14,
+              "max_foot_orientation_error_degrees": 2.4148365394514667e-06,
+              "max_height_change_cm": 4.973799150320701e-14,
+              "max_segment_length_change_cm": 3.552713678800501e-14
+            }
+          },
+          "report": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\support-trajectory-calibration.json",
+          "protected_local_channels_unchanged": true,
+          "strength_by_foot": {
+            "l": 1.0,
+            "r": 1.0
+          },
+          "status": "Precompression geometry only; requires independent compressed-pose and full-graph verification."
+        },
+        "root_velocity_cm_s": [
+          356.23100700024634,
+          0.0,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.756348964123088e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.2435833066701889,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.2435833066701889,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.5042541027069092,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.5042541027069092,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.3333333432674408
+          },
+          {
+            "name": "R",
+            "time": 0.5666666626930237
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_Jog_Right": {
+      "fingerprint": "39f09f088897ed91d91e612d029cb72ae79e06f0ae8e77329947764f2b210d2c",
+      "sha256": "d6864726d35333f155cc20ebf2a8b4294954192e37de720815eeaf92ecc1aa93",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_r_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Right",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.21250000596046448,
+          0.48750001192092896,
+          0.75
+        ],
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.45,
+          "R": 0.95
+        },
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          -427.24267821205524,
+          0.0,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.3278787201209324e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.23333333432674408,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.23333333432674408,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.5666666626930237,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.5666666626930237,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.30000001192092896
+          },
+          {
+            "name": "R",
+            "time": 0.6333333253860474
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/LayersV3/ABP_Siris_Rifle": {
+      "fingerprint": "777b4af2635f94a3db0614b5fecf4e249d9f07f7734a77a544af44ec2c6a1247",
+      "sha256": "7f59c86b61ed03b9f86cb274d685ce7cda359c7286e0347b80116c64e15569b9",
+      "detail": {
+        "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakLayers/ABP_Siris_Rifle",
+        "parent_preserved": true
+      }
+    },
+    "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/LayersV3/ABP_Siris_Unarmed": {
+      "fingerprint": "ce7cc054dfb0187cab9ee61828a0af548dfd00ac7a5158cabc32fdd06b83e160",
+      "sha256": "368c8348f3cbb7288e8d0b24e2ec54d2d2fcaae79ed5ba06fa216f525412d692",
+      "detail": {
+        "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakLayers/ABP_Siris_Unarmed",
+        "parent_preserved": true
+      }
+    }
+  },
+  "clips": [
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Idle_Hipfire",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Idle_Hipfire",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_stand_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Idle_Hipfire",
+        "upper_template_cycle_L_R_L_seconds": null,
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": false,
+        "native_sync_phase": {},
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          0,
+          0,
+          0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 30,
+        "key_count": 81,
+        "length": 2.6666667461395264,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 7.24015242601537e-14,
+        "notify_records_preserved": [],
+        "sync_markers": [],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Idle_ADS",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Idle_ADS",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_stand_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Idle_ADS",
+        "upper_template_cycle_L_R_L_seconds": null,
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": false,
+        "native_sync_phase": {},
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          0,
+          0,
+          0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 30,
+        "key_count": 81,
+        "length": 2.6666667461395264,
+        "max_component_upper_rotation_error_degrees": 2.9575586669421963e-06,
+        "max_relative_grip_error_cm": 8.658714710175233e-14,
+        "notify_records_preserved": [],
+        "sync_markers": [],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Idle_Ready",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_Idle_Ready",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_stand_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Idle_Ready",
+        "upper_template_cycle_L_R_L_seconds": null,
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": false,
+        "native_sync_phase": {},
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          0,
+          0,
+          0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 30,
+        "key_count": 81,
+        "length": 2.6666667461395264,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.1139117190433582e-13,
+        "notify_records_preserved": [],
+        "sync_markers": [],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_IdleBreak_Fidget",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_IdleBreak_Fidget",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_idle01_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Idle_Hipfire",
+        "upper_template_cycle_L_R_L_seconds": null,
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": false,
+        "native_sync_phase": {},
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          0,
+          0,
+          0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 60,
+        "key_count": 433,
+        "length": 7.199999809265137,
+        "max_component_upper_rotation_error_degrees": 2.9575586669421963e-06,
+        "max_relative_grip_error_cm": 9.723931316707945e-14,
+        "notify_records_preserved": [],
+        "sync_markers": [],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_IdleBreak_Fidget",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_IdleBreak_Fidget",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_idle01_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Idle_Ready",
+        "upper_template_cycle_L_R_L_seconds": null,
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": false,
+        "native_sync_phase": {},
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          0,
+          0,
+          0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 60,
+        "key_count": 433,
+        "length": 7.199999809265137,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.5098249427722268e-13,
+        "notify_records_preserved": [],
+        "sync_markers": [],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jump_Start_Loop",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Jump_Start_Loop",
+      "detail": {
+        "mode": "original_lyra_aerial_loop_fallback",
+        "reason": "Current native StartLoop endpoint differs from original jump start by about 39cm pelvis/65cm foot; retain coherent Lyra aerial family.",
+        "fallback_source": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jump_Start_Loop"
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jump_Fall_Loop",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Jump_Fall_Loop",
+      "detail": {
+        "mode": "original_lyra_aerial_loop_fallback",
+        "reason": "Current native StartLoop endpoint differs from original jump start by about 39cm pelvis/65cm foot; retain coherent Lyra aerial family.",
+        "fallback_source": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jump_Fall_Loop"
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jump_Start_Loop",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_Jump_Start_Loop",
+      "detail": {
+        "mode": "original_lyra_aerial_loop_fallback",
+        "reason": "Current native StartLoop endpoint differs from original jump start by about 39cm pelvis/65cm foot; retain coherent Lyra aerial family.",
+        "fallback_source": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jump_Start_Loop"
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jump_Fall_Loop",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_Jump_Fall_Loop",
+      "detail": {
+        "mode": "original_lyra_aerial_loop_fallback",
+        "reason": "Current native StartLoop endpoint differs from original jump start by about 39cm pelvis/65cm foot; retain coherent Lyra aerial family.",
+        "fallback_source": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jump_Fall_Loop"
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Fwd",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Jog_Fwd",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_f_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Fwd",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.8172656297683716,
+          1.1076430082321167,
+          1.379120111465454
+        ],
+        "upper_cycle_selection": {
+          "selected_interval": [
+            0.8172656297683716,
+            1.1076430082321167,
+            1.379120111465454
+          ],
+          "selected_score": 5.889236333519151,
+          "first_period_score": 19.323066090343882,
+          "candidate_periods": [
+            {
+              "interval": [
+                0.2725931704044342,
+                0.5457884669303894,
+                0.8172656297683716
+              ],
+              "score": 19.323066090343882,
+              "bones": {
+                "spine_05": {
+                  "endpoint_rotation_degrees": 6.9730222129245485,
+                  "endpoint_position_cm": 4.536365944265119,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 44.949654244333054
+                },
+                "head": {
+                  "endpoint_rotation_degrees": 3.4164469861314206,
+                  "endpoint_position_cm": 5.6700492433845735,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 53.526151787585675
+                },
+                "hand_l": {
+                  "endpoint_rotation_degrees": 22.799059723631558,
+                  "endpoint_position_cm": 8.545501292492057,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 68.11235648620664
+                },
+                "hand_r": {
+                  "endpoint_rotation_degrees": 17.52230346933047,
+                  "endpoint_position_cm": 9.53933976686509,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 65.56019249450065
+                }
+              }
+            },
+            {
+              "interval": [
+                0.8172656297683716,
+                1.1076430082321167,
+                1.379120111465454
+              ],
+              "score": 5.889236333519151,
+              "bones": {
+                "spine_05": {
+                  "endpoint_rotation_degrees": 5.307551066201498,
+                  "endpoint_position_cm": 10.01832037859804,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 25.347744501970347
+                },
+                "head": {
+                  "endpoint_rotation_degrees": 6.1259854077680735,
+                  "endpoint_position_cm": 11.644704796254047,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 49.72061595649965
+                },
+                "hand_l": {
+                  "endpoint_rotation_degrees": 4.343494814622333,
+                  "endpoint_position_cm": 6.283578395915671,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 35.72654309500485
+                },
+                "hand_r": {
+                  "endpoint_rotation_degrees": 3.100432752633889,
+                  "endpoint_position_cm": 6.778425584749207,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 30.493439962458623
+                }
+              }
+            },
+            {
+              "interval": [
+                1.379120111465454,
+                1.6591883897781372,
+                1.97259321808815
+              ],
+              "score": 16.315220622694408,
+              "bones": {
+                "spine_05": {
+                  "endpoint_rotation_degrees": 3.4022903395217,
+                  "endpoint_position_cm": 5.743380933617708,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 26.003907307017432
+                },
+                "head": {
+                  "endpoint_rotation_degrees": 6.66271580315984,
+                  "endpoint_position_cm": 6.59663424990962,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 26.475572245288873
+                },
+                "hand_l": {
+                  "endpoint_rotation_degrees": 19.16337768332217,
+                  "endpoint_position_cm": 10.000433448766525,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 55.83786667667604
+                },
+                "hand_r": {
+                  "endpoint_rotation_degrees": 14.92198565358784,
+                  "endpoint_position_cm": 5.106695337643005,
+                  "endpoint_angular_velocity_mismatch_degrees_s": 72.83467170746906
+                }
+              }
+            }
+          ],
+          "selection": "Minimum weighted upper endpoint rotation plus 0.05s angular-velocity mismatch; no asset mutations.",
+          "sampling": "Exact UE AnimationLibrary poses during candidate preparation"
+        },
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.45,
+          "R": 0.95
+        },
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          -0.0,
+          400.8479680095761,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.9575586669421963e-06,
+        "max_relative_grip_error_cm": 1.9934016534003578e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.2228136658668518,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.2228136658668518,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.572588324546814,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.572588324546814,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.30000001192092896
+          },
+          {
+            "name": "R",
+            "time": 0.6333333253860474
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Bwd",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Jog_Bwd",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_b_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Bwd",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.2520673871040344,
+          0.5046778917312622,
+          0.75263911485672
+        ],
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.45,
+          "R": 0.85
+        },
+        "support_calibration": {
+          "model": {
+            "version": 1,
+            "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_b_Manny",
+            "length": 0.6666666865348816,
+            "velocity_cm_s": [
+              -0.0,
+              -350.57153645127494,
+              0.0
+            ],
+            "core_height_band_cm": 0.75,
+            "core_vertical_speed_cm_s": 30,
+            "feather_seconds": 0.03333333432674408,
+            "maximum_correction_cm": 12.0,
+            "feet": {
+              "l": {
+                "core_start_seconds": 0.2833333417773247,
+                "core_end_seconds": 0.35000001043081286,
+                "center_seconds": 0.3166666761040688,
+                "anchor_root_relative_cm": [
+                  2.4406759664469817,
+                  5.003292727158708,
+                  8.261551751010934
+                ],
+                "minimum_ankle_height_cm": 8.127851852806252,
+                "support_sample_indices": [
+                  17,
+                  18,
+                  19,
+                  20,
+                  21
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    0.7995341132928918,
+                    20.723905552751944,
+                    -14.831169208550303
+                  ],
+                  [
+                    1.3685064008903902,
+                    50.521327411540824,
+                    -10.655332060251283
+                  ],
+                  [
+                    0.7973721354545934,
+                    82.35862925605,
+                    -4.131262219949436
+                  ],
+                  [
+                    -1.4680847313496153,
+                    87.55546406035688,
+                    -4.010996826603445
+                  ],
+                  [
+                    -2.470767699270298,
+                    95.77102495090202,
+                    7.6910541621950355
+                  ]
+                ]
+              },
+              "r": {
+                "core_start_seconds": 0.5666666835546494,
+                "core_end_seconds": 0.6833333536982537,
+                "center_seconds": 0.6250000186264515,
+                "anchor_root_relative_cm": [
+                  -2.042960261290505,
+                  -1.1997977572737932,
+                  7.989999832980331
+                ],
+                "minimum_ankle_height_cm": 7.6677532050954085,
+                "support_sample_indices": [
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  0,
+                  1
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    0.9316798167632337,
+                    -93.94120057241503,
+                    -20.1851729889477
+                  ],
+                  [
+                    0.7266469357693726,
+                    -75.85612616972833,
+                    -6.585914676216345
+                  ],
+                  [
+                    -0.9642168916763703,
+                    -67.97247982480167,
+                    -0.8329052281247745
+                  ],
+                  [
+                    -0.711854670533408,
+                    -61.24805266131136,
+                    3.8120914434513478
+                  ],
+                  [
+                    0.27292734590201023,
+                    -64.8421908897351,
+                    2.2103012119920233
+                  ],
+                  [
+                    -0.33805237316766734,
+                    -68.64520124190989,
+                    -1.4098020143407677
+                  ],
+                  [
+                    -2.1770602430871744,
+                    -27.475993446643145,
+                    -8.468844979448416
+                  ],
+                  [
+                    -2.683119260757578,
+                    18.36539142137815,
+                    1.1990624595875057
+                  ]
+                ]
+              }
+            }
+          },
+          "feet": {
+            "l": {
+              "corrected_frames": 14,
+              "max_weight": 1.0,
+              "max_correction_cm": 3.155831014045941,
+              "max_residual_cm": 5.241193458751421e-14,
+              "max_foot_orientation_error_degrees": 2.4148365394514667e-06,
+              "max_height_change_cm": 3.552713678800501e-14,
+              "max_segment_length_change_cm": 2.1316282072803006e-14
+            },
+            "r": {
+              "corrected_frames": 22,
+              "max_weight": 1,
+              "max_correction_cm": 2.10208550165116,
+              "max_residual_cm": 4.716553564546101e-14,
+              "max_foot_orientation_error_degrees": 2.9575586669421963e-06,
+              "max_height_change_cm": 6.394884621840902e-14,
+              "max_segment_length_change_cm": 4.973799150320701e-14
+            }
+          },
+          "report": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\support-trajectory-calibration.json",
+          "protected_local_channels_unchanged": true,
+          "strength_by_foot": {
+            "l": 1.0,
+            "r": 0.5
+          },
+          "status": "Precompression geometry only; requires independent compressed-pose and full-graph verification."
+        },
+        "root_velocity_cm_s": [
+          -0.0,
+          -350.57153645127494,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.0351756631858297e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.2415815144777298,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.2415815144777298,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.4994107186794281,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.4994107186794281,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.30000001192092896
+          },
+          {
+            "name": "R",
+            "time": 0.5666666626930237
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Left",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Jog_Left",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_l_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Left",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.002611953765153885,
+          0.27179810404777527,
+          0.5333040952682495
+        ],
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.5,
+          "R": 0.85
+        },
+        "support_calibration": {
+          "model": {
+            "version": 1,
+            "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_l_Manny",
+            "length": 0.6666666865348816,
+            "velocity_cm_s": [
+              356.23100700024634,
+              0.0,
+              0.0
+            ],
+            "core_height_band_cm": 0.75,
+            "core_vertical_speed_cm_s": 30,
+            "feather_seconds": 0.03333333432674408,
+            "maximum_correction_cm": 12.0,
+            "feet": {
+              "l": {
+                "core_start_seconds": 0.2833333417773247,
+                "core_end_seconds": 0.35000001043081286,
+                "center_seconds": 0.3166666761040688,
+                "anchor_root_relative_cm": [
+                  -5.167077882633318,
+                  4.624280151940267,
+                  7.159636404247088
+                ],
+                "minimum_ankle_height_cm": 7.159636404247088,
+                "support_sample_indices": [
+                  17,
+                  18,
+                  19,
+                  20,
+                  21
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    -12.425292538815256,
+                    5.129535236269652,
+                    -19.429871060908496
+                  ],
+                  [
+                    -43.09108442014792,
+                    5.307748306528577,
+                    -14.612019980575937
+                  ],
+                  [
+                    -75.73007385392742,
+                    4.216024388579719,
+                    -6.20862929584157
+                  ],
+                  [
+                    -86.36299536498234,
+                    -1.5873898780922018,
+                    3.415172015298682
+                  ],
+                  [
+                    -97.53692219114549,
+                    -7.619204604510352,
+                    26.049778966459893
+                  ]
+                ]
+              },
+              "r": {
+                "core_start_seconds": 0.5666666835546494,
+                "core_end_seconds": 0.6833333536982537,
+                "center_seconds": 0.6250000186264515,
+                "anchor_root_relative_cm": [
+                  -2.9466621747846284,
+                  -3.6141660467340033,
+                  8.000358370254176
+                ],
+                "minimum_ankle_height_cm": 7.733919136937722,
+                "support_sample_indices": [
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  0,
+                  1
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    112.67495212930277,
+                    -4.915009525537701,
+                    -20.7003339324604
+                  ],
+                  [
+                    94.29749574296119,
+                    -2.7220909352901264,
+                    -6.662446486782471
+                  ],
+                  [
+                    86.01610761701818,
+                    -3.2519961667630564,
+                    -0.9603821964846667
+                  ],
+                  [
+                    78.9670835811263,
+                    -2.0232865605959636,
+                    3.850112881669191
+                  ],
+                  [
+                    83.15274776711249,
+                    -2.147093150232003,
+                    2.2632117157371
+                  ],
+                  [
+                    86.37661513723424,
+                    -2.323804394953551,
+                    -1.4544837119413012
+                  ],
+                  [
+                    42.354142625288716,
+                    -0.04982296998914263,
+                    -7.011847771071791
+                  ],
+                  [
+                    -5.770953768181414,
+                    -3.19809720023168,
+                    0.5402070197798106
+                  ]
+                ]
+              }
+            }
+          },
+          "feet": {
+            "l": {
+              "corrected_frames": 14,
+              "max_weight": 1.0,
+              "max_correction_cm": 3.1300863971024753,
+              "max_residual_cm": 4.325711579826191e-14,
+              "max_foot_orientation_error_degrees": 2.4148365394514667e-06,
+              "max_height_change_cm": 3.552713678800501e-14,
+              "max_segment_length_change_cm": 2.842170943040401e-14
+            },
+            "r": {
+              "corrected_frames": 22,
+              "max_weight": 1,
+              "max_correction_cm": 2.616636143291037,
+              "max_residual_cm": 5.984668516241897e-14,
+              "max_foot_orientation_error_degrees": 2.4148365394514667e-06,
+              "max_height_change_cm": 4.263256414560601e-14,
+              "max_segment_length_change_cm": 3.552713678800501e-14
+            }
+          },
+          "report": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\support-trajectory-calibration.json",
+          "protected_local_channels_unchanged": true,
+          "strength_by_foot": {
+            "l": 1.0,
+            "r": 0.5
+          },
+          "status": "Precompression geometry only; requires independent compressed-pose and full-graph verification."
+        },
+        "root_velocity_cm_s": [
+          356.23100700024634,
+          0.0,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.0048591735576161e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.2435833066701889,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.2435833066701889,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.5042541027069092,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.5042541027069092,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.3333333432674408
+          },
+          {
+            "name": "R",
+            "time": 0.5666666626930237
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Right",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Rifle_Jog_Right",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_r_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Right",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.1997312605381012,
+          0.5049420595169067,
+          0.7707341909408569
+        ],
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.45,
+          "R": 0.95
+        },
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          -427.24267821205524,
+          0.0,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.9575586669421963e-06,
+        "max_relative_grip_error_cm": 1.4823801596026745e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.23333333432674408,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.23333333432674408,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.5666666626930237,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.5666666626930237,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.30000001192092896
+          },
+          {
+            "name": "R",
+            "time": 0.6333333253860474
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Fwd",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_Jog_Fwd",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_base_run_loop_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Fwd",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.23749999701976776,
+          0.5250000357627869,
+          0.800000011920929
+        ],
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.45,
+          "R": 0.95
+        },
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          -0.0,
+          424.29971036112306,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.8146682789850579e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.2344382405281067,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.2344382405281067,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.5881751179695129,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.5881751179695129,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.30000001192092896
+          },
+          {
+            "name": "R",
+            "time": 0.6333333253860474
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Bwd",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_Jog_Bwd",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_b_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Bwd",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.512499988079071,
+          0.7750000357627869,
+          1.037500023841858
+        ],
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.45,
+          "R": 0.85
+        },
+        "support_calibration": {
+          "model": {
+            "version": 1,
+            "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_b_Manny",
+            "length": 0.6666666865348816,
+            "velocity_cm_s": [
+              -0.0,
+              -350.57153645127494,
+              0.0
+            ],
+            "core_height_band_cm": 0.75,
+            "core_vertical_speed_cm_s": 30,
+            "feather_seconds": 0.03333333432674408,
+            "maximum_correction_cm": 12.0,
+            "feet": {
+              "l": {
+                "core_start_seconds": 0.2833333417773247,
+                "core_end_seconds": 0.35000001043081286,
+                "center_seconds": 0.3166666761040688,
+                "anchor_root_relative_cm": [
+                  2.4406759664469817,
+                  5.003292727158708,
+                  8.261551751010934
+                ],
+                "minimum_ankle_height_cm": 8.127851852806252,
+                "support_sample_indices": [
+                  17,
+                  18,
+                  19,
+                  20,
+                  21
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    0.7995341132928918,
+                    20.723905552751944,
+                    -14.831169208550303
+                  ],
+                  [
+                    1.3685064008903902,
+                    50.521327411540824,
+                    -10.655332060251283
+                  ],
+                  [
+                    0.7973721354545934,
+                    82.35862925605,
+                    -4.131262219949436
+                  ],
+                  [
+                    -1.4680847313496153,
+                    87.55546406035688,
+                    -4.010996826603445
+                  ],
+                  [
+                    -2.470767699270298,
+                    95.77102495090202,
+                    7.6910541621950355
+                  ]
+                ]
+              },
+              "r": {
+                "core_start_seconds": 0.5666666835546494,
+                "core_end_seconds": 0.6833333536982537,
+                "center_seconds": 0.6250000186264515,
+                "anchor_root_relative_cm": [
+                  -2.042960261290505,
+                  -1.1997977572737932,
+                  7.989999832980331
+                ],
+                "minimum_ankle_height_cm": 7.6677532050954085,
+                "support_sample_indices": [
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  0,
+                  1
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    0.9316798167632337,
+                    -93.94120057241503,
+                    -20.1851729889477
+                  ],
+                  [
+                    0.7266469357693726,
+                    -75.85612616972833,
+                    -6.585914676216345
+                  ],
+                  [
+                    -0.9642168916763703,
+                    -67.97247982480167,
+                    -0.8329052281247745
+                  ],
+                  [
+                    -0.711854670533408,
+                    -61.24805266131136,
+                    3.8120914434513478
+                  ],
+                  [
+                    0.27292734590201023,
+                    -64.8421908897351,
+                    2.2103012119920233
+                  ],
+                  [
+                    -0.33805237316766734,
+                    -68.64520124190989,
+                    -1.4098020143407677
+                  ],
+                  [
+                    -2.1770602430871744,
+                    -27.475993446643145,
+                    -8.468844979448416
+                  ],
+                  [
+                    -2.683119260757578,
+                    18.36539142137815,
+                    1.1990624595875057
+                  ]
+                ]
+              }
+            }
+          },
+          "feet": {
+            "l": {
+              "corrected_frames": 14,
+              "max_weight": 1.0,
+              "max_correction_cm": 3.155831014045941,
+              "max_residual_cm": 5.241193458751421e-14,
+              "max_foot_orientation_error_degrees": 2.4148365394514667e-06,
+              "max_height_change_cm": 3.552713678800501e-14,
+              "max_segment_length_change_cm": 2.1316282072803006e-14
+            },
+            "r": {
+              "corrected_frames": 22,
+              "max_weight": 1,
+              "max_correction_cm": 4.204171003302317,
+              "max_residual_cm": 4.8698183706588755e-14,
+              "max_foot_orientation_error_degrees": 2.9575586669421963e-06,
+              "max_height_change_cm": 7.105427357601002e-14,
+              "max_segment_length_change_cm": 3.552713678800501e-14
+            }
+          },
+          "report": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\support-trajectory-calibration.json",
+          "protected_local_channels_unchanged": true,
+          "strength_by_foot": {
+            "l": 1.0,
+            "r": 1.0
+          },
+          "status": "Precompression geometry only; requires independent compressed-pose and full-graph verification."
+        },
+        "root_velocity_cm_s": [
+          -0.0,
+          -350.57153645127494,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.418974479857235e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.2415815144777298,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.2415815144777298,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.4994107186794281,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.4994107186794281,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.30000001192092896
+          },
+          {
+            "name": "R",
+            "time": 0.5666666626930237
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Left",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_Jog_Left",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_l_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Left",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.012500000186264515,
+          0.26250001788139343,
+          0.5375000238418579
+        ],
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.5,
+          "R": 0.85
+        },
+        "support_calibration": {
+          "model": {
+            "version": 1,
+            "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_l_Manny",
+            "length": 0.6666666865348816,
+            "velocity_cm_s": [
+              356.23100700024634,
+              0.0,
+              0.0
+            ],
+            "core_height_band_cm": 0.75,
+            "core_vertical_speed_cm_s": 30,
+            "feather_seconds": 0.03333333432674408,
+            "maximum_correction_cm": 12.0,
+            "feet": {
+              "l": {
+                "core_start_seconds": 0.2833333417773247,
+                "core_end_seconds": 0.35000001043081286,
+                "center_seconds": 0.3166666761040688,
+                "anchor_root_relative_cm": [
+                  -5.167077882633318,
+                  4.624280151940267,
+                  7.159636404247088
+                ],
+                "minimum_ankle_height_cm": 7.159636404247088,
+                "support_sample_indices": [
+                  17,
+                  18,
+                  19,
+                  20,
+                  21
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    -12.425292538815256,
+                    5.129535236269652,
+                    -19.429871060908496
+                  ],
+                  [
+                    -43.09108442014792,
+                    5.307748306528577,
+                    -14.612019980575937
+                  ],
+                  [
+                    -75.73007385392742,
+                    4.216024388579719,
+                    -6.20862929584157
+                  ],
+                  [
+                    -86.36299536498234,
+                    -1.5873898780922018,
+                    3.415172015298682
+                  ],
+                  [
+                    -97.53692219114549,
+                    -7.619204604510352,
+                    26.049778966459893
+                  ]
+                ]
+              },
+              "r": {
+                "core_start_seconds": 0.5666666835546494,
+                "core_end_seconds": 0.6833333536982537,
+                "center_seconds": 0.6250000186264515,
+                "anchor_root_relative_cm": [
+                  -2.9466621747846284,
+                  -3.6141660467340033,
+                  8.000358370254176
+                ],
+                "minimum_ankle_height_cm": 7.733919136937722,
+                "support_sample_indices": [
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  0,
+                  1
+                ],
+                "before_core_world_velocity_cm_s": [
+                  [
+                    112.67495212930277,
+                    -4.915009525537701,
+                    -20.7003339324604
+                  ],
+                  [
+                    94.29749574296119,
+                    -2.7220909352901264,
+                    -6.662446486782471
+                  ],
+                  [
+                    86.01610761701818,
+                    -3.2519961667630564,
+                    -0.9603821964846667
+                  ],
+                  [
+                    78.9670835811263,
+                    -2.0232865605959636,
+                    3.850112881669191
+                  ],
+                  [
+                    83.15274776711249,
+                    -2.147093150232003,
+                    2.2632117157371
+                  ],
+                  [
+                    86.37661513723424,
+                    -2.323804394953551,
+                    -1.4544837119413012
+                  ],
+                  [
+                    42.354142625288716,
+                    -0.04982296998914263,
+                    -7.011847771071791
+                  ],
+                  [
+                    -5.770953768181414,
+                    -3.19809720023168,
+                    0.5402070197798106
+                  ]
+                ]
+              }
+            }
+          },
+          "feet": {
+            "l": {
+              "corrected_frames": 14,
+              "max_weight": 1.0,
+              "max_correction_cm": 3.130086397102477,
+              "max_residual_cm": 4.325711579826191e-14,
+              "max_foot_orientation_error_degrees": 2.4148365394514667e-06,
+              "max_height_change_cm": 3.552713678800501e-14,
+              "max_segment_length_change_cm": 2.842170943040401e-14
+            },
+            "r": {
+              "corrected_frames": 22,
+              "max_weight": 1,
+              "max_correction_cm": 5.233272286582074,
+              "max_residual_cm": 4.2927602711964753e-14,
+              "max_foot_orientation_error_degrees": 2.4148365394514667e-06,
+              "max_height_change_cm": 4.973799150320701e-14,
+              "max_segment_length_change_cm": 3.552713678800501e-14
+            }
+          },
+          "report": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\support-trajectory-calibration.json",
+          "protected_local_channels_unchanged": true,
+          "strength_by_foot": {
+            "l": 1.0,
+            "r": 1.0
+          },
+          "status": "Precompression geometry only; requires independent compressed-pose and full-graph verification."
+        },
+        "root_velocity_cm_s": [
+          356.23100700024634,
+          0.0,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.756348964123088e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.2435833066701889,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.2435833066701889,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.5042541027069092,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.5042541027069092,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.3333333432674408
+          },
+          {
+            "name": "R",
+            "time": 0.5666666626930237
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Right",
+      "previous_deployed": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV3/SF_Unarmed_Jog_Right",
+      "detail": {
+        "mode": "native_lower_plus_component_compensated_lyra_upper",
+        "source": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_r_Manny",
+        "upper_template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Right",
+        "upper_template_cycle_L_R_L_seconds": [
+          0.21250000596046448,
+          0.48750001192092896,
+          0.75
+        ],
+        "upper_cycle_selection": null,
+        "upper_cycle_endpoint_drift_closed": true,
+        "native_sync_phase": {
+          "L": 0.45,
+          "R": 0.95
+        },
+        "support_calibration": null,
+        "root_velocity_cm_s": [
+          -427.24267821205524,
+          0.0,
+          0.0
+        ],
+        "root_velocity_status": "Prior inferred speed rotated +90 degrees; requires independent stance calibration review.",
+        "bake_rate_hz": 120,
+        "key_count": 81,
+        "length": 0.6666666865348816,
+        "max_component_upper_rotation_error_degrees": 2.4148365394514667e-06,
+        "max_relative_grip_error_cm": 1.3278787201209324e-13,
+        "notify_records_preserved": [
+          {
+            "name": "AN_FootPlant_Left",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Left.AN_FootPlant_Left_C",
+            "time": 0.23333333432674408,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.23333333432674408,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_l",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          },
+          {
+            "name": "AN_FootPlant_Right",
+            "class": "/Game/Effects/AnimationNotifies/AN_FootPlant_Right.AN_FootPlant_Right_C",
+            "time": 0.5666666626930237,
+            "duration": 0.0,
+            "settings": {}
+          },
+          {
+            "name": "LyraContextEffects",
+            "class": "/Script/LyraGame.AnimNotify_LyraContextEffects",
+            "time": 0.5666666626930237,
+            "duration": 0.0,
+            "settings": {
+              "effect": "(TagName=\"AnimEffect.Footstep.Walk\")",
+              "location_offset": "(X=0.000000,Y=0.000000,Z=0.000000)",
+              "rotation_offset": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+              "vfx_properties": "(Scale=(X=1.000000,Y=1.000000,Z=1.000000))",
+              "audio_properties": "(VolumeMultiplier=1.000000,PitchMultiplier=1.000000)",
+              "attached": "True",
+              "socket_name": "foot_r",
+              "perform_trace": "True",
+              "trace_properties": "(TraceChannel=ECC_Visibility,EndTraceLocationOffset=(X=0.000000,Y=0.000000,Z=-50.000000),bIgnoreActor=True)"
+            }
+          }
+        ],
+        "sync_markers": [
+          {
+            "name": "L",
+            "time": 0.30000001192092896
+          },
+          {
+            "name": "R",
+            "time": 0.6333333253860474
+          }
+        ],
+        "phase_status": "Support-constrained candidate from historical samples; candidate-only pending Basis and runtime validation."
+      }
+    }
+  ],
+  "layers": [
+    {
+      "kind": "rifle",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakLayers/ABP_Siris_Rifle",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/LayersV3/ABP_Siris_Rifle"
+    },
+    {
+      "kind": "unarmed",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakLayers/ABP_Siris_Unarmed",
+      "candidate": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/LayersV3/ABP_Siris_Unarmed"
+    }
+  ],
+  "protected_input_hashes": {
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\BasisManny\\SB_girl013b_wp04a_base_idle01_Manny.uasset": "ab0af5376a10d50ca4b2b1c520d89fb225a63c6174e460331ba7334a3c963397",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Idle_Hipfire.uasset": "e212106527f844da4a7545cc198d40899e67f825623f458589a1e107158b7c43",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jump_Fall_Loop.uasset": "cac2d3b06a460f35f3e02507cde89593778ca22f1cba0c2d52e2e13fe90f6055",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Rifle\\MM_Rifle_Jump_Start_Loop.uasset": "4d65151ea584bb43f48ab6dc82a960d84a88eb2b6773a33cce4583e0f735a698",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jump_Start_Loop.uasset": "322a582f5e374f0a61e08286caa9b3c624b05f13a249dbf169d487c385d750e8",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\BasisManny\\SB_girl013b_wp04a_shoot_run_b_Manny.uasset": "4b5096e04748d7b87ff4d1383221a7a6cd8131a929a9ee5fa4576e80901891b7",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jog_Bwd.uasset": "6e28b026e2ecd1782caa032b24584732883da4ef4e62f4982b1ba539867e11d4",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Unarmed\\MM_Unarmed_Jog_Right.uasset": "a654414dbe92ec3d65df76bcb5ef0beedd9d980ed3b6dff51f73bb59058789ba",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakLayers\\ABP_Siris_Rifle.uasset": "184d1d35ba8c42ade6834f6babd24d325cfc2161ecb2725734114460921507d6",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakLayers\\ABP_Siris_Unarmed.uasset": "e9151ff07c1be093c39408e7d2d20f3a0a9c853fc869f09b88bd4c01463514d9",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Rifle\\MM_Rifle_Jog_Right.uasset": "ac2789023ae4de1bcdbc7f061ca77d01fcbae406d64e6529ad3f6170be415005",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Blueprints\\B_Siris_CharacterPart.uasset": "1b093477c34b8231292b3bc4244f321b682e1ac3d25d253fbc9ef1674cbd803e",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Idle_ADS.uasset": "f957a0246cd2b85f30d42a3382608cd8cef37104362ad64334415f8764e96bf8",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Idle_Ready.uasset": "6e1196cd34ffe195d8bbb8817a0b9ec8e6211ea0bd8411f3a2e713cbc32c9c18",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\BasisManny\\SB_girl013b_wp04a_shoot_run_l_Manny.uasset": "3b3760e7051f95dac3f7bc013eecd966d62663bd5b836b4fabd7f02dbfaf26d3",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\LinkedLayers\\ABP_ItemAnimLayersBase.uasset": "0c64007d2fb41148cdfc625eb41c300048e296034ecb635afadf3ed1fcdcb916",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Unarmed\\MM_Unarmed_Jog_Fwd.uasset": "311e3ada2f94a75805638f2a2ec1d86bb5dbe22c99bcf43aeef1dab2a3b0a9e7",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_IdleBreak_Fidget.uasset": "71007ec9b1d01cb41b948b0cdf02a53b10580a0e18dae3613e35a5c2f14d4edf",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jog_Fwd.uasset": "21befa5f7c6aaf56fc1189d7c7886cd2c3876e0f484391bde53f421c11cf86b1",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\BasisManny\\SB_girl013b_wp04a_shoot_run_f_Manny.uasset": "0fd90e774c685c3c4f0973d3dfff80f878cd7fd4eeb983efd049e34c3142ebc4",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Plugins\\GameFeatures\\ShooterCore\\Content\\Weapons\\Rifle\\B_WeaponInstance_Rifle.uasset": "168e6e84bc886234337be4ddea03b364e9bcb3c39cb105655ecc68c210598260",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Unarmed\\MM_Unarmed_Jump_Fall_Loop.uasset": "756525a01ca07692d1db5a89827d46464f97282bab8c5e04ca5d46b65fbfdac3",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Unarmed\\MM_Unarmed_Jog_Bwd.uasset": "4184cca43edb15afcbfae9f24d6c216c3bbc7dc6d0e80600a33d27a764ce9f76",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Unarmed\\MM_Unarmed_Idle_Ready.uasset": "cf6e5580e6fd608aa4563ae599525f9698faf22efc00a81bd5149903d22b1046",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Meshes\\SKM_Manny.uasset": "ffc87f61b3e35c5c110839d7fbbc08a85b1865a9a72cfb659cdb456fe83a52ee",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Plugins\\GameFeatures\\ShooterCore\\Content\\Weapons\\Rifle\\B_WeaponInstance_ak47.uasset": "9d8ad8c7f0edd78d8280c9501e8ce14ca02d8a4d165c94090c36146fc1b04266",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jog_Left.uasset": "1bd3417f3fd8da633def304f01434125f7d803f8a4a9fb39db74faa1a469b196",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Rifle\\MM_Rifle_Idle_Hipfire.uasset": "e322b53b941abc079c664ddcd3ff2403490a6c7b23b08abbb95f01d907ea8cbd",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Rifle\\MM_Rifle_Jog_Bwd.uasset": "4dc637e0de23b177b6b24df0a40e761553f2fa9cedb2ada4200d0560964c6fb7",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jog_Fwd.uasset": "59981042a6ae3c93946e853db38ffc3a74871eaf2cfe637f73b4b14b22079226",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Unarmed\\MM_Unarmed_Jog_Left.uasset": "8693b6a99bc599a3d5082eae37e442f5321a6f18202ee88b2c1fa525ac56df39",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_IdleBreak_Fidget.uasset": "95914cb7659ec26c2841104ddfe6e223f3c5b3ad69512e5733294ec54e52dfef",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\BasisManny\\SB_girl013b_wp04a_base_run_loop_Manny.uasset": "ca31a3169ca635714b2f9c7ce7add7225ae2ece322934b3b54d0c858124af72f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jump_Fall_Loop.uasset": "db45001add81a3e8bc014df9f19e7c8e4b39187d1864199e919a94e8a5de0606",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Rifle\\MM_Rifle_Jump_Fall_Loop.uasset": "db7238a8b68191bf1548f779d83e90002d655fef0847ca5f909c4d14a2aaccbd",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\BasisManny\\SB_girl013b_wp04a_shoot_run_r_Manny.uasset": "32745320993668b6e9510fb75d3bf93e4fe334645bff59180d21300440e18f13",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Unarmed\\MM_Unarmed_Jump_Start_Loop.uasset": "07b5d5bfed253dd02c2dd9f71bd2137073ecb9dfcf3e022aba9d2e9f5d276645",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Rifle\\MM_Rifle_IdleBreak_Fidget.uasset": "22037b4c45716aa5c3134ea56f56d2f3fedabc48ceaa3ef0a877d57d21fac49a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jog_Left.uasset": "ebe54d6e5fd2e5ffa60349115a1c6115463fd45d2bfc70c9ffb08ff5e3130f28",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Rifle\\MM_Rifle_Jog_Left.uasset": "e3e8220273bff84e66cf43e3b02cb579e61e2303e9b2711c66b2f9cf3dad4612",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Rifle\\MM_Rifle_Idle_ADS.uasset": "0d0ee274047377ebead65e52949b922b7960138b2e22b93eceead6025dfae6f4",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\BasisManny\\SB_girl013b_wp04a_base_stand_Manny.uasset": "70f041fb0632766746a568c8cf694d6a73f103b5303de12384cf2ebb6e3a2d24",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jog_Bwd.uasset": "cffe3f0a7d581c1ceb12df6157dbba70797cfc35e49fdaf31b4526c8ab9d3545",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jump_Start_Loop.uasset": "5ba00989f78039a437d6d108cf9dc3f066180bc0695cec4f69364af65d84b779",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Unarmed_Jog_Right.uasset": "cb5baeed2d1066b353a44b8b79cbcad2561e51d3d0309ee988e9cfabce78276f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Unarmed\\MM_Unarmed_IdleBreak_Fidget.uasset": "23a43b6957d7659d4e094097d6163617e9778ad1979d00f0f9c39c173ccfbae7",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\SnowbreakManny\\SF_Rifle_Jog_Right.uasset": "60ffcf83b34d29f29493eb585c02c10a3d604dc4e47a9d2f218959b034ca51bd",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\ABP_Mannequin_Base.uasset": "564b1a724a3527c3f2d0fa8b240ece1f6b509555d3708a8c3d6a78821c210233",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Heroes\\Mannequin\\Animations\\Locomotion\\Rifle\\MM_Rifle_Jog_Fwd.uasset": "6368300bb10c6b5982e18ab536002256a7f7354cc4c18c9b0581cf7dc011bdda",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_IdleBreak_Fidget.uasset": "892a7b4c046932804796dc6f72a46e4d482b53802a332cfe483acbd05a828b1b",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Idle_ADS.uasset": "2644285aa28ded3ccaebb94b5447003039dd3886308063086e7a53c810115a93",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Idle_Hipfire.uasset": "2218a504946a967e5cb8f9e66032d2bed42a8ffbd6b670ca16918a4284ca9a5e",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Jog_Bwd.uasset": "b3ff136104c668851ffeea3a65c33d5d682c3e1445a9de363e427dc0685a905a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Jog_Fwd.uasset": "f50b2d582a8955ec869947a3761783d1dd028f4fa1f20012773d42ce90be62ab",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Jog_Left.uasset": "44206a0d14ac9f9d1c77b6955de8f363c30dc4aa45559b87b846e911365eb7ab",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Jog_Right.uasset": "f5a14ff031389de6818b0ded1b430c18b2de039051369fcde74c60c0d530cf0c",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Jump_Fall_Loop.uasset": "16f46ca37d25bb31ce024d50b17d2989535656623b32d33cffa45a7964a6835c",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Jump_Start_Loop.uasset": "f9ebaf0a3ef7a8a9aa0e1fe5d5ca3d279911e6428594e55ed79e8ef25be7a6b3",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_IdleBreak_Fidget.uasset": "6a973b0eeb90443c07a2da5c680e944296e10e941e74819992a3b6bed7ab6e2f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_Idle_Ready.uasset": "b555ad37d471257dcbd07e1467992d97a92d5359c0f61d40952e6bfd5c868143",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_Jog_Bwd.uasset": "c3c680665f3c521465636a11ce94473fff37d133a16718f62a40e7e54b228478",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_Jog_Fwd.uasset": "d8cc39cc9affa2a6f322207c2212006c557cbe924c2b62b8d8f6c15d4367e4fc",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_Jog_Left.uasset": "1d08629bd17c9946454403c42afff4667b612a22d3bf4a30ab5c70d21582a5bc",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_Jog_Right.uasset": "0309207550bb93a45ec6668cba4dc83a40b80f50a9998914f793bc843057206d",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_Jump_Fall_Loop.uasset": "7ac189ebd6f1026f2b223e1f2379e27c1b5e23e60df6f604fae54d91046d644f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_Jump_Start_Loop.uasset": "d39e6c5e38ee94973cd7b42a766674ee128aa780dffa0fa09954f6d401669de1",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Layers\\ABP_Siris_Rifle.uasset": "25e61b12fe6ccc73f52f8f94efe46b836b6eaea79c11c08c42f8cdfa71d10266",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Layers\\ABP_Siris_Unarmed.uasset": "31f7774daf11c1495f654c42d99df1d8c319c4cd0898f1bed8e01c6a37399450",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_IdleBreak_Fidget.uasset": "e56c90343a8deb3dd689a11788bcb7699d9511962d1abac49df05d9165104b6a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Idle_ADS.uasset": "a271f28ab3d9cfb7f3270e8a72e0296effa36e1ae5dfab9a42adef4c01428484",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Idle_Hipfire.uasset": "63b79b26d1622869bea4f407c954ec7c92573a42d0b2752e2920c32f3cfb0d50",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Jog_Bwd.uasset": "ef5c06e8933da38a8974788b207e9f2c1971fdb99ab6c9be76a0364c177db204",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Jog_Fwd.uasset": "bd08fbca2dd34fc43c4243580d95ce4c3f8c7ababf86e5f7bccaa15695ba5147",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Jog_Left.uasset": "d302cda841dacacfc117e9e70d331e0a30449ba4db92cc4f4f0ae6670080cf77",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Jog_Right.uasset": "1a3917723fbb1fa1852b4797af2dd903ea43700718187f49358521991b6a03b1",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Jump_Fall_Loop.uasset": "453cbcef39c7d6151edc440c75d4049d3ebc6dc6c249d8cef833ec0b223b4c03",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Jump_Start_Loop.uasset": "bc2ff6d637fac8676ca8d08f9934b08484d7a0b1deb497f347abc9c4d0106a6a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_IdleBreak_Fidget.uasset": "c8e602bcfb82cdbc5c59de6bff80673bf5829af38103a75943cfd310dac30b4c",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_Idle_Ready.uasset": "e8b63d7c585abc425a6718df69781895892b0f669fc5b186cad918ced24115c6",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_Jog_Bwd.uasset": "49c01d9576ce2c0072c2c7e40b7dde875bc17c848093abe010c1a0380e6317f7",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_Jog_Fwd.uasset": "7cc151b772e5e1d3afc3b854863be9e0086c224bb50604f94494d93ba2f7d675",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_Jog_Left.uasset": "df505e9b3c337a063dad572b7868aab95200e5601f63f2be4ea2b4e1a0ce7db9",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_Jog_Right.uasset": "4e051dd7acbd2555fda3547b1b403c98e4a6505ebab8d9f72d12ea80316a262e",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_Jump_Fall_Loop.uasset": "37a06051917875f83ad88b6f374f4cfe58cb39e8810e799967d8be3c6f86959f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_Jump_Start_Loop.uasset": "e3fd2ade8e6d753a1f10ce9ee58a26c103b87533dbff13b06f0b8172c79ce7b3",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\LayersV2\\ABP_Siris_Rifle.uasset": "9570a5cf030494e495f81bb4bd6b0069efbe7eef9013704fa1c7ba798f92fa63",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\LayersV2\\ABP_Siris_Unarmed.uasset": "e7dbbc91cc7ba2c720161fad753ba8960e8f1678ea9bb5f9710af994f1ef75c4"
+  },
+  "configuration_hashes": {
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\lyra-preparation-input.json": "906a9ca8e110725a3791e29f6ec0b8bb7c5afd61b688b30b3ccde79800a494e5",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\snowbreak-deployment-mapping.json": "0321c7a05bbb418c71dde7121574452c49c945b10003692b03970e1fa2e8e73f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\basis-probe-report.json": "80a51297f2c403721587107e2a75f49a5675f10b7d740b47c000882ce21f8ab2",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\transition-phase-review.json": "8b18a7882cdeba0fa59a117d4e1096ce260d013fc6572fa278e8eeb0dd118022",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\support-trajectory-calibration.json": "76f244b7f206165820a18f0f1f677c4445ebc380060c920183bec9fe8ea785de",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\upper-cycle-selection.json": "8fbd991d1b8aaf4c6a7725a87f8a33721248eeb93cf8021bf729bb14b1be9231",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\support-strength-v3-validation.json": "f52cd3fef7c5c8924b479639ae15d0667871319d4049ac1d80fd088fa52a3c73",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\AnimationTools\\support_strength_v3.json": "5bf7e65523f24e2fae976e1e78b6645315a014b877f91ab1e99794d317ab7d11",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\AnimationTools\\calibrate_support_strength_v3.py": "1b65d5bc6675bcecd0b039c2e573f9aca5e40e9ea1c3708d21b2c5d98261fb4d",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\AnimationTools\\calibrate_support_trajectories.py": "719fffdb004b275602f782cc5000890ec5ffada6e1f0491b65c25de7fe837aa7",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\AnimationTools\\prepare_animation_quality_candidates.py": "5b7edfbfc5031dcc8a7197f5ad2331bc29a36c5b3c9b060cf42caa333eea2981",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\AnimationTools\\select_upper_gait_cycle.py": "4616becbb40a7cf21d45070da561fa5fe56036678b934242c35a3ec3966b9d31",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\AnimationTools\\prepare_animation_quality_candidates_v3.py": "81a32ac1679fe227cebdf4188f96bfe2c0a1a263b290701e3c9ea652b105b5cb",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\SB_girl013b_wp04a_shoot_run_b.json": "a2e74c42ec93df74b504802e47c6e72a3791b835463b4fa898fcd78cc4de421c",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\SF_Rifle_Jog_Bwd.json": "3de855542a10a85f3f1d3aaa9625d202b827977167e84e967db6e9c7017777f3",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\SB_girl013b_wp04a_shoot_run_l.json": "bdc5eb83770d469cd28971ca7eddc3d60fdc0c2ae182948c314440e2a4424881",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\SF_Rifle_Jog_Left.json": "4546b556052e318507338a61ada9ca4a7f61f6f58ec47817fb9093a13a1521bd",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Rifle_Jog_Bwd.json": "4c14aeb5ee112ffd97898e6c8506f328fee385412e0d1911e338304457b927ff",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Rifle_Jog_Left.json": "8cd0167f648bcd7eab63dc44affdb4db4690541b4d4738090b19acf1c74c4b0a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\lyra-animation-contracts.json": "f864c5c68501390a10399f845bc29467234a5b086a063af9104a6e81a23ad89e",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Rifle_Jog_Fwd.json": "00a1d77a0bb41f6dd1eda38c8ab0ea0913c8e472b79c52b0a2c7bbd07c50732a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Rifle_Jog_Right.json": "27e3eb42def4c032f7c5cb787030049257ff9552254c2664e4da3413b684d09d",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Unarmed_Jog_Fwd.json": "9051b964fd28c7dd9e4670fd1102846be1edda416ce63758e1d933fef4476abe",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Unarmed_Jog_Bwd.json": "12a63b85e084f89a2f8bfdc01fb74c0152e2fa206f2ae1b7529c82ec642da93a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Unarmed_Jog_Left.json": "6aefa9a033f7c9cce8daacd7a7f0039fb7b3b78a5cce471b764fdcd8acb6f2b2",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Unarmed_Jog_Right.json": "4438c84b77a11eb1bfd5732fe360195ed6e6fe12c1073f614dc8a4ce0ebf301b"
+  },
+  "runtime_selection_modified": false,
+  "requires_independent_pose_phase_state_machine_validation": true,
+  "protected_inputs_unchanged": true
+}

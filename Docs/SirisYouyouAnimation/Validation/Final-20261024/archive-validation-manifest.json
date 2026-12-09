@@ -1,0 +1,558 @@
+{
+  "scope": "Report preservation only; not a deployment/runtime/visual success claim",
+  "generated_utc": "2026-10-24T00:10:23.031802+00:00",
+  "project": "D:\\TPSGunsDemo\\TPSGunsDemo",
+  "files": [
+    {
+      "kind": "report",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\lyra-preparation-report.json",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\lyra-preparation-report.json",
+      "original_sha256": "311f8112120a26b480a178e0723a8ad631d220817fa20a83948d1e0d14263c49",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\lyra-preparation-report.json",
+      "review_sha256": "8f5dba8a4afdec61d2502d9938ccbca0eb3e92322a5c37a946e300de0a259ea0",
+      "source_bytes": 50535,
+      "report_json_gate_passed": true
+    },
+    {
+      "kind": "report",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\prepared-pose-verification.json",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\prepared-pose-verification.json",
+      "original_sha256": "0317d33fc402d6e2f3b24e9fdd1a090cc304f9d2653e0fa61410e9e7a32cf074",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\prepared-pose-verification.json",
+      "review_sha256": "338ed920b0b6a303fff409c06326278cc780bc5c444d577f687617ece4da9484",
+      "source_bytes": 6195528,
+      "report_json_gate_passed": true
+    },
+    {
+      "kind": "report",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\deployment-result.json",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\deployment-result.json",
+      "original_sha256": "62b6cedd28371b355be77bab7973bf3f1a9e471bd51d00243aa3daa7841d5328",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\deployment-result.json",
+      "review_sha256": "0aaa6a70fb7b44984bb589bd98a420e32b6b4bb47c96a73088ef757d40ffc314",
+      "source_bytes": 2083,
+      "report_json_gate_passed": true
+    },
+    {
+      "kind": "report",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\deployed-routing-verification.json",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\deployed-routing-verification.json",
+      "original_sha256": "8e87eface3a492c0159de7ee26f4ba5efd632668ceee53abaef8759043a329f7",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\deployed-routing-verification.json",
+      "review_sha256": "abac68de97c0ea7e632954b0f4dd5bac30b6ba59208f064d43a538efd72a0b19",
+      "source_bytes": 26247,
+      "report_json_gate_passed": true
+    },
+    {
+      "kind": "report",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\deployed-pose-verification.json",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\deployed-pose-verification.json",
+      "original_sha256": "f0ec1434005ce017fbcf01bd577dc53566e3c10790529f7c8b7695fe98dee3b0",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\deployed-pose-verification.json",
+      "review_sha256": "f2765f030d95f423cf3e157640269a67b4ee460e0169b67f93f1b8e615439fb5",
+      "source_bytes": 11785630,
+      "report_json_gate_passed": true
+    },
+    {
+      "kind": "report",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\post-root-adaptation-pose-verification.json",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\post-root-adaptation-pose-verification.json",
+      "original_sha256": "2f421ac066a4c627a7a75a626920ce848eb198b9cdc5efc4885e87801023974c",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\post-root-adaptation-pose-verification.json",
+      "review_sha256": "7e4827829ca3da05e79fbed45edbacaf09b750b257d9131eb72c3bd9f9836b78",
+      "source_bytes": 813893,
+      "report_json_gate_passed": true
+    },
+    {
+      "kind": "report",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\cycle-provider-adaptation.json",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\cycle-provider-adaptation.json",
+      "original_sha256": "c29646d0a8d51e9f993d2d5340222f02ddcf76e3414a38e469b995cc9120d15e",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\cycle-provider-adaptation.json",
+      "review_sha256": "2c63d41e2e384aa2b530bfeb82abebfac7b86038beddfb7c7d27466a430eab5e",
+      "source_bytes": 555,
+      "report_json_gate_passed": true
+    },
+    {
+      "kind": "report",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\final-original-asset-integrity.json",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\final-original-asset-integrity.json",
+      "original_sha256": "2815ed46f9bffa64d2f1ad9f9f18821d8362286b8ad12e97cda37e7874ded1f0",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\final-original-asset-integrity.json",
+      "review_sha256": "f5720f81f2a99d76c40c0774f9b850399e4dfb5a1bd21b2b4ddca7e01a951a2e",
+      "source_bytes": 417,
+      "report_json_gate_passed": true
+    },
+    {
+      "kind": "report",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\final-validation-summary.json",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\final-validation-summary.json",
+      "original_sha256": "85e7928c925bbf0592a60d826eaa8803af891017c17b612f0a77ab7c797c2d9e",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\final-validation-summary.json",
+      "review_sha256": "25156b6fee0f669080a2cad469eb9738dbf7e23b64001dc4a56f3119af3941aa",
+      "source_bytes": 2181,
+      "report_json_gate_passed": true
+    },
+    {
+      "kind": "support",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\snowbreak-deployment-mapping.json",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\snowbreak-deployment-mapping.json",
+      "original_sha256": "0321c7a05bbb418c71dde7121574452c49c945b10003692b03970e1fa2e8e73f",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\snowbreak-deployment-mapping.json",
+      "review_sha256": "c4858d6330683481ed3846bb38f8e5a4d4637d152775b2fd86ffd16e6b83ba6b",
+      "source_bytes": 21098,
+      "report_json_gate_passed": false
+    },
+    {
+      "kind": "support",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\lyra-preparation-input.json",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\lyra-preparation-input.json",
+      "original_sha256": "906a9ca8e110725a3791e29f6ec0b8bb7c5afd61b688b30b3ccde79800a494e5",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\lyra-preparation-input.json",
+      "review_sha256": "abea560de218d7cac029ad69f1e8528dac5d2e51e98970646cf465f25d46a9ac",
+      "source_bytes": 25029,
+      "report_json_gate_passed": false
+    },
+    {
+      "kind": "support",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\source-import-retarget-report.json",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\source-import-retarget-report.json",
+      "original_sha256": "715f3e0da2f35b1c6e037a21667822bad37b95bef997a49c0f1f0277168abd15",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\source-import-retarget-report.json",
+      "review_sha256": "64db37fe605ded3dc37948adb10a60251ea14d73394a4b21dac2462da81e9af1",
+      "source_bytes": 123423,
+      "report_json_gate_passed": false
+    },
+    {
+      "kind": "evidence",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisSnowbreakRuntimeValidation.txt",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\SirisSnowbreakRuntimeValidation.txt",
+      "original_sha256": "620ec1d3b03fe623f858571b1f7870c5d80405369ad829726326365ec8a6b1ef",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Evidence\\SirisSnowbreakRuntimeValidation.txt",
+      "review_sha256": "620ec1d3b03fe623f858571b1f7870c5d80405369ad829726326365ec8a6b1ef",
+      "source_bytes": 26973,
+      "report_json_gate_passed": false
+    },
+    {
+      "kind": "evidence",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\deployed-runtime.stdout.txt",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\deployed-runtime.stdout.txt",
+      "original_sha256": "324de4cc86eb4220aeb5ed5ffea9915ce90959b45a006d5d415e0fbbddae77a5",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Evidence\\deployed-runtime.stdout.txt",
+      "review_sha256": "324de4cc86eb4220aeb5ed5ffea9915ce90959b45a006d5d415e0fbbddae77a5",
+      "source_bytes": 59710,
+      "report_json_gate_passed": false
+    },
+    {
+      "kind": "evidence",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\deployment-apply.stdout.txt",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\deployment-apply.stdout.txt",
+      "original_sha256": "6c051d650f1bccf68cc3214610fbe85e89e08a2315975e56ab5e2c76ce387d26",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Evidence\\deployment-apply.stdout.txt",
+      "review_sha256": "6c051d650f1bccf68cc3214610fbe85e89e08a2315975e56ab5e2c76ce387d26",
+      "source_bytes": 66419,
+      "report_json_gate_passed": false
+    },
+    {
+      "kind": "evidence",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\deployed-routing.stdout.txt",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\deployed-routing.stdout.txt",
+      "original_sha256": "44f6159f51a71835062410e6b2157fde703be278a7bb4490414ff8edc5d9a0bf",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Evidence\\deployed-routing.stdout.txt",
+      "review_sha256": "44f6159f51a71835062410e6b2157fde703be278a7bb4490414ff8edc5d9a0bf",
+      "source_bytes": 35559,
+      "report_json_gate_passed": false
+    },
+    {
+      "kind": "evidence",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\deployed-pose-verification.stdout.txt",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\deployed-pose-verification.stdout.txt",
+      "original_sha256": "2b8ead11d8c35f928b6dc268aa584f60f4687d40fb49adabf92f843c3889deee",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Evidence\\deployed-pose-verification.stdout.txt",
+      "review_sha256": "2b8ead11d8c35f928b6dc268aa584f60f4687d40fb49adabf92f843c3889deee",
+      "source_bytes": 35445,
+      "report_json_gate_passed": false
+    },
+    {
+      "kind": "evidence",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\post-root-adaptation-pose-verification.stdout.txt",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\post-root-adaptation-pose-verification.stdout.txt",
+      "original_sha256": "af31a80326aeb379b88d4a4a19dd47736cb5e4d97afcc81056309b0aefc598aa",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Evidence\\post-root-adaptation-pose-verification.stdout.txt",
+      "review_sha256": "af31a80326aeb379b88d4a4a19dd47736cb5e4d97afcc81056309b0aefc598aa",
+      "source_bytes": 35619,
+      "report_json_gate_passed": false
+    },
+    {
+      "kind": "evidence",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\final-runtime-build.stdout.txt",
+      "original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Originals\\final-runtime-build.stdout.txt",
+      "original_sha256": "463bd3c0a150e34e04062c9ef6102ac8a73a86a537f8bad18a6b461ee0a77f31",
+      "review": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\Evidence\\final-runtime-build.stdout.txt",
+      "review_sha256": "463bd3c0a150e34e04062c9ef6102ac8a73a86a537f8bad18a6b461ee0a77f31",
+      "source_bytes": 2688,
+      "report_json_gate_passed": false
+    }
+  ],
+  "reference_rewrites": [
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_f.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_f.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_run_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_run_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\lyra-preparation-report.json",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\lyra-preparation-report.json"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\lyra-preparation-input.json",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\lyra-preparation-input.json"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\snowbreak-deployment-mapping.json",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\snowbreak-deployment-mapping.json"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\lyra-preparation-report.json",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\lyra-preparation-report.json"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\lyra-preparation-input.json",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\lyra-preparation-input.json"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\snowbreak-deployment-mapping.json",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\snowbreak-deployment-mapping.json"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\lyra-preparation-report.json",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\lyra-preparation-report.json"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\lyra-preparation-input.json",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\lyra-preparation-input.json"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\snowbreak-deployment-mapping.json",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\Validation\\Final-20261024\\snowbreak-deployment-mapping.json"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_f.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_f.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_run_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_run_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_f.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_f.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_run_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_run_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_aim_walk_f.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_aim_walk_f.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_aim_walk_b.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_aim_walk_b.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_aim_walk_l.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_aim_walk_l.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_aim_walk_r.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_aim_walk_r.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_rush_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_rush_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_jump_start.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_jump_start.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\Locomotion\\girl013b_wp04a_base_jump_end.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_jump_end.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_run_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_run_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_walk_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_walk_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_f.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_f.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_run_start_f.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_run_start_f.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_run_start_l.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_run_start_l.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_run_start_r.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_run_start_r.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_run_end.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_run_end.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_start.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_start.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx"
+    },
+    {
+      "from": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_end.fbx",
+      "to": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_end.fbx"
+    }
+  ],
+  "unresolved_saved_references": [
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_aim_walk_b.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_aim_walk_f.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_aim_walk_l.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_aim_walk_r.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_fall_end.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_fall_loop.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_fall_start.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_idle01.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_jump_end.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_jump_loop.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_jump_start.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_run_end.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_run_loop.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_run_start_f.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_run_start_l.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_run_start_r.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_rush_loop.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_stand.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_walk_loop.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_shoot_run_b.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_shoot_run_f.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_shoot_run_l.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_shoot_run_r.json",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\combined-locomotion-conversion-report.json"
+  ],
+  "originals_are_exact_bytes": true
+}

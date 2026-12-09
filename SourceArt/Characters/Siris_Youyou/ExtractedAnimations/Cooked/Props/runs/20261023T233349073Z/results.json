@@ -1,0 +1,209 @@
+{
+  "successes": [
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/AM_girl013b_prop01_wp04a_skill01_move_attack_B.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/AM_girl013b_prop01_wp04a_skill01_special_attack_B.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/AM_girl013b_prop01_wp04a_skill01_start.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_a_stand01.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_atob_idle01.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_atoc_stand01.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_b_stand01.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_b1_stand01.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_b1toa_idle01.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_b1toc_idle01.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_btoa_idle01.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_btoc_idle01.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_c_stand01.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_ctoa_stand01.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_ctob1_idle01.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_show_idle01.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_ui_stand01.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_ui_surfboard01.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_base_add.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_base.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_collide_A.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_dash.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_end.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_falling.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_move_attack_B.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_move_idle.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_move_loop.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_rush_loop.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_special_attack_A.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_special_attack_B_sprint.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_special_attack_B.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_sprint.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_start.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_turn_l.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_turn_r.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill03_end.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill03_start.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill04_attack.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill04_base_add.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill04_base.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill04_end.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill04_rush.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill04_special_attack.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill04_special_idle_A.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill04_special_idle_B.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill04_stand.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill04_start.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill04_turn_l.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill04_turn_r.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/girl013b_prop01_skm_Skeleton.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Props/Girl/girl013b_prop01/girl013b_prop01_skm.uasset",
+      "raw": true
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,259 @@
+{
+  "status": "completed",
+  "allowed_directory": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3",
+  "journal_original": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\quality-candidate-preparation-v3.json",
+  "assets": [
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Rifle_Idle_Hipfire.uasset",
+      "destination": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\FailedV3Attempt1\\Assets\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Rifle_Idle_Hipfire.uasset",
+      "sha256": "7ae2a65da3d8765a07a85b2a7000db05e02bbc4ca993087f88fabe69ab779bf2",
+      "moved": true
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Rifle_Idle_ADS.uasset",
+      "destination": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\FailedV3Attempt1\\Assets\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Rifle_Idle_ADS.uasset",
+      "sha256": "a16adb5ccf2e16fc2092e1d70ec209d79007e8502a8126ddc7268d1bc224bdcb",
+      "moved": true
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Unarmed_Idle_Ready.uasset",
+      "destination": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\FailedV3Attempt1\\Assets\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Unarmed_Idle_Ready.uasset",
+      "sha256": "5db39648180bfeeb39c6f3b94c425cc5be0c9740f2d1d38dcfb4e2184cf7d810",
+      "moved": true
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Rifle_IdleBreak_Fidget.uasset",
+      "destination": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\FailedV3Attempt1\\Assets\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Rifle_IdleBreak_Fidget.uasset",
+      "sha256": "8fb8aea9db08d95edbbe488c991ce7962c1e832874ac3850d244c9fba6b31974",
+      "moved": true
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Unarmed_IdleBreak_Fidget.uasset",
+      "destination": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\FailedV3Attempt1\\Assets\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Unarmed_IdleBreak_Fidget.uasset",
+      "sha256": "078df95997826343ecca1280b7fc5430c01e6035e80f800f33e3d5a28e688fcc",
+      "moved": true
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Rifle_Jump_Start_Loop.uasset",
+      "destination": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\FailedV3Attempt1\\Assets\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Rifle_Jump_Start_Loop.uasset",
+      "sha256": "8f2404fd466c37564bb7e9f61b91972b3be0df0a62836f06480371b32d2ac1ca",
+      "moved": true
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Rifle_Jump_Fall_Loop.uasset",
+      "destination": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\FailedV3Attempt1\\Assets\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Rifle_Jump_Fall_Loop.uasset",
+      "sha256": "03af7c6271c9c3a687e3799b62ff9f84dc54451e3fb1eda22e24161a754c5bd2",
+      "moved": true
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Unarmed_Jump_Start_Loop.uasset",
+      "destination": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\FailedV3Attempt1\\Assets\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Unarmed_Jump_Start_Loop.uasset",
+      "sha256": "636539b6a0ec49f978d7e214cd0cfd68768e8a2b22c2fec566053165d7b135f6",
+      "moved": true
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Unarmed_Jump_Fall_Loop.uasset",
+      "destination": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\FailedV3Attempt1\\Assets\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Unarmed_Jump_Fall_Loop.uasset",
+      "sha256": "e0edec4de2c4c9010efb71987bd59669e6078347b5eca93b12317083484b4eb4",
+      "moved": true
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Rifle_Jog_Fwd.uasset",
+      "destination": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\FailedV3Attempt1\\Assets\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV3\\SF_Rifle_Jog_Fwd.uasset",
+      "sha256": "1f4837aa77133ed81a59310a90b45e4a5c1795a0b4f3e403d09a074544cd569a",
+      "moved": true
+    }
+  ],
+  "protected_v1_v2": [
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Idle_ADS.uasset",
+      "sha256": "2644285aa28ded3ccaebb94b5447003039dd3886308063086e7a53c810115a93"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Idle_Hipfire.uasset",
+      "sha256": "2218a504946a967e5cb8f9e66032d2bed42a8ffbd6b670ca16918a4284ca9a5e"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_IdleBreak_Fidget.uasset",
+      "sha256": "892a7b4c046932804796dc6f72a46e4d482b53802a332cfe483acbd05a828b1b"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Jog_Bwd.uasset",
+      "sha256": "b3ff136104c668851ffeea3a65c33d5d682c3e1445a9de363e427dc0685a905a"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Jog_Fwd.uasset",
+      "sha256": "f50b2d582a8955ec869947a3761783d1dd028f4fa1f20012773d42ce90be62ab"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Jog_Left.uasset",
+      "sha256": "44206a0d14ac9f9d1c77b6955de8f363c30dc4aa45559b87b846e911365eb7ab"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Jog_Right.uasset",
+      "sha256": "f5a14ff031389de6818b0ded1b430c18b2de039051369fcde74c60c0d530cf0c"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Jump_Fall_Loop.uasset",
+      "sha256": "16f46ca37d25bb31ce024d50b17d2989535656623b32d33cffa45a7964a6835c"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Rifle_Jump_Start_Loop.uasset",
+      "sha256": "f9ebaf0a3ef7a8a9aa0e1fe5d5ca3d279911e6428594e55ed79e8ef25be7a6b3"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_Idle_Ready.uasset",
+      "sha256": "b555ad37d471257dcbd07e1467992d97a92d5359c0f61d40952e6bfd5c868143"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_IdleBreak_Fidget.uasset",
+      "sha256": "6a973b0eeb90443c07a2da5c680e944296e10e941e74819992a3b6bed7ab6e2f"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_Jog_Bwd.uasset",
+      "sha256": "c3c680665f3c521465636a11ce94473fff37d133a16718f62a40e7e54b228478"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_Jog_Fwd.uasset",
+      "sha256": "d8cc39cc9affa2a6f322207c2212006c557cbe924c2b62b8d8f6c15d4367e4fc"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_Jog_Left.uasset",
+      "sha256": "1d08629bd17c9946454403c42afff4667b612a22d3bf4a30ab5c70d21582a5bc"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_Jog_Right.uasset",
+      "sha256": "0309207550bb93a45ec6668cba4dc83a40b80f50a9998914f793bc843057206d"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_Jump_Fall_Loop.uasset",
+      "sha256": "7ac189ebd6f1026f2b223e1f2379e27c1b5e23e60df6f604fae54d91046d644f"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Candidates\\SF_Unarmed_Jump_Start_Loop.uasset",
+      "sha256": "d39e6c5e38ee94973cd7b42a766674ee128aa780dffa0fa09954f6d401669de1"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Layers\\ABP_Siris_Rifle.uasset",
+      "sha256": "25e61b12fe6ccc73f52f8f94efe46b836b6eaea79c11c08c42f8cdfa71d10266"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\Layers\\ABP_Siris_Unarmed.uasset",
+      "sha256": "31f7774daf11c1495f654c42d99df1d8c319c4cd0898f1bed8e01c6a37399450"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Idle_ADS.uasset",
+      "sha256": "a271f28ab3d9cfb7f3270e8a72e0296effa36e1ae5dfab9a42adef4c01428484"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Idle_Hipfire.uasset",
+      "sha256": "63b79b26d1622869bea4f407c954ec7c92573a42d0b2752e2920c32f3cfb0d50"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_IdleBreak_Fidget.uasset",
+      "sha256": "e56c90343a8deb3dd689a11788bcb7699d9511962d1abac49df05d9165104b6a"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Jog_Bwd.uasset",
+      "sha256": "ef5c06e8933da38a8974788b207e9f2c1971fdb99ab6c9be76a0364c177db204"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Jog_Fwd.uasset",
+      "sha256": "bd08fbca2dd34fc43c4243580d95ce4c3f8c7ababf86e5f7bccaa15695ba5147"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Jog_Left.uasset",
+      "sha256": "d302cda841dacacfc117e9e70d331e0a30449ba4db92cc4f4f0ae6670080cf77"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Jog_Right.uasset",
+      "sha256": "1a3917723fbb1fa1852b4797af2dd903ea43700718187f49358521991b6a03b1"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Jump_Fall_Loop.uasset",
+      "sha256": "453cbcef39c7d6151edc440c75d4049d3ebc6dc6c249d8cef833ec0b223b4c03"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Rifle_Jump_Start_Loop.uasset",
+      "sha256": "bc2ff6d637fac8676ca8d08f9934b08484d7a0b1deb497f347abc9c4d0106a6a"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_Idle_Ready.uasset",
+      "sha256": "e8b63d7c585abc425a6718df69781895892b0f669fc5b186cad918ced24115c6"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_IdleBreak_Fidget.uasset",
+      "sha256": "c8e602bcfb82cdbc5c59de6bff80673bf5829af38103a75943cfd310dac30b4c"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_Jog_Bwd.uasset",
+      "sha256": "49c01d9576ce2c0072c2c7e40b7dde875bc17c848093abe010c1a0380e6317f7"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_Jog_Fwd.uasset",
+      "sha256": "7cc151b772e5e1d3afc3b854863be9e0086c224bb50604f94494d93ba2f7d675"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_Jog_Left.uasset",
+      "sha256": "df505e9b3c337a063dad572b7868aab95200e5601f63f2be4ea2b4e1a0ce7db9"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_Jog_Right.uasset",
+      "sha256": "4e051dd7acbd2555fda3547b1b403c98e4a6505ebab8d9f72d12ea80316a262e"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_Jump_Fall_Loop.uasset",
+      "sha256": "37a06051917875f83ad88b6f374f4cfe58cb39e8810e799967d8be3c6f86959f"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\CandidatesV2\\SF_Unarmed_Jump_Start_Loop.uasset",
+      "sha256": "e3fd2ade8e6d753a1f10ce9ee58a26c103b87533dbff13b06f0b8172c79ce7b3"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\LayersV2\\ABP_Siris_Rifle.uasset",
+      "sha256": "9570a5cf030494e495f81bb4bd6b0069efbe7eef9013704fa1c7ba798f92fa63"
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Content\\Characters\\Siris_Youyou\\Animations\\QualityReview20261209\\LayersV2\\ABP_Siris_Unarmed.uasset",
+      "sha256": "e7dbbc91cc7ba2c720161fad753ba8960e8f1678ea9bb5f9710af994f1ef75c4"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\AnimationTools\\prepare_animation_quality_candidates_v3.py",
+      "archived_sha256": "81a32ac1679fe227cebdf4188f96bfe2c0a1a263b290701e3c9ea652b105b5cb",
+      "failed_attempt_recorded_sha256": "81a32ac1679fe227cebdf4188f96bfe2c0a1a263b290701e3c9ea652b105b5cb",
+      "matches_failed_attempt": true,
+      "note": "Copied current on-disk version; mismatch means it changed after the failed attempt or was not recorded there."
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\AnimationTools\\verify_animation_quality_candidates_v3.py",
+      "archived_sha256": "bd29db109c1dd19ee8f3b8a9f4e816692b78ab4649f7fa508aa7cb88c708dac4",
+      "failed_attempt_recorded_sha256": null,
+      "matches_failed_attempt": false,
+      "note": "Copied current on-disk version; mismatch means it changed after the failed attempt or was not recorded there."
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\AnimationTools\\calibrate_support_strength_v3.py",
+      "archived_sha256": "1b65d5bc6675bcecd0b039c2e573f9aca5e40e9ea1c3708d21b2c5d98261fb4d",
+      "failed_attempt_recorded_sha256": "75d12608a7b30bb70cf3d16981cbe12bc82d4362b3a52d32a7a431704aef546c",
+      "matches_failed_attempt": false,
+      "note": "Copied current on-disk version; mismatch means it changed after the failed attempt or was not recorded there."
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\AnimationTools\\support_strength_v3.json",
+      "archived_sha256": "5bf7e65523f24e2fae976e1e78b6645315a014b877f91ab1e99794d317ab7d11",
+      "failed_attempt_recorded_sha256": "5bf7e65523f24e2fae976e1e78b6645315a014b877f91ab1e99794d317ab7d11",
+      "matches_failed_attempt": true,
+      "note": "Copied current on-disk version; mismatch means it changed after the failed attempt or was not recorded there."
+    },
+    {
+      "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\AnimationTools\\calibrate_support_trajectories.py",
+      "archived_sha256": "719fffdb004b275602f782cc5000890ec5ffada6e1f0491b65c25de7fe837aa7",
+      "failed_attempt_recorded_sha256": "719fffdb004b275602f782cc5000890ec5ffada6e1f0491b65c25de7fe837aa7",
+      "matches_failed_attempt": true,
+      "note": "Copied current on-disk version; mismatch means it changed after the failed attempt or was not recorded there."
+    }
+  ],
+  "protected_v1_v2_unchanged": true
+}

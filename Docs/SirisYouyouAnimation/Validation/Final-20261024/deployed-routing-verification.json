@@ -1,0 +1,666 @@
+{
+  "checks": [
+    {
+      "passed": true,
+      "description": "Compiled saved /Game/Characters/Siris_Youyou/Animations/SnowbreakLayers/ABP_Siris_Rifle"
+    },
+    {
+      "passed": true,
+      "description": "Parent class preserved: rifle"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.ADS_Pivot_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.ADS_Start_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.ADS_Stop_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Aim_HipFirePose"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Aim_HipFirePose_Crouch"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Crouch_Idle"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Crouch_Idle_Entry"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Crouch_Idle_Exit"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Crouch_Pivot_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Crouch_Start_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Crouch_Stop_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Crouch_TurnInPlace_Left"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Crouch_TurnInPlace_Right"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Crouch_Walk_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.IdleAimOffset"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Idle_ADS"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Idle_Breaks"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Idle_Hipfire"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Jog_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Jog_Pivot_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Jog_Start_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Jog_Stop_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Jump_Apex"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Jump_FallLand"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Jump_FallLoop"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Jump_RecoveryAdditive"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Jump_Start"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Jump_StartLoop"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.RelaxedAimOffset"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.TurnInPlace_Left"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.TurnInPlace_Right"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: rifle.Walk_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Compiled saved /Game/Characters/Siris_Youyou/Animations/SnowbreakLayers/ABP_Siris_Unarmed"
+    },
+    {
+      "passed": true,
+      "description": "Parent class preserved: unarmed"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.ADS_Pivot_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.ADS_Start_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.ADS_Stop_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Aim_HipFirePose"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Aim_HipFirePose_Crouch"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Crouch_Idle"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Crouch_Idle_Entry"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Crouch_Idle_Exit"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Crouch_Pivot_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Crouch_Start_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Crouch_Stop_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Crouch_TurnInPlace_Left"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Crouch_TurnInPlace_Right"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Crouch_Walk_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.IdleAimOffset"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Idle_ADS"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Idle_Breaks"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Idle_Hipfire"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Jog_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Jog_Pivot_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Jog_Start_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Jog_Stop_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Jump_Apex"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Jump_FallLand"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Jump_FallLoop"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Jump_RecoveryAdditive"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Jump_Start"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Jump_StartLoop"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.RelaxedAimOffset"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.TurnInPlace_Left"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.TurnInPlace_Right"
+    },
+    {
+      "passed": true,
+      "description": "Exact replacements and unchanged fallback references: unarmed.Walk_Cardinals"
+    },
+    {
+      "passed": true,
+      "description": "Siris static gameplay tag persisted"
+    },
+    {
+      "passed": true,
+      "description": "Compiled weapon selection: /ShooterCore/Weapons/Rifle/B_WeaponInstance_ak47"
+    },
+    {
+      "passed": true,
+      "description": "Layer rule exists: /ShooterCore/Weapons/Rifle/B_WeaponInstance_ak47 rifle"
+    },
+    {
+      "passed": true,
+      "description": "First rule selects Siris: /ShooterCore/Weapons/Rifle/B_WeaponInstance_ak47 rifle"
+    },
+    {
+      "passed": true,
+      "description": "Rule requires Siris tag: /ShooterCore/Weapons/Rifle/B_WeaponInstance_ak47 rifle"
+    },
+    {
+      "passed": true,
+      "description": "Stock/default selection rules unchanged: /ShooterCore/Weapons/Rifle/B_WeaponInstance_ak47 rifle"
+    },
+    {
+      "passed": true,
+      "description": "Layer rule exists: /ShooterCore/Weapons/Rifle/B_WeaponInstance_ak47 unarmed"
+    },
+    {
+      "passed": true,
+      "description": "First rule selects Siris: /ShooterCore/Weapons/Rifle/B_WeaponInstance_ak47 unarmed"
+    },
+    {
+      "passed": true,
+      "description": "Rule requires Siris tag: /ShooterCore/Weapons/Rifle/B_WeaponInstance_ak47 unarmed"
+    },
+    {
+      "passed": true,
+      "description": "Stock/default selection rules unchanged: /ShooterCore/Weapons/Rifle/B_WeaponInstance_ak47 unarmed"
+    },
+    {
+      "passed": true,
+      "description": "Compiled weapon selection: /ShooterCore/Weapons/Rifle/B_WeaponInstance_Rifle"
+    },
+    {
+      "passed": true,
+      "description": "Layer rule exists: /ShooterCore/Weapons/Rifle/B_WeaponInstance_Rifle rifle"
+    },
+    {
+      "passed": true,
+      "description": "First rule selects Siris: /ShooterCore/Weapons/Rifle/B_WeaponInstance_Rifle rifle"
+    },
+    {
+      "passed": true,
+      "description": "Rule requires Siris tag: /ShooterCore/Weapons/Rifle/B_WeaponInstance_Rifle rifle"
+    },
+    {
+      "passed": true,
+      "description": "Stock/default selection rules unchanged: /ShooterCore/Weapons/Rifle/B_WeaponInstance_Rifle rifle"
+    },
+    {
+      "passed": true,
+      "description": "Layer rule exists: /ShooterCore/Weapons/Rifle/B_WeaponInstance_Rifle unarmed"
+    },
+    {
+      "passed": true,
+      "description": "First rule selects Siris: /ShooterCore/Weapons/Rifle/B_WeaponInstance_Rifle unarmed"
+    },
+    {
+      "passed": true,
+      "description": "Rule requires Siris tag: /ShooterCore/Weapons/Rifle/B_WeaponInstance_Rifle unarmed"
+    },
+    {
+      "passed": true,
+      "description": "Stock/default selection rules unchanged: /ShooterCore/Weapons/Rifle/B_WeaponInstance_Rifle unarmed"
+    },
+    {
+      "passed": true,
+      "description": "Protected original asset unchanged: /Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/ABP_RifleAnimLayers"
+    },
+    {
+      "passed": true,
+      "description": "Protected original asset unchanged: /Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/ABP_UnarmedAnimLayers"
+    },
+    {
+      "passed": true,
+      "description": "Protected original asset unchanged: /Game/Characters/Siris_Youyou/Animations/ABP_Siris_Youyou"
+    },
+    {
+      "passed": true,
+      "description": "Protected original asset unchanged: /Game/Characters/Siris_Youyou/Animations/RTG_Siris_Youyou"
+    },
+    {
+      "passed": true,
+      "description": "Protected original asset unchanged: /Game/Characters/Heroes/Mannequin/Animations/LinkedLayers/ABP_ItemAnimLayersBase"
+    },
+    {
+      "passed": true,
+      "description": "Protected original asset unchanged: /Game/Characters/Heroes/Mannequin/Animations/ABP_Mannequin_Base"
+    },
+    {
+      "passed": true,
+      "description": "All 132 original Lyra sequences unchanged"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop"
+    },
+    {
+      "passed": true,
+      "description": "Curve values preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop DisableLegIK"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop"
+    },
+    {
+      "passed": true,
+      "description": "Curve values preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop DisableLegIK"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop"
+    },
+    {
+      "passed": true,
+      "description": "Curve values preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop DisableLegIK"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop"
+    },
+    {
+      "passed": true,
+      "description": "Curve values preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop DisableLegIK"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd"
+    },
+    {
+      "passed": true,
+      "description": "Foot events occur at reviewed source contact times: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd"
+    },
+    {
+      "passed": true,
+      "description": "Sync markers preserve source gait phases: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd"
+    },
+    {
+      "passed": true,
+      "description": "Foot events occur at reviewed source contact times: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd"
+    },
+    {
+      "passed": true,
+      "description": "Sync markers preserve source gait phases: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left"
+    },
+    {
+      "passed": true,
+      "description": "Foot events occur at reviewed source contact times: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left"
+    },
+    {
+      "passed": true,
+      "description": "Sync markers preserve source gait phases: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right"
+    },
+    {
+      "passed": true,
+      "description": "Foot events occur at reviewed source contact times: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right"
+    },
+    {
+      "passed": true,
+      "description": "Sync markers preserve source gait phases: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd"
+    },
+    {
+      "passed": true,
+      "description": "Foot events occur at reviewed source contact times: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd"
+    },
+    {
+      "passed": true,
+      "description": "Sync markers preserve source gait phases: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd"
+    },
+    {
+      "passed": true,
+      "description": "Foot events occur at reviewed source contact times: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd"
+    },
+    {
+      "passed": true,
+      "description": "Sync markers preserve source gait phases: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left"
+    },
+    {
+      "passed": true,
+      "description": "Foot events occur at reviewed source contact times: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left"
+    },
+    {
+      "passed": true,
+      "description": "Sync markers preserve source gait phases: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left"
+    },
+    {
+      "passed": true,
+      "description": "Persisted copied animation semantics: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right"
+    },
+    {
+      "passed": true,
+      "description": "Root locking preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right"
+    },
+    {
+      "passed": true,
+      "description": "Notify timing, object classes and effect settings preserved: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right"
+    },
+    {
+      "passed": true,
+      "description": "Foot events occur at reviewed source contact times: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right"
+    },
+    {
+      "passed": true,
+      "description": "Sync markers preserve source gait phases: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right"
+    }
+  ],
+  "errors": [],
+  "success": true
+}

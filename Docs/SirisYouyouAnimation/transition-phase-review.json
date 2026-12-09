@@ -1,0 +1,1110 @@
+{
+  "analysis_completed": true,
+  "assets_modified": false,
+  "scope": "Saved-sample analysis, not actual runtime transition or visual acceptance",
+  "method": "Circular centered velocities, low ankle height, abs(vz)<=30cm/s, opposing speed>10cm/s, limited transverse speed; same gates as support audit.",
+  "limitations": [
+    "Only 30Hz source samples; interpolated current-marker measurements are approximate.",
+    "Ankle support does not establish toe/sole contact or collision.",
+    "Original Lyra pose samples unavailable here; notify-to-marker lag is a semantic clue, not proof of exact old foot phase.",
+    "Candidate markers need actual Lyra state-machine evaluation, turn/start/stop tests and stride-warping validation before application.",
+    "Large estimated slip residual cannot be repaired by marker timing alone; root speed/retarget gait needs separate calibration."
+  ],
+  "summary": {
+    "clips": 8,
+    "feet": 16,
+    "shared_original_marker_after_plant_cycle_phase": 0.11254586648267598,
+    "current_markers_meeting_sampled_support": 0,
+    "lag_only_proposals_meeting_sampled_support": 15,
+    "support_constrained_candidates": 16
+  },
+  "input_sha256": {
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\lyra-animation-contracts.json": "f864c5c68501390a10399f845bc29467234a5b086a063af9104a6e81a23ad89e",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\lyra-preparation-input.json": "906a9ca8e110725a3791e29f6ec0b8bb7c5afd61b688b30b3ccde79800a494e5",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\foot-support-estimates.json": "80bd7eac896e6611a57a9ef266e6cd4112484750f53fa4f9b550c88c051f9a6c",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_shoot_run_f.json": "bf953efdc890c79813c11a6a520a5c09bd723743d85e41b1280f8227f9e37c5c",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_shoot_run_b.json": "2d2349d1401c4f5bbe8c00befc30a19c3ab2447c58d1fc4bfb3a792ceec864f2",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_shoot_run_l.json": "9bb1ad4b617682241fec764b84407ef118894e9479b410f66acf6ed7d45f9972",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_shoot_run_r.json": "b9c05315fc8c3ffdf232042a896e1ae4985720c5f840e99a64a917e31a054d51",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\PoseSamples\\SB_girl013b_wp04a_base_run_loop.json": "a4797d1ded419b4ef792866763e2068751154d48f4f3e9086bc0929256fa68b9"
+  },
+  "clips": [
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Fwd",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_f_Manny",
+      "duration_seconds": 0.6666666865348816,
+      "feet": {
+        "L": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.5618544816970825,
+            "marker_after_footplant_seconds": [
+              0.06009316444396973,
+              0.06726562976837158,
+              0.0666201114654541
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.11857182533140598
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.004739755462591945,
+          "inferred_plant": {
+            "phase": 0.3342204988520803,
+            "time_seconds": 0.22281367254175158,
+            "ankle_height_above_min_cm": 6.0,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -83.97745855122432,
+            "opposing_foot_speed_cm_s": 110.07271210325695,
+            "transverse_foot_speed_cm_s": 17.74780679705662,
+            "calibrated_root_speed_cm_s": 400.8479680095761,
+            "estimated_axis_slip_cm_s": 290.77525590631916,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.327110865870076,
+            "time_seconds": 0.21807391707915966,
+            "ankle_height_above_min_cm": 6.315542336999998,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -77.93520590495498,
+            "opposing_foot_speed_cm_s": 59.40456150571327,
+            "transverse_foot_speed_cm_s": 18.798055460471225,
+            "calibrated_root_speed_cm_s": 400.8479680095761,
+            "estimated_axis_slip_cm_s": 341.44340650386283,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.44676636533475633,
+            "time_seconds": 0.29784425243295437,
+            "ankle_height_above_min_cm": 0.06637073726594345,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -9.375202463184902,
+            "opposing_foot_speed_cm_s": 403.0821630129903,
+            "transverse_foot_speed_cm_s": 0.43976218672148687,
+            "calibrated_root_speed_cm_s": 400.8479680095761,
+            "estimated_axis_slip_cm_s": -2.234195003414186,
+            "sampled_support_predicate": true
+          },
+          "support_constrained_candidate": {
+            "phase": 0.45,
+            "time_seconds": 0.3000000089406967,
+            "ankle_height_above_min_cm": 0.0,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -4.526805914942782,
+            "opposing_foot_speed_cm_s": 400.9484767989706,
+            "transverse_foot_speed_cm_s": 0.11180044761580585,
+            "calibrated_root_speed_cm_s": 400.8479680095761,
+            "estimated_axis_slip_cm_s": -0.10050878939449603,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        },
+        "R": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.5618545413017273,
+            "marker_after_footplant_seconds": [
+              0.07078847289085388,
+              0.07014298439025879,
+              0.04668831825256348
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.1248418927570625
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.01953958591837625,
+          "inferred_plant": {
+            "phase": 0.8588824339508955,
+            "time_seconds": 0.5725883063650578,
+            "ankle_height_above_min_cm": 5.9999999999999805,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -113.22196989683785,
+            "opposing_foot_speed_cm_s": 228.8698843465341,
+            "transverse_foot_speed_cm_s": 20.28542315370753,
+            "calibrated_root_speed_cm_s": 400.8479680095761,
+            "estimated_axis_slip_cm_s": 171.978083663042,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.8295730559468186,
+            "time_seconds": 0.5530487204466815,
+            "ankle_height_above_min_cm": 7.4280737847186735,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -70.92289246711297,
+            "opposing_foot_speed_cm_s": 60.92374373438108,
+            "transverse_foot_speed_cm_s": 29.311868756891133,
+            "calibrated_root_speed_cm_s": 400.8479680095761,
+            "estimated_axis_slip_cm_s": 339.924224275195,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.9714283004335714,
+            "time_seconds": 0.6476188862562605,
+            "ankle_height_above_min_cm": 0.011556576360067794,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": 9.369132267821444,
+            "opposing_foot_speed_cm_s": 399.345833926659,
+            "transverse_foot_speed_cm_s": 1.727695098154433,
+            "calibrated_root_speed_cm_s": 400.8479680095761,
+            "estimated_axis_slip_cm_s": 1.5021340829171095,
+            "sampled_support_predicate": true
+          },
+          "support_constrained_candidate": {
+            "phase": 0.95,
+            "time_seconds": 0.6333333522081375,
+            "ankle_height_above_min_cm": 0.0,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": 0.06729333981241777,
+            "opposing_foot_speed_cm_s": 390.93682658259314,
+            "transverse_foot_speed_cm_s": 0.0886657255791618,
+            "calibrated_root_speed_cm_s": 400.8479680095761,
+            "estimated_axis_slip_cm_s": 9.911141426982965,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        }
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Bwd",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_b_Manny",
+      "duration_seconds": 0.6666666865348816,
+      "feet": {
+        "L": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.5104932188987732,
+            "marker_after_footplant_seconds": [
+              0.06456738710403442,
+              0.040139079093933105,
+              0.062407493591308594
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.12224940759435143
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.12771602222292763,
+          "inferred_plant": {
+            "phase": 0.36237225076392365,
+            "time_seconds": 0.2415815077089722,
+            "ankle_height_above_min_cm": 3.9087020408558875,
+            "support_height_band_cm": 3.9087020408558857,
+            "ankle_vertical_speed_cm_s": -80.96786242885646,
+            "opposing_foot_speed_cm_s": 199.97097755753202,
+            "transverse_foot_speed_cm_s": 4.172395270800797,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": 150.6005588937429,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.17079822313888315,
+            "time_seconds": 0.11386548548604458,
+            "ankle_height_above_min_cm": 7.565156181452689,
+            "support_height_band_cm": 3.9087020408558857,
+            "ankle_vertical_speed_cm_s": -0.963661028079615,
+            "opposing_foot_speed_cm_s": -14.434763991143697,
+            "transverse_foot_speed_cm_s": 26.018359669779734,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": 365.00630044241865,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.4749181172465996,
+            "time_seconds": 0.31661208760017495,
+            "ankle_height_above_min_cm": 0.06908148134873926,
+            "support_height_band_cm": 3.9087020408558857,
+            "ankle_vertical_speed_cm_s": -9.87455173611526,
+            "opposing_foot_speed_cm_s": 419.0573652964361,
+            "transverse_foot_speed_cm_s": 0.11560905297861762,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": -68.48582884516117,
+            "sampled_support_predicate": true
+          },
+          "support_constrained_candidate": {
+            "phase": 0.45,
+            "time_seconds": 0.3000000089406967,
+            "ankle_height_above_min_cm": 0.13771191347143485,
+            "support_height_band_cm": 3.9087020408558857,
+            "ankle_vertical_speed_cm_s": -21.452930635350477,
+            "opposing_foot_speed_cm_s": 398.6137047115306,
+            "transverse_foot_speed_cm_s": 1.0617627306056305,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": -48.042168260255664,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        },
+        "R": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.5083205699920654,
+            "marker_after_footplant_seconds": [
+              0.060889658983796835,
+              0.054677873849868774,
+              0.03799843788146973
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.10756573130755315
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.03775200755811071,
+          "inferred_plant": {
+            "phase": 0.749116057375453,
+            "time_seconds": 0.49941071980056745,
+            "ankle_height_above_min_cm": 3.253884200619419,
+            "support_height_band_cm": 3.2538842006194137,
+            "ankle_vertical_speed_cm_s": -66.48652614226161,
+            "opposing_foot_speed_cm_s": 89.20667710744,
+            "transverse_foot_speed_cm_s": 27.157141238250343,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": 261.36485934383495,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.6924880477259331,
+            "time_seconds": 0.46165871224245675,
+            "ankle_height_above_min_cm": 5.905552748394124,
+            "support_height_band_cm": 3.2538842006194137,
+            "ankle_vertical_speed_cm_s": -58.555049032533475,
+            "opposing_foot_speed_cm_s": -2.910815365994207,
+            "transverse_foot_speed_cm_s": 30.08534357357597,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": 353.48235181726915,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.8616619238581289,
+            "time_seconds": 0.5744412996917703,
+            "ankle_height_above_min_cm": 0.16832881514411469,
+            "support_height_band_cm": 3.2538842006194137,
+            "ankle_vertical_speed_cm_s": -14.381002003908812,
+            "opposing_foot_speed_cm_s": 261.71028939712875,
+            "transverse_foot_speed_cm_s": 1.9437669729335922,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": 88.86124705414619,
+            "sampled_support_predicate": true
+          },
+          "support_constrained_candidate": {
+            "phase": 0.85,
+            "time_seconds": 0.5666666835546493,
+            "ankle_height_above_min_cm": 0.2195321623876083,
+            "support_height_band_cm": 3.2538842006194137,
+            "ankle_vertical_speed_cm_s": -18.333652642625943,
+            "opposing_foot_speed_cm_s": 255.53279801101678,
+            "transverse_foot_speed_cm_s": 2.532480298620829,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": 95.03873844025816,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        }
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Left",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_l_Manny",
+      "duration_seconds": 0.6666666865348816,
+      "feet": {
+        "L": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.5306921415030956,
+            "marker_after_footplant_seconds": [
+              0.05677862837910652,
+              0.05830410122871399,
+              0.05056673288345337
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.10698976664378461
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.14042511946333242,
+          "inferred_plant": {
+            "phase": 0.3653749441762832,
+            "time_seconds": 0.24358330337687004,
+            "ankle_height_above_min_cm": 4.605535267337039,
+            "support_height_band_cm": 4.605535267337039,
+            "ankle_vertical_speed_cm_s": -82.2795853095346,
+            "opposing_foot_speed_cm_s": 199.92281464633805,
+            "transverse_foot_speed_cm_s": 2.533103967937498,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": 156.30819235390828,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.1547372712587764,
+            "time_seconds": 0.10315818391353763,
+            "ankle_height_above_min_cm": 10.925035313737826,
+            "support_height_band_cm": 4.605535267337039,
+            "ankle_vertical_speed_cm_s": 21.221122757739646,
+            "opposing_foot_speed_cm_s": -1.9343228424261785,
+            "transverse_foot_speed_cm_s": 18.06792878282824,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": 358.1653298426725,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.4779208106589592,
+            "time_seconds": 0.31861388326807283,
+            "ankle_height_above_min_cm": 0.09137885044868099,
+            "support_height_band_cm": 4.605535267337039,
+            "ankle_vertical_speed_cm_s": -10.401273404877962,
+            "opposing_foot_speed_cm_s": 421.0140219697729,
+            "transverse_foot_speed_cm_s": 0.9599608168314072,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": -64.78301496952656,
+            "sampled_support_predicate": true
+          },
+          "support_constrained_candidate": {
+            "phase": 0.5,
+            "time_seconds": 0.3333333432674408,
+            "ankle_height_above_min_cm": 0.0,
+            "support_height_band_cm": 4.605535267337039,
+            "ankle_vertical_speed_cm_s": 9.920722189455837,
+            "opposing_foot_speed_cm_s": 442.86397095101205,
+            "transverse_foot_speed_cm_s": 1.7021518204968642,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": -86.63296395076571,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        },
+        "R": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.5096869468688965,
+            "marker_after_footplant_seconds": [
+              0.05929809808731079,
+              0.05546039342880249,
+              0.02764737606048584
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.108812661908464
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.05755977820579974,
+          "inferred_plant": {
+            "phase": 0.7563811495837224,
+            "time_seconds": 0.5042541147504248,
+            "ankle_height_above_min_cm": 3.085893820526735,
+            "support_height_band_cm": 3.085893820526742,
+            "ankle_vertical_speed_cm_s": -72.26605695634807,
+            "opposing_foot_speed_cm_s": 156.33244289593466,
+            "transverse_foot_speed_cm_s": 1.324102931191173,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": 199.89856410431167,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.6700414848481453,
+            "time_seconds": 0.4466943365446251,
+            "ankle_height_above_min_cm": 7.489696083390854,
+            "support_height_band_cm": 3.085893820526742,
+            "ankle_vertical_speed_cm_s": -57.009368865704644,
+            "opposing_foot_speed_cm_s": -10.019092104319455,
+            "transverse_foot_speed_cm_s": 6.572267098672018,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": 366.2500991045658,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.8689270160663983,
+            "time_seconds": 0.5792846946416276,
+            "ankle_height_above_min_cm": 0.13801200064212615,
+            "support_height_band_cm": 3.085893820526742,
+            "ankle_vertical_speed_cm_s": -12.13305497530516,
+            "opposing_foot_speed_cm_s": 252.78194797400513,
+            "transverse_foot_speed_cm_s": 2.9642724990604252,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": 103.4490590262412,
+            "sampled_support_predicate": true
+          },
+          "support_constrained_candidate": {
+            "phase": 0.85,
+            "time_seconds": 0.5666666835546493,
+            "ankle_height_above_min_cm": 0.22207716023835644,
+            "support_height_band_cm": 3.085893820526742,
+            "ankle_vertical_speed_cm_s": -18.666925794854865,
+            "opposing_foot_speed_cm_s": 242.53901468032072,
+            "transverse_foot_speed_cm_s": 3.3247522440340185,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": 113.69199231992562,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        }
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Right",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_r_Manny",
+      "duration_seconds": 0.6666666865348816,
+      "feet": {
+        "L": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.550000011920929,
+            "marker_after_footplant_seconds": [
+              0.04973125457763672,
+              0.08323419094085693
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.12087767512413208
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.015850934183191126,
+          "inferred_plant": {
+            "phase": 0.35,
+            "time_seconds": 0.23333334028720853,
+            "ankle_height_above_min_cm": 2.9487012160537347,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -45.24807665375939,
+            "opposing_foot_speed_cm_s": 254.5508744682663,
+            "transverse_foot_speed_cm_s": 19.59063186513258,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": 172.69180374378894,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.32622359943380524,
+            "time_seconds": 0.21748240610401742,
+            "ankle_height_above_min_cm": 3.244868164501785,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -30.44765802683648,
+            "opposing_foot_speed_cm_s": 86.57088233579702,
+            "transverse_foot_speed_cm_s": 26.995684774163728,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": 340.6717958762582,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.4625458664826759,
+            "time_seconds": 0.3083639201784113,
+            "ankle_height_above_min_cm": 0.06388579666584349,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": 9.894933586672964,
+            "opposing_foot_speed_cm_s": 422.2441088351028,
+            "transverse_foot_speed_cm_s": 6.099242646939102,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": 4.998569376952446,
+            "sampled_support_predicate": true
+          },
+          "support_constrained_candidate": {
+            "phase": 0.45,
+            "time_seconds": 0.3000000089406967,
+            "ankle_height_above_min_cm": 0.0,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -4.505561524401466,
+            "opposing_foot_speed_cm_s": 433.20440340947357,
+            "transverse_foot_speed_cm_s": 5.451170614476576,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": -5.961725197418332,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        },
+        "R": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.550000011920929,
+            "marker_after_footplant_seconds": [
+              0.07994204759597778,
+              0.05152195692062378
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.11951272878836006
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.016283518711341517,
+          "inferred_plant": {
+            "phase": 0.85,
+            "time_seconds": 0.5666666835546493,
+            "ankle_height_above_min_cm": 4.872148970642513,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -86.63965230399752,
+            "opposing_foot_speed_cm_s": 286.8449515848012,
+            "transverse_foot_speed_cm_s": 13.205692916991788,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": 140.39772662725403,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.8255747226609177,
+            "time_seconds": 0.5503831648433078,
+            "ankle_height_above_min_cm": 5.313673972609694,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -41.11680432871084,
+            "opposing_foot_speed_cm_s": 113.51061435394692,
+            "transverse_foot_speed_cm_s": 12.43000023359685,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": 313.7320638581083,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.9625458664826759,
+            "time_seconds": 0.6416972634458521,
+            "ankle_height_above_min_cm": 0.01617047592027987,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": 9.538746355124283,
+            "opposing_foot_speed_cm_s": 413.3289600384686,
+            "transverse_foot_speed_cm_s": 4.838115234985331,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": 13.91371817358663,
+            "sampled_support_predicate": true
+          },
+          "support_constrained_candidate": {
+            "phase": 0.95,
+            "time_seconds": 0.6333333522081375,
+            "ankle_height_above_min_cm": 0.02087086799252802,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": 0.03207054551038185,
+            "opposing_foot_speed_cm_s": 421.2809530146369,
+            "transverse_foot_speed_cm_s": 4.221657248595844,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": 5.961725197418332,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        }
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Fwd",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_run_loop_Manny",
+      "duration_seconds": 0.6666666865348816,
+      "feet": {
+        "L": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.5625000596046448,
+            "marker_after_footplant_seconds": [
+              0.024999991059303284,
+              0.050000011920928955,
+              0.05000007152557373
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.08888890066264464
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.025546149997299785,
+          "inferred_plant": {
+            "phase": 0.3516573523067493,
+            "time_seconds": 0.23443824185797008,
+            "ankle_height_above_min_cm": 6.0,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -106.4970425136066,
+            "opposing_foot_speed_cm_s": 162.48232886104643,
+            "transverse_foot_speed_cm_s": 21.028824456581013,
+            "calibrated_root_speed_cm_s": 424.29971036112306,
+            "estimated_axis_slip_cm_s": 261.81738150007664,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.3133381284528015,
+            "time_seconds": 0.2088920918606703,
+            "ankle_height_above_min_cm": 8.427154768387911,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -96.71099976742333,
+            "opposing_foot_speed_cm_s": 9.448402598312143,
+            "transverse_foot_speed_cm_s": 19.008549382089424,
+            "calibrated_root_speed_cm_s": 424.29971036112306,
+            "estimated_axis_slip_cm_s": 414.8513077628109,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.4642032187894253,
+            "time_seconds": 0.30946882174917284,
+            "ankle_height_above_min_cm": 0.20965970270493006,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -4.767664352290069,
+            "opposing_foot_speed_cm_s": 436.6016246130587,
+            "transverse_foot_speed_cm_s": 9.697732600735023,
+            "calibrated_root_speed_cm_s": 424.29971036112306,
+            "estimated_axis_slip_cm_s": -12.301914251935614,
+            "sampled_support_predicate": true
+          },
+          "support_constrained_candidate": {
+            "phase": 0.45,
+            "time_seconds": 0.3000000089406967,
+            "ankle_height_above_min_cm": 0.0,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -20.86315668570363,
+            "opposing_foot_speed_cm_s": 428.8324087912677,
+            "transverse_foot_speed_cm_s": 9.6181407171211,
+            "calibrated_root_speed_cm_s": 424.29971036112306,
+            "estimated_axis_slip_cm_s": -4.532698430144649,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        },
+        "R": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.5624999403953552,
+            "marker_after_footplant_seconds": [
+              0.03750002384185791,
+              0.04999995231628418,
+              0.0625
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.08888881353683616
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.044851596959357976,
+          "inferred_plant": {
+            "phase": 0.8822626246747342,
+            "time_seconds": 0.5881751006454728,
+            "ankle_height_above_min_cm": 5.999999999999968,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -139.18521987620932,
+            "opposing_foot_speed_cm_s": 263.33480981957564,
+            "transverse_foot_speed_cm_s": 2.3861728298539253,
+            "calibrated_root_speed_cm_s": 424.29971036112306,
+            "estimated_axis_slip_cm_s": 160.96490054154742,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.8149852312407198,
+            "time_seconds": 0.5433235036861149,
+            "ankle_height_above_min_cm": 11.256698926436577,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -67.28480352006233,
+            "opposing_foot_speed_cm_s": 22.21924701846825,
+            "transverse_foot_speed_cm_s": 17.107863967615522,
+            "calibrated_root_speed_cm_s": 424.29971036112306,
+            "estimated_axis_slip_cm_s": 402.0804633426548,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.9948084911574101,
+            "time_seconds": 0.6632056805366756,
+            "ankle_height_above_min_cm": 2.26557529007545,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": 48.76078288381607,
+            "opposing_foot_speed_cm_s": 474.2728045002534,
+            "transverse_foot_speed_cm_s": 2.8409806582556256,
+            "calibrated_root_speed_cm_s": 424.29971036112306,
+            "estimated_axis_slip_cm_s": -49.97309413913035,
+            "sampled_support_predicate": false
+          },
+          "support_constrained_candidate": {
+            "phase": 0.95,
+            "time_seconds": 0.6333333522081375,
+            "ankle_height_above_min_cm": 0.0,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -19.20282610155446,
+            "opposing_foot_speed_cm_s": 419.7670119309784,
+            "transverse_foot_speed_cm_s": 2.1758147787088187,
+            "calibrated_root_speed_cm_s": 424.29971036112306,
+            "estimated_axis_slip_cm_s": 4.532698430144649,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        }
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Bwd",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_b_Manny",
+      "duration_seconds": 0.6666666865348816,
+      "feet": {
+        "L": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.7833333611488342,
+            "marker_after_footplant_seconds": [
+              0.02499997615814209,
+              0.02499997615814209
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.031914862047337296
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.12771602222292763,
+          "inferred_plant": {
+            "phase": 0.36237225076392365,
+            "time_seconds": 0.2415815077089722,
+            "ankle_height_above_min_cm": 3.9087020408558875,
+            "support_height_band_cm": 3.9087020408558857,
+            "ankle_vertical_speed_cm_s": -80.96786242885646,
+            "opposing_foot_speed_cm_s": 199.97097755753202,
+            "transverse_foot_speed_cm_s": 4.172395270800797,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": 150.6005588937429,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.17079822313888315,
+            "time_seconds": 0.11386548548604458,
+            "ankle_height_above_min_cm": 7.565156181452689,
+            "support_height_band_cm": 3.9087020408558857,
+            "ankle_vertical_speed_cm_s": -0.963661028079615,
+            "opposing_foot_speed_cm_s": -14.434763991143697,
+            "transverse_foot_speed_cm_s": 26.018359669779734,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": 365.00630044241865,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.4749181172465996,
+            "time_seconds": 0.31661208760017495,
+            "ankle_height_above_min_cm": 0.06908148134873926,
+            "support_height_band_cm": 3.9087020408558857,
+            "ankle_vertical_speed_cm_s": -9.87455173611526,
+            "opposing_foot_speed_cm_s": 419.0573652964361,
+            "transverse_foot_speed_cm_s": 0.11560905297861762,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": -68.48582884516117,
+            "sampled_support_predicate": true
+          },
+          "support_constrained_candidate": {
+            "phase": 0.45,
+            "time_seconds": 0.3000000089406967,
+            "ankle_height_above_min_cm": 0.13771191347143485,
+            "support_height_band_cm": 3.9087020408558857,
+            "ankle_vertical_speed_cm_s": -21.452930635350477,
+            "opposing_foot_speed_cm_s": 398.6137047115306,
+            "transverse_foot_speed_cm_s": 1.0617627306056305,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": -48.042168260255664,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        },
+        "R": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.5250000357627869,
+            "marker_after_footplant_seconds": [
+              0.050000011920928955,
+              0.025000035762786865,
+              0.05000007152557373
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.0952381114570451
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.03775200755811071,
+          "inferred_plant": {
+            "phase": 0.749116057375453,
+            "time_seconds": 0.49941071980056745,
+            "ankle_height_above_min_cm": 3.253884200619419,
+            "support_height_band_cm": 3.2538842006194137,
+            "ankle_vertical_speed_cm_s": -66.48652614226161,
+            "opposing_foot_speed_cm_s": 89.20667710744,
+            "transverse_foot_speed_cm_s": 27.157141238250343,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": 261.36485934383495,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.6924880477259331,
+            "time_seconds": 0.46165871224245675,
+            "ankle_height_above_min_cm": 5.905552748394124,
+            "support_height_band_cm": 3.2538842006194137,
+            "ankle_vertical_speed_cm_s": -58.555049032533475,
+            "opposing_foot_speed_cm_s": -2.910815365994207,
+            "transverse_foot_speed_cm_s": 30.08534357357597,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": 353.48235181726915,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.8616619238581289,
+            "time_seconds": 0.5744412996917703,
+            "ankle_height_above_min_cm": 0.16832881514411469,
+            "support_height_band_cm": 3.2538842006194137,
+            "ankle_vertical_speed_cm_s": -14.381002003908812,
+            "opposing_foot_speed_cm_s": 261.71028939712875,
+            "transverse_foot_speed_cm_s": 1.9437669729335922,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": 88.86124705414619,
+            "sampled_support_predicate": true
+          },
+          "support_constrained_candidate": {
+            "phase": 0.85,
+            "time_seconds": 0.5666666835546493,
+            "ankle_height_above_min_cm": 0.2195321623876083,
+            "support_height_band_cm": 3.2538842006194137,
+            "ankle_vertical_speed_cm_s": -18.333652642625943,
+            "opposing_foot_speed_cm_s": 255.53279801101678,
+            "transverse_foot_speed_cm_s": 2.532480298620829,
+            "calibrated_root_speed_cm_s": 350.57153645127494,
+            "estimated_axis_slip_cm_s": 95.03873844025816,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        }
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Left",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_l_Manny",
+      "duration_seconds": 0.6666666865348816,
+      "feet": {
+        "L": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.5249999761581421,
+            "marker_after_footplant_seconds": [
+              0.09166665095835924,
+              0.06250002980232239,
+              0.07499998807907104
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.14285712663819117
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.14042511946333242,
+          "inferred_plant": {
+            "phase": 0.3653749441762832,
+            "time_seconds": 0.24358330337687004,
+            "ankle_height_above_min_cm": 4.605535267337039,
+            "support_height_band_cm": 4.605535267337039,
+            "ankle_vertical_speed_cm_s": -82.2795853095346,
+            "opposing_foot_speed_cm_s": 199.92281464633805,
+            "transverse_foot_speed_cm_s": 2.533103967937498,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": 156.30819235390828,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.1547372712587764,
+            "time_seconds": 0.10315818391353763,
+            "ankle_height_above_min_cm": 10.925035313737826,
+            "support_height_band_cm": 4.605535267337039,
+            "ankle_vertical_speed_cm_s": 21.221122757739646,
+            "opposing_foot_speed_cm_s": -1.9343228424261785,
+            "transverse_foot_speed_cm_s": 18.06792878282824,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": 358.1653298426725,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.4779208106589592,
+            "time_seconds": 0.31861388326807283,
+            "ankle_height_above_min_cm": 0.09137885044868099,
+            "support_height_band_cm": 4.605535267337039,
+            "ankle_vertical_speed_cm_s": -10.401273404877962,
+            "opposing_foot_speed_cm_s": 421.0140219697729,
+            "transverse_foot_speed_cm_s": 0.9599608168314072,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": -64.78301496952656,
+            "sampled_support_predicate": true
+          },
+          "support_constrained_candidate": {
+            "phase": 0.5,
+            "time_seconds": 0.3333333432674408,
+            "ankle_height_above_min_cm": 0.0,
+            "support_height_band_cm": 4.605535267337039,
+            "ankle_vertical_speed_cm_s": 9.920722189455837,
+            "opposing_foot_speed_cm_s": 442.86397095101205,
+            "transverse_foot_speed_cm_s": 1.7021518204968642,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": -86.63296395076571,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        },
+        "R": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.5249999761581421,
+            "marker_after_footplant_seconds": [
+              0.050000011920928955,
+              0.03750002384185791,
+              0.0625
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.0952381222696814
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.05755977820579974,
+          "inferred_plant": {
+            "phase": 0.7563811495837224,
+            "time_seconds": 0.5042541147504248,
+            "ankle_height_above_min_cm": 3.085893820526735,
+            "support_height_band_cm": 3.085893820526742,
+            "ankle_vertical_speed_cm_s": -72.26605695634807,
+            "opposing_foot_speed_cm_s": 156.33244289593466,
+            "transverse_foot_speed_cm_s": 1.324102931191173,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": 199.89856410431167,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.6700414848481453,
+            "time_seconds": 0.4466943365446251,
+            "ankle_height_above_min_cm": 7.489696083390854,
+            "support_height_band_cm": 3.085893820526742,
+            "ankle_vertical_speed_cm_s": -57.009368865704644,
+            "opposing_foot_speed_cm_s": -10.019092104319455,
+            "transverse_foot_speed_cm_s": 6.572267098672018,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": 366.2500991045658,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.8689270160663983,
+            "time_seconds": 0.5792846946416276,
+            "ankle_height_above_min_cm": 0.13801200064212615,
+            "support_height_band_cm": 3.085893820526742,
+            "ankle_vertical_speed_cm_s": -12.13305497530516,
+            "opposing_foot_speed_cm_s": 252.78194797400513,
+            "transverse_foot_speed_cm_s": 2.9642724990604252,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": 103.4490590262412,
+            "sampled_support_predicate": true
+          },
+          "support_constrained_candidate": {
+            "phase": 0.85,
+            "time_seconds": 0.5666666835546493,
+            "ankle_height_above_min_cm": 0.22207716023835644,
+            "support_height_band_cm": 3.085893820526742,
+            "ankle_vertical_speed_cm_s": -18.666925794854865,
+            "opposing_foot_speed_cm_s": 242.53901468032072,
+            "transverse_foot_speed_cm_s": 3.3247522440340185,
+            "calibrated_root_speed_cm_s": 356.23100700024634,
+            "estimated_axis_slip_cm_s": 113.69199231992562,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        }
+      }
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Right",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_r_Manny",
+      "duration_seconds": 0.6666666865348816,
+      "feet": {
+        "L": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.5374999940395355,
+            "marker_after_footplant_seconds": [
+              0.0625,
+              0.0625,
+              0.02500009536743164
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.11627907105688795
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.015850934183191126,
+          "inferred_plant": {
+            "phase": 0.35,
+            "time_seconds": 0.23333334028720853,
+            "ankle_height_above_min_cm": 2.9487012160537347,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -45.24807665375939,
+            "opposing_foot_speed_cm_s": 254.5508744682663,
+            "transverse_foot_speed_cm_s": 19.59063186513258,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": 172.69180374378894,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.32622359943380524,
+            "time_seconds": 0.21748240610401742,
+            "ankle_height_above_min_cm": 3.244868164501785,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -30.44765802683648,
+            "opposing_foot_speed_cm_s": 86.57088233579702,
+            "transverse_foot_speed_cm_s": 26.995684774163728,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": 340.6717958762582,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.4625458664826759,
+            "time_seconds": 0.3083639201784113,
+            "ankle_height_above_min_cm": 0.06388579666584349,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": 9.894933586672964,
+            "opposing_foot_speed_cm_s": 422.2441088351028,
+            "transverse_foot_speed_cm_s": 6.099242646939102,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": 4.998569376952446,
+            "sampled_support_predicate": true
+          },
+          "support_constrained_candidate": {
+            "phase": 0.45,
+            "time_seconds": 0.3000000089406967,
+            "ankle_height_above_min_cm": 0.0,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -4.505561524401466,
+            "opposing_foot_speed_cm_s": 433.20440340947357,
+            "transverse_foot_speed_cm_s": 5.451170614476576,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": -5.961725197418332,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        },
+        "R": {
+          "original_lyra": {
+            "same_foot_period_seconds": 0.5291667580604553,
+            "marker_after_footplant_seconds": [
+              0.07500001788139343,
+              0.08750003576278687,
+              0.04999995231628418
+            ],
+            "median_marker_after_footplant_cycle_phase": 0.14173229277721364
+          },
+          "source_unique_sample_count": 20,
+          "source_sample_interval_seconds": 0.03333333432674408,
+          "current_marker_minus_inferred_plant_seconds": -0.016283518711341517,
+          "inferred_plant": {
+            "phase": 0.85,
+            "time_seconds": 0.5666666835546493,
+            "ankle_height_above_min_cm": 4.872148970642513,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -86.63965230399752,
+            "opposing_foot_speed_cm_s": 286.8449515848012,
+            "transverse_foot_speed_cm_s": 13.205692916991788,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": 140.39772662725403,
+            "sampled_support_predicate": false
+          },
+          "current_marker": {
+            "phase": 0.8255747226609177,
+            "time_seconds": 0.5503831648433078,
+            "ankle_height_above_min_cm": 5.313673972609694,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": -41.11680432871084,
+            "opposing_foot_speed_cm_s": 113.51061435394692,
+            "transverse_foot_speed_cm_s": 12.43000023359685,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": 313.7320638581083,
+            "sampled_support_predicate": false
+          },
+          "lag_only_proposal": {
+            "phase": 0.9625458664826759,
+            "time_seconds": 0.6416972634458521,
+            "ankle_height_above_min_cm": 0.01617047592027987,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": 9.538746355124283,
+            "opposing_foot_speed_cm_s": 413.3289600384686,
+            "transverse_foot_speed_cm_s": 4.838115234985331,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": 13.91371817358663,
+            "sampled_support_predicate": true
+          },
+          "support_constrained_candidate": {
+            "phase": 0.95,
+            "time_seconds": 0.6333333522081375,
+            "ankle_height_above_min_cm": 0.02087086799252802,
+            "support_height_band_cm": 6.0,
+            "ankle_vertical_speed_cm_s": 0.03207054551038185,
+            "opposing_foot_speed_cm_s": 421.2809530146369,
+            "transverse_foot_speed_cm_s": 4.221657248595844,
+            "calibrated_root_speed_cm_s": 427.24267821205524,
+            "estimated_axis_slip_cm_s": 5.961725197418332,
+            "sampled_support_predicate": true
+          },
+          "candidate_available": true,
+          "candidate_selection": "Nearest sampled ankle-support frame to shared median original marker-after-plant phase reference; no asset applied."
+        }
+      }
+    }
+  ]
+}

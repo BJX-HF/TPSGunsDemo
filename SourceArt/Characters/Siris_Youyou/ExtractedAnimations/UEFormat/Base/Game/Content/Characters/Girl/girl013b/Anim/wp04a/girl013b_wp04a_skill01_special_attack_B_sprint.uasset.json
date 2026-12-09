@@ -1,0 +1,465 @@
+[
+  {
+    "Type": "AnimNotify_SkeletalMeshAnimState",
+    "Name": "AnimNotify_SkeletalMeshAnimState_1",
+    "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Class": "UScriptClass'AnimNotify_SkeletalMeshAnimState'",
+    "Outer": {
+      "ObjectName": "AnimSequence'girl013b_wp04a_skill01_special_attack_B_sprint'",
+      "ObjectPath": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_special_attack_B_sprint.1"
+    },
+    "Properties": {
+      "SkeletalMesh": {
+        "ObjectName": "SkeletalMesh'girl013b_prop01_skm'",
+        "ObjectPath": "/Game/Props/Girl/girl013b_prop01/girl013b_prop01_skm"
+      },
+      "Sequence": {
+        "ObjectName": "AnimSequence'girl013b_prop01_wp04a_skill01_special_attack_B_sprint'",
+        "ObjectPath": "/Game/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_special_attack_B_sprint"
+      },
+      "bAttach": true,
+      "Socket": "root_01",
+      "bIsClient": true
+    }
+  },
+  {
+    "Type": "AnimSequence",
+    "Name": "girl013b_wp04a_skill01_special_attack_B_sprint",
+    "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Class": "UScriptClass'AnimSequence'",
+    "Package": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_special_attack_B_sprint",
+    "Properties": {
+      "NumFrames": 22,
+      "TrackToSkeletonMapTable": [
+        {
+          "BoneTreeIndex": 0
+        },
+        {
+          "BoneTreeIndex": 200
+        },
+        {
+          "BoneTreeIndex": 201
+        },
+        {
+          "BoneTreeIndex": 202
+        },
+        {
+          "BoneTreeIndex": 1
+        },
+        {
+          "BoneTreeIndex": 2
+        },
+        {
+          "BoneTreeIndex": 3
+        },
+        {
+          "BoneTreeIndex": 4
+        },
+        {
+          "BoneTreeIndex": 5
+        },
+        {
+          "BoneTreeIndex": 6
+        },
+        {
+          "BoneTreeIndex": 7
+        },
+        {
+          "BoneTreeIndex": 46
+        },
+        {
+          "BoneTreeIndex": 47
+        },
+        {
+          "BoneTreeIndex": 50
+        },
+        {
+          "BoneTreeIndex": 51
+        },
+        {
+          "BoneTreeIndex": 54
+        },
+        {
+          "BoneTreeIndex": 55
+        },
+        {
+          "BoneTreeIndex": 56
+        },
+        {
+          "BoneTreeIndex": 57
+        },
+        {
+          "BoneTreeIndex": 58
+        },
+        {
+          "BoneTreeIndex": 59
+        },
+        {
+          "BoneTreeIndex": 60
+        },
+        {
+          "BoneTreeIndex": 61
+        },
+        {
+          "BoneTreeIndex": 62
+        },
+        {
+          "BoneTreeIndex": 63
+        },
+        {
+          "BoneTreeIndex": 64
+        },
+        {
+          "BoneTreeIndex": 65
+        },
+        {
+          "BoneTreeIndex": 66
+        },
+        {
+          "BoneTreeIndex": 67
+        },
+        {
+          "BoneTreeIndex": 68
+        },
+        {
+          "BoneTreeIndex": 69
+        },
+        {
+          "BoneTreeIndex": 70
+        },
+        {
+          "BoneTreeIndex": 71
+        },
+        {
+          "BoneTreeIndex": 72
+        },
+        {
+          "BoneTreeIndex": 73
+        },
+        {
+          "BoneTreeIndex": 74
+        },
+        {
+          "BoneTreeIndex": 75
+        },
+        {
+          "BoneTreeIndex": 76
+        },
+        {
+          "BoneTreeIndex": 86
+        },
+        {
+          "BoneTreeIndex": 87
+        },
+        {
+          "BoneTreeIndex": 88
+        },
+        {
+          "BoneTreeIndex": 89
+        },
+        {
+          "BoneTreeIndex": 102
+        },
+        {
+          "BoneTreeIndex": 103
+        },
+        {
+          "BoneTreeIndex": 104
+        },
+        {
+          "BoneTreeIndex": 105
+        },
+        {
+          "BoneTreeIndex": 106
+        },
+        {
+          "BoneTreeIndex": 107
+        },
+        {
+          "BoneTreeIndex": 108
+        },
+        {
+          "BoneTreeIndex": 109
+        },
+        {
+          "BoneTreeIndex": 110
+        },
+        {
+          "BoneTreeIndex": 111
+        },
+        {
+          "BoneTreeIndex": 112
+        },
+        {
+          "BoneTreeIndex": 113
+        },
+        {
+          "BoneTreeIndex": 114
+        },
+        {
+          "BoneTreeIndex": 115
+        },
+        {
+          "BoneTreeIndex": 116
+        },
+        {
+          "BoneTreeIndex": 117
+        },
+        {
+          "BoneTreeIndex": 118
+        },
+        {
+          "BoneTreeIndex": 119
+        },
+        {
+          "BoneTreeIndex": 120
+        },
+        {
+          "BoneTreeIndex": 121
+        },
+        {
+          "BoneTreeIndex": 122
+        },
+        {
+          "BoneTreeIndex": 123
+        },
+        {
+          "BoneTreeIndex": 133
+        },
+        {
+          "BoneTreeIndex": 134
+        },
+        {
+          "BoneTreeIndex": 135
+        },
+        {
+          "BoneTreeIndex": 136
+        },
+        {
+          "BoneTreeIndex": 165
+        },
+        {
+          "BoneTreeIndex": 166
+        },
+        {
+          "BoneTreeIndex": 167
+        },
+        {
+          "BoneTreeIndex": 168
+        },
+        {
+          "BoneTreeIndex": 170
+        },
+        {
+          "BoneTreeIndex": 171
+        },
+        {
+          "BoneTreeIndex": 172
+        },
+        {
+          "BoneTreeIndex": 173
+        },
+        {
+          "BoneTreeIndex": 174
+        },
+        {
+          "BoneTreeIndex": 175
+        },
+        {
+          "BoneTreeIndex": 176
+        },
+        {
+          "BoneTreeIndex": 178
+        },
+        {
+          "BoneTreeIndex": 179
+        },
+        {
+          "BoneTreeIndex": 180
+        },
+        {
+          "BoneTreeIndex": 181
+        },
+        {
+          "BoneTreeIndex": 182
+        },
+        {
+          "BoneTreeIndex": 183
+        },
+        {
+          "BoneTreeIndex": 184
+        },
+        {
+          "BoneTreeIndex": 185
+        },
+        {
+          "BoneTreeIndex": 186
+        },
+        {
+          "BoneTreeIndex": 199
+        }
+      ],
+      "BoneCompressionSettings": {
+        "ObjectName": "AnimBoneCompressionSettings'DefaultAnimBoneCompressionSettings'",
+        "ObjectPath": "Engine/Content/Animation/DefaultAnimBoneCompressionSettings.0"
+      },
+      "CurveCompressionSettings": {
+        "ObjectName": "AnimCurveCompressionSettings'DefaultAnimCurveCompressionSettings'",
+        "ObjectPath": "Engine/Content/Animation/DefaultAnimCurveCompressionSettings.1"
+      },
+      "Notifies": [
+        {
+          "TriggerTimeOffset": 0.0001,
+          "EndTriggerTimeOffset": 0.0,
+          "TriggerWeightThreshold": 1E-05,
+          "NotifyName": "SkeletalMeshAnimState",
+          "Notify": null,
+          "NotifyStateClass": {
+            "ObjectName": "AnimNotify_SkeletalMeshAnimState'girl013b_wp04a_skill01_special_attack_B_sprint:AnimNotify_SkeletalMeshAnimState_1'",
+            "ObjectPath": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_special_attack_B_sprint.0"
+          },
+          "Duration": 2.0666666,
+          "EndLink": {
+            "LinkedMontage": null,
+            "SlotIndex": 0,
+            "SegmentIndex": 0,
+            "LinkMethod": "EAnimLinkMethod::Absolute",
+            "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+            "SegmentBeginTime": 0.0,
+            "SegmentLength": 0.7,
+            "LinkValue": 2.0666666,
+            "LinkedSequence": {
+              "ObjectName": "AnimSequence'girl013b_wp04a_skill01_special_attack_B_sprint'",
+              "ObjectPath": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_special_attack_B_sprint.1"
+            }
+          },
+          "bConvertedFromBranchingPoint": false,
+          "MontageTickType": "EMontageNotifyTickType::Queued",
+          "NotifyTriggerChance": 1.0,
+          "NotifyFilterType": "ENotifyFilterType::NoFiltering",
+          "NotifyFilterLOD": 0,
+          "bTriggerOnDedicatedServer": true,
+          "bTriggerOnFollower": false,
+          "TrackIndex": 0,
+          "LinkedMontage": null,
+          "SlotIndex": 0,
+          "SegmentIndex": 0,
+          "LinkMethod": "EAnimLinkMethod::Absolute",
+          "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+          "SegmentBeginTime": 0.0,
+          "SegmentLength": 0.7,
+          "LinkValue": 0.0,
+          "LinkedSequence": {
+            "ObjectName": "AnimSequence'girl013b_wp04a_skill01_special_attack_B_sprint'",
+            "ObjectPath": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_special_attack_B_sprint.1"
+          }
+        }
+      ],
+      "SequenceLength": 0.7,
+      "Skeleton": {
+        "ObjectName": "Skeleton'girl013b_body01_skm_Skeleton'",
+        "ObjectPath": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19"
+      }
+    },
+    "SkeletonGuid": "D12D06D2-409C522B-FE222BB7-F852A97B",
+    "CompressedTrackToSkeletonMapTable": [
+      0,
+      200,
+      201,
+      202,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      46,
+      47,
+      50,
+      51,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      86,
+      87,
+      88,
+      89,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      133,
+      134,
+      135,
+      136,
+      165,
+      166,
+      167,
+      168,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      199
+    ],
+    "CompressedDataStructure": {
+      "CompressedNumberOfFrames": 22,
+      "KeyEncodingFormat": "AKF_PerTrackCompression",
+      "TranslationCompressionFormat": "ACF_Identity",
+      "RotationCompressionFormat": "ACF_Identity",
+      "ScaleCompressionFormat": "ACF_Identity"
+    },
+    "CompressedRawDataSize": 26984
+  }
+]

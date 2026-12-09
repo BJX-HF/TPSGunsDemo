@@ -1,0 +1,800 @@
+{
+  "candidate_version": 3,
+  "visual_inspection_performed": false,
+  "scope": "Background compressed-pose, controlled real animation graph and routing evidence; no player-input or visual acceptance.",
+  "files": [
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\Backup\\manifest.json",
+      "source_sha256": "e19d38ad5129d84a0e56cdc9d06643c05799e7f82d3ff924b134c9eae99306c9",
+      "archive": "Backup\\manifest.json",
+      "archive_sha256": "e19d38ad5129d84a0e56cdc9d06643c05799e7f82d3ff924b134c9eae99306c9",
+      "source_bytes": 4057,
+      "archive_bytes": 4057,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\BasisProbe\\basis-probe-report.json",
+      "source_sha256": "80a51297f2c403721587107e2a75f49a5675f10b7d740b47c000882ce21f8ab2",
+      "archive": "BasisProbe\\basis-probe-report.json",
+      "archive_sha256": "80a51297f2c403721587107e2a75f49a5675f10b7d740b47c000882ce21f8ab2",
+      "source_bytes": 127977,
+      "archive_bytes": 127977,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\FailedV3Attempt1\\archive-manifest.json",
+      "source_sha256": "ef96cb0abbed0dbb3f38a278cb6f031cecf05c194084730df9bca79b8400144c",
+      "archive": "FailedV3Attempt1\\archive-manifest.json",
+      "archive_sha256": "ef96cb0abbed0dbb3f38a278cb6f031cecf05c194084730df9bca79b8400144c",
+      "source_bytes": 17847,
+      "archive_bytes": 17847,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\RuntimeInitialScopeFailure\\runtime-v3-process.json",
+      "source_sha256": "0686b8fdb78d3fa92d2b8216dae87e0aeccec498300df26a513a6b6a597e25e5",
+      "archive": "RuntimeInitialScopeFailure\\runtime-v3-process.json",
+      "archive_sha256": "0686b8fdb78d3fa92d2b8216dae87e0aeccec498300df26a513a6b6a597e25e5",
+      "source_bytes": 8220,
+      "archive_bytes": 8220,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\RuntimeInitialScopeFailure\\runtime-validation.txt",
+      "source_sha256": "256673b6f48cf5daad03ef4e603d5b7898eec22c5aef83fe3bdbb9df803caebf",
+      "archive": "RuntimeInitialScopeFailure\\runtime-validation.txt",
+      "archive_sha256": "256673b6f48cf5daad03ef4e603d5b7898eec22c5aef83fe3bdbb9df803caebf",
+      "source_bytes": 32429,
+      "archive_bytes": 32429,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\comparison-partial.json",
+      "source_sha256": "e3c80dc410d0d480dd6fc12048efd22bfe9a4c4ac2eebd112322903383133d4d",
+      "archive": "StopSweep\\comparison-partial.json",
+      "archive_sha256": "e3c80dc410d0d480dd6fc12048efd22bfe9a4c4ac2eebd112322903383133d4d",
+      "source_bytes": 23135,
+      "archive_bytes": 23135,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\comparison-v1-stock.json",
+      "source_sha256": "001a1cca78b3082ee6f9a29c14c9de738d5682956531dd81320d68b37c2ef954",
+      "archive": "StopSweep\\comparison-v1-stock.json",
+      "archive_sha256": "001a1cca78b3082ee6f9a29c14c9de738d5682956531dd81320d68b37c2ef954",
+      "source_bytes": 511506,
+      "archive_bytes": 511506,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\comparison-v2-stock-v1.json",
+      "source_sha256": "ba75c1fd7bbcb6a290d4b8a36ab6b7d8c596aef93fdb8d3af8e0ee992dc8e74b",
+      "archive": "StopSweep\\comparison-v2-stock-v1.json",
+      "archive_sha256": "ba75c1fd7bbcb6a290d4b8a36ab6b7d8c596aef93fdb8d3af8e0ee992dc8e74b",
+      "source_bytes": 785325,
+      "archive_bytes": 785325,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\comparison-v3-stock-v2.json",
+      "source_sha256": "36f527a6e43d22daa506d438b223584c2ad76408409cb0024c5bc064dc82da80",
+      "archive": "StopSweep\\comparison-v3-stock-v2.json",
+      "archive_sha256": "36f527a6e43d22daa506d438b223584c2ad76408409cb0024c5bc064dc82da80",
+      "source_bytes": 785195,
+      "archive_bytes": 785195,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\stock-0.json",
+      "source_sha256": "daa1443a63dac359b603e0e58bdbd4cd6d5e4a9716ca4ea17d27f1a05fe0c1b8",
+      "archive": "StopSweep\\stock-0.json.gz",
+      "archive_sha256": "45a4820753348a78f01fa8f58cab6631eacde8657ca6e8678b60d480937ede8a",
+      "source_bytes": 9617395,
+      "archive_bytes": 1395894,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\stock-1.json",
+      "source_sha256": "a8445b681a21272a0f3e2d4fe9ff20d52f7c01584813bdd6ad73a33dd78bd2f9",
+      "archive": "StopSweep\\stock-1.json.gz",
+      "archive_sha256": "909456ea655d478d32978d4f9524091b07821bf8ebb6b4cf9732d89aee5bda8b",
+      "source_bytes": 9772090,
+      "archive_bytes": 1418793,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\stock-2.json",
+      "source_sha256": "2186d2980c1b2be1df7670534094cf286052f1ccfc9bbfb430d0af949346d97c",
+      "archive": "StopSweep\\stock-2.json.gz",
+      "archive_sha256": "fbfe06c8343081a07cee1933147dda13c43eeb4bae43a86a4fc0d7cc739f9013",
+      "source_bytes": 9926888,
+      "archive_bytes": 1441739,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\stock-3.json",
+      "source_sha256": "7271e9a3f8d058755c8480fb12cc3cf2ec4830ded0a7c9cbe79b5f830f7c5d01",
+      "archive": "StopSweep\\stock-3.json.gz",
+      "archive_sha256": "df61e31277e4770205e4c34ae6e516d906a795ee874fec668f1da6a19237887d",
+      "source_bytes": 10081646,
+      "archive_bytes": 1464846,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\stock-4.json",
+      "source_sha256": "da6f27400effaa0023d0c471cd2e058d67474041f1a470761026acc9465f3eda",
+      "archive": "StopSweep\\stock-4.json.gz",
+      "archive_sha256": "8e8765f04274fb23e904a15418bd6cbe8f86a0335defed68a399bb56ee10d338",
+      "source_bytes": 10236282,
+      "archive_bytes": 1487166,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\stock-5.json",
+      "source_sha256": "891e0adec8461a9f8a5edb2e941e63c7f0a5f2193b0976df317f3d569781d885",
+      "archive": "StopSweep\\stock-5.json.gz",
+      "archive_sha256": "ead2a615003c00c5256b24e7eb279c2d97d6c2f5a8814bbd5cdb21030bf91d30",
+      "source_bytes": 10390910,
+      "archive_bytes": 1510012,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\stock-6.json",
+      "source_sha256": "b3c2f51288444a2b0d92c352538042ca295747166be032c0ec4edb96ca152d84",
+      "archive": "StopSweep\\stock-6.json.gz",
+      "archive_sha256": "f213275603a09a6eac27710731e40689cb46dcef71e4047285e5a4b503611a10",
+      "source_bytes": 10545876,
+      "archive_bytes": 1532798,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\stock-processes.json",
+      "source_sha256": "4bfd766003827a17ae5dee55ec95a37394441e9159d3b28c8f7a0b36b10cd6de",
+      "archive": "StopSweep\\stock-processes.json",
+      "archive_sha256": "4bfd766003827a17ae5dee55ec95a37394441e9159d3b28c8f7a0b36b10cd6de",
+      "source_bytes": 1326,
+      "archive_bytes": 1326,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\stop-sweep-manifest-v3.json",
+      "source_sha256": "9f38416878ff408f4a244c7205c332526ebc34d86cc150bf1882bfc234e7a929",
+      "archive": "StopSweep\\stop-sweep-manifest-v3.json",
+      "archive_sha256": "9f38416878ff408f4a244c7205c332526ebc34d86cc150bf1882bfc234e7a929",
+      "source_bytes": 1629,
+      "archive_bytes": 1629,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\stop-sweep-manifest.json",
+      "source_sha256": "2d50e7ca359e215a3cd31a44dbde4d468e9c8ee048a81c044f95095a06abe820",
+      "archive": "StopSweep\\stop-sweep-manifest.json",
+      "archive_sha256": "2d50e7ca359e215a3cd31a44dbde4d468e9c8ee048a81c044f95095a06abe820",
+      "source_bytes": 1629,
+      "archive_bytes": 1629,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v1-0.json",
+      "source_sha256": "5df10fb9fafbb5dfeb4e2acd7db77e8d95f22483dd42b7497e4c7465c0572309",
+      "archive": "StopSweep\\v1-0.json.gz",
+      "archive_sha256": "2191b6b9c211c08de42b58fb54767e6f058f5751278253044684b2c3743e559d",
+      "source_bytes": 9616457,
+      "archive_bytes": 1401592,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v1-1.json",
+      "source_sha256": "da0bcf2cb7b1aa79b77ec0111eb15bc14f005cd9e946da9430a95de1541c5c73",
+      "archive": "StopSweep\\v1-1.json.gz",
+      "archive_sha256": "c88f581a7818c0b5cacb46a5d470d1e107590ac11f7756088aa1c19ffc4142a6",
+      "source_bytes": 9771123,
+      "archive_bytes": 1424183,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v1-2.json",
+      "source_sha256": "c6f1a9226c9697136fca9ef14d02c0b9f0908e15ab66e019a63d286dc2c7d066",
+      "archive": "StopSweep\\v1-2.json.gz",
+      "archive_sha256": "3c50b59d11d93bb8d6d82112113fd189c4e7f83997ae3a14e39d0d4de8956fa6",
+      "source_bytes": 9925841,
+      "archive_bytes": 1447377,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v1-3.json",
+      "source_sha256": "c60fba72ece2322c7c06af694a4b0ee35a77244e1f50f42937700754bb025276",
+      "archive": "StopSweep\\v1-3.json.gz",
+      "archive_sha256": "005febe48c258718d8d9c59d01f1fa7edfe5ad51668133d5644adcb1afd318fe",
+      "source_bytes": 10080350,
+      "archive_bytes": 1470160,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v1-4.json",
+      "source_sha256": "6a91f1afe2471a71710ff565fb75ccec5ee07f5e804e2a82b40476dd49e026df",
+      "archive": "StopSweep\\v1-4.json.gz",
+      "archive_sha256": "3a3f8cd1923e7ff2e46e730fa0798910dcd5dfc461560ece4b845d58ac9e26d0",
+      "source_bytes": 10235025,
+      "archive_bytes": 1493015,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v1-5.json",
+      "source_sha256": "c0d044087e9fbabdfdad4a578f0a71d3756b0a2d584345224572f7768e2a0840",
+      "archive": "StopSweep\\v1-5.json.gz",
+      "archive_sha256": "efd65c77a48af1b70e620d0640b5fa22a532fc8a854ee98891b98f910670ce47",
+      "source_bytes": 10389621,
+      "archive_bytes": 1515633,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v1-6.json",
+      "source_sha256": "f735e9243ff87c85bf35c52dfd5099a7ef8276dd1aa67794bb508e600afe8778",
+      "archive": "StopSweep\\v1-6.json.gz",
+      "archive_sha256": "3491b06f6b4831b288553170d2607c6fb892666fea0e9ccbec651b870dc1ddb2",
+      "source_bytes": 10544337,
+      "archive_bytes": 1538548,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v1-processes.json",
+      "source_sha256": "9d1c0021d23d35294419bb96e49d24b00f5f8d95db7372f3fb18731a449a5034",
+      "archive": "StopSweep\\v1-processes.json",
+      "archive_sha256": "9d1c0021d23d35294419bb96e49d24b00f5f8d95db7372f3fb18731a449a5034",
+      "source_bytes": 1305,
+      "archive_bytes": 1305,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v2-0.json",
+      "source_sha256": "3ed09c061869d8c0f626cf8844628f82170ac80b6373fca51ebd6f14fa18c7ce",
+      "archive": "StopSweep\\v2-0.json.gz",
+      "archive_sha256": "d23eb0a9a66bb7077a6bc1cf80f56b0096b7ab4d9ecfa069b2c49f7fefb5603d",
+      "source_bytes": 9622442,
+      "archive_bytes": 1401623,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v2-1.json",
+      "source_sha256": "cdef9b47c4ef15f52b83ded4f537076dc681b4b91acae25409394aab537a32cb",
+      "archive": "StopSweep\\v2-1.json.gz",
+      "archive_sha256": "3044741a2f40bbd6cc576bff8be233cc7233d84244bbb49c8b3eb1b746eab5b8",
+      "source_bytes": 9777210,
+      "archive_bytes": 1424288,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v2-2.json",
+      "source_sha256": "972c5829318adae97b83c1bfd8c0b853dd57757fc981d747b36c08ad0d39079b",
+      "archive": "StopSweep\\v2-2.json.gz",
+      "archive_sha256": "f85e1e007c9e9824d58c2bfe2f93851dc43e90fee94ed070fabd226c00a9f4b0",
+      "source_bytes": 9931995,
+      "archive_bytes": 1447421,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v2-3.json",
+      "source_sha256": "1e2d5aa48691e003c44a6d022effc8ed0db84b0a78754385555adda5b40bbd0a",
+      "archive": "StopSweep\\v2-3.json.gz",
+      "archive_sha256": "f9616e9dc14b452867953b86c62c54d2aa4a39ed3e9b970831894cdec105f12c",
+      "source_bytes": 10086663,
+      "archive_bytes": 1470150,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v2-4.json",
+      "source_sha256": "09f00fcc7eb9ab6523341faf177eca2f77b778eda746bb40de75498b7bd50df3",
+      "archive": "StopSweep\\v2-4.json.gz",
+      "archive_sha256": "3abb1ed0fecacb023d15f5ba2e265a7f063e2732a3a731141efbe06b9a9b7cbb",
+      "source_bytes": 10241419,
+      "archive_bytes": 1493094,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v2-5.json",
+      "source_sha256": "c46ef579a34a7dd561bd9b9eeefa3fd23d0c8caa3433ad1eb5d6b2e560237ad3",
+      "archive": "StopSweep\\v2-5.json.gz",
+      "archive_sha256": "e0364c9ef5ec002a4a3830cfd36ba0dad1ba36d53704d7529fd780e70aee7937",
+      "source_bytes": 10396107,
+      "archive_bytes": 1515732,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v2-6.json",
+      "source_sha256": "436252e29405c1bdc2822dbf3feaeacf3ae8089eac094b0dcbdd9e54190f1323",
+      "archive": "StopSweep\\v2-6.json.gz",
+      "archive_sha256": "fe26b4c867afa84cb3b92c0ac9ffc1a9b4157321f288698bfc7f1e2ce6c61291",
+      "source_bytes": 10550933,
+      "archive_bytes": 1538579,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v2-processes.json",
+      "source_sha256": "19081fd8eac46c6c2a5079de08b0e846c77ecbf38fc0a47330b8417df7ab8ddf",
+      "archive": "StopSweep\\v2-processes.json",
+      "archive_sha256": "19081fd8eac46c6c2a5079de08b0e846c77ecbf38fc0a47330b8417df7ab8ddf",
+      "source_bytes": 1305,
+      "archive_bytes": 1305,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v3-0.json",
+      "source_sha256": "2282a0dda2d79971f5ab888e320476fc8634957ff638ea5af12b12785547d145",
+      "archive": "StopSweep\\v3-0.json.gz",
+      "archive_sha256": "c88e45030cb13b1f11dac43ee6791f1a4170fd525d76889d2116d19a874fc535",
+      "source_bytes": 9622442,
+      "archive_bytes": 1401623,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v3-1.json",
+      "source_sha256": "397e6ed58983332e5b0b11738f187b7e08e21f577e5e3c8114cdd37c5a769e4a",
+      "archive": "StopSweep\\v3-1.json.gz",
+      "archive_sha256": "17a42759c56605906b299807ec5892e725ff5c370d8f4f4eddba2991e5b418e0",
+      "source_bytes": 9777210,
+      "archive_bytes": 1424288,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v3-2.json",
+      "source_sha256": "3d6006dbf7b7cb9702d5663680d39fbc0e0342adf6f0c6b04f78c4714f257f87",
+      "archive": "StopSweep\\v3-2.json.gz",
+      "archive_sha256": "a90dde09fcf4aafa1d7d2963c43621b2b7d2719dea1fa5eb68adc97a66d6312d",
+      "source_bytes": 9931995,
+      "archive_bytes": 1447421,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v3-3.json",
+      "source_sha256": "3313b3e140abdb060528719ec7536d8a3c0f6eaf84f6ea43fd07a90c40f9ebe7",
+      "archive": "StopSweep\\v3-3.json.gz",
+      "archive_sha256": "949d8bdc59aa168e7944f67e2c707e5a0ad4f5b3a7ce0a996793ab121800456d",
+      "source_bytes": 10086663,
+      "archive_bytes": 1470150,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v3-4.json",
+      "source_sha256": "5cd873ec8c6930ad8b6ec35197b7f857d55ca85f3f60f329a1233aaf04544c92",
+      "archive": "StopSweep\\v3-4.json.gz",
+      "archive_sha256": "8bce57a9369db3bc36a87946e0937f390beea2ab220bc191b7602f3571256618",
+      "source_bytes": 10241419,
+      "archive_bytes": 1493094,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v3-5.json",
+      "source_sha256": "7fd6c5f5e72a923cad3707aa30cf47c3227767ef2e0f8e438d6c1bc49f63126a",
+      "archive": "StopSweep\\v3-5.json.gz",
+      "archive_sha256": "e4c1de2970c3811c54cb2b83822eb3afbcfcdba094adde3ec0ac19a8d505c6eb",
+      "source_bytes": 10396107,
+      "archive_bytes": 1515732,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v3-6.json",
+      "source_sha256": "db34d9fbabfb28ac1dd55322cb4bddd1109f57894caaa5f663674da778693156",
+      "archive": "StopSweep\\v3-6.json.gz",
+      "archive_sha256": "542a202442613e2a2667d0b87e3871c6084d38bde3ad0d7b1b65a983104bafd0",
+      "source_bytes": 10550933,
+      "archive_bytes": 1538579,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\StopSweep\\v3-processes.json",
+      "source_sha256": "4c102cc23f2bf42c5dc4204fc3490785af3ff5bc84ae01a38f2e9d10d92b0212",
+      "archive": "StopSweep\\v3-processes.json",
+      "archive_sha256": "4c102cc23f2bf42c5dc4204fc3490785af3ff5bc84ae01a38f2e9d10d92b0212",
+      "source_bytes": 63134,
+      "archive_bytes": 63134,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\apply-v3-process.json",
+      "source_sha256": "d6a2555ec9fedbbb281769d621b0d0132ec0aaf02a19006f5088cd11f4e779d0",
+      "archive": "apply-v3-process.json",
+      "archive_sha256": "d6a2555ec9fedbbb281769d621b0d0132ec0aaf02a19006f5088cd11f4e779d0",
+      "source_bytes": 8442,
+      "archive_bytes": 8442,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\build-extended.stdout.txt",
+      "source_sha256": "646584afa67ab34117a6f602b72be01da17bc615e176283c6fc75d81880bc210",
+      "archive": "build-extended.stdout.txt",
+      "archive_sha256": "646584afa67ab34117a6f602b72be01da17bc615e176283c6fc75d81880bc210",
+      "source_bytes": 2514,
+      "archive_bytes": 2514,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\build-runtime-scope.stdout.txt",
+      "source_sha256": "7a9e5fceb873c3639ec50b1180492e32a081875a742625bfec170b16f58181d4",
+      "archive": "build-runtime-scope.stdout.txt",
+      "archive_sha256": "7a9e5fceb873c3639ec50b1180492e32a081875a742625bfec170b16f58181d4",
+      "source_bytes": 2511,
+      "archive_bytes": 2511,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\build-target-bones.stdout.txt",
+      "source_sha256": "3891dcb55c6c5bb000283c3ae2ca4cac73a59478d4511c86dbef4f6bf33d15bf",
+      "archive": "build-target-bones.stdout.txt",
+      "archive_sha256": "3891dcb55c6c5bb000283c3ae2ca4cac73a59478d4511c86dbef4f6bf33d15bf",
+      "source_bytes": 2514,
+      "archive_bytes": 2514,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\build.stdout.txt",
+      "source_sha256": "39cb31380b33cc1f34b56cc01dc839b7c39514c35cbe53d2486486e9e7eb6e1f",
+      "archive": "build.stdout.txt",
+      "archive_sha256": "39cb31380b33cc1f34b56cc01dc839b7c39514c35cbe53d2486486e9e7eb6e1f",
+      "source_bytes": 13120,
+      "archive_bytes": 13120,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\candidate-verification-v1.json",
+      "source_sha256": "a42dd149e01b895c848501cfbf8f22da6122c8c11d5eeb62b3aa4bf21dd2810f",
+      "archive": "candidate-verification-v1.json",
+      "archive_sha256": "a42dd149e01b895c848501cfbf8f22da6122c8c11d5eeb62b3aa4bf21dd2810f",
+      "source_bytes": 780850,
+      "archive_bytes": 780850,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\candidate-verification-v3.json",
+      "source_sha256": "24a9be5c487058e2b1694502f0645491bc629bee76b4e52c648b1ea91875438b",
+      "archive": "candidate-verification-v3.json",
+      "archive_sha256": "24a9be5c487058e2b1694502f0645491bc629bee76b4e52c648b1ea91875438b",
+      "source_bytes": 798437,
+      "archive_bytes": 798437,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\candidate-verification.json",
+      "source_sha256": "e3534672bdc3c4ae58e945a37110c5ec3dde7b3053b9324996df900439ffba02",
+      "archive": "candidate-verification.json",
+      "archive_sha256": "e3534672bdc3c4ae58e945a37110c5ec3dde7b3053b9324996df900439ffba02",
+      "source_bytes": 789662,
+      "archive_bytes": 789662,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\deployed-extended-v3-process.json",
+      "source_sha256": "7ffb195e034f4a56822de23e48237c88f1fad27283a9eaa14c58d558c6d13ce6",
+      "archive": "deployed-extended-v3-process.json",
+      "archive_sha256": "7ffb195e034f4a56822de23e48237c88f1fad27283a9eaa14c58d558c6d13ce6",
+      "source_bytes": 8518,
+      "archive_bytes": 8518,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\deployed-extended-v3.json",
+      "source_sha256": "942bddf7e4c3d898ae85fb739a71749c1e024841455fe5b7dd51ff67492a20e8",
+      "archive": "deployed-extended-v3.json.gz",
+      "archive_sha256": "c8d9e4a90552c39af5359b5169a89b4b1de50c789aa3353e70d1648b5e07ca4b",
+      "source_bytes": 62727765,
+      "archive_bytes": 8242159,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\deployed-extended-v3.stdout.txt",
+      "source_sha256": "e6a9d3935a0c10fbb8db898b23811c23f58a8c3170c489652540e30fb9d4cfe8",
+      "archive": "deployed-extended-v3.stdout.txt",
+      "archive_sha256": "e6a9d3935a0c10fbb8db898b23811c23f58a8c3170c489652540e30fb9d4cfe8",
+      "source_bytes": 41977,
+      "archive_bytes": 41977,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\deployed-runtime-validation.txt",
+      "source_sha256": "5e99a4315cd384d625e9dc99f4ac1748ff35f86cb6984471daa4bf1d35e671c7",
+      "archive": "deployed-runtime-validation.txt",
+      "archive_sha256": "5e99a4315cd384d625e9dc99f4ac1748ff35f86cb6984471daa4bf1d35e671c7",
+      "source_bytes": 32810,
+      "archive_bytes": 32810,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\deployed-trace-equivalence.json",
+      "source_sha256": "ff3c25238e146e0461fb340916025a73d380265a757790dd66e0200c2514a545",
+      "archive": "deployed-trace-equivalence.json",
+      "archive_sha256": "ff3c25238e146e0461fb340916025a73d380265a757790dd66e0200c2514a545",
+      "source_bytes": 608,
+      "archive_bytes": 608,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\deployment-gate-static-v3.json",
+      "source_sha256": "5f60b2e2cd8779811aa7fb56a1bcf048a36f99322c33a4ad4811b4c05b776859",
+      "archive": "deployment-gate-static-v3.json",
+      "archive_sha256": "5f60b2e2cd8779811aa7fb56a1bcf048a36f99322c33a4ad4811b4c05b776859",
+      "source_bytes": 1111,
+      "archive_bytes": 1111,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\deployment-verify-v3-process.json",
+      "source_sha256": "f9e8abbd14b6857c15e5c5dc3c368c8e8c98b217116a36f2211875d2052ef4f5",
+      "archive": "deployment-verify-v3-process.json",
+      "archive_sha256": "f9e8abbd14b6857c15e5c5dc3c368c8e8c98b217116a36f2211875d2052ef4f5",
+      "source_bytes": 8484,
+      "archive_bytes": 8484,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\extended-before.json",
+      "source_sha256": "2520480c8d2307850d7be0b5b6a83dff984bc1f4d7ac6227c3d5cd0aa9e856b5",
+      "archive": "extended-before.json.gz",
+      "archive_sha256": "685ecc7f86aca5c8d0c830f66284fa511b4cc2f4876d1ed50d8ba6d04a306487",
+      "source_bytes": 62723883,
+      "archive_bytes": 8268454,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\extended-candidate-v2.json",
+      "source_sha256": "d183e8d5ca6e86012e258e12c6720527bb3134c90ff09f8a77536b085885a46f",
+      "archive": "extended-candidate-v2.json.gz",
+      "archive_sha256": "de9e9ef45db4538560a7f69ca196636a9b681d723d670c14e267077767070b41",
+      "source_bytes": 63016810,
+      "archive_bytes": 8246858,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\extended-candidate.json",
+      "source_sha256": "42c05fa11938dfb0d6168af910e4fd10ef604618c23f4bbb08f2dfbe8435fdee",
+      "archive": "extended-candidate.json.gz",
+      "archive_sha256": "94c81e948a0c94c654211cfa6c0c25bde8f46d3f33cd78c203cbd2c58b76dce3",
+      "source_bytes": 62978348,
+      "archive_bytes": 8247675,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\extended-comparison-v1-v3.json",
+      "source_sha256": "200968aa648afc6999d4f23b4e62615d1eaace7249c5088622de6e464b6341db",
+      "archive": "extended-comparison-v1-v3.json.gz",
+      "archive_sha256": "aaeb4582eea278b677c998c46d78b056a380c10cd8ed93e6896a1cb4fc68cde1",
+      "source_bytes": 22831036,
+      "archive_bytes": 2422245,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\extended-comparison-v1.json",
+      "source_sha256": "ed93481b3205a5b1c570ab1910185c74cda337026ac25fe5605b5489fac160f3",
+      "archive": "extended-comparison-v1.json.gz",
+      "archive_sha256": "f9f7ddc0db1df7af6ea158e859dadd82091a6d2331e9b55589e0d9268e5b6a9a",
+      "source_bytes": 22965516,
+      "archive_bytes": 2730840,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\extended-comparison-v2.json",
+      "source_sha256": "355201e3c832679f85608617c18694c740fa35ee7097d4564cd4a1690356b74f",
+      "archive": "extended-comparison-v2.json.gz",
+      "archive_sha256": "998c973ae170124846f8b2b9efcf66a2a478bf6a3f4f103bf9f11737197a55a7",
+      "source_bytes": 22831829,
+      "archive_bytes": 2423981,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\extended-comparison-v3.json",
+      "source_sha256": "260ffb3c3f3ad0cfbe742791f809e18c2f38cebe1b075849450356f30140ffa3",
+      "archive": "extended-comparison-v3.json.gz",
+      "archive_sha256": "5b5625661789c7daa8002af6859ebd041f886109163980f2211ff717e720565d",
+      "source_bytes": 22792850,
+      "archive_bytes": 2358253,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\extended-stock.json",
+      "source_sha256": "f6ad51e28e36cbe0f23d045657511d81ce7bcf0ce216e6dbe6adecd98e61d514",
+      "archive": "extended-stock.json.gz",
+      "archive_sha256": "78a57905fc25ac2cb4e85ee90b8a8c853189312af6efd26f933fc8104cfa7b36",
+      "source_bytes": 62957927,
+      "archive_bytes": 8202999,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\extended-v3-process.json",
+      "source_sha256": "9a60562917b8a10e1b912cc2fb9ecd2e2ad355a874ad4c01b6a7e21d2b06220f",
+      "archive": "extended-v3-process.json",
+      "archive_sha256": "9a60562917b8a10e1b912cc2fb9ecd2e2ad355a874ad4c01b6a7e21d2b06220f",
+      "source_bytes": 8578,
+      "archive_bytes": 8578,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\extended-v3.json",
+      "source_sha256": "29f6a80febf2e42f2e5066af69029d3849f3bcc5d465bdce749088f611e91ac2",
+      "archive": "extended-v3.json.gz",
+      "archive_sha256": "03b0e89efb2ec85f0633b8ba9159610b38ef9bd675bb810c756654bcd42648c8",
+      "source_bytes": 63016890,
+      "archive_bytes": 8247378,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\loop-height-seam-analysis.json",
+      "source_sha256": "0f8bdf7e1340ce830e52f302e42e0143024333aaad2274a9913b6e4716c325ec",
+      "archive": "loop-height-seam-analysis.json",
+      "archive_sha256": "0f8bdf7e1340ce830e52f302e42e0143024333aaad2274a9913b6e4716c325ec",
+      "source_bytes": 50111,
+      "archive_bytes": 50111,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\loop-height-seam-findings.md",
+      "source_sha256": "c91b5feb9deded481eabd16c46155075d911ef5dbe12cd94f15d407f91b971f8",
+      "archive": "loop-height-seam-findings.md",
+      "archive_sha256": "c91b5feb9deded481eabd16c46155075d911ef5dbe12cd94f15d407f91b971f8",
+      "source_bytes": 3118,
+      "archive_bytes": 3118,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\prepare-v3-process.json",
+      "source_sha256": "2353d1b8682b5231052ec0309f08baa3b04acd9be41068d16774c85e17a723c4",
+      "archive": "prepare-v3-process.json",
+      "archive_sha256": "2353d1b8682b5231052ec0309f08baa3b04acd9be41068d16774c85e17a723c4",
+      "source_bytes": 811,
+      "archive_bytes": 811,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\quality-candidate-preparation-v1.json",
+      "source_sha256": "5a472e854ffa7b77a347e04ca3b62b4fa775606fa55dd1385f84ff50a1b0eac1",
+      "archive": "quality-candidate-preparation-v1.json",
+      "archive_sha256": "5a472e854ffa7b77a347e04ca3b62b4fa775606fa55dd1385f84ff50a1b0eac1",
+      "source_bytes": 99287,
+      "archive_bytes": 99287,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\quality-candidate-preparation-v3.json",
+      "source_sha256": "e8a3ffd773e9bae8b4bef2117271d32538cca169a6fc5c6755819428452e52a2",
+      "archive": "quality-candidate-preparation-v3.json",
+      "archive_sha256": "e8a3ffd773e9bae8b4bef2117271d32538cca169a6fc5c6755819428452e52a2",
+      "source_bytes": 166395,
+      "archive_bytes": 166395,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\quality-candidate-preparation.json",
+      "source_sha256": "45b29c80a148a14af916fe0079001c223f804e142f202f7ec44256a4cf285aff",
+      "archive": "quality-candidate-preparation.json",
+      "archive_sha256": "45b29c80a148a14af916fe0079001c223f804e142f202f7ec44256a4cf285aff",
+      "source_bytes": 160768,
+      "archive_bytes": 160768,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\quality-deployment-verification.json",
+      "source_sha256": "d3b4aae472a484acc07002416717023211f135c8f564e7861aa127823de1b50e",
+      "archive": "quality-deployment-verification.json",
+      "archive_sha256": "d3b4aae472a484acc07002416717023211f135c8f564e7861aa127823de1b50e",
+      "source_bytes": 118816,
+      "archive_bytes": 118816,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\quality-deployment.json",
+      "source_sha256": "41c267434401a04bac1a119dfbd2e74dec501eac7189e176a52f8272a18097db",
+      "archive": "quality-deployment.json",
+      "archive_sha256": "41c267434401a04bac1a119dfbd2e74dec501eac7189e176a52f8272a18097db",
+      "source_bytes": 43642,
+      "archive_bytes": 43642,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\runtime-v3-process.json",
+      "source_sha256": "e3845bf33aa41b235032e64e5f934db5931cbae140e6003ef6fd917bc84faaca",
+      "archive": "runtime-v3-process.json",
+      "archive_sha256": "e3845bf33aa41b235032e64e5f934db5931cbae140e6003ef6fd917bc84faaca",
+      "source_bytes": 8220,
+      "archive_bytes": 8220,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\support-final-recommendation.md",
+      "source_sha256": "fe7510fbfbe07707eee8d125eb2b17150105190e604f9fdf9fdd4dc8c28e3ea4",
+      "archive": "support-final-recommendation.md",
+      "archive_sha256": "fe7510fbfbe07707eee8d125eb2b17150105190e604f9fdf9fdd4dc8c28e3ea4",
+      "source_bytes": 3318,
+      "archive_bytes": 3318,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\support-final-version-comparison.json",
+      "source_sha256": "4a8347e887d7acb0b454c8c4bb3f5069de2916882bdb503f21ff070d7c0387ec",
+      "archive": "support-final-version-comparison.json",
+      "archive_sha256": "4a8347e887d7acb0b454c8c4bb3f5069de2916882bdb503f21ff070d7c0387ec",
+      "source_bytes": 28400,
+      "archive_bytes": 28400,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\support-strength-v3-notes.md",
+      "source_sha256": "5a3a8a7cbca0e8b557b5838d654ebeab7ec037e1ea84b81edc8214b1a734358a",
+      "archive": "support-strength-v3-notes.md",
+      "archive_sha256": "5a3a8a7cbca0e8b557b5838d654ebeab7ec037e1ea84b81edc8214b1a734358a",
+      "source_bytes": 2614,
+      "archive_bytes": 2614,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\support-strength-v3-validation.json",
+      "source_sha256": "f52cd3fef7c5c8924b479639ae15d0667871319d4049ac1d80fd088fa52a3c73",
+      "archive": "support-strength-v3-validation.json",
+      "archive_sha256": "f52cd3fef7c5c8924b479639ae15d0667871319d4049ac1d80fd088fa52a3c73",
+      "source_bytes": 6598,
+      "archive_bytes": 6598,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\support-tail-v1-v3-analysis.json",
+      "source_sha256": "9d32ce04ae0d89aa5338fdd6c0b332866fb164a9d3238a04b1fa2de7a6b51b32",
+      "archive": "support-tail-v1-v3-analysis.json",
+      "archive_sha256": "9d32ce04ae0d89aa5338fdd6c0b332866fb164a9d3238a04b1fa2de7a6b51b32",
+      "source_bytes": 67194,
+      "archive_bytes": 67194,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\support-tail-v2-analysis.json",
+      "source_sha256": "b69cca4236542cd43427e930a0422efc2307c2dd43c2db2ec770b6a937464a68",
+      "archive": "support-tail-v2-analysis.json",
+      "archive_sha256": "b69cca4236542cd43427e930a0422efc2307c2dd43c2db2ec770b6a937464a68",
+      "source_bytes": 67135,
+      "archive_bytes": 67135,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\support-tail-v2-v3-analysis.json",
+      "source_sha256": "b32c58f6f8092119153e5b2f297c1ea831d5e9ad732315a22d39c198a25b9e65",
+      "archive": "support-tail-v2-v3-analysis.json",
+      "archive_sha256": "b32c58f6f8092119153e5b2f297c1ea831d5e9ad732315a22d39c198a25b9e65",
+      "source_bytes": 66981,
+      "archive_bytes": 66981,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\support-trajectory-calibration.json",
+      "source_sha256": "76f244b7f206165820a18f0f1f677c4445ebc380060c920183bec9fe8ea785de",
+      "archive": "support-trajectory-calibration.json",
+      "archive_sha256": "76f244b7f206165820a18f0f1f677c4445ebc380060c920183bec9fe8ea785de",
+      "source_bytes": 23753,
+      "archive_bytes": 23753,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\transition-quality-comparison.json",
+      "source_sha256": "82a724fd83b3cb534474dd1b361a8bb1fa6eb0eb9e57b8644bdb53ff8719a0a0",
+      "archive": "transition-quality-comparison.json.gz",
+      "archive_sha256": "a9a8f74c96ba78e1ed3c08e8d2f233d70407beae1994d928538ad395bf274727",
+      "source_bytes": 15819669,
+      "archive_bytes": 1950252,
+      "gzip": true
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\upper-cycle-selection.json",
+      "source_sha256": "8fbd991d1b8aaf4c6a7725a87f8a33721248eeb93cf8021bf729bb14b1be9231",
+      "archive": "upper-cycle-selection.json",
+      "archive_sha256": "8fbd991d1b8aaf4c6a7725a87f8a33721248eeb93cf8021bf729bb14b1be9231",
+      "source_bytes": 31737,
+      "archive_bytes": 31737,
+      "gzip": false
+    },
+    {
+      "source": "Saved\\SirisAnimationReview_20261209\\verify-v3-process.json",
+      "source_sha256": "66ca5cc68e9ff3cd13e83cec4533bd429f91d239689635cb6616ce4500725f73",
+      "archive": "verify-v3-process.json",
+      "archive_sha256": "66ca5cc68e9ff3cd13e83cec4533bd429f91d239689635cb6616ce4500725f73",
+      "source_bytes": 808,
+      "archive_bytes": 808,
+      "gzip": false
+    }
+  ],
+  "file_count": 88
+}

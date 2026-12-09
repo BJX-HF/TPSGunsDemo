@@ -1,0 +1,1678 @@
+{
+  "source_model": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\girl013b_body01_skm.uemodel",
+  "bones": [
+    "root_01",
+    "Bip001",
+    "Bip001-Pelvis",
+    "Bip001-Spine",
+    "Bip001-Spine1",
+    "Bip001-Spine2",
+    "Bip001-Neck",
+    "Bip001-Head",
+    "Bone_pd_C1_01_001",
+    "Bone_pd_C1_01_002",
+    "Bone_pd_C1_01_003",
+    "Bone_pd_C1_02_001",
+    "Bone_pd_C1_02_002",
+    "Bone_pd_C1_02_003",
+    "Bone_hair_c1",
+    "Bone_hair_c1_06_001",
+    "Bone_hair_c1_06_002",
+    "Bone_hair_c1_06_003",
+    "Bone_hair_c1_06_004",
+    "Bone_hair_c1_10_001",
+    "Bone_hair_c1_10_002",
+    "Bone_hair_c1_10_003",
+    "Bone_hair_c1_08_001",
+    "Bone_hair_c1_08_002",
+    "Bone_hair_c1_08_003",
+    "Bone_hair_c1_08_004",
+    "Bone_hair_c1_03_001",
+    "Bone_hair_c1_03_002",
+    "Bone_hair_c1_03_003",
+    "Bone_hair_c1_03_004",
+    "Bone_hair_c1_03_005",
+    "Bone_hair_c1_02_001",
+    "Bone_hair_c1_02_002",
+    "Bone_hair_c1_02_003",
+    "Bone_hair_c1_02_004",
+    "Bone_hair_c1_02_005",
+    "Bone_hair_c1_07_001",
+    "Bone_hair_c1_07_002",
+    "Bone_hair_c1_07_003",
+    "Bone_hair_c1_07_004",
+    "Bone_hair_c1_09_001",
+    "Bone_hair_c1_09_002",
+    "Bone_hair_c1_09_003",
+    "Bone_hair_c1_04_001",
+    "Bone_hair_c1_01_001",
+    "Bone_hair_c1_05_001",
+    "Bone_pd_C2_01_001",
+    "Bone_pd_C2_01_002",
+    "Bone_hair_c2",
+    "Bone_hair_c2_06_001",
+    "Bone_hair_c2_06_002",
+    "Bone_hair_c2_06_003",
+    "Bone_hair_c2_06_004",
+    "Bone_hair_c2_07_001",
+    "Bone_hair_c2_07_002",
+    "Bone_hair_c2_07_003",
+    "Bone_hair_c2_07_004",
+    "Bone_hair_c2_05_001",
+    "Bone_hair_c2_04_001",
+    "Bone_hair_c2_09_001",
+    "Bone_hair_c2_09_002",
+    "Bone_hair_c2_09_003",
+    "Bone_hair_c2_09_004",
+    "Bone_hair_c2_10_001",
+    "Bone_hair_c2_10_002",
+    "Bone_hair_c2_10_003",
+    "Bone_hair_c2_10_004",
+    "Bone_hair_c2_08_001",
+    "Bone_hair_c2_08_002",
+    "Bone_hair_c2_08_003",
+    "Bone_hair_c2_08_004",
+    "Bone_hair_c2_08_005",
+    "Bone_hair_c2_01_001",
+    "Bone_hair_c2_03_001",
+    "Bone_hair_c2_03_002",
+    "Bone_hair_c2_03_003",
+    "Bone_hair_c2_03_004",
+    "Bone_hair_c2_03_005",
+    "Bone_hair_c2_02_001",
+    "Bone_hair_c2_02_002",
+    "Bone_hair_c2_02_003",
+    "Bone_hair_c2_02_004",
+    "Bone_hair_c2_02_005",
+    "Bone_hair_c3",
+    "Bone_hair_c3_08_001",
+    "Bone_hair_c3_08_002",
+    "Bone_hair_c3_08_003",
+    "Bone_hair_c3_08_004",
+    "Bone_hair_c3_08_005",
+    "Bone_hair_c3_08_006",
+    "Bone_hair_c3_03_001",
+    "Bone_hair_c3_03_002",
+    "Bone_hair_c3_03_003",
+    "Bone_hair_c3_02_001",
+    "Bone_hair_c3_02_002",
+    "Bone_hair_c3_02_003",
+    "Bone_hair_c3_04_001",
+    "Bone_hair_c3_01_001",
+    "Bone_hair_c3_05_001",
+    "Bone_hair_c3_09_001",
+    "Bone_hair_c3_09_002",
+    "Bone_hair_c3_09_003",
+    "Bone_hair_c3_09_004",
+    "Bone_hair_c3_10_001",
+    "Bone_hair_c3_10_002",
+    "Bone_hair_c3_10_003",
+    "Bone_hair_c3_10_004",
+    "Bone_hair_c3_06_001",
+    "Bone_hair_c3_06_002",
+    "Bone_hair_c3_06_003",
+    "Bone_pd_C2_02_001",
+    "Bone_pd_C2_02_002",
+    "Bone_pd_C2_02_003",
+    "breast_root_L",
+    "breast_L1",
+    "breast_L2",
+    "Bone_pd_C1_35_001",
+    "Bone_pd_C2_25_001",
+    "breast_root_R",
+    "breast_R1",
+    "breast_R2",
+    "Bone_pd_C1_34_001",
+    "Bone_pd_C2_26_001",
+    "Bip001-L-Clavicle",
+    "Bip001-L-UpperArm",
+    "Bip001-L-Forearm",
+    "Bip001-L-Hand",
+    "Bip001-L-Finger0",
+    "Bip001-L-Finger01",
+    "Bip001-L-Finger02",
+    "Bip001-L-Finger1",
+    "Bip001-L-Finger11",
+    "Bip001-L-Finger12",
+    "Bip001-L-Finger2",
+    "Bip001-L-Finger21",
+    "Bip001-L-Finger22",
+    "Bip001-L-Finger3",
+    "Bip001-L-Finger31",
+    "Bip001-L-Finger32",
+    "Bip001-L-Finger4",
+    "Bip001-L-Finger41",
+    "Bip001-L-Finger42",
+    "Bip001-Prop2",
+    "socket_reload",
+    "Bip001-L-ForeTwist",
+    "Bip001-L-ForeTwist1",
+    "Bone_Forearm_L_root",
+    "Bone_Forearm_L_02",
+    "Bone_Forearm_L_03",
+    "Bone_Forearm_L_04",
+    "Bone_Forearm_L_01",
+    "Bone_pd_C1_31_001",
+    "Bone_pd_C1_31_002",
+    "Bone_pd_C1_30_001",
+    "Bone_pd_C1_30_002",
+    "Bone_pd_C1_29_001",
+    "Bone_pd_C1_29_002",
+    "Bone_pd_C1_28_001",
+    "Bone_pd_C1_28_002",
+    "Bone_pd_C1_13_001",
+    "Bone_UpperArm_L_root",
+    "Bone_UpArmTwist_l",
+    "Bip001-LUpArmTwist",
+    "Bip001-LUpArmTwist1",
+    "Bone_pd_C1_25_001",
+    "Bone_pd_C1_25_002",
+    "Bone_pd_C1_27_001",
+    "Bone_pd_C1_27_002",
+    "Bone_pd_C1_24_001",
+    "Bone_pd_C1_24_002",
+    "Bone_pd_C1_26_001",
+    "Bone_pd_C1_26_002",
+    "Bone_pd_C1_06_001",
+    "Bone_pd_C1_06_002",
+    "Bone_pd_C1_06_003",
+    "Bone_pd_C1_06_004",
+    "Bone_pd_C2_11_001",
+    "Bone_pd_C2_16_001",
+    "Bone_pd_C2_16_002",
+    "Bone_pd_C2_16_003",
+    "Bone_pd_C2_16_004",
+    "Bone_pd_C2_16_005",
+    "Bone_pd_C2_16_006",
+    "Bone_pd_C2_14_001",
+    "Bone_pd_C2_14_002",
+    "Bone_pd_C2_15_001",
+    "Bone_pd_C2_15_002",
+    "Bone_pd_C2_17_001",
+    "Bone_pd_C2_17_002",
+    "Bone_pd_C2_13_001",
+    "Bone_pd_c3_02_001",
+    "Bone_pd_c3_02_002",
+    "Bone_pd_c3_01_001",
+    "Bone_pd_c3_01_002",
+    "Bone_pd_c3_04_001",
+    "Bone_pd_c3_04_002",
+    "Bone_pd_c3_03_001",
+    "Bone_pd_c3_03_002",
+    "Bone_pd_c3_03_003",
+    "Bip001-R-Clavicle",
+    "Bip001-R-UpperArm",
+    "Bip001-R-Forearm",
+    "Bip001-R-Hand",
+    "Bip001-R-Finger1",
+    "Bip001-R-Finger11",
+    "Bip001-R-Finger12",
+    "Bip001-R-Finger2",
+    "Bip001-R-Finger21",
+    "Bip001-R-Finger22",
+    "Bip001-R-Finger3",
+    "Bip001-R-Finger31",
+    "Bip001-R-Finger32",
+    "Bip001-R-Finger4",
+    "Bip001-R-Finger41",
+    "Bip001-R-Finger42",
+    "Bip001-Prop1",
+    "Bip001-R-Finger0",
+    "Bip001-R-Finger01",
+    "Bip001-R-Finger02",
+    "Bip001-R-ForeTwist",
+    "Bip001-R-ForeTwist1",
+    "Bone_Forearm_R_root",
+    "Bone_Forearm_R_02",
+    "Bone_Forearm_R_03",
+    "Bone_Forearm_R_01",
+    "Bone_Forearm_R_04",
+    "Bone_pd_C1_12_001",
+    "Bone_pd_C1_21_001",
+    "Bone_pd_C1_21_002",
+    "Bone_pd_C1_22_001",
+    "Bone_pd_C1_22_002",
+    "Bone_pd_C1_20_001",
+    "Bone_pd_C1_20_002",
+    "Bone_pd_C1_23_001",
+    "Bone_pd_C1_23_002",
+    "socket_handw",
+    "Bone_UpperArm_R_root",
+    "Bone_UpArmTwist_r",
+    "Bip001-RUpArmTwist",
+    "Bip001-RUpArmTwist1",
+    "Bone_pd_C1_18_001",
+    "Bone_pd_C1_18_002",
+    "Bone_pd_C1_17_001",
+    "Bone_pd_C1_17_002",
+    "Bone_pd_C1_16_001",
+    "Bone_pd_C1_16_002",
+    "Bone_pd_C1_19_001",
+    "Bone_pd_C1_19_002",
+    "Bone_pd_C1_05_001",
+    "Bone_pd_C1_05_002",
+    "Bone_pd_C1_05_003",
+    "Bone_pd_C1_05_004",
+    "Bone_pd_C2_12_001",
+    "Bone_pd_C2_20_001",
+    "Bone_pd_C2_20_002",
+    "Bone_pd_C2_20_003",
+    "Bone_pd_C2_20_004",
+    "Bone_pd_C2_20_005",
+    "Bone_pd_C2_20_006",
+    "Bone_pd_C2_22_001",
+    "Bone_pd_C2_22_002",
+    "Bone_pd_C2_21_001",
+    "Bone_pd_C2_21_002",
+    "Bone_pd_C2_19_001",
+    "Bone_pd_C2_19_002",
+    "Bone_pd_C2_18_001",
+    "Bone_pd_c3_07_001",
+    "Bone_pd_c3_07_002",
+    "Bone_pd_c3_07_003",
+    "Bone_pd_c3_09_001",
+    "Bone_pd_c3_09_002",
+    "Bone_pd_c3_08_001",
+    "Bone_pd_c3_08_002",
+    "Bone_pd_c3_10_001",
+    "Bone_pd_c3_10_002",
+    "Bone_pd_C1_04_001",
+    "Bone_pd_C1_03_001",
+    "Bone_pd_C1_11_001",
+    "Bone_pd_C1_11_002",
+    "Bone_pd_C1_11_003",
+    "Bone_pd_C1_11_004",
+    "Bone_pd_C1_11_005",
+    "Bone_pd_C1_11_006",
+    "Bone_pd_C1_07_001",
+    "Bone_pd_C1_07_002",
+    "Bone_pd_C1_08_001",
+    "Bone_pd_C1_08_002",
+    "Bone_pd_C1_09_001",
+    "Bone_pd_C1_09_002",
+    "Bone_pd_C1_10_001",
+    "Bone_pd_C1_10_002",
+    "Bone_pd_C2_06_001",
+    "Bone_pd_C2_06_002",
+    "Bone_pd_C2_06_003",
+    "Bone_pd_C2_07_001",
+    "Bone_pd_C2_07_002",
+    "Bone_pd_C2_07_003",
+    "Bone_pd_C2_08_001",
+    "Bone_pd_C2_05_001",
+    "Bone_pd_C2_09_001",
+    "Bone_pd_C2_09_002",
+    "Bone_pd_C2_09_003",
+    "Bone_pd_C2_10_001",
+    "Bone_pd_C2_10_002",
+    "Bone_pd_C2_10_003",
+    "Bone_pd_C2_04_001",
+    "Bone_pd_C2_04_002",
+    "Bone_pd_C2_04_003",
+    "Bone_pd_C2_04_004",
+    "Bone_pd_C2_04_005",
+    "Bone_pd_C2_03_001",
+    "socket_body",
+    "Bone_pd_c3_05_001",
+    "Bone_pd_c3_05_002",
+    "Bone_pd_c3_05_003",
+    "Bone_pd_c3_05_004",
+    "Bone_pd_c3_06_001",
+    "Bone_pd_c3_06_002",
+    "Bone_pd_c3_06_003",
+    "Bone_pd_c3_06_004",
+    "Bone_pd_c3_13_001",
+    "Bone_pd_c3_13_002",
+    "Bone_pd_c3_13_003",
+    "Bone_pd_c3_13_004",
+    "Bone_pd_c3_13_005",
+    "Bone_pd_c3_16_001",
+    "Bone_pd_c3_16_002",
+    "Bone_pd_c3_16_003",
+    "Bone_pd_c3_16_004",
+    "Bone_pd_c3_16_005",
+    "Bone_pd_c3_16_006",
+    "Bone_pd_c3_16_007",
+    "Bone_pd_c3_11_001",
+    "Bone_pd_c3_11_002",
+    "Bone_pd_c3_12_001",
+    "Bone_pd_c3_12_002",
+    "Bone_pd_c3_12_003",
+    "Bone_pd_c3_12_004",
+    "Bone_pd_c3_12_005",
+    "Bone_pd_c3_12_006",
+    "Bone_pd_c3_17_001",
+    "Bone_pd_c3_17_002",
+    "Bone_pd_c3_17_003",
+    "Bone_pd_c3_17_004",
+    "Bone_pd_c3_17_005",
+    "Bone_pd_c3_17_006",
+    "Bip001-L-Thigh",
+    "Bip001-L-Calf",
+    "Bip001-L-Foot",
+    "Bip001-L-Toe0",
+    "Bone_pd_C1_33_001",
+    "Bone_knee_root_L",
+    "Bone_knee_L_03",
+    "Bone_knee_L_01",
+    "Bone_knee_L_02",
+    "Bone_knee_L_04",
+    "Bone_pd_C2_24_001",
+    "Bip001-LThighTwist1",
+    "Bip001-LThighTwist",
+    "Bip001-LThighTwist2",
+    "Bip001-R-Thigh",
+    "Bip001-R-Calf",
+    "Bip001-R-Foot",
+    "Bip001-R-Toe0",
+    "Bone_pd_C1_32_001",
+    "Bone_knee_root_R",
+    "Bone_knee_R_02",
+    "Bone_knee_R_03",
+    "Bone_knee_R_04",
+    "Bone_knee_R_01",
+    "Bone_pd_C2_23_001",
+    "Bip001-RThighTwist",
+    "Bip001-RThighTwist1",
+    "Bip001-RThighTwist2",
+    "R_Hip",
+    "R_Hip_HJ_01",
+    "R_Hip_HJ_02",
+    "L_Hip",
+    "L_Hip_HJ_02",
+    "L_Hip_HJ_01",
+    "Bone_pd_C1_15_001",
+    "Bone_pd_C1_15_002",
+    "Bone_pd_C1_15_003",
+    "Bone_pd_C1_15_004",
+    "Bone_pd_C1_15_005",
+    "Bone_pd_C1_15_006",
+    "Bone_pd_C1_14_001",
+    "Bone_pd_C1_14_002",
+    "Bone_pd_C1_14_003",
+    "Bone_pd_C1_14_004",
+    "Bone_pd_C1_14_005",
+    "Bone_pd_C1_14_006",
+    "Bone_pd_c3_14_001",
+    "Bone_pd_c3_14_002",
+    "Bone_pd_c3_14_003",
+    "Bone_pd_c3_14_004",
+    "Bone_pd_c3_14_005",
+    "Bone_pd_c3_14_006",
+    "Bone_pd_c3_14_007",
+    "Bone_pd_c3_14_008",
+    "Bone_pd_c3_15_001",
+    "Bone_pd_c3_15_002",
+    "Bone_pd_c3_15_003",
+    "Bone_pd_c3_15_004",
+    "Bone_pd_c3_15_005",
+    "Bone_pd_c3_15_006",
+    "Bone_pd_c3_15_007",
+    "Bone_pd_c3_15_008",
+    "FX_body02",
+    "FX_body01",
+    "FX_body03",
+    "socket_camera",
+    "Control_All",
+    "Bip001-Prop1_R",
+    "Bip001-Prop2_L"
+  ],
+  "source_skeleton_comparison": {
+    "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\girl013b_body01_skm_Skeleton.uemodel",
+    "mesh_bones": 224,
+    "complete_bones": 415,
+    "max_rest_matrix_delta": 1.8065390586853027,
+    "rest_pose_differences": [
+      [
+        "Bone_Forearm_L_03",
+        1.8065390586853027
+      ],
+      [
+        "Bone_UpArmTwist_r",
+        1.0156177580356598
+      ],
+      [
+        "Bone_Forearm_L_root",
+        0.3657599240541458
+      ]
+    ],
+    "mode": "preserve_mesh_rest_pose_append_unweighted_source_bones",
+    "appended_bones": [
+      "Bone_pd_C2_01_001",
+      "Bone_pd_C2_01_002",
+      "Bone_hair_c2",
+      "Bone_hair_c2_06_001",
+      "Bone_hair_c2_06_002",
+      "Bone_hair_c2_06_003",
+      "Bone_hair_c2_06_004",
+      "Bone_hair_c2_07_001",
+      "Bone_hair_c2_07_002",
+      "Bone_hair_c2_07_003",
+      "Bone_hair_c2_07_004",
+      "Bone_hair_c2_05_001",
+      "Bone_hair_c2_04_001",
+      "Bone_hair_c2_09_001",
+      "Bone_hair_c2_09_002",
+      "Bone_hair_c2_09_003",
+      "Bone_hair_c2_09_004",
+      "Bone_hair_c2_10_001",
+      "Bone_hair_c2_10_002",
+      "Bone_hair_c2_10_003",
+      "Bone_hair_c2_10_004",
+      "Bone_hair_c2_08_001",
+      "Bone_hair_c2_08_002",
+      "Bone_hair_c2_08_003",
+      "Bone_hair_c2_08_004",
+      "Bone_hair_c2_08_005",
+      "Bone_hair_c2_01_001",
+      "Bone_hair_c2_03_001",
+      "Bone_hair_c2_03_002",
+      "Bone_hair_c2_03_003",
+      "Bone_hair_c2_03_004",
+      "Bone_hair_c2_03_005",
+      "Bone_hair_c2_02_001",
+      "Bone_hair_c2_02_002",
+      "Bone_hair_c2_02_003",
+      "Bone_hair_c2_02_004",
+      "Bone_hair_c2_02_005",
+      "Bone_hair_c3",
+      "Bone_hair_c3_08_001",
+      "Bone_hair_c3_08_002",
+      "Bone_hair_c3_08_003",
+      "Bone_hair_c3_08_004",
+      "Bone_hair_c3_08_005",
+      "Bone_hair_c3_08_006",
+      "Bone_hair_c3_03_001",
+      "Bone_hair_c3_03_002",
+      "Bone_hair_c3_03_003",
+      "Bone_hair_c3_02_001",
+      "Bone_hair_c3_02_002",
+      "Bone_hair_c3_02_003",
+      "Bone_hair_c3_04_001",
+      "Bone_hair_c3_01_001",
+      "Bone_hair_c3_05_001",
+      "Bone_hair_c3_09_001",
+      "Bone_hair_c3_09_002",
+      "Bone_hair_c3_09_003",
+      "Bone_hair_c3_09_004",
+      "Bone_hair_c3_10_001",
+      "Bone_hair_c3_10_002",
+      "Bone_hair_c3_10_003",
+      "Bone_hair_c3_10_004",
+      "Bone_hair_c3_06_001",
+      "Bone_hair_c3_06_002",
+      "Bone_hair_c3_06_003",
+      "Bone_pd_C2_02_001",
+      "Bone_pd_C2_02_002",
+      "Bone_pd_C2_02_003",
+      "Bone_pd_C2_25_001",
+      "Bone_pd_C2_26_001",
+      "Bone_pd_C2_11_001",
+      "Bone_pd_C2_16_001",
+      "Bone_pd_C2_16_002",
+      "Bone_pd_C2_16_003",
+      "Bone_pd_C2_16_004",
+      "Bone_pd_C2_16_005",
+      "Bone_pd_C2_16_006",
+      "Bone_pd_C2_14_001",
+      "Bone_pd_C2_14_002",
+      "Bone_pd_C2_15_001",
+      "Bone_pd_C2_15_002",
+      "Bone_pd_C2_17_001",
+      "Bone_pd_C2_17_002",
+      "Bone_pd_C2_13_001",
+      "Bone_pd_c3_02_001",
+      "Bone_pd_c3_02_002",
+      "Bone_pd_c3_01_001",
+      "Bone_pd_c3_01_002",
+      "Bone_pd_c3_04_001",
+      "Bone_pd_c3_04_002",
+      "Bone_pd_c3_03_001",
+      "Bone_pd_c3_03_002",
+      "Bone_pd_c3_03_003",
+      "socket_handw",
+      "Bone_pd_C2_12_001",
+      "Bone_pd_C2_20_001",
+      "Bone_pd_C2_20_002",
+      "Bone_pd_C2_20_003",
+      "Bone_pd_C2_20_004",
+      "Bone_pd_C2_20_005",
+      "Bone_pd_C2_20_006",
+      "Bone_pd_C2_22_001",
+      "Bone_pd_C2_22_002",
+      "Bone_pd_C2_21_001",
+      "Bone_pd_C2_21_002",
+      "Bone_pd_C2_19_001",
+      "Bone_pd_C2_19_002",
+      "Bone_pd_C2_18_001",
+      "Bone_pd_c3_07_001",
+      "Bone_pd_c3_07_002",
+      "Bone_pd_c3_07_003",
+      "Bone_pd_c3_09_001",
+      "Bone_pd_c3_09_002",
+      "Bone_pd_c3_08_001",
+      "Bone_pd_c3_08_002",
+      "Bone_pd_c3_10_001",
+      "Bone_pd_c3_10_002",
+      "Bone_pd_C2_06_001",
+      "Bone_pd_C2_06_002",
+      "Bone_pd_C2_06_003",
+      "Bone_pd_C2_07_001",
+      "Bone_pd_C2_07_002",
+      "Bone_pd_C2_07_003",
+      "Bone_pd_C2_08_001",
+      "Bone_pd_C2_05_001",
+      "Bone_pd_C2_09_001",
+      "Bone_pd_C2_09_002",
+      "Bone_pd_C2_09_003",
+      "Bone_pd_C2_10_001",
+      "Bone_pd_C2_10_002",
+      "Bone_pd_C2_10_003",
+      "Bone_pd_C2_04_001",
+      "Bone_pd_C2_04_002",
+      "Bone_pd_C2_04_003",
+      "Bone_pd_C2_04_004",
+      "Bone_pd_C2_04_005",
+      "Bone_pd_C2_03_001",
+      "socket_body",
+      "Bone_pd_c3_05_001",
+      "Bone_pd_c3_05_002",
+      "Bone_pd_c3_05_003",
+      "Bone_pd_c3_05_004",
+      "Bone_pd_c3_06_001",
+      "Bone_pd_c3_06_002",
+      "Bone_pd_c3_06_003",
+      "Bone_pd_c3_06_004",
+      "Bone_pd_c3_13_001",
+      "Bone_pd_c3_13_002",
+      "Bone_pd_c3_13_003",
+      "Bone_pd_c3_13_004",
+      "Bone_pd_c3_13_005",
+      "Bone_pd_c3_16_001",
+      "Bone_pd_c3_16_002",
+      "Bone_pd_c3_16_003",
+      "Bone_pd_c3_16_004",
+      "Bone_pd_c3_16_005",
+      "Bone_pd_c3_16_006",
+      "Bone_pd_c3_16_007",
+      "Bone_pd_c3_11_001",
+      "Bone_pd_c3_11_002",
+      "Bone_pd_c3_12_001",
+      "Bone_pd_c3_12_002",
+      "Bone_pd_c3_12_003",
+      "Bone_pd_c3_12_004",
+      "Bone_pd_c3_12_005",
+      "Bone_pd_c3_12_006",
+      "Bone_pd_c3_17_001",
+      "Bone_pd_c3_17_002",
+      "Bone_pd_c3_17_003",
+      "Bone_pd_c3_17_004",
+      "Bone_pd_c3_17_005",
+      "Bone_pd_c3_17_006",
+      "Bone_pd_C2_24_001",
+      "Bone_pd_C2_23_001",
+      "Bone_pd_c3_14_001",
+      "Bone_pd_c3_14_002",
+      "Bone_pd_c3_14_003",
+      "Bone_pd_c3_14_004",
+      "Bone_pd_c3_14_005",
+      "Bone_pd_c3_14_006",
+      "Bone_pd_c3_14_007",
+      "Bone_pd_c3_14_008",
+      "Bone_pd_c3_15_001",
+      "Bone_pd_c3_15_002",
+      "Bone_pd_c3_15_003",
+      "Bone_pd_c3_15_004",
+      "Bone_pd_c3_15_005",
+      "Bone_pd_c3_15_006",
+      "Bone_pd_c3_15_007",
+      "Bone_pd_c3_15_008",
+      "Bip001-Prop1_R",
+      "Bip001-Prop2_L"
+    ]
+  },
+  "ueformat_commit": "d858fe38b2b5b8c63ac4b7481b4386ebfabbf935",
+  "unit_scale": 0.01,
+  "clips": [
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_loop.ueanim",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_run_loop.fbx",
+      "fps": 29.99999850000008,
+      "frames": 21,
+      "scale_fcurves": 1245,
+      "cue4parse_metadata_fps": 31.5,
+      "source_sequence_length": 0.6666667,
+      "timing_source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_loop.uasset.json",
+      "excluded_tracks": [],
+      "absolute_pose_validation": {
+        "reference": "original complete source Skeleton with same UEAnim",
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.1682510375976562e-05,
+            "armature_space_matrix_delta": 1.9073486328125e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.3649463653564453e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.1444091796875e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 7.3909759521484375e-06,
+            "armature_space_matrix_delta": 1.9073486328125e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 2.065300941467285e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 2.1580606698989868e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 6.198883056640625e-06,
+            "armature_space_matrix_delta": 3.814697265625e-06
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.0497868061065674e-05,
+            "armature_space_matrix_delta": 4.76837158203125e-07
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 9.298324584960938e-06,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          }
+        ],
+        "bind_correction_baked_bones": [
+          "Bone_Forearm_L_root",
+          "Bone_Forearm_L_03",
+          "Bone_UpArmTwist_r"
+        ],
+        "bind_correction_sampled_frames": 21,
+        "max_local_delta": 2.1580606698989868e-05,
+        "max_armature_space_delta": 7.62939453125e-06
+      },
+      "curve_names": [],
+      "note": "Only matching model morph targets receive float curves; retain UEAnim for other curves and metadata."
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_walk_loop.ueanim",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_walk_loop.fbx",
+      "fps": 29.99999850000008,
+      "frames": 21,
+      "scale_fcurves": 1245,
+      "cue4parse_metadata_fps": 31.5,
+      "source_sequence_length": 0.6666667,
+      "timing_source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_walk_loop.uasset.json",
+      "excluded_tracks": [],
+      "absolute_pose_validation": {
+        "reference": "original complete source Skeleton with same UEAnim",
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 3.24249267578125e-05,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 2.4557113647460938e-05,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.2874603271484375e-05,
+            "armature_space_matrix_delta": 2.86102294921875e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 2.0742416381835938e-05,
+            "armature_space_matrix_delta": 2.86102294921875e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 5.5598095059394836e-05,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 9.775161743164062e-06,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 3.24249267578125e-05,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 2.4557113647460938e-05,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.2874603271484375e-05,
+            "armature_space_matrix_delta": 2.86102294921875e-06
+          }
+        ],
+        "bind_correction_baked_bones": [
+          "Bone_Forearm_L_root",
+          "Bone_Forearm_L_03",
+          "Bone_UpArmTwist_r"
+        ],
+        "bind_correction_sampled_frames": 21,
+        "max_local_delta": 5.5598095059394836e-05,
+        "max_armature_space_delta": 1.52587890625e-05
+      },
+      "curve_names": [],
+      "note": "Only matching model morph targets receive float curves; retain UEAnim for other curves and metadata."
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_f.ueanim",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_f.fbx",
+      "fps": 29.99999850000008,
+      "frames": 21,
+      "scale_fcurves": 1245,
+      "cue4parse_metadata_fps": 31.5,
+      "source_sequence_length": 0.6666667,
+      "timing_source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_f.uasset.json",
+      "excluded_tracks": [],
+      "absolute_pose_validation": {
+        "reference": "original complete source Skeleton with same UEAnim",
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.33514404296875e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.0251998901367188e-05,
+            "armature_space_matrix_delta": 3.0994415283203125e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.33514404296875e-05,
+            "armature_space_matrix_delta": 3.814697265625e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.6689300537109375e-05,
+            "armature_space_matrix_delta": 1.9073486328125e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 6.109476089477539e-06,
+            "armature_space_matrix_delta": 5.7220458984375e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.6689300537109375e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.430511474609375e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 8.106231689453125e-06,
+            "armature_space_matrix_delta": 3.337860107421875e-06
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.3828277587890625e-05,
+            "armature_space_matrix_delta": 5.7220458984375e-06
+          }
+        ],
+        "bind_correction_baked_bones": [
+          "Bone_Forearm_L_root",
+          "Bone_Forearm_L_03",
+          "Bone_UpArmTwist_r"
+        ],
+        "bind_correction_sampled_frames": 21,
+        "max_local_delta": 1.6689300537109375e-05,
+        "max_armature_space_delta": 7.62939453125e-06
+      },
+      "curve_names": [],
+      "note": "Only matching model morph targets receive float curves; retain UEAnim for other curves and metadata."
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_b.ueanim",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx",
+      "fps": 29.99999850000008,
+      "frames": 21,
+      "scale_fcurves": 1245,
+      "cue4parse_metadata_fps": 31.5,
+      "source_sequence_length": 0.6666667,
+      "timing_source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_b.uasset.json",
+      "excluded_tracks": [],
+      "absolute_pose_validation": {
+        "reference": "original complete source Skeleton with same UEAnim",
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 6.67572021484375e-06,
+            "armature_space_matrix_delta": 2.86102294921875e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.6808509826660156e-05,
+            "armature_space_matrix_delta": 1.049041748046875e-05
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 2.4318695068359375e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.3828277587890625e-05,
+            "armature_space_matrix_delta": 2.86102294921875e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.3381242752075195e-05,
+            "armature_space_matrix_delta": 3.814697265625e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.6689300537109375e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.1444091796875e-05,
+            "armature_space_matrix_delta": 1.9073486328125e-06
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.537799835205078e-05,
+            "armature_space_matrix_delta": 1.33514404296875e-05
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 9.059906005859375e-06,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          }
+        ],
+        "bind_correction_baked_bones": [
+          "Bone_Forearm_L_root",
+          "Bone_Forearm_L_03",
+          "Bone_UpArmTwist_r"
+        ],
+        "bind_correction_sampled_frames": 21,
+        "max_local_delta": 2.4318695068359375e-05,
+        "max_armature_space_delta": 1.33514404296875e-05
+      },
+      "curve_names": [],
+      "note": "Only matching model morph targets receive float curves; retain UEAnim for other curves and metadata."
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_l.ueanim",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx",
+      "fps": 29.99999850000008,
+      "frames": 21,
+      "scale_fcurves": 1245,
+      "cue4parse_metadata_fps": 31.5,
+      "source_sequence_length": 0.6666667,
+      "timing_source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_l.uasset.json",
+      "excluded_tracks": [],
+      "absolute_pose_validation": {
+        "reference": "original complete source Skeleton with same UEAnim",
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 9.5367431640625e-06,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.0251998901367188e-05,
+            "armature_space_matrix_delta": 5.245208740234375e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 3.337860107421875e-05,
+            "armature_space_matrix_delta": 1.9073486328125e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.2874603271484375e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 2.4557113647460938e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 6.198883056640625e-06,
+            "armature_space_matrix_delta": 1.1920928955078125e-07
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.049041748046875e-05,
+            "armature_space_matrix_delta": 4.76837158203125e-06
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.0728836059570312e-05,
+            "armature_space_matrix_delta": 5.7220458984375e-06
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 2.9087066650390625e-05,
+            "armature_space_matrix_delta": 5.7220458984375e-06
+          }
+        ],
+        "bind_correction_baked_bones": [
+          "Bone_Forearm_L_root",
+          "Bone_Forearm_L_03",
+          "Bone_UpArmTwist_r"
+        ],
+        "bind_correction_sampled_frames": 21,
+        "max_local_delta": 3.337860107421875e-05,
+        "max_armature_space_delta": 7.62939453125e-06
+      },
+      "curve_names": [],
+      "note": "Only matching model morph targets receive float curves; retain UEAnim for other curves and metadata."
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_r.ueanim",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx",
+      "fps": 29.99999850000008,
+      "frames": 21,
+      "scale_fcurves": 1245,
+      "cue4parse_metadata_fps": 31.5,
+      "source_sequence_length": 0.6666667,
+      "timing_source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_r.uasset.json",
+      "excluded_tracks": [],
+      "absolute_pose_validation": {
+        "reference": "original complete source Skeleton with same UEAnim",
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.7642974853515625e-05,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.621246337890625e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.6927719116210938e-05,
+            "armature_space_matrix_delta": 2.86102294921875e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 9.298324584960938e-06,
+            "armature_space_matrix_delta": 1.9073486328125e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.6123056411743164e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 10,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.138448715209961e-05,
+            "armature_space_matrix_delta": 9.5367431640625e-07
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.7642974853515625e-05,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.5735626220703125e-05,
+            "armature_space_matrix_delta": 1.1444091796875e-05
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.6927719116210938e-05,
+            "armature_space_matrix_delta": 2.6226043701171875e-06
+          }
+        ],
+        "bind_correction_baked_bones": [
+          "Bone_Forearm_L_root",
+          "Bone_Forearm_L_03",
+          "Bone_UpArmTwist_r"
+        ],
+        "bind_correction_sampled_frames": 21,
+        "max_local_delta": 1.7642974853515625e-05,
+        "max_armature_space_delta": 1.52587890625e-05
+      },
+      "curve_names": [],
+      "note": "Only matching model morph targets receive float curves; retain UEAnim for other curves and metadata."
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_f.ueanim",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_run_start_f.fbx",
+      "fps": 30.00000171428581,
+      "frames": 36,
+      "scale_fcurves": 1245,
+      "cue4parse_metadata_fps": 30.85714340209961,
+      "source_sequence_length": 1.1666666,
+      "timing_source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_f.uasset.json",
+      "excluded_tracks": [],
+      "absolute_pose_validation": {
+        "reference": "original complete source Skeleton with same UEAnim",
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 8.58306884765625e-06,
+            "armature_space_matrix_delta": 3.814697265625e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 2.898275852203369e-05,
+            "armature_space_matrix_delta": 9.5367431640625e-07
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 6.318092346191406e-06,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 17,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 9.059906005859375e-06,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 17,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 6.67572021484375e-06,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          },
+          {
+            "frame": 17,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.0967254638671875e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 35,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.1920928955078125e-06,
+            "armature_space_matrix_delta": 1.9073486328125e-06
+          },
+          {
+            "frame": 35,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 4.649162292480469e-06,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          },
+          {
+            "frame": 35,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 2.09808349609375e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          }
+        ],
+        "bind_correction_baked_bones": [
+          "Bone_Forearm_L_root",
+          "Bone_Forearm_L_03",
+          "Bone_UpArmTwist_r"
+        ],
+        "bind_correction_sampled_frames": 36,
+        "max_local_delta": 2.898275852203369e-05,
+        "max_armature_space_delta": 1.52587890625e-05
+      },
+      "curve_names": [],
+      "note": "Only matching model morph targets receive float curves; retain UEAnim for other curves and metadata."
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_l.ueanim",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_run_start_l.fbx",
+      "fps": 30.000000000000004,
+      "frames": 43,
+      "scale_fcurves": 1245,
+      "cue4parse_metadata_fps": 30.71428680419922,
+      "source_sequence_length": 1.4,
+      "timing_source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_l.uasset.json",
+      "excluded_tracks": [],
+      "absolute_pose_validation": {
+        "reference": "original complete source Skeleton with same UEAnim",
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.4901161193847656e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.4185905456542969e-05,
+            "armature_space_matrix_delta": 1.430511474609375e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 2.1316111087799072e-05,
+            "armature_space_matrix_delta": 5.7220458984375e-06
+          },
+          {
+            "frame": 21,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.2874603271484375e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 21,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.093745231628418e-05,
+            "armature_space_matrix_delta": 4.76837158203125e-06
+          },
+          {
+            "frame": 21,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.564621925354004e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 42,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.6450881958007812e-05,
+            "armature_space_matrix_delta": 1.9073486328125e-06
+          },
+          {
+            "frame": 42,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.6748905181884766e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 42,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.2874603271484375e-05,
+            "armature_space_matrix_delta": 1.9073486328125e-06
+          }
+        ],
+        "bind_correction_baked_bones": [
+          "Bone_Forearm_L_root",
+          "Bone_Forearm_L_03",
+          "Bone_UpArmTwist_r"
+        ],
+        "bind_correction_sampled_frames": 43,
+        "max_local_delta": 2.1316111087799072e-05,
+        "max_armature_space_delta": 7.62939453125e-06
+      },
+      "curve_names": [],
+      "note": "Only matching model morph targets receive float curves; retain UEAnim for other curves and metadata."
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_r.ueanim",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_run_start_r.fbx",
+      "fps": 29.999999062500027,
+      "frames": 33,
+      "scale_fcurves": 1245,
+      "cue4parse_metadata_fps": 30.937498092651367,
+      "source_sequence_length": 1.0666667,
+      "timing_source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_r.uasset.json",
+      "excluded_tracks": [],
+      "absolute_pose_validation": {
+        "reference": "original complete source Skeleton with same UEAnim",
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 2.0265579223632812e-05,
+            "armature_space_matrix_delta": 1.9073486328125e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.2159347534179688e-05,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 2.81408429145813e-05,
+            "armature_space_matrix_delta": 5.364418029785156e-06
+          },
+          {
+            "frame": 16,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.3828277587890625e-05,
+            "armature_space_matrix_delta": 5.7220458984375e-06
+          },
+          {
+            "frame": 16,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 2.1219253540039062e-05,
+            "armature_space_matrix_delta": 2.86102294921875e-06
+          },
+          {
+            "frame": 16,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.049041748046875e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 32,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 2.002716064453125e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 32,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 7.539987564086914e-06,
+            "armature_space_matrix_delta": 1.430511474609375e-06
+          },
+          {
+            "frame": 32,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 8.463859558105469e-06,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          }
+        ],
+        "bind_correction_baked_bones": [
+          "Bone_Forearm_L_root",
+          "Bone_Forearm_L_03",
+          "Bone_UpArmTwist_r"
+        ],
+        "bind_correction_sampled_frames": 33,
+        "max_local_delta": 2.81408429145813e-05,
+        "max_armature_space_delta": 1.52587890625e-05
+      },
+      "curve_names": [],
+      "note": "Only matching model morph targets receive float curves; retain UEAnim for other curves and metadata."
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_end.ueanim",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_run_end.fbx",
+      "fps": 29.99999850000008,
+      "frames": 41,
+      "scale_fcurves": 1245,
+      "cue4parse_metadata_fps": 30.75,
+      "source_sequence_length": 1.3333334,
+      "timing_source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_end.uasset.json",
+      "excluded_tracks": [],
+      "absolute_pose_validation": {
+        "reference": "original complete source Skeleton with same UEAnim",
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.239776611328125e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.245737075805664e-05,
+            "armature_space_matrix_delta": 1.9073486328125e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 2.1457672119140625e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 8.940696716308594e-06,
+            "armature_space_matrix_delta": 1.9073486328125e-06
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.6927719116210938e-05,
+            "armature_space_matrix_delta": 1.430511474609375e-06
+          },
+          {
+            "frame": 20,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 3.427267074584961e-06,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 40,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.52587890625e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 40,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 7.62939453125e-06,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          },
+          {
+            "frame": 40,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 2.7865171432495117e-05,
+            "armature_space_matrix_delta": 1.0132789611816406e-06
+          }
+        ],
+        "bind_correction_baked_bones": [
+          "Bone_Forearm_L_root",
+          "Bone_Forearm_L_03",
+          "Bone_UpArmTwist_r"
+        ],
+        "bind_correction_sampled_frames": 41,
+        "max_local_delta": 2.7865171432495117e-05,
+        "max_armature_space_delta": 1.52587890625e-05
+      },
+      "curve_names": [],
+      "note": "Only matching model morph targets receive float curves; retain UEAnim for other curves and metadata."
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_start.ueanim",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_start.fbx",
+      "fps": 30.0,
+      "frames": 16,
+      "scale_fcurves": 1245,
+      "cue4parse_metadata_fps": 32.0,
+      "source_sequence_length": 0.5,
+      "timing_source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_start.uasset.json",
+      "excluded_tracks": [],
+      "absolute_pose_validation": {
+        "reference": "original complete source Skeleton with same UEAnim",
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 3.337860107421875e-06,
+            "armature_space_matrix_delta": 4.76837158203125e-07
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.3679265975952148e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 8.821487426757812e-06,
+            "armature_space_matrix_delta": 3.814697265625e-06
+          },
+          {
+            "frame": 7,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 4.291534423828125e-06,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 7,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 9.313225746154785e-06,
+            "armature_space_matrix_delta": 1.239776611328125e-05
+          },
+          {
+            "frame": 7,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.615285873413086e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 15,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 8.106231689453125e-06,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 15,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.8656253814697266e-05,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          },
+          {
+            "frame": 15,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.4781951904296875e-05,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          }
+        ],
+        "bind_correction_baked_bones": [
+          "Bone_Forearm_L_root",
+          "Bone_Forearm_L_03",
+          "Bone_UpArmTwist_r"
+        ],
+        "bind_correction_sampled_frames": 16,
+        "max_local_delta": 1.8656253814697266e-05,
+        "max_armature_space_delta": 1.52587890625e-05
+      },
+      "curve_names": [],
+      "note": "Only matching model morph targets receive float curves; retain UEAnim for other curves and metadata."
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_loop.ueanim",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx",
+      "fps": 30.0,
+      "frames": 31,
+      "scale_fcurves": 1245,
+      "cue4parse_metadata_fps": 31.0,
+      "source_sequence_length": 1.0,
+      "timing_source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_loop.uasset.json",
+      "excluded_tracks": [],
+      "absolute_pose_validation": {
+        "reference": "original complete source Skeleton with same UEAnim",
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 4.8160552978515625e-05,
+            "armature_space_matrix_delta": 3.814697265625e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 6.884336471557617e-06,
+            "armature_space_matrix_delta": 4.5299530029296875e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 3.1948089599609375e-05,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          },
+          {
+            "frame": 15,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 3.838539123535156e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 15,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 2.1651387214660645e-05,
+            "armature_space_matrix_delta": 1.0013580322265625e-05
+          },
+          {
+            "frame": 15,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 2.4557113647460938e-05,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          },
+          {
+            "frame": 30,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 4.76837158203125e-06,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 30,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 1.1563301086425781e-05,
+            "armature_space_matrix_delta": 3.814697265625e-06
+          },
+          {
+            "frame": 30,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 5.435943603515625e-05,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          }
+        ],
+        "bind_correction_baked_bones": [
+          "Bone_Forearm_L_root",
+          "Bone_Forearm_L_03",
+          "Bone_UpArmTwist_r"
+        ],
+        "bind_correction_sampled_frames": 31,
+        "max_local_delta": 5.435943603515625e-05,
+        "max_armature_space_delta": 1.52587890625e-05
+      },
+      "curve_names": [],
+      "note": "Only matching model morph targets receive float curves; retain UEAnim for other curves and metadata."
+    },
+    {
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_end.ueanim",
+      "fbx": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinFBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_end.fbx",
+      "fps": 30.000001200000046,
+      "frames": 51,
+      "scale_fcurves": 1245,
+      "cue4parse_metadata_fps": 30.600000381469727,
+      "source_sequence_length": 1.6666666,
+      "timing_source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_end.uasset.json",
+      "excluded_tracks": [],
+      "absolute_pose_validation": {
+        "reference": "original complete source Skeleton with same UEAnim",
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.52587890625e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 5.036592483520508e-06,
+            "armature_space_matrix_delta": 8.821487426757812e-06
+          },
+          {
+            "frame": 0,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.33514404296875e-05,
+            "armature_space_matrix_delta": 1.9073486328125e-06
+          },
+          {
+            "frame": 25,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 7.271766662597656e-06,
+            "armature_space_matrix_delta": 8.821487426757812e-06
+          },
+          {
+            "frame": 25,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 2.384185791015625e-05,
+            "armature_space_matrix_delta": 9.5367431640625e-07
+          },
+          {
+            "frame": 25,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 4.887580871582031e-06,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 50,
+            "bone": "Bone_Forearm_L_03",
+            "local_matrix_delta": 1.1086463928222656e-05,
+            "armature_space_matrix_delta": 7.62939453125e-06
+          },
+          {
+            "frame": 50,
+            "bone": "Bone_UpArmTwist_r",
+            "local_matrix_delta": 2.5451183319091797e-05,
+            "armature_space_matrix_delta": 1.52587890625e-05
+          },
+          {
+            "frame": 50,
+            "bone": "Bone_Forearm_L_root",
+            "local_matrix_delta": 1.4036893844604492e-05,
+            "armature_space_matrix_delta": 5.7220458984375e-06
+          }
+        ],
+        "bind_correction_baked_bones": [
+          "Bone_Forearm_L_root",
+          "Bone_Forearm_L_03",
+          "Bone_UpArmTwist_r"
+        ],
+        "bind_correction_sampled_frames": 51,
+        "max_local_delta": 2.5451183319091797e-05,
+        "max_armature_space_delta": 1.52587890625e-05
+      },
+      "curve_names": [],
+      "note": "Only matching model morph targets receive float curves; retain UEAnim for other curves and metadata."
+    }
+  ]
+}

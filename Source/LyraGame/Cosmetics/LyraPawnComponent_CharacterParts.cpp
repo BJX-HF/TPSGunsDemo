@@ -4,6 +4,7 @@
 
 #include "Components/SkeletalMeshComponent.h"
 #include "Cosmetics/LyraCharacterPartTypes.h"
+#include "Cosmetics/LyraCosmeticWeaponAttachment.h"
 #include "GameFramework/Character.h"
 #include "GameplayTagAssetInterface.h"
 #include "Net/UnrealNetwork.h"
@@ -349,6 +350,13 @@ void ULyraPawnComponent_CharacterParts::BroadcastChanged()
 			MeshComponent->SetPhysicsAsset(PhysicsAsset, /*bForceReInit=*/ bReinitPose);
 		}
 	}
+
+	bool bFitSirisWeapon = false;
+	for (AActor* PartActor : GetCharacterPartActors())
+	{
+		bFitSirisWeapon |= PartActor && PartActor->ActorHasTag(LyraCosmeticWeaponAttachment::SirisFitTag);
+	}
+	LyraCosmeticWeaponAttachment::UpdateDriver(Cast<ACharacter>(GetOwner()), bFitSirisWeapon);
 
 	// Let observers know, e.g., if they need to apply team coloring or similar
 	OnCharacterPartsChanged.Broadcast(this);

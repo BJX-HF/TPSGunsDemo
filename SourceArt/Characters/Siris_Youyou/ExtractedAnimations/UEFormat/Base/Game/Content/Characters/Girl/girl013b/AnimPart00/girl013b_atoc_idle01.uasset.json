@@ -1,0 +1,3000 @@
+[
+  {
+    "Type": "AnimSequence",
+    "Name": "girl013b_atoc_idle01",
+    "Flags": "RF_Public | RF_Standalone | RF_WasLoaded | RF_LoadCompleted",
+    "Class": "UScriptClass'AnimSequence'",
+    "Package": "Game/Content/Characters/Girl/girl013b/AnimPart00/girl013b_atoc_idle01",
+    "Properties": {
+      "NumFrames": 61,
+      "TrackToSkeletonMapTable": [
+        {
+          "BoneTreeIndex": 0
+        },
+        {
+          "BoneTreeIndex": 1
+        },
+        {
+          "BoneTreeIndex": 2
+        },
+        {
+          "BoneTreeIndex": 3
+        },
+        {
+          "BoneTreeIndex": 4
+        },
+        {
+          "BoneTreeIndex": 5
+        },
+        {
+          "BoneTreeIndex": 6
+        },
+        {
+          "BoneTreeIndex": 7
+        },
+        {
+          "BoneTreeIndex": 8
+        },
+        {
+          "BoneTreeIndex": 9
+        },
+        {
+          "BoneTreeIndex": 10
+        },
+        {
+          "BoneTreeIndex": 11
+        },
+        {
+          "BoneTreeIndex": 12
+        },
+        {
+          "BoneTreeIndex": 13
+        },
+        {
+          "BoneTreeIndex": 14
+        },
+        {
+          "BoneTreeIndex": 15
+        },
+        {
+          "BoneTreeIndex": 16
+        },
+        {
+          "BoneTreeIndex": 17
+        },
+        {
+          "BoneTreeIndex": 18
+        },
+        {
+          "BoneTreeIndex": 19
+        },
+        {
+          "BoneTreeIndex": 20
+        },
+        {
+          "BoneTreeIndex": 21
+        },
+        {
+          "BoneTreeIndex": 22
+        },
+        {
+          "BoneTreeIndex": 23
+        },
+        {
+          "BoneTreeIndex": 24
+        },
+        {
+          "BoneTreeIndex": 25
+        },
+        {
+          "BoneTreeIndex": 26
+        },
+        {
+          "BoneTreeIndex": 27
+        },
+        {
+          "BoneTreeIndex": 28
+        },
+        {
+          "BoneTreeIndex": 29
+        },
+        {
+          "BoneTreeIndex": 30
+        },
+        {
+          "BoneTreeIndex": 31
+        },
+        {
+          "BoneTreeIndex": 32
+        },
+        {
+          "BoneTreeIndex": 33
+        },
+        {
+          "BoneTreeIndex": 34
+        },
+        {
+          "BoneTreeIndex": 35
+        },
+        {
+          "BoneTreeIndex": 36
+        },
+        {
+          "BoneTreeIndex": 37
+        },
+        {
+          "BoneTreeIndex": 38
+        },
+        {
+          "BoneTreeIndex": 39
+        },
+        {
+          "BoneTreeIndex": 40
+        },
+        {
+          "BoneTreeIndex": 41
+        },
+        {
+          "BoneTreeIndex": 42
+        },
+        {
+          "BoneTreeIndex": 43
+        }
+      ],
+      "BoneCompressionSettings": {
+        "ObjectName": "AnimBoneCompressionSettings'DefaultAnimBoneCompressionSettings'",
+        "ObjectPath": "Engine/Content/Animation/DefaultAnimBoneCompressionSettings.0"
+      },
+      "CurveCompressionSettings": {
+        "ObjectName": "AnimCurveCompressionSettings'DefaultAnimCurveCompressionSettings'",
+        "ObjectPath": "Engine/Content/Animation/DefaultAnimCurveCompressionSettings.1"
+      },
+      "SequenceLength": 2.0,
+      "Skeleton": {
+        "ObjectName": "Skeleton'girl013b_face01_skm_Skeleton'",
+        "ObjectPath": "Game/Content/Characters/Girl/girl013b/girl013b_face01_skm_Skeleton.0"
+      }
+    },
+    "SkeletonGuid": "1E789146-4341FBDA-38B853A2-6BE4BB27",
+    "CompressedTrackToSkeletonMapTable": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "CompressedCurveNames": [
+      {
+        "DisplayName": "L_HightLight01"
+      },
+      {
+        "DisplayName": "L_HightLight02"
+      },
+      {
+        "DisplayName": "R_HightLight"
+      },
+      {
+        "DisplayName": "R_HightLight01"
+      },
+      {
+        "DisplayName": "R_HightLight03"
+      },
+      {
+        "DisplayName": "R_HightLight04"
+      },
+      {
+        "DisplayName": "L_HightLight03"
+      },
+      {
+        "DisplayName": "L_HightLight04"
+      },
+      {
+        "DisplayName": "eyecloseL"
+      },
+      {
+        "DisplayName": "O"
+      },
+      {
+        "DisplayName": "eye_L_U"
+      },
+      {
+        "DisplayName": "eye_R_U"
+      },
+      {
+        "DisplayName": "eye_L_D"
+      },
+      {
+        "DisplayName": "eye_R_D"
+      },
+      {
+        "DisplayName": "eye_d_L"
+      },
+      {
+        "DisplayName": "eyemileL"
+      },
+      {
+        "DisplayName": "eyemileR"
+      },
+      {
+        "DisplayName": "eyecloseR"
+      },
+      {
+        "DisplayName": "Z_z"
+      },
+      {
+        "DisplayName": "girl014Shape"
+      },
+      {
+        "DisplayName": "eye_d_RShape"
+      }
+    ],
+    "CompressedCurveData": {
+      "FloatCurves": [
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 2.331468E-15,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "L_HightLight01",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "L_HightLight02",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "R_HightLight",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "R_HightLight01",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 4.934325E-16,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "R_HightLight03",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "R_HightLight04",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "L_HightLight03",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "L_HightLight04",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.13333334,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.16666667,
+                "Value": 0.0,
+                "ArriveTangent": 0.2309316,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.2309316,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.2,
+                "Value": 0.015395439,
+                "ArriveTangent": 1.1428387,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 1.1428387,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.23333333,
+                "Value": 0.07618924,
+                "ArriveTangent": 2.691266,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 2.691266,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.26666668,
+                "Value": 0.19481319,
+                "ArriveTangent": 4.3789635,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 4.3789635,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.3,
+                "Value": 0.3681202,
+                "ArriveTangent": 5.711611,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 5.711611,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.33333334,
+                "Value": 0.5755872,
+                "ArriveTangent": 6.194901,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 6.194901,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.36666667,
+                "Value": 0.78111356,
+                "ArriveTangent": 5.442384,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 5.442384,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.4,
+                "Value": 0.9384128,
+                "ArriveTangent": 3.2832968,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 3.2832968,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.43333334,
+                "Value": 1.0,
+                "ArriveTangent": 0.9238083,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.9238083,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.46666667,
+                "Value": 1.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.5,
+                "Value": 1.0,
+                "ArriveTangent": -0.5492536,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.5492536,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.53333336,
+                "Value": 0.9633831,
+                "ArriveTangent": -1.9879023,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -1.9879023,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.56666666,
+                "Value": 0.8674732,
+                "ArriveTangent": -3.4202852,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -3.4202852,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.6,
+                "Value": 0.7353641,
+                "ArriveTangent": -4.1664963,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -4.1664963,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.6333333,
+                "Value": 0.5897068,
+                "ArriveTangent": -4.286886,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -4.286886,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.6666667,
+                "Value": 0.44957167,
+                "ArriveTangent": -3.916971,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -3.916971,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.7,
+                "Value": 0.3285754,
+                "ArriveTangent": -3.2295313,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -3.2295313,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.73333335,
+                "Value": 0.23426959,
+                "ArriveTangent": -2.3966985,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -2.3966985,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.76666665,
+                "Value": 0.16879551,
+                "ArriveTangent": -1.725126,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -1.725126,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.8,
+                "Value": 0.1192612,
+                "ArriveTangent": -1.3864764,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -1.3864764,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.8333333,
+                "Value": 0.07636376,
+                "ArriveTangent": -1.1423864,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -1.1423864,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.8666667,
+                "Value": 0.04310211,
+                "ArriveTangent": -0.8390489,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.8390489,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.9,
+                "Value": 0.02042717,
+                "ArriveTangent": -0.53546435,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.53546435,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.93333334,
+                "Value": 0.0074044904,
+                "ArriveTangent": -0.2814901,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.2814901,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.96666664,
+                "Value": 0.001661165,
+                "ArriveTangent": -0.109312035,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.109312035,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.0,
+                "Value": 0.00011702169,
+                "ArriveTangent": -0.024917478,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.024917478,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.0333333,
+                "Value": 0.0,
+                "ArriveTangent": -0.00113677,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.00113677,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.0666667,
+                "Value": 4.123696E-05,
+                "ArriveTangent": 0.00876677,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.00876677,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.1,
+                "Value": 0.00058445183,
+                "ArriveTangent": 0.038388938,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.038388938,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.1333333,
+                "Value": 0.0026004969,
+                "ArriveTangent": 0.098626345,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.098626345,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.1666666,
+                "Value": 0.0071595353,
+                "ArriveTangent": 0.18706442,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.18706442,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.2,
+                "Value": 0.015071469,
+                "ArriveTangent": 0.2920431,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.2920431,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.2333333,
+                "Value": 0.02662909,
+                "ArriveTangent": 0.39573818,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.39573818,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.2666667,
+                "Value": 0.04145399,
+                "ArriveTangent": 0.4772418,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.4772418,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.3,
+                "Value": 0.05844518,
+                "ArriveTangent": 0.5156468,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.5156468,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.3333334,
+                "Value": 0.075830474,
+                "ArriveTangent": 0.4931308,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.4931308,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.3666667,
+                "Value": 0.0913206,
+                "ArriveTangent": 0.39803326,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.39803326,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.4,
+                "Value": 0.102366,
+                "ArriveTangent": 0.22793579,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.22793579,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.4333333,
+                "Value": 0.1065163,
+                "ArriveTangent": -0.112631895,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.112631895,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.4666667,
+                "Value": 0.0948572,
+                "ArriveTangent": -0.5791421,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.5791421,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.5,
+                "Value": 0.0679068,
+                "ArriveTangent": -0.84792584,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.84792584,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.5333333,
+                "Value": 0.038328867,
+                "ArriveTangent": -0.7836191,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.7836191,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.5666667,
+                "Value": 0.015665479,
+                "ArriveTangent": -0.52030057,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.52030057,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.6,
+                "Value": 0.0036421348,
+                "ArriveTangent": -0.2324667,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.2324667,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.6333333,
+                "Value": 0.0001677148,
+                "ArriveTangent": -0.054632075,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.054632075,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.6666666,
+                "Value": 0.0,
+                "ArriveTangent": -0.0025157197,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.0025157197,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.7,
+                "Value": 0.0,
+                "ArriveTangent": 0.00087381253,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.00087381253,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.7333333,
+                "Value": 5.8254216E-05,
+                "ArriveTangent": 0.0022340452,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0022340452,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.7666667,
+                "Value": 0.0001489362,
+                "ArriveTangent": 0.0011195828,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0011195828,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.8,
+                "Value": 0.000132893,
+                "ArriveTangent": -0.00079799537,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.00079799537,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.8333334,
+                "Value": 9.573647E-05,
+                "ArriveTangent": -0.0011718516,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.0011718516,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.8666667,
+                "Value": 5.4769487E-05,
+                "ArriveTangent": -0.0010899726,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.0010899726,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.9,
+                "Value": 2.30717E-05,
+                "ArriveTangent": -0.00073373766,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.00073373766,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.9333333,
+                "Value": 5.8536916E-06,
+                "ArriveTangent": -0.00033922016,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.00033922016,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.9666667,
+                "Value": 4.5700318E-07,
+                "ArriveTangent": -8.78053E-05,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -8.78053E-05,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 2.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "eyecloseL",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.73333335,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.76666665,
+                "Value": 0.0,
+                "ArriveTangent": 0.04824114,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.04824114,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.8,
+                "Value": 0.0032160757,
+                "ArriveTangent": 0.23099037,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.23099037,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.8666667,
+                "Value": 0.02309904,
+                "ArriveTangent": 0.32652777,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.32652777,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.9,
+                "Value": 0.03586884,
+                "ArriveTangent": 0.37240607,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.37240607,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.93333334,
+                "Value": 0.04792611,
+                "ArriveTangent": 0.32180208,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.32180208,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.96666664,
+                "Value": 0.05732231,
+                "ArriveTangent": 0.2533849,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.2533849,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.0,
+                "Value": 0.064818434,
+                "ArriveTangent": 0.21397819,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.21397819,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.0666667,
+                "Value": 0.078720145,
+                "ArriveTangent": 0.17144491,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.17144491,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.1333333,
+                "Value": 0.087677754,
+                "ArriveTangent": 0.1027363,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.1027363,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.1666666,
+                "Value": 0.088993765,
+                "ArriveTangent": -0.007508056,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.007508056,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.2,
+                "Value": 0.08717722,
+                "ArriveTangent": -0.14495765,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.14495765,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.2666667,
+                "Value": 0.074498,
+                "ArriveTangent": -0.22306404,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.22306404,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.3,
+                "Value": 0.064870834,
+                "ArriveTangent": -0.30933523,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.30933523,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.3333334,
+                "Value": 0.053875633,
+                "ArriveTangent": -0.3461878,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.3461878,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.4,
+                "Value": 0.030252049,
+                "ArriveTangent": -0.3501649,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.3501649,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.4333333,
+                "Value": 0.01885918,
+                "ArriveTangent": -0.3252417,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.3252417,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.4666667,
+                "Value": 0.00856925,
+                "ArriveTangent": -0.28288746,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.28288746,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.5,
+                "Value": 0.0,
+                "ArriveTangent": -0.12853888,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.12853888,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.5333333,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 2.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "O",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "eye_L_U",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "eye_R_U",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "eye_L_D",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "eye_R_D",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.033333335,
+                "Value": 0.03039736,
+                "ArriveTangent": 1.3027439,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 1.3027439,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.06666667,
+                "Value": 0.0868496,
+                "ArriveTangent": 1.3027447,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 1.3027447,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.1,
+                "Value": 0.117247,
+                "ArriveTangent": -0.013283304,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.013283304,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.13333334,
+                "Value": 0.08596405,
+                "ArriveTangent": -1.7429057,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -1.7429057,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.16666667,
+                "Value": 0.001053278,
+                "ArriveTangent": -1.2894608,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -1.2894608,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.2,
+                "Value": 0.0,
+                "ArriveTangent": -0.01579917,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.01579917,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.23333333,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.6,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.6333333,
+                "Value": 0.0,
+                "ArriveTangent": 0.08143467,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.08143467,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.6666666,
+                "Value": 0.0054289727,
+                "ArriveTangent": 0.012862131,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.012862131,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.7,
+                "Value": 0.0008574764,
+                "ArriveTangent": -0.081434526,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.081434526,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.7333333,
+                "Value": 0.0,
+                "ArriveTangent": -0.012862158,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.012862158,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.7666667,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 2.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "eye_d_L",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "eyemileL",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "eyemileR",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.13333334,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.16666667,
+                "Value": 0.0,
+                "ArriveTangent": 0.2309316,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.2309316,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.2,
+                "Value": 0.015395439,
+                "ArriveTangent": 1.1428387,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 1.1428387,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.23333333,
+                "Value": 0.07618924,
+                "ArriveTangent": 2.691266,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 2.691266,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.26666668,
+                "Value": 0.19481319,
+                "ArriveTangent": 4.3789635,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 4.3789635,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.3,
+                "Value": 0.3681202,
+                "ArriveTangent": 5.711611,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 5.711611,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.33333334,
+                "Value": 0.5755872,
+                "ArriveTangent": 6.194901,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 6.194901,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.36666667,
+                "Value": 0.78111356,
+                "ArriveTangent": 5.442384,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 5.442384,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.4,
+                "Value": 0.9384128,
+                "ArriveTangent": 3.2832968,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 3.2832968,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.43333334,
+                "Value": 1.0,
+                "ArriveTangent": 0.9238083,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.9238083,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.46666667,
+                "Value": 1.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.5,
+                "Value": 1.0,
+                "ArriveTangent": -0.5492536,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.5492536,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.53333336,
+                "Value": 0.9633831,
+                "ArriveTangent": -1.9879023,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -1.9879023,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.56666666,
+                "Value": 0.8674732,
+                "ArriveTangent": -3.4202852,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -3.4202852,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.6,
+                "Value": 0.7353641,
+                "ArriveTangent": -4.1664963,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -4.1664963,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.6333333,
+                "Value": 0.5897068,
+                "ArriveTangent": -4.286886,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -4.286886,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.6666667,
+                "Value": 0.44957167,
+                "ArriveTangent": -3.916971,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -3.916971,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.7,
+                "Value": 0.3285754,
+                "ArriveTangent": -3.2295313,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -3.2295313,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.73333335,
+                "Value": 0.23426959,
+                "ArriveTangent": -2.3966985,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -2.3966985,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.76666665,
+                "Value": 0.16879551,
+                "ArriveTangent": -1.725126,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -1.725126,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.8,
+                "Value": 0.1192612,
+                "ArriveTangent": -1.3864764,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -1.3864764,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.8333333,
+                "Value": 0.07636376,
+                "ArriveTangent": -1.1423864,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -1.1423864,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.8666667,
+                "Value": 0.04310211,
+                "ArriveTangent": -0.8390489,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.8390489,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.9,
+                "Value": 0.02042717,
+                "ArriveTangent": -0.53546435,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.53546435,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.93333334,
+                "Value": 0.0074044904,
+                "ArriveTangent": -0.2814901,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.2814901,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.96666664,
+                "Value": 0.001661165,
+                "ArriveTangent": -0.109312035,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.109312035,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.0,
+                "Value": 0.00011702169,
+                "ArriveTangent": -0.024917478,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.024917478,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.0333333,
+                "Value": 0.0,
+                "ArriveTangent": -0.0010881,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.0010881,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.0666667,
+                "Value": 4.448163E-05,
+                "ArriveTangent": 0.009456571,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.009456571,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.1,
+                "Value": 0.0006304386,
+                "ArriveTangent": 0.041409507,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.041409507,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.1333333,
+                "Value": 0.0028051129,
+                "ArriveTangent": 0.10638661,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.10638661,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.1666666,
+                "Value": 0.007722873,
+                "ArriveTangent": 0.20178322,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.20178322,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.2,
+                "Value": 0.01625734,
+                "ArriveTangent": 0.31502202,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.31502202,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.2333333,
+                "Value": 0.02872436,
+                "ArriveTangent": 0.42687634,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.42687634,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.2666667,
+                "Value": 0.044715736,
+                "ArriveTangent": 0.51479304,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.51479304,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.3,
+                "Value": 0.06304386,
+                "ArriveTangent": 0.55622,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.55622,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.3333334,
+                "Value": 0.0817971,
+                "ArriveTangent": 0.531932,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.531932,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.3666667,
+                "Value": 0.098506026,
+                "ArriveTangent": 0.42935145,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.42935145,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.4,
+                "Value": 0.1104205,
+                "ArriveTangent": 0.24587084,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.24587084,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.4333333,
+                "Value": 0.1148974,
+                "ArriveTangent": -0.12138293,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.12138293,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.4666667,
+                "Value": 0.1023283,
+                "ArriveTangent": -0.62437373,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.62437373,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.5,
+                "Value": 0.07327245,
+                "ArriveTangent": -0.9142514,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.9142514,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.5333333,
+                "Value": 0.041378267,
+                "ArriveTangent": -0.84511864,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.84511864,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.5666667,
+                "Value": 0.01693116,
+                "ArriveTangent": -0.5614266,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.5614266,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.6,
+                "Value": 0.0039498,
+                "ArriveTangent": -0.2511735,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.2511735,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.6333333,
+                "Value": 0.0001862749,
+                "ArriveTangent": -0.059247058,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.059247058,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.6666666,
+                "Value": 0.0,
+                "ArriveTangent": -0.0027941212,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.0027941212,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.7,
+                "Value": 0.0,
+                "ArriveTangent": 0.00087381253,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.00087381253,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.7333333,
+                "Value": 5.8254216E-05,
+                "ArriveTangent": 0.0022340452,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0022340452,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.7666667,
+                "Value": 0.0001489362,
+                "ArriveTangent": 0.0011195828,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0011195828,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.8,
+                "Value": 0.000132893,
+                "ArriveTangent": -0.00079799537,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.00079799537,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.8333334,
+                "Value": 9.573647E-05,
+                "ArriveTangent": -0.0011718516,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.0011718516,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.8666667,
+                "Value": 5.4769487E-05,
+                "ArriveTangent": -0.0010899726,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.0010899726,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.9,
+                "Value": 2.30717E-05,
+                "ArriveTangent": -0.00073373766,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.00073373766,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.9333333,
+                "Value": 5.8536916E-06,
+                "ArriveTangent": -0.00033922016,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.00033922016,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.9666667,
+                "Value": 4.5700318E-07,
+                "ArriveTangent": -8.78053E-05,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -8.78053E-05,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 2.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "eyecloseR",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.73333335,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.76666665,
+                "Value": 0.0,
+                "ArriveTangent": 0.122273155,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.122273155,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.8,
+                "Value": 0.008151543,
+                "ArriveTangent": 0.42795599,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.42795599,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.8333333,
+                "Value": 0.028530398,
+                "ArriveTangent": 0.7030707,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.7030707,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.8666667,
+                "Value": 0.05502292,
+                "ArriveTangent": 0.79477555,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.79477555,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.9,
+                "Value": 0.08151543,
+                "ArriveTangent": 0.7030707,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.7030707,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.93333334,
+                "Value": 0.1018943,
+                "ArriveTangent": 0.42795542,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.42795542,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.96666664,
+                "Value": 0.11004579,
+                "ArriveTangent": 0.12190194,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.12190194,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.0,
+                "Value": 0.11002109,
+                "ArriveTangent": -0.0066839103,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.0066839103,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.0666667,
+                "Value": 0.1093774,
+                "ArriveTangent": -0.015596967,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.015596967,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.1,
+                "Value": 0.108461395,
+                "ArriveTangent": -0.036391463,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.036391463,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.1333333,
+                "Value": 0.106951304,
+                "ArriveTangent": -0.056445017,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.056445017,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.1666666,
+                "Value": 0.1046984,
+                "ArriveTangent": -0.11025189,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.11025189,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.2,
+                "Value": 0.09960117,
+                "ArriveTangent": -0.26545182,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.26545182,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.2666667,
+                "Value": 0.07815321,
+                "ArriveTangent": -0.37945572,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.37945572,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.3333334,
+                "Value": 0.04900708,
+                "ArriveTangent": -0.42917097,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.42917097,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.4,
+                "Value": 0.020930419,
+                "ArriveTangent": -0.34737122,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.34737122,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.4666667,
+                "Value": 0.002690923,
+                "ArriveTangent": -0.20930414,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.20930414,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.5,
+                "Value": 0.0,
+                "ArriveTangent": -0.04036388,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.04036388,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.5333333,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 2.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "Z_z",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.73333335,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.76666665,
+                "Value": 0.0,
+                "ArriveTangent": 0.09245304,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.09245304,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.8,
+                "Value": 0.0061635356,
+                "ArriveTangent": 0.32358572,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.32358572,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.8333333,
+                "Value": 0.02157238,
+                "ArriveTangent": 0.531605,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.531605,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.8666667,
+                "Value": 0.04160387,
+                "ArriveTangent": 0.6009448,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.6009448,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.9,
+                "Value": 0.061635368,
+                "ArriveTangent": 0.5316051,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.5316051,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.93333334,
+                "Value": 0.07704421,
+                "ArriveTangent": 0.32358563,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.32358563,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.96666664,
+                "Value": 0.08320774,
+                "ArriveTangent": 0.09217222,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.09217222,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.0,
+                "Value": 0.083189026,
+                "ArriveTangent": -0.005054097,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.005054097,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.0666667,
+                "Value": 0.08270233,
+                "ArriveTangent": -0.0174086,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.0174086,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.1333333,
+                "Value": 0.08086788,
+                "ArriveTangent": -0.035378743,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.035378743,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.1666666,
+                "Value": 0.07916446,
+                "ArriveTangent": -0.08336321,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.08336321,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.2,
+                "Value": 0.07531033,
+                "ArriveTangent": -0.20071326,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.20071326,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.2666667,
+                "Value": 0.05909313,
+                "ArriveTangent": -0.26922944,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.26922944,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.3,
+                "Value": 0.04838741,
+                "ArriveTangent": -0.33056897,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.33056897,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.3333334,
+                "Value": 0.03705518,
+                "ArriveTangent": -0.3256151,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.3256151,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.4,
+                "Value": 0.01582589,
+                "ArriveTangent": -0.26265395,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.26265395,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.4666667,
+                "Value": 0.002034657,
+                "ArriveTangent": -0.15825886,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.15825886,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.5,
+                "Value": 0.0,
+                "ArriveTangent": -0.030519884,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.030519884,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.5333333,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 2.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "girl014Shape",
+          "CurveTypeFlags": 4
+        },
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.033333335,
+                "Value": 0.03039736,
+                "ArriveTangent": 1.3027439,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 1.3027439,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.06666667,
+                "Value": 0.0868496,
+                "ArriveTangent": 1.3027447,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 1.3027447,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.1,
+                "Value": 0.117247,
+                "ArriveTangent": -0.013283304,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.013283304,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.13333334,
+                "Value": 0.08596405,
+                "ArriveTangent": -1.7429057,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -1.7429057,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.16666667,
+                "Value": 0.001053278,
+                "ArriveTangent": -1.2894608,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -1.2894608,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.2,
+                "Value": 0.0,
+                "ArriveTangent": -0.01579917,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.01579917,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.23333333,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.6,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.6333333,
+                "Value": 0.0,
+                "ArriveTangent": 0.08143467,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.08143467,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.6666666,
+                "Value": 0.0054289727,
+                "ArriveTangent": 0.012862131,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.012862131,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.7,
+                "Value": 0.0008574764,
+                "ArriveTangent": -0.081434526,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.081434526,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.7333333,
+                "Value": 0.0,
+                "ArriveTangent": -0.012862158,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": -0.012862158,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.7666667,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 2.0,
+                "Value": 0.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235E+38,
+            "PreInfinityExtrap": "RCCE_Constant",
+            "PostInfinityExtrap": "RCCE_Constant"
+          },
+          "CurveName": "eye_d_RShape",
+          "CurveTypeFlags": 4
+        }
+      ]
+    },
+    "CompressedDataStructure": {
+      "CompressedNumberOfFrames": 61,
+      "KeyEncodingFormat": "AKF_PerTrackCompression",
+      "TranslationCompressionFormat": "ACF_Identity",
+      "RotationCompressionFormat": "ACF_Identity",
+      "ScaleCompressionFormat": "ACF_Identity"
+    },
+    "CompressedRawDataSize": 75248
+  }
+]

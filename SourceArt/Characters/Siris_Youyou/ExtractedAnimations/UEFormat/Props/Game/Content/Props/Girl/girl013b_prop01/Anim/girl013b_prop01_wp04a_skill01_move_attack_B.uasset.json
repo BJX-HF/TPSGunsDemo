@@ -1,0 +1,311 @@
+[
+  {
+    "Type": "AnimNotify_PlayEffect_Niagara",
+    "Name": "AnimNotify_PlayEffect_Niagara_0",
+    "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Class": "UScriptClass'AnimNotify_PlayEffect_Niagara'",
+    "Outer": {
+      "ObjectName": "AnimSequence'girl013b_prop01_wp04a_skill01_move_attack_B'",
+      "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_move_attack_B.4"
+    },
+    "Properties": {
+      "ExistModifiers": [
+        1213124
+      ],
+      "Template": {
+        "ObjectName": "NiagaraSystem'e_girl013b_skill01_attack05_p'",
+        "ObjectPath": "/Game/Effects/Girl/girl013b/e_girl013b_skill01_attack05_p"
+      },
+      "LocationOffset": {
+        "X": -1.6E-05,
+        "Y": 51.282112,
+        "Z": 0.000229
+      },
+      "SocketName": "FootIKPoint02"
+    }
+  },
+  {
+    "Type": "AnimNotify_PlayEffect_Niagara",
+    "Name": "AnimNotify_PlayEffect_Niagara_1",
+    "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Class": "UScriptClass'AnimNotify_PlayEffect_Niagara'",
+    "Outer": {
+      "ObjectName": "AnimSequence'girl013b_prop01_wp04a_skill01_move_attack_B'",
+      "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_move_attack_B.4"
+    },
+    "Properties": {
+      "ExistModifiers": [
+        1213304
+      ],
+      "Template": {
+        "ObjectName": "NiagaraSystem'e_girl013b_skill01_special_attack05_p'",
+        "ObjectPath": "/Game/Effects/Girl/girl013b/e_girl013b_skill01_special_attack05_p"
+      },
+      "LocationOffset": {
+        "X": -1.6E-05,
+        "Y": 51.282112,
+        "Z": 0.000229
+      },
+      "SocketName": "FootIKPoint02"
+    }
+  },
+  {
+    "Type": "AnimNotify_PlayEffect_Niagara",
+    "Name": "AnimNotify_PlayEffect_Niagara_2",
+    "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Class": "UScriptClass'AnimNotify_PlayEffect_Niagara'",
+    "Outer": {
+      "ObjectName": "AnimSequence'girl013b_prop01_wp04a_skill01_move_attack_B'",
+      "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_move_attack_B.4"
+    },
+    "Properties": {
+      "ExistModifiers": [
+        1213124
+      ],
+      "Template": {
+        "ObjectName": "NiagaraSystem'e_girl013b_skill01_attack04_p'",
+        "ObjectPath": "/Game/Effects/Girl/girl013b/e_girl013b_skill01_attack04_p"
+      },
+      "SocketName": "root_01"
+    }
+  },
+  {
+    "Type": "AnimNotify_PlayEffect_Niagara",
+    "Name": "AnimNotify_PlayEffect_Niagara_3",
+    "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Class": "UScriptClass'AnimNotify_PlayEffect_Niagara'",
+    "Outer": {
+      "ObjectName": "AnimSequence'girl013b_prop01_wp04a_skill01_move_attack_B'",
+      "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_move_attack_B.4"
+    },
+    "Properties": {
+      "ExistModifiers": [
+        1213304
+      ],
+      "Template": {
+        "ObjectName": "NiagaraSystem'e_girl013b_skill01_special_attack04_p'",
+        "ObjectPath": "/Game/Effects/Girl/girl013b/e_girl013b_skill01_special_attack04_p"
+      },
+      "SocketName": "root_01"
+    }
+  },
+  {
+    "Type": "AnimSequence",
+    "Name": "girl013b_prop01_wp04a_skill01_move_attack_B",
+    "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Class": "UScriptClass'AnimSequence'",
+    "Package": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_move_attack_B",
+    "Properties": {
+      "NumFrames": 51,
+      "TrackToSkeletonMapTable": [
+        {
+          "BoneTreeIndex": 0
+        },
+        {
+          "BoneTreeIndex": 1
+        },
+        {
+          "BoneTreeIndex": 2
+        },
+        {
+          "BoneTreeIndex": 3
+        },
+        {
+          "BoneTreeIndex": 4
+        }
+      ],
+      "BoneCompressionSettings": {
+        "ObjectName": "AnimBoneCompressionSettings'DefaultAnimBoneCompressionSettings'",
+        "ObjectPath": "Engine/Content/Animation/DefaultAnimBoneCompressionSettings.0"
+      },
+      "CurveCompressionSettings": {
+        "ObjectName": "AnimCurveCompressionSettings'DefaultAnimCurveCompressionSettings'",
+        "ObjectPath": "Engine/Content/Animation/DefaultAnimCurveCompressionSettings.1"
+      },
+      "bForceRootLock": true,
+      "Notifies": [
+        {
+          "TriggerTimeOffset": 0.0,
+          "EndTriggerTimeOffset": 0.0,
+          "TriggerWeightThreshold": 1E-05,
+          "NotifyName": "PlayEffect_Niagara",
+          "Notify": {
+            "ObjectName": "AnimNotify_PlayEffect_Niagara'girl013b_prop01_wp04a_skill01_move_attack_B:AnimNotify_PlayEffect_Niagara_0'",
+            "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_move_attack_B.0"
+          },
+          "NotifyStateClass": null,
+          "Duration": 0.0,
+          "EndLink": {
+            "LinkedMontage": null,
+            "SlotIndex": 0,
+            "SegmentIndex": -1,
+            "LinkMethod": "EAnimLinkMethod::Absolute",
+            "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+            "SegmentBeginTime": 0.0,
+            "SegmentLength": 0.0,
+            "LinkValue": 0.21947229,
+            "LinkedSequence": null
+          },
+          "bConvertedFromBranchingPoint": false,
+          "MontageTickType": "EMontageNotifyTickType::Queued",
+          "NotifyTriggerChance": 1.0,
+          "NotifyFilterType": "ENotifyFilterType::NoFiltering",
+          "NotifyFilterLOD": 0,
+          "bTriggerOnDedicatedServer": true,
+          "bTriggerOnFollower": false,
+          "TrackIndex": 1,
+          "LinkedMontage": null,
+          "SlotIndex": 0,
+          "SegmentIndex": -1,
+          "LinkMethod": "EAnimLinkMethod::Absolute",
+          "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+          "SegmentBeginTime": 0.0,
+          "SegmentLength": 0.0,
+          "LinkValue": 0.21947229,
+          "LinkedSequence": null
+        },
+        {
+          "TriggerTimeOffset": 0.0,
+          "EndTriggerTimeOffset": 0.0,
+          "TriggerWeightThreshold": 1E-05,
+          "NotifyName": "PlayEffect_Niagara",
+          "Notify": {
+            "ObjectName": "AnimNotify_PlayEffect_Niagara'girl013b_prop01_wp04a_skill01_move_attack_B:AnimNotify_PlayEffect_Niagara_1'",
+            "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_move_attack_B.1"
+          },
+          "NotifyStateClass": null,
+          "Duration": 0.0,
+          "EndLink": {
+            "LinkedMontage": null,
+            "SlotIndex": 0,
+            "SegmentIndex": -1,
+            "LinkMethod": "EAnimLinkMethod::Absolute",
+            "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+            "SegmentBeginTime": 0.0,
+            "SegmentLength": 0.0,
+            "LinkValue": 0.21947728,
+            "LinkedSequence": null
+          },
+          "bConvertedFromBranchingPoint": false,
+          "MontageTickType": "EMontageNotifyTickType::Queued",
+          "NotifyTriggerChance": 1.0,
+          "NotifyFilterType": "ENotifyFilterType::NoFiltering",
+          "NotifyFilterLOD": 0,
+          "bTriggerOnDedicatedServer": true,
+          "bTriggerOnFollower": false,
+          "TrackIndex": 3,
+          "LinkedMontage": null,
+          "SlotIndex": 0,
+          "SegmentIndex": -1,
+          "LinkMethod": "EAnimLinkMethod::Absolute",
+          "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+          "SegmentBeginTime": 0.0,
+          "SegmentLength": 0.0,
+          "LinkValue": 0.21947728,
+          "LinkedSequence": null
+        },
+        {
+          "TriggerTimeOffset": 0.0,
+          "EndTriggerTimeOffset": 0.0,
+          "TriggerWeightThreshold": 1E-05,
+          "NotifyName": "PlayEffect_Niagara",
+          "Notify": {
+            "ObjectName": "AnimNotify_PlayEffect_Niagara'girl013b_prop01_wp04a_skill01_move_attack_B:AnimNotify_PlayEffect_Niagara_2'",
+            "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_move_attack_B.2"
+          },
+          "NotifyStateClass": null,
+          "Duration": 0.0,
+          "EndLink": {
+            "LinkedMontage": null,
+            "SlotIndex": 0,
+            "SegmentIndex": -1,
+            "LinkMethod": "EAnimLinkMethod::Absolute",
+            "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+            "SegmentBeginTime": 0.0,
+            "SegmentLength": 0.0,
+            "LinkValue": 0.24872005,
+            "LinkedSequence": null
+          },
+          "bConvertedFromBranchingPoint": false,
+          "MontageTickType": "EMontageNotifyTickType::Queued",
+          "NotifyTriggerChance": 1.0,
+          "NotifyFilterType": "ENotifyFilterType::NoFiltering",
+          "NotifyFilterLOD": 0,
+          "bTriggerOnDedicatedServer": true,
+          "bTriggerOnFollower": false,
+          "TrackIndex": 0,
+          "LinkedMontage": null,
+          "SlotIndex": 0,
+          "SegmentIndex": -1,
+          "LinkMethod": "EAnimLinkMethod::Absolute",
+          "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+          "SegmentBeginTime": 0.0,
+          "SegmentLength": 0.0,
+          "LinkValue": 0.24872005,
+          "LinkedSequence": null
+        },
+        {
+          "TriggerTimeOffset": 0.0,
+          "EndTriggerTimeOffset": 0.0,
+          "TriggerWeightThreshold": 1E-05,
+          "NotifyName": "PlayEffect_Niagara",
+          "Notify": {
+            "ObjectName": "AnimNotify_PlayEffect_Niagara'girl013b_prop01_wp04a_skill01_move_attack_B:AnimNotify_PlayEffect_Niagara_3'",
+            "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_move_attack_B.3"
+          },
+          "NotifyStateClass": null,
+          "Duration": 0.0,
+          "EndLink": {
+            "LinkedMontage": null,
+            "SlotIndex": 0,
+            "SegmentIndex": -1,
+            "LinkMethod": "EAnimLinkMethod::Absolute",
+            "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+            "SegmentBeginTime": 0.0,
+            "SegmentLength": 0.0,
+            "LinkValue": 0.24997585,
+            "LinkedSequence": null
+          },
+          "bConvertedFromBranchingPoint": false,
+          "MontageTickType": "EMontageNotifyTickType::Queued",
+          "NotifyTriggerChance": 1.0,
+          "NotifyFilterType": "ENotifyFilterType::NoFiltering",
+          "NotifyFilterLOD": 0,
+          "bTriggerOnDedicatedServer": true,
+          "bTriggerOnFollower": false,
+          "TrackIndex": 2,
+          "LinkedMontage": null,
+          "SlotIndex": 0,
+          "SegmentIndex": -1,
+          "LinkMethod": "EAnimLinkMethod::Absolute",
+          "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+          "SegmentBeginTime": 0.0,
+          "SegmentLength": 0.0,
+          "LinkValue": 0.24997585,
+          "LinkedSequence": null
+        }
+      ],
+      "SequenceLength": 1.6666666,
+      "Skeleton": {
+        "ObjectName": "Skeleton'girl013b_prop01_skm_Skeleton'",
+        "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/girl013b_prop01_skm_Skeleton.2"
+      }
+    },
+    "SkeletonGuid": "FBE2DA17-4D2F1FAA-A3E04B82-C81EF2D0",
+    "CompressedTrackToSkeletonMapTable": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "CompressedDataStructure": {
+      "CompressedNumberOfFrames": 51,
+      "KeyEncodingFormat": "AKF_PerTrackCompression",
+      "TranslationCompressionFormat": "ACF_Identity",
+      "RotationCompressionFormat": "ACF_Identity",
+      "ScaleCompressionFormat": "ACF_Identity"
+    },
+    "CompressedRawDataSize": 1840
+  }
+]

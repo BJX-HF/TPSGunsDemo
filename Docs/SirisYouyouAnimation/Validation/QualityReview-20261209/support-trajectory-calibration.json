@@ -1,0 +1,674 @@
+{
+  "analysis_completed": true,
+  "assets_modified": false,
+  "visual_inspection_performed": false,
+  "scope": "Candidate per-foot planar low-support calibration; requires actual compressed-pose IK and Lyra runtime verification.",
+  "limitations": [
+    "Ankle samples are not sole contact observations.",
+    "Core residual is constrained by construction; independent full-graph and geometric checks are required.",
+    "Only measured low support is corrected; feathered edges deliberately retain partial original motion."
+  ],
+  "input_sha256": {
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\lyra-preparation-input.json": "906a9ca8e110725a3791e29f6ec0b8bb7c5afd61b688b30b3ccde79800a494e5",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\SB_girl013b_wp04a_shoot_run_b.json": "a2e74c42ec93df74b504802e47c6e72a3791b835463b4fa898fcd78cc4de421c",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\SF_Rifle_Jog_Bwd.json": "3de855542a10a85f3f1d3aaa9625d202b827977167e84e967db6e9c7017777f3",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\BasisProbe\\SB_girl013b_wp04a_shoot_run_l.json": "bdc5eb83770d469cd28971ca7eddc3d60fdc0c2ae182948c314440e2a4424881",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\SF_Rifle_Jog_Left.json": "4546b556052e318507338a61ada9ca4a7f61f6f58ec47817fb9093a13a1521bd",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Rifle_Jog_Bwd.json": "4c14aeb5ee112ffd97898e6c8506f328fee385412e0d1911e338304457b927ff",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Rifle_Jog_Left.json": "8cd0167f648bcd7eab63dc44affdb4db4690541b4d4738090b19acf1c74c4b0a"
+  },
+  "clips": [
+    {
+      "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_b_Manny",
+      "suffix": "b",
+      "model": {
+        "version": 1,
+        "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_b_Manny",
+        "length": 0.6666666865348816,
+        "velocity_cm_s": [
+          -0.0,
+          -350.57153645127494,
+          0.0
+        ],
+        "core_height_band_cm": 0.75,
+        "core_vertical_speed_cm_s": 30,
+        "feather_seconds": 0.03333333432674408,
+        "maximum_correction_cm": 12.0,
+        "feet": {
+          "l": {
+            "core_start_seconds": 0.2833333417773247,
+            "core_end_seconds": 0.35000001043081286,
+            "center_seconds": 0.3166666761040688,
+            "anchor_root_relative_cm": [
+              2.4406759664469817,
+              5.003292727158708,
+              8.261551751010934
+            ],
+            "minimum_ankle_height_cm": 8.127851852806252,
+            "support_sample_indices": [
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "before_core_world_velocity_cm_s": [
+              [
+                0.7995341132928918,
+                20.723905552751944,
+                -14.831169208550303
+              ],
+              [
+                1.3685064008903902,
+                50.521327411540824,
+                -10.655332060251283
+              ],
+              [
+                0.7973721354545934,
+                82.35862925605,
+                -4.131262219949436
+              ],
+              [
+                -1.4680847313496153,
+                87.55546406035688,
+                -4.010996826603445
+              ],
+              [
+                -2.470767699270298,
+                95.77102495090202,
+                7.6910541621950355
+              ]
+            ]
+          },
+          "r": {
+            "core_start_seconds": 0.5666666835546494,
+            "core_end_seconds": 0.6833333536982537,
+            "center_seconds": 0.6250000186264515,
+            "anchor_root_relative_cm": [
+              -2.042960261290505,
+              -1.1997977572737932,
+              7.989999832980331
+            ],
+            "minimum_ankle_height_cm": 7.6677532050954085,
+            "support_sample_indices": [
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              0,
+              1
+            ],
+            "before_core_world_velocity_cm_s": [
+              [
+                0.9316798167632337,
+                -93.94120057241503,
+                -20.1851729889477
+              ],
+              [
+                0.7266469357693726,
+                -75.85612616972833,
+                -6.585914676216345
+              ],
+              [
+                -0.9642168916763703,
+                -67.97247982480167,
+                -0.8329052281247745
+              ],
+              [
+                -0.711854670533408,
+                -61.24805266131136,
+                3.8120914434513478
+              ],
+              [
+                0.27292734590201023,
+                -64.8421908897351,
+                2.2103012119920233
+              ],
+              [
+                -0.33805237316766734,
+                -68.64520124190989,
+                -1.4098020143407677
+              ],
+              [
+                -2.1770602430871744,
+                -27.475993446643145,
+                -8.468844979448416
+              ],
+              [
+                -2.683119260757578,
+                18.36539142137815,
+                1.1990624595875057
+              ]
+            ]
+          }
+        }
+      },
+      "sample_evidence": {
+        "l": {
+          "core_derivative_sample_count": 3,
+          "before_planar_residual_cm_s": [
+            50.53985885608886,
+            82.36248912738064,
+            87.56777123806947
+          ],
+          "after_planar_residual_cm_s": [
+            1.1368683772161603e-13,
+            1.1368683772161603e-13,
+            1.1368683772161603e-13
+          ],
+          "before_median_cm_s": 82.36248912738064,
+          "after_median_cm_s": 1.1368683772161603e-13,
+          "maximum_horizontal_correction_cm": 2.918925794926418,
+          "maximum_height_change_cm": 0.0,
+          "swing_samples_unchanged": true
+        },
+        "r": {
+          "core_derivative_sample_count": 6,
+          "before_planar_residual_cm_s": [
+            27.562108177387444,
+            75.85960646646544,
+            67.979318382485,
+            61.25218928230019,
+            64.84276527660573,
+            68.64603362867597
+          ],
+          "after_planar_residual_cm_s": [
+            6.821210263296962e-13,
+            7.389644451905042e-13,
+            4.547473508864641e-13,
+            5.115907697472721e-13,
+            3.979039320256561e-13,
+            7.389644451905042e-13
+          ],
+          "before_median_cm_s": 66.41104182954537,
+          "after_median_cm_s": 5.968558980384842e-13,
+          "maximum_horizontal_correction_cm": 4.038372417585272,
+          "maximum_height_change_cm": 0.0,
+          "swing_samples_unchanged": true
+        }
+      },
+      "independent_sample_checks": {
+        "method": "Periodic linear interpolation of 60Hz ankle samples; one-sided numerical derivatives at +/-1e-6s. Reachability uses sampled Basis pelvis plus same-skeleton local leg translations.",
+        "limitations": [
+          "Linear interpolation is not the UE compressed animation interpolation.",
+          "Source swing/Z seam discontinuities remain outside this planar support correction.",
+          "Reachability margin must be rechecked on actual baked 120Hz poses."
+        ],
+        "feet": {
+          "l": {
+            "before_seam": {
+              "left_velocity_cm_s": [
+                -3.4254106164866016,
+                -345.7643095270413,
+                99.4547327159978
+              ],
+              "right_velocity_cm_s": [
+                15.94018086148452,
+                -175.81754374873526,
+                -142.91014709044703
+              ],
+              "jump_xy_cm_s": 171.04657065196625,
+              "jump_z_cm_s": 242.36487980644483,
+              "position_seam_cm": 0.0
+            },
+            "after_seam": {
+              "left_velocity_cm_s": [
+                -3.4254106164866016,
+                -345.7643095270413,
+                99.4547327159978
+              ],
+              "right_velocity_cm_s": [
+                15.94018086148452,
+                -175.81754374873526,
+                -142.91014709044703
+              ],
+              "jump_xy_cm_s": 171.04657065196625,
+              "jump_z_cm_s": 242.36487980644483,
+              "position_seam_cm": 0.0
+            },
+            "correction_seam": {
+              "left_velocity_cm_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "right_velocity_cm_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "jump_xy_cm_s": 0.0,
+              "jump_z_cm_s": 0.0,
+              "position_seam_cm": 0.0
+            },
+            "feather_outer_boundary_derivatives": [
+              {
+                "time_seconds": 0.25000000745058065,
+                "left_delta_velocity_cm_s": 0.0,
+                "right_delta_velocity_cm_s": 0.00025901351912570173
+              },
+              {
+                "time_seconds": 0.3833333447575569,
+                "left_delta_velocity_cm_s": 0.005633815965018297,
+                "right_delta_velocity_cm_s": 0.0
+              }
+            ],
+            "planar_seam_jump_not_increased": true,
+            "reachability": {
+              "sample_count": 40,
+              "leg_segment_lengths_cm": [
+                43.34130859375,
+                42.21791076660156
+              ],
+              "minimum_extension_margin_cm": 1.1229096236367013,
+              "minimum_fold_margin_cm": 62.626679364800644,
+              "all_sampled_targets_reachable": true
+            }
+          },
+          "r": {
+            "before_seam": {
+              "left_velocity_cm_s": [
+                -1.2785948584337348,
+                279.1534622321734,
+                6.395212670540218
+              ],
+              "right_velocity_cm_s": [
+                -3.075525627505016,
+                367.0376237554507,
+                -23.33290262868104
+              ],
+              "jump_xy_cm_s": 87.9025301503792,
+              "jump_z_cm_s": 29.72811529922126,
+              "position_seam_cm": 0.0
+            },
+            "after_seam": {
+              "left_velocity_cm_s": [
+                0.0,
+                350.5715364617856,
+                6.395212670540218
+              ],
+              "right_velocity_cm_s": [
+                0.0,
+                350.5715364617856,
+                -23.33290262868104
+              ],
+              "jump_xy_cm_s": 0.0,
+              "jump_z_cm_s": 29.72811529922126,
+              "position_seam_cm": 0.0
+            },
+            "correction_seam": {
+              "left_velocity_cm_s": [
+                1.2785948584337348,
+                71.41807422961222,
+                0.0
+              ],
+              "right_velocity_cm_s": [
+                3.075525627505016,
+                -16.466087293665055,
+                0.0
+              ],
+              "jump_xy_cm_s": 87.9025301503792,
+              "jump_z_cm_s": 0.0,
+              "position_seam_cm": 0.0
+            },
+            "feather_outer_boundary_derivatives": [
+              {
+                "time_seconds": 0.5333333492279053,
+                "left_delta_velocity_cm_s": 0.0,
+                "right_delta_velocity_cm_s": 0.019430533218787578
+              },
+              {
+                "time_seconds": 0.7166666880249978,
+                "left_delta_velocity_cm_s": 0.010170044167904686,
+                "right_delta_velocity_cm_s": 0.0
+              }
+            ],
+            "planar_seam_jump_not_increased": true,
+            "reachability": {
+              "sample_count": 40,
+              "leg_segment_lengths_cm": [
+                43.34126281738281,
+                42.217960357666016
+              ],
+              "minimum_extension_margin_cm": 1.003724816806269,
+              "minimum_fold_margin_cm": 63.236293789237635,
+              "all_sampled_targets_reachable": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_l_Manny",
+      "suffix": "l",
+      "model": {
+        "version": 1,
+        "source_asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/BasisManny/SB_girl013b_wp04a_shoot_run_l_Manny",
+        "length": 0.6666666865348816,
+        "velocity_cm_s": [
+          356.23100700024634,
+          0.0,
+          0.0
+        ],
+        "core_height_band_cm": 0.75,
+        "core_vertical_speed_cm_s": 30,
+        "feather_seconds": 0.03333333432674408,
+        "maximum_correction_cm": 12.0,
+        "feet": {
+          "l": {
+            "core_start_seconds": 0.2833333417773247,
+            "core_end_seconds": 0.35000001043081286,
+            "center_seconds": 0.3166666761040688,
+            "anchor_root_relative_cm": [
+              -5.167077882633318,
+              4.624280151940267,
+              7.159636404247088
+            ],
+            "minimum_ankle_height_cm": 7.159636404247088,
+            "support_sample_indices": [
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "before_core_world_velocity_cm_s": [
+              [
+                -12.425292538815256,
+                5.129535236269652,
+                -19.429871060908496
+              ],
+              [
+                -43.09108442014792,
+                5.307748306528577,
+                -14.612019980575937
+              ],
+              [
+                -75.73007385392742,
+                4.216024388579719,
+                -6.20862929584157
+              ],
+              [
+                -86.36299536498234,
+                -1.5873898780922018,
+                3.415172015298682
+              ],
+              [
+                -97.53692219114549,
+                -7.619204604510352,
+                26.049778966459893
+              ]
+            ]
+          },
+          "r": {
+            "core_start_seconds": 0.5666666835546494,
+            "core_end_seconds": 0.6833333536982537,
+            "center_seconds": 0.6250000186264515,
+            "anchor_root_relative_cm": [
+              -2.9466621747846284,
+              -3.6141660467340033,
+              8.000358370254176
+            ],
+            "minimum_ankle_height_cm": 7.733919136937722,
+            "support_sample_indices": [
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              0,
+              1
+            ],
+            "before_core_world_velocity_cm_s": [
+              [
+                112.67495212930277,
+                -4.915009525537701,
+                -20.7003339324604
+              ],
+              [
+                94.29749574296119,
+                -2.7220909352901264,
+                -6.662446486782471
+              ],
+              [
+                86.01610761701818,
+                -3.2519961667630564,
+                -0.9603821964846667
+              ],
+              [
+                78.9670835811263,
+                -2.0232865605959636,
+                3.850112881669191
+              ],
+              [
+                83.15274776711249,
+                -2.147093150232003,
+                2.2632117157371
+              ],
+              [
+                86.37661513723424,
+                -2.323804394953551,
+                -1.4544837119413012
+              ],
+              [
+                42.354142625288716,
+                -0.04982296998914263,
+                -7.011847771071791
+              ],
+              [
+                -5.770953768181414,
+                -3.19809720023168,
+                0.5402070197798106
+              ]
+            ]
+          }
+        }
+      },
+      "sample_evidence": {
+        "l": {
+          "core_derivative_sample_count": 3,
+          "before_planar_residual_cm_s": [
+            43.416745025275354,
+            75.84733975273227,
+            86.37758259546878
+          ],
+          "after_planar_residual_cm_s": [
+            1.1368683772161603e-13,
+            1.1368683772161603e-13,
+            1.1368683772161603e-13
+          ],
+          "before_median_cm_s": 75.84733975273227,
+          "after_median_cm_s": 1.1368683772161603e-13,
+          "maximum_horizontal_correction_cm": 2.879252838990715,
+          "maximum_height_change_cm": 0.0,
+          "swing_samples_unchanged": true
+        },
+        "r": {
+          "core_derivative_sample_count": 6,
+          "before_planar_residual_cm_s": [
+            42.35417192971239,
+            94.33677693484006,
+            86.07755949520812,
+            78.99299954942131,
+            83.18046327243438,
+            86.40786833056286
+          ],
+          "after_planar_residual_cm_s": [
+            7.389644451905042e-13,
+            6.252776074688882e-13,
+            4.547473508864641e-13,
+            3.979039320256561e-13,
+            4.547473508864641e-13,
+            7.389644451905042e-13
+          ],
+          "before_median_cm_s": 84.62901138382125,
+          "after_median_cm_s": 5.400124791776761e-13,
+          "maximum_horizontal_correction_cm": 5.09806452117378,
+          "maximum_height_change_cm": 0.0,
+          "swing_samples_unchanged": true
+        }
+      },
+      "independent_sample_checks": {
+        "method": "Periodic linear interpolation of 60Hz ankle samples; one-sided numerical derivatives at +/-1e-6s. Reachability uses sampled Basis pelvis plus same-skeleton local leg translations.",
+        "limitations": [
+          "Linear interpolation is not the UE compressed animation interpolation.",
+          "Source swing/Z seam discontinuities remain outside this planar support correction.",
+          "Reachability margin must be rechecked on actual baked 120Hz poses."
+        ],
+        "feet": {
+          "l": {
+            "before_seam": {
+              "left_velocity_cm_s": [
+                298.0387641677851,
+                -10.937709340907986,
+                82.27032258290023
+              ],
+              "right_velocity_cm_s": [
+                218.4000000404751,
+                10.235148588222387,
+                -193.6146466867683
+              ],
+              "jump_xy_cm_s": 82.40523444910798,
+              "jump_z_cm_s": 275.88496926966855,
+              "position_seam_cm": 0.0
+            },
+            "after_seam": {
+              "left_velocity_cm_s": [
+                298.0387641677851,
+                -10.937709340907986,
+                82.27032258290023
+              ],
+              "right_velocity_cm_s": [
+                218.4000000404751,
+                10.235148588222387,
+                -193.6146466867683
+              ],
+              "jump_xy_cm_s": 82.40523444910798,
+              "jump_z_cm_s": 275.88496926966855,
+              "position_seam_cm": 0.0
+            },
+            "correction_seam": {
+              "left_velocity_cm_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "right_velocity_cm_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "jump_xy_cm_s": 0.0,
+              "jump_z_cm_s": 0.0,
+              "position_seam_cm": 0.0
+            },
+            "feather_outer_boundary_derivatives": [
+              {
+                "time_seconds": 0.25000000745058065,
+                "left_delta_velocity_cm_s": 0.0,
+                "right_delta_velocity_cm_s": 0.0017343767841094672
+              },
+              {
+                "time_seconds": 0.3833333447575569,
+                "left_delta_velocity_cm_s": 0.003981300526414188,
+                "right_delta_velocity_cm_s": 0.0
+              }
+            ],
+            "planar_seam_jump_not_increased": true,
+            "reachability": {
+              "sample_count": 40,
+              "leg_segment_lengths_cm": [
+                43.34130859375,
+                42.217918395996094
+              ],
+              "minimum_extension_margin_cm": 0.9009303422353554,
+              "minimum_fold_margin_cm": 60.720953552384636,
+              "all_sampled_targets_reachable": true
+            }
+          },
+          "r": {
+            "before_seam": {
+              "left_velocity_cm_s": [
+                -268.22553607708244,
+                -1.25766004499539,
+                5.542771967625981
+              ],
+              "right_velocity_cm_s": [
+                -359.5281926518368,
+                1.1580141050515635,
+                -19.566467511111796
+              ],
+              "jump_xy_cm_s": 91.33460778481908,
+              "jump_z_cm_s": 25.109239478737777,
+              "position_seam_cm": 0.0
+            },
+            "after_seam": {
+              "left_velocity_cm_s": [
+                -356.2310070108765,
+                0.0,
+                5.542771967625981
+              ],
+              "right_velocity_cm_s": [
+                -356.2310070108765,
+                0.0,
+                -19.566467511111796
+              ],
+              "jump_xy_cm_s": 0.0,
+              "jump_z_cm_s": 25.109239478737777,
+              "position_seam_cm": 0.0
+            },
+            "correction_seam": {
+              "left_velocity_cm_s": [
+                -88.00547093379407,
+                1.25766004499539,
+                0.0
+              ],
+              "right_velocity_cm_s": [
+                3.297185640960265,
+                -1.1580141050515635,
+                0.0
+              ],
+              "jump_xy_cm_s": 91.33460778481908,
+              "jump_z_cm_s": 0.0,
+              "position_seam_cm": 0.0
+            },
+            "feather_outer_boundary_derivatives": [
+              {
+                "time_seconds": 0.5333333492279053,
+                "left_delta_velocity_cm_s": 0.0,
+                "right_delta_velocity_cm_s": 0.023905941323206222
+              },
+              {
+                "time_seconds": 0.7166666880249978,
+                "left_delta_velocity_cm_s": 0.013222969166703595,
+                "right_delta_velocity_cm_s": 0.0
+              }
+            ],
+            "planar_seam_jump_not_increased": true,
+            "reachability": {
+              "sample_count": 40,
+              "leg_segment_lengths_cm": [
+                43.34126281738281,
+                42.21794891357422
+              ],
+              "minimum_extension_margin_cm": 1.0960924836762302,
+              "minimum_fold_margin_cm": 64.74813481382974,
+              "all_sampled_targets_reachable": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "actual_pose_ik_geometric_check": {
+    "checked": 126,
+    "unreachable_targets_rejected": 0,
+    "maximum_residual_cm": 1.3048668046314274e-13,
+    "maximum_foot_rotation_error_degrees": 1.7075472925031877e-06,
+    "root_pelvis_unchanged": true
+  }
+}

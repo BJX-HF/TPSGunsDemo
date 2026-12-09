@@ -1,0 +1,250 @@
+﻿Custom animation list: D:/TPSGunsDemo/TPSGunsDemo/Saved/SirisYouyouAnimation/deployed-runtime-list.txt
+PASS Shared Lyra pawn has cosmetic assembler and Siris part class loads
+PASS Spawned visible parts=1
+PASS Cosmetic application preserves original ABP_Mannequin_Base
+PASS Spawned cosmetic assembler publishes Siris animation style tag
+PASS Weapon routing class loads: B_WeaponInstance_ak47
+PASS B_WeaponInstance_ak47 actual PickBestAnimLayer selects ABP_Siris_Rifle
+PASS Base AnimBP instantiates linked layer ABP_Siris_Rifle
+PASS B_Manny has no Siris animation tag
+PASS B_WeaponInstance_ak47 preserves stock selection for B_Manny equipped
+PASS B_Quinn has no Siris animation tag
+PASS B_WeaponInstance_ak47 preserves stock selection for B_Quinn equipped
+PASS B_WeaponInstance_ak47 actual PickBestAnimLayer selects ABP_Siris_Unarmed
+PASS Base AnimBP instantiates linked layer ABP_Siris_Unarmed
+PASS B_Manny has no Siris animation tag
+PASS B_WeaponInstance_ak47 preserves stock selection for B_Manny unequipped
+PASS B_Quinn has no Siris animation tag
+PASS B_WeaponInstance_ak47 preserves stock selection for B_Quinn unequipped
+PASS Weapon routing class loads: B_WeaponInstance_Rifle
+PASS B_WeaponInstance_Rifle actual PickBestAnimLayer selects ABP_Siris_Rifle
+PASS Base AnimBP instantiates linked layer ABP_Siris_Rifle
+PASS B_Manny has no Siris animation tag
+PASS B_WeaponInstance_Rifle preserves stock selection for B_Manny equipped
+PASS B_Quinn has no Siris animation tag
+PASS B_WeaponInstance_Rifle preserves stock selection for B_Quinn equipped
+PASS B_WeaponInstance_Rifle actual PickBestAnimLayer selects ABP_Siris_Unarmed
+PASS Base AnimBP instantiates linked layer ABP_Siris_Unarmed
+PASS B_Manny has no Siris animation tag
+PASS B_WeaponInstance_Rifle preserves stock selection for B_Manny unequipped
+PASS B_Quinn has no Siris animation tag
+PASS B_WeaponInstance_Rifle preserves stock selection for B_Quinn unequipped
+PASS Invisible driver refreshes bone transforms
+PASS Visible component retains Siris mesh after cosmetics broadcast
+SKM_Manny_Invis bounds=X=0.050 Y=0.000 Z=0.050
+REF root parent=-1 0.000000,0.000000,0.000000|0.000000,0.000000,-0.000000|1.000000,1.000000,1.000000
+REF pelvis parent=0 0.000000,2.280864,95.896812|86.366895,-90.000000,-90.000000|1.000001,1.000001,1.000000
+REF spine_01 parent=1 3.677033,-0.000044,0.000000|0.000000,14.457295,0.000000|0.999999,0.999999,1.000000
+REF spine_02 parent=2 6.795102,0.000062,0.000000|0.000000,-3.464440,0.000000|1.000001,1.000001,1.000000
+REF spine_03 parent=3 7.238179,-0.000017,-0.000000|0.000000,-10.946083,0.000000|0.999999,0.999999,1.000000
+REF spine_04 parent=4 8.523893,-0.000000,-0.000000|0.000000,-5.866984,0.000450|1.000000,1.000000,1.000000
+REF spine_05 parent=5 19.439800,0.000000,0.000000|-0.000005,-0.681389,-0.000449|1.000000,1.000000,1.000000
+REF neck_01 parent=6 11.887766,0.000000,0.000000|-0.000000,23.928404,0.000000|1.000000,1.000000,1.000000
+REF neck_02 parent=7 5.110260,0.000000,-0.000000|-0.000000,-1.913529,-0.000098|1.000000,1.000000,1.000000
+REF head parent=8 4.912971,0.000000,0.000000|0.000020,-11.880170,0.000096|1.000000,1.000000,1.000000
+REF clavicle_l parent=6 5.516269,-1.314766,-1.427904|-80.831226,-153.124384,163.263585|1.000000,1.000000,1.000000
+REF upperarm_l parent=10 17.809523,-0.000000,-0.000000|-46.029604,4.358519,-4.337345|1.000000,1.000000,1.000000
+REF lowerarm_l parent=11 27.771139,-0.000000,-0.000000|0.000000,38.978822,0.000000|1.000000,1.000000,1.000000
+REF lowerarm_twist_02_l parent=12 9.083692,0.000000,-0.000000|1.727533,-1.985828,1.285677|1.000000,1.000000,1.000000
+REF lowerarm_twist_01_l parent=12 18.167383,0.000000,-0.000000|1.727526,-1.985828,1.285677|1.000000,1.000000,1.000000
+REF lowerarm_correctiveRoot_l parent=12 0.000000,-0.000000,-0.000000|1.743090,0.000000,1.346877|1.000000,1.000000,1.000000
+REF lowerarm_in_l parent=15 0.717186,-0.718808,-3.988929|0.000000,0.000000,180.000000|1.000000,1.000000,1.000000
+REF lowerarm_out_l parent=15 0.583959,-0.575187,2.721245|0.000000,0.000000,0.000000|1.000000,1.000000,1.000000
+REF lowerarm_fwd_l parent=15 1.693481,3.659093,-0.438896|0.000000,0.000000,90.000000|1.000000,1.000000,1.000000
+REF lowerarm_bck_l parent=15 0.662339,-4.918286,-1.164264|0.000000,0.000000,-90.000000|1.000000,1.000000,1.000000
+SK_Siris_Youyou bounds=X=58.246 Y=16.842 Z=82.818
+REF SirisYouyou_Skeleton parent=-1 0.000000,0.000000,0.000000|0.000000,0.000000,-0.000016|1.000000,1.000000,1.000000
+REF 操作中心 parent=0 0.000000,-0.255785,0.255066|0.000000,-0.000000,90.000016|1.000000,1.000000,1.000000
+REF 全ての親 parent=0 0.000000,-0.255785,0.255066|0.000000,-0.000000,90.000016|1.000000,1.000000,1.000000
+REF センター parent=2 0.000000,-64.000000,-0.000000|-0.000009,-0.000000,-179.999991|1.000000,1.000000,1.000000
+REF グルーブ parent=3 -0.000000,1.599983,0.000000|-0.000009,0.000000,-179.999991|1.000000,1.000000,1.000000
+REF 腰 parent=4 -0.000000,-29.880638,-2.397519|0.000000,0.000000,42.721512|1.000000,1.000000,1.000000
+REF 上半身 parent=5 -0.000000,-9.390674,-0.318058|-0.000000,-0.000000,-35.690986|1.000000,1.000000,1.000000
+REF 上半身2 parent=6 0.000000,-14.944629,0.000005|-0.000000,-0.000000,-23.194364|1.000000,1.000000,1.000000
+REF 首 parent=7 0.000000,-20.336052,0.000010|0.000000,0.000000,23.513324|1.000000,1.000000,1.000000
+REF 頭 parent=8 0.000000,-6.443058,-0.000006|-0.000000,-0.000000,-7.349488|1.000000,1.000000,1.000000
+REF 目_R parent=9 -2.471869,-6.784303,3.490671|1.111378,-90.834979,72.677932|1.000000,1.000000,1.000000
+REF 目戻_R parent=10 -0.001267,-4.214322,0.080345|1.536962,-2.754420,5.180230|1.000000,1.000000,1.000000
+REF 目_L parent=9 2.471841,-6.784303,3.490671|1.111368,-89.164985,107.322107|1.000000,1.000000,1.000000
+REF 目戻_L parent=12 -0.001204,-4.214320,-0.080345|-1.537050,-2.754213,-5.180229|1.000000,1.000000,1.000000
+REF 両目 parent=9 -0.000014,-27.235399,6.159474|-0.000003,-90.000003,90.000003|1.000000,1.000000,1.000000
+REF _dummy_目_R parent=14 0.000002,0.000002,-0.000000|-0.835236,-1.111641,-17.305889|1.000000,1.000000,1.000000
+REF _dummy_目_L parent=14 0.000002,0.000002,0.000000|0.835225,-1.111641,17.305883|1.000000,1.000000,1.000000
+REF メガネ parent=9 -0.000014,-6.377701,1.869471|4.586771,-90.000023,90.000023|1.000000,1.000000,1.000000
+REF hf_0_0 parent=9 -7.235897,-1.385178,0.068663|-15.200526,10.855248,-160.907277|1.000000,1.000000,1.000000
+REF hf_1_0 parent=18 -0.000008,-2.390323,0.000017|-1.697637,2.297205,-0.663483|1.000000,1.000000,1.000000
+PASS Siris animation instance initializes
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire
+SOURCE PELVIS 5.316652,-3.579920,93.781070|80.315857,112.720528,111.127815|1.000000,1.000000,1.000000
+TARGET PELVIS 5.307719,-3.573905,93.623501|3.476182,1.867730,145.398933|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire vertices=49525 size=X=66.143 Y=81.838 Z=163.787
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire 手首_L displacement=58.765 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire 足首D_L displacement=17.063 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS
+SOURCE PELVIS 5.316652,-3.579920,93.781070|80.315857,112.720528,111.127815|1.000000,1.000000,1.000000
+TARGET PELVIS 5.307719,-3.573905,93.623501|3.476182,1.867730,145.398933|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS vertices=49525 size=X=63.784 Y=87.734 Z=150.163
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS 手首_L displacement=0.375 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS 足首D_L displacement=0.030 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready
+SOURCE PELVIS 5.316652,-3.579920,93.781070|80.315857,112.720528,111.127815|1.000000,1.000000,1.000000
+TARGET PELVIS 5.307719,-3.573905,93.623501|3.476182,1.867730,145.398933|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready vertices=49525 size=X=71.873 Y=58.481 Z=159.781
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready 手首_L displacement=0.233 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready 足首D_L displacement=0.030 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget
+SOURCE PELVIS 1.431658,-4.952807,94.203082|82.193245,104.409546,100.642799|1.000000,1.000000,1.000000
+TARGET PELVIS 1.429252,-4.944486,94.044804|1.437489,3.863163,144.028708|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget vertices=49525 size=X=70.073 Y=81.561 Z=159.619
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget 手首_L displacement=4.740 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget 足首D_L displacement=1.187 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget
+SOURCE PELVIS 1.431658,-4.952807,94.203082|82.193245,104.409546,100.642799|1.000000,1.000000,1.000000
+TARGET PELVIS 1.429252,-4.944486,94.044804|1.437489,3.863163,144.028708|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget vertices=49525 size=X=67.781 Y=55.761 Z=180.034
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget 手首_L displacement=3.247 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget 足首D_L displacement=1.187 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop
+SOURCE PELVIS 0.289812,-0.652227,110.356622|82.880516,164.588623,164.868835|1.000000,1.000000,1.000000
+TARGET PELVIS 0.289325,-0.651131,110.171203|6.871445,-0.168093,138.221993|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop vertices=49525 size=X=75.510 Y=77.268 Z=162.982
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop 手首_L displacement=0.568 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop 足首D_L displacement=0.811 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop
+SOURCE PELVIS 6.232193,-9.129664,103.537459|70.413246,159.564301,159.558075|1.000000,1.000000,1.000000
+TARGET PELVIS 6.221722,-9.114324,103.363498|18.307877,1.149168,143.438697|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop vertices=49525 size=X=84.907 Y=85.086 Z=158.668
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop 手首_L displacement=0.250 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop 足首D_L displacement=0.818 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop
+SOURCE PELVIS 0.289812,-0.652227,110.356622|82.880516,164.588623,164.868835|1.000000,1.000000,1.000000
+TARGET PELVIS 0.289325,-0.651131,110.171203|6.871445,-0.168093,138.221993|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop vertices=49525 size=X=71.446 Y=67.359 Z=166.074
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop 手首_L displacement=0.961 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop 足首D_L displacement=0.811 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop
+SOURCE PELVIS 6.232193,-9.129664,103.537459|70.413246,159.564301,159.558075|1.000000,1.000000,1.000000
+TARGET PELVIS 6.221722,-9.114324,103.363498|18.307877,1.149168,143.438697|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop vertices=49525 size=X=87.691 Y=66.195 Z=163.378
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop 手首_L displacement=0.050 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop 足首D_L displacement=0.818 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd
+PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd
+PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd
+PASS Root-motion attributes match source track including loop seam (max error=0.000015 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd
+PASS Root-motion attribute exceeds default stride threshold (min=400.847 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd
+SOURCE PELVIS 0.356969,2.012419,89.054986|81.828957,-75.841347,-75.632713|1.000000,1.000000,1.000000
+TARGET PELVIS 0.356369,2.009037,88.905358|-2.021090,-0.068730,128.435847|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd vertices=49525 size=X=99.055 Y=74.901 Z=158.911
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd 手首_L displacement=4.853 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd 足首D_L displacement=13.537 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd
+PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd
+PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd
+PASS Root-motion attributes match source track including loop seam (max error=0.000015 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd
+PASS Root-motion attribute exceeds default stride threshold (min=350.571 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd
+SOURCE PELVIS -0.235407,1.318343,89.346490|69.303543,-150.899384,-172.107376|1.000000,1.000000,1.000000
+TARGET PELVIS -0.235012,1.316128,89.196372|20.491543,20.671087,133.384901|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd vertices=49525 size=X=80.989 Y=67.552 Z=160.704
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd 手首_L displacement=1.071 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd 足首D_L displacement=12.091 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left
+PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left
+PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left
+PASS Root-motion attributes match source track including loop seam (max error=0.000015 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left
+PASS Root-motion attribute exceeds default stride threshold (min=356.231 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left
+SOURCE PELVIS 0.728752,1.659889,89.012582|68.343796,-73.797516,-163.950424|1.000000,1.000000,1.000000
+TARGET PELVIS 0.727528,1.657100,88.863025|20.772145,89.003607,130.090036|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left vertices=49525 size=X=77.343 Y=74.731 Z=160.013
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left 手首_L displacement=0.970 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left 足首D_L displacement=10.431 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right
+PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right
+PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right
+PASS Root-motion attributes match source track including loop seam (max error=0.000031 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right
+PASS Root-motion attribute exceeds default stride threshold (min=427.243 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right
+SOURCE PELVIS 0.116007,2.409291,90.292536|85.689240,9.172360,-73.653908|1.000000,1.000000,1.000000
+TARGET PELVIS 0.115812,2.405243,90.140828|-1.212161,82.870052,132.217500|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right vertices=49525 size=X=71.619 Y=84.956 Z=158.042
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right 手首_L displacement=5.576 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right 足首D_L displacement=9.275 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd
+PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd
+PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd
+PASS Root-motion attributes match source track including loop seam (max error=0.000031 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd
+PASS Root-motion attribute exceeds default stride threshold (min=424.299 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd
+SOURCE PELVIS 0.397817,1.991028,89.436006|80.098007,-40.447895,-43.283630|1.000000,1.000000,1.000000
+TARGET PELVIS 0.397149,1.987683,89.285738|-7.191378,3.265109,129.529781|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd vertices=49525 size=X=100.406 Y=56.382 Z=161.542
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd 手首_L displacement=2.491 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd 足首D_L displacement=9.602 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd
+PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd
+PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd
+PASS Root-motion attributes match source track including loop seam (max error=0.000015 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd
+PASS Root-motion attribute exceeds default stride threshold (min=350.571 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd
+SOURCE PELVIS -0.235407,1.318343,89.346490|69.303543,-150.899384,-172.107376|1.000000,1.000000,1.000000
+TARGET PELVIS -0.235012,1.316128,89.196372|20.491543,20.671087,133.384901|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd vertices=49525 size=X=78.454 Y=47.058 Z=163.125
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd 手首_L displacement=0.654 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd 足首D_L displacement=12.091 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left
+PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left
+PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left
+PASS Root-motion attributes match source track including loop seam (max error=0.000015 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left
+PASS Root-motion attribute exceeds default stride threshold (min=356.231 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left
+SOURCE PELVIS 0.728752,1.659889,89.012582|68.343796,-73.797516,-163.950424|1.000000,1.000000,1.000000
+TARGET PELVIS 0.727528,1.657100,88.863025|20.772145,89.003607,130.090036|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left vertices=49525 size=X=81.209 Y=67.424 Z=158.177
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left 手首_L displacement=1.968 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left 足首D_L displacement=10.431 cm
+PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right
+PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right
+PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right
+PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right
+PASS Root-motion attributes match source track including loop seam (max error=0.000031 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right
+PASS Root-motion attribute exceeds default stride threshold (min=427.243 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right
+SOURCE PELVIS 0.116007,2.409291,90.292536|85.689240,9.172360,-73.653908|1.000000,1.000000,1.000000
+TARGET PELVIS 0.115812,2.405243,90.140828|-1.212161,82.870052,132.217500|1.000000,1.000000,1.000000
+PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right
+PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right vertices=49525 size=X=72.030 Y=84.702 Z=156.819
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right 手首_L displacement=2.173 cm
+INFO /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right 足首D_L displacement=9.275 cm
+PASS Retarget node resolves source across cosmetic child actor attachment
+PASS Runtime IK retarget processor initialized
+PASS Exactly one runtime retarget node
+PASS Original NPC mesh B_Manny
+PASS Original NPC mesh B_Quinn
+Failures=0

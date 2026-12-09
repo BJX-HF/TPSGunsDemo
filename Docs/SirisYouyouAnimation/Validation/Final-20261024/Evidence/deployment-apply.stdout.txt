@@ -1,0 +1,389 @@
+LogInit: Display: Running engine for game: TPSGunsDemo
+LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+LogTrace: Display: Control listening on port 1985
+LogCsvProfiler: Display: Metadata set : platform="Windows"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-56702186"
+LogCsvProfiler: Display: Metadata set : engineversion="5.8.2-56702186+++UE5+Release-5.8"
+LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.2"
+LogCsvProfiler: Display: Metadata set : os="Windows 11 (26H2) [10.0.26300.9711] "
+LogCsvProfiler: Display: Metadata set : cpu="AuthenticAMD|AMD Ryzen 7 9700X 8-Core Processor"
+LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+LogCsvProfiler: Display: Metadata set : asan="0"
+LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+LogCsvProfiler: Display: Metadata set : compacttset="0"
+LogCsvProfiler: Display: Metadata set : commandline="" D:/TPSGunsDemo/TPSGunsDemo/TPSGunsDemo.uproject -run=pythonscript -script=D:/TPSGunsDemo/TPSGunsDemo/SourceArt/Characters/Siris_Youyou/AnimationTools/deploy_snowbreak_animation_layers.py -SirisMapping=D:/TPSGunsDemo/TPSGunsDemo/Saved/SirisYouyouAnimation/snowbreak-deployment-mapping.json -SirisMode=apply -unattended -nullrhi -NoSound -stdout -abslog=D:/TPSGunsDemo/TPSGunsDemo/Saved/SirisYouyouAnimation/deployment-apply.log""
+LogCsvProfiler: Display: Metadata set : loginid="a8802b314e449bcf6d8fd78a5e338e4f"
+LogCsvProfiler: Display: Metadata set : llm="0"
+LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogConfig: Display: Loading VulkanPC ini files took 0.05 seconds
+LogConfig: Display: Loading Android ini files took 0.05 seconds
+LogConfig: Display: Loading IOS ini files took 0.05 seconds
+LogConfig: Display: Loading Mac ini files took 0.05 seconds
+Using bundled DotNet SDK version: 10.0 win-x64
+LogConfig: Display: Loading Unix ini files took 0.06 seconds
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="D:/TPSGunsDemo/TPSGunsDemo/TPSGunsDemo.uproject" -log="D:/TPSGunsDemo/TPSGunsDemo/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps
+LogConfig: Display: Loading Windows ini files took 0.06 seconds
+LogConfig: Display: Loading TVOS ini files took 0.06 seconds
+LogConfig: Display: Loading VisionOS ini files took 0.06 seconds
+LogConfig: Display: Loading Linux ini files took 0.06 seconds
+Log file: D:\TPSGunsDemo\TPSGunsDemo\Saved\Logs\AutoSDKInfo.txt
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=327MiB, MaxMemoryAvailable=90740MiB
+##PlatformValidate: Win64 VALID 10.0.22621.0
+##PlatformValidate: Mac INVALID 26.1.1
+##PlatformValidate: IOS INVALID 26.1.1
+##PlatformValidate: Android INVALID r27c
+##PlatformValidate: Linux INVALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: LinuxArm64 INVALID <UNKNOWN>
+##PlatformValidate: TVOS INVALID 26.1.1
+##PlatformValidate: VisionOS INVALID <UNKNOWN>
+Unable to find required SDK version 'MainVersion' for platform LinuxArm64. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform VisionOS. Check your SDK.json files
+Trace written to file C:\Users\Administrator\AppData\Local\UnrealBuildTool\Trace.uba with size 321b
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+[2026.10.23-23.56.42:255][  0]LogHAL: Display: Platform has ~ 70 GB [74747736064 / 137438953472 / 70], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.10.23-23.56.42:268][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.10.23-23.56.42:269][  0]LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.10.23-23.56.42:546][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.10.23-23.56.42:695][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+[2026.10.23-23.56.42:695][  0]LogCsvProfiler: Display: Metadata set : rhiname="Null"
+[2026.10.23-23.56.42:695][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.10.23-23.56.42:695][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.10.23-23.56.42:695][  0]LogCsvProfiler: Display: Metadata set : gpu=""
+[2026.10.23-23.56.42:695][  0]LogCsvProfiler: Display: Metadata set : gpudriver=""
+[2026.10.23-23.56.42:703][  0]LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+[2026.10.23-23.56.42:703][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+[2026.10.23-23.56.42:703][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+[2026.10.23-23.56.42:703][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+[2026.10.23-23.56.42:703][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+[2026.10.23-23.56.42:703][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
+[2026.10.23-23.56.42:703][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.16.dll
+[2026.10.23-23.56.42:703][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+[2026.10.23-23.56.42:703][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+[2026.10.23-23.56.42:753][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+[2026.10.23-23.56.42:792][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'IOS'
+[2026.10.23-23.56.42:828][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
+[2026.10.23-23.56.42:864][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Mac'
+[2026.10.23-23.56.42:865][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'TVOS'
+[2026.10.23-23.56.42:903][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.10.23-23.56.42:903][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.10.23-23.56.42:903][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.10.23-23.56.42:903][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.10.23-23.56.42:903][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.10.23-23.56.42:908][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+[2026.10.23-23.56.43:003][  0]LogDerivedDataCache: Display: ../../../../TPSGunsDemo/TPSGunsDemo/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1339 MiB)
+[2026.10.23-23.56.43:218][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1679 MiB)
+[2026.10.23-23.56.43:220][  0]LogZenServiceInstance: Display: Launching zen utility 'D:/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+[2026.10.23-23.56.43:931][  0]LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+[2026.10.23-23.56.43:932][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Administrator/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.10.23-23.56.43:932][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.10.23-23.56.43:932][  0]LogZenServiceInstance: Display: Installed service at 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+[2026.10.23-23.56.43:933][  0]LogZenServiceInstance: Display: Launching executable 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe', working dir 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install', data dir 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Data', args '--port 8558 --data-dir C:\Users\Administrator\AppData\Local\UnrealEngine\Common\Zen\Data --http asio --gc-cache-duration-seconds 1209600 --gc-interval-seconds 21600 --gc-low-diskspace-threshold 2147483648 --cache-bucket-limit-overwrites --quiet --restrict-content-types --allow-external-oidctoken-exe=false --plugins-config "C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugins_v1.json" --security-config-path "C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/security-config.json" --owner-pid 30668  --child-id Zen_30668_Startup'
+[2026.10.23-23.56.46:824][  0]LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+[2026.10.23-23.56.46:825][  0]LogDerivedDataCache: Display: ZenLocal: Using ZenServer HTTP service at [::1] with namespace ue.ddc. Status: OK!.
+[2026.10.23-23.56.46:837][  0]LogDerivedDataCache: Display: C:/Users/Administrator/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.02ms. RandomReadSpeed=388.05MBs, RandomWriteSpeed=114.73MBs. Assigned SpeedClass 'Local'
+[2026.10.23-23.56.46:841][  0]LogUbaHorde: Display: UBA/Horde Configuration [Uba.Provider.Horde]: Not Enabled
+[2026.10.23-23.56.46:841][  0]LogShaderCompilers: Display: No distributed shader compiler controller found
+[2026.10.23-23.56.46:841][  0]LogShaderCompilers: Display: Using 13 local workers for shader compilation
+[2026.10.23-23.56.46:849][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../TPSGunsDemo/TPSGunsDemo/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.10.23-23.56.46:849][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.10.23-23.56.47:286][  0]LogEditorDomain: Display: EditorDomain is Disabled
+[2026.10.23-23.56.47:569][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.10.23-23.56.47:569][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.10.23-23.56.47:602][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+[2026.10.23-23.56.47:605][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+[2026.10.23-23.56.47:619][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+[2026.10.23-23.56.47:619][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO On Lambda=30, Effort=Normal
+[2026.10.23-23.56.47:619][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Enabled
+[2026.10.23-23.56.47:638][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.10.23-23.56.47:638][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+[2026.10.23-23.56.47:638][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+[2026.10.23-23.56.47:638][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
+[2026.10.23-23.56.47:762][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../TPSGunsDemo/TPSGunsDemo/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
+[2026.10.23-23.56.47:762][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.10.23-23.56.47:762][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../TPSGunsDemo/TPSGunsDemo/Intermediate/ShaderAutogen/VULKAN_SM6/AutogenShaderHeaders.ush
+[2026.10.23-23.56.47:762][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.10.23-23.56.47:762][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+[2026.10.23-23.56.47:762][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+[2026.10.23-23.56.47:836][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+[2026.10.23-23.56.47:838][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 1.875 ms
+[2026.10.23-23.56.48:280][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'BitDepth'
+[2026.10.23-23.56.48:280][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'HPFCutoffFrequency'
+[2026.10.23-23.56.48:281][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'LowRateFrequency'
+[2026.10.23-23.56.48:281][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'LPFCutoffFrequency'
+[2026.10.23-23.56.48:282][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'Pan'
+[2026.10.23-23.56.48:282][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'Pitch'
+[2026.10.23-23.56.48:283][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'SampleRate'
+[2026.10.23-23.56.48:283][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'TimeOfDay'
+[2026.10.23-23.56.48:283][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'Volume'
+[2026.10.23-23.56.48:295][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.10.23-23.56.48:313][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.10.23-23.56.48:404][  0]LogSteamShared: Display: Loading Steam SDK 1.64
+[2026.10.23-23.56.48:915][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.10.23-23.56.48:915][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.10.23-23.56.49:119][  0]LogToolsetRegistry: Display: Registering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.10.23-23.56.49:119][  0]LogToolsetRegistry: Display: Registering Toolset AIAssistant.AIAssistantToolset
+[2026.10.23-23.56.49:566][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PreLoad): 1 .ref files found, 1 referenced binaries
+[2026.10.23-23.56.49:566][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.10.23-23.56.49:567][  0]LogAssetRegistry: Display: FindShardedCacheFiles: 1 via .ref, 0 via migration fallback, 1 total
+[2026.10.23-23.56.49:567][  0]LogAssetRegistry: Display: LoadCacheFiles: loading 1 cache files, memory-mapping=enabled
+[2026.10.23-23.56.49:662][  0]LogAssetRegistry: Display: Asset registry cache read as 156.1 MiB from ../../../../TPSGunsDemo/TPSGunsDemo/Intermediate/CachedAssetRegistry/CachedAssetRegistry_0_A282012447A03A5680C55B8428D15793.bin (memory-mapped=yes)
+[2026.10.23-23.56.49:663][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.097s loading caches from ../../../../TPSGunsDemo/TPSGunsDemo/Intermediate/CachedAssetRegistry.
+[2026.10.23-23.56.49:730][  0]LogAbilitySystem: Display: Processing InitializeRuntimeObjectLibrary.
+[2026.10.23-23.56.49:731][  0]LogAbilitySystem: Display: Processing InitializeRuntimeObjectLibrary.
+[2026.10.23-23.56.49:734][  0]LogGameFeatures: Display: Game feature 'TopDownArena' transitioned successfully. Ending state: Registered [Registered, Active]
+[2026.10.23-23.56.49:744][  0]LogAbilitySystem: Display: Processing InitializeRuntimeObjectLibrary.
+[2026.10.23-23.56.49:749][  0]LogGameFeatures: Display: Game feature 'ShooterCore' transitioned successfully. Ending state: Registered [Registered, Active]
+[2026.10.23-23.56.49:754][  0]LogGameFeatures: Display: Game feature 'ShooterExplorer' transitioned successfully. Ending state: Registered [Registered, Active]
+[2026.10.23-23.56.49:758][  0]LogAbilitySystem: Display: Processing InitializeRuntimeObjectLibrary.
+[2026.10.23-23.56.49:761][  0]LogGameFeatures: Display: Game feature 'ShooterMaps' transitioned successfully. Ending state: Registered [Registered, Active]
+[2026.10.23-23.56.49:769][  0]LogGameFeatures: Display: Game feature 'ShooterTests' transitioned successfully. Ending state: Registered [Registered, Active]
+[2026.10.23-23.56.49:769][  0]LogGameFeatures: Display: Total built in plugin load time 0.0491s
+[2026.10.23-23.56.49:769][  0]LogLyra: Display: Startup job "InitializeGameplayCueManager()" starting
+[2026.10.23-23.56.49:769][  0]LogLyra: Display: Startup job "InitializeGameplayCueManager()" took 0.00 seconds to complete
+[2026.10.23-23.56.49:769][  0]LogLyra: Display: Startup job "GetGameData()" starting
+[2026.10.23-23.56.49:770][  0]LogLyra: Display: Startup job "GetGameData()" took 0.00 seconds to complete
+[2026.10.23-23.56.49:770][  0]LogLyra: Display: All startup jobs took 0.00 seconds to complete
+[2026.10.23-23.56.49:782][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.10.23-23.56.49:788][  0]LogModelContextProtocol: Warning: Data transmitted via this plugin to your connected LLM service is Licensed Technology under the UE EULA. You are responsible for ensuring your LLM provider does not use it as training input. See Section 6(e) of the UE EULA for full terms.
+[2026.10.23-23.56.49:829][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.10.23-23.56.50:130][  0]LogCsvProfiler: Display: Metadata set : raytracing="0"
+[2026.10.23-23.56.50:251][  0]LogToolsetRegistry: Display: Registering Toolset AutomationTestToolset.AutomationTestToolset
+[2026.10.23-23.56.50:255][  0]LogToolsetRegistry: Display: Registering Toolset ConfigSettingsToolset.ConfigSettingsToolset
+[2026.10.23-23.56.50:257][  0]LogToolsetRegistry: Display: Registering Toolset DataRegistryToolset.DataRegistryTools
+[2026.10.23-23.56.50:260][  0]LogToolsetRegistry: Display: Registering Toolset DataflowAgent.DataflowAgentToolset
+[2026.10.23-23.56.50:262][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.EditorAppToolset
+[2026.10.23-23.56.50:262][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.LogsToolset
+[2026.10.23-23.56.50:263][  0]LogToolsetRegistry: Display: Registering Toolset GameFeaturesToolset.GameFeaturesToolset
+[2026.10.23-23.56.50:265][  0]LogToolsetRegistry: Display: Registering Toolset GameplayTagsToolset.GameplayTagsToolset
+[2026.10.23-23.56.50:266][  0]LogToolsetRegistry: Display: Registering Toolset GASToolsets.GameplayCueToolset
+[2026.10.23-23.56.50:267][  0]LogToolsetRegistry: Display: Registering Toolset GASToolsets.AttributeSetToolset
+[2026.10.23-23.56.50:267][  0]LogToolsetRegistry: Display: Registering Toolset GASToolsets.AbilitySystemInspectorToolset
+[2026.10.23-23.56.50:271][  0]LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Info
+[2026.10.23-23.56.50:276][  0]LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Component
+[2026.10.23-23.56.50:276][  0]LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Blueprint
+[2026.10.23-23.56.50:290][  0]LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_System
+[2026.10.23-23.56.50:291][  0]LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Assets
+[2026.10.23-23.56.50:295][  0]LogToolsetRegistry: Display: Registering Toolset PhysicsToolsets.PhysicsAssetToolset
+[2026.10.23-23.56.50:299][  0]LogToolsetRegistry: Display: Registering Toolset PCGToolset.PCGToolset
+[2026.10.23-23.56.50:299][  0]LogToolsetRegistry: Display: Registering Toolset PCGToolset.PCGSpatialToolset
+[2026.10.23-23.56.50:302][  0]LogToolsetRegistry: Display: Registering Toolset PluginToolset.PluginToolset
+[2026.10.23-23.56.50:303][  0]LogToolsetRegistry: Display: Registering Toolset SemanticSearchToolset.SemanticSearchToolset
+[2026.10.23-23.56.50:305][  0]LogToolsetRegistry: Display: Registering Toolset SlateInspectorToolset.SlateInspectorToolset
+[2026.10.23-23.56.50:306][  0]LogToolsetRegistry: Display: Registering Toolset WorldConditionsToolset.WorldConditionTools
+[2026.10.23-23.56.50:313][  0]LogToolsetRegistry: Display: Registering Toolset UMGToolSet.UMGToolSet
+[2026.10.23-23.56.50:333][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/StateTreeToolset/Content/Python/init_unreal.py... started...
+[2026.10.23-23.56.50:396][  0]LogToolsetRegistry: Display: Registering Toolset state_tree_toolset.toolsets.state_tree.StateTreeTools
+[2026.10.23-23.56.50:397][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/StateTreeToolset/Content/Python/init_unreal.py... took 63.012 ms
+[2026.10.23-23.56.50:397][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/NiagaraToolsets/Content/Python/init_unreal.py... started...
+[2026.10.23-23.56.50:401][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/NiagaraToolsets/Content/Python/init_unreal.py... took 4.852 ms (total: 67.865 ms)
+[2026.10.23-23.56.50:401][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... started...
+[2026.10.23-23.56.50:443][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.actor.ActorTools
+[2026.10.23-23.56.50:443][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.asset.AssetTools
+[2026.10.23-23.56.50:447][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.blueprint.BlueprintTools
+[2026.10.23-23.56.50:447][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.curve_table.CurveTableTools
+[2026.10.23-23.56.50:447][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_asset.DataAssetTools
+[2026.10.23-23.56.50:447][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_table.DataTableTools
+[2026.10.23-23.56.50:448][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material.MaterialTools
+[2026.10.23-23.56.50:448][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material_instance.MaterialInstanceTools
+[2026.10.23-23.56.50:449][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.object.ObjectTools
+[2026.10.23-23.56.50:449][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.primitive.PrimitiveTools
+[2026.10.23-23.56.50:451][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.scene.SceneTools
+[2026.10.23-23.56.50:452][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.skeletal_mesh.SkeletalMeshTools
+[2026.10.23-23.56.50:453][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.static_mesh.StaticMeshTools
+[2026.10.23-23.56.50:453][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.string_table.StringTableTools
+[2026.10.23-23.56.50:453][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.programmatic.ProgrammaticToolset
+[2026.10.23-23.56.50:453][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.texture.TextureTools
+[2026.10.23-23.56.50:453][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... took 51.945 ms (total: 119.810 ms)
+[2026.10.23-23.56.50:453][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/ConversationToolset/Content/Python/init_unreal.py... started...
+[2026.10.23-23.56.50:457][  0]LogToolsetRegistry: Display: Registering Toolset conversation_toolset.toolsets.conversation.ConversationTools
+[2026.10.23-23.56.50:457][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/ConversationToolset/Content/Python/init_unreal.py... took 3.826 ms (total: 123.636 ms)
+[2026.10.23-23.56.50:457][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/AnimationAssistantToolset/Content/Python/init_unreal.py... started...
+[2026.10.23-23.56.50:481][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.controlrig.ControlRigTools
+[2026.10.23-23.56.50:485][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.sequencer.SequencerTools
+[2026.10.23-23.56.50:486][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.keyframing.SequencerKeyframingTools
+[2026.10.23-23.56.50:489][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.controlrig_sequencer.SequencerControlRigTools
+[2026.10.23-23.56.50:489][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.outliner.SequencerOutlinerTools
+[2026.10.23-23.56.50:491][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.conditions.SequencerConditionTools
+[2026.10.23-23.56.50:491][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.custom_bindings.SequencerCustomBindingTools
+[2026.10.23-23.56.50:491][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.import_export.SequencerImportExportTools
+[2026.10.23-23.56.50:511][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/AnimationAssistantToolset/Content/Python/init_unreal.py... took 53.778 ms (total: 177.415 ms)
+[2026.10.23-23.56.50:511][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/AIModuleToolset/Content/Python/init_unreal.py... started...
+[2026.10.23-23.56.50:515][  0]LogToolsetRegistry: Display: Registering Toolset aimodule_toolset.toolsets.behavior_tree.BehaviorTreeTools
+[2026.10.23-23.56.50:515][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/AIModuleToolset/Content/Python/init_unreal.py... took 3.921 ms (total: 181.336 ms)
+[2026.10.23-23.56.50:515][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... started...
+[2026.10.23-23.56.50:515][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... took 253 us (total: 181.590 ms)
+[2026.10.23-23.56.50:515][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
+[2026.10.23-23.56.50:519][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 3.723 ms (total: 185.314 ms)
+[2026.10.23-23.56.50:519][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.10.23-23.56.50:531][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 12.722 ms (total: 198.037 ms)
+[2026.10.23-23.56.50:531][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/MovieScene/MovieRenderPipeline/Content/Python/init_unreal.py... started...
+[2026.10.23-23.56.50:534][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/MovieScene/MovieRenderPipeline/Content/Python/init_unreal.py... took 2.038 ms (total: 200.075 ms)
+[2026.10.23-23.56.50:534][  0]LogPythonScriptCommandlet: Display: Running Python script: D:/TPSGunsDemo/TPSGunsDemo/SourceArt/Characters/Siris_Youyou/AnimationTools/deploy_snowbreak_animation_layers.py
+[2026.10.23-23.56.56:643][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire.SF_Rifle_Idle_Hipfire:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.56:655][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS.SF_Rifle_Idle_ADS:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.56:663][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready.SF_Unarmed_Idle_Ready:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.56:674][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget.SF_Rifle_IdleBreak_Fidget:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.56:676][  0]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget.SF_Rifle_IdleBreak_Fidget (Required Memory Estimate: 13.78 MB)
+[2026.10.23-23.56.56:950][  0]LogAnimationCompression: Display: Storing compressed animation data for /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget.SF_Rifle_IdleBreak_Fidget, at AnimationSequence/3be725b20a16d3ccb4a1ce09522712978a4714af
+[2026.10.23-23.56.56:963][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget.SF_Unarmed_IdleBreak_Fidget:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.56:965][  0]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget.SF_Unarmed_IdleBreak_Fidget (Required Memory Estimate: 13.78 MB)
+[2026.10.23-23.56.57:273][  0]LogAnimationCompression: Display: Storing compressed animation data for /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget.SF_Unarmed_IdleBreak_Fidget, at AnimationSequence/f6d616ea669a4a006d4a32c9d16e94fa2c98e805
+[2026.10.23-23.56.57:283][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop.SF_Rifle_Jump_Start_Loop:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.57:291][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop.SF_Rifle_Jump_Fall_Loop:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.57:299][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop.SF_Unarmed_Jump_Start_Loop:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.57:307][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop.SF_Unarmed_Jump_Fall_Loop:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.57:315][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd.SF_Rifle_Jog_Fwd:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.57:315][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd.SF_Rifle_Jog_Fwd:AN_FootPlant_Left_C_0
+[2026.10.23-23.56.57:315][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd.SF_Rifle_Jog_Fwd:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.57:315][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd.SF_Rifle_Jog_Fwd:AN_FootPlant_Right_C_0
+[2026.10.23-23.56.57:315][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd.SF_Rifle_Jog_Fwd:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.57:316][  0]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd.SF_Rifle_Jog_Fwd (Required Memory Estimate: 2.77 MB)
+[2026.10.23-23.56.57:374][  0]LogAnimationCompression: Display: Storing compressed animation data for /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd.SF_Rifle_Jog_Fwd, at AnimationSequence/317f730fa428369397a5d5907ccda0c9a3155210
+[2026.10.23-23.56.57:383][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd.SF_Rifle_Jog_Bwd:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.57:383][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd.SF_Rifle_Jog_Bwd:AN_FootPlant_Left_C_3
+[2026.10.23-23.56.57:383][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd.SF_Rifle_Jog_Bwd:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.57:384][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd.SF_Rifle_Jog_Bwd:AN_FootPlant_Right_C_3
+[2026.10.23-23.56.57:384][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd.SF_Rifle_Jog_Bwd:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.57:385][  0]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd.SF_Rifle_Jog_Bwd (Required Memory Estimate: 2.77 MB)
+[2026.10.23-23.56.57:421][  0]LogAnimationCompression: Display: Storing compressed animation data for /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd.SF_Rifle_Jog_Bwd, at AnimationSequence/1631942769f080ad92fa21db01bcb2b3ff018ec5
+[2026.10.23-23.56.57:431][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left.SF_Rifle_Jog_Left:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.57:431][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left.SF_Rifle_Jog_Left:AN_FootPlant_Left_C_3
+[2026.10.23-23.56.57:431][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left.SF_Rifle_Jog_Left:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.57:431][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left.SF_Rifle_Jog_Left:AN_FootPlant_Right_C_3
+[2026.10.23-23.56.57:431][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left.SF_Rifle_Jog_Left:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.57:433][  0]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left.SF_Rifle_Jog_Left (Required Memory Estimate: 2.77 MB)
+[2026.10.23-23.56.57:464][  0]LogAnimationCompression: Display: Storing compressed animation data for /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left.SF_Rifle_Jog_Left, at AnimationSequence/bea5c5ba00fdc1e7e6630e640267dddd1d507154
+[2026.10.23-23.56.57:475][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right.SF_Rifle_Jog_Right:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.57:475][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right.SF_Rifle_Jog_Right:AN_FootPlant_Left_C_2
+[2026.10.23-23.56.57:475][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right.SF_Rifle_Jog_Right:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.57:475][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right.SF_Rifle_Jog_Right:AN_FootPlant_Right_C_2
+[2026.10.23-23.56.57:475][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right.SF_Rifle_Jog_Right:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.57:476][  0]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right.SF_Rifle_Jog_Right (Required Memory Estimate: 2.77 MB)
+[2026.10.23-23.56.57:531][  0]LogAnimationCompression: Display: Storing compressed animation data for /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right.SF_Rifle_Jog_Right, at AnimationSequence/5b7ec7096bcb240deb9a816bbf1080dd7cc0d478
+[2026.10.23-23.56.57:541][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd.SF_Unarmed_Jog_Fwd:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.57:541][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd.SF_Unarmed_Jog_Fwd:AN_FootPlant_Left_C_3
+[2026.10.23-23.56.57:541][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd.SF_Unarmed_Jog_Fwd:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.57:541][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd.SF_Unarmed_Jog_Fwd:AN_FootPlant_Right_C_3
+[2026.10.23-23.56.57:541][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd.SF_Unarmed_Jog_Fwd:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.57:542][  0]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd.SF_Unarmed_Jog_Fwd (Required Memory Estimate: 2.77 MB)
+[2026.10.23-23.56.57:606][  0]LogAnimationCompression: Display: Storing compressed animation data for /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd.SF_Unarmed_Jog_Fwd, at AnimationSequence/904f758b7e64fb9904c273ba42c9f0362229ed0b
+[2026.10.23-23.56.57:616][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd.SF_Unarmed_Jog_Bwd:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.57:616][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd.SF_Unarmed_Jog_Bwd:AN_FootPlant_Left_C_3
+[2026.10.23-23.56.57:616][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd.SF_Unarmed_Jog_Bwd:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.57:616][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd.SF_Unarmed_Jog_Bwd:AN_FootPlant_Right_C_3
+[2026.10.23-23.56.57:616][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd.SF_Unarmed_Jog_Bwd:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.57:617][  0]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd.SF_Unarmed_Jog_Bwd (Required Memory Estimate: 2.77 MB)
+[2026.10.23-23.56.57:703][  0]LogAnimationCompression: Display: Storing compressed animation data for /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd.SF_Unarmed_Jog_Bwd, at AnimationSequence/678c5c85070c8ead662bfe46347ee464a09f6aa3
+[2026.10.23-23.56.57:712][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left.SF_Unarmed_Jog_Left:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.57:712][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left.SF_Unarmed_Jog_Left:AN_FootPlant_Left_C_3
+[2026.10.23-23.56.57:712][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left.SF_Unarmed_Jog_Left:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.57:712][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left.SF_Unarmed_Jog_Left:AN_FootPlant_Right_C_3
+[2026.10.23-23.56.57:712][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left.SF_Unarmed_Jog_Left:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.57:714][  0]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left.SF_Unarmed_Jog_Left (Required Memory Estimate: 2.77 MB)
+[2026.10.23-23.56.57:900][  0]LogAnimationCompression: Display: Storing compressed animation data for /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left.SF_Unarmed_Jog_Left, at AnimationSequence/411f17110c0b2713b9baf06bf43489f145f77efc
+[2026.10.23-23.56.57:911][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right.SF_Unarmed_Jog_Right:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.57:911][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right.SF_Unarmed_Jog_Right:AN_FootPlant_Left_C_3
+[2026.10.23-23.56.57:911][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right.SF_Unarmed_Jog_Right:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.57:911][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right.SF_Unarmed_Jog_Right:AN_FootPlant_Right_C_3
+[2026.10.23-23.56.57:911][  0]LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right.SF_Unarmed_Jog_Right:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.57:912][  0]LogAnimationCompression: Display: Building compressed animation data for AnimSequence /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right.SF_Unarmed_Jog_Right (Required Memory Estimate: 2.77 MB)
+[2026.10.23-23.56.58:022][  0]LogAnimationCompression: Display: Storing compressed animation data for /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right.SF_Unarmed_Jog_Right, at AnimationSequence/cf0194b1246d7f8548f7004b192e6c470fb14f48
+[2026.10.23-23.56.58:383][  0]LogSourceControl: Display: Uncontrolled Changelist persistency file loaded ../../../../TPSGunsDemo/TPSGunsDemo/Saved/SourceControl/UncontrolledChangelists.json
+[2026.10.23-23.56.59:128][  0]LogPythonScriptCommandlet: Display: Python script executed successfully
+[2026.10.23-23.56.59:128][  0]LogInit: Display: 
+[2026.10.23-23.56.59:128][  0]LogInit: Display: Warning/Error Summary (Unique only)
+[2026.10.23-23.56.59:128][  0]LogInit: Display: -----------------------------------
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogModelContextProtocol: Warning: Data transmitted via this plugin to your connected LLM service is Licensed Technology under the UE EULA. You are responsible for ensuring your LLM provider does not use it as training input. See Section 6(e) of the UE EULA for full terms.
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire.SF_Rifle_Idle_Hipfire:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS.SF_Rifle_Idle_ADS:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready.SF_Unarmed_Idle_Ready:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget.SF_Rifle_IdleBreak_Fidget:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget.SF_Unarmed_IdleBreak_Fidget:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop.SF_Rifle_Jump_Start_Loop:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop.SF_Rifle_Jump_Fall_Loop:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop.SF_Unarmed_Jump_Start_Loop:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop.SF_Unarmed_Jump_Fall_Loop:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd.SF_Rifle_Jog_Fwd:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd.SF_Rifle_Jog_Fwd:AN_FootPlant_Left_C_0
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd.SF_Rifle_Jog_Fwd:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd.SF_Rifle_Jog_Fwd:AN_FootPlant_Right_C_0
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd.SF_Rifle_Jog_Fwd:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd.SF_Rifle_Jog_Bwd:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd.SF_Rifle_Jog_Bwd:AN_FootPlant_Left_C_3
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd.SF_Rifle_Jog_Bwd:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.59:128][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd.SF_Rifle_Jog_Bwd:AN_FootPlant_Right_C_3
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd.SF_Rifle_Jog_Bwd:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left.SF_Rifle_Jog_Left:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left.SF_Rifle_Jog_Left:AN_FootPlant_Left_C_3
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left.SF_Rifle_Jog_Left:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left.SF_Rifle_Jog_Left:AN_FootPlant_Right_C_3
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left.SF_Rifle_Jog_Left:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right.SF_Rifle_Jog_Right:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right.SF_Rifle_Jog_Right:AN_FootPlant_Left_C_2
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right.SF_Rifle_Jog_Right:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right.SF_Rifle_Jog_Right:AN_FootPlant_Right_C_2
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right.SF_Rifle_Jog_Right:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd.SF_Unarmed_Jog_Fwd:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd.SF_Unarmed_Jog_Fwd:AN_FootPlant_Left_C_3
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd.SF_Unarmed_Jog_Fwd:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd.SF_Unarmed_Jog_Fwd:AN_FootPlant_Right_C_3
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd.SF_Unarmed_Jog_Fwd:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd.SF_Unarmed_Jog_Bwd:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd.SF_Unarmed_Jog_Bwd:AN_FootPlant_Left_C_3
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd.SF_Unarmed_Jog_Bwd:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd.SF_Unarmed_Jog_Bwd:AN_FootPlant_Right_C_3
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd.SF_Unarmed_Jog_Bwd:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left.SF_Unarmed_Jog_Left:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left.SF_Unarmed_Jog_Left:AN_FootPlant_Left_C_3
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left.SF_Unarmed_Jog_Left:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left.SF_Unarmed_Jog_Left:AN_FootPlant_Right_C_3
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left.SF_Unarmed_Jog_Left:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right.SF_Unarmed_Jog_Right:FbxAnimSequenceImportData_0
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right.SF_Unarmed_Jog_Right:AN_FootPlant_Left_C_3
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right.SF_Unarmed_Jog_Right:AnimNotify_LyraContextEffects_0
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right.SF_Unarmed_Jog_Right:AN_FootPlant_Right_C_3
+[2026.10.23-23.56.59:129][  0]LogInit: Display: LogAnimationCompression: Warning: EnsureDependenciesAreLoaded: [ConditionalPostLoad Dependency] /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right.SF_Unarmed_Jog_Right:AnimNotify_LyraContextEffects_1
+[2026.10.23-23.56.59:129][  0]LogInit: Display: 
+[2026.10.23-23.56.59:129][  0]LogInit: Display: Success - 0 error(s), 50 warning(s)
+[2026.10.23-23.56.59:129][  0]LogInit: Display: 
+
+Execution of commandlet took:  8.80 seconds, PeakPhysMemoryMB=3029 MB, PeakVirtMemoryMB=2949 MB
+[2026.10.23-23.57.01:210][  0]LogToolsetRegistry: Display: Unregistering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.10.23-23.57.01:210][  0]LogToolsetRegistry: Display: Unregistering Toolset AIAssistant.AIAssistantToolset
+[2026.10.23-23.57.01:210][  0]LogToolsetRegistry: Display: Unregistering Toolset AutomationTestToolset.AutomationTestToolset
+[2026.10.23-23.57.01:210][  0]LogToolsetRegistry: Display: Unregistering Toolset SlateInspectorToolset.SlateInspectorToolset
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/add_controls_for_selected_PY.add_controls_for_selected' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/add_null_above_selected_PY.add_null_above_selected' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_translation_rotation' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_translation_all' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_translation_x' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_translation_y' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_translation_z' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_rotation' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_scale' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/rename_items_PY.search_replace_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/rename_items_PY.add_prefix_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/rename_items_PY.add_suffix_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/rename_items_PY.do_rename_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/set_bone_reference_pose_PY.set_bone_reference_pose' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/EditorToolset/Python/editor_toolset/toolsets/blueprint_PY.ContainerType' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/EditorToolset/Python/editor_toolset/toolsets/material_instance_PY.MaterialParameterType' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/AnimationAssistantToolset/Python/animation_toolset/toolsets/controlrig_PY.EventType' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:385][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/add_controls_for_selected_PY.ControlOutputFormat' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.23-23.57.01:389][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+[2026.10.23-23.57.01:389][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.10.23-23.57.01:728][  0]LogShaderCompilers: Display: Exiting ShaderCompilingThread
+[2026.10.23-23.57.01:757][  0]LogSourceControl: Display: Uncontrolled Changelist persistency file saved ../../../../TPSGunsDemo/TPSGunsDemo/Saved/SourceControl/UncontrolledChangelists.json

@@ -1,0 +1,1859 @@
+{
+  "resource_root": "E:\\SnowbreakResourceWork\\Downloaded",
+  "archives": [
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\App_Engine-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\App_Engine-WindowsNoEditor.pak",
+      "size_bytes": 721022568,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\APP_Game_Blueprints_0-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\APP_Game_Blueprints_0-WindowsNoEditor.pak",
+      "size_bytes": 2772737,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\APP_Game_Characters_0-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\APP_Game_Characters_0-WindowsNoEditor.pak",
+      "size_bytes": 202210415,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\APP_Game_Characters_1-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\APP_Game_Characters_1-WindowsNoEditor.pak",
+      "size_bytes": 200573330,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\APP_Game_Characters_2-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\APP_Game_Characters_2-WindowsNoEditor.pak",
+      "size_bytes": 200168870,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\APP_Game_Characters_3-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\APP_Game_Characters_3-WindowsNoEditor.pak",
+      "size_bytes": 196780662,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\APP_Game_Characters_4-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\APP_Game_Characters_4-WindowsNoEditor.pak",
+      "size_bytes": 198778079,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\APP_Game_Characters_5-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\APP_Game_Characters_5-WindowsNoEditor.pak",
+      "size_bytes": 185404546,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\APP_Game_Props_0-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\APP_Game_Props_0-WindowsNoEditor.pak",
+      "size_bytes": 10483215,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\App_PluginEngine-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\App_PluginEngine-WindowsNoEditor.pak",
+      "size_bytes": 4146543,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Engine-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Engine-WindowsNoEditor.pak",
+      "size_bytes": 9465702,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_0-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_0-WindowsNoEditor.pak",
+      "size_bytes": 26205553,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_1-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_1-WindowsNoEditor.pak",
+      "size_bytes": 22420214,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_10-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_10-WindowsNoEditor.pak",
+      "size_bytes": 25824015,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_11-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_11-WindowsNoEditor.pak",
+      "size_bytes": 26982607,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_12-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_12-WindowsNoEditor.pak",
+      "size_bytes": 24203279,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_13-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_13-WindowsNoEditor.pak",
+      "size_bytes": 68837686,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_14-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_14-WindowsNoEditor.pak",
+      "size_bytes": 22403185,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_15-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_15-WindowsNoEditor.pak",
+      "size_bytes": 31748687,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_16-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_16-WindowsNoEditor.pak",
+      "size_bytes": 28330879,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_17-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_17-WindowsNoEditor.pak",
+      "size_bytes": 39757743,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_18-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_18-WindowsNoEditor.pak",
+      "size_bytes": 26238022,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_19-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_19-WindowsNoEditor.pak",
+      "size_bytes": 83403919,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_2-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_2-WindowsNoEditor.pak",
+      "size_bytes": 23501974,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_20-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_20-WindowsNoEditor.pak",
+      "size_bytes": 87029887,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_21-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_21-WindowsNoEditor.pak",
+      "size_bytes": 27025823,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_3-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_3-WindowsNoEditor.pak",
+      "size_bytes": 17133430,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_4-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_4-WindowsNoEditor.pak",
+      "size_bytes": 15961446,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_5-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_5-WindowsNoEditor.pak",
+      "size_bytes": 15712726,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_6-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_6-WindowsNoEditor.pak",
+      "size_bytes": 20499462,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_7-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_7-WindowsNoEditor.pak",
+      "size_bytes": 26409878,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_8-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_8-WindowsNoEditor.pak",
+      "size_bytes": 23730383,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Blueprints_9-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Blueprints_9-WindowsNoEditor.pak",
+      "size_bytes": 23062623,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_0-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_0-WindowsNoEditor.pak",
+      "size_bytes": 45038095,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_1-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_1-WindowsNoEditor.pak",
+      "size_bytes": 41219094,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_10-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_10-WindowsNoEditor.pak",
+      "size_bytes": 28067455,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_100-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_100-WindowsNoEditor.pak",
+      "size_bytes": 51481279,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_101-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_101-WindowsNoEditor.pak",
+      "size_bytes": 167088159,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_102-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_102-WindowsNoEditor.pak",
+      "size_bytes": 195808305,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_103-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_103-WindowsNoEditor.pak",
+      "size_bytes": 170991823,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_104-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_104-WindowsNoEditor.pak",
+      "size_bytes": 143557423,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_105-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_105-WindowsNoEditor.pak",
+      "size_bytes": 157619887,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_106-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_106-WindowsNoEditor.pak",
+      "size_bytes": 125098655,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_107-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_107-WindowsNoEditor.pak",
+      "size_bytes": 173099151,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_108-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_108-WindowsNoEditor.pak",
+      "size_bytes": 174157679,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_109-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_109-WindowsNoEditor.pak",
+      "size_bytes": 155822751,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_11-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_11-WindowsNoEditor.pak",
+      "size_bytes": 53068319,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_110-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_110-WindowsNoEditor.pak",
+      "size_bytes": 175738911,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_111-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_111-WindowsNoEditor.pak",
+      "size_bytes": 116619679,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_112-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_112-WindowsNoEditor.pak",
+      "size_bytes": 153809167,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_113-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_113-WindowsNoEditor.pak",
+      "size_bytes": 185493327,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_114-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_114-WindowsNoEditor.pak",
+      "size_bytes": 145903631,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_115-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_115-WindowsNoEditor.pak",
+      "size_bytes": 183672623,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_116-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_116-WindowsNoEditor.pak",
+      "size_bytes": 167353199,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_117-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_117-WindowsNoEditor.pak",
+      "size_bytes": 124195919,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_118-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_118-WindowsNoEditor.pak",
+      "size_bytes": 164486799,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_119-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_119-WindowsNoEditor.pak",
+      "size_bytes": 160035951,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_12-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_12-WindowsNoEditor.pak",
+      "size_bytes": 53309382,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_120-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_120-WindowsNoEditor.pak",
+      "size_bytes": 153299967,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_121-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_121-WindowsNoEditor.pak",
+      "size_bytes": 187002303,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_122-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_122-WindowsNoEditor.pak",
+      "size_bytes": 180218335,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_123-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_123-WindowsNoEditor.pak",
+      "size_bytes": 155409919,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_124-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_124-WindowsNoEditor.pak",
+      "size_bytes": 162808303,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_125-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_125-WindowsNoEditor.pak",
+      "size_bytes": 42751935,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_13-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_13-WindowsNoEditor.pak",
+      "size_bytes": 55802655,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_14-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_14-WindowsNoEditor.pak",
+      "size_bytes": 43171935,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_15-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_15-WindowsNoEditor.pak",
+      "size_bytes": 31552991,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_16-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_16-WindowsNoEditor.pak",
+      "size_bytes": 27087030,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_17-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_17-WindowsNoEditor.pak",
+      "size_bytes": 66416230,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_18-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_18-WindowsNoEditor.pak",
+      "size_bytes": 52426335,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_19-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_19-WindowsNoEditor.pak",
+      "size_bytes": 58780950,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_2-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_2-WindowsNoEditor.pak",
+      "size_bytes": 44949302,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_20-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_20-WindowsNoEditor.pak",
+      "size_bytes": 67612143,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_21-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_21-WindowsNoEditor.pak",
+      "size_bytes": 68352799,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_22-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_22-WindowsNoEditor.pak",
+      "size_bytes": 71453663,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_23-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_23-WindowsNoEditor.pak",
+      "size_bytes": 68958719,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_24-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_24-WindowsNoEditor.pak",
+      "size_bytes": 64159894,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_25-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_25-WindowsNoEditor.pak",
+      "size_bytes": 69271926,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_26-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_26-WindowsNoEditor.pak",
+      "size_bytes": 58182895,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_27-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_27-WindowsNoEditor.pak",
+      "size_bytes": 63637791,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_28-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_28-WindowsNoEditor.pak",
+      "size_bytes": 59217234,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_29-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_29-WindowsNoEditor.pak",
+      "size_bytes": 58321378,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_3-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_3-WindowsNoEditor.pak",
+      "size_bytes": 42457407,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_30-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_30-WindowsNoEditor.pak",
+      "size_bytes": 56399167,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_31-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_31-WindowsNoEditor.pak",
+      "size_bytes": 56396831,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_32-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_32-WindowsNoEditor.pak",
+      "size_bytes": 59812815,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_33-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_33-WindowsNoEditor.pak",
+      "size_bytes": 64481727,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_34-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_34-WindowsNoEditor.pak",
+      "size_bytes": 64310822,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_35-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_35-WindowsNoEditor.pak",
+      "size_bytes": 64433199,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_36-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_36-WindowsNoEditor.pak",
+      "size_bytes": 63415631,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_37-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_37-WindowsNoEditor.pak",
+      "size_bytes": 64138543,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_38-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_38-WindowsNoEditor.pak",
+      "size_bytes": 63126415,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_39-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_39-WindowsNoEditor.pak",
+      "size_bytes": 26042239,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_4-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_4-WindowsNoEditor.pak",
+      "size_bytes": 42622918,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_40-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_40-WindowsNoEditor.pak",
+      "size_bytes": 44952230,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_41-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_41-WindowsNoEditor.pak",
+      "size_bytes": 36677743,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_42-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_42-WindowsNoEditor.pak",
+      "size_bytes": 64504223,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_43-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_43-WindowsNoEditor.pak",
+      "size_bytes": 35931807,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_44-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_44-WindowsNoEditor.pak",
+      "size_bytes": 50547814,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_45-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_45-WindowsNoEditor.pak",
+      "size_bytes": 50261983,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_46-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_46-WindowsNoEditor.pak",
+      "size_bytes": 49586431,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_47-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_47-WindowsNoEditor.pak",
+      "size_bytes": 56496998,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_48-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_48-WindowsNoEditor.pak",
+      "size_bytes": 63893279,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_49-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_49-WindowsNoEditor.pak",
+      "size_bytes": 38802719,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_5-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_5-WindowsNoEditor.pak",
+      "size_bytes": 52805071,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_50-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_50-WindowsNoEditor.pak",
+      "size_bytes": 37807119,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_51-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_51-WindowsNoEditor.pak",
+      "size_bytes": 62779615,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_52-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_52-WindowsNoEditor.pak",
+      "size_bytes": 50579503,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_53-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_53-WindowsNoEditor.pak",
+      "size_bytes": 45752050,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_54-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_54-WindowsNoEditor.pak",
+      "size_bytes": 43363919,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_55-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_55-WindowsNoEditor.pak",
+      "size_bytes": 49838102,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_56-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_56-WindowsNoEditor.pak",
+      "size_bytes": 46900447,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_57-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_57-WindowsNoEditor.pak",
+      "size_bytes": 48608175,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_58-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_58-WindowsNoEditor.pak",
+      "size_bytes": 45783151,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_59-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_59-WindowsNoEditor.pak",
+      "size_bytes": 49315775,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_6-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_6-WindowsNoEditor.pak",
+      "size_bytes": 34205839,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_60-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_60-WindowsNoEditor.pak",
+      "size_bytes": 53800079,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_61-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_61-WindowsNoEditor.pak",
+      "size_bytes": 22995007,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_62-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_62-WindowsNoEditor.pak",
+      "size_bytes": 57759030,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_63-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_63-WindowsNoEditor.pak",
+      "size_bytes": 39160719,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_64-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_64-WindowsNoEditor.pak",
+      "size_bytes": 51459775,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_65-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_65-WindowsNoEditor.pak",
+      "size_bytes": 56524950,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_66-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_66-WindowsNoEditor.pak",
+      "size_bytes": 57801519,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_67-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_67-WindowsNoEditor.pak",
+      "size_bytes": 51949375,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_68-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_68-WindowsNoEditor.pak",
+      "size_bytes": 52522047,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_69-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_69-WindowsNoEditor.pak",
+      "size_bytes": 63872063,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_7-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_7-WindowsNoEditor.pak",
+      "size_bytes": 37415631,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_70-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_70-WindowsNoEditor.pak",
+      "size_bytes": 54802127,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_71-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_71-WindowsNoEditor.pak",
+      "size_bytes": 57790031,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_72-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_72-WindowsNoEditor.pak",
+      "size_bytes": 61473711,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_73-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_73-WindowsNoEditor.pak",
+      "size_bytes": 49984847,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_74-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_74-WindowsNoEditor.pak",
+      "size_bytes": 43747087,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_75-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_75-WindowsNoEditor.pak",
+      "size_bytes": 56019071,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_76-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_76-WindowsNoEditor.pak",
+      "size_bytes": 45655791,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_77-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_77-WindowsNoEditor.pak",
+      "size_bytes": 43448415,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_78-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_78-WindowsNoEditor.pak",
+      "size_bytes": 51977519,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_79-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_79-WindowsNoEditor.pak",
+      "size_bytes": 58268223,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_8-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_8-WindowsNoEditor.pak",
+      "size_bytes": 48614310,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_80-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_80-WindowsNoEditor.pak",
+      "size_bytes": 54352175,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_81-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_81-WindowsNoEditor.pak",
+      "size_bytes": 55058383,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_82-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_82-WindowsNoEditor.pak",
+      "size_bytes": 55573471,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_83-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_83-WindowsNoEditor.pak",
+      "size_bytes": 69445119,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_84-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_84-WindowsNoEditor.pak",
+      "size_bytes": 41923887,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_85-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_85-WindowsNoEditor.pak",
+      "size_bytes": 40860895,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_86-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_86-WindowsNoEditor.pak",
+      "size_bytes": 50566543,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_87-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_87-WindowsNoEditor.pak",
+      "size_bytes": 60026527,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_88-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_88-WindowsNoEditor.pak",
+      "size_bytes": 48934751,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_89-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_89-WindowsNoEditor.pak",
+      "size_bytes": 56583663,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_9-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_9-WindowsNoEditor.pak",
+      "size_bytes": 55245039,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_90-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_90-WindowsNoEditor.pak",
+      "size_bytes": 44458303,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_91-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_91-WindowsNoEditor.pak",
+      "size_bytes": 60827583,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_92-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_92-WindowsNoEditor.pak",
+      "size_bytes": 66746047,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_93-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_93-WindowsNoEditor.pak",
+      "size_bytes": 61113007,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_94-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_94-WindowsNoEditor.pak",
+      "size_bytes": 59771375,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_95-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_95-WindowsNoEditor.pak",
+      "size_bytes": 58830022,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_96-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_96-WindowsNoEditor.pak",
+      "size_bytes": 49800143,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_97-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_97-WindowsNoEditor.pak",
+      "size_bytes": 60640463,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_98-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_98-WindowsNoEditor.pak",
+      "size_bytes": 57138207,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Characters_99-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Characters_99-WindowsNoEditor.pak",
+      "size_bytes": 61183295,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Mod_0-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Mod_0-WindowsNoEditor.pak",
+      "size_bytes": 1396639,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_PreloadConfig_0-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_PreloadConfig_0-WindowsNoEditor.pak",
+      "size_bytes": 19333199,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Props_0-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Props_0-WindowsNoEditor.pak",
+      "size_bytes": 42574127,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Props_1-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Props_1-WindowsNoEditor.pak",
+      "size_bytes": 43785375,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Props_10-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Props_10-WindowsNoEditor.pak",
+      "size_bytes": 141034943,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Props_11-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Props_11-WindowsNoEditor.pak",
+      "size_bytes": 142219487,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Props_12-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Props_12-WindowsNoEditor.pak",
+      "size_bytes": 39554287,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Props_2-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Props_2-WindowsNoEditor.pak",
+      "size_bytes": 25284095,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Props_3-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Props_3-WindowsNoEditor.pak",
+      "size_bytes": 38398095,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Props_4-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Props_4-WindowsNoEditor.pak",
+      "size_bytes": 40879110,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Props_5-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Props_5-WindowsNoEditor.pak",
+      "size_bytes": 40175567,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Props_6-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Props_6-WindowsNoEditor.pak",
+      "size_bytes": 42676207,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Props_7-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Props_7-WindowsNoEditor.pak",
+      "size_bytes": 45127423,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Props_8-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Props_8-WindowsNoEditor.pak",
+      "size_bytes": 113787727,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Props_9-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Props_9-WindowsNoEditor.pak",
+      "size_bytes": 126470671,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Script_0-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Script_0-WindowsNoEditor.pak",
+      "size_bytes": 39735698,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Game_Settings_0-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Game_Settings_0-WindowsNoEditor.pak",
+      "size_bytes": 34992843,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_PluginEngine-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_PluginEngine-WindowsNoEditor.pak",
+      "size_bytes": 8990771,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Starter_Game_Blueprints_0-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Starter_Game_Blueprints_0-WindowsNoEditor.pak",
+      "size_bytes": 10579551,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Starter_Game_Blueprints_1-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Starter_Game_Blueprints_1-WindowsNoEditor.pak",
+      "size_bytes": 9313793,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Starter_Game_Characters_0-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Starter_Game_Characters_0-WindowsNoEditor.pak",
+      "size_bytes": 15555782,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Starter_Game_Characters_1-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Starter_Game_Characters_1-WindowsNoEditor.pak",
+      "size_bytes": 49354271,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Starter_Game_Characters_2-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Starter_Game_Characters_2-WindowsNoEditor.pak",
+      "size_bytes": 15846438,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Starter_Game_Characters_3-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Starter_Game_Characters_3-WindowsNoEditor.pak",
+      "size_bytes": 159150031,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Starter_Game_Characters_4-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Starter_Game_Characters_4-WindowsNoEditor.pak",
+      "size_bytes": 155783474,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Starter_Game_Characters_5-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Starter_Game_Characters_5-WindowsNoEditor.pak",
+      "size_bytes": 99461590,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Starter_Game_Mod_0-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Starter_Game_Mod_0-WindowsNoEditor.pak",
+      "size_bytes": 1818975,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\PAK_Starter_Game_Props_0-WindowsNoEditor.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\PAK_Starter_Game_Props_0-WindowsNoEditor.pak",
+      "size_bytes": 20271551,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_11_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_11_P.pak",
+      "size_bytes": 1639766,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_1_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_1_P.pak",
+      "size_bytes": 9123014,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_3_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_3_P.pak",
+      "size_bytes": 1189814,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_4_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_4_P.pak",
+      "size_bytes": 3173414,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_5_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_5_P.pak",
+      "size_bytes": 1980326,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_6_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_6_P.pak",
+      "size_bytes": 4154390,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_7_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_7_P.pak",
+      "size_bytes": 2220262,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_9_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_NonUFS-WindowsNoEditor_9_P.pak",
+      "size_bytes": 2189910,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_ShaderPatch-WindowsNoEditor_0_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_ShaderPatch-WindowsNoEditor_0_P.pak",
+      "size_bytes": 2564406,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_11_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_11_P.pak",
+      "size_bytes": 12423951,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_1_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_1_P.pak",
+      "size_bytes": 491326543,
+      "extension": ".pak",
+      "standard_footer": true,
+      "pak_version": 12,
+      "index_offset": 22642189,
+      "index_size": 142912,
+      "encrypted_index": true,
+      "index_sha1": "18d1be5b5045722e48b03a67546303207c64f5ae",
+      "encryption_key_guid_bytes": "00000000000000000000000000000000",
+      "compression_methods": [
+        "Zlib"
+      ]
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_2_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_2_P.pak",
+      "size_bytes": 9840031,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_3_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_3_P.pak",
+      "size_bytes": 40973663,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_4_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_4_P.pak",
+      "size_bytes": 120007583,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_5_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_5_P.pak",
+      "size_bytes": 74558559,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_6_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_6_P.pak",
+      "size_bytes": 4125590,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_7_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_7_P.pak",
+      "size_bytes": 2342751,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    },
+    {
+      "path": "E:\\SnowbreakResourceWork\\Downloaded\\game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_9_P.pak",
+      "relative_path": "game\\Game\\Content\\Paks\\Patch_UFS-WindowsNoEditor_9_P.pak",
+      "size_bytes": 20225983,
+      "extension": ".pak",
+      "standard_footer": false,
+      "encrypted_index": null,
+      "note": "Standard UE Pak footer absent or invalid; inspect game-specific format."
+    }
+  ],
+  "archive_count": 205,
+  "total_bytes": 14202576991
+}

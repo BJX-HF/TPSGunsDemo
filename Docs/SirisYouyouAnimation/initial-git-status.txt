@@ -1,0 +1,42 @@
+ M Build/Scripts/Lyra.Automation.csproj
+ M Content/Audio/Sounds/Weapons/Rifle2/MSS_Weapons_Rifle2_Fire.uasset
+ M Content/Weapons/Recoil/DA_Recoil_Rifle_S.uasset
+ M Content/Weapons/Recoil/DA_Recoil_ak47.uasset
+ M Content/Weapons/ak47/Mesh/M_ak47_Steel.uasset
+ M Content/Weapons/ak47/Mesh/M_ak47_Wood.uasset
+ M Content/Weapons/ak47/Mesh/SK_ak47.uasset
+ M Content/Weapons/ak47/UI/T_ak47_Icon.uasset
+ M Docs/Weapons/Tools/bind_ak47.py
+ M Docs/Weapons/Tools/prepare_ak47.py
+ M Docs/Weapons/Tools/validate_ak47.py
+ M Docs/Weapons/ak47.md
+ M Plugins/GameFeatures/ShooterCore/Content/Experiences/B_ShooterGame_Perf.uasset
+ M Plugins/GameFeatures/ShooterCore/Content/Game/B_Hero_ShooterMannequin.uasset
+ M Plugins/GameFeatures/ShooterCore/Content/Game/HeroData_ShooterGame.uasset
+ M Plugins/GameFeatures/ShooterCore/Content/Weapons/Rifle/B_ak47.uasset
+ M README.md
+ M Source/LyraEditor/LyraEditor.Build.cs
+ M Source/LyraEditor/LyraEditor.cpp
+ M Source/LyraGame/Camera/LyraCameraModifier_WeaponRecoil.cpp
+ M Source/LyraGame/Camera/LyraCameraModifier_WeaponRecoil.h
+ M Source/LyraGame/Cosmetics/LyraPawnComponent_CharacterParts.cpp
+ M Source/LyraGame/Equipment/LyraEquipmentInstance.cpp
+ M Source/LyraGame/Weapons/LyraGameplayAbility_RangedWeapon.cpp
+ M Source/LyraGame/Weapons/LyraGameplayAbility_RangedWeapon.h
+ M Source/LyraGame/Weapons/LyraRangedWeaponInstance.cpp
+ M Source/LyraGame/Weapons/LyraRangedWeaponInstance.h
+ M SourceArt/Weapons/ak47/T_ak47_Icon.png
+ M TPSGunsDemo.uproject
+?? AGENTS.md
+?? Build/Scripts/uatobj/Debug/
+?? Content/Audio/SoundWaves/Weapons/AK47_COD_MW2019.uasset
+?? Content/Audio/SoundWaves/Weapons/AK47_Firing_CC0.uasset
+?? Content/Characters/Siris_Youyou/
+?? Docs/Weapons/Tools/import_ak47_audio.py
+?? Docs/Weapons/Tools/replace_rifle2_punch.py
+?? Source/LyraEditor/Commandlets/LyraSirisPhysicsCommandlet.cpp
+?? Source/LyraEditor/Commandlets/LyraSirisPhysicsCommandlet.h
+?? Source/LyraEditor/Commandlets/LyraSirisRuntimeValidation.cpp
+?? Source/LyraGame/Cosmetics/LyraCosmeticWeaponAttachment.h
+?? SourceArt/Audio/
+?? SourceArt/Characters/

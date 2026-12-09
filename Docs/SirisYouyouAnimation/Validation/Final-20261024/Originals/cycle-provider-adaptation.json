@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "changed_assets": [
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Unarmed_Jog_Left",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakPrepared/SF_Unarmed_Jog_Right",
+    "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right"
+  ],
+  "reason": "Stock Unarmed left/right sequences disable root motion; new in-place cycles need provider attributes while output root remains forcibly locked."
+}

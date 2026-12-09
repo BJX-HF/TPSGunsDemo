@@ -1,0 +1,3212 @@
+[
+  {
+    "Type": "PoseAsset",
+    "Name": "girl013b_Forearm_R_POSE_PoseAsset",
+    "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Class": "UScriptClass'PoseAsset'",
+    "Package": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Forearm_R_POSE_PoseAsset",
+    "Properties": {
+      "PoseContainer": {
+        "PoseNames": [
+          {
+            "DisplayName": "Pose_78"
+          },
+          {
+            "DisplayName": "Pose_79"
+          },
+          {
+            "DisplayName": "Pose_80"
+          },
+          {
+            "DisplayName": "Pose_81"
+          },
+          {
+            "DisplayName": "Pose_82"
+          },
+          {
+            "DisplayName": "Pose_83"
+          },
+          {
+            "DisplayName": "Pose_84"
+          },
+          {
+            "DisplayName": "Pose_85"
+          },
+          {
+            "DisplayName": "Pose_86"
+          },
+          {
+            "DisplayName": "Pose_87"
+          }
+        ],
+        "Tracks": [
+          "root_01",
+          "Bip001",
+          "Bip001-Pelvis",
+          "Bip001-Spine",
+          "Bip001-Spine1",
+          "Bip001-Spine2",
+          "Bip001-Neck",
+          "Bip001-Head",
+          "breast_root_L",
+          "breast_L1",
+          "breast_L2",
+          "breast_root_R",
+          "breast_R1",
+          "breast_R2",
+          "Bip001-L-Clavicle",
+          "Bip001-L-UpperArm",
+          "Bip001-L-Forearm",
+          "Bip001-L-Hand",
+          "Bip001-L-Finger0",
+          "Bip001-L-Finger01",
+          "Bip001-L-Finger02",
+          "Bip001-L-Finger1",
+          "Bip001-L-Finger11",
+          "Bip001-L-Finger12",
+          "Bip001-L-Finger2",
+          "Bip001-L-Finger21",
+          "Bip001-L-Finger22",
+          "Bip001-L-Finger3",
+          "Bip001-L-Finger31",
+          "Bip001-L-Finger32",
+          "Bip001-L-Finger4",
+          "Bip001-L-Finger41",
+          "Bip001-L-Finger42",
+          "Bip001-Prop2",
+          "socket_reload",
+          "Bip001-L-ForeTwist",
+          "Bip001-L-ForeTwist1",
+          "Bone_Forearm_L_root",
+          "Bone_Forearm_L_02",
+          "Bone_Forearm_L_03",
+          "Bone_Forearm_L_04",
+          "Bone_Forearm_L_01",
+          "Bone_UpperArm_L_root",
+          "Bone_UpArmTwist_l",
+          "Bip001-LUpArmTwist",
+          "Bip001-LUpArmTwist1",
+          "Bone_pd_C1_06_001",
+          "Bip001-R-Clavicle",
+          "Bip001-R-UpperArm",
+          "Bip001-R-Forearm",
+          "Bip001-R-Hand",
+          "Bip001-R-Finger1",
+          "Bip001-R-Finger11",
+          "Bip001-R-Finger12",
+          "Bip001-R-Finger2",
+          "Bip001-R-Finger21",
+          "Bip001-R-Finger22",
+          "Bip001-R-Finger3",
+          "Bip001-R-Finger31",
+          "Bip001-R-Finger32",
+          "Bip001-R-Finger4",
+          "Bip001-R-Finger41",
+          "Bip001-R-Finger42",
+          "Bip001-Prop1",
+          "Bip001-R-Finger0",
+          "Bip001-R-Finger01",
+          "Bip001-R-Finger02",
+          "Bip001-R-ForeTwist",
+          "Bip001-R-ForeTwist1",
+          "Bone_Forearm_R_root",
+          "Bone_Forearm_R_02",
+          "Bone_Forearm_R_03",
+          "Bone_Forearm_R_01",
+          "Bone_Forearm_R_04",
+          "Bone_UpperArm_R_root",
+          "Bone_UpArmTwist_r",
+          "Bip001-RUpArmTwist",
+          "Bip001-RUpArmTwist1",
+          "Bone_pd_C1_05_001",
+          "Bip001-L-Thigh",
+          "Bip001-L-Calf",
+          "Bip001-L-Foot",
+          "Bip001-L-Toe0",
+          "Bone_knee_root_L",
+          "Bone_knee_L_03",
+          "Bone_knee_L_01",
+          "Bone_knee_L_02",
+          "Bone_knee_L_04",
+          "Bip001-LThighTwist1",
+          "Bip001-LThighTwist",
+          "Bip001-LThighTwist2",
+          "Bip001-R-Thigh",
+          "Bip001-R-Calf",
+          "Bip001-R-Foot",
+          "Bip001-R-Toe0",
+          "Bone_knee_root_R",
+          "Bone_knee_R_02",
+          "Bone_knee_R_03",
+          "Bone_knee_R_04",
+          "Bone_knee_R_01",
+          "Bip001-RThighTwist",
+          "Bip001-RThighTwist1",
+          "Bip001-RThighTwist2",
+          "R_Hip",
+          "R_Hip_HJ_01",
+          "R_Hip_HJ_02",
+          "L_Hip",
+          "L_Hip_HJ_02",
+          "L_Hip_HJ_01",
+          "FX_body02",
+          "FX_body01",
+          "FX_body03",
+          "socket_camera"
+        ],
+        "Poses": [
+          {
+            "LocalSpacePose": [
+              {
+                "Rotation": {
+                  "X": -0.112283975,
+                  "Y": 0.04031572,
+                  "Z": 0.18193188,
+                  "W": 0.976047,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0
+                },
+                "Scale3D": {
+                  "X": 0.999999,
+                  "Y": 0.99999976,
+                  "Z": 0.9999997
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.17452317,
+                  "Y": 0.97747827,
+                  "Z": 0.11044544,
+                  "W": 0.04335496,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 3.4985018,
+                  "Y": 0.87520254,
+                  "Z": 0.20874219
+                },
+                "Scale3D": {
+                  "X": 0.9999996,
+                  "Y": 1.0000025,
+                  "Z": 0.9999989
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.56574833,
+                  "Y": 0.8158762,
+                  "Z": 0.048373897,
+                  "W": 0.10924684,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -2.2106133,
+                  "Y": -1.5115719,
+                  "Z": -1.0091476
+                },
+                "Scale3D": {
+                  "X": -1.0413332,
+                  "Y": -0.9952166,
+                  "Z": -0.95046836
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.9841339,
+                  "Y": 0.13191777,
+                  "Z": -0.048108324,
+                  "W": 0.10846013,
+                  "IsNormalized": true,
+                  "Size": 0.9999999,
+                  "SizeSquared": 0.99999976
+                },
+                "Translation": {
+                  "X": 0.16690528,
+                  "Y": -3.5215168,
+                  "Z": -1.1226938
+                },
+                "Scale3D": {
+                  "X": 1.000001,
+                  "Y": 0.9999993,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.92739433,
+                  "Y": 0.35481873,
+                  "Z": -0.021806205,
+                  "W": 0.116480865,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.9999999
+                },
+                "Translation": {
+                  "X": -6.144777,
+                  "Y": 6.7113013,
+                  "Z": 0.19064395
+                },
+                "Scale3D": {
+                  "X": 0.99999994,
+                  "Y": 1.000001,
+                  "Z": 1.0000018
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 3.105402E-05,
+                  "Y": 3.1113625E-05,
+                  "Z": 0.7071068,
+                  "W": -0.7071068,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": 11.977363,
+                  "Y": -9.085753,
+                  "Z": 0.30295083
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 1.0,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 1.963973E-05,
+                  "Y": 1.9669533E-05,
+                  "Z": -0.70710677,
+                  "W": 0.70710677,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 11.977363,
+                  "Y": -9.085759,
+                  "Z": -0.30265903
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 0.99999994,
+                  "Z": 1.0
+                }
+              }
+            ],
+            "TrackToBufferIndex": [
+              {
+                "Key": "37",
+                "Value": 0
+              },
+              {
+                "Key": "38",
+                "Value": 1
+              },
+              {
+                "Key": "39",
+                "Value": 2
+              },
+              {
+                "Key": "40",
+                "Value": 3
+              },
+              {
+                "Key": "41",
+                "Value": 4
+              },
+              {
+                "Key": "82",
+                "Value": 5
+              },
+              {
+                "Key": "94",
+                "Value": 6
+              }
+            ],
+            "CurveData": []
+          },
+          {
+            "LocalSpacePose": [
+              {
+                "Rotation": {
+                  "X": -0.112283975,
+                  "Y": 0.04031572,
+                  "Z": 0.18193188,
+                  "W": 0.976047,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0
+                },
+                "Scale3D": {
+                  "X": 0.999999,
+                  "Y": 0.99999976,
+                  "Z": 0.9999997
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.17452317,
+                  "Y": 0.97747827,
+                  "Z": 0.11044544,
+                  "W": 0.04335496,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 3.4985018,
+                  "Y": 0.87520254,
+                  "Z": 0.20874219
+                },
+                "Scale3D": {
+                  "X": 0.9999996,
+                  "Y": 1.0000025,
+                  "Z": 0.9999989
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.56574833,
+                  "Y": 0.8158762,
+                  "Z": 0.048373897,
+                  "W": 0.10924684,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -2.2106133,
+                  "Y": -1.5115719,
+                  "Z": -1.0091476
+                },
+                "Scale3D": {
+                  "X": -1.0413332,
+                  "Y": -0.9952166,
+                  "Z": -0.95046836
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.9841339,
+                  "Y": 0.13191777,
+                  "Z": -0.048108324,
+                  "W": 0.10846013,
+                  "IsNormalized": true,
+                  "Size": 0.9999999,
+                  "SizeSquared": 0.99999976
+                },
+                "Translation": {
+                  "X": 0.16690528,
+                  "Y": -3.5215168,
+                  "Z": -1.1226938
+                },
+                "Scale3D": {
+                  "X": 1.000001,
+                  "Y": 0.9999993,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.92739433,
+                  "Y": 0.35481873,
+                  "Z": -0.021806205,
+                  "W": 0.116480865,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.9999999
+                },
+                "Translation": {
+                  "X": -6.144777,
+                  "Y": 6.7113013,
+                  "Z": 0.19064395
+                },
+                "Scale3D": {
+                  "X": 0.99999994,
+                  "Y": 1.000001,
+                  "Z": 1.0000018
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -1.44355E-08,
+                  "Y": -1.2485543E-08,
+                  "Z": 0.33974996,
+                  "W": 0.94051576,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 22.027338,
+                  "Y": 1.19209275E-07,
+                  "Z": 7.6293945E-06
+                },
+                "Scale3D": {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.0010745525,
+                  "Y": 0.17028202,
+                  "Z": -0.033095703,
+                  "W": 0.98483896,
+                  "IsNormalized": true,
+                  "Size": 1.0000001,
+                  "SizeSquared": 1.0000002
+                },
+                "Translation": {
+                  "X": -0.67917395,
+                  "Y": 0.2271986,
+                  "Z": -6.1886654
+                },
+                "Scale3D": {
+                  "X": 0.9999999,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.009498816,
+                  "Y": -0.00018005073,
+                  "Z": -0.99993676,
+                  "W": -0.0060209706,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 2.9926193,
+                  "Y": 2.0555677,
+                  "Z": 0.39433533
+                },
+                "Scale3D": {
+                  "X": 0.8898411,
+                  "Y": 0.9947444,
+                  "Z": 0.9986535
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.00045269728,
+                  "Y": 0.0026119947,
+                  "Z": -0.8045225,
+                  "W": 0.59391636,
+                  "IsNormalized": true,
+                  "Size": 1.0000001,
+                  "SizeSquared": 1.0000002
+                },
+                "Translation": {
+                  "X": -1.8511621,
+                  "Y": -2.0207436,
+                  "Z": 0.40439302
+                },
+                "Scale3D": {
+                  "X": 1.0000002,
+                  "Y": 1.0,
+                  "Z": 1.0000006
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.00071588904,
+                  "Y": 0.0014214544,
+                  "Z": -0.34093,
+                  "W": 0.9400873,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": -6.333452,
+                  "Y": 6.520658,
+                  "Z": 0.45277888
+                },
+                "Scale3D": {
+                  "X": 0.9611942,
+                  "Y": 0.99999774,
+                  "Z": 0.99989444
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 3.105402E-05,
+                  "Y": 3.1113625E-05,
+                  "Z": 0.7071068,
+                  "W": -0.7071068,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": 11.977363,
+                  "Y": -9.085753,
+                  "Z": 0.30295083
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 1.0,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 1.963973E-05,
+                  "Y": 1.9669533E-05,
+                  "Z": -0.70710677,
+                  "W": 0.70710677,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 11.977363,
+                  "Y": -9.085759,
+                  "Z": -0.30265903
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 0.99999994,
+                  "Z": 1.0
+                }
+              }
+            ],
+            "TrackToBufferIndex": [
+              {
+                "Key": "37",
+                "Value": 0
+              },
+              {
+                "Key": "38",
+                "Value": 1
+              },
+              {
+                "Key": "39",
+                "Value": 2
+              },
+              {
+                "Key": "40",
+                "Value": 3
+              },
+              {
+                "Key": "41",
+                "Value": 4
+              },
+              {
+                "Key": "49",
+                "Value": 5
+              },
+              {
+                "Key": "63",
+                "Value": 6
+              },
+              {
+                "Key": "70",
+                "Value": 7
+              },
+              {
+                "Key": "71",
+                "Value": 8
+              },
+              {
+                "Key": "72",
+                "Value": 9
+              },
+              {
+                "Key": "82",
+                "Value": 10
+              },
+              {
+                "Key": "94",
+                "Value": 11
+              }
+            ],
+            "CurveData": []
+          },
+          {
+            "LocalSpacePose": [
+              {
+                "Rotation": {
+                  "X": -0.112283975,
+                  "Y": 0.04031572,
+                  "Z": 0.18193188,
+                  "W": 0.976047,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0
+                },
+                "Scale3D": {
+                  "X": 0.999999,
+                  "Y": 0.99999976,
+                  "Z": 0.9999997
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.17452317,
+                  "Y": 0.97747827,
+                  "Z": 0.11044544,
+                  "W": 0.04335496,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 3.4985018,
+                  "Y": 0.87520254,
+                  "Z": 0.20874219
+                },
+                "Scale3D": {
+                  "X": 0.9999996,
+                  "Y": 1.0000025,
+                  "Z": 0.9999989
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.56574833,
+                  "Y": 0.8158762,
+                  "Z": 0.048373897,
+                  "W": 0.10924684,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -2.2106133,
+                  "Y": -1.5115719,
+                  "Z": -1.0091476
+                },
+                "Scale3D": {
+                  "X": -1.0413332,
+                  "Y": -0.9952166,
+                  "Z": -0.95046836
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.9841339,
+                  "Y": 0.13191777,
+                  "Z": -0.048108324,
+                  "W": 0.10846013,
+                  "IsNormalized": true,
+                  "Size": 0.9999999,
+                  "SizeSquared": 0.99999976
+                },
+                "Translation": {
+                  "X": 0.16690528,
+                  "Y": -3.5215168,
+                  "Z": -1.1226938
+                },
+                "Scale3D": {
+                  "X": 1.000001,
+                  "Y": 0.9999993,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.92739433,
+                  "Y": 0.35481873,
+                  "Z": -0.021806205,
+                  "W": 0.116480865,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.9999999
+                },
+                "Translation": {
+                  "X": -6.144777,
+                  "Y": 6.7113013,
+                  "Z": 0.19064395
+                },
+                "Scale3D": {
+                  "X": 0.99999994,
+                  "Y": 1.000001,
+                  "Z": 1.0000018
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -4.2491592E-09,
+                  "Y": 2.81143E-08,
+                  "Z": 0.5183134,
+                  "W": 0.8551907,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 22.027338,
+                  "Y": 1.19209275E-07,
+                  "Z": 7.6293945E-06
+                },
+                "Scale3D": {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.011820465,
+                  "Y": -0.36071163,
+                  "Z": 0.061389893,
+                  "W": -0.9305798,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -3.9933505,
+                  "Y": 0.5802393,
+                  "Z": -12.572121
+                },
+                "Scale3D": {
+                  "X": 0.9999999,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.019325435,
+                  "Y": 0.0004414618,
+                  "Z": -0.99958915,
+                  "W": -0.02116337,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 3.1315804,
+                  "Y": 2.0577695,
+                  "Z": 0.3936702
+                },
+                "Scale3D": {
+                  "X": 0.64947844,
+                  "Y": 0.99666566,
+                  "Z": 0.9988794
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.00015643239,
+                  "Y": 0.0026461408,
+                  "Z": -0.89152646,
+                  "W": 0.4529609,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -1.9440305,
+                  "Y": -2.0688634,
+                  "Z": 0.39875954
+                },
+                "Scale3D": {
+                  "X": 1.0000002,
+                  "Y": 1.0,
+                  "Z": 1.0000006
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.0006507635,
+                  "Y": 0.0007091,
+                  "Z": -0.51949024,
+                  "W": 0.85447586,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -3.3242574,
+                  "Y": 8.460547,
+                  "Z": 0.452775
+                },
+                "Scale3D": {
+                  "X": 0.8853897,
+                  "Y": 0.99999803,
+                  "Z": 0.99992555
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 3.105402E-05,
+                  "Y": 3.1113625E-05,
+                  "Z": 0.7071068,
+                  "W": -0.7071068,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": 11.977363,
+                  "Y": -9.085761,
+                  "Z": 0.3026905
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 1.0,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 1.963973E-05,
+                  "Y": 1.9669533E-05,
+                  "Z": -0.70710677,
+                  "W": 0.70710677,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 11.977363,
+                  "Y": -9.085759,
+                  "Z": -0.30265903
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 0.99999994,
+                  "Z": 1.0
+                }
+              }
+            ],
+            "TrackToBufferIndex": [
+              {
+                "Key": "37",
+                "Value": 0
+              },
+              {
+                "Key": "38",
+                "Value": 1
+              },
+              {
+                "Key": "39",
+                "Value": 2
+              },
+              {
+                "Key": "40",
+                "Value": 3
+              },
+              {
+                "Key": "41",
+                "Value": 4
+              },
+              {
+                "Key": "49",
+                "Value": 5
+              },
+              {
+                "Key": "63",
+                "Value": 6
+              },
+              {
+                "Key": "70",
+                "Value": 7
+              },
+              {
+                "Key": "71",
+                "Value": 8
+              },
+              {
+                "Key": "72",
+                "Value": 9
+              },
+              {
+                "Key": "82",
+                "Value": 10
+              },
+              {
+                "Key": "94",
+                "Value": 11
+              }
+            ],
+            "CurveData": []
+          },
+          {
+            "LocalSpacePose": [
+              {
+                "Rotation": {
+                  "X": -0.112283975,
+                  "Y": 0.04031572,
+                  "Z": 0.18193188,
+                  "W": 0.976047,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0
+                },
+                "Scale3D": {
+                  "X": 0.999999,
+                  "Y": 0.99999976,
+                  "Z": 0.9999997
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.17452317,
+                  "Y": 0.97747827,
+                  "Z": 0.11044544,
+                  "W": 0.04335496,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 3.4985018,
+                  "Y": 0.87520254,
+                  "Z": 0.20874219
+                },
+                "Scale3D": {
+                  "X": 0.9999996,
+                  "Y": 1.0000025,
+                  "Z": 0.9999989
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.56574833,
+                  "Y": 0.8158762,
+                  "Z": 0.048373897,
+                  "W": 0.10924684,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -2.2106133,
+                  "Y": -1.5115719,
+                  "Z": -1.0091476
+                },
+                "Scale3D": {
+                  "X": -1.0413332,
+                  "Y": -0.9952166,
+                  "Z": -0.95046836
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.9841339,
+                  "Y": 0.13191777,
+                  "Z": -0.048108324,
+                  "W": 0.10846013,
+                  "IsNormalized": true,
+                  "Size": 0.9999999,
+                  "SizeSquared": 0.99999976
+                },
+                "Translation": {
+                  "X": 0.16690528,
+                  "Y": -3.5215168,
+                  "Z": -1.1226938
+                },
+                "Scale3D": {
+                  "X": 1.000001,
+                  "Y": 0.9999993,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.92739433,
+                  "Y": 0.35481873,
+                  "Z": -0.021806205,
+                  "W": 0.116480865,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.9999999
+                },
+                "Translation": {
+                  "X": -6.144777,
+                  "Y": 6.7113013,
+                  "Z": 0.19064395
+                },
+                "Scale3D": {
+                  "X": 0.99999994,
+                  "Y": 1.000001,
+                  "Z": 1.0000018
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 1.19325705E-08,
+                  "Y": 1.1641532E-09,
+                  "Z": 0.6844961,
+                  "W": 0.72901654,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 22.027338,
+                  "Y": 1.19209275E-07,
+                  "Z": 7.6293945E-06
+                },
+                "Scale3D": {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.039218307,
+                  "Y": -0.54505783,
+                  "Z": 0.0807139,
+                  "W": -0.83358216,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -9.864961,
+                  "Y": 0.99881685,
+                  "Z": -17.360664
+                },
+                "Scale3D": {
+                  "X": 0.9999999,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.002411142,
+                  "Y": 0.0011024475,
+                  "Z": -0.99996525,
+                  "W": 0.0079070255,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 3.353598,
+                  "Y": 2.0612886,
+                  "Z": 0.39259192
+                },
+                "Scale3D": {
+                  "X": 0.45000005,
+                  "Y": 1.0000002,
+                  "Z": 0.99999964
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.0007971227,
+                  "Y": 0.0025280565,
+                  "Z": -0.95580405,
+                  "W": 0.29399246,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -2.4872913,
+                  "Y": -2.0680788,
+                  "Z": 0.39364052
+                },
+                "Scale3D": {
+                  "X": 1.0000002,
+                  "Y": 1.0,
+                  "Z": 1.0000006
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.0019432306,
+                  "Y": 0.0018020773,
+                  "Z": -0.685298,
+                  "W": 0.7282579,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 0.39700547,
+                  "Y": 9.081529,
+                  "Z": 0.45277596
+                },
+                "Scale3D": {
+                  "X": 0.8341279,
+                  "Y": 1.0,
+                  "Z": 1.0000002
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 3.105402E-05,
+                  "Y": 3.1113625E-05,
+                  "Z": 0.7071068,
+                  "W": -0.7071068,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": 11.977365,
+                  "Y": -9.085752,
+                  "Z": 0.3029537
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 1.0,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 1.963973E-05,
+                  "Y": 1.9669533E-05,
+                  "Z": -0.70710677,
+                  "W": 0.70710677,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 11.977363,
+                  "Y": -9.085759,
+                  "Z": -0.30265903
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 0.99999994,
+                  "Z": 1.0
+                }
+              }
+            ],
+            "TrackToBufferIndex": [
+              {
+                "Key": "37",
+                "Value": 0
+              },
+              {
+                "Key": "38",
+                "Value": 1
+              },
+              {
+                "Key": "39",
+                "Value": 2
+              },
+              {
+                "Key": "40",
+                "Value": 3
+              },
+              {
+                "Key": "41",
+                "Value": 4
+              },
+              {
+                "Key": "49",
+                "Value": 5
+              },
+              {
+                "Key": "63",
+                "Value": 6
+              },
+              {
+                "Key": "70",
+                "Value": 7
+              },
+              {
+                "Key": "71",
+                "Value": 8
+              },
+              {
+                "Key": "72",
+                "Value": 9
+              },
+              {
+                "Key": "82",
+                "Value": 10
+              },
+              {
+                "Key": "94",
+                "Value": 11
+              }
+            ],
+            "CurveData": []
+          },
+          {
+            "LocalSpacePose": [
+              {
+                "Rotation": {
+                  "X": -0.112283975,
+                  "Y": 0.04031572,
+                  "Z": 0.18193188,
+                  "W": 0.976047,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0
+                },
+                "Scale3D": {
+                  "X": 0.999999,
+                  "Y": 0.99999976,
+                  "Z": 0.9999997
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.17452317,
+                  "Y": 0.97747827,
+                  "Z": 0.11044544,
+                  "W": 0.04335496,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 3.4985018,
+                  "Y": 0.87520254,
+                  "Z": 0.20874219
+                },
+                "Scale3D": {
+                  "X": 0.9999996,
+                  "Y": 1.0000025,
+                  "Z": 0.9999989
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.56574833,
+                  "Y": 0.8158762,
+                  "Z": 0.048373897,
+                  "W": 0.10924684,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -2.2106133,
+                  "Y": -1.5115719,
+                  "Z": -1.0091476
+                },
+                "Scale3D": {
+                  "X": -1.0413332,
+                  "Y": -0.9952166,
+                  "Z": -0.95046836
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.9841339,
+                  "Y": 0.13191777,
+                  "Z": -0.048108324,
+                  "W": 0.10846013,
+                  "IsNormalized": true,
+                  "Size": 0.9999999,
+                  "SizeSquared": 0.99999976
+                },
+                "Translation": {
+                  "X": 0.16690528,
+                  "Y": -3.5215168,
+                  "Z": -1.1226938
+                },
+                "Scale3D": {
+                  "X": 1.000001,
+                  "Y": 0.9999993,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.92739433,
+                  "Y": 0.35481873,
+                  "Z": -0.021806205,
+                  "W": 0.116480865,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.9999999
+                },
+                "Translation": {
+                  "X": -6.144777,
+                  "Y": 6.7113013,
+                  "Z": 0.19064395
+                },
+                "Scale3D": {
+                  "X": 0.99999994,
+                  "Y": 1.000001,
+                  "Z": 1.0000018
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -3.3294782E-08,
+                  "Y": -1.7345883E-08,
+                  "Z": -0.8177799,
+                  "W": -0.5755311,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 22.027338,
+                  "Y": 1.19209275E-07,
+                  "Z": 7.6293945E-06
+                },
+                "Scale3D": {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.07795861,
+                  "Y": -0.7000884,
+                  "Z": 0.08836569,
+                  "W": -0.7042657,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -16.980402,
+                  "Y": 1.3846425,
+                  "Z": -19.33672
+                },
+                "Scale3D": {
+                  "X": 0.9999999,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.002411157,
+                  "Y": -0.0011024475,
+                  "Z": 0.99996525,
+                  "W": -0.0079068765,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 3.9883041,
+                  "Y": 2.0713127,
+                  "Z": 0.38955963
+                },
+                "Scale3D": {
+                  "X": 0.34160012,
+                  "Y": 1.0000002,
+                  "Z": 0.99999976
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.0014232099,
+                  "Y": -0.002236396,
+                  "Z": 0.988408,
+                  "W": -0.1517973,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.9999999
+                },
+                "Translation": {
+                  "X": -3.0865297,
+                  "Y": -1.2201936,
+                  "Z": 0.392187
+                },
+                "Scale3D": {
+                  "X": 1.0000002,
+                  "Y": 1.0,
+                  "Z": 1.0000006
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.0022676885,
+                  "Y": -0.0013716981,
+                  "Z": 0.8184119,
+                  "W": -0.57462597,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 3.9616914,
+                  "Y": 8.181477,
+                  "Z": 0.45277452
+                },
+                "Scale3D": {
+                  "X": 0.81881195,
+                  "Y": 1.0,
+                  "Z": 1.0000004
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.0012055375,
+                  "Y": 0.0023612631,
+                  "Z": 0.05131702,
+                  "W": 0.9986789,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -0.328946,
+                  "Y": -3.5822124,
+                  "Z": 0.39837956
+                },
+                "Scale3D": {
+                  "X": 1.0,
+                  "Y": 0.9999991,
+                  "Z": 0.9999998
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 3.105402E-05,
+                  "Y": 3.1113625E-05,
+                  "Z": 0.7071068,
+                  "W": -0.7071068,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": 11.977363,
+                  "Y": -9.085753,
+                  "Z": 0.3029518
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 1.0,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 1.963973E-05,
+                  "Y": 1.9669533E-05,
+                  "Z": -0.70710677,
+                  "W": 0.70710677,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 11.977363,
+                  "Y": -9.085759,
+                  "Z": -0.30265903
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 0.99999994,
+                  "Z": 1.0
+                }
+              }
+            ],
+            "TrackToBufferIndex": [
+              {
+                "Key": "37",
+                "Value": 0
+              },
+              {
+                "Key": "38",
+                "Value": 1
+              },
+              {
+                "Key": "39",
+                "Value": 2
+              },
+              {
+                "Key": "40",
+                "Value": 3
+              },
+              {
+                "Key": "41",
+                "Value": 4
+              },
+              {
+                "Key": "49",
+                "Value": 5
+              },
+              {
+                "Key": "63",
+                "Value": 6
+              },
+              {
+                "Key": "70",
+                "Value": 7
+              },
+              {
+                "Key": "71",
+                "Value": 8
+              },
+              {
+                "Key": "72",
+                "Value": 9
+              },
+              {
+                "Key": "73",
+                "Value": 10
+              },
+              {
+                "Key": "82",
+                "Value": 11
+              },
+              {
+                "Key": "94",
+                "Value": 12
+              }
+            ],
+            "CurveData": []
+          },
+          {
+            "LocalSpacePose": [
+              {
+                "Rotation": {
+                  "X": -0.112283975,
+                  "Y": 0.04031572,
+                  "Z": 0.18193188,
+                  "W": 0.976047,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0
+                },
+                "Scale3D": {
+                  "X": 0.999999,
+                  "Y": 0.99999976,
+                  "Z": 0.9999997
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.17452317,
+                  "Y": 0.97747827,
+                  "Z": 0.11044544,
+                  "W": 0.04335496,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 3.4985018,
+                  "Y": 0.87520254,
+                  "Z": 0.20874219
+                },
+                "Scale3D": {
+                  "X": 0.9999996,
+                  "Y": 1.0000025,
+                  "Z": 0.9999989
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.56574833,
+                  "Y": 0.8158762,
+                  "Z": 0.048373897,
+                  "W": 0.10924684,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -2.2106133,
+                  "Y": -1.5115719,
+                  "Z": -1.0091476
+                },
+                "Scale3D": {
+                  "X": -1.0413332,
+                  "Y": -0.9952166,
+                  "Z": -0.95046836
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.9841339,
+                  "Y": 0.13191777,
+                  "Z": -0.048108324,
+                  "W": 0.10846013,
+                  "IsNormalized": true,
+                  "Size": 0.9999999,
+                  "SizeSquared": 0.99999976
+                },
+                "Translation": {
+                  "X": 0.16690528,
+                  "Y": -3.5215168,
+                  "Z": -1.1226938
+                },
+                "Scale3D": {
+                  "X": 1.000001,
+                  "Y": 0.9999993,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.92739433,
+                  "Y": 0.35481873,
+                  "Z": -0.021806205,
+                  "W": 0.116480865,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.9999999
+                },
+                "Translation": {
+                  "X": -6.144777,
+                  "Y": 6.7113013,
+                  "Z": 0.19064395
+                },
+                "Scale3D": {
+                  "X": 0.99999994,
+                  "Y": 1.000001,
+                  "Z": 1.0000018
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 5.0931703E-09,
+                  "Y": 5.2386895E-10,
+                  "Z": -0.9084485,
+                  "W": -0.4179967,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 22.027338,
+                  "Y": 1.19209275E-07,
+                  "Z": 7.6293945E-06
+                },
+                "Scale3D": {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.12268278,
+                  "Y": -0.8119143,
+                  "Z": 0.08514021,
+                  "W": -0.5643538,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": -23.550034,
+                  "Y": 1.6588993,
+                  "Z": -18.577608
+                },
+                "Scale3D": {
+                  "X": 0.9999999,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.0024111867,
+                  "Y": -0.0011024177,
+                  "Z": 0.9999653,
+                  "W": -0.007906657,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": 4.5064054,
+                  "Y": 2.0795252,
+                  "Z": 0.38705593
+                },
+                "Scale3D": {
+                  "X": 0.2458001,
+                  "Y": 1.0000002,
+                  "Z": 0.9999997
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.001967609,
+                  "Y": -0.0017762929,
+                  "Z": 0.9983136,
+                  "W": -0.057990745,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -3.376894,
+                  "Y": -0.4685793,
+                  "Z": 0.39035589
+                },
+                "Scale3D": {
+                  "X": 1.0000002,
+                  "Y": 1.0,
+                  "Z": 1.0000006
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.00247854,
+                  "Y": -0.00093848957,
+                  "Z": 0.90890634,
+                  "W": -0.416992,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": 6.615037,
+                  "Y": 6.234826,
+                  "Z": 0.45277506
+                },
+                "Scale3D": {
+                  "X": 0.80887735,
+                  "Y": 1.0,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.0012055375,
+                  "Y": 0.0023612631,
+                  "Z": 0.05131702,
+                  "W": 0.9986789,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -1.8907932,
+                  "Y": -3.7431526,
+                  "Z": 0.4055937
+                },
+                "Scale3D": {
+                  "X": 1.0,
+                  "Y": 0.9999991,
+                  "Z": 0.9999998
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 3.105402E-05,
+                  "Y": 3.1113625E-05,
+                  "Z": 0.7071068,
+                  "W": -0.7071068,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": 11.977362,
+                  "Y": -9.0857525,
+                  "Z": 0.30292225
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 1.0,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 1.963973E-05,
+                  "Y": 1.9669533E-05,
+                  "Z": -0.70710677,
+                  "W": 0.70710677,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 11.977363,
+                  "Y": -9.085759,
+                  "Z": -0.30265903
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 0.99999994,
+                  "Z": 1.0
+                }
+              }
+            ],
+            "TrackToBufferIndex": [
+              {
+                "Key": "37",
+                "Value": 0
+              },
+              {
+                "Key": "38",
+                "Value": 1
+              },
+              {
+                "Key": "39",
+                "Value": 2
+              },
+              {
+                "Key": "40",
+                "Value": 3
+              },
+              {
+                "Key": "41",
+                "Value": 4
+              },
+              {
+                "Key": "49",
+                "Value": 5
+              },
+              {
+                "Key": "63",
+                "Value": 6
+              },
+              {
+                "Key": "70",
+                "Value": 7
+              },
+              {
+                "Key": "71",
+                "Value": 8
+              },
+              {
+                "Key": "72",
+                "Value": 9
+              },
+              {
+                "Key": "73",
+                "Value": 10
+              },
+              {
+                "Key": "82",
+                "Value": 11
+              },
+              {
+                "Key": "94",
+                "Value": 12
+              }
+            ],
+            "CurveData": []
+          },
+          {
+            "LocalSpacePose": [
+              {
+                "Rotation": {
+                  "X": -0.112283975,
+                  "Y": 0.04031572,
+                  "Z": 0.18193188,
+                  "W": 0.976047,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0
+                },
+                "Scale3D": {
+                  "X": 0.999999,
+                  "Y": 0.99999976,
+                  "Z": 0.9999997
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.17452317,
+                  "Y": 0.97747827,
+                  "Z": 0.11044544,
+                  "W": 0.04335496,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 3.4985018,
+                  "Y": 0.87520254,
+                  "Z": 0.20874219
+                },
+                "Scale3D": {
+                  "X": 0.9999996,
+                  "Y": 1.0000025,
+                  "Z": 0.9999989
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.56574833,
+                  "Y": 0.8158762,
+                  "Z": 0.048373897,
+                  "W": 0.10924684,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -2.2106133,
+                  "Y": -1.5115719,
+                  "Z": -1.0091476
+                },
+                "Scale3D": {
+                  "X": -1.0413332,
+                  "Y": -0.9952166,
+                  "Z": -0.95046836
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.9841339,
+                  "Y": 0.13191777,
+                  "Z": -0.048108324,
+                  "W": 0.10846013,
+                  "IsNormalized": true,
+                  "Size": 0.9999999,
+                  "SizeSquared": 0.99999976
+                },
+                "Translation": {
+                  "X": 0.16690528,
+                  "Y": -3.5215168,
+                  "Z": -1.1226938
+                },
+                "Scale3D": {
+                  "X": 1.000001,
+                  "Y": 0.9999993,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.92739433,
+                  "Y": 0.35481873,
+                  "Z": -0.021806205,
+                  "W": 0.116480865,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.9999999
+                },
+                "Translation": {
+                  "X": -6.144777,
+                  "Y": 6.7113013,
+                  "Z": 0.19064395
+                },
+                "Scale3D": {
+                  "X": 0.99999994,
+                  "Y": 1.000001,
+                  "Z": 1.0000018
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -3.7107384E-08,
+                  "Y": 1.7462298E-09,
+                  "Z": -0.9590825,
+                  "W": -0.28312698,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": 22.027338,
+                  "Y": 1.19209275E-07,
+                  "Z": 7.6293945E-06
+                },
+                "Scale3D": {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.16808799,
+                  "Y": -0.8785566,
+                  "Z": 0.076064035,
+                  "W": -0.44056675,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": -28.299437,
+                  "Y": 1.8034277,
+                  "Z": -16.335075
+                },
+                "Scale3D": {
+                  "X": 0.9999999,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.0024111867,
+                  "Y": -0.0011024252,
+                  "Z": 0.99996525,
+                  "W": -0.007906523,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 4.101483,
+                  "Y": 2.0731087,
+                  "Z": 0.38900828
+                },
+                "Scale3D": {
+                  "X": 0.1692001,
+                  "Y": 1.0000001,
+                  "Z": 0.99999964
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.0023378432,
+                  "Y": -0.0012495294,
+                  "Z": 0.9999098,
+                  "W": -0.013162702,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": -3.5631151,
+                  "Y": 0.06495117,
+                  "Z": 0.3883202
+                },
+                "Scale3D": {
+                  "X": 1.0000002,
+                  "Y": 1.0,
+                  "Z": 1.0000006
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.0025878847,
+                  "Y": -0.0005725693,
+                  "Z": 0.959391,
+                  "W": -0.28206706,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 8.115024,
+                  "Y": 4.0961137,
+                  "Z": 0.45277596
+                },
+                "Scale3D": {
+                  "X": 0.8031881,
+                  "Y": 1.0,
+                  "Z": 1.0000002
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.0012055375,
+                  "Y": 0.0023612631,
+                  "Z": 0.05131702,
+                  "W": 0.9986789,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -2.7600489,
+                  "Y": -3.8327224,
+                  "Z": 0.40960932
+                },
+                "Scale3D": {
+                  "X": 1.0,
+                  "Y": 0.9999991,
+                  "Z": 0.9999998
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 3.105402E-05,
+                  "Y": 3.1113625E-05,
+                  "Z": 0.7071068,
+                  "W": -0.7071068,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": 11.977363,
+                  "Y": -9.085754,
+                  "Z": 0.30295274
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 1.0,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 1.963973E-05,
+                  "Y": 1.9669533E-05,
+                  "Z": -0.70710677,
+                  "W": 0.70710677,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 11.977363,
+                  "Y": -9.085759,
+                  "Z": -0.30265903
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 0.99999994,
+                  "Z": 1.0
+                }
+              }
+            ],
+            "TrackToBufferIndex": [
+              {
+                "Key": "37",
+                "Value": 0
+              },
+              {
+                "Key": "38",
+                "Value": 1
+              },
+              {
+                "Key": "39",
+                "Value": 2
+              },
+              {
+                "Key": "40",
+                "Value": 3
+              },
+              {
+                "Key": "41",
+                "Value": 4
+              },
+              {
+                "Key": "49",
+                "Value": 5
+              },
+              {
+                "Key": "63",
+                "Value": 6
+              },
+              {
+                "Key": "70",
+                "Value": 7
+              },
+              {
+                "Key": "71",
+                "Value": 8
+              },
+              {
+                "Key": "72",
+                "Value": 9
+              },
+              {
+                "Key": "73",
+                "Value": 10
+              },
+              {
+                "Key": "82",
+                "Value": 11
+              },
+              {
+                "Key": "94",
+                "Value": 12
+              }
+            ],
+            "CurveData": []
+          },
+          {
+            "LocalSpacePose": [
+              {
+                "Rotation": {
+                  "X": -0.112283975,
+                  "Y": 0.04031572,
+                  "Z": 0.18193188,
+                  "W": 0.976047,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0
+                },
+                "Scale3D": {
+                  "X": 0.999999,
+                  "Y": 0.99999976,
+                  "Z": 0.9999997
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.17452317,
+                  "Y": 0.97747827,
+                  "Z": 0.11044544,
+                  "W": 0.04335496,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 3.4985018,
+                  "Y": 0.87520254,
+                  "Z": 0.20874219
+                },
+                "Scale3D": {
+                  "X": 0.9999996,
+                  "Y": 1.0000025,
+                  "Z": 0.9999989
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.56574833,
+                  "Y": 0.8158762,
+                  "Z": 0.048373897,
+                  "W": 0.10924684,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -2.2106133,
+                  "Y": -1.5115719,
+                  "Z": -1.0091476
+                },
+                "Scale3D": {
+                  "X": -1.0413332,
+                  "Y": -0.9952166,
+                  "Z": -0.95046836
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.9841339,
+                  "Y": 0.13191777,
+                  "Z": -0.048108324,
+                  "W": 0.10846013,
+                  "IsNormalized": true,
+                  "Size": 0.9999999,
+                  "SizeSquared": 0.99999976
+                },
+                "Translation": {
+                  "X": 0.16690528,
+                  "Y": -3.5215168,
+                  "Z": -1.1226938
+                },
+                "Scale3D": {
+                  "X": 1.000001,
+                  "Y": 0.9999993,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.92739433,
+                  "Y": 0.35481873,
+                  "Z": -0.021806205,
+                  "W": 0.116480865,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.9999999
+                },
+                "Translation": {
+                  "X": -6.144777,
+                  "Y": 6.7113013,
+                  "Z": 0.19064395
+                },
+                "Scale3D": {
+                  "X": 0.99999994,
+                  "Y": 1.000001,
+                  "Z": 1.0000018
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 6.7375368E-09,
+                  "Y": 1.7462298E-09,
+                  "Z": -0.9806763,
+                  "W": -0.19563738,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 22.027338,
+                  "Y": 1.19209275E-07,
+                  "Z": 7.6293945E-06
+                },
+                "Scale3D": {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.21053348,
+                  "Y": 0.9068898,
+                  "Z": -0.069850445,
+                  "W": 0.35825613,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": -30.868658,
+                  "Y": 1.8548353,
+                  "Z": -14.277657
+                },
+                "Scale3D": {
+                  "X": 0.9999999,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.0024111867,
+                  "Y": -0.0011024103,
+                  "Z": 0.9999652,
+                  "W": -0.007905982,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 3.3494854,
+                  "Y": 2.0612133,
+                  "Z": 0.39262795
+                },
+                "Scale3D": {
+                  "X": 0.118400015,
+                  "Y": 1.0,
+                  "Z": 0.99999976
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.0025168657,
+                  "Y": -0.0008323714,
+                  "Z": 0.9999869,
+                  "W": -0.0043611024,
+                  "IsNormalized": true,
+                  "Size": 0.9999999,
+                  "SizeSquared": 0.9999998
+                },
+                "Translation": {
+                  "X": -3.7111683,
+                  "Y": 0.37074387,
+                  "Z": 0.38667512
+                },
+                "Scale3D": {
+                  "X": 1.0000002,
+                  "Y": 1.0,
+                  "Z": 1.0000006
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.0026290119,
+                  "Y": -0.000337266,
+                  "Z": 0.98088825,
+                  "W": -0.19455399,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 8.717988,
+                  "Y": 2.57457,
+                  "Z": 0.45277548
+                },
+                "Scale3D": {
+                  "X": 0.8006079,
+                  "Y": 1.0,
+                  "Z": 1.0000002
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.0012055375,
+                  "Y": 0.0023612631,
+                  "Z": 0.05131702,
+                  "W": 0.9986789,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -2.724731,
+                  "Y": -3.829082,
+                  "Z": 0.40943933
+                },
+                "Scale3D": {
+                  "X": 1.0,
+                  "Y": 0.9999991,
+                  "Z": 0.9999998
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 3.105402E-05,
+                  "Y": 3.1113625E-05,
+                  "Z": 0.7071068,
+                  "W": -0.7071068,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": 11.977365,
+                  "Y": -9.085752,
+                  "Z": 0.3029537
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 1.0,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 1.963973E-05,
+                  "Y": 1.9669533E-05,
+                  "Z": -0.70710677,
+                  "W": 0.70710677,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 11.977363,
+                  "Y": -9.085759,
+                  "Z": -0.30265903
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 0.99999994,
+                  "Z": 1.0
+                }
+              }
+            ],
+            "TrackToBufferIndex": [
+              {
+                "Key": "37",
+                "Value": 0
+              },
+              {
+                "Key": "38",
+                "Value": 1
+              },
+              {
+                "Key": "39",
+                "Value": 2
+              },
+              {
+                "Key": "40",
+                "Value": 3
+              },
+              {
+                "Key": "41",
+                "Value": 4
+              },
+              {
+                "Key": "49",
+                "Value": 5
+              },
+              {
+                "Key": "63",
+                "Value": 6
+              },
+              {
+                "Key": "70",
+                "Value": 7
+              },
+              {
+                "Key": "71",
+                "Value": 8
+              },
+              {
+                "Key": "72",
+                "Value": 9
+              },
+              {
+                "Key": "73",
+                "Value": 10
+              },
+              {
+                "Key": "82",
+                "Value": 11
+              },
+              {
+                "Key": "94",
+                "Value": 12
+              }
+            ],
+            "CurveData": []
+          },
+          {
+            "LocalSpacePose": [
+              {
+                "Rotation": {
+                  "X": -0.112283975,
+                  "Y": 0.04031572,
+                  "Z": 0.18193188,
+                  "W": 0.976047,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0
+                },
+                "Scale3D": {
+                  "X": 0.999999,
+                  "Y": 0.99999976,
+                  "Z": 0.9999997
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.17452317,
+                  "Y": 0.97747827,
+                  "Z": 0.11044544,
+                  "W": 0.04335496,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 3.4985018,
+                  "Y": 0.87520254,
+                  "Z": 0.20874219
+                },
+                "Scale3D": {
+                  "X": 0.9999996,
+                  "Y": 1.0000025,
+                  "Z": 0.9999989
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.56574833,
+                  "Y": 0.8158762,
+                  "Z": 0.048373897,
+                  "W": 0.10924684,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -2.2106133,
+                  "Y": -1.5115719,
+                  "Z": -1.0091476
+                },
+                "Scale3D": {
+                  "X": -1.0413332,
+                  "Y": -0.9952166,
+                  "Z": -0.95046836
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.9841339,
+                  "Y": 0.13191777,
+                  "Z": -0.048108324,
+                  "W": 0.10846013,
+                  "IsNormalized": true,
+                  "Size": 0.9999999,
+                  "SizeSquared": 0.99999976
+                },
+                "Translation": {
+                  "X": 0.16690528,
+                  "Y": -3.5215168,
+                  "Z": -1.1226938
+                },
+                "Scale3D": {
+                  "X": 1.000001,
+                  "Y": 0.9999993,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.92739433,
+                  "Y": 0.35481873,
+                  "Z": -0.021806205,
+                  "W": 0.116480865,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.9999999
+                },
+                "Translation": {
+                  "X": -6.144777,
+                  "Y": 6.7113013,
+                  "Z": 0.19064395
+                },
+                "Scale3D": {
+                  "X": 0.99999994,
+                  "Y": 1.000001,
+                  "Z": 1.0000018
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 1.6167178E-08,
+                  "Y": 1.0826625E-08,
+                  "Z": -0.9843738,
+                  "W": -0.1760916,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": 22.027338,
+                  "Y": 1.19209275E-07,
+                  "Z": 7.6293945E-06
+                },
+                "Scale3D": {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.2476569,
+                  "Y": 0.9047729,
+                  "Z": -0.07785867,
+                  "W": 0.33762395,
+                  "IsNormalized": true,
+                  "Size": 0.9999999,
+                  "SizeSquared": 0.9999998
+                },
+                "Translation": {
+                  "X": -31.383123,
+                  "Y": 1.861865,
+                  "Z": -13.763499
+                },
+                "Scale3D": {
+                  "X": 0.9999999,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.0024110973,
+                  "Y": -0.0011024326,
+                  "Z": 0.99996525,
+                  "W": -0.007905737,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 2.944573,
+                  "Y": 2.0548067,
+                  "Z": 0.39455855
+                },
+                "Scale3D": {
+                  "X": 0.100000046,
+                  "Y": 1.0000001,
+                  "Z": 0.99999964
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.0025578737,
+                  "Y": -0.00069639087,
+                  "Z": 0.9998314,
+                  "W": -0.0181723,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -3.7883053,
+                  "Y": 0.3839498,
+                  "Z": 0.38599396
+                },
+                "Scale3D": {
+                  "X": 1.0000002,
+                  "Y": 1.0,
+                  "Z": 1.0000006
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.0026352406,
+                  "Y": -0.00028493814,
+                  "Z": 0.98456407,
+                  "W": -0.17500408,
+                  "IsNormalized": true,
+                  "Size": 0.9999999,
+                  "SizeSquared": 0.9999998
+                },
+                "Translation": {
+                  "X": 8.813493,
+                  "Y": 2.2257729,
+                  "Z": 0.452775
+                },
+                "Scale3D": {
+                  "X": 0.8000005,
+                  "Y": 0.9999999,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.0012055375,
+                  "Y": 0.0023612631,
+                  "Z": 0.05131702,
+                  "W": 0.9986789,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -2.4775064,
+                  "Y": -3.8036046,
+                  "Z": 0.40829253
+                },
+                "Scale3D": {
+                  "X": 1.0,
+                  "Y": 0.9999991,
+                  "Z": 0.9999998
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 3.105402E-05,
+                  "Y": 3.1113625E-05,
+                  "Z": 0.7071068,
+                  "W": -0.7071068,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": 11.977365,
+                  "Y": -9.085752,
+                  "Z": 0.3029537
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 1.0,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 1.963973E-05,
+                  "Y": 1.9669533E-05,
+                  "Z": -0.70710677,
+                  "W": 0.70710677,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 11.977363,
+                  "Y": -9.085759,
+                  "Z": -0.30265903
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 0.99999994,
+                  "Z": 1.0
+                }
+              }
+            ],
+            "TrackToBufferIndex": [
+              {
+                "Key": "37",
+                "Value": 0
+              },
+              {
+                "Key": "38",
+                "Value": 1
+              },
+              {
+                "Key": "39",
+                "Value": 2
+              },
+              {
+                "Key": "40",
+                "Value": 3
+              },
+              {
+                "Key": "41",
+                "Value": 4
+              },
+              {
+                "Key": "49",
+                "Value": 5
+              },
+              {
+                "Key": "63",
+                "Value": 6
+              },
+              {
+                "Key": "70",
+                "Value": 7
+              },
+              {
+                "Key": "71",
+                "Value": 8
+              },
+              {
+                "Key": "72",
+                "Value": 9
+              },
+              {
+                "Key": "73",
+                "Value": 10
+              },
+              {
+                "Key": "82",
+                "Value": 11
+              },
+              {
+                "Key": "94",
+                "Value": 12
+              }
+            ],
+            "CurveData": []
+          },
+          {
+            "LocalSpacePose": [
+              {
+                "Rotation": {
+                  "X": -0.112283975,
+                  "Y": 0.04031572,
+                  "Z": 0.18193188,
+                  "W": 0.976047,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": 0.0,
+                  "Y": 0.0,
+                  "Z": 0.0
+                },
+                "Scale3D": {
+                  "X": 0.999999,
+                  "Y": 0.99999976,
+                  "Z": 0.9999997
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.17452317,
+                  "Y": 0.97747827,
+                  "Z": 0.11044544,
+                  "W": 0.04335496,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 3.4985018,
+                  "Y": 0.87520254,
+                  "Z": 0.20874219
+                },
+                "Scale3D": {
+                  "X": 0.9999996,
+                  "Y": 1.0000025,
+                  "Z": 0.9999989
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.56574833,
+                  "Y": 0.8158762,
+                  "Z": 0.048373897,
+                  "W": 0.10924684,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -2.2106133,
+                  "Y": -1.5115719,
+                  "Z": -1.0091476
+                },
+                "Scale3D": {
+                  "X": -1.0413332,
+                  "Y": -0.9952166,
+                  "Z": -0.95046836
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.9841339,
+                  "Y": 0.13191777,
+                  "Z": -0.048108324,
+                  "W": 0.10846013,
+                  "IsNormalized": true,
+                  "Size": 0.9999999,
+                  "SizeSquared": 0.99999976
+                },
+                "Translation": {
+                  "X": 0.16690528,
+                  "Y": -3.5215168,
+                  "Z": -1.1226938
+                },
+                "Scale3D": {
+                  "X": 1.000001,
+                  "Y": 0.9999993,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.92739433,
+                  "Y": 0.35481873,
+                  "Z": -0.021806205,
+                  "W": 0.116480865,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.9999999
+                },
+                "Translation": {
+                  "X": -6.144777,
+                  "Y": 6.7113013,
+                  "Z": 0.19064395
+                },
+                "Scale3D": {
+                  "X": 0.99999994,
+                  "Y": 1.000001,
+                  "Z": 1.0000018
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -4.656613E-10,
+                  "Y": 2.4305336E-08,
+                  "Z": -0.010292936,
+                  "W": 0.9999471,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": 22.027338,
+                  "Y": 1.19209275E-07,
+                  "Z": 7.6293945E-06
+                },
+                "Scale3D": {
+                  "X": 1.0,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.05564794,
+                  "Y": -0.17599116,
+                  "Z": -0.3439964,
+                  "W": 0.92065024,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0
+                },
+                "Translation": {
+                  "X": -1.6532447,
+                  "Y": -0.1326127,
+                  "Z": 6.54606
+                },
+                "Scale3D": {
+                  "X": 0.9999999,
+                  "Y": 1.0,
+                  "Z": 1.0
+                }
+              },
+              {
+                "Rotation": {
+                  "X": -0.0016218266,
+                  "Y": 0.0020971084,
+                  "Z": -0.65006244,
+                  "W": 0.75987613,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.9999999
+                },
+                "Translation": {
+                  "X": -0.6091185,
+                  "Y": -2.6902995,
+                  "Z": 0.407254
+                },
+                "Scale3D": {
+                  "X": 1.0000002,
+                  "Y": 1.0,
+                  "Z": 1.0000006
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 0.00015569665,
+                  "Y": 0.0026460676,
+                  "Z": 0.009189013,
+                  "W": 0.9999542,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": -9.056543,
+                  "Y": 0.78145456,
+                  "Z": 0.45277214
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 1.0000001,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 3.105402E-05,
+                  "Y": 3.1113625E-05,
+                  "Z": 0.7071068,
+                  "W": -0.7071068,
+                  "IsNormalized": true,
+                  "Size": 1.0,
+                  "SizeSquared": 1.0000001
+                },
+                "Translation": {
+                  "X": 11.977365,
+                  "Y": -9.085752,
+                  "Z": 0.3029537
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 1.0,
+                  "Z": 1.0000001
+                }
+              },
+              {
+                "Rotation": {
+                  "X": 1.963973E-05,
+                  "Y": 1.9669533E-05,
+                  "Z": -0.70710677,
+                  "W": 0.70710677,
+                  "IsNormalized": true,
+                  "Size": 0.99999994,
+                  "SizeSquared": 0.99999994
+                },
+                "Translation": {
+                  "X": 11.977363,
+                  "Y": -9.085759,
+                  "Z": -0.30265903
+                },
+                "Scale3D": {
+                  "X": 1.0000001,
+                  "Y": 0.99999994,
+                  "Z": 1.0
+                }
+              }
+            ],
+            "TrackToBufferIndex": [
+              {
+                "Key": "37",
+                "Value": 0
+              },
+              {
+                "Key": "38",
+                "Value": 1
+              },
+              {
+                "Key": "39",
+                "Value": 2
+              },
+              {
+                "Key": "40",
+                "Value": 3
+              },
+              {
+                "Key": "41",
+                "Value": 4
+              },
+              {
+                "Key": "49",
+                "Value": 5
+              },
+              {
+                "Key": "63",
+                "Value": 6
+              },
+              {
+                "Key": "71",
+                "Value": 7
+              },
+              {
+                "Key": "72",
+                "Value": 8
+              },
+              {
+                "Key": "82",
+                "Value": 9
+              },
+              {
+                "Key": "94",
+                "Value": 10
+              }
+            ],
+            "CurveData": []
+          }
+        ]
+      },
+      "Skeleton": {
+        "ObjectName": "Skeleton'girl013b_body01_skm_Skeleton'",
+        "ObjectPath": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19"
+      }
+    },
+    "SkeletonGuid": "D12D06D2-409C522B-FE222BB7-F852A97B"
+  }
+]

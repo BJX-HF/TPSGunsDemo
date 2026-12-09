@@ -1,0 +1,1134 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <base href="https://www.cbjq.com/p/zt/2023/04/13/index/">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1,user-scalable=no">
+  <meta http-equiv="Expires" content="3600">
+  <meta http-equiv="Cache-Control" content="public, must-revalidate" />
+  <meta http-equiv="Pragma" content="public">
+  <meta content="telephone=no" name="format-detection" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <title>《尘白禁区》官方网站 - 轻科幻3D第三人称射击游戏</title>
+  <meta name="keywords"
+    content="尘白禁区,尘白禁区官网,尘白禁区预约,尘白禁区手游,尘白,Project Snow,二次元射击,3D射击手游,第三人称射击,射击游戏,ProjectSnow,Project-Snow,Project_Snow,Project Snow预约,Project Snow官网版,Project Snow手游">
+  <meta name="description"
+    content="《尘白禁区》是一款轻科幻题材的3D第三人称射击游戏。玩家将作为分析员加入海姆达尔部队，与其他成员一同对抗神秘的人形生物“泰坦”。在此过程中，人类社会在泰坦降临后产生的种种撕裂，以及被刻意隐藏的那些真相，都将被逐渐揭开……">
+  <script src="js/vue.js"></script>
+  <script>
+    paceOptions = {
+      eventLag: false,
+      restartOnPushState: false,
+      restartOnRequestAfter: false
+    };
+  </script>
+  <script src="js/pace.min.js"></script>
+  <script src="js/data/axios.min.js"></script>
+  <script src="js/plug-in/spine/spine-webgl.js"></script>
+  <script src="js/plug-in/spine/3renkv.json" type="application/json"></script>
+  <script>
+    var ms_ie = false;
+    var ua = window.navigator.userAgent;
+    var old_ie = ua.indexOf('MSIE ');
+    var new_ie = ua.indexOf('Trident/');
+
+    if ((old_ie > -1) || (new_ie > -1)) {
+      ms_ie = true;
+      document.write('<div class="ie-tips"><div class="in">请升级或更换浏览器,以获得最佳浏览效果<aside class="en ff-csb">Please upgrade or replace your browser for the best browsing effect</aside></div></div>');
+    }
+    //判断访问终端
+    const queryUrl = window.location.href;
+    if (!(queryUrl.indexOf("local.xoyo.com") > -1 || queryUrl.indexOf("localhost") > -1)) {
+      if (!(queryUrl.indexOf("test-zt.xoyo.com") > -1)) {
+        if (queryUrl.indexOf("2023") > -1) {
+          var websiteUrl = 'https://www.cbjq.com/p/m/2023/04/13/index/'
+        } else {
+          var websiteUrl = 'https://www.cbjq.com/m/index/'
+        }
+      } else {
+        var websiteUrl = 'https://test-zt.xoyo.com/www.cbjq.com/p/m/2023/04/13/index/'
+      }
+      if (queryUrl.indexOf('?') > -1) {
+        const queryString = queryUrl.substring(queryUrl.indexOf('?'));
+        var goUrl = websiteUrl + queryString
+      } else {
+        var goUrl = websiteUrl
+      }
+
+      var browser = {
+        versions: function () {
+          var u = navigator.userAgent, app = navigator.appVersion;
+          return {
+            trident: u.indexOf('Trident') > -1, //IE内核
+            presto: u.indexOf('Presto') > -1, //opera内核
+            webKit: u.indexOf('AppleWebKit') > -1, //苹果、谷歌内核
+            gecko: u.indexOf('Gecko') > -1 && u.indexOf('KHTML') == -1,//火狐内核
+            mobile: !!u.match(/AppleWebKit.*Mobile.*/), //是否为移动终端
+            ios: !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/), //ios终端
+            android: u.indexOf('Android') > -1 || u.indexOf('Linux') > -1, //android终端或者uc浏览器
+            iPhone: u.indexOf('iPhone') > -1, //是否为iPhone或者QQHD浏览器
+            iPad: u.indexOf('iPad') > -1, //是否iPad
+            webApp: u.indexOf('Safari') == -1, //是否web应该程序，没有头部与底部
+            weixin: u.indexOf('MicroMessenger') > -1, //是否微信 （2015-01-22新增）
+            qq: u.match(/\sQQ/i) == " qq" //是否QQ
+          };
+        }(),
+        language: (navigator.browserLanguage || navigator.language).toLowerCase()
+      }
+      if (browser.versions.mobile || browser.versions.android || browser.versions.ios) {
+        window.location.href = goUrl
+      }
+    }
+    //spina动画资源
+    var fileUrl = {
+      json: 'js/plug-in/spine/3renkv.json',
+      atlas: 'js/plug-in/spine/3renkv.atlas'
+    }
+  </script>
+  <script src="//zhcdn01.xoyo.com/xassets/lib/shim/xfe/xfe-shim.min.js"></script>
+  <script src="//zhcdn01.xoyo.com/xassets/lib/es6-promise/stable/es6-promise.auto.min.js"></script>
+  <script src="//zhcdn01.xoyo.com/xassets/lib/captcha-handler/0.0.x/captcha-handler.min.js"></script>
+  <script src="//zhcdn01.xoyo.com/xassets/lib/st-report-sdk/0.2.x/st-report-sdk.min.js"></script>
+  <script>
+    // 如果 config 不进行设置或者为 undefined, 则当前网页将自动根据内置列表分类进行上报, 可直接使用 window.StReportSdk.autoTrack(); 即可.
+    var config = {
+      projectIdentifier: 'tgame',
+      eventGroup: 'tgame_publictest_pc_20230403',
+      eventTags: ['tgame', 'gw', 'pc'],
+      apiAddress: '//st.xoyo.com/report/web'
+    };
+    window.StReportSdk.autoTrack(config);
+  </script>
+  <script src="js/data/tracker.js"></script>
+
+  <link rel="stylesheet" type="text/css" href="css/whir_reset.css" />
+  <link rel="stylesheet" type="text/css" href="css/css_whir.css" />
+  <script src="js/plug-in/lottie.js"></script>
+  <script src="js/plug-in/anime.min.js"></script>
+  <script src="js/plug-in/swiper/5.4.5/swiper.min.js"></script>
+  <script src="js/plug-in/flipster/jquery.flipster-handler.js"></script>
+  <script src="js/plug-in/clipboard.min.js"></script>
+</head>
+
+<body>
+  <img src="images/loading-img.jpg" style="position: fixed; visibility: hidden;">
+  <img src="images/loading-opacity.png" style="position: fixed; visibility: hidden;">
+  <img src="images/loading-opacity2.png" style="position: fixed; visibility: hidden;">
+  <img src="js/plug-in/spine/bg.jpg" style="position: fixed; visibility: hidden;">
+  <!-- loading -->
+  <div class="loading">
+    <div class="bar">
+      <aside class="circle">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 352 352"
+          preserveAspectRatio="none">
+          <circle cx="176" class="underline" cy="176" r="174" fill="none"></circle>
+          <circle cx="176" cy="176" r="174" id="progress" fill="none"></circle>
+        </svg>
+        <i></i><i></i>
+        <div class="mid"><div class="span-inner"><div><span></span><span></span><span></span></div></div></div>
+      </aside>
+      <span class="num" id="progress-text">0%</span>
+    </div>
+    <div class="cood"><i class="i-1">
+        <div class="before"></div>
+      </i><i class="i-2">
+        <div class="before"></div>
+      </i>
+      <aside><span id="cood-num">0</span></aside>
+    </div>
+    <div class="line">
+      <aside class="l"><i></i><i></i><span></span></aside>
+      <aside class="r"><i></i><i></i><span></span></aside>
+    </div>
+    <div class="opacity"></div>
+    <div class="pic-opacity"></div>
+    <figure class="Ispic load-pic"></figure>
+  </div>
+  <!-- loading end-->
+  <div class="mouse"></div>
+  <div id="App">
+    <!-- top-right -->
+    <div class="head-logo">
+      <div class="n">N</div><a href=""><img src="images/logo.svg" class="load-pic"></a>
+    </div>
+    <div class="dial">
+      <ul class="ul ff-sb">
+        <li v-for="items,index in 5" :key="index" :class="{'on':menuActiveIndex==index}"><span>{{items}}</span><i></i>
+        </li>
+      </ul>
+    </div>
+    <!-- top-right end -->
+    <div class="scroll-tips white"><span class="ff-csb">scroll</span></div>
+    <!-- menu -->
+    <menu>
+      <ul class="ul">
+        <li v-for="item,index in menu" :key="index" data-cursor="change" :class="{'on':menuActiveIndex==index}"><a><span
+              class="bg"><i class="t"></i><i class="b"></i></span><span class="svg"><span class="l"><i
+                  v-for="items,index in 6" :key="index"></i></span><span class="r"><i v-for="items,index in 6"
+                  :key="index"></i></span></span><span class="tit">{{item.name}}</span></a>
+        </li>
+      </ul>
+    </menu>
+    <!-- menu end-->
+    <!-- main body -->
+    <section id="main_body">
+      <section class="swiper-container main_swiper swiper-no-swiping">
+        <section class="swiper-wrapper">
+          <section class="swiper-slide main_boxs" data-hash="Gate" id="HOME">
+            <div class="logo"></div>
+            <div class="home-welt"></div>
+            <div class="spina-js">
+              <canvas id="canvas" width="1920" height="960"></canvas>
+            </div>
+
+            <div class="agetips_text">为维护未成年人健康上网环境， <br>本游戏暂不支持实名认证18岁以下的用户注册</div>
+            <div class="agetips" @click="openAge"></div>
+            <div class="download-url download-book" v-if="isReserveOpen">
+              <ul class="ul">
+                <li class="d-tap-b" v-if="reserveUrl.taptap" onclick="tracker.click_appoint_taptap()"><a
+                    :href="reserveUrl.taptap" target="_blank"><span class="def"></span><span class="hover"></span></a>
+                </li>
+                <li class="d-appstore" onclick="tracker.click_appoint_appstore()"><a @click="openBooking"><span
+                      class="def"></span><span class="hover"></span></a>
+                </li>
+              </ul>
+            </div>
+            <div class="download-url download-pre" v-if="isPreDownloadOpen">
+              <ul class="ul">
+                <ol><img :src="preDownloadCode">
+                  <aside>扫码预下载</aside>
+                </ol>
+                <li class="d-pc-2" v-if="preDownloadUrl.pc" onclick="tracker.click_predownload_pc()"><a
+                    :href="preDownloadUrl.pc" target="_blank"><span class="def"></span><span class="hover"></span></a>
+                </li>
+                <li class="d-andriod-2" v-if="preDownloadUrl.andriod" onclick="tracker.click_predownload_android()"><a
+                    :href="preDownloadUrl.andriod" target="_blank"><span class="def"></span><span
+                      class="hover"></span></a>
+                </li>
+                <li class="d-tap-2" v-if="preDownloadUrl.tap" onclick="tracker.click_predownload_tap()"><a
+                    :href="preDownloadUrl.tap" target="_blank"><span class="def"></span><span class="hover"></span></a>
+                </li>
+                <li class="d-appstore-2" v-if="preDownloadUrl.appstore" onclick="tracker.click_predownload_ios()"><a
+                    :href="preDownloadUrl.appstore" target="_blank"><span class="def"></span><span
+                      class="hover"></span></a></li>
+              </ul>
+            </div>
+            <div class="download-url" v-if="isDownloadOpen">
+              <ul class="ul">
+                <ol><img :src="downloadCode">
+                  <aside>扫码下载</aside>
+                </ol>
+                <li class="d-pc" v-if="pcdowload_link" @click="tracker.click_download_pc(pcdowload_link)"><a :href="pcdowload_link"
+                    target="_blank"><span class="def"></span><span class="hover"></span></a></li>
+                <li class="d-andriod" v-if="downloadUrl.andriod" onclick="tracker.click_download_android()"><a
+                    :href="downloadUrl.andriod" target="_blank"><span class="def"></span><span class="hover"></span></a>
+                </li>
+                <li class="d-tap" v-if="downloadUrl.tap" onclick="tracker.click_download_taptap()"><a
+                    :href="downloadUrl.tap" target="_blank"><span class="def"></span><span class="hover"></span></a>
+                </li>
+                <li class="d-appstore3" v-if="downloadUrl.appstore" onclick="tracker.click_download_appstore()"><a
+                    :href="downloadUrl.appstore" target="_blank"><span class="def"></span><span
+                      class="hover"></span></a></li>
+              </ul>
+            </div>
+           
+            <div class="solgan-new"></div>
+            <div class="home-play" onmouseover="focusEnter()" onmouseleave="focusLeave()">
+              <i class="icon" @click="openVideoShow(commonInfo.indexVideo,'home')"></i>
+              <div class="shot-img">
+                <div class="blur-quan"></div>
+                <div class="zhuan"></div>
+                <div class="ani">
+                  <div class="zhiyin"><i></i><i></i></div>
+                  <div id="focus" style="width: 100%; height: 100%;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="share">
+              <span class="icon">
+                <i></i>
+                <div class="social-share" data-initialized="true">
+                  <a @click="openShare('qq')" class="icon-qq"></a>
+                  <a @click="openShare('tieba')" class="icon-diandian"></a>
+                  <a @click="openShare('qzone')" class="icon-qzone"></a>
+                  <a @click="openShare('weibo')" class="icon-weibo"></a>
+                </div>
+              </span>
+              <a :href="commonInfo.weibo" target="_blank" class="wb" onclick="tracker.click_pageweibo()"></a>
+              <a :href="commonInfo.bilibili" target="_blank" class="bili" onclick="tracker.click_pagebilibili()"></a>
+              <a :href="commonInfo.qq" target="_blank" class="qq" onclick="tracker.click_pageqq()">
+                <div class="code">
+                  <figure><img :src="commonInfo.qq_code" class="img-block load-pic"></figure>
+                  <div class="tip">{{commonInfo.qq_title}}</div>
+                </div>
+              </a>
+              <a :href="commonInfo.taptap" target="_blank" class="tap" onclick="tracker.click_pagetaptap()"></a>
+            </div>
+          </section>
+         <section class="swiper-slide main_boxs" data-hash="Characters" id="CHARACTERS">
+            <div class="section-title"><span class="cn">队员介绍</span>
+              <aside><span class="en">YGGDRASIL</span><span class="num ff-sb"><i></i>2</span></aside>
+            </div>
+            <div class="team-btnprev" data-cursor='change'></div>
+            <div class="team-btnnext" data-cursor='change'></div>
+            <div class="team-btnprev_last" data-cursor='change'></div>
+            <div class="team-btnnext_last" data-cursor='change'></div>
+            <div class="team-desc">
+              <div class="auto-inner">
+                <div class="main show">
+                  <div class="item-change">
+                    <div class="item-c item-show">
+                      <div class="tit-en ff-csb">{{formatTitle(teamMain.first_name)}}</div>
+                      <div class="tit-cn">{{teamMain.title}}</div>
+                      <div class="audio-player">
+                        <i class="welt"></i>
+                        <div class="btn" id="play-btn-a">
+                          <div class="play-btn" data-cursor='change'>
+                            <a class="play"
+                              @click="playAudio('index-audio-a',teamMain.title,'play-btn-a','audio-currenttime-a')"></a>
+                            <a class="pause"
+                              @click="pauseAudio('index-audio-a','play-btn-a','audio-currenttime-a')"></a>
+                            <div class="waves"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                          </div>
+                        </div>
+                        <time class="current-time" id="audio-currenttime-a">0:00</time>
+                      </div>
+                      <div id="music-icon-a"><audio id="index-audio-a" :src="teamMain.role_voice_link"
+                          preload="none"></audio></div>
+                      <div class="soglan"><span>Yggdrasil</span></div>
+                      <article class="con" v-html="teamMain.content"></article>
+                      <figure class="arms">
+                        <aside>{{teamMain.role_weapon_name}}</aside>
+                        <img :src="teamMain.role_weapon" class="load-pic">
+                      </figure>
+                    </div>
+                    <div class="item-c">
+                      <div class="tit-en ff-csb">{{formatTitle(teamMain.first_name2)}}</div>
+                      <div class="tit-cn">{{teamMain.title_2}}</div>
+                      <div class="audio-player">
+                        <i class="welt"></i>
+                        <div class="btn" id="play-btn-b">
+                          <div class="play-btn" data-cursor='change'>
+                            <a class="play"
+                              @click="playAudio('index-audio-b',teamMain.title_2,'play-btn-b','audio-currenttime-b')"></a>
+                            <a class="pause"
+                              @click="pauseAudio('index-audio-b','play-btn-b','audio-currenttime-b')"></a>
+                            <div class="waves"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                          </div>
+                        </div>
+                        <time class="current-time" id="audio-currenttime-b">0:00</time>
+                      </div>
+                      <div id="music-icon-b"><audio id="index-audio-b" :src="teamMain.role_voice"
+                          preload="none"></audio></div>
+                      <div class="soglan"><span>Yggdrasil</span></div>
+                      <article class="con" v-html="teamMain.content_2"></article>
+                      <figure class="arms">
+                        <aside>{{teamMain.role_weapon_name_2==''?teamMain.role_weapon_name:teamMain.role_weapon_name_2}}</aside>
+                        <img :src="teamMain.role_weapon_2==''?teamMain.role_weapon:teamMain.role_weapon_2" class="load-pic">
+                      </figure>
+                    </div>
+                  </div>
+                  <!-- <figure class="arms">
+                    <aside>{{teamMain.role_weapon_name}}</aside>
+                    <img :src="teamMain.role_weapon" class="load-pic">
+                  </figure> -->
+                </div>
+                <canvas id="arms-waves"></canvas>
+                <div class="team-controls">
+                  <span class="cur ff-sb">1 / </span> <span class="total ff-sb">{{teamList.length}}</span>
+                  <div class="team-page">
+                    <div class="ban-dots">
+                      <aside data-cursor='change'></aside>
+                    </div>
+                    <div class="line"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="team-swiper">
+              <div class="teamSwiper">
+                <div class="swiper-wrapper">
+                  <div class="swiper-slide" v-for="item,index in teamList" :key="index" :data-kinds="item.title"></div>
+                </div>
+              </div>
+              <div id="teamPicSwiper" class="active"></div>
+            </div>
+          </section>
+          <section class="swiper-slide main_boxs" data-hash="Features" id="FEATURES">
+            <div class="section-title"><span class="cn">游戏特色</span>
+              <aside><span class="en ff-b2">YGGDRASIL</span><span class="num ff-sb"><i></i>3</span></aside>
+            </div>
+            <div class="ytable-100 fixed">
+              <div class="cell-mid">
+                <div class="auto-inner">
+                  <div class="feature-controls">
+                    <span class="cur ff-sb">1</span>
+                    <b class="welt">page</b>
+                    <div class="feature-page">
+                      <div class="ban-dots">
+                        <aside></aside>
+                      </div>
+                      <div class="line"></div>
+                    </div>
+                  </div>
+                  <div class="feature-btn"><a class="prev" data-cursor='change'></a><a class="next"
+                      data-cursor='change'></a></div>
+                  <div class="swiper-container swiper-no-swiping">
+                    <div class="swiper-wrapper">
+                      <div class="swiper-slide" v-for="item,index in feature.list" :data-kinds="item.title"
+                        :data-index="index">
+                        <div class="pic" data-cursor='change'>
+                          <div class="layer"></div><img :src="item.thumb" :alt="item.title" class="load-pic">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="swiper-slide main_boxs" data-hash="Moments" id="MOMENTS">
+            <div class="section-title"><span class="cn">光影记录</span>
+              <aside><span class="en ff-b2">YGGDRASIL</span><span class="num ff-sb"><i></i>4</span></aside>
+            </div>
+            <div class="line"><i class="layer-ani" data-depth="-0.2"></i><i class="layer-ani" data-depth="0.2"></i>
+            </div>
+            <div class="ytable-100 fixed">
+              <div class="cell-mid">
+                <div class="moments-plate">
+                  <div class="auto-inner layer-ani" data-depth="-0.3">
+                    <div class="items" @click="openPopUp('wallpaper')" data-cursor='change'>
+                      <div class="title">
+                        <div class="cn">壁纸</div>
+                        <div class="en ff-csb">wallpaper</div>
+                      </div>
+                      <div class="item-box">
+                        <div class="pic">
+                          <picture><img src="images/moments/1.jpg" class="load-pic"></picture>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="items" @click="openPopUp('pv')" data-cursor='change'>
+                      <div class="title">
+                        <div class="cn">PV</div>
+                        <div class="en ff-csb">Promotion<aside>Video</aside>
+                        </div>
+                      </div>
+                      <div class="item-box">
+                        <div class="pic">
+                          <picture><img src="images/moments/2.jpg" class="load-pic"></picture>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="items" @click="openPopUp('music')" data-cursor='change'>
+                      <div class="title">
+                        <div class="cn">音乐</div>
+                        <div class="en ff-csb">music</div>
+                      </div>
+                      <div class="item-box">
+                        <div class="pic">
+                          <picture><img src="images/moments/3.jpg" class="load-pic"></picture>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="items" @click="openPopUp('cartoon')" data-cursor='change'>
+                      <div class="title">
+                        <div class="cn">漫画</div>
+                        <div class="en ff-csb">cartoon</div>
+                      </div>
+                      <div class="item-box">
+                        <div class="pic">
+                          <picture><img src="images/moments/4.jpg" class="load-pic"></picture>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="projection layer-ani" data-depth="0.3">
+                    <div class="auto-inner">
+                      <div class="items">
+                        <div class="title">
+                          <div class="cn">壁纸</div>
+                          <div class="en ff-csb">wallpaper</div>
+                        </div>
+                        <div class="item-box">
+                          <div class="pic">
+                            <picture><img src="images/moments/1.jpg" class="load-pic"></picture>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="items">
+                        <div class="title">
+                          <div class="cn">PV</div>
+                          <div class="en ff-csb">Promotion<aside>Video</aside>
+                          </div>
+                        </div>
+                        <div class="item-box">
+                          <div class="pic">
+                            <picture><img src="images/moments/2.jpg" class="load-pic"></picture>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="items">
+                        <div class="title">
+                          <div class="cn">音乐</div>
+                          <div class="en ff-csb">music</div>
+                        </div>
+                        <div class="item-box">
+                          <div class="pic">
+                            <picture><img src="images/moments/3.jpg" class="load-pic"></picture>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="items">
+                        <div class="title">
+                          <div class="cn">漫画</div>
+                          <div class="en ff-csb">cartoon</div>
+                        </div>
+                        <div class="item-box">
+                          <div class="pic">
+                            <picture><img src="images/moments/4.jpg" class="load-pic"></picture>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mid"><i class="layer-ani" data-depth="-0.80"></i></div>
+          </section>
+          <section class="swiper-slide main_boxs" data-hash="News" id="NEWS">
+            <div class="section-title"><span class="cn">官方情报</span>
+              <aside><span class="en">YGGDRASIL</span><span class="num ff-sb"><i></i>5</span></aside>
+            </div>
+            <div class="ytable-100 fixed">
+              <div class="cell-mid">
+                <div class="auto-inner clearfix">
+                  <aside class="fl left">
+                    <div class="ad-banner">
+                      <div class="pages ff-csb"><i></i><em><span class="s-1">PAGE</span><span
+                            class="cur  ff-sb ">{{adBanCur}}</span><span>/</span><span
+                            class="total ff-sb">{{adBan.length}}</span></em></div>
+                      <div class="swiper-container swiper-no-swiping">
+                        <div class="swiper-wrapper" data-cursor='change'>
+                          <figure class="swiper-slide pic" v-for="item,index in adBan" :key="index">
+                            <picture onclick="tracker.click_banner($(this).data('kinds'));" :data-kinds="item.title">
+                              <a class="page_link" :href="item.page_link" target="_blank" v-if="item.page_link"></a>
+                              <a class="news_link" :data-id="item.id" :data-title="item.title" :data-catid="item.catid"
+                                :data-articleid="item.article_id" v-if="item.article_id"></a>
+                              <a class="video_link" :data-link="item.video_link" v-if="item.video_link"></a>
+                              <img :src="item.thumb" :alt="item.title" class="block load-pic">
+                            </picture>
+                          </figure>
+                        </div>
+                      </div>
+                      <div class="pages-dots"></div>
+                    </div>
+                  </aside>
+                  <aside class="fr right">
+                    <div class="news-label">
+                      <ul class="ul">
+                        <li @click="changData(0)" :class="{'on':categoryNum==0}" data-cursor='change'>最新<i
+                            class="ico"></i><span class="ff-csb">New</span></li>
+                        <li @click="changData(1)" :class="{'on':categoryNum==1}" data-cursor='change'>新闻<i
+                            class="ico"></i><span class="ff-csb">News</span></li>
+                        <li @click="changData(2)" :class="{'on':categoryNum==2}" data-cursor='change'>公告<i
+                            class="ico"></i><span class="ff-csb">Notice</span></li>
+                        <li @click="changData(3)" :class="{'on':categoryNum==3}" data-cursor='change'>活动<i
+                            class="ico"></i><span class="ff-csb">EVENTS</span></li>
+                      </ul>
+                    </div>
+                    <div class="news-list">
+                      <div class="no-data" v-if="newsList.length==0">
+                        暂无内容，敬请期待
+                      </div>
+                      <ul class="ul" v-else>
+                        <li v-for="item,index in newsList" :key="index" v-if="index<=4"
+                          :style="{'--x':((index+1)*0.1)+'s'}" data-cursor='change'>
+                          <a @click="openNews(item.id,item.catid,item.title)" class="ytable fixed">
+                            <div class="cell-mid date">
+                              <time class="ff-csb">{{formatMonth(item.inputtime)}}<span
+                                  class="ff-sb">{{formatDate(item.inputtime)}}</span>{{formatFullYear(item.inputtime)}}</time>
+                            </div>
+                            <div class="cell-mid">
+                              <div class="txt">
+                                <h3 class="dots-1">{{item.title}}</h3>
+                                <p class="dots-1">{{item.description}}</p>
+                                <span class="more"><i></i><span v-if="categoryNum==0">{{item.category}}</span><span
+                                    v-if="categoryNum==1">新闻</span><span v-if="categoryNum==2">公告</span><span
+                                    v-if="categoryNum==3">活动</span></span>
+                              </div>
+                            </div>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="news-more"><a @click="openPopUp('listShow')" data-cursor='change'
+                        class="ff-csb">more<i></i></a></div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+            <div class="ani-news-show">
+              <div class="wrap layer-ani" data-depth="-0.3">
+                <div :class="'line-'+(index+1)" v-for="item,index in 5" :key="index"></div>
+                <div class="logo"><img src="images/news/logo.png" class="load-pic"></div>
+              </div>
+              <div class="wrap-projection layer-ani" data-depth="0.3">
+                <div :class="'line-'+(index+1)" v-for="item,index in 5" :key="index"></div>
+                <div class="logo"><img src="images/news/logo-ty.png" class="load-pic"></div>
+              </div>
+            </div>
+          </section>
+          <section class="swiper-slide main_boxs" data-hash="Footer" id="Footer"></section>
+        </section>
+      </section>
+    </section>
+    <!-- main body  end-->
+    <!-- footer-->
+    <section id="FOOTER">
+      <div class="line"></div>
+      <div class="inner ">
+        <section class="auto-inner">
+          <div class="footer-close ff-csb" @click="closeFooter" data-cursor="change">close<a class="close"></a></div>
+          <div class="main">
+            <div class="logo"><img src="images/footer-logo.png" class="load-pic"></div>
+            <div class="tips16" @click="openAge"><img src="images/16add.png" class="block load-pic"></div>
+            <div class="copyright">
+              <nav><a href="https://help.xoyo.com/agreement?name=kingsoft-network-game-agreement"
+                  target="_blank">用户协议</a><a href="https://www.cbjq.com/show-7126-8-1.html" target="_blank">隐私政策</a><a
+                  href="https://customer-support.xoyo.com/cbjq/zh-CN/index" target="_blank">客户服务</a><a
+                  href="https://www.cbjq.com/show-7126-5-1.html" target="_blank">个人信息收集</a><a
+                  href="https://www.cbjq.com/show-7126-6-1.html" target="_blank">儿童隐私政策</a><a
+                  href="https://www.xishanju.com/cn/contact.html" target="_blank">联系我们</a></nav>
+              <ul class="ul">
+                <li>
+                  <aside>增值电信业务经营许可证 琼B2-20210572</aside><a class="underline"
+                    href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank">琼ICP备2021004338号-4</a>
+                </li>
+                <li><a class="underline"
+                    href="https://www.nppa.gov.cn/bsfw/jggs/cxjg/index.html?mc=%E5%B0%98%E7%99%BD%E7%A6%81%E5%8C%BA&cbdw=&yydw=&wh=undefined&description="
+                    target="_blank">审批文号: 国新出审[2022]1737号 ISBN 978-7-498-09913-6</a></li>
+                <li><a class="underline"
+                    href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=46902302000767"
+                    target="_blank">琼公网安备 46902302000767号</a> <a href="https://www.12377.cn/"
+                    target="_blank">违法和不良信息举报中心</a><a
+                    href="https://help.xoyo.com/agreement?name=anti-addiction-self-discipline-convention"
+                    target="_blank">网络游戏行业防沉迷自律公约</a></li>
+              </ul>
+              <div class="records">
+                <p>© 2021 西山居版权所有 | {{company}}</p>
+                <p class="add" v-if="isShowFooterAdd">联系电话：02885335577 地址：中国（四川）自由贸易试验区成都高新区万象南路 669 号佳辰国际中心B座12层15号</p>
+                <p class="tips">健康游戏忠告：抵制不良游戏，拒绝盗版游戏。注意自我保护，谨防受骗上当。适度游戏益脑，沉迷游戏伤身。合理安排时间，享受健康生活。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+    <!-- footer  end-->
+    <!-- alert提示 -->
+    <div class="alert-tip-popup" :class="{show:popUp.alertTips}">
+      <div class="txt">
+        <div class="tips">{{booking.message}}</div>
+      </div>
+      <a @click="popUp.alertTips=false" class="btn"><span data-cursor="change">确定</span></a>
+    </div>
+    <!-- alert提示 END-->
+    <!-- 立即预约 -->
+    <div class="popUp-Booking" :class="{show:popUp.booking}" id="Booking">
+      <div class="bg Ispic layer-ani" data-depth="0.3"></div>
+      <div class="bg2 Ispic layer-ani" data-depth="-0.3"></div>
+      <div class="tree"></div>
+      <div class="inner">
+        <div class="js-td-card">
+          <a class="close" @click="closeBooking" data-cursor="change"></a>
+          <div class="top">
+            <div class="title">
+              <aside class="cn">预约信息录入</aside>
+              <aside class="en ff-sb">Yggdrasil</aside>
+            </div>
+            <div class="line"></div>
+          </div>
+          <div class="main">
+            <div class="booking-before" v-if="!booking.status">
+              <div class="tab">
+                <aside><span>select</span>请选择预约平台：</aside>
+                <ul class="ul">
+                  <li @click="selectPlatform(1)" :class="{on:booking.selectId==1}"><i></i><span>iOS</span><i></i></li>
+                  <li @click="selectPlatform(2)" :class="{on:booking.selectId==2}"><i></i><span>安卓</span><i></i></li>
+                  <li @click="selectPlatform(3)" :class="{on:booking.selectId==3}"><i></i><span>PC</span><i></i></li>
+                </ul>
+              </div>
+              <div class="form">
+                <dl>
+                  <dt>请输入手机号：</dt>
+                  <dd>
+                    <label class="ff-sb">phone number input</label>
+                    <input type="text" class="text" v-model="booking.form.phone"
+                      oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1').replace(/^0[^.]/, '0');"
+                      maxlength="11" id="phoneNumber">
+                  </dd>
+                </dl>
+                <dl>
+                  <dt>请输入验证码：</dt>
+                  <dd class="code">
+                    <label class="ff-sb">Verification code input</label>
+                    <input class="text" type="text"
+                      oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
+                      maxlength="6" v-model="booking.form.code" id="phoneCode">
+                    <a @click="getPhoneCode" id="codebtn"><i></i><span>发送验证码</span><i></i></a>
+                  </dd>
+                </dl>
+              </div>
+            </div>
+            <div v-else class="booking-after">
+              <div class="sucess-tit">预约成功<i></i></div>
+              <div class="tips">[欢迎加入海姆达尔部队]</div>
+              <div class="follow-us">
+                <a :href="commonInfo.weibo" target="_blank" class="wb" onclick="tracker.click_pageweibo()"></a>
+                <a :href="commonInfo.taptap" target="_blank" class="tap" onclick="tracker.click_pagetaptap()"></a>
+                <a :href="commonInfo.qq" target="_blank" class="qq" onclick="tracker.click_pageqq()">
+                  <a :href="commonInfo.bilibili" target="_blank" class="bili"
+                    onclick="tracker.click_pagebilibili()"></a>
+              </div>
+            </div>
+          </div>
+          <div class="logo-welt"></div>
+        </div>
+        <div class="btn-sure" @click="BookNow" data-cursor="change" v-if="!booking.status">立即预约</div>
+      </div>
+
+    </div>
+    <!-- 立即预约 end-->
+    <!-- 适龄提示说明 -->
+    <!-- <transition name="fadeScale"> </transition> -->
+    <div class="age-tip-popup" v-if="ageDesc">
+      <div class="age-tip-desc">
+        <div class="inner">
+          <a class="close" @click="ageDesc=false"></a>
+          <div class="title">
+            <div class="w-tit ff-sb">YGGDRASIL</div>
+            <b>适龄提示说明</b>
+            <div class="line"></div>
+          </div>
+          <div class="swiper-container info-main">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                1) 本游戏是一款第三人称射击类游戏，适用于年满16周岁及以上的用户，建议未成年人在家长监护下进行游戏。<p>
+                  2)游戏所有玩法内容、故事背景、世界观均基于架空设计，不涉及任何真实和现实事件，不基于任何现实元素改编。玩家在故事中将扮演一名企业分析员，与拥有特殊能力的人员进入因灾难封闭的城市，执行救援任务，处理各种争端，调查各种事件。
+                </p>
+                <p>3)
+                  本游戏中有用户实名认证系统，认证为未成年人的用户将接受以下管理：<br>游戏中部分玩法和道具需要付费。未满8周岁的用户不能付费；8周岁以上未满16周岁的未成年人用户，单次充值金额不得超过50元人民币，每月充值金额累计不得超过200元人民币；16周岁以上的未成年人用户，单次充值金额不得超过100元人民币，每月充值金额累计不得超过400元人民币。未实名账号不得进行游戏体验，未成年人仅可在周五、周六、周日和法定节假日每日20时至21时进行游戏。
+                </p>
+                <p>4) 游戏鼓励玩家在充分理解玩法设计，制订养成规划和思考策略的基础上，根据自身情况合理挑战游戏关卡，以起到适度娱乐、益智健脑、劳逸结合的作用。</p>
+              </div>
+            </div>
+            <div class="scrollbar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 适龄提示说明 end-->
+    <!-- 更多情报 -->
+    <div class="popUp-newsList" :class="{show:popUp.listShow}">
+      <div class="inner">
+        <div class="news-label">
+          <ul class="ul">
+            <li @click="changPopUpData(0)" :class="{'on':popUpCategoryNum==0}">最新<i class="ico"></i><span
+                class="ff-fj">New</span></li>
+            <li @click="changPopUpData(1)" :class="{'on':popUpCategoryNum==1}">新闻<i class="ico"></i><span
+                class="ff-fj">News</span></li>
+            <li @click="changPopUpData(2)" :class="{'on':popUpCategoryNum==2}">公告<i class="ico"></i><span
+                class="ff-fj">Notice</span></li>
+            <li @click="changPopUpData(3)" :class="{'on':popUpCategoryNum==3}">活动<i class="ico"></i><span
+                class="ff-fj">Activity</span></li>
+          </ul>
+          <div class="exit" @click="closepopUp('listShow')" data-cursor='change'><b>BACK</b></div>
+        </div>
+        <div class="list">
+          <dl>
+            <div class="no-data" v-if="popUp.list.length==0">
+              暂无内容，敬请期待
+            </div>
+            <dd v-for="item,index in popUp.list" :key="index">
+              <a class="a" @click="openNews(item.id,item.catid,item.title)">
+                <div class="cate"
+                  :class="{ orange:item.catid == 7130,yellow:item.catid == 7131,blue:item.catid == 7132 }"><span
+                    v-if="item.catid == 7130">公告</span><span v-if="item.catid == 7131">活动</span><span
+                    v-if="item.catid == 7132">新闻</span><time class="ff-csb">{{formatUpdate(item.inputtime)}}</time>
+                </div>
+                <div class="txt">
+                  <h3 class="dots-2">{{item.title}}</h3>
+                  <p class="dots-2">{{item.description}}</p>
+                </div>
+                <div class="dots"><i></i><i></i><i></i><i></i></div>
+                <div class="line"><i></i><i></i></div>
+              </a>
+            </dd>
+          </dl>
+        </div>
+        <div class="pages" v-if="this.popUpCategoryNum>0">
+          <a class="p_prev" @click="pageChange(page.pagenum-1)"
+            v-if="Math.ceil(page.pagetotal/page.pagesize)>=1">上一页</a><span><a @click="pageChange(index+1)"
+              :class="index+1 == page.pagenum ?'a_cur' : ''"
+              v-for="(item,index) in Math.ceil(page.pagetotal/page.pagesize)" :key="index">{{index+1}}</a></span><a
+            class="p_next" @click="pageChange(page.pagenum+1)" v-if="Math.ceil(page.pagetotal/page.pagesize)>=1">下一页</a>
+        </div>
+      </div>
+    </div>
+    <!-- 更多情报 end-->
+    <!-- 游戏特色 大图-->
+    <div class="popUp-featureDetails" :class="{show:popUp.featureDetails}">
+      <div class="inner">
+        <div class="wrap">
+          <div class="exit" @click="closepopUp('featureDetails')" data-cursor='change'><b>BACK</b></div>
+          <div class="swiper-container swiper-no-swiping featureDetailsSwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide" v-for="item,index in feature.list">
+                <figure class="Ispic load-pic" :style="{ backgroundImage: 'url(' + item.expand_image + ')' }">
+                  <img :src="item.expand_image">
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="arrow"><a class="prev"></a><a class="next"></a></div>
+      </div>
+    </div>
+    <!-- 游戏特色 大图 end-->
+    <!-- 壁纸-->
+    <div class="popUp-wallpaper" :class="{show:popUp.wallpaper}">
+      <div class="popup-title"><b>壁纸</b><span>WALLPAPER</span>
+        <div class="ani-div">
+          <span class="line">
+            <div class="after"></div>
+          </span>
+          <div class="pafter"></div>
+          <span class="point"></span>
+        </div>
+      </div>
+      <div class="welt"></div>
+      <div class="layer bg"></div>
+      <div class="ytable-100">
+        <div class="cell-bottom">
+          <div class="inner">
+            <div class="exit" @click="closepopUp('wallpaper')" data-cursor='change'><b>BACK</b></div>
+            <div class="swiper-container wallpaperSwiper swiper-no-swiping">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <div class="girds">
+                    <ul class="ul istop">
+                      <li class="gird" v-for="item,index in moments.wallpaper" :key="index" v-if="index<=2">
+                        <a @click="openFullImage(item.title,index)" data-cursor='change'>
+                          <figure class="Ispic load-pic" :style="{ backgroundImage: 'url(' + item.thumb + ')' }">
+                          </figure>
+                        </a>
+                      </li>
+                    </ul>
+                    <ul class="ul item">
+                      <li class="gird" v-for="item,index in moments.wallpaper" :key="index" v-if="index>2">
+                        <a @click="openFullImage(item.title,index)" data-cursor='change'>
+                          <figure class="Ispic load-pic" :style="{ backgroundImage: 'url(' + item.thumb + ')' }">
+                          </figure>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="scrollbar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 壁纸 end-->
+    <!-- 壁纸 大图-->
+    <div class="popUp-wallpaperInfo" :class="{show:popUp.wallpaperInfo}">
+      <div class="inner">
+        <div class="wrap">
+          <div class="exit" @click="closepopUp('wallpaperInfo')" data-cursor='change'><b>BACK</b></div>
+          <div class="swiper-container swiper-no-swiping wallpaperDetialsSwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide" v-for="item,index in moments.wallpaper">
+                <figure class="Ispic load-pic" :style="{ backgroundImage: 'url(' + item.expand_image + ')' }">
+                  <img :src="item.expand_image">
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="arrow"><a class="prev" data-cursor='change'></a><a class="next" data-cursor='change'></a></div>
+      </div>
+    </div>
+    <!-- 壁纸 大图 end-->
+    <!-- PV -->
+    <div class="popUp-PV" :class="{show:popUp.pv}">
+      <div class="welt"></div>
+      <div class="layer bg"></div>
+      <div class="exit" @click="closepopUp('pv')" data-cursor='change'><b>BACK</b></div>
+      <div class="popup-title"><b>PV</b><span>PROMOTION VIDED</span>
+        <div class="ani-div">
+          <span class="line">
+            <div class="after"></div>
+          </span>
+          <div class="pafter"></div>
+          <span class="point"></span>
+        </div>
+      </div>
+      <div class="swiper-no-swiping swiper-container" id="pv-pic">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide" v-for="item,index in moments.pv">
+            <div class="pic">
+              <a :data-link="item.pv_video_link" :data-kinds="item.title" class="open-video"></a>
+              <figure class="Ispic load-pic" :style="'background-image: url('+item.pv_cover+');'"></figure>
+              <i class="l"></i><i class="r"></i>
+              <div class="welt-tit"><span><i>game pv</i></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="film-1"><span class="f1"></span><span class="f2"></span></div>
+        <div class="film-2"><span class="f1"></span><span class="f2"></span></div>
+      </div>
+      <div class="swiper-no-swiping swiper-container" id="pv-txt">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide" v-for="item,index in moments.pv" :data-kinds="item.pv_num">
+            <div class="txt">
+              <div class="sub-name"><span class="ff-sb">PV</span>{{item.pv_sub_name}}</div>
+              <div class="name">{{item.title}}</div>
+              <div class="welt-line"></div>
+              <div class="after"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- PV end-->
+    <!-- 音乐 -->
+    <div class="popUp-music" :class="{show:popUp.music}">
+      <div class="welt"></div>
+      <div class="layer bg"></div>
+      <div class="exit" @click="closepopUp('music')" data-cursor='change'><b>BACK</b></div>
+      <div class="popup-title"><b>音乐</b><span>music</span>
+        <div class="ani-div">
+          <span class="line">
+            <div class="after"></div>
+          </span>
+          <div class="pafter"></div>
+          <span class="point"></span>
+        </div>
+      </div>
+      <div class="Ispic load-pic" id="musicFigure" v-if="moments.music[0]!=undefined"
+        :style="{backgroundImage: 'url('+moments.music[0].music_cover_role+')'}"></div>
+      <div class="music-player">
+        <div class="star-welt">
+          <i class="guang-1"></i>
+          <i class="guang-2"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 461.68 191.98">
+            <path
+              d="M30,124.4l34.12-.77c23.25-1,43.45-11.09,56.16-28l43.86-58.37c12.57-16.72,32.51-26.62,55.44-27.54L447.51.5"
+              fill="none" stroke="#fff" id="line1" />
+            <path
+              d="M28.34,124.94l36.28.1c23.78-.07,44.82-9.14,58.49-25.19l47.18-55.39c13.52-15.88,34.31-24.78,57.79-24.79l233.6-.1"
+              fill="none" stroke="#fff" stroke-width="2" id="line2" />
+            <path
+              d="M30,125l36.75,1.5c23.45,1.37,44.65-6.61,58.93-22.11L174.6,51.33c13.92-15.1,34.49-22.7,57.19-21.21L455.05,44.8"
+              fill="none" stroke="#fff" />
+            <path d="M28.34,114.85,31.64,135" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4" />
+            <path d="M0,65.77H6.87L27.51,190.94l-8.81,0" fill="none" stroke="#fff" stroke-width="2" />
+          </svg>
+        </div>
+        <span id="track" v-if="moments.music[0]!=undefined">{{moments.music[0].title}}</span>
+        <div class="music-box" id="musicBox">
+          <div class="line" id="line">
+            <div class="bar" id="dot">
+              <div id="timer" class="time ff-bf2">0:00</div>
+            </div>
+            <div id="duration" class="time ff-bf2">0:00</div>
+            <div id="waveform-loading"><span v-for="item in 5"></span></div>
+            <div id="waveform-audio"></div>
+          </div>
+
+          <div class="progress-bar">
+            <span class="cur" id="cur"></span>
+            <div id="progressMusic">
+              <div class="wave">
+                <div id="waveform"><canvas id="waves"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="controls">
+            <span id="prevBtn" data-cursor='change'></span>
+            <div class="btn" id="playPause" data-cursor='change'>
+              <span id="playBtn"></span>
+              <span id="pauseBtn"></span>
+            </div>
+            <span id="nextBtn" data-cursor='change'></span>
+          </div>
+
+        </div>
+      </div>
+      <!-- Playlist -->
+      <div id="playlist" class="swiper-container">
+        <div id="list" class="swiper-wrapper">
+          <div class="swiper-slide" v-for="item,index in moments.music" :key="index" :data-link="item.music_audio_link"
+            :data-title="item.title" :data-img="item.music_cover_role" :data-kinds="item.title" data-cursor='change'>
+            <div class="cover"><img :src="item.music_mobile_thumb" class="block load-pic"></div>
+          </div>
+        </div>
+        <div class="current">
+          <i class="kuang"></i>
+          <span class="l">
+            <i class="tit">music player</i>
+            <i class="line-t"></i>
+            <i class="jiao"><i class="jiao-1"></i><i class="jiao-2"></i><i class="h"></i></i>
+            <i class="line-b"></i>
+          </span>
+          <span class="r">
+            <i class="line-t"></i>
+            <i class="jiao"><i class="jiao-1"></i><i class="jiao-2"></i><i class="h"></i></i>
+            <i class="line-b"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+    <!-- 音乐 end-->
+    <!-- 漫画 -->
+    <div class="popUp-cartoon" :class="{show:popUp.cartoon}">
+      <div class="popup-title"><b>漫画</b><span>cartoon</span>
+        <div class="ani-div">
+          <span class="line">
+            <div class="after"></div>
+          </span>
+          <div class="pafter"></div>
+          <span class="point"></span>
+        </div>
+      </div>
+      <div class="welt"></div>
+      <div class="layer bg"></div>
+      <div class="exit" @click="closepopUp('cartoon')" data-cursor='change'><b>BACK</b></div>
+      <div class="inner">
+        <div class="flipster">
+          <ul class="ul">
+            <li v-for="item,index in moments.cartoon.list" :key="index" :id="'flipster-'+index"
+              :data-flip-category='index'>
+              <div class="main">
+                <div class="pic" :data-id="index + 1" :data-title="item.title" :data-img="item.cartoon_description"
+                  :data-kinds="item.description" data-cursor="change">
+                  <i class="p-welt"></i>
+                  <div class="kuang">
+                    <div class="welt-tit"><span>cartoon</span></div>
+                  </div>
+                  <div class="view">
+                    <div class="btn layer-ani" data-depth="0.20">
+                      <span class="l">
+                        <i class="line-t"></i>
+                        <i class="jiao"><i class="jiao-1"></i><i class="jiao-2"></i><i class="h"></i></i>
+                        <i class="line-b"></i>
+                      </span>
+                      <span class="r">
+                        <i class="line-t"></i>
+                        <i class="jiao"><i class="jiao-1"></i><i class="jiao-2"></i><i class="h"></i></i>
+                        <i class="line-b"></i>
+                      </span>
+                    </div>
+                    <div class="btn projection layer-ani" data-depth="0.20">
+                      <span class="l">
+                        <i class="line-t"></i>
+                        <i class="jiao"><i class="jiao-1"></i><i class="jiao-2"></i><i class="h"></i></i>
+                        <i class="line-b"></i>
+                      </span>
+                      <span class="r">
+                        <i class="line-t"></i>
+                        <i class="jiao"><i class="jiao-1"></i><i class="jiao-2"></i><i class="h"></i></i>
+                        <i class="line-b"></i>
+                      </span>
+                    </div>
+                  </div>
+                  <img class="load-pic" :src="item.thumb">
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="cartoonSwiper-txt">
+          <div class="swiper-no-swiping swiper-container">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide" v-for="item,index in moments.cartoon.list" :key="index">
+                <div class="txt">
+                  <div class="inside">
+                    <h3 class="name">{{item.description}}</h3>
+                    <aside>cartoon</aside>
+                  </div>
+                  <div class="before"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page ff-csb">
+            PAGE<i class="ff-sb">{{moments.cartoon.activeNum}}</i> / <i >{{moments.cartoon.list.length}}</i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 漫画 end-->
+    <!-- 漫画详情 -->
+    <div class="popUp-cartoonInfo" :class="{show:popUp.cartoonInfo}">
+      <div class="inner">
+        <div class="exit" @click="closepopUp('cartoonInfo')" data-cursor='change'><b>BACK</b></div>
+        <div class="change-btn"><a @click="catalogPageBtn('prev')" class="prev" data-cursor='change'></a><a
+            @click="catalogPageBtn('next')" class="next" data-cursor='change'></a>
+        </div>
+        <div class="content">
+          <div class="swiper-container cartoonInfoSwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <img :src="moments.cartoon.info.img" class="block load-pic">
+              </div>
+            </div>
+          </div>
+          <div class="scrollbar scrollbar1" :class="{'go':catalog.show}"></div>
+          <span class="catalog" @click="openCatalog" data-cursor='change'>目录 <i></i></span>
+          <transition name="fade">
+            <div class="list" v-show="!catalog.show">
+              <div class="swiper-container cartoonListSwiper">
+                <div class="swiper-wrapper">
+                  <div class="swiper-slide">
+                    <dl>
+                      <dd v-for="item,index in moments.cartoon.list" :key="index"
+                        :class="{active:catalog.activeIndex==(index + 1)}" :data-kinds="item.description"
+                        data-cursor='change'>
+                        <aside class="dot"
+                          @click="changeCatalog((index + 1),item.title,item.cartoon_description,item.description)">
+                          <span>{{item.title}}</span>{{item.description}}
+                        </aside>
+                      </dd>
+                    </dl>
+                  </div>
+                </div>
+                <div class="scrollbar scrollbar2"></div>
+              </div>
+              <div class="page"><span class="ff-csb">PAGE</span><span class="ff-sb"><i>{{catalog.activeIndex}}</i> / <i>{{moments.cartoon.list.length}}</i></span></div>
+            </div>
+          </transition>
+        </div>
+      </div>
+    </div>
+    <!-- 漫画详情 end-->
+  </div>
+  <script src="https://dl.pvp.xoyo.com/bundle.min.js" crossorigin="anonymous"></script>
+  <script src="js/plug-in/wavesurfer.min.js"></script>
+  <script src="js/plug-in/sine-waves.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/plug-in/spine/spine-index.js"></script>
+</body>
+
+</html>
+
+

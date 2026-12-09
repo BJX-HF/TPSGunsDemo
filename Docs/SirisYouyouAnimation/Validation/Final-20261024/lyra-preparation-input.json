@@ -1,0 +1,425 @@
+{
+  "character": "Siris-Freefin",
+  "clips": [
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Idle_Hipfire",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_stand_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "source_file_sha256": "80903d5990b8c6a5bf10e40eef7e9f27417434422c3f62d0147ecc3e3d67fac8",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_stand.girl013b_wp04a_base_stand",
+      "role": "idle",
+      "rifle_upper_body": true,
+      "aerial_loop": false,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; base_stand is the ordinary cyclic standing pose."
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Idle_ADS",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_stand_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "source_file_sha256": "80903d5990b8c6a5bf10e40eef7e9f27417434422c3f62d0147ecc3e3d67fac8",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_stand.girl013b_wp04a_base_stand",
+      "role": "aim",
+      "rifle_upper_body": true,
+      "aerial_loop": false,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; base_stand is the ordinary cyclic standing pose."
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Idle_Ready",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_stand_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_stand.fbx",
+      "source_file_sha256": "80903d5990b8c6a5bf10e40eef7e9f27417434422c3f62d0147ecc3e3d67fac8",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_stand.girl013b_wp04a_base_stand",
+      "role": "idle",
+      "rifle_upper_body": false,
+      "aerial_loop": false,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; base_stand is the ordinary cyclic standing pose."
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_IdleBreak_Fidget",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_idle01_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx",
+      "source_file_sha256": "0447ac1392846f355b87109a6d6f5620970a62f5179c5636bc816d0e11044180",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_idle01.girl013b_wp04a_base_idle01",
+      "role": "idle",
+      "rifle_upper_body": true,
+      "aerial_loop": false,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; base_idle01 is a 7.2-second idle break."
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_IdleBreak_Fidget",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_idle01_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_idle01.fbx",
+      "source_file_sha256": "0447ac1392846f355b87109a6d6f5620970a62f5179c5636bc816d0e11044180",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_idle01.girl013b_wp04a_base_idle01",
+      "role": "idle",
+      "rifle_upper_body": false,
+      "aerial_loop": false,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; base_idle01 is a 7.2-second idle break."
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jump_Start_Loop",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_jump_loop_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx",
+      "source_file_sha256": "7b216f6f0d1f91e431b046ec063ce008eca3e2c4222db7f2c9c93e5cce78f7c4",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_jump_loop.girl013b_wp04a_base_jump_loop",
+      "role": "jump",
+      "rifle_upper_body": true,
+      "aerial_loop": true,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; sustained aerial loop, original endpoints equal; ground IK disabled throughout."
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jump_Fall_Loop",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_fall_loop_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx",
+      "source_file_sha256": "ef42028e67db42827abe862c1cd0bb608b591dd3f312932043e655a66ff33466",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_fall_loop.girl013b_wp04a_base_fall_loop",
+      "role": "jump",
+      "rifle_upper_body": true,
+      "aerial_loop": true,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; sustained aerial loop, original endpoints equal; ground IK disabled throughout."
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jump_Start_Loop",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_jump_loop_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\Locomotion\\girl013b_wp04a_base_jump_loop.fbx",
+      "source_file_sha256": "7b216f6f0d1f91e431b046ec063ce008eca3e2c4222db7f2c9c93e5cce78f7c4",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_jump_loop.girl013b_wp04a_base_jump_loop",
+      "role": "jump",
+      "rifle_upper_body": false,
+      "aerial_loop": true,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; sustained aerial loop, original endpoints equal; ground IK disabled throughout."
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jump_Fall_Loop",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_fall_loop_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_fall_loop.fbx",
+      "source_file_sha256": "ef42028e67db42827abe862c1cd0bb608b591dd3f312932043e655a66ff33466",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_fall_loop.girl013b_wp04a_base_fall_loop",
+      "role": "jump",
+      "rifle_upper_body": false,
+      "aerial_loop": true,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; sustained aerial loop, original endpoints equal; ground IK disabled throughout."
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Fwd",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_f_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_f.fbx",
+      "source_file_sha256": "d825aa7f9e507415365e7f31ee01cdd8385bf17fb12bf379522a247b03ac394e",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_f.girl013b_wp04a_shoot_run_f",
+      "role": "cycle",
+      "rifle_upper_body": true,
+      "aerial_loop": false,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+      "root_velocity_cm_s": [
+        400.8479680095761,
+        0.0,
+        0.0
+      ],
+      "root_velocity_evidence": {
+        "file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\foot-support-estimates.json",
+        "sample_sha256": "bf953efdc890c79813c11a6a520a5c09bd723743d85e41b1280f8227f9e37c5c",
+        "method": "Equal-foot mean of robust opposing stance velocities; inferred in-place locomotion calibration, not authored root motion.",
+        "per_foot_cm_s": [
+          400.9484767989706,
+          400.74745922018155
+        ],
+        "max_relative_speed_residual": 0.00025074042384107026,
+        "sampling_confidence": "low",
+        "review": "Sparse running samples; backward/left stance speeds disagree. Balanced initial animation speed; foot IK and stride warping retained. Visual sole-ground fit not inspected."
+      },
+      "contacts": [
+        {
+          "side": "L",
+          "time_seconds": 0.22281367254175158,
+          "sync_time_seconds": 0.21807391707915966
+        },
+        {
+          "side": "R",
+          "time_seconds": 0.5725883063650578,
+          "sync_time_seconds": 0.5530487204466815
+        }
+      ]
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Bwd",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_b_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx",
+      "source_file_sha256": "3a6c341f28da7881ef2b06779958a942567de49cb73352d4481dce3945c3426c",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_b.girl013b_wp04a_shoot_run_b",
+      "role": "cycle",
+      "rifle_upper_body": true,
+      "aerial_loop": false,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+      "root_velocity_cm_s": [
+        -350.57153645127494,
+        0.0,
+        0.0
+      ],
+      "root_velocity_evidence": {
+        "file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\foot-support-estimates.json",
+        "sample_sha256": "2d2349d1401c4f5bbe8c00befc30a19c3ab2447c58d1fc4bfb3a792ceec864f2",
+        "method": "Equal-foot mean of robust opposing stance velocities; inferred in-place locomotion calibration, not authored root motion.",
+        "per_foot_cm_s": [
+          419.12454465841233,
+          282.01852824413754
+        ],
+        "max_relative_speed_residual": 0.19554641800380565,
+        "sampling_confidence": "medium",
+        "review": "Sparse running samples; backward/left stance speeds disagree. Balanced initial animation speed; foot IK and stride warping retained. Visual sole-ground fit not inspected."
+      },
+      "contacts": [
+        {
+          "side": "L",
+          "time_seconds": 0.2415815077089722,
+          "sync_time_seconds": 0.11386548548604458
+        },
+        {
+          "side": "R",
+          "time_seconds": 0.49941071980056745,
+          "sync_time_seconds": 0.46165871224245675
+        }
+      ]
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Left",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_l_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx",
+      "source_file_sha256": "e62ccfabfdb5a7e8c665d91e80c07593574c2ed93d22cac38cc266a39857281e",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_l.girl013b_wp04a_shoot_run_l",
+      "role": "cycle",
+      "rifle_upper_body": true,
+      "aerial_loop": false,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+      "root_velocity_cm_s": [
+        0.0,
+        -356.23100700024634,
+        0.0
+      ],
+      "root_velocity_evidence": {
+        "file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\foot-support-estimates.json",
+        "sample_sha256": "9bb1ad4b617682241fec764b84407ef118894e9479b410f66acf6ed7d45f9972",
+        "method": "Equal-foot mean of robust opposing stance velocities; inferred in-place locomotion calibration, not authored root motion.",
+        "per_foot_cm_s": [
+          442.86397095101205,
+          269.5980430494807
+        ],
+        "max_relative_speed_residual": 0.24319321521246973,
+        "sampling_confidence": "low",
+        "review": "Sparse running samples; backward/left stance speeds disagree. Balanced initial animation speed; foot IK and stride warping retained. Visual sole-ground fit not inspected."
+      },
+      "contacts": [
+        {
+          "side": "L",
+          "time_seconds": 0.24358330337687004,
+          "sync_time_seconds": 0.10315818391353763
+        },
+        {
+          "side": "R",
+          "time_seconds": 0.5042541147504248,
+          "sync_time_seconds": 0.4466943365446251
+        }
+      ]
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Right",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_r_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx",
+      "source_file_sha256": "587e8e5306514bddd71b3267b5a480ec5a24cdd4d7052525bd7ff5f7095f205f",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_r.girl013b_wp04a_shoot_run_r",
+      "role": "cycle",
+      "rifle_upper_body": true,
+      "aerial_loop": false,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+      "root_velocity_cm_s": [
+        0.0,
+        427.24267821205524,
+        0.0
+      ],
+      "root_velocity_evidence": {
+        "file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\foot-support-estimates.json",
+        "sample_sha256": "b9c05315fc8c3ffdf232042a896e1ae4985720c5f840e99a64a917e31a054d51",
+        "method": "Equal-foot mean of robust opposing stance velocities; inferred in-place locomotion calibration, not authored root motion.",
+        "per_foot_cm_s": [
+          433.20440340947357,
+          421.2809530146369
+        ],
+        "max_relative_speed_residual": 0.013953955214322767,
+        "sampling_confidence": "low",
+        "review": "Sparse running samples; backward/left stance speeds disagree. Balanced initial animation speed; foot IK and stride warping retained. Visual sole-ground fit not inspected."
+      },
+      "contacts": [
+        {
+          "side": "L",
+          "time_seconds": 0.23333334028720853,
+          "sync_time_seconds": 0.21748240610401742
+        },
+        {
+          "side": "R",
+          "time_seconds": 0.5666666835546493,
+          "sync_time_seconds": 0.5503831648433078
+        }
+      ]
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Fwd",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_base_run_loop_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_base_run_loop.fbx",
+      "source_file_sha256": "7a23834378eb8d00bcc857c94b9fa9939f7d2c05f867ad3c34239b986aa0abd4",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_loop.girl013b_wp04a_base_run_loop",
+      "role": "cycle",
+      "rifle_upper_body": false,
+      "aerial_loop": false,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+      "root_velocity_cm_s": [
+        424.29971036112306,
+        0.0,
+        0.0
+      ],
+      "root_velocity_evidence": {
+        "file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\foot-support-estimates.json",
+        "sample_sha256": "a4797d1ded419b4ef792866763e2068751154d48f4f3e9086bc0929256fa68b9",
+        "method": "Equal-foot mean of robust opposing stance velocities; inferred in-place locomotion calibration, not authored root motion.",
+        "per_foot_cm_s": [
+          428.8324087912677,
+          419.7670119309784
+        ],
+        "max_relative_speed_residual": 0.010682775216336707,
+        "sampling_confidence": "low",
+        "review": "Sparse running samples; backward/left stance speeds disagree. Balanced initial animation speed; foot IK and stride warping retained. Visual sole-ground fit not inspected."
+      },
+      "contacts": [
+        {
+          "side": "L",
+          "time_seconds": 0.23443824185797008,
+          "sync_time_seconds": 0.2088920918606703
+        },
+        {
+          "side": "R",
+          "time_seconds": 0.5881751006454728,
+          "sync_time_seconds": 0.5433235036861149
+        }
+      ]
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Bwd",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_b_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_b.fbx",
+      "source_file_sha256": "3a6c341f28da7881ef2b06779958a942567de49cb73352d4481dce3945c3426c",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_b.girl013b_wp04a_shoot_run_b",
+      "role": "cycle",
+      "rifle_upper_body": false,
+      "aerial_loop": false,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+      "root_velocity_cm_s": [
+        -350.57153645127494,
+        0.0,
+        0.0
+      ],
+      "root_velocity_evidence": {
+        "file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\foot-support-estimates.json",
+        "sample_sha256": "2d2349d1401c4f5bbe8c00befc30a19c3ab2447c58d1fc4bfb3a792ceec864f2",
+        "method": "Equal-foot mean of robust opposing stance velocities; inferred in-place locomotion calibration, not authored root motion.",
+        "per_foot_cm_s": [
+          419.12454465841233,
+          282.01852824413754
+        ],
+        "max_relative_speed_residual": 0.19554641800380565,
+        "sampling_confidence": "medium",
+        "review": "Sparse running samples; backward/left stance speeds disagree. Balanced initial animation speed; foot IK and stride warping retained. Visual sole-ground fit not inspected."
+      },
+      "contacts": [
+        {
+          "side": "L",
+          "time_seconds": 0.2415815077089722,
+          "sync_time_seconds": 0.11386548548604458
+        },
+        {
+          "side": "R",
+          "time_seconds": 0.49941071980056745,
+          "sync_time_seconds": 0.46165871224245675
+        }
+      ]
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Left",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_l_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_l.fbx",
+      "source_file_sha256": "e62ccfabfdb5a7e8c665d91e80c07593574c2ed93d22cac38cc266a39857281e",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_l.girl013b_wp04a_shoot_run_l",
+      "role": "cycle",
+      "rifle_upper_body": false,
+      "aerial_loop": false,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+      "root_velocity_cm_s": [
+        0.0,
+        -356.23100700024634,
+        0.0
+      ],
+      "root_velocity_evidence": {
+        "file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\foot-support-estimates.json",
+        "sample_sha256": "9bb1ad4b617682241fec764b84407ef118894e9479b410f66acf6ed7d45f9972",
+        "method": "Equal-foot mean of robust opposing stance velocities; inferred in-place locomotion calibration, not authored root motion.",
+        "per_foot_cm_s": [
+          442.86397095101205,
+          269.5980430494807
+        ],
+        "max_relative_speed_residual": 0.24319321521246973,
+        "sampling_confidence": "low",
+        "review": "Sparse running samples; backward/left stance speeds disagree. Balanced initial animation speed; foot IK and stride warping retained. Visual sole-ground fit not inspected."
+      },
+      "contacts": [
+        {
+          "side": "L",
+          "time_seconds": 0.24358330337687004,
+          "sync_time_seconds": 0.10315818391353763
+        },
+        {
+          "side": "R",
+          "time_seconds": 0.5042541147504248,
+          "sync_time_seconds": 0.4466943365446251
+        }
+      ]
+    },
+    {
+      "replace": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Right",
+      "source": "/Game/Characters/Siris_Youyou/Animations/SnowbreakManny/ContactV2/SB_girl013b_wp04a_shoot_run_r_Manny",
+      "source_file": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\FBX\\LocomotionAdditional\\girl013b_wp04a_shoot_run_r.fbx",
+      "source_file_sha256": "587e8e5306514bddd71b3267b5a480ec5a24cdd4d7052525bd7ff5f7095f205f",
+      "original_game_asset": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_r.girl013b_wp04a_shoot_run_r",
+      "role": "cycle",
+      "rifle_upper_body": false,
+      "aerial_loop": false,
+      "evidence": "Confirmed girl013b Freefin; exact imported FBX hash; V2 source-contact retarget; cardinal locomotion with measured foot support events and reconstructed root velocity.",
+      "root_velocity_cm_s": [
+        0.0,
+        427.24267821205524,
+        0.0
+      ],
+      "root_velocity_evidence": {
+        "file": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\foot-support-estimates.json",
+        "sample_sha256": "b9c05315fc8c3ffdf232042a896e1ae4985720c5f840e99a64a917e31a054d51",
+        "method": "Equal-foot mean of robust opposing stance velocities; inferred in-place locomotion calibration, not authored root motion.",
+        "per_foot_cm_s": [
+          433.20440340947357,
+          421.2809530146369
+        ],
+        "max_relative_speed_residual": 0.013953955214322767,
+        "sampling_confidence": "low",
+        "review": "Sparse running samples; backward/left stance speeds disagree. Balanced initial animation speed; foot IK and stride warping retained. Visual sole-ground fit not inspected."
+      },
+      "contacts": [
+        {
+          "side": "L",
+          "time_seconds": 0.23333334028720853,
+          "sync_time_seconds": 0.21748240610401742
+        },
+        {
+          "side": "R",
+          "time_seconds": 0.5666666835546493,
+          "sync_time_seconds": 0.5503831648433078
+        }
+      ]
+    }
+  ],
+  "fallbacks": "Start/stop/pivot and turn retain authored Lyra Distance/RemainingTurnYaw curves; ground jump transitions retain capsule-compatible vertical motion; crouch, AK47 fire/reload/equip and AimOffsets retain original weapon semantics."
+}

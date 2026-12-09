@@ -1,0 +1,1451 @@
+{
+  "analysis_completed": true,
+  "visual_inspection_performed": false,
+  "assets_modified": false,
+  "input_sha256": {
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-comparison-v2.json": "355201e3c832679f85608617c18694c740fa35ee7097d4564cd4a1690356b74f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-candidate.json": "42c05fa11938dfb0d6168af910e4fd10ef604618c23f4bbb08f2dfbe8435fdee",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-candidate-v2.json": "d183e8d5ca6e86012e258e12c6720527bb3134c90ff09f8a77536b085885a46f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-stock.json": "f6ad51e28e36cbe0f23d045657511d81ce7bcf0ce216e6dbe6adecd98e61d514",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\candidate-verification.json": "e3534672bdc3c4ae58e945a37110c5ec3dde7b3053b9324996df900439ffba02",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\quality-candidate-preparation.json": "45b29c80a148a14af916fe0079001c223f804e142f202f7ec44256a4cf285aff"
+  },
+  "same_stimuli": true,
+  "metrics_input_and_coverage_valid": true,
+  "compressed_check_count": 618,
+  "compressed_failed_checks": [],
+  "coverage": {
+    "Rifle": {
+      "v1": {
+        "visited_states": [
+          "FullBodyAdditve_SM/AirIdentity",
+          "FullBodyAdditve_SM/Identity",
+          "FullBodyAdditve_SM/LandRecovery",
+          "IdleSM/Idle",
+          "IdleSM/IdleBreak",
+          "IdleStance/Idle",
+          "LocomotionSM/Cycle",
+          "LocomotionSM/FallLand",
+          "LocomotionSM/FallLoop",
+          "LocomotionSM/Idle",
+          "LocomotionSM/JumpApex",
+          "LocomotionSM/JumpStart",
+          "LocomotionSM/JumpStartLoop",
+          "LocomotionSM/Pivot",
+          "LocomotionSM/Start",
+          "LocomotionSM/Stop",
+          "PivotSM/PivotA"
+        ],
+        "longest_stable_cycle_seconds": {
+          "forward": 1.1333333924412727,
+          "left": 3.0000001564621925,
+          "backward": 3.0000001564621925,
+          "right": 3.0000001564621925,
+          "diagonal": 2.616666803136468
+        },
+        "extended_checks": {
+          "countdown_injections": 2,
+          "idle_break_seen_in_long_idle": true,
+          "idle_break_active_before_movement": true,
+          "idle_break_interrupted_by_movement": true,
+          "ads_matches_requested_each_tick": true,
+          "ads_observed_on": true,
+          "ads_observed_off_after_on": true
+        },
+        "finite_observations": true,
+        "missing_bone_samples": 0
+      },
+      "v2": {
+        "visited_states": [
+          "FullBodyAdditve_SM/AirIdentity",
+          "FullBodyAdditve_SM/Identity",
+          "FullBodyAdditve_SM/LandRecovery",
+          "IdleSM/Idle",
+          "IdleSM/IdleBreak",
+          "IdleStance/Idle",
+          "LocomotionSM/Cycle",
+          "LocomotionSM/FallLand",
+          "LocomotionSM/FallLoop",
+          "LocomotionSM/Idle",
+          "LocomotionSM/JumpApex",
+          "LocomotionSM/JumpStart",
+          "LocomotionSM/JumpStartLoop",
+          "LocomotionSM/Pivot",
+          "LocomotionSM/Start",
+          "LocomotionSM/Stop",
+          "PivotSM/PivotA"
+        ],
+        "longest_stable_cycle_seconds": {
+          "forward": 1.1333333924412727,
+          "left": 3.0000001564621925,
+          "backward": 3.0000001564621925,
+          "right": 3.0000001564621925,
+          "diagonal": 2.616666803136468
+        },
+        "extended_checks": {
+          "countdown_injections": 2,
+          "idle_break_seen_in_long_idle": true,
+          "idle_break_active_before_movement": true,
+          "idle_break_interrupted_by_movement": true,
+          "ads_matches_requested_each_tick": true,
+          "ads_observed_on": true,
+          "ads_observed_off_after_on": true
+        },
+        "finite_observations": true,
+        "missing_bone_samples": 0
+      },
+      "stock": {
+        "visited_states": [
+          "FullBodyAdditve_SM/AirIdentity",
+          "FullBodyAdditve_SM/Identity",
+          "FullBodyAdditve_SM/LandRecovery",
+          "IdleSM/Idle",
+          "IdleSM/IdleBreak",
+          "IdleStance/Idle",
+          "LocomotionSM/Cycle",
+          "LocomotionSM/FallLand",
+          "LocomotionSM/FallLoop",
+          "LocomotionSM/Idle",
+          "LocomotionSM/JumpApex",
+          "LocomotionSM/JumpStart",
+          "LocomotionSM/JumpStartLoop",
+          "LocomotionSM/Pivot",
+          "LocomotionSM/Start",
+          "LocomotionSM/Stop",
+          "PivotSM/PivotA"
+        ],
+        "longest_stable_cycle_seconds": {
+          "forward": 1.1333333924412727,
+          "left": 3.0000001564621925,
+          "backward": 3.0000001564621925,
+          "right": 3.0000001564621925,
+          "diagonal": 2.616666803136468
+        },
+        "extended_checks": {
+          "countdown_injections": 2,
+          "idle_break_seen_in_long_idle": true,
+          "idle_break_active_before_movement": true,
+          "idle_break_interrupted_by_movement": true,
+          "ads_matches_requested_each_tick": true,
+          "ads_observed_on": true,
+          "ads_observed_off_after_on": true
+        },
+        "finite_observations": true,
+        "missing_bone_samples": 0
+      }
+    },
+    "Unarmed": {
+      "v1": {
+        "visited_states": [
+          "FullBodyAdditve_SM/AirIdentity",
+          "FullBodyAdditve_SM/Identity",
+          "FullBodyAdditve_SM/LandRecovery",
+          "IdleSM/Idle",
+          "IdleSM/IdleBreak",
+          "IdleStance/Idle",
+          "LocomotionSM/Cycle",
+          "LocomotionSM/FallLand",
+          "LocomotionSM/FallLoop",
+          "LocomotionSM/Idle",
+          "LocomotionSM/JumpApex",
+          "LocomotionSM/JumpStart",
+          "LocomotionSM/JumpStartLoop",
+          "LocomotionSM/Pivot",
+          "LocomotionSM/Start",
+          "LocomotionSM/Stop",
+          "PivotSM/PivotA"
+        ],
+        "longest_stable_cycle_seconds": {
+          "forward": 2.0166667718440294,
+          "left": 3.0000001564621925,
+          "backward": 3.0000001564621925,
+          "right": 3.0000001564621925,
+          "diagonal": 2.616666803136468
+        },
+        "extended_checks": {
+          "countdown_injections": 2,
+          "idle_break_seen_in_long_idle": true,
+          "idle_break_active_before_movement": true,
+          "idle_break_interrupted_by_movement": true,
+          "ads_matches_requested_each_tick": true,
+          "ads_observed_on": true,
+          "ads_observed_off_after_on": true
+        },
+        "finite_observations": true,
+        "missing_bone_samples": 0
+      },
+      "v2": {
+        "visited_states": [
+          "FullBodyAdditve_SM/AirIdentity",
+          "FullBodyAdditve_SM/Identity",
+          "FullBodyAdditve_SM/LandRecovery",
+          "IdleSM/Idle",
+          "IdleSM/IdleBreak",
+          "IdleStance/Idle",
+          "LocomotionSM/Cycle",
+          "LocomotionSM/FallLand",
+          "LocomotionSM/FallLoop",
+          "LocomotionSM/Idle",
+          "LocomotionSM/JumpApex",
+          "LocomotionSM/JumpStart",
+          "LocomotionSM/JumpStartLoop",
+          "LocomotionSM/Pivot",
+          "LocomotionSM/Start",
+          "LocomotionSM/Stop",
+          "PivotSM/PivotA"
+        ],
+        "longest_stable_cycle_seconds": {
+          "forward": 2.0166667718440294,
+          "left": 3.0000001564621925,
+          "backward": 3.0000001564621925,
+          "right": 3.0000001564621925,
+          "diagonal": 2.616666803136468
+        },
+        "extended_checks": {
+          "countdown_injections": 2,
+          "idle_break_seen_in_long_idle": true,
+          "idle_break_active_before_movement": true,
+          "idle_break_interrupted_by_movement": true,
+          "ads_matches_requested_each_tick": true,
+          "ads_observed_on": true,
+          "ads_observed_off_after_on": true
+        },
+        "finite_observations": true,
+        "missing_bone_samples": 0
+      },
+      "stock": {
+        "visited_states": [
+          "FullBodyAdditve_SM/AirIdentity",
+          "FullBodyAdditve_SM/Identity",
+          "FullBodyAdditve_SM/LandRecovery",
+          "IdleSM/Idle",
+          "IdleSM/IdleBreak",
+          "IdleStance/Idle",
+          "LocomotionSM/Cycle",
+          "LocomotionSM/FallLand",
+          "LocomotionSM/FallLoop",
+          "LocomotionSM/Idle",
+          "LocomotionSM/JumpApex",
+          "LocomotionSM/JumpStart",
+          "LocomotionSM/JumpStartLoop",
+          "LocomotionSM/Pivot",
+          "LocomotionSM/Start",
+          "LocomotionSM/Stop",
+          "PivotSM/PivotA"
+        ],
+        "longest_stable_cycle_seconds": {
+          "forward": 2.0166667718440294,
+          "left": 3.0000001564621925,
+          "backward": 3.0000001564621925,
+          "right": 3.0000001564621925,
+          "diagonal": 2.616666803136468
+        },
+        "extended_checks": {
+          "countdown_injections": 2,
+          "idle_break_seen_in_long_idle": true,
+          "idle_break_active_before_movement": true,
+          "idle_break_interrupted_by_movement": true,
+          "ads_matches_requested_each_tick": true,
+          "ads_observed_on": true,
+          "ads_observed_off_after_on": true
+        },
+        "finite_observations": true,
+        "missing_bone_samples": 0
+      }
+    }
+  },
+  "support": [
+    {
+      "style": "Rifle",
+      "stimulus": "backward",
+      "side": "L",
+      "stimulus_first_frame": 486,
+      "full_window": {
+        "before": {
+          "count": 23,
+          "min": 11.688973797742683,
+          "median": 64.07315199173232,
+          "p95": 100.74040157518846,
+          "p99": 103.84000228297909,
+          "max": 104.09993941964967,
+          "mean": 57.430672204789005
+        },
+        "after": {
+          "count": 23,
+          "min": 1.1067344617963844,
+          "median": 28.208251477626384,
+          "p95": 52.112064787451175,
+          "p99": 53.67706790408106,
+          "max": 53.98923689067196,
+          "mean": 24.59817071637484
+        },
+        "stock": {
+          "count": 15,
+          "min": 8.753319472437354,
+          "median": 16.875794693691777,
+          "p95": 26.152608237009304,
+          "p99": 26.20837630075621,
+          "max": 26.222318316692935,
+          "mean": 17.315305489893955
+        }
+      },
+      "after_first_0_5_seconds": {
+        "before": {
+          "count": 18,
+          "min": 11.688973797742683,
+          "median": 62.691594035784235,
+          "p95": 84.4053610373181,
+          "p99": 99.21579779165388,
+          "max": 102.91840698023788,
+          "mean": 56.14279333991475
+        },
+        "after": {
+          "count": 18,
+          "min": 1.1067344617963844,
+          "median": 25.319162563829025,
+          "p95": 48.67539855616687,
+          "p99": 51.7913092725313,
+          "max": 52.57028695162242,
+          "mean": 23.48392405033135
+        },
+        "stock": {
+          "count": 15,
+          "min": 8.753319472437354,
+          "median": 16.875794693691777,
+          "p95": 26.152608237009304,
+          "p99": 26.20837630075621,
+          "max": 26.222318316692935,
+          "mean": 17.315305489893955
+        }
+      },
+      "common_support_frame_count": 23,
+      "largest_common_frame_increases": [
+        {
+          "frame": 544,
+          "seconds_from_direction_switch": 0.9666666666666667,
+          "before_cm_s": 26.111325859461797,
+          "after_cm_s": 22.430073650031666
+        },
+        {
+          "frame": 644,
+          "seconds_from_direction_switch": 2.6333333333333333,
+          "before_cm_s": 26.11079349109075,
+          "after_cm_s": 22.423058029733895
+        },
+        {
+          "frame": 510,
+          "seconds_from_direction_switch": 0.4,
+          "before_cm_s": 14.937733230259896,
+          "after_cm_s": 8.796837260130875
+        },
+        {
+          "frame": 577,
+          "seconds_from_direction_switch": 1.5166666666666666,
+          "before_cm_s": 14.144037050486519,
+          "after_cm_s": 7.585719979021094
+        },
+        {
+          "frame": 511,
+          "seconds_from_direction_switch": 0.4166666666666667,
+          "before_cm_s": 38.13088766066263,
+          "after_cm_s": 30.473591241505034
+        }
+      ]
+    },
+    {
+      "style": "Rifle",
+      "stimulus": "backward",
+      "side": "R",
+      "stimulus_first_frame": 486,
+      "full_window": {
+        "before": {
+          "count": 40,
+          "min": 30.52526371447599,
+          "median": 107.75719040607062,
+          "p95": 180.1231394797728,
+          "p99": 225.68882789998145,
+          "max": 248.00194419203874,
+          "mean": 109.03822987511644
+        },
+        "after": {
+          "count": 38,
+          "min": 29.249960724950608,
+          "median": 30.120338885627042,
+          "p95": 313.99506639700974,
+          "p99": 334.2358003830496,
+          "max": 341.39721281456167,
+          "mean": 90.91167570991614
+        },
+        "stock": {
+          "count": 21,
+          "min": 6.157984725715156,
+          "median": 19.008107189106354,
+          "p95": 421.2865117787046,
+          "p99": 539.3351024170083,
+          "max": 568.8472500765841,
+          "mean": 72.73210887486869
+        }
+      },
+      "after_first_0_5_seconds": {
+        "before": {
+          "count": 31,
+          "min": 30.52526371447599,
+          "median": 106.13263720210298,
+          "p95": 131.1799333210119,
+          "p99": 137.59023202876517,
+          "max": 140.33747848524217,
+          "mean": 94.03746929399676
+        },
+        "after": {
+          "count": 28,
+          "min": 29.249960724950608,
+          "median": 29.314732173471967,
+          "p95": 81.65465311223339,
+          "p99": 107.71317343258765,
+          "max": 117.35014091962462,
+          "mean": 39.411315847908625
+        },
+        "stock": {
+          "count": 16,
+          "min": 6.157984725715156,
+          "median": 14.703488966407816,
+          "p95": 39.32139960286737,
+          "p99": 46.70399587389173,
+          "max": 48.54964494164783,
+          "mean": 17.87507269855681
+        }
+      },
+      "common_support_frame_count": 37,
+      "largest_common_frame_increases": [
+        {
+          "frame": 497,
+          "seconds_from_direction_switch": 0.18333333333333332,
+          "before_cm_s": 152.1024270180412,
+          "after_cm_s": 322.04204408074514
+        },
+        {
+          "frame": 496,
+          "seconds_from_direction_switch": 0.16666666666666666,
+          "before_cm_s": 168.59037436345352,
+          "after_cm_s": 292.1343996297586
+        },
+        {
+          "frame": 491,
+          "seconds_from_direction_switch": 0.08333333333333333,
+          "before_cm_s": 103.09225021716811,
+          "after_cm_s": 214.3460464405885
+        },
+        {
+          "frame": 489,
+          "seconds_from_direction_switch": 0.05,
+          "before_cm_s": 248.00194419203874,
+          "after_cm_s": 341.39721281456167
+        },
+        {
+          "frame": 495,
+          "seconds_from_direction_switch": 0.15,
+          "before_cm_s": 190.78882549445606,
+          "after_cm_s": 268.1443260224463
+        }
+      ]
+    },
+    {
+      "style": "Rifle",
+      "stimulus": "left",
+      "side": "L",
+      "stimulus_first_frame": 306,
+      "full_window": {
+        "before": {
+          "count": 24,
+          "min": 6.292857128972322,
+          "median": 71.05558379442675,
+          "p95": 107.58147243848632,
+          "p99": 112.77370869553567,
+          "max": 114.21939523961886,
+          "mean": 63.07763675797961
+        },
+        "after": {
+          "count": 24,
+          "min": 1.3814993389422778,
+          "median": 22.51186080663625,
+          "p95": 107.58147243848632,
+          "p99": 112.77370869553567,
+          "max": 114.21939523961886,
+          "mean": 33.96193142013315
+        },
+        "stock": {
+          "count": 34,
+          "min": 4.809007683884243,
+          "median": 16.143274361465256,
+          "p95": 406.55829530287787,
+          "p99": 476.0972278108451,
+          "max": 487.4501702600082,
+          "mean": 70.02835894687894
+        }
+      },
+      "after_first_0_5_seconds": {
+        "before": {
+          "count": 20,
+          "min": 6.292857128972322,
+          "median": 61.55102708951944,
+          "p95": 89.62736850763937,
+          "p99": 89.627792451358,
+          "max": 89.62789843728767,
+          "mean": 54.755426265000025
+        },
+        "after": {
+          "count": 20,
+          "min": 1.3814993389422778,
+          "median": 22.46977729816372,
+          "p95": 39.24537988123516,
+          "p99": 39.24643267745252,
+          "max": 39.246695876506855,
+          "mean": 19.816579859584262
+        },
+        "stock": {
+          "count": 27,
+          "min": 4.809007683884243,
+          "median": 12.33276505901265,
+          "p95": 76.59395294388574,
+          "p99": 98.717057600685,
+          "max": 100.80967091062072,
+          "mean": 20.145370638535706
+        }
+      },
+      "common_support_frame_count": 24,
+      "largest_common_frame_increases": [
+        {
+          "frame": 307,
+          "seconds_from_direction_switch": 0.016666666666666666,
+          "before_cm_s": 91.01661938721173,
+          "after_cm_s": 91.01661938721173
+        },
+        {
+          "frame": 308,
+          "seconds_from_direction_switch": 0.03333333333333333,
+          "before_cm_s": 105.58494069498771,
+          "after_cm_s": 105.58494069498771
+        },
+        {
+          "frame": 309,
+          "seconds_from_direction_switch": 0.05,
+          "before_cm_s": 107.93380156969195,
+          "after_cm_s": 107.93380156969195
+        },
+        {
+          "frame": 310,
+          "seconds_from_direction_switch": 0.06666666666666667,
+          "before_cm_s": 114.21939523961886,
+          "after_cm_s": 114.21939523961886
+        },
+        {
+          "frame": 475,
+          "seconds_from_direction_switch": 2.816666666666667,
+          "before_cm_s": 6.292898997503743,
+          "after_cm_s": 4.346011730884122
+        }
+      ]
+    },
+    {
+      "style": "Rifle",
+      "stimulus": "left",
+      "side": "R",
+      "stimulus_first_frame": 306,
+      "full_window": {
+        "before": {
+          "count": 32,
+          "min": 37.58810990572167,
+          "median": 121.55345295892582,
+          "p95": 152.97861570887568,
+          "p99": 157.9578984956145,
+          "max": 159.4597748763205,
+          "mean": 108.05623165986559
+        },
+        "after": {
+          "count": 28,
+          "min": 22.4752245212348,
+          "median": 22.537894386324652,
+          "p95": 139.14639631922722,
+          "p99": 153.6025635500862,
+          "max": 153.60424817901634,
+          "mean": 42.48977743656145
+        },
+        "stock": {
+          "count": 31,
+          "min": 4.2271198812087745,
+          "median": 13.993165374301423,
+          "p95": 53.084423640983715,
+          "p99": 87.40479960587535,
+          "max": 96.9885107801221,
+          "mean": 20.6523191364208
+        }
+      },
+      "after_first_0_5_seconds": {
+        "before": {
+          "count": 27,
+          "min": 37.58810990572167,
+          "median": 121.26192099341273,
+          "p95": 151.63511897161317,
+          "p99": 157.42656729653484,
+          "max": 159.4597748763205,
+          "mean": 108.1243253264099
+        },
+        "after": {
+          "count": 23,
+          "min": 22.4752245212348,
+          "median": 22.52775459933078,
+          "p95": 149.4689766716423,
+          "p99": 153.6028755184066,
+          "max": 153.60424817901634,
+          "mean": 42.039945424440596
+        },
+        "stock": {
+          "count": 31,
+          "min": 4.2271198812087745,
+          "median": 13.993165374301423,
+          "p95": 53.084423640983715,
+          "p99": 87.40479960587535,
+          "max": 96.9885107801221,
+          "mean": 20.6523191364208
+        }
+      },
+      "common_support_frame_count": 28,
+      "largest_common_frame_increases": [
+        {
+          "frame": 462,
+          "seconds_from_direction_switch": 2.6,
+          "before_cm_s": 57.61732594231399,
+          "after_cm_s": 153.5980088126084
+        },
+        {
+          "frame": 362,
+          "seconds_from_direction_switch": 0.9333333333333333,
+          "before_cm_s": 57.62472119919123,
+          "after_cm_s": 153.60424817901634
+        },
+        {
+          "frame": 395,
+          "seconds_from_direction_switch": 1.4833333333333334,
+          "before_cm_s": 38.20611818638483,
+          "after_cm_s": 112.30768740294799
+        },
+        {
+          "frame": 428,
+          "seconds_from_direction_switch": 2.033333333333333,
+          "before_cm_s": 37.58810990572167,
+          "after_cm_s": 68.86565536163556
+        },
+        {
+          "frame": 328,
+          "seconds_from_direction_switch": 0.36666666666666664,
+          "before_cm_s": 38.641917955697494,
+          "after_cm_s": 69.88107375781671
+        }
+      ]
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "backward",
+      "side": "L",
+      "stimulus_first_frame": 486,
+      "full_window": {
+        "before": {
+          "count": 24,
+          "min": 11.8075183722379,
+          "median": 56.6552327364989,
+          "p95": 80.12388073115409,
+          "p99": 80.4323355791298,
+          "max": 80.52302425474996,
+          "mean": 52.70372276113462
+        },
+        "after": {
+          "count": 24,
+          "min": 1.4928598128457475,
+          "median": 29.270868741101776,
+          "p95": 57.637093223259136,
+          "p99": 60.2718698967135,
+          "max": 60.36635626838333,
+          "mean": 26.354280063660408
+        },
+        "stock": {
+          "count": 19,
+          "min": 0.4744476624568769,
+          "median": 6.100422779686304,
+          "p95": 91.85092905837148,
+          "p99": 127.01709190420499,
+          "max": 135.80863261566333,
+          "mean": 18.5656616570791
+        }
+      },
+      "after_first_0_5_seconds": {
+        "before": {
+          "count": 21,
+          "min": 11.8075183722379,
+          "median": 61.09742496484265,
+          "p95": 80.12872566509708,
+          "p99": 80.44416453681937,
+          "max": 80.52302425474996,
+          "mean": 53.713834332786256
+        },
+        "after": {
+          "count": 21,
+          "min": 1.4928598128457475,
+          "median": 29.2739244620394,
+          "p95": 59.95554595677538,
+          "p99": 60.28419420606174,
+          "max": 60.36635626838333,
+          "mean": 27.087996678420296
+        },
+        "stock": {
+          "count": 17,
+          "min": 0.4744476624568769,
+          "median": 5.898102762732204,
+          "p95": 14.366107938033492,
+          "p99": 15.257706146997988,
+          "max": 15.480605699239112,
+          "mean": 7.64542347615362
+        }
+      },
+      "common_support_frame_count": 24,
+      "largest_common_frame_increases": [
+        {
+          "frame": 517,
+          "seconds_from_direction_switch": 0.5166666666666667,
+          "before_cm_s": 30.28338060907288,
+          "after_cm_s": 59.95554595677538
+        },
+        {
+          "frame": 617,
+          "seconds_from_direction_switch": 2.183333333333333,
+          "before_cm_s": 30.96228035137916,
+          "after_cm_s": 60.36635626838333
+        },
+        {
+          "frame": 514,
+          "seconds_from_direction_switch": 0.4666666666666667,
+          "before_cm_s": 23.588359805721588,
+          "after_cm_s": 21.658233725934206
+        },
+        {
+          "frame": 614,
+          "seconds_from_direction_switch": 2.1333333333333333,
+          "before_cm_s": 23.652617557069117,
+          "after_cm_s": 21.0466129800403
+        },
+        {
+          "frame": 581,
+          "seconds_from_direction_switch": 1.5833333333333333,
+          "before_cm_s": 35.675412000823464,
+          "after_cm_s": 28.045056246641213
+        }
+      ]
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "backward",
+      "side": "R",
+      "stimulus_first_frame": 486,
+      "full_window": {
+        "before": {
+          "count": 35,
+          "min": 28.985655352072055,
+          "median": 107.43746950122357,
+          "p95": 350.1044753433061,
+          "p99": 374.1244805827686,
+          "max": 377.7530320566446,
+          "mean": 131.7732348231093
+        },
+        "after": {
+          "count": 32,
+          "min": 17.85340047257685,
+          "median": 29.31314924757519,
+          "p95": 315.66231607915813,
+          "p99": 337.9969093401241,
+          "max": 344.27558582456294,
+          "mean": 82.31937199129939
+        },
+        "stock": {
+          "count": 26,
+          "min": 0.8122492264330433,
+          "median": 12.055431188273865,
+          "p95": 28.673736389465684,
+          "p99": 32.56434988413406,
+          "max": 33.45183091751482,
+          "mean": 13.501199174208235
+        }
+      },
+      "after_first_0_5_seconds": {
+        "before": {
+          "count": 28,
+          "min": 28.985655352072055,
+          "median": 105.87758546116153,
+          "p95": 129.6618305572382,
+          "p99": 132.5957625578131,
+          "max": 132.59775814001168,
+          "mean": 95.50085635389503
+        },
+        "after": {
+          "count": 25,
+          "min": 17.85340047257685,
+          "median": 29.311018818447515,
+          "p95": 69.5657735983512,
+          "p99": 101.94566307535135,
+          "max": 110.66446644105477,
+          "mean": 36.08203555584675
+        },
+        "stock": {
+          "count": 20,
+          "min": 0.8122492264330433,
+          "median": 11.302887193735653,
+          "p95": 25.234859284792567,
+          "p99": 28.968497284151947,
+          "max": 29.901906783991798,
+          "mean": 11.797829784124694
+        }
+      },
+      "common_support_frame_count": 32,
+      "largest_common_frame_increases": [
+        {
+          "frame": 567,
+          "seconds_from_direction_switch": 1.35,
+          "before_cm_s": 40.77195689306167,
+          "after_cm_s": 110.66446644105477
+        },
+        {
+          "frame": 600,
+          "seconds_from_direction_switch": 1.9,
+          "before_cm_s": 28.985655352072055,
+          "after_cm_s": 74.33611908395744
+        },
+        {
+          "frame": 500,
+          "seconds_from_direction_switch": 0.23333333333333334,
+          "before_cm_s": 74.87752783123771,
+          "after_cm_s": 106.18562204327588
+        },
+        {
+          "frame": 533,
+          "seconds_from_direction_switch": 0.7833333333333333,
+          "before_cm_s": 38.32349665983472,
+          "after_cm_s": 50.48267519538489
+        },
+        {
+          "frame": 633,
+          "seconds_from_direction_switch": 2.45,
+          "before_cm_s": 38.3256813875081,
+          "after_cm_s": 50.48439165592654
+        }
+      ]
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "left",
+      "side": "L",
+      "stimulus_first_frame": 306,
+      "full_window": {
+        "before": {
+          "count": 22,
+          "min": 6.258716499806411,
+          "median": 68.94186777444324,
+          "p95": 212.76863817414403,
+          "p99": 222.1532145902646,
+          "max": 222.92978008930638,
+          "mean": 70.01963102384347
+        },
+        "after": {
+          "count": 22,
+          "min": 2.0790765248445826,
+          "median": 22.495184668330147,
+          "p95": 201.55510056367743,
+          "p99": 212.41190313182148,
+          "max": 213.06971735397678,
+          "mean": 37.36709213217876
+        },
+        "stock": {
+          "count": 21,
+          "min": 5.98702535402025,
+          "median": 13.334657407036406,
+          "p95": 24.531766670932324,
+          "p99": 36.80174869615697,
+          "max": 39.86924420246312,
+          "mean": 14.653782599207112
+        }
+      },
+      "after_first_0_5_seconds": {
+        "before": {
+          "count": 20,
+          "min": 6.258716499806411,
+          "median": 61.602730571495556,
+          "p95": 89.93778870110586,
+          "p99": 89.96166157590231,
+          "max": 89.96762979460142,
+          "mean": 54.913512664688085
+        },
+        "after": {
+          "count": 20,
+          "min": 2.0790765248445826,
+          "median": 22.478690376995978,
+          "p95": 42.2659202631637,
+          "p99": 42.28830918036196,
+          "max": 42.293906409661524,
+          "mean": 19.953452043845456
+        },
+        "stock": {
+          "count": 16,
+          "min": 5.98702535402025,
+          "median": 13.199310357414065,
+          "p95": 26.66613871658848,
+          "p99": 37.22862310528819,
+          "max": 39.86924420246312,
+          "mean": 14.283200246184405
+        }
+      },
+      "common_support_frame_count": 22,
+      "largest_common_frame_increases": [
+        {
+          "frame": 478,
+          "seconds_from_direction_switch": 2.8666666666666667,
+          "before_cm_s": 6.261944299894544,
+          "after_cm_s": 4.378558024166688
+        },
+        {
+          "frame": 378,
+          "seconds_from_direction_switch": 1.2,
+          "before_cm_s": 6.258716499806411,
+          "after_cm_s": 4.371920949545557
+        },
+        {
+          "frame": 313,
+          "seconds_from_direction_switch": 0.11666666666666667,
+          "before_cm_s": 219.23184914148848,
+          "after_cm_s": 213.06971735397678
+        },
+        {
+          "frame": 445,
+          "seconds_from_direction_switch": 2.316666666666667,
+          "before_cm_s": 17.38653071071938,
+          "after_cm_s": 10.652133862861524
+        },
+        {
+          "frame": 345,
+          "seconds_from_direction_switch": 0.65,
+          "before_cm_s": 17.657073687253927,
+          "after_cm_s": 10.71429792577904
+        }
+      ]
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "left",
+      "side": "R",
+      "stimulus_first_frame": 306,
+      "full_window": {
+        "before": {
+          "count": 31,
+          "min": 36.21993110822938,
+          "median": 122.0053865904918,
+          "p95": 151.10891275504179,
+          "p99": 156.46208506261223,
+          "max": 158.75415503728973,
+          "mean": 111.02287695564304
+        },
+        "after": {
+          "count": 26,
+          "min": 22.456251464376567,
+          "median": 22.535341503541332,
+          "p95": 71.46825412276644,
+          "p99": 104.74161276783413,
+          "max": 115.77751459139844,
+          "mean": 32.51277204901996
+        },
+        "stock": {
+          "count": 22,
+          "min": 2.9188779990758817,
+          "median": 11.461103565878851,
+          "p95": 72.73446894578403,
+          "p99": 74.89990304060979,
+          "max": 75.27093358611647,
+          "mean": 19.040755925588595
+        }
+      },
+      "after_first_0_5_seconds": {
+        "before": {
+          "count": 25,
+          "min": 36.21993110822938,
+          "median": 122.0053865904918,
+          "p95": 151.11191817503558,
+          "p99": 156.92049905754772,
+          "max": 158.75415503728973,
+          "mean": 111.65099322089507
+        },
+        "after": {
+          "count": 21,
+          "min": 22.456251464376567,
+          "median": 22.53298675227282,
+          "p95": 70.97129459964216,
+          "p99": 106.81627059304722,
+          "max": 115.77751459139844,
+          "mean": 31.832100339483596
+        },
+        "stock": {
+          "count": 19,
+          "min": 2.9188779990758817,
+          "median": 11.43443283515579,
+          "p95": 17.26000017475362,
+          "p99": 21.956340854705317,
+          "max": 23.130426024693236,
+          "mean": 11.15844759078739
+        }
+      },
+      "common_support_frame_count": 26,
+      "largest_common_frame_increases": [
+        {
+          "frame": 398,
+          "seconds_from_direction_switch": 1.5333333333333334,
+          "before_cm_s": 38.556272084015866,
+          "after_cm_s": 115.77751459139844
+        },
+        {
+          "frame": 331,
+          "seconds_from_direction_switch": 0.4166666666666667,
+          "before_cm_s": 36.868885631762296,
+          "after_cm_s": 71.63390729714119
+        },
+        {
+          "frame": 431,
+          "seconds_from_direction_switch": 2.0833333333333335,
+          "before_cm_s": 36.21993110822938,
+          "after_cm_s": 70.97129459964216
+        },
+        {
+          "frame": 464,
+          "seconds_from_direction_switch": 2.6333333333333333,
+          "before_cm_s": 55.25267235700208,
+          "after_cm_s": 43.4168480274898
+        },
+        {
+          "frame": 364,
+          "seconds_from_direction_switch": 0.9666666666666667,
+          "before_cm_s": 55.27026185881808,
+          "after_cm_s": 43.4325327577973
+        }
+      ]
+    }
+  ],
+  "unmodified_direction_foot_deltas": [
+    {
+      "style": "Rifle",
+      "stimulus": "forward",
+      "max_position_difference_cm": 0,
+      "max_quaternion_channel_difference": 0,
+      "after_first_0_5_seconds_max_position_difference_cm": 0
+    },
+    {
+      "style": "Rifle",
+      "stimulus": "right",
+      "max_position_difference_cm": 0.010094041574541638,
+      "max_quaternion_channel_difference": 3.738234568950727e-05,
+      "after_first_0_5_seconds_max_position_difference_cm": 0.010094041574539409
+    },
+    {
+      "style": "Rifle",
+      "stimulus": "diagonal",
+      "max_position_difference_cm": 4.4409139923786467e-05,
+      "max_quaternion_channel_difference": 1.0755285551056204e-15,
+      "after_first_0_5_seconds_max_position_difference_cm": 4.4409139923786467e-05
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "forward",
+      "max_position_difference_cm": 0,
+      "max_quaternion_channel_difference": 0,
+      "after_first_0_5_seconds_max_position_difference_cm": 0
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "right",
+      "max_position_difference_cm": 2.7939624756466266,
+      "max_quaternion_channel_difference": 3.537469050318709e-05,
+      "after_first_0_5_seconds_max_position_difference_cm": 0.0011659746169756478
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "diagonal",
+      "max_position_difference_cm": 7.73642955857862e-05,
+      "max_quaternion_channel_difference": 8.881784197001252e-16,
+      "after_first_0_5_seconds_max_position_difference_cm": 5.640027540414722e-05
+    }
+  ],
+  "clips": [
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Rifle_Idle_Hipfire",
+      "aerial_fallback": false,
+      "cycle": false,
+      "length": 2.6666667461395264,
+      "keys": 81,
+      "sample_count": 161,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Rifle_Idle_ADS",
+      "aerial_fallback": false,
+      "cycle": false,
+      "length": 2.6666667461395264,
+      "keys": 81,
+      "sample_count": 161,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Unarmed_Idle_Ready",
+      "aerial_fallback": false,
+      "cycle": false,
+      "length": 2.6666667461395264,
+      "keys": 81,
+      "sample_count": 161,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Rifle_IdleBreak_Fidget",
+      "aerial_fallback": false,
+      "cycle": false,
+      "length": 7.199999809265137,
+      "keys": 433,
+      "sample_count": 865,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Unarmed_IdleBreak_Fidget",
+      "aerial_fallback": false,
+      "cycle": false,
+      "length": 7.199999809265137,
+      "keys": 433,
+      "sample_count": 865,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Rifle_Jump_Start_Loop",
+      "aerial_fallback": true,
+      "cycle": false,
+      "length": 2.0,
+      "keys": 61,
+      "sample_count": 121,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Rifle_Jump_Fall_Loop",
+      "aerial_fallback": true,
+      "cycle": false,
+      "length": 3.0,
+      "keys": 91,
+      "sample_count": 181,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Unarmed_Jump_Start_Loop",
+      "aerial_fallback": true,
+      "cycle": false,
+      "length": 2.0,
+      "keys": 61,
+      "sample_count": 121,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Unarmed_Jump_Fall_Loop",
+      "aerial_fallback": true,
+      "cycle": false,
+      "length": 3.0,
+      "keys": 91,
+      "sample_count": 181,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Rifle_Jog_Fwd",
+      "aerial_fallback": false,
+      "cycle": true,
+      "length": 0.6666666865348816,
+      "keys": 81,
+      "sample_count": 161,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Rifle_Jog_Bwd",
+      "aerial_fallback": false,
+      "cycle": true,
+      "length": 0.6666666865348816,
+      "keys": 81,
+      "sample_count": 161,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Rifle_Jog_Left",
+      "aerial_fallback": false,
+      "cycle": true,
+      "length": 0.6666666865348816,
+      "keys": 81,
+      "sample_count": 161,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Rifle_Jog_Right",
+      "aerial_fallback": false,
+      "cycle": true,
+      "length": 0.6666666865348816,
+      "keys": 81,
+      "sample_count": 161,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Unarmed_Jog_Fwd",
+      "aerial_fallback": false,
+      "cycle": true,
+      "length": 0.6666666865348816,
+      "keys": 81,
+      "sample_count": 161,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Unarmed_Jog_Bwd",
+      "aerial_fallback": false,
+      "cycle": true,
+      "length": 0.6666666865348816,
+      "keys": 81,
+      "sample_count": 161,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Unarmed_Jog_Left",
+      "aerial_fallback": false,
+      "cycle": true,
+      "length": 0.6666666865348816,
+      "keys": 81,
+      "sample_count": 161,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    },
+    {
+      "asset": "/Game/Characters/Siris_Youyou/Animations/QualityReview20261209/CandidatesV2/SF_Unarmed_Jog_Right",
+      "aerial_fallback": false,
+      "cycle": true,
+      "length": 0.6666666865348816,
+      "keys": 81,
+      "sample_count": 161,
+      "sampling": "COMPRESSED every key and interval midpoint",
+      "success": true,
+      "failures": []
+    }
+  ],
+  "limitations": [
+    "Support is an ankle-height/velocity estimate, not observed sole contact.",
+    "Warm-window rows additionally exclude first 0.5s of each directional stimulus, because a full-weight Cycle state can still change directional blend. Full-window rows are retained.",
+    "No editor, screenshot, visual or complete player-input acceptance performed.",
+    "V2 retains localized direction-transition velocity increases, residual support motion, and source swing-Z seam limitations."
+  ],
+  "all_eight_support_medians_improved": true,
+  "all_eight_warm_support_p95_improved": true,
+  "full_window_p95_regressions": [
+    {
+      "style": "Rifle",
+      "stimulus": "backward",
+      "side": "R",
+      "full_window": {
+        "before": {
+          "count": 40,
+          "min": 30.52526371447599,
+          "median": 107.75719040607062,
+          "p95": 180.1231394797728,
+          "p99": 225.68882789998145,
+          "max": 248.00194419203874,
+          "mean": 109.03822987511644
+        },
+        "after": {
+          "count": 38,
+          "min": 29.249960724950608,
+          "median": 30.120338885627042,
+          "p95": 313.99506639700974,
+          "p99": 334.2358003830496,
+          "max": 341.39721281456167,
+          "mean": 90.91167570991614
+        },
+        "stock": {
+          "count": 21,
+          "min": 6.157984725715156,
+          "median": 19.008107189106354,
+          "p95": 421.2865117787046,
+          "p99": 539.3351024170083,
+          "max": 568.8472500765841,
+          "mean": 72.73210887486869
+        }
+      }
+    }
+  ],
+  "direction_switch_windows": [
+    {
+      "style": "Rifle",
+      "stimulus": "left",
+      "side": "L",
+      "window": "First 0.25s after directional stimulus switch; all samples without support-height gate",
+      "max_planar_world_speed_cm_s": {
+        "v1": 589.699327699473,
+        "v2": 589.6993276994745,
+        "stock": 797.1221299372795
+      }
+    },
+    {
+      "style": "Rifle",
+      "stimulus": "left",
+      "side": "R",
+      "window": "First 0.25s after directional stimulus switch; all samples without support-height gate",
+      "max_planar_world_speed_cm_s": {
+        "v1": 910.2505778279061,
+        "v2": 910.2505778279061,
+        "stock": 913.2486914657607
+      }
+    },
+    {
+      "style": "Rifle",
+      "stimulus": "backward",
+      "side": "L",
+      "window": "First 0.25s after directional stimulus switch; all samples without support-height gate",
+      "max_planar_world_speed_cm_s": {
+        "v1": 719.5127025647907,
+        "v2": 719.5141010484973,
+        "stock": 774.2939135463741
+      }
+    },
+    {
+      "style": "Rifle",
+      "stimulus": "backward",
+      "side": "R",
+      "window": "First 0.25s after directional stimulus switch; all samples without support-height gate",
+      "max_planar_world_speed_cm_s": {
+        "v1": 298.99825200737826,
+        "v2": 341.39721281456167,
+        "stock": 650.4800957162897
+      }
+    },
+    {
+      "style": "Rifle",
+      "stimulus": "right",
+      "side": "L",
+      "window": "First 0.25s after directional stimulus switch; all samples without support-height gate",
+      "max_planar_world_speed_cm_s": {
+        "v1": 589.9992807168201,
+        "v2": 589.9998793334012,
+        "stock": 271.42366522273494
+      }
+    },
+    {
+      "style": "Rifle",
+      "stimulus": "right",
+      "side": "R",
+      "window": "First 0.25s after directional stimulus switch; all samples without support-height gate",
+      "max_planar_world_speed_cm_s": {
+        "v1": 606.6616809464196,
+        "v2": 606.6618884917459,
+        "stock": 779.0205955981952
+      }
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "left",
+      "side": "L",
+      "window": "First 0.25s after directional stimulus switch; all samples without support-height gate",
+      "max_planar_world_speed_cm_s": {
+        "v1": 449.2223265841775,
+        "v2": 449.2223265841775,
+        "stock": 865.1254257954242
+      }
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "left",
+      "side": "R",
+      "window": "First 0.25s after directional stimulus switch; all samples without support-height gate",
+      "max_planar_world_speed_cm_s": {
+        "v1": 1082.3839556081027,
+        "v2": 1082.3839556080932,
+        "stock": 620.1451563033395
+      }
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "backward",
+      "side": "L",
+      "window": "First 0.25s after directional stimulus switch; all samples without support-height gate",
+      "max_planar_world_speed_cm_s": {
+        "v1": 755.9075762948094,
+        "v2": 755.9073628973455,
+        "stock": 818.435087535065
+      }
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "backward",
+      "side": "R",
+      "window": "First 0.25s after directional stimulus switch; all samples without support-height gate",
+      "max_planar_world_speed_cm_s": {
+        "v1": 417.944576977189,
+        "v2": 417.9459548808776,
+        "stock": 892.0042351487532
+      }
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "right",
+      "side": "L",
+      "window": "First 0.25s after directional stimulus switch; all samples without support-height gate",
+      "max_planar_world_speed_cm_s": {
+        "v1": 696.0784703114671,
+        "v2": 696.0795334224958,
+        "stock": 658.5706544922648
+      }
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "right",
+      "side": "R",
+      "window": "First 0.25s after directional stimulus switch; all samples without support-height gate",
+      "max_planar_world_speed_cm_s": {
+        "v1": 478.6721022831053,
+        "v2": 478.67293717124926,
+        "stock": 772.6810912144103
+      }
+    }
+  ],
+  "same_frame_state_weights_and_curves": {
+    "Rifle": true,
+    "Unarmed": true
+  },
+  "state_comparison_note": "Excluded only expected linked-layer instance class paths (Layers versus LayersV2); compared machine name/current/elapsed/weights/active transitions and both curve sets exactly."
+}

@@ -1,0 +1,25 @@
+"""Reimport the normalized binding while preserving material assignments and skeleton identity."""
+import unreal
+from pathlib import Path
+base='/Game/Characters/Siris_Youyou/Mesh'
+mesh=unreal.load_asset(base+'/SK_Siris_Youyou')
+materials=list(mesh.get_editor_property('materials'))
+skeleton=mesh.get_editor_property('skeleton')
+ui=unreal.FbxImportUI()
+ui.set_editor_properties(dict(import_mesh=True,import_as_skeletal=True,skeleton=skeleton,create_physics_asset=False,import_materials=False,import_textures=False,automated_import_should_detect_type=False,mesh_type_to_import=unreal.FBXImportType.FBXIT_SKELETAL_MESH,import_animations=False))
+data=ui.get_editor_property('skeletal_mesh_import_data')
+data.set_editor_property('update_skeleton_reference_pose',True)
+data.set_editor_property('import_morph_targets',True)
+task=unreal.AssetImportTask()
+task.set_editor_properties(dict(filename=str(Path(unreal.Paths.project_dir())/'SourceArt/Characters/Siris_Youyou/Converted/SK_Siris_Youyou_Centimeters.fbx'),destination_path=base,destination_name='SK_Siris_Youyou',replace_existing=True,automated=True,save=True,options=ui))
+unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+assert task.get_editor_property('imported_object_paths')
+mesh=unreal.load_asset(base+'/SK_Siris_Youyou')
+mesh.set_editor_property('materials',materials)
+modifier=unreal.SkeletonModifier()
+assert modifier.set_skeletal_mesh(mesh)
+root=modifier.get_bone_transform('SirisYouyou_Skeleton',False)
+assert abs(root.scale3d.x-1.0)<0.001, str(root)
+assert unreal.EditorAssetLibrary.save_loaded_asset(mesh,False)
+assert unreal.EditorAssetLibrary.save_loaded_asset(skeleton,False)
+Path(unreal.Paths.project_saved_dir(),'SirisNormalizedImport.txt').write_text(str(root),encoding='utf-8')

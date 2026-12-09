@@ -1,0 +1,446 @@
+{
+  "scope": "Appended repair derivatives; original 217 source AnimSequences remain unchanged",
+  "source_experiment": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3",
+  "raw_delta_count": 17,
+  "reference_reconstructed_count": 11,
+  "unresolved_base_count": 6,
+  "fbx_count": 11,
+  "files": [
+    {
+      "path": "independent-verification.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\independent-verification.json",
+      "bytes": 6293,
+      "sha256": "c3d98688d9ff2726b5b0f9127caec86942b99b56da9fd70a8aea656e337db3ef"
+    },
+    {
+      "path": "repair-report.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\repair-report.json",
+      "bytes": 12458,
+      "sha256": "31e433e6819d3aa0e758f990dc892632f3e83b5893852f35d5733c35887c700d"
+    },
+    {
+      "path": "FBX\\conversion-report.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\FBX\\conversion-report.json",
+      "bytes": 48609,
+      "sha256": "e198a0068d5fd5ee2d5ab87669ce96ab1ca138209aec14805f8f4fa9289b51c9"
+    },
+    {
+      "path": "FBX\\girl013b_wp04a_001_aim_shoot_add.reference-reconstructed.fbx",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\FBX\\girl013b_wp04a_001_aim_shoot_add.reference-reconstructed.fbx",
+      "bytes": 5488620,
+      "sha256": "6700e4c065faa6f9a2760a4dee07940fbeaca924a1d3b9a2e939b0f1f7f8e152"
+    },
+    {
+      "path": "FBX\\girl013b_wp04a_001_shoot_add.reference-reconstructed.fbx",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\FBX\\girl013b_wp04a_001_shoot_add.reference-reconstructed.fbx",
+      "bytes": 5488620,
+      "sha256": "c671f87775d5aec116517603c9c24d90859da02b2cd0b261c0a356f1f29bc0d3"
+    },
+    {
+      "path": "FBX\\girl013b_wp04a_002_aim_shoot_add.reference-reconstructed.fbx",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\FBX\\girl013b_wp04a_002_aim_shoot_add.reference-reconstructed.fbx",
+      "bytes": 5488620,
+      "sha256": "1ed400c7b27f7d47a8e0221fd213e4858bfd3fd5b43b65fcf844a9c1ab92a5f9"
+    },
+    {
+      "path": "FBX\\girl013b_wp04a_002_shoot_add.reference-reconstructed.fbx",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\FBX\\girl013b_wp04a_002_shoot_add.reference-reconstructed.fbx",
+      "bytes": 5488620,
+      "sha256": "e390a9115f2a0bf30fe987bd1e995475f463448f25154451d57ca089194d8e0f"
+    },
+    {
+      "path": "FBX\\girl013b_wp04a_skill01_dash_add.reference-reconstructed.fbx",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\FBX\\girl013b_wp04a_skill01_dash_add.reference-reconstructed.fbx",
+      "bytes": 5833628,
+      "sha256": "8de2bad4d0b0122abdc6bc4dec24aab6ca578d4b8e14edbcc74c47447022fae9"
+    },
+    {
+      "path": "FBX\\girl013b_wp04a_skill01_move_add.reference-reconstructed.fbx",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\FBX\\girl013b_wp04a_skill01_move_add.reference-reconstructed.fbx",
+      "bytes": 4758540,
+      "sha256": "ab579a440c47c9febd750d8d81f7cf867e0278c9e0a1c9540d81d517c5c53b53"
+    },
+    {
+      "path": "FBX\\girl013b_wp04a_skill01_move_base_add.reference-reconstructed.fbx",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\FBX\\girl013b_wp04a_skill01_move_base_add.reference-reconstructed.fbx",
+      "bytes": 4713468,
+      "sha256": "f7ca25a9a627f263eba6f6052fc694868610b0b9f1f2e3f4538ca3ab599f5de0"
+    },
+    {
+      "path": "FBX\\girl013b_wp04a_skill01_move_idle.reference-reconstructed.fbx",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\FBX\\girl013b_wp04a_skill01_move_idle.reference-reconstructed.fbx",
+      "bytes": 6264444,
+      "sha256": "061242f987c0d5645e77584092d3407c5aa28ba4a56a61506b81efdc3418c3ae"
+    },
+    {
+      "path": "FBX\\girl013b_wp04a_skill01_move_loop_base.reference-reconstructed.fbx",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\FBX\\girl013b_wp04a_skill01_move_loop_base.reference-reconstructed.fbx",
+      "bytes": 4713468,
+      "sha256": "42d8666718a97c8295fc15feb6b37e105839a67ee8abaf3fc746366a42b59362"
+    },
+    {
+      "path": "FBX\\girl013b_wp04a_skill01_turn_l.reference-reconstructed.fbx",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\FBX\\girl013b_wp04a_skill01_turn_l.reference-reconstructed.fbx",
+      "bytes": 5162892,
+      "sha256": "71c8d9c04cd4b66796a31a25c2d9efe5a566a3502ae4bb03fb8865d637a27070"
+    },
+    {
+      "path": "FBX\\girl013b_wp04a_skill01_turn_r.reference-reconstructed.fbx",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\FBX\\girl013b_wp04a_skill01_turn_r.reference-reconstructed.fbx",
+      "bytes": 5162892,
+      "sha256": "1fa0593fb09b47dcdb2e3eb37158e6314b691f5220f630f0aa18c6adcc5a77ed"
+    },
+    {
+      "path": "girl013b_wp04a_001_aim_shoot_add\\girl013b_wp04a_001_aim_shoot_add.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_001_aim_shoot_add\\girl013b_wp04a_001_aim_shoot_add.raw-delta.ueanim",
+      "bytes": 467554,
+      "sha256": "7d24f13d967281785e0b8716a422e18b69cbf3b383471465f579d43c9a30b068"
+    },
+    {
+      "path": "girl013b_wp04a_001_aim_shoot_add\\girl013b_wp04a_001_aim_shoot_add.reference-reconstructed.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_001_aim_shoot_add\\girl013b_wp04a_001_aim_shoot_add.reference-reconstructed.ueanim",
+      "bytes": 467470,
+      "sha256": "cef045424b4be874a7ad7c1063177578afc5c684d96f0f02dca34770d863ac9c"
+    },
+    {
+      "path": "girl013b_wp04a_001_shoot_add\\girl013b_wp04a_001_shoot_add.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_001_shoot_add\\girl013b_wp04a_001_shoot_add.raw-delta.ueanim",
+      "bytes": 467546,
+      "sha256": "868e116e1532a53a090263f05b7451d7e85ac3a4cb80f71aac3bca0d53af99c9"
+    },
+    {
+      "path": "girl013b_wp04a_001_shoot_add\\girl013b_wp04a_001_shoot_add.reference-reconstructed.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_001_shoot_add\\girl013b_wp04a_001_shoot_add.reference-reconstructed.ueanim",
+      "bytes": 467458,
+      "sha256": "ab9840b1024d210f34fc6255a1bd09e37c9f74f5c9af728f9c8203166c0cebc1"
+    },
+    {
+      "path": "girl013b_wp04a_002_aim_shoot_add\\girl013b_wp04a_002_aim_shoot_add.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_002_aim_shoot_add\\girl013b_wp04a_002_aim_shoot_add.raw-delta.ueanim",
+      "bytes": 467554,
+      "sha256": "93e832058f8eb2e3b51aeb09dcb249e2f764a3db8489b6fd9c09b5f03d1b1f5b"
+    },
+    {
+      "path": "girl013b_wp04a_002_aim_shoot_add\\girl013b_wp04a_002_aim_shoot_add.reference-reconstructed.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_002_aim_shoot_add\\girl013b_wp04a_002_aim_shoot_add.reference-reconstructed.ueanim",
+      "bytes": 467470,
+      "sha256": "e038ce6ffd5f77a74be8847a81df63e38beac7f2f737005deeb49b52cf82804c"
+    },
+    {
+      "path": "girl013b_wp04a_002_shoot_add\\girl013b_wp04a_002_shoot_add.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_002_shoot_add\\girl013b_wp04a_002_shoot_add.raw-delta.ueanim",
+      "bytes": 467546,
+      "sha256": "fafe469e7e4f66d3afba23ea47c82762503eeea088f0e08418f6fb8f3127d8a8"
+    },
+    {
+      "path": "girl013b_wp04a_002_shoot_add\\girl013b_wp04a_002_shoot_add.reference-reconstructed.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_002_shoot_add\\girl013b_wp04a_002_shoot_add.reference-reconstructed.ueanim",
+      "bytes": 467458,
+      "sha256": "a0fb8d2cdd6089fb4751cc4fb3552caa64c4a030dc8f0f5d1937635bc7377a2a"
+    },
+    {
+      "path": "girl013b_wp04a_base_run_pose_add\\girl013b_wp04a_base_run_pose_add.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_base_run_pose_add\\girl013b_wp04a_base_run_pose_add.raw-delta.ueanim",
+      "bytes": 57550,
+      "sha256": "26bb52287ce927d838c86f37aaf2149cecfe5ba529f57c45f0d95f32b26450dc"
+    },
+    {
+      "path": "girl013b_wp04a_base_run_pose_b_add\\girl013b_wp04a_base_run_pose_b_add.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_base_run_pose_b_add\\girl013b_wp04a_base_run_pose_b_add.raw-delta.ueanim",
+      "bytes": 57556,
+      "sha256": "a8071e131555b47b8ae6252c35158e5169dc64dcb34c5b1a96cdfe9cea5dd023"
+    },
+    {
+      "path": "girl013b_wp04a_base_run_pose_f_add\\girl013b_wp04a_base_run_pose_f_add.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_base_run_pose_f_add\\girl013b_wp04a_base_run_pose_f_add.raw-delta.ueanim",
+      "bytes": 57556,
+      "sha256": "5127f1eba101612b5ac93ef24883863534e02cf3d22a97d16b4a3a36033c168e"
+    },
+    {
+      "path": "girl013b_wp04a_base_run_pose_l_add\\girl013b_wp04a_base_run_pose_l_add.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_base_run_pose_l_add\\girl013b_wp04a_base_run_pose_l_add.raw-delta.ueanim",
+      "bytes": 57556,
+      "sha256": "d085328d9eec5ca5c59328de068b8115c5c39e12d8791064c0f02b63889d5208"
+    },
+    {
+      "path": "girl013b_wp04a_base_run_pose_r_add\\girl013b_wp04a_base_run_pose_r_add.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_base_run_pose_r_add\\girl013b_wp04a_base_run_pose_r_add.raw-delta.ueanim",
+      "bytes": 57556,
+      "sha256": "8159e3fca7d3000d3fbae9b3778d6ebdc048fe80dc490c0ef03ed9814af3c1cb"
+    },
+    {
+      "path": "girl013b_wp04a_hit_add\\girl013b_wp04a_hit_add.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_hit_add\\girl013b_wp04a_hit_add.raw-delta.ueanim",
+      "bytes": 359620,
+      "sha256": "0e6b4cf9b8739aacae5d1e7448de04e62d9f195dbc06aa9eabff3751e0a64bf4"
+    },
+    {
+      "path": "girl013b_wp04a_skill01_dash_add\\girl013b_wp04a_skill01_dash_add.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_skill01_dash_add\\girl013b_wp04a_skill01_dash_add.raw-delta.ueanim",
+      "bytes": 812847,
+      "sha256": "68cea3a71ad388e30eb54abf5b432465fbdf6538d053ccb33f1247957347ccbd"
+    },
+    {
+      "path": "girl013b_wp04a_skill01_dash_add\\girl013b_wp04a_skill01_dash_add.reference-reconstructed.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_skill01_dash_add\\girl013b_wp04a_skill01_dash_add.reference-reconstructed.ueanim",
+      "bytes": 812747,
+      "sha256": "08ab657a44515244fe8527f335928bbaa3050ebc8696973729a7407ba8afff3f"
+    },
+    {
+      "path": "girl013b_wp04a_skill01_move_add\\girl013b_wp04a_skill01_move_add.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_skill01_move_add\\girl013b_wp04a_skill01_move_add.raw-delta.ueanim",
+      "bytes": 57547,
+      "sha256": "bfae6814512d815ef7353790f4e1a020326fb88b8005cbe61a203addf390da73"
+    },
+    {
+      "path": "girl013b_wp04a_skill01_move_add\\girl013b_wp04a_skill01_move_add.reference-reconstructed.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_skill01_move_add\\girl013b_wp04a_skill01_move_add.reference-reconstructed.ueanim",
+      "bytes": 57447,
+      "sha256": "9d62639e0700e9e84251f6f557fee9fd11e452bd22495e1d560256676e52a4d8"
+    },
+    {
+      "path": "girl013b_wp04a_skill01_move_base_add\\girl013b_wp04a_skill01_move_base_add.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_skill01_move_base_add\\girl013b_wp04a_skill01_move_base_add.raw-delta.ueanim",
+      "bytes": 35982,
+      "sha256": "85cf36187b0c8cdb7873b64989e058552f9d29cc5e0014cb4d6531b6ac333908"
+    },
+    {
+      "path": "girl013b_wp04a_skill01_move_base_add\\girl013b_wp04a_skill01_move_base_add.reference-reconstructed.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_skill01_move_base_add\\girl013b_wp04a_skill01_move_base_add.reference-reconstructed.ueanim",
+      "bytes": 35882,
+      "sha256": "018a52fee7a6fe27138ef79a0c03f998e8a3a2264db4e0f3566287f71898cfae"
+    },
+    {
+      "path": "girl013b_wp04a_skill01_move_idle\\girl013b_wp04a_skill01_move_idle.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_skill01_move_idle\\girl013b_wp04a_skill01_move_idle.raw-delta.ueanim",
+      "bytes": 1114970,
+      "sha256": "813e2ae33e02ee0560d598661fd9815776ee914a3ca4a200750951f67337bb0f"
+    },
+    {
+      "path": "girl013b_wp04a_skill01_move_idle\\girl013b_wp04a_skill01_move_idle.reference-reconstructed.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_skill01_move_idle\\girl013b_wp04a_skill01_move_idle.reference-reconstructed.ueanim",
+      "bytes": 1114870,
+      "sha256": "e7843845c8254c1dee4463f8e8e8f591080aae1dfebbce327663a89ae7374efb"
+    },
+    {
+      "path": "girl013b_wp04a_skill01_move_loop_base\\girl013b_wp04a_skill01_move_loop_base.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_skill01_move_loop_base\\girl013b_wp04a_skill01_move_loop_base.raw-delta.ueanim",
+      "bytes": 35985,
+      "sha256": "c3a85f481839ef178405cc66c4c5dcac231b0deb9beb33cd5f67d850a7329799"
+    },
+    {
+      "path": "girl013b_wp04a_skill01_move_loop_base\\girl013b_wp04a_skill01_move_loop_base.reference-reconstructed.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_skill01_move_loop_base\\girl013b_wp04a_skill01_move_loop_base.reference-reconstructed.ueanim",
+      "bytes": 35885,
+      "sha256": "93b4c242743f268da50a728d09a4c2d51de2c9068450874684afa020d1bf4a42"
+    },
+    {
+      "path": "girl013b_wp04a_skill01_turn_l\\girl013b_wp04a_skill01_turn_l.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_skill01_turn_l\\girl013b_wp04a_skill01_turn_l.raw-delta.ueanim",
+      "bytes": 251761,
+      "sha256": "71e14819bab5267293e7cc29640194238de16cb4060f0b3a2f81954ce397a7ef"
+    },
+    {
+      "path": "girl013b_wp04a_skill01_turn_l\\girl013b_wp04a_skill01_turn_l.reference-reconstructed.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_skill01_turn_l\\girl013b_wp04a_skill01_turn_l.reference-reconstructed.ueanim",
+      "bytes": 251661,
+      "sha256": "ee780973a8cd2593fa73d17c5c5d7c6eb5aab199a5d15423de873ff17c504d78"
+    },
+    {
+      "path": "girl013b_wp04a_skill01_turn_r\\girl013b_wp04a_skill01_turn_r.raw-delta.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_skill01_turn_r\\girl013b_wp04a_skill01_turn_r.raw-delta.ueanim",
+      "bytes": 251761,
+      "sha256": "2150005bf4666ae3c8dcfb298dbc06fcbfc94348341e38f8aab4e711309afc0b"
+    },
+    {
+      "path": "girl013b_wp04a_skill01_turn_r\\girl013b_wp04a_skill01_turn_r.reference-reconstructed.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\AdditiveRepairExperimentV3\\girl013b_wp04a_skill01_turn_r\\girl013b_wp04a_skill01_turn_r.reference-reconstructed.ueanim",
+      "bytes": 251661,
+      "sha256": "c7aaaa3402edc50568f387b691f3129e9bf5ca32a847d253ddfc2784455b3d6c"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_001_aim_shoot_add.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_aim_shoot_add.uasset.json",
+      "bytes": 17572,
+      "sha256": "190e8cb2f3a2ec358d3d3ad05af8a084ddf11ce446cd35dc1555f522d782d512"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_001_shoot_add.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_shoot_add.uasset.json",
+      "bytes": 17568,
+      "sha256": "639638390c45fc0179a28cc773de88dea61950bb3e5f8a12179830f59cfb80b1"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_002_aim_shoot_add.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_002_aim_shoot_add.uasset.json",
+      "bytes": 17584,
+      "sha256": "32b4244e01d1d494575feb9ad791828a15fcfc619480ad88309ffc2e3952bc82"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_002_shoot_add.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_002_shoot_add.uasset.json",
+      "bytes": 17580,
+      "sha256": "2620d922b70ed0f5b6964a20130256e7844744fc5ed488ab365a57e3a5f5e3a5"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_aim_stand.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_stand.uasset.json",
+      "bytes": 14787,
+      "sha256": "79e051415ab4f0471c62647ffadcc9139971a4a37900cc653e390fcf557d603f"
+    },
+    {
+      "path": "ReferenceBases\\girl013b_wp04a_aim_stand.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_stand.ueanim",
+      "bytes": 163321,
+      "sha256": "be17d5b4b4be676e3bd24dbf681ed6955f0a9f9eec589205c74283d0e71f74b7"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_base_run_pose_add.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_add.uasset.json",
+      "bytes": 12815,
+      "sha256": "352586f6b73d80d2864f9c9524e5f97663931efb1e20e6e45dab333c42ea99c1"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_base_run_pose_b_add.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_b_add.uasset.json",
+      "bytes": 14002,
+      "sha256": "50846850583d9271c20665427c8d189e0374e8f261006f02c79a3e90a79d049f"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_base_run_pose_f_add.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_f_add.uasset.json",
+      "bytes": 14101,
+      "sha256": "6faee3433241d18721b509c696ce611017c21c4c10bc9967c8c270f78a4644b2"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_base_run_pose_l_add.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_l_add.uasset.json",
+      "bytes": 14385,
+      "sha256": "ec075725295c9405110fda23c37cf30d7d6cbb24d47fb54f64f714e17929fd0a"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_base_run_pose_r_add.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_r_add.uasset.json",
+      "bytes": 14147,
+      "sha256": "c3ba4384490cc545c8ac751722ff54dd639324fb89214ea0d973946904e3b658"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_hit_add.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_add.uasset.json",
+      "bytes": 19930,
+      "sha256": "1d46c5237889f26aee3f24b6b12791689ce8a5e6c7c4706b6b4a2fa9fb990764"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_shoot_stand.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_stand.uasset.json",
+      "bytes": 14730,
+      "sha256": "3294fe1e6e0033a04444f4aaaedb974b73559dfa58e8ca8c265a955b942771ee"
+    },
+    {
+      "path": "ReferenceBases\\girl013b_wp04a_shoot_stand.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_stand.ueanim",
+      "bytes": 204495,
+      "sha256": "d1b715918f65b950777f62d032347cf6d944992a5241f49d77ef335b9a280bbb"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_skill01_dash_add.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_dash_add.uasset.json",
+      "bytes": 14402,
+      "sha256": "ef22f022e3dcad0301775310e0a1c3e5ced3782a60da8a9f7775eca2dd58a65a"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_skill01_move_add.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_add.uasset.json",
+      "bytes": 8020,
+      "sha256": "c3ae0484b74ebcffe3c723b635435328429bf119489c7e88ab7f0a356f6886d6"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_skill01_move_base_add.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_base_add.uasset.json",
+      "bytes": 14348,
+      "sha256": "201fe52be05fcb7f9ced15d139e61aeba3c07c3a15e02278e888c435b069f7d2"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_skill01_move_idle.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_idle.uasset.json",
+      "bytes": 17750,
+      "sha256": "1306c96f666af8e9598931d5a59d0b77b7e158e2a845f23f1469b074ce0317b7"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_skill01_move_loop.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_loop.uasset.json",
+      "bytes": 14921,
+      "sha256": "176ede7979e5ff839be1e8528143b0d1f9dcb8c5ee4099dd7ce933f99015ef08"
+    },
+    {
+      "path": "ReferenceBases\\girl013b_wp04a_skill01_move_loop.ueanim",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_loop.ueanim",
+      "bytes": 272477,
+      "sha256": "db7c29fefa7fc8fadb64e7ed00248557a246bdc62aed1ca13faa69de3a8cfa12"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_skill01_move_loop_base.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_loop_base.uasset.json",
+      "bytes": 12921,
+      "sha256": "327b3181e67dfb194002fc9e5601e490ab09ed2256fb382a052c336f4058d4a5"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_skill01_turn_l.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_turn_l.uasset.json",
+      "bytes": 14683,
+      "sha256": "cd1e1d1090aaf6a283043a25f2748b417fa66f665b605798eb3a7ca48a84f95e"
+    },
+    {
+      "path": "OriginalMetadata\\girl013b_wp04a_skill01_turn_r.uasset.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_turn_r.uasset.json",
+      "bytes": 14519,
+      "sha256": "ed9ba7b53e73a75a01f6fa57bcbba18d05734663d8900d4e22047924e5dfcb3b"
+    },
+    {
+      "path": "ReferenceBases\\girl013b_body01_skm_Skeleton.json",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_aim_shoot_add.uasset.girl013b_wp04a_001_aim_shoot_add.skeleton.json",
+      "bytes": 336451,
+      "sha256": "663087f2ef0703d6aa697ba37ec4aab1631f853dbe2561a2302b196ddcb28f22"
+    },
+    {
+      "path": "Tooling\\SnowbreakAdditiveRepair\\Program.cs",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Tools\\SirisYouyouAnimation\\SnowbreakAdditiveRepair\\Program.cs",
+      "bytes": 14303,
+      "sha256": "c5cb6f76bd8bca8b76f49924d26cd43d953df9b8cef0cb15e04882f91f577ac9"
+    },
+    {
+      "path": "Tooling\\SnowbreakAdditiveRepair\\SnowbreakAdditiveRepair.csproj",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Tools\\SirisYouyouAnimation\\SnowbreakAdditiveRepair\\SnowbreakAdditiveRepair.csproj",
+      "bytes": 416,
+      "sha256": "c4550cde89f6b64fc5977faeed4a328a13d5389fff2cf3144143d31a4fc4abb4"
+    },
+    {
+      "path": "Tooling\\verify_additive_repair.py",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Tools\\SirisYouyouAnimation\\verify_additive_repair.py",
+      "bytes": 9614,
+      "sha256": "00e2db834bdea48fd4411b24f6be203bb506183d37042a69c9e9d400333c4c88"
+    },
+    {
+      "path": "Tooling\\archive_additive_repair.py",
+      "source": "D:\\TPSGunsDemo\\TPSGunsDemo\\Tools\\SirisYouyouAnimation\\archive_additive_repair.py",
+      "bytes": 4843,
+      "sha256": "3baa6067dd72becde1be459297397cb222c4884cb9895be6a7c0074001e40864"
+    }
+  ],
+  "original_archive_files_verified": 1309,
+  "original_archive_sha256_mismatches": [],
+  "algorithm": "SHA256",
+  "copied_file_count": 70,
+  "copied_bytes": 69446313,
+  "limitations": [
+    "Raw delta UEAnim requires a consumer that applies additive semantics; the pinned Blender plugin does not.",
+    "Reference-reconstructed UEAnim and FBX are ordinary poses against the declared source reference, not runtime additive layers.",
+    "Self-referencing or recursively additive bases have no fabricated absolute reconstruction.",
+    "No UE asset import, project Content modification, visual preview or game weapon animation replacement was performed."
+  ],
+  "documentation": {
+    "path": "D:\\TPSGunsDemo\\TPSGunsDemo\\Docs\\SirisYouyouAnimation\\09-additive-repair.md",
+    "sha256": "b1cc44795aea91a97d07b2a80ef89e46eb646c3d46c97acdb272dcd4c2df77be"
+  },
+  "archive_file_sha256_mismatches": []
+}

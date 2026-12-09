@@ -1,0 +1,32 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" LyraEditor Win64 Development -Project=D:/TPSGunsDemo/TPSGunsDemo/TPSGunsDemo.uproject -WaitMutex -NoHotReloadFromIDE
+Log file: C:\Users\Administrator\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+Using 'git status' to determine working set for adaptive non-unity build (D:\TPSGunsDemo\TPSGunsDemo).
+UbaServer - Listening on 0.0.0.0:1345
+Compiling GameFeaturePlugins in branch ++UE5+Release-5.8
+Building LyraEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35230 toolchain (D:\VSBuildTools2022\VC\Tools\MSVC\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from LyraEditor unity file: LyraEditor.cpp, LyraSirisPhysicsCommandlet.cpp, LyraSirisRuntimeValidation.cpp, LyraSirisTransitionValidation.cpp, LyraSirisAnimationEditorLibrary.cpp
+[Adaptive Build] Excluded from LyraGame unity file: LyraCameraModifier_WeaponRecoil.cpp, LyraPawnComponent_CharacterParts.cpp, LyraEquipmentInstance.cpp, LyraGameplayAbility_RangedWeapon.cpp, LyraRangedWeaponInstance.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 4 action(s)
+  CPU 8 physical cores, 16 logical cores
+  Memory 23.11 GB physical, 23.12 GB/24.64 GB committed
+  UBA Storage capacity 40 GB
+[1/4] Compile [x64] LyraSirisTransitionValidation.cpp
+[2/4] Link [x64] UnrealEditor-LyraEditor.dll
+[3/4] Link [x64] UnrealEditor-LyraEditor.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/LyraEditor/UnrealEditor-LyraEditor.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/LyraEditor/UnrealEditor-LyraEditor.exp
+[4/4] WriteMetadata LyraEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 26.72 seconds
+Output binary: D:\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 28.32 seconds
+Trace written to file C:\Users\Administrator\AppData\Local\UnrealBuildTool\Trace.uba with size 8.5kb

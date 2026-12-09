@@ -1,0 +1,407 @@
+LogInit: Display: Running engine for game: TPSGunsDemo
+LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+LogTrace: Display: Control listening on port 1985
+LogCsvProfiler: Display: Metadata set : platform="Windows"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-56702186"
+LogCsvProfiler: Display: Metadata set : engineversion="5.8.2-56702186+++UE5+Release-5.8"
+LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.2"
+LogCsvProfiler: Display: Metadata set : os="Windows 11 (26H2) [10.0.26300.9711] "
+LogCsvProfiler: Display: Metadata set : cpu="AuthenticAMD|AMD Ryzen 7 9700X 8-Core Processor"
+LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+LogCsvProfiler: Display: Metadata set : asan="0"
+LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+LogCsvProfiler: Display: Metadata set : compacttset="0"
+LogCsvProfiler: Display: Metadata set : commandline="" D:/TPSGunsDemo/TPSGunsDemo/TPSGunsDemo.uproject -run=LyraSirisPhysics -ValidateRuntime -ValidateSnowbreakRouting -SirisAnimationList=D:/TPSGunsDemo/TPSGunsDemo/Saved/SirisYouyouAnimation/deployed-runtime-list.txt -unattended -nullrhi -NoSound -stdout -abslog=D:/TPSGunsDemo/TPSGunsDemo/Saved/SirisYouyouAnimation/deployed-runtime.log""
+LogCsvProfiler: Display: Metadata set : loginid="a8802b314e449bcf6d8fd78a5e338e4f"
+LogCsvProfiler: Display: Metadata set : llm="0"
+LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogConfig: Display: Loading VulkanPC ini files took 0.04 seconds
+LogConfig: Display: Loading Mac ini files took 0.05 seconds
+LogConfig: Display: Loading Android ini files took 0.05 seconds
+LogConfig: Display: Loading IOS ini files took 0.05 seconds
+Using bundled DotNet SDK version: 10.0 win-x64
+LogConfig: Display: Loading VisionOS ini files took 0.05 seconds
+LogConfig: Display: Loading Unix ini files took 0.05 seconds
+LogConfig: Display: Loading TVOS ini files took 0.05 seconds
+LogConfig: Display: Loading Windows ini files took 0.06 seconds
+LogConfig: Display: Loading Linux ini files took 0.06 seconds
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="D:/TPSGunsDemo/TPSGunsDemo/TPSGunsDemo.uproject" -log="D:/TPSGunsDemo/TPSGunsDemo/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps
+Log file: D:\TPSGunsDemo\TPSGunsDemo\Saved\Logs\AutoSDKInfo.txt
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=321MiB, MaxMemoryAvailable=90740MiB
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+##PlatformValidate: Win64 VALID 10.0.22621.0
+##PlatformValidate: Mac INVALID 26.1.1
+##PlatformValidate: IOS INVALID 26.1.1
+##PlatformValidate: Android INVALID r27c
+##PlatformValidate: Linux INVALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: LinuxArm64 INVALID <UNKNOWN>
+##PlatformValidate: TVOS INVALID 26.1.1
+##PlatformValidate: VisionOS INVALID <UNKNOWN>
+Unable to find required SDK version 'MainVersion' for platform LinuxArm64. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform VisionOS. Check your SDK.json files
+Trace written to file C:\Users\Administrator\AppData\Local\UnrealBuildTool\Trace.uba with size 319b
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+[2026.10.24-00.05.40:146][  0]LogHAL: Display: Platform has ~ 70 GB [74747736064 / 137438953472 / 70], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.10.24-00.05.40:159][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.10.24-00.05.40:160][  0]LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.10.24-00.05.40:443][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.10.24-00.05.40:589][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+[2026.10.24-00.05.40:589][  0]LogCsvProfiler: Display: Metadata set : rhiname="Null"
+[2026.10.24-00.05.40:589][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.10.24-00.05.40:589][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.10.24-00.05.40:589][  0]LogCsvProfiler: Display: Metadata set : gpu=""
+[2026.10.24-00.05.40:589][  0]LogCsvProfiler: Display: Metadata set : gpudriver=""
+[2026.10.24-00.05.40:596][  0]LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+[2026.10.24-00.05.40:596][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+[2026.10.24-00.05.40:596][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+[2026.10.24-00.05.40:596][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+[2026.10.24-00.05.40:596][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+[2026.10.24-00.05.40:596][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
+[2026.10.24-00.05.40:596][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.16.dll
+[2026.10.24-00.05.40:597][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+[2026.10.24-00.05.40:597][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+[2026.10.24-00.05.40:649][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+[2026.10.24-00.05.40:688][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'IOS'
+[2026.10.24-00.05.40:724][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
+[2026.10.24-00.05.40:761][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Mac'
+[2026.10.24-00.05.40:762][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'TVOS'
+[2026.10.24-00.05.40:801][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.10.24-00.05.40:801][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.10.24-00.05.40:801][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.10.24-00.05.40:801][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.10.24-00.05.40:801][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.10.24-00.05.40:805][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+[2026.10.24-00.05.40:903][  0]LogDerivedDataCache: Display: ../../../../TPSGunsDemo/TPSGunsDemo/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1339 MiB)
+[2026.10.24-00.05.41:118][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1679 MiB)
+[2026.10.24-00.05.41:119][  0]LogZenServiceInstance: Display: Launching zen utility 'D:/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+[2026.10.24-00.05.43:135][  0]LogZenServiceInstance: Display: Zen utility process has been running for 2.0 seconds without completing, still waiting...
+[2026.10.24-00.05.44:137][  0]LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+[2026.10.24-00.05.44:138][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Administrator/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.10.24-00.05.44:138][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.10.24-00.05.44:138][  0]LogZenServiceInstance: Display: Installed service at 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+[2026.10.24-00.05.44:139][  0]LogZenServiceInstance: Display: Launching executable 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe', working dir 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install', data dir 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Data', args '--port 8558 --data-dir C:\Users\Administrator\AppData\Local\UnrealEngine\Common\Zen\Data --http asio --gc-cache-duration-seconds 1209600 --gc-interval-seconds 21600 --gc-low-diskspace-threshold 2147483648 --cache-bucket-limit-overwrites --quiet --restrict-content-types --allow-external-oidctoken-exe=false --plugins-config "C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugins_v1.json" --security-config-path "C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/security-config.json" --owner-pid 29964  --child-id Zen_29964_Startup'
+[2026.10.24-00.05.47:040][  0]LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+[2026.10.24-00.05.47:042][  0]LogDerivedDataCache: Display: ZenLocal: Using ZenServer HTTP service at [::1] with namespace ue.ddc. Status: OK!.
+[2026.10.24-00.05.47:052][  0]LogDerivedDataCache: Display: C:/Users/Administrator/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.02ms. RandomReadSpeed=431.55MBs, RandomWriteSpeed=128.58MBs. Assigned SpeedClass 'Local'
+[2026.10.24-00.05.47:056][  0]LogUbaHorde: Display: UBA/Horde Configuration [Uba.Provider.Horde]: Not Enabled
+[2026.10.24-00.05.47:056][  0]LogShaderCompilers: Display: No distributed shader compiler controller found
+[2026.10.24-00.05.47:056][  0]LogShaderCompilers: Display: Using 13 local workers for shader compilation
+[2026.10.24-00.05.47:065][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../TPSGunsDemo/TPSGunsDemo/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.10.24-00.05.47:065][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.10.24-00.05.47:484][  0]LogEditorDomain: Display: EditorDomain is Disabled
+[2026.10.24-00.05.47:738][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.10.24-00.05.47:738][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.10.24-00.05.47:770][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+[2026.10.24-00.05.47:773][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+[2026.10.24-00.05.47:788][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+[2026.10.24-00.05.47:788][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO On Lambda=30, Effort=Normal
+[2026.10.24-00.05.47:788][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Enabled
+[2026.10.24-00.05.47:806][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.10.24-00.05.47:806][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+[2026.10.24-00.05.47:806][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+[2026.10.24-00.05.47:806][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
+[2026.10.24-00.05.47:916][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../TPSGunsDemo/TPSGunsDemo/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
+[2026.10.24-00.05.47:916][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.10.24-00.05.47:916][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../TPSGunsDemo/TPSGunsDemo/Intermediate/ShaderAutogen/VULKAN_SM6/AutogenShaderHeaders.ush
+[2026.10.24-00.05.47:916][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.10.24-00.05.47:916][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+[2026.10.24-00.05.47:916][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+[2026.10.24-00.05.47:987][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+[2026.10.24-00.05.47:990][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 2.475 ms
+[2026.10.24-00.05.48:395][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'BitDepth'
+[2026.10.24-00.05.48:395][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'HPFCutoffFrequency'
+[2026.10.24-00.05.48:396][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'LowRateFrequency'
+[2026.10.24-00.05.48:396][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'LPFCutoffFrequency'
+[2026.10.24-00.05.48:396][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'Pan'
+[2026.10.24-00.05.48:397][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'Pitch'
+[2026.10.24-00.05.48:397][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'SampleRate'
+[2026.10.24-00.05.48:398][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'TimeOfDay'
+[2026.10.24-00.05.48:398][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'Volume'
+[2026.10.24-00.05.48:407][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.10.24-00.05.48:425][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.10.24-00.05.48:562][  0]LogSteamShared: Display: Loading Steam SDK 1.64
+[2026.10.24-00.05.48:928][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.10.24-00.05.48:928][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.10.24-00.05.49:262][  0]LogToolsetRegistry: Display: Registering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.10.24-00.05.49:262][  0]LogToolsetRegistry: Display: Registering Toolset AIAssistant.AIAssistantToolset
+[2026.10.24-00.05.49:709][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PreLoad): 1 .ref files found, 1 referenced binaries
+[2026.10.24-00.05.49:709][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.10.24-00.05.49:709][  0]LogAssetRegistry: Display: FindShardedCacheFiles: 1 via .ref, 0 via migration fallback, 1 total
+[2026.10.24-00.05.49:709][  0]LogAssetRegistry: Display: LoadCacheFiles: loading 1 cache files, memory-mapping=enabled
+[2026.10.24-00.05.49:807][  0]LogAssetRegistry: Display: Asset registry cache read as 156.1 MiB from ../../../../TPSGunsDemo/TPSGunsDemo/Intermediate/CachedAssetRegistry/CachedAssetRegistry_0_A282012447A03A5680C55B8428D15793.bin (memory-mapped=yes)
+[2026.10.24-00.05.49:807][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.099s loading caches from ../../../../TPSGunsDemo/TPSGunsDemo/Intermediate/CachedAssetRegistry.
+[2026.10.24-00.05.49:874][  0]LogAbilitySystem: Display: Processing InitializeRuntimeObjectLibrary.
+[2026.10.24-00.05.49:876][  0]LogAbilitySystem: Display: Processing InitializeRuntimeObjectLibrary.
+[2026.10.24-00.05.49:878][  0]LogGameFeatures: Display: Game feature 'TopDownArena' transitioned successfully. Ending state: Registered [Registered, Active]
+[2026.10.24-00.05.49:888][  0]LogAbilitySystem: Display: Processing InitializeRuntimeObjectLibrary.
+[2026.10.24-00.05.49:894][  0]LogGameFeatures: Display: Game feature 'ShooterCore' transitioned successfully. Ending state: Registered [Registered, Active]
+[2026.10.24-00.05.49:897][  0]LogGameFeatures: Display: Game feature 'ShooterExplorer' transitioned successfully. Ending state: Registered [Registered, Active]
+[2026.10.24-00.05.49:901][  0]LogAbilitySystem: Display: Processing InitializeRuntimeObjectLibrary.
+[2026.10.24-00.05.49:904][  0]LogGameFeatures: Display: Game feature 'ShooterMaps' transitioned successfully. Ending state: Registered [Registered, Active]
+[2026.10.24-00.05.49:911][  0]LogGameFeatures: Display: Game feature 'ShooterTests' transitioned successfully. Ending state: Registered [Registered, Active]
+[2026.10.24-00.05.49:911][  0]LogGameFeatures: Display: Total built in plugin load time 0.0471s
+[2026.10.24-00.05.49:912][  0]LogLyra: Display: Startup job "InitializeGameplayCueManager()" starting
+[2026.10.24-00.05.49:912][  0]LogLyra: Display: Startup job "InitializeGameplayCueManager()" took 0.00 seconds to complete
+[2026.10.24-00.05.49:912][  0]LogLyra: Display: Startup job "GetGameData()" starting
+[2026.10.24-00.05.49:912][  0]LogLyra: Display: Startup job "GetGameData()" took 0.00 seconds to complete
+[2026.10.24-00.05.49:912][  0]LogLyra: Display: All startup jobs took 0.00 seconds to complete
+[2026.10.24-00.05.49:924][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.10.24-00.05.49:931][  0]LogModelContextProtocol: Warning: Data transmitted via this plugin to your connected LLM service is Licensed Technology under the UE EULA. You are responsible for ensuring your LLM provider does not use it as training input. See Section 6(e) of the UE EULA for full terms.
+[2026.10.24-00.05.49:971][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.10.24-00.05.50:259][  0]LogCsvProfiler: Display: Metadata set : raytracing="0"
+[2026.10.24-00.05.50:381][  0]LogToolsetRegistry: Display: Registering Toolset AutomationTestToolset.AutomationTestToolset
+[2026.10.24-00.05.50:386][  0]LogToolsetRegistry: Display: Registering Toolset ConfigSettingsToolset.ConfigSettingsToolset
+[2026.10.24-00.05.50:389][  0]LogToolsetRegistry: Display: Registering Toolset DataflowAgent.DataflowAgentToolset
+[2026.10.24-00.05.50:391][  0]LogToolsetRegistry: Display: Registering Toolset DataRegistryToolset.DataRegistryTools
+[2026.10.24-00.05.50:394][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.EditorAppToolset
+[2026.10.24-00.05.50:394][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.LogsToolset
+[2026.10.24-00.05.50:396][  0]LogToolsetRegistry: Display: Registering Toolset GameFeaturesToolset.GameFeaturesToolset
+[2026.10.24-00.05.50:397][  0]LogToolsetRegistry: Display: Registering Toolset GameplayTagsToolset.GameplayTagsToolset
+[2026.10.24-00.05.50:399][  0]LogToolsetRegistry: Display: Registering Toolset GASToolsets.GameplayCueToolset
+[2026.10.24-00.05.50:399][  0]LogToolsetRegistry: Display: Registering Toolset GASToolsets.AttributeSetToolset
+[2026.10.24-00.05.50:400][  0]LogToolsetRegistry: Display: Registering Toolset GASToolsets.AbilitySystemInspectorToolset
+[2026.10.24-00.05.50:405][  0]LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Info
+[2026.10.24-00.05.50:409][  0]LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Component
+[2026.10.24-00.05.50:410][  0]LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Blueprint
+[2026.10.24-00.05.50:423][  0]LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_System
+[2026.10.24-00.05.50:423][  0]LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Assets
+[2026.10.24-00.05.50:428][  0]LogToolsetRegistry: Display: Registering Toolset PhysicsToolsets.PhysicsAssetToolset
+[2026.10.24-00.05.50:432][  0]LogToolsetRegistry: Display: Registering Toolset PCGToolset.PCGToolset
+[2026.10.24-00.05.50:432][  0]LogToolsetRegistry: Display: Registering Toolset PCGToolset.PCGSpatialToolset
+[2026.10.24-00.05.50:435][  0]LogToolsetRegistry: Display: Registering Toolset PluginToolset.PluginToolset
+[2026.10.24-00.05.50:437][  0]LogToolsetRegistry: Display: Registering Toolset SemanticSearchToolset.SemanticSearchToolset
+[2026.10.24-00.05.50:441][  0]LogToolsetRegistry: Display: Registering Toolset SlateInspectorToolset.SlateInspectorToolset
+[2026.10.24-00.05.50:442][  0]LogToolsetRegistry: Display: Registering Toolset WorldConditionsToolset.WorldConditionTools
+[2026.10.24-00.05.50:447][  0]LogToolsetRegistry: Display: Registering Toolset UMGToolSet.UMGToolSet
+[2026.10.24-00.05.50:469][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/StateTreeToolset/Content/Python/init_unreal.py... started...
+[2026.10.24-00.05.50:536][  0]LogToolsetRegistry: Display: Registering Toolset state_tree_toolset.toolsets.state_tree.StateTreeTools
+[2026.10.24-00.05.50:536][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/StateTreeToolset/Content/Python/init_unreal.py... took 67.555 ms
+[2026.10.24-00.05.50:536][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/NiagaraToolsets/Content/Python/init_unreal.py... started...
+[2026.10.24-00.05.50:541][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/NiagaraToolsets/Content/Python/init_unreal.py... took 4.979 ms (total: 72.535 ms)
+[2026.10.24-00.05.50:542][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... started...
+[2026.10.24-00.05.50:584][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.actor.ActorTools
+[2026.10.24-00.05.50:585][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.asset.AssetTools
+[2026.10.24-00.05.50:587][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.blueprint.BlueprintTools
+[2026.10.24-00.05.50:588][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.curve_table.CurveTableTools
+[2026.10.24-00.05.50:588][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_asset.DataAssetTools
+[2026.10.24-00.05.50:588][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_table.DataTableTools
+[2026.10.24-00.05.50:589][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material.MaterialTools
+[2026.10.24-00.05.50:590][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material_instance.MaterialInstanceTools
+[2026.10.24-00.05.50:590][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.object.ObjectTools
+[2026.10.24-00.05.50:591][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.primitive.PrimitiveTools
+[2026.10.24-00.05.50:592][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.scene.SceneTools
+[2026.10.24-00.05.50:593][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.skeletal_mesh.SkeletalMeshTools
+[2026.10.24-00.05.50:593][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.static_mesh.StaticMeshTools
+[2026.10.24-00.05.50:594][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.string_table.StringTableTools
+[2026.10.24-00.05.50:594][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.programmatic.ProgrammaticToolset
+[2026.10.24-00.05.50:594][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.texture.TextureTools
+[2026.10.24-00.05.50:594][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... took 52.596 ms (total: 125.131 ms)
+[2026.10.24-00.05.50:594][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/ConversationToolset/Content/Python/init_unreal.py... started...
+[2026.10.24-00.05.50:598][  0]LogToolsetRegistry: Display: Registering Toolset conversation_toolset.toolsets.conversation.ConversationTools
+[2026.10.24-00.05.50:598][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/ConversationToolset/Content/Python/init_unreal.py... took 3.763 ms (total: 128.895 ms)
+[2026.10.24-00.05.50:598][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/AnimationAssistantToolset/Content/Python/init_unreal.py... started...
+[2026.10.24-00.05.50:621][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.controlrig.ControlRigTools
+[2026.10.24-00.05.50:626][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.sequencer.SequencerTools
+[2026.10.24-00.05.50:627][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.keyframing.SequencerKeyframingTools
+[2026.10.24-00.05.50:630][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.controlrig_sequencer.SequencerControlRigTools
+[2026.10.24-00.05.50:631][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.outliner.SequencerOutlinerTools
+[2026.10.24-00.05.50:631][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.conditions.SequencerConditionTools
+[2026.10.24-00.05.50:632][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.custom_bindings.SequencerCustomBindingTools
+[2026.10.24-00.05.50:632][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.import_export.SequencerImportExportTools
+[2026.10.24-00.05.50:652][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/AnimationAssistantToolset/Content/Python/init_unreal.py... took 54.547 ms (total: 183.442 ms)
+[2026.10.24-00.05.50:652][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/AIModuleToolset/Content/Python/init_unreal.py... started...
+[2026.10.24-00.05.50:656][  0]LogToolsetRegistry: Display: Registering Toolset aimodule_toolset.toolsets.behavior_tree.BehaviorTreeTools
+[2026.10.24-00.05.50:656][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/AIModuleToolset/Content/Python/init_unreal.py... took 3.862 ms (total: 187.305 ms)
+[2026.10.24-00.05.50:656][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/MovieScene/MovieRenderPipeline/Content/Python/init_unreal.py... started...
+[2026.10.24-00.05.50:658][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/MovieScene/MovieRenderPipeline/Content/Python/init_unreal.py... took 1.833 ms (total: 189.138 ms)
+[2026.10.24-00.05.50:658][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... started...
+[2026.10.24-00.05.50:658][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... took 263 us (total: 189.402 ms)
+[2026.10.24-00.05.50:659][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
+[2026.10.24-00.05.50:663][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 3.901 ms (total: 193.303 ms)
+[2026.10.24-00.05.50:663][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.10.24-00.05.50:678][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 14.934 ms (total: 208.238 ms)
+[2026.10.24-00.05.56:168][  0]LogTemp: Display: Siris validation: PASS Shared Lyra pawn has cosmetic assembler and Siris part class loads
+[2026.10.24-00.05.56:186][  0]LogTemp: Display: Siris validation: PASS Spawned visible parts=1
+[2026.10.24-00.05.56:186][  0]LogTemp: Display: Siris validation: PASS Cosmetic application preserves original ABP_Mannequin_Base
+[2026.10.24-00.05.56:186][  0]LogTemp: Display: Siris validation: PASS Spawned cosmetic assembler publishes Siris animation style tag
+[2026.10.24-00.05.56:186][  0]LogTemp: Display: Siris validation: PASS Weapon routing class loads: B_WeaponInstance_ak47
+[2026.10.24-00.05.56:186][  0]LogTemp: Display: Siris validation: PASS B_WeaponInstance_ak47 actual PickBestAnimLayer selects ABP_Siris_Rifle
+[2026.10.24-00.05.56:186][  0]LogTemp: Display: Siris validation: PASS Base AnimBP instantiates linked layer ABP_Siris_Rifle
+[2026.10.24-00.05.56:561][  0]LogTemp: Display: Siris validation: PASS B_Manny has no Siris animation tag
+[2026.10.24-00.05.56:561][  0]LogTemp: Display: Siris validation: PASS B_WeaponInstance_ak47 preserves stock selection for B_Manny equipped
+[2026.10.24-00.05.56:801][  0]LogSkinnedAsset: Display: Waiting for skinned assets to be ready 0/1 (SKM_Quinn) ...
+[2026.10.24-00.05.56:867][  0]LogTemp: Display: Siris validation: PASS B_Quinn has no Siris animation tag
+[2026.10.24-00.05.56:867][  0]LogTemp: Display: Siris validation: PASS B_WeaponInstance_ak47 preserves stock selection for B_Quinn equipped
+[2026.10.24-00.05.56:867][  0]LogTemp: Display: Siris validation: PASS B_WeaponInstance_ak47 actual PickBestAnimLayer selects ABP_Siris_Unarmed
+[2026.10.24-00.05.56:869][  0]LogTemp: Display: Siris validation: PASS Base AnimBP instantiates linked layer ABP_Siris_Unarmed
+[2026.10.24-00.05.56:870][  0]LogTemp: Display: Siris validation: PASS B_Manny has no Siris animation tag
+[2026.10.24-00.05.56:870][  0]LogTemp: Display: Siris validation: PASS B_WeaponInstance_ak47 preserves stock selection for B_Manny unequipped
+[2026.10.24-00.05.56:871][  0]LogTemp: Display: Siris validation: PASS B_Quinn has no Siris animation tag
+[2026.10.24-00.05.56:871][  0]LogTemp: Display: Siris validation: PASS B_WeaponInstance_ak47 preserves stock selection for B_Quinn unequipped
+[2026.10.24-00.05.56:871][  0]LogTemp: Display: Siris validation: PASS Weapon routing class loads: B_WeaponInstance_Rifle
+[2026.10.24-00.05.56:871][  0]LogTemp: Display: Siris validation: PASS B_WeaponInstance_Rifle actual PickBestAnimLayer selects ABP_Siris_Rifle
+[2026.10.24-00.05.56:872][  0]LogTemp: Display: Siris validation: PASS Base AnimBP instantiates linked layer ABP_Siris_Rifle
+[2026.10.24-00.05.56:873][  0]LogTemp: Display: Siris validation: PASS B_Manny has no Siris animation tag
+[2026.10.24-00.05.56:873][  0]LogTemp: Display: Siris validation: PASS B_WeaponInstance_Rifle preserves stock selection for B_Manny equipped
+[2026.10.24-00.05.56:874][  0]LogTemp: Display: Siris validation: PASS B_Quinn has no Siris animation tag
+[2026.10.24-00.05.56:874][  0]LogTemp: Display: Siris validation: PASS B_WeaponInstance_Rifle preserves stock selection for B_Quinn equipped
+[2026.10.24-00.05.56:874][  0]LogTemp: Display: Siris validation: PASS B_WeaponInstance_Rifle actual PickBestAnimLayer selects ABP_Siris_Unarmed
+[2026.10.24-00.05.56:874][  0]LogTemp: Display: Siris validation: PASS Base AnimBP instantiates linked layer ABP_Siris_Unarmed
+[2026.10.24-00.05.56:875][  0]LogTemp: Display: Siris validation: PASS B_Manny has no Siris animation tag
+[2026.10.24-00.05.56:875][  0]LogTemp: Display: Siris validation: PASS B_WeaponInstance_Rifle preserves stock selection for B_Manny unequipped
+[2026.10.24-00.05.56:875][  0]LogTemp: Display: Siris validation: PASS B_Quinn has no Siris animation tag
+[2026.10.24-00.05.56:875][  0]LogTemp: Display: Siris validation: PASS B_WeaponInstance_Rifle preserves stock selection for B_Quinn unequipped
+[2026.10.24-00.05.56:875][  0]LogTemp: Display: Siris validation: PASS Invisible driver refreshes bone transforms
+[2026.10.24-00.05.56:875][  0]LogTemp: Display: Siris validation: PASS Visible component retains Siris mesh after cosmetics broadcast
+[2026.10.24-00.05.56:877][  0]LogTemp: Display: Siris validation: PASS Siris animation instance initializes
+[2026.10.24-00.05.56:877][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire
+[2026.10.24-00.05.56:877][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire
+[2026.10.24-00.05.56:895][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire
+[2026.10.24-00.05.56:898][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_Hipfire vertices=49525 size=X=66.143 Y=81.838 Z=163.787
+[2026.10.24-00.05.56:898][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS
+[2026.10.24-00.05.56:898][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS
+[2026.10.24-00.05.56:915][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS
+[2026.10.24-00.05.56:918][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Idle_ADS vertices=49525 size=X=63.784 Y=87.734 Z=150.163
+[2026.10.24-00.05.56:918][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready
+[2026.10.24-00.05.56:918][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready
+[2026.10.24-00.05.56:936][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready
+[2026.10.24-00.05.56:938][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Idle_Ready vertices=49525 size=X=71.873 Y=58.481 Z=159.781
+[2026.10.24-00.05.56:938][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget
+[2026.10.24-00.05.56:938][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget
+[2026.10.24-00.05.56:956][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget
+[2026.10.24-00.05.56:959][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_IdleBreak_Fidget vertices=49525 size=X=70.073 Y=81.561 Z=159.619
+[2026.10.24-00.05.56:959][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget
+[2026.10.24-00.05.56:959][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget
+[2026.10.24-00.05.56:977][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget
+[2026.10.24-00.05.56:979][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_IdleBreak_Fidget vertices=49525 size=X=67.781 Y=55.761 Z=180.034
+[2026.10.24-00.05.56:979][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop
+[2026.10.24-00.05.56:979][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop
+[2026.10.24-00.05.56:997][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop
+[2026.10.24-00.05.57:000][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Start_Loop vertices=49525 size=X=75.510 Y=77.268 Z=162.982
+[2026.10.24-00.05.57:000][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop
+[2026.10.24-00.05.57:000][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop
+[2026.10.24-00.05.57:018][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop
+[2026.10.24-00.05.57:021][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jump_Fall_Loop vertices=49525 size=X=84.907 Y=85.086 Z=158.668
+[2026.10.24-00.05.57:021][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop
+[2026.10.24-00.05.57:021][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop
+[2026.10.24-00.05.57:037][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop
+[2026.10.24-00.05.57:040][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Start_Loop vertices=49525 size=X=71.446 Y=67.359 Z=166.074
+[2026.10.24-00.05.57:040][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop
+[2026.10.24-00.05.57:040][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop
+[2026.10.24-00.05.57:056][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop
+[2026.10.24-00.05.57:059][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jump_Fall_Loop vertices=49525 size=X=87.691 Y=66.195 Z=163.378
+[2026.10.24-00.05.57:059][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd
+[2026.10.24-00.05.57:059][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd
+[2026.10.24-00.05.57:076][  0]LogTemp: Display: Siris validation: PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd
+[2026.10.24-00.05.57:078][  0]LogTemp: Display: Siris validation: PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd
+[2026.10.24-00.05.57:078][  0]LogTemp: Display: Siris validation: PASS Root-motion attributes match source track including loop seam (max error=0.000015 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd
+[2026.10.24-00.05.57:078][  0]LogTemp: Display: Siris validation: PASS Root-motion attribute exceeds default stride threshold (min=400.847 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd
+[2026.10.24-00.05.57:078][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd
+[2026.10.24-00.05.57:081][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Fwd vertices=49525 size=X=99.055 Y=74.901 Z=158.911
+[2026.10.24-00.05.57:081][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd
+[2026.10.24-00.05.57:081][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd
+[2026.10.24-00.05.57:098][  0]LogTemp: Display: Siris validation: PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd
+[2026.10.24-00.05.57:100][  0]LogTemp: Display: Siris validation: PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd
+[2026.10.24-00.05.57:100][  0]LogTemp: Display: Siris validation: PASS Root-motion attributes match source track including loop seam (max error=0.000015 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd
+[2026.10.24-00.05.57:100][  0]LogTemp: Display: Siris validation: PASS Root-motion attribute exceeds default stride threshold (min=350.571 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd
+[2026.10.24-00.05.57:100][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd
+[2026.10.24-00.05.57:103][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Bwd vertices=49525 size=X=80.989 Y=67.552 Z=160.704
+[2026.10.24-00.05.57:103][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left
+[2026.10.24-00.05.57:103][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left
+[2026.10.24-00.05.57:120][  0]LogTemp: Display: Siris validation: PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left
+[2026.10.24-00.05.57:122][  0]LogTemp: Display: Siris validation: PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left
+[2026.10.24-00.05.57:122][  0]LogTemp: Display: Siris validation: PASS Root-motion attributes match source track including loop seam (max error=0.000015 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left
+[2026.10.24-00.05.57:122][  0]LogTemp: Display: Siris validation: PASS Root-motion attribute exceeds default stride threshold (min=356.231 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left
+[2026.10.24-00.05.57:122][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left
+[2026.10.24-00.05.57:125][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Left vertices=49525 size=X=77.343 Y=74.731 Z=160.013
+[2026.10.24-00.05.57:125][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right
+[2026.10.24-00.05.57:125][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right
+[2026.10.24-00.05.57:142][  0]LogTemp: Display: Siris validation: PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right
+[2026.10.24-00.05.57:144][  0]LogTemp: Display: Siris validation: PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right
+[2026.10.24-00.05.57:144][  0]LogTemp: Display: Siris validation: PASS Root-motion attributes match source track including loop seam (max error=0.000031 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right
+[2026.10.24-00.05.57:144][  0]LogTemp: Display: Siris validation: PASS Root-motion attribute exceeds default stride threshold (min=427.243 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right
+[2026.10.24-00.05.57:144][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right
+[2026.10.24-00.05.57:147][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Rifle_Jog_Right vertices=49525 size=X=71.619 Y=84.956 Z=158.042
+[2026.10.24-00.05.57:147][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd
+[2026.10.24-00.05.57:147][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd
+[2026.10.24-00.05.57:163][  0]LogTemp: Display: Siris validation: PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd
+[2026.10.24-00.05.57:165][  0]LogTemp: Display: Siris validation: PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd
+[2026.10.24-00.05.57:165][  0]LogTemp: Display: Siris validation: PASS Root-motion attributes match source track including loop seam (max error=0.000031 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd
+[2026.10.24-00.05.57:165][  0]LogTemp: Display: Siris validation: PASS Root-motion attribute exceeds default stride threshold (min=424.299 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd
+[2026.10.24-00.05.57:165][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd
+[2026.10.24-00.05.57:168][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Fwd vertices=49525 size=X=100.406 Y=56.382 Z=161.542
+[2026.10.24-00.05.57:168][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd
+[2026.10.24-00.05.57:168][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd
+[2026.10.24-00.05.57:185][  0]LogTemp: Display: Siris validation: PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd
+[2026.10.24-00.05.57:187][  0]LogTemp: Display: Siris validation: PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd
+[2026.10.24-00.05.57:187][  0]LogTemp: Display: Siris validation: PASS Root-motion attributes match source track including loop seam (max error=0.000015 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd
+[2026.10.24-00.05.57:187][  0]LogTemp: Display: Siris validation: PASS Root-motion attribute exceeds default stride threshold (min=350.571 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd
+[2026.10.24-00.05.57:187][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd
+[2026.10.24-00.05.57:190][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Bwd vertices=49525 size=X=78.454 Y=47.058 Z=163.125
+[2026.10.24-00.05.57:190][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left
+[2026.10.24-00.05.57:190][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left
+[2026.10.24-00.05.57:206][  0]LogTemp: Display: Siris validation: PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left
+[2026.10.24-00.05.57:208][  0]LogTemp: Display: Siris validation: PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left
+[2026.10.24-00.05.57:208][  0]LogTemp: Display: Siris validation: PASS Root-motion attributes match source track including loop seam (max error=0.000015 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left
+[2026.10.24-00.05.57:208][  0]LogTemp: Display: Siris validation: PASS Root-motion attribute exceeds default stride threshold (min=356.231 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left
+[2026.10.24-00.05.57:208][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left
+[2026.10.24-00.05.57:211][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Left vertices=49525 size=X=81.209 Y=67.424 Z=158.177
+[2026.10.24-00.05.57:211][  0]LogTemp: Display: Siris validation: PASS Source animation /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right
+[2026.10.24-00.05.57:211][  0]LogTemp: Display: Siris validation: PASS Animation matches Manny driver skeleton: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right
+[2026.10.24-00.05.57:227][  0]LogTemp: Display: Siris validation: PASS Animation-warping root-motion provider available: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right
+[2026.10.24-00.05.57:230][  0]LogTemp: Display: Siris validation: PASS MontagesOnly sequence output root stays locked: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right
+[2026.10.24-00.05.57:230][  0]LogTemp: Display: Siris validation: PASS Root-motion attributes match source track including loop seam (max error=0.000031 cm): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right
+[2026.10.24-00.05.57:230][  0]LogTemp: Display: Siris validation: PASS Root-motion attribute exceeds default stride threshold (min=427.243 cm/s): /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right
+[2026.10.24-00.05.57:230][  0]LogTemp: Display: Siris validation: PASS Finite, noncollapsed target bones: /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right
+[2026.10.24-00.05.57:233][  0]LogTemp: Display: Siris validation: PASS Skinned mesh /Game/Characters/Siris_Youyou/Animations/SnowbreakManny/SF_Unarmed_Jog_Right vertices=49525 size=X=72.030 Y=84.702 Z=156.819
+[2026.10.24-00.05.57:233][  0]LogTemp: Display: Siris validation: PASS Retarget node resolves source across cosmetic child actor attachment
+[2026.10.24-00.05.57:233][  0]LogTemp: Display: Siris validation: PASS Runtime IK retarget processor initialized
+[2026.10.24-00.05.57:233][  0]LogTemp: Display: Siris validation: PASS Exactly one runtime retarget node
+[2026.10.24-00.05.57:234][  0]LogTemp: Display: Siris validation: PASS Original NPC mesh B_Manny
+[2026.10.24-00.05.57:236][  0]LogTemp: Display: Siris validation: PASS Original NPC mesh B_Quinn
+[2026.10.24-00.05.57:236][  0]LogInit: Display: 
+[2026.10.24-00.05.57:236][  0]LogInit: Display: Warning/Error Summary (Unique only)
+[2026.10.24-00.05.57:236][  0]LogInit: Display: -----------------------------------
+[2026.10.24-00.05.57:236][  0]LogInit: Display: LogModelContextProtocol: Warning: Data transmitted via this plugin to your connected LLM service is Licensed Technology under the UE EULA. You are responsible for ensuring your LLM provider does not use it as training input. See Section 6(e) of the UE EULA for full terms.
+[2026.10.24-00.05.57:236][  0]LogInit: Display: 
+[2026.10.24-00.05.57:237][  0]LogInit: Display: Success - 0 error(s), 1 warning(s)
+[2026.10.24-00.05.57:237][  0]LogInit: Display: 
+
+Execution of commandlet took:  6.77 seconds, PeakPhysMemoryMB=3130 MB, PeakVirtMemoryMB=3071 MB
+[2026.10.24-00.05.59:109][  0]LogToolsetRegistry: Display: Unregistering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.10.24-00.05.59:109][  0]LogToolsetRegistry: Display: Unregistering Toolset AIAssistant.AIAssistantToolset
+[2026.10.24-00.05.59:109][  0]LogToolsetRegistry: Display: Unregistering Toolset AutomationTestToolset.AutomationTestToolset
+[2026.10.24-00.05.59:109][  0]LogToolsetRegistry: Display: Unregistering Toolset SlateInspectorToolset.SlateInspectorToolset
+[2026.10.24-00.05.59:309][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/add_controls_for_selected_PY.add_controls_for_selected' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:309][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/add_null_above_selected_PY.add_null_above_selected' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:309][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_translation_rotation' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:309][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_translation_all' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:309][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_translation_x' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:309][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_translation_y' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:309][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_translation_z' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:309][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_rotation' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:309][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_scale' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:309][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/rename_items_PY.search_replace_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:310][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/rename_items_PY.add_prefix_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:310][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/rename_items_PY.add_suffix_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:310][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/rename_items_PY.do_rename_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:310][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/set_bone_reference_pose_PY.set_bone_reference_pose' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:310][  0]LogPython: Display: Object '/EditorToolset/Python/editor_toolset/toolsets/blueprint_PY.ContainerType' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:310][  0]LogPython: Display: Object '/EditorToolset/Python/editor_toolset/toolsets/material_instance_PY.MaterialParameterType' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:310][  0]LogPython: Display: Object '/AnimationAssistantToolset/Python/animation_toolset/toolsets/controlrig_PY.EventType' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:310][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/add_controls_for_selected_PY.ControlOutputFormat' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.10.24-00.05.59:314][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+[2026.10.24-00.05.59:314][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.10.24-00.05.59:632][  0]LogShaderCompilers: Display: Exiting ShaderCompilingThread

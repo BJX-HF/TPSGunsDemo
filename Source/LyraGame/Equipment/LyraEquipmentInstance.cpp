@@ -3,6 +3,7 @@
 #include "LyraEquipmentInstance.h"
 
 #include "Components/SkeletalMeshComponent.h"
+#include "Cosmetics/LyraCosmeticWeaponAttachment.h"
 #include "GameFramework/Character.h"
 #include "LyraEquipmentDefinition.h"
 #include "Net/UnrealNetwork.h"
@@ -74,6 +75,10 @@ void ULyraEquipmentInstance::SpawnEquipmentActors(const TArray<FLyraEquipmentAct
 		if (ACharacter* Char = Cast<ACharacter>(OwningPawn))
 		{
 			AttachTarget = Char->GetMesh();
+			if (USkeletalMeshComponent* CosmeticDriver = LyraCosmeticWeaponAttachment::FindDriver(Char))
+			{
+				AttachTarget = CosmeticDriver;
+			}
 		}
 
 		for (const FLyraEquipmentActorToSpawn& SpawnInfo : ActorsToSpawn)

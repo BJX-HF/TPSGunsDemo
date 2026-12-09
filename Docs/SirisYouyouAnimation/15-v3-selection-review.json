@@ -1,0 +1,1451 @@
+{
+  "analysis_completed": true,
+  "visual_inspection_performed": false,
+  "assets_modified": false,
+  "input_sha256": {
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-candidate-v2.json": "d183e8d5ca6e86012e258e12c6720527bb3134c90ff09f8a77536b085885a46f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-v3.json": "29f6a80febf2e42f2e5066af69029d3849f3bcc5d465bdce749088f611e91ac2",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-comparison-v3.json": "260ffb3c3f3ad0cfbe742791f809e18c2f38cebe1b075849450356f30140ffa3",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-comparison-v1-v3.json": "200968aa648afc6999d4f23b4e62615d1eaace7249c5088622de6e464b6341db",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\candidate-verification-v3.json": "24a9be5c487058e2b1694502f0645491bc629bee76b4e52c648b1ea91875438b",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\quality-candidate-preparation-v3.json": "e8a3ffd773e9bae8b4bef2117271d32538cca169a6fc5c6755819428452e52a2",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\support-final-version-comparison.json": "4a8347e887d7acb0b454c8c4bb3f5069de2916882bdb503f21ff070d7c0387ec",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\quality-deployment.json": "41c267434401a04bac1a119dfbd2e74dec501eac7189e176a52f8272a18097db",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\quality-deployment-verification.json": "d3b4aae472a484acc07002416717023211f135c8f564e7861aa127823de1b50e",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\deployed-trace-equivalence.json": "ff3c25238e146e0461fb340916025a73d380265a757790dd66e0200c2514a545",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\apply-v3-process.json": "d6a2555ec9fedbbb281769d621b0d0132ec0aaf02a19006f5088cd11f4e779d0",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\deployment-verify-v3-process.json": "f9e8abbd14b6857c15e5c5dc3c368c8e8c98b217116a36f2211875d2052ef4f5",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\deployed-extended-v3-process.json": "7ffb195e034f4a56822de23e48237c88f1fad27283a9eaa14c58d558c6d13ce6",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\runtime-v3-process.json": "e3845bf33aa41b235032e64e5f934db5931cbae140e6003ef6fd917bc84faaca",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\deployed-runtime-validation.txt": "5e99a4315cd384d625e9dc99f4ac1748ff35f86cb6984471daa4bf1d35e671c7",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\build-runtime-scope.stdout.txt": "7a9e5fceb873c3639ec50b1180492e32a081875a742625bfec170b16f58181d4"
+  },
+  "verification": {
+    "success": true,
+    "check_count": 656,
+    "errors": []
+  },
+  "styles": {
+    "Rifle": {
+      "frame_count": 2409,
+      "same_normalized_state_and_curves": true,
+      "longest_stable_cycle_seconds": {
+        "forward": 1.1333333924412727,
+        "left": 3.0000001564621925,
+        "backward": 3.0000001564621925,
+        "right": 3.0000001564621925,
+        "diagonal": 2.616666803136468
+      },
+      "extended_checks": {
+        "countdown_injections": 2,
+        "idle_break_seen_in_long_idle": true,
+        "idle_break_active_before_movement": true,
+        "idle_break_interrupted_by_movement": true,
+        "ads_matches_requested_each_tick": true,
+        "ads_observed_on": true,
+        "ads_observed_off_after_on": true
+      },
+      "max_position_delta_by_domain_bone": {
+        "source_bones": {
+          "pelvis": 0.0013393547898787278,
+          "spine_03": 0.0013393547898787278,
+          "hand_l": 0.0013393547898787278,
+          "hand_r": 0.0013393547898787278,
+          "foot_l": 0.010752244138029684,
+          "foot_r": 5.4467012580048815,
+          "ik_foot_l": 0.010752244138017097,
+          "ik_foot_r": 5.4467012580048815
+        },
+        "target_bones": {
+          "腰": 0.001337104435760814,
+          "上半身2": 0.001337104435760814,
+          "手首_L": 0.0010991755790502116,
+          "手首_R": 0.020215966663016765,
+          "足首D_L": 0.010752243705795996,
+          "足首D_R": 5.382042754813627
+        }
+      }
+    },
+    "Unarmed": {
+      "frame_count": 2409,
+      "same_normalized_state_and_curves": true,
+      "longest_stable_cycle_seconds": {
+        "forward": 2.0166667718440294,
+        "left": 3.0000001564621925,
+        "backward": 3.0000001564621925,
+        "right": 3.0000001564621925,
+        "diagonal": 2.616666803136468
+      },
+      "extended_checks": {
+        "countdown_injections": 2,
+        "idle_break_seen_in_long_idle": true,
+        "idle_break_active_before_movement": true,
+        "idle_break_interrupted_by_movement": true,
+        "ads_matches_requested_each_tick": true,
+        "ads_observed_on": true,
+        "ads_observed_off_after_on": true
+      },
+      "max_position_delta_by_domain_bone": {
+        "source_bones": {
+          "pelvis": 0.0,
+          "spine_03": 0.0,
+          "hand_l": 0.0,
+          "hand_r": 0.0,
+          "foot_l": 0.0,
+          "foot_r": 0.0,
+          "ik_foot_l": 0.0,
+          "ik_foot_r": 0.0
+        },
+        "target_bones": {
+          "腰": 0.0,
+          "上半身2": 0.0,
+          "手首_L": 0.0,
+          "手首_R": 0.0,
+          "足首D_L": 0.0,
+          "足首D_R": 0.0
+        }
+      }
+    }
+  },
+  "support": [
+    {
+      "style": "Rifle",
+      "stimulus": "backward",
+      "side": "L",
+      "v2": {
+        "count": 23,
+        "min": 1.1067344617963844,
+        "median": 28.208251477626384,
+        "p95": 52.112064787451175,
+        "p99": 53.67706790408106,
+        "max": 53.98923689067196,
+        "mean": 24.59817071637484
+      },
+      "v3": {
+        "count": 23,
+        "min": 1.1067344617964932,
+        "median": 28.211036832144877,
+        "p95": 52.112245534614466,
+        "p99": 53.67450544092514,
+        "max": 53.985951681497696,
+        "mean": 24.5989446502207
+      },
+      "stock": {
+        "count": 15,
+        "min": 8.753319472437354,
+        "median": 16.875794693691777,
+        "p95": 26.152608237009304,
+        "p99": 26.20837630075621,
+        "max": 26.222318316692935,
+        "mean": 17.315305489893955
+      },
+      "v1": {
+        "count": 23,
+        "min": 11.688973797742683,
+        "median": 64.07315199173232,
+        "p95": 100.74040157518846,
+        "p99": 103.84000228297909,
+        "max": 104.09993941964967,
+        "mean": 57.430672204789005
+      }
+    },
+    {
+      "style": "Rifle",
+      "stimulus": "backward",
+      "side": "R",
+      "v2": {
+        "count": 38,
+        "min": 29.249960724950608,
+        "median": 30.120338885627042,
+        "p95": 313.99506639700974,
+        "p99": 334.2358003830496,
+        "max": 341.39721281456167,
+        "mean": 90.91167570991614
+      },
+      "v3": {
+        "count": 39,
+        "min": 38.08117892963413,
+        "median": 69.20051196135013,
+        "p95": 231.1673601141583,
+        "p99": 268.63883725396624,
+        "max": 288.4989291525683,
+        "mean": 94.3480506266359
+      },
+      "stock": {
+        "count": 21,
+        "min": 6.157984725715156,
+        "median": 19.008107189106354,
+        "p95": 421.2865117787046,
+        "p99": 539.3351024170083,
+        "max": 568.8472500765841,
+        "mean": 72.73210887486869
+      },
+      "v1": {
+        "count": 40,
+        "min": 30.52526371447599,
+        "median": 107.75719040607062,
+        "p95": 180.1231394797728,
+        "p99": 225.68882789998145,
+        "max": 248.00194419203874,
+        "mean": 109.03822987511644
+      }
+    },
+    {
+      "style": "Rifle",
+      "stimulus": "left",
+      "side": "L",
+      "v2": {
+        "count": 24,
+        "min": 1.3814993389422778,
+        "median": 22.51186080663625,
+        "p95": 107.58147243848632,
+        "p99": 112.77370869553567,
+        "max": 114.21939523961886,
+        "mean": 33.96193142013315
+      },
+      "v3": {
+        "count": 24,
+        "min": 1.3840269105062297,
+        "median": 22.511608007248363,
+        "p95": 107.58147243848632,
+        "p99": 112.77370869553567,
+        "max": 114.21939523961886,
+        "mean": 33.96231634037252
+      },
+      "stock": {
+        "count": 34,
+        "min": 4.809007683884243,
+        "median": 16.143274361465256,
+        "p95": 406.55829530287787,
+        "p99": 476.0972278108451,
+        "max": 487.4501702600082,
+        "mean": 70.02835894687894
+      },
+      "v1": {
+        "count": 24,
+        "min": 6.292857128972322,
+        "median": 71.05558379442675,
+        "p95": 107.58147243848632,
+        "p99": 112.77370869553567,
+        "max": 114.21939523961886,
+        "mean": 63.07763675797961
+      }
+    },
+    {
+      "style": "Rifle",
+      "stimulus": "left",
+      "side": "R",
+      "v2": {
+        "count": 28,
+        "min": 22.4752245212348,
+        "median": 22.537894386324652,
+        "p95": 139.14639631922722,
+        "p99": 153.6025635500862,
+        "max": 153.60424817901634,
+        "mean": 42.48977743656145
+      },
+      "v3": {
+        "count": 31,
+        "min": 49.01667006286968,
+        "median": 73.04079811961581,
+        "p95": 120.11206692145356,
+        "p99": 133.61429603235075,
+        "max": 133.6185446781274,
+        "mean": 76.67132855801765
+      },
+      "stock": {
+        "count": 31,
+        "min": 4.2271198812087745,
+        "median": 13.993165374301423,
+        "p95": 53.084423640983715,
+        "p99": 87.40479960587535,
+        "max": 96.9885107801221,
+        "mean": 20.6523191364208
+      },
+      "v1": {
+        "count": 32,
+        "min": 37.58810990572167,
+        "median": 121.55345295892582,
+        "p95": 152.97861570887568,
+        "p99": 157.9578984956145,
+        "max": 159.4597748763205,
+        "mean": 108.05623165986559
+      }
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "backward",
+      "side": "L",
+      "v2": {
+        "count": 24,
+        "min": 1.4928598128457475,
+        "median": 29.270868741101776,
+        "p95": 57.637093223259136,
+        "p99": 60.2718698967135,
+        "max": 60.36635626838333,
+        "mean": 26.354280063660408
+      },
+      "v3": {
+        "count": 24,
+        "min": 1.4928598128457475,
+        "median": 29.270868741101776,
+        "p95": 57.637093223259136,
+        "p99": 60.2718698967135,
+        "max": 60.36635626838333,
+        "mean": 26.354280063660408
+      },
+      "stock": {
+        "count": 19,
+        "min": 0.4744476624568769,
+        "median": 6.100422779686304,
+        "p95": 91.85092905837148,
+        "p99": 127.01709190420499,
+        "max": 135.80863261566333,
+        "mean": 18.5656616570791
+      },
+      "v1": {
+        "count": 24,
+        "min": 11.8075183722379,
+        "median": 56.6552327364989,
+        "p95": 80.12388073115409,
+        "p99": 80.4323355791298,
+        "max": 80.52302425474996,
+        "mean": 52.70372276113462
+      }
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "backward",
+      "side": "R",
+      "v2": {
+        "count": 32,
+        "min": 17.85340047257685,
+        "median": 29.31314924757519,
+        "p95": 315.66231607915813,
+        "p99": 337.9969093401241,
+        "max": 344.27558582456294,
+        "mean": 82.31937199129939
+      },
+      "v3": {
+        "count": 32,
+        "min": 17.85340047257685,
+        "median": 29.31314924757519,
+        "p95": 315.66231607915813,
+        "p99": 337.9969093401241,
+        "max": 344.27558582456294,
+        "mean": 82.31937199129939
+      },
+      "stock": {
+        "count": 26,
+        "min": 0.8122492264330433,
+        "median": 12.055431188273865,
+        "p95": 28.673736389465684,
+        "p99": 32.56434988413406,
+        "max": 33.45183091751482,
+        "mean": 13.501199174208235
+      },
+      "v1": {
+        "count": 35,
+        "min": 28.985655352072055,
+        "median": 107.43746950122357,
+        "p95": 350.1044753433061,
+        "p99": 374.1244805827686,
+        "max": 377.7530320566446,
+        "mean": 131.7732348231093
+      }
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "left",
+      "side": "L",
+      "v2": {
+        "count": 22,
+        "min": 2.0790765248445826,
+        "median": 22.495184668330147,
+        "p95": 201.55510056367743,
+        "p99": 212.41190313182148,
+        "max": 213.06971735397678,
+        "mean": 37.36709213217876
+      },
+      "v3": {
+        "count": 22,
+        "min": 2.0790765248445826,
+        "median": 22.495184668330147,
+        "p95": 201.55510056367743,
+        "p99": 212.41190313182148,
+        "max": 213.06971735397678,
+        "mean": 37.36709213217876
+      },
+      "stock": {
+        "count": 21,
+        "min": 5.98702535402025,
+        "median": 13.334657407036406,
+        "p95": 24.531766670932324,
+        "p99": 36.80174869615697,
+        "max": 39.86924420246312,
+        "mean": 14.653782599207112
+      },
+      "v1": {
+        "count": 22,
+        "min": 6.258716499806411,
+        "median": 68.94186777444324,
+        "p95": 212.76863817414403,
+        "p99": 222.1532145902646,
+        "max": 222.92978008930638,
+        "mean": 70.01963102384347
+      }
+    },
+    {
+      "style": "Unarmed",
+      "stimulus": "left",
+      "side": "R",
+      "v2": {
+        "count": 26,
+        "min": 22.456251464376567,
+        "median": 22.535341503541332,
+        "p95": 71.46825412276644,
+        "p99": 104.74161276783413,
+        "max": 115.77751459139844,
+        "mean": 32.51277204901996
+      },
+      "v3": {
+        "count": 26,
+        "min": 22.456251464376567,
+        "median": 22.535341503541332,
+        "p95": 71.46825412276644,
+        "p99": 104.74161276783413,
+        "max": 115.77751459139844,
+        "mean": 32.51277204901996
+      },
+      "stock": {
+        "count": 22,
+        "min": 2.9188779990758817,
+        "median": 11.461103565878851,
+        "p95": 72.73446894578403,
+        "p99": 74.89990304060979,
+        "max": 75.27093358611647,
+        "mean": 19.040755925588595
+      },
+      "v1": {
+        "count": 31,
+        "min": 36.21993110822938,
+        "median": 122.0053865904918,
+        "p95": 151.10891275504179,
+        "p99": 156.46208506261223,
+        "max": 158.75415503728973,
+        "mean": 111.02287695564304
+      }
+    }
+  ],
+  "fixed_three_version_common_frame_support": {
+    "scope": "Common identical frame indices and common low-ankle gates across all three versions.",
+    "input_sha256": {
+      "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-comparison-v2.json": "355201e3c832679f85608617c18694c740fa35ee7097d4564cd4a1690356b74f",
+      "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-comparison-v3.json": "260ffb3c3f3ad0cfbe742791f809e18c2f38cebe1b075849450356f30140ffa3",
+      "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-v3.json": "29f6a80febf2e42f2e5066af69029d3849f3bcc5d465bdce749088f611e91ac2"
+    },
+    "rows": [
+      {
+        "style": "Rifle",
+        "direction": "backward",
+        "bone": "足首D_L",
+        "groups": {
+          "settled_velocity": {
+            "frames": [
+              509,
+              510,
+              511,
+              512,
+              513,
+              543,
+              544,
+              545,
+              546,
+              576,
+              577,
+              578,
+              579,
+              580,
+              609,
+              610,
+              611,
+              612,
+              613,
+              643,
+              644,
+              645,
+              646
+            ],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 23,
+                  "min": 11.688973797742683,
+                  "median": 64.07315199173232,
+                  "p95": 100.74040157518846,
+                  "p99": 103.84000228297909,
+                  "max": 104.09993941964967,
+                  "mean": 57.430672204789005
+                },
+                "sampled_travel_proxy_cm": 22.014965552838134
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 23,
+                  "min": 1.1067344617963844,
+                  "median": 28.208251477626384,
+                  "p95": 52.112064787451175,
+                  "p99": 53.67706790408106,
+                  "max": 53.98923689067196,
+                  "mean": 24.59817071637484
+                },
+                "sampled_travel_proxy_cm": 9.429246080134876
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 23,
+                  "min": 1.1067344617964932,
+                  "median": 28.211036832144877,
+                  "p95": 52.112245534614466,
+                  "p99": 53.67450544092514,
+                  "max": 53.985951681497696,
+                  "mean": 24.5989446502207
+                },
+                "sampled_travel_proxy_cm": 9.429542750378873
+              }
+            }
+          },
+          "changing_velocity": {
+            "frames": [],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "p99": null,
+                  "max": null,
+                  "mean": null
+                },
+                "sampled_travel_proxy_cm": 0
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "p99": null,
+                  "max": null,
+                  "mean": null
+                },
+                "sampled_travel_proxy_cm": 0
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "p99": null,
+                  "max": null,
+                  "mean": null
+                },
+                "sampled_travel_proxy_cm": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "style": "Rifle",
+        "direction": "backward",
+        "bone": "足首D_R",
+        "groups": {
+          "settled_velocity": {
+            "frames": [
+              525,
+              526,
+              527,
+              528,
+              529,
+              530,
+              559,
+              560,
+              561,
+              562,
+              563,
+              592,
+              593,
+              594,
+              595,
+              596,
+              597,
+              625,
+              626,
+              627,
+              628,
+              629,
+              630,
+              659,
+              660,
+              661,
+              662,
+              663
+            ],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 28,
+                  "min": 30.52526371447599,
+                  "median": 104.83689804135054,
+                  "p95": 119.54835841022263,
+                  "p99": 121.98268190494113,
+                  "max": 121.98846650378428,
+                  "mean": 89.73086439237979
+                },
+                "sampled_travel_proxy_cm": 41.87454999811134
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 28,
+                  "min": 29.249960724950608,
+                  "median": 29.314732173471967,
+                  "p95": 81.65465311223339,
+                  "p99": 107.71317343258765,
+                  "max": 117.35014091962462,
+                  "mean": 39.411315847908625
+                },
+                "sampled_travel_proxy_cm": 18.3919806370477
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 28,
+                  "min": 44.42065039187431,
+                  "median": 67.40156441910754,
+                  "p95": 81.27813648153956,
+                  "p99": 81.4350039155893,
+                  "max": 81.49061451953465,
+                  "mean": 64.40927984524767
+                },
+                "sampled_travel_proxy_cm": 30.057750806233457
+              }
+            }
+          },
+          "changing_velocity": {
+            "frames": [
+              489,
+              490,
+              491,
+              492,
+              493,
+              494,
+              495,
+              496,
+              497
+            ],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 9,
+                  "min": 93.16995693296222,
+                  "median": 168.59037436345352,
+                  "p95": 225.11669671300564,
+                  "p99": 243.42489469623212,
+                  "max": 248.00194419203874,
+                  "mean": 160.7075163211953
+                },
+                "sampled_travel_proxy_cm": 24.10603988469943
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 9,
+                  "min": 33.27661757419119,
+                  "median": 244.712784135512,
+                  "p95": 333.6551453210351,
+                  "p99": 339.8487993158563,
+                  "max": 341.39721281456167,
+                  "mean": 226.50575796930303
+                },
+                "sampled_travel_proxy_cm": 33.97580540353424
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 9,
+                  "min": 38.08117892963413,
+                  "median": 197.6562146821062,
+                  "p95": 267.59356925930314,
+                  "p99": 284.3178571739153,
+                  "max": 288.4989291525683,
+                  "mean": 185.81706449392902
+                },
+                "sampled_travel_proxy_cm": 27.87248704970803
+              }
+            }
+          }
+        }
+      },
+      {
+        "style": "Rifle",
+        "direction": "left",
+        "bone": "足首D_L",
+        "groups": {
+          "settled_velocity": {
+            "frames": [
+              341,
+              342,
+              343,
+              344,
+              375,
+              376,
+              377,
+              378,
+              408,
+              409,
+              410,
+              411,
+              441,
+              442,
+              443,
+              444,
+              475,
+              476,
+              477,
+              478
+            ],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 20,
+                  "min": 6.292857128972322,
+                  "median": 61.55102708951944,
+                  "p95": 89.62736850763937,
+                  "p99": 89.627792451358,
+                  "max": 89.62789843728767,
+                  "mean": 54.755426265000025
+                },
+                "sampled_travel_proxy_cm": 18.251824885092635
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 20,
+                  "min": 1.3814993389422778,
+                  "median": 22.46977729816372,
+                  "p95": 39.24537988123516,
+                  "p99": 39.24643267745252,
+                  "max": 39.246695876506855,
+                  "mean": 19.816579859584262
+                },
+                "sampled_travel_proxy_cm": 6.605539234584587
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 20,
+                  "min": 1.3840269105062297,
+                  "median": 22.47229531828884,
+                  "p95": 39.24676436728717,
+                  "p99": 39.248644104467395,
+                  "max": 39.24911403876245,
+                  "mean": 19.817041763871508
+                },
+                "sampled_travel_proxy_cm": 6.605693199139269
+              }
+            }
+          },
+          "changing_velocity": {
+            "frames": [
+              307,
+              308,
+              309,
+              310
+            ],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 4,
+                  "min": 91.01661938721173,
+                  "median": 106.75937113233982,
+                  "p95": 113.27655618912982,
+                  "p99": 114.03082742952105,
+                  "max": 114.21939523961886,
+                  "mean": 104.68868922287757
+                },
+                "sampled_travel_proxy_cm": 6.979234320303451
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 4,
+                  "min": 91.01661938721173,
+                  "median": 106.75937113233982,
+                  "p95": 113.27655618912982,
+                  "p99": 114.03082742952105,
+                  "max": 114.21939523961886,
+                  "mean": 104.68868922287757
+                },
+                "sampled_travel_proxy_cm": 6.979234320303451
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 4,
+                  "min": 91.01661938721173,
+                  "median": 106.75937113233982,
+                  "p95": 113.27655618912982,
+                  "p99": 114.03082742952105,
+                  "max": 114.21939523961886,
+                  "mean": 104.68868922287757
+                },
+                "sampled_travel_proxy_cm": 6.979234320303451
+              }
+            }
+          }
+        }
+      },
+      {
+        "style": "Rifle",
+        "direction": "left",
+        "bone": "足首D_R",
+        "groups": {
+          "settled_velocity": {
+            "frames": [
+              324,
+              325,
+              326,
+              327,
+              328,
+              357,
+              358,
+              359,
+              360,
+              361,
+              362,
+              390,
+              391,
+              392,
+              393,
+              394,
+              395,
+              424,
+              425,
+              426,
+              427,
+              428,
+              457,
+              458,
+              459,
+              460,
+              461,
+              462
+            ],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 28,
+                  "min": 37.58810990572167,
+                  "median": 120.60892274191903,
+                  "p95": 132.1358643448919,
+                  "p99": 148.96348237880156,
+                  "max": 154.61501235791405,
+                  "mean": 101.80785162492211
+                },
+                "sampled_travel_proxy_cm": 47.51034026960545
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 28,
+                  "min": 22.4752245212348,
+                  "median": 22.537894386324652,
+                  "p95": 139.14639631922722,
+                  "p99": 153.6025635500862,
+                  "max": 153.60424817901634,
+                  "mean": 42.48977743656145
+                },
+                "sampled_travel_proxy_cm": 19.82858162575855
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 28,
+                  "min": 49.01667006286968,
+                  "median": 72.1690149716328,
+                  "p95": 105.57890842598206,
+                  "p99": 106.33882201520852,
+                  "max": 106.61975131736851,
+                  "mean": 71.82030136482264
+                },
+                "sampled_travel_proxy_cm": 33.51615491030229
+              }
+            }
+          },
+          "changing_velocity": {
+            "frames": [],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "p99": null,
+                  "max": null,
+                  "mean": null
+                },
+                "sampled_travel_proxy_cm": 0
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "p99": null,
+                  "max": null,
+                  "mean": null
+                },
+                "sampled_travel_proxy_cm": 0
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "p99": null,
+                  "max": null,
+                  "mean": null
+                },
+                "sampled_travel_proxy_cm": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "style": "Unarmed",
+        "direction": "backward",
+        "bone": "足首D_L",
+        "groups": {
+          "settled_velocity": {
+            "frames": [
+              513,
+              514,
+              515,
+              516,
+              517,
+              546,
+              547,
+              548,
+              549,
+              550,
+              580,
+              581,
+              582,
+              583,
+              613,
+              614,
+              615,
+              616,
+              617,
+              646,
+              647,
+              648,
+              649,
+              650
+            ],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 24,
+                  "min": 11.8075183722379,
+                  "median": 56.6552327364989,
+                  "p95": 80.12388073115409,
+                  "p99": 80.4323355791298,
+                  "max": 80.52302425474996,
+                  "mean": 52.70372276113462
+                },
+                "sampled_travel_proxy_cm": 21.081359746000345
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 24,
+                  "min": 1.4928598128457475,
+                  "median": 29.270868741101776,
+                  "p95": 57.637093223259136,
+                  "p99": 60.2718698967135,
+                  "max": 60.36635626838333,
+                  "mean": 26.354280063660408
+                },
+                "sampled_travel_proxy_cm": 10.541698734431415
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 24,
+                  "min": 1.4928598128457475,
+                  "median": 29.270868741101776,
+                  "p95": 57.637093223259136,
+                  "p99": 60.2718698967135,
+                  "max": 60.36635626838333,
+                  "mean": 26.354280063660408
+                },
+                "sampled_travel_proxy_cm": 10.541698734431415
+              }
+            }
+          },
+          "changing_velocity": {
+            "frames": [],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "p99": null,
+                  "max": null,
+                  "mean": null
+                },
+                "sampled_travel_proxy_cm": 0
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "p99": null,
+                  "max": null,
+                  "mean": null
+                },
+                "sampled_travel_proxy_cm": 0
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "p99": null,
+                  "max": null,
+                  "mean": null
+                },
+                "sampled_travel_proxy_cm": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "style": "Unarmed",
+        "direction": "backward",
+        "bone": "足首D_R",
+        "groups": {
+          "settled_velocity": {
+            "frames": [
+              498,
+              499,
+              500,
+              529,
+              530,
+              531,
+              532,
+              533,
+              562,
+              563,
+              564,
+              565,
+              566,
+              567,
+              596,
+              597,
+              598,
+              599,
+              600,
+              629,
+              630,
+              631,
+              632,
+              633,
+              662,
+              663,
+              664
+            ],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 27,
+                  "min": 28.985655352072055,
+                  "median": 105.85894058151057,
+                  "p95": 153.76039634568377,
+                  "p99": 245.83590812514672,
+                  "max": 272.4486242353892,
+                  "mean": 100.4196067207142
+                },
+                "sampled_travel_proxy_cm": 45.18906421952334
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 27,
+                  "min": 29.243083088284678,
+                  "median": 29.311874119207413,
+                  "p95": 129.74065651616732,
+                  "p99": 197.10213911740374,
+                  "max": 217.89721056058198,
+                  "mean": 49.85912916947438
+                },
+                "sampled_travel_proxy_cm": 22.436726640017714
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 27,
+                  "min": 29.243083088284678,
+                  "median": 29.311874119207413,
+                  "p95": 129.74065651616732,
+                  "p99": 197.10213911740374,
+                  "max": 217.89721056058198,
+                  "mean": 49.85912916947438
+                },
+                "sampled_travel_proxy_cm": 22.436726640017714
+              }
+            }
+          },
+          "changing_velocity": {
+            "frames": [
+              494,
+              495,
+              496,
+              497,
+              665
+            ],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 5,
+                  "min": 90.70152724837641,
+                  "median": 342.82889827356775,
+                  "p95": 375.61859001318817,
+                  "p99": 377.3261436479533,
+                  "max": 377.7530320566446,
+                  "mean": 302.26451845402687
+                },
+                "sampled_travel_proxy_cm": 25.188675597510063
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 5,
+                  "min": 17.85340047257685,
+                  "median": 308.82274592381225,
+                  "p95": 340.2248268023443,
+                  "p99": 343.46543402011923,
+                  "max": 344.27558582456294,
+                  "mean": 257.60468322915443
+                },
+                "sampled_travel_proxy_cm": 21.467023890790408
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 5,
+                  "min": 17.85340047257685,
+                  "median": 308.82274592381225,
+                  "p95": 340.2248268023443,
+                  "p99": 343.46543402011923,
+                  "max": 344.27558582456294,
+                  "mean": 257.60468322915443
+                },
+                "sampled_travel_proxy_cm": 21.467023890790408
+              }
+            }
+          }
+        }
+      },
+      {
+        "style": "Unarmed",
+        "direction": "left",
+        "bone": "足首D_L",
+        "groups": {
+          "settled_velocity": {
+            "frames": [
+              344,
+              345,
+              346,
+              347,
+              378,
+              379,
+              380,
+              381,
+              411,
+              412,
+              413,
+              414,
+              444,
+              445,
+              446,
+              447,
+              478,
+              479,
+              480,
+              481
+            ],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 20,
+                  "min": 6.258716499806411,
+                  "median": 61.602730571495556,
+                  "p95": 89.93778870110586,
+                  "p99": 89.96166157590231,
+                  "max": 89.96762979460142,
+                  "mean": 54.913512664688085
+                },
+                "sampled_travel_proxy_cm": 18.30449073119125
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 20,
+                  "min": 2.0790765248445826,
+                  "median": 22.478690376995978,
+                  "p95": 42.2659202631637,
+                  "p99": 42.28830918036196,
+                  "max": 42.293906409661524,
+                  "mean": 19.953452043845456
+                },
+                "sampled_travel_proxy_cm": 6.651141964130218
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 20,
+                  "min": 2.0790765248445826,
+                  "median": 22.478690376995978,
+                  "p95": 42.2659202631637,
+                  "p99": 42.28830918036196,
+                  "max": 42.293906409661524,
+                  "mean": 19.953452043845456
+                },
+                "sampled_travel_proxy_cm": 6.651141964130218
+              }
+            }
+          },
+          "changing_velocity": {
+            "frames": [
+              313,
+              314
+            ],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 2,
+                  "min": 219.23184914148848,
+                  "median": 221.08081461539743,
+                  "p95": 222.74488354191547,
+                  "p99": 222.89280077982818,
+                  "max": 222.92978008930638,
+                  "mean": 221.08081461539743
+                },
+                "sampled_travel_proxy_cm": 7.369354340865531
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 2,
+                  "min": 209.93726867704683,
+                  "median": 211.50349301551182,
+                  "p95": 212.91309492013028,
+                  "p99": 213.03839286720748,
+                  "max": 213.06971735397678,
+                  "mean": 211.50349301551182
+                },
+                "sampled_travel_proxy_cm": 7.05010896350146
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 2,
+                  "min": 209.93726867704683,
+                  "median": 211.50349301551182,
+                  "p95": 212.91309492013028,
+                  "p99": 213.03839286720748,
+                  "max": 213.06971735397678,
+                  "mean": 211.50349301551182
+                },
+                "sampled_travel_proxy_cm": 7.05010896350146
+              }
+            }
+          }
+        }
+      },
+      {
+        "style": "Unarmed",
+        "direction": "left",
+        "bone": "足首D_R",
+        "groups": {
+          "settled_velocity": {
+            "frames": [
+              327,
+              328,
+              329,
+              330,
+              331,
+              360,
+              361,
+              362,
+              363,
+              364,
+              393,
+              394,
+              395,
+              396,
+              397,
+              398,
+              427,
+              428,
+              429,
+              430,
+              431,
+              460,
+              461,
+              462,
+              463,
+              464
+            ],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 26,
+                  "min": 36.21993110822938,
+                  "median": 120.62069836118548,
+                  "p95": 129.05186248109845,
+                  "p99": 131.90846963010807,
+                  "max": 132.8597118582979,
+                  "mean": 103.46481877992349
+                },
+                "sampled_travel_proxy_cm": 44.834740190388835
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 26,
+                  "min": 22.456251464376567,
+                  "median": 22.535341503541332,
+                  "p95": 71.46825412276644,
+                  "p99": 104.74161276783413,
+                  "max": 115.77751459139844,
+                  "mean": 32.51277204901996
+                },
+                "sampled_travel_proxy_cm": 14.088891381023029
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 26,
+                  "min": 22.456251464376567,
+                  "median": 22.535341503541332,
+                  "p95": 71.46825412276644,
+                  "p99": 104.74161276783413,
+                  "max": 115.77751459139844,
+                  "mean": 32.51277204901996
+                },
+                "sampled_travel_proxy_cm": 14.088891381023029
+              }
+            }
+          },
+          "changing_velocity": {
+            "frames": [],
+            "values": {
+              "v1": {
+                "speed_cm_s": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "p99": null,
+                  "max": null,
+                  "mean": null
+                },
+                "sampled_travel_proxy_cm": 0
+              },
+              "v2": {
+                "speed_cm_s": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "p99": null,
+                  "max": null,
+                  "mean": null
+                },
+                "sampled_travel_proxy_cm": 0
+              },
+              "v3": {
+                "speed_cm_s": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "p99": null,
+                  "max": null,
+                  "mean": null
+                },
+                "sampled_travel_proxy_cm": 0
+              }
+            }
+          }
+        }
+      }
+    ],
+    "distance_proxy_definition": "Sum of sampled planar world speed times each frame interval. Disjoint low-ankle samples are allowed. This is a rectangular sampled travel proxy, not net displacement, sole-contact slip distance or visual proof.",
+    "recommendation": "V3 is the more conservative final candidate given the requested emphasis on transitions. It reduces V2 directional peaks and the Rifle left steady tail, retaining a smaller stable-support benefit over V1. V2 has lower typical stable sliding; V3 does not eliminate the Rifle left-to-backward regression versus V1.",
+    "acceptance_limit": "Do not mark the directional-transition issue fully fixed: V3 remains above V1 on the same nine changing-velocity right-foot samples. No further candidate iteration is proposed.",
+    "sum_across_eight_feet_sampled_travel_proxy_cm": {
+      "settled_velocity": {
+        "v1": 259.06133559275133,
+        "v2": 107.97380629712809,
+        "v3": 133.32760038565627
+      },
+      "changing_velocity": {
+        "v1": 63.64330414337847,
+        "v2": 69.47217257812956,
+        "v3": 63.36885422430335
+      }
+    }
+  },
+  "selected_candidate_version": 3,
+  "selection_status": "V3 deployed to two existing concrete layer CDO animation references; fresh reload and default-route captured trace equivalence passed. Visual/full-player-input acceptance and residual-motion limitations remain.",
+  "deployment_final_review": {
+    "deployment_success": true,
+    "modified_assets": [
+      {
+        "path": "/Game/Characters/Siris_Youyou/Animations/SnowbreakLayers/ABP_Siris_Rifle",
+        "sha256": "950060c7282a5f942a6f878b8887abfbf0ebeb6d76d41b3094b315ea100a8f4e"
+      },
+      {
+        "path": "/Game/Characters/Siris_Youyou/Animations/SnowbreakLayers/ABP_Siris_Unarmed",
+        "sha256": "5556dfca7751bd86ae528dadf98afb7fe030d45f61ebd0ee0d088f0ca5d54532"
+      }
+    ],
+    "fresh_reload_success": true,
+    "fresh_reload_check_count": 252,
+    "trace_equivalence": {
+      "success": true,
+      "errors": [],
+      "candidate_version": 3,
+      "numeric_tolerance": 0.0001,
+      "scope": "All captured pose, curve, state, transition and stimulus fields; only the expected layer-class namespace is normalized.",
+      "visual_inspection_performed": false,
+      "input_sha256": {
+        "extended-v3.json": "29f6a80febf2e42f2e5066af69029d3849f3bcc5d465bdce749088f611e91ac2",
+        "deployed-extended-v3.json": "942bddf7e4c3d898ae85fb739a71749c1e024841455fe5b7dd51ff67492a20e8"
+      },
+      "numeric_values_checked": 1190264,
+      "maximum_numeric_difference": 0.0,
+      "maximum_difference_path": null
+    },
+    "process_exit_and_output_evidence_valid": true,
+    "visual_inspection_performed": false,
+    "runtime_mesh_skin_validation": {
+      "pass_count": 151,
+      "fail_count": 0,
+      "failures_zero": true,
+      "skin_count": 17,
+      "finite_bones_count": 17,
+      "jog_stride_count": 8,
+      "root_attribute_count": 12,
+      "process_exit_code": 0,
+      "candidate_evidence_unchanged": true
+    }
+  },
+  "final_review_conclusion": "Background asset, controlled-graph, persisted routing and runtime skin checks passed for deployed V3. Four aerial clips remain original Lyra fallbacks; visual/full-player-input acceptance, source Z seam and residual support/directional transition motion remain explicitly unresolved."
+}

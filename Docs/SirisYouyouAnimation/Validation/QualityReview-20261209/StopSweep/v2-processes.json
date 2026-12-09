@@ -1,0 +1,44 @@
+[
+  {
+    "phase_offset": 0.0,
+    "exit_code": 0,
+    "report": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\StopSweep\\v2-0.json",
+    "success": true
+  },
+  {
+    "phase_offset": 0.1,
+    "exit_code": 0,
+    "report": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\StopSweep\\v2-1.json",
+    "success": true
+  },
+  {
+    "phase_offset": 0.2,
+    "exit_code": 0,
+    "report": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\StopSweep\\v2-2.json",
+    "success": true
+  },
+  {
+    "phase_offset": 0.3,
+    "exit_code": 0,
+    "report": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\StopSweep\\v2-3.json",
+    "success": true
+  },
+  {
+    "phase_offset": 0.4,
+    "exit_code": 0,
+    "report": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\StopSweep\\v2-4.json",
+    "success": true
+  },
+  {
+    "phase_offset": 0.5,
+    "exit_code": 0,
+    "report": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\StopSweep\\v2-5.json",
+    "success": true
+  },
+  {
+    "phase_offset": 0.6,
+    "exit_code": 0,
+    "report": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\StopSweep\\v2-6.json",
+    "success": true
+  }
+]

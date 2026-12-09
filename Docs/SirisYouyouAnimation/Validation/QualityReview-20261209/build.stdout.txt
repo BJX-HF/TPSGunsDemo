@@ -1,0 +1,138 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" LyraEditor Win64 Development -Project=D:/TPSGunsDemo/TPSGunsDemo/TPSGunsDemo.uproject -WaitMutex -NoHotReloadFromIDE
+Log file: C:\Users\Administrator\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+Using 'git status' to determine working set for adaptive non-unity build (D:\TPSGunsDemo\TPSGunsDemo).
+UbaServer - Listening on 0.0.0.0:1345
+Creating makefile for LyraEditor (.uproject file is newer)
+Compiling GameFeaturePlugins in branch ++UE5+Release-5.8
+Building LyraEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35230 toolchain (D:\VSBuildTools2022\VC\Tools\MSVC\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from LyraEditor unity file: LyraEditor.cpp, LyraSirisPhysicsCommandlet.cpp, LyraSirisRuntimeValidation.cpp, LyraSirisTransitionValidation.cpp, LyraSirisAnimationEditorLibrary.cpp
+[Adaptive Build] Excluded from LyraGame unity file: LyraCameraModifier_WeaponRecoil.cpp, LyraPawnComponent_CharacterParts.cpp, LyraEquipmentInstance.cpp, LyraGameplayAbility_RangedWeapon.cpp, LyraRangedWeaponInstance.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 91 action(s)
+  CPU 8 physical cores, 16 logical cores
+  Memory 23.11 GB physical, 20.19 GB/24.97 GB committed
+  UBA Storage capacity 40 GB
+[1/91] Compile [x64] SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.cpp
+[2/91] Compile [x64] LyraCameraModifier_WeaponRecoil.cpp
+[3/91] Compile [x64] LyraEquipmentInstance.cpp
+[4/91] Compile [x64] LyraGameplayAbility_RangedWeapon.cpp
+[5/91] Compile [x64] LyraPawnComponent_CharacterParts.cpp
+[6/91] Compile [x64] LyraRangedWeaponInstance.cpp
+[7/91] Compile [x64] Module.LyraGame.1.cpp
+[8/91] Compile [x64] Module.LyraGame.2.cpp
+[9/91] Compile [x64] Module.LyraGame.3.cpp
+[10/91] Compile [x64] Module.LyraGame.4.cpp
+[11/91] Link [x64] UnrealEditor-LyraGame.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/LyraGame/UnrealEditor-LyraGame.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/LyraGame/UnrealEditor-LyraGame.exp
+[12/91] Compile [x64] Module.CommonGame.cpp
+[13/91] Link [x64] UnrealEditor-CommonGame.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/CommonGame/Intermediate/Build/Win64/x64/UnrealEditor/Development/CommonGame/UnrealEditor-CommonGame.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/CommonGame/Intermediate/Build/Win64/x64/UnrealEditor/Development/CommonGame/UnrealEditor-CommonGame.exp
+[14/91] Compile [x64] Module.GameplayMessageRuntime.cpp
+[15/91] Link [x64] UnrealEditor-GameplayMessageRuntime.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/GameplayMessageRouter/Intermediate/Build/Win64/x64/UnrealEditor/Development/GameplayMessageRuntime/UnrealEditor-GameplayMessageRuntime.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/GameplayMessageRouter/Intermediate/Build/Win64/x64/UnrealEditor/Development/GameplayMessageRuntime/UnrealEditor-GameplayMessageRuntime.exp
+[16/91] Compile [x64] Module.AsyncMixin.cpp
+[17/91] Link [x64] UnrealEditor-AsyncMixin.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/AsyncMixin/Intermediate/Build/Win64/x64/UnrealEditor/Development/AsyncMixin/UnrealEditor-AsyncMixin.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/AsyncMixin/Intermediate/Build/Win64/x64/UnrealEditor/Development/AsyncMixin/UnrealEditor-AsyncMixin.exp
+[18/91] Compile [x64] Module.CommonLoadingScreen.cpp
+[19/91] Link [x64] UnrealEditor-CommonLoadingScreen.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/CommonLoadingScreen/Intermediate/Build/Win64/x64/UnrealEditor/Development/CommonLoadingScreen/UnrealEditor-CommonLoadingScreen.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/CommonLoadingScreen/Intermediate/Build/Win64/x64/UnrealEditor/Development/CommonLoadingScreen/UnrealEditor-CommonLoadingScreen.exp
+[20/91] Compile [x64] Module.CommonUser.cpp
+[21/91] Link [x64] UnrealEditor-CommonUser.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/CommonUser/Intermediate/Build/Win64/x64/UnrealEditor/Development/CommonUser/UnrealEditor-CommonUser.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/CommonUser/Intermediate/Build/Win64/x64/UnrealEditor/Development/CommonUser/UnrealEditor-CommonUser.exp
+[22/91] Compile [x64] Module.GameSubtitles.cpp
+[23/91] Link [x64] UnrealEditor-GameSubtitles.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/GameSubtitles/Intermediate/Build/Win64/x64/UnrealEditor/Development/GameSubtitles/UnrealEditor-GameSubtitles.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/GameSubtitles/Intermediate/Build/Win64/x64/UnrealEditor/Development/GameSubtitles/UnrealEditor-GameSubtitles.exp
+[24/91] Compile [x64] Module.ModularGameplayActors.cpp
+[25/91] Link [x64] UnrealEditor-ModularGameplayActors.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/ModularGameplayActors/Intermediate/Build/Win64/x64/UnrealEditor/Development/ModularGameplayActors/UnrealEditor-ModularGameplayActors.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/ModularGameplayActors/Intermediate/Build/Win64/x64/UnrealEditor/Development/ModularGameplayActors/UnrealEditor-ModularGameplayActors.exp
+[26/91] Compile [x64] Module.GameSettings.cpp
+[27/91] Link [x64] UnrealEditor-GameSettings.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/GameSettings/Intermediate/Build/Win64/x64/UnrealEditor/Development/GameSettings/UnrealEditor-GameSettings.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/GameSettings/Intermediate/Build/Win64/x64/UnrealEditor/Development/GameSettings/UnrealEditor-GameSettings.exp
+[28/91] Compile [x64] Module.UIExtension.cpp
+[29/91] Link [x64] UnrealEditor-UIExtension.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/UIExtension/Intermediate/Build/Win64/x64/UnrealEditor/Development/UIExtension/UnrealEditor-UIExtension.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/UIExtension/Intermediate/Build/Win64/x64/UnrealEditor/Development/UIExtension/UnrealEditor-UIExtension.exp
+[30/91] Compile [x64] LyraEditor.cpp
+[31/91] Compile [x64] LyraSirisAnimationEditorLibrary.cpp
+[32/91] Compile [x64] LyraSirisPhysicsCommandlet.cpp
+[33/91] Compile [x64] LyraSirisRuntimeValidation.cpp
+[34/91] Compile [x64] LyraSirisTransitionValidation.cpp
+[35/91] Compile [x64] Module.LyraEditor.cpp
+[36/91] Link [x64] UnrealEditor-LyraEditor.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/LyraEditor/UnrealEditor-LyraEditor.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/LyraEditor/UnrealEditor-LyraEditor.exp
+[37/91] Compile [x64] Module.AssetQuickOpenEditor.cpp
+[38/91] Link [x64] UnrealEditor-AssetQuickOpenEditor.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/AssetQuickOpen/Intermediate/Build/Win64/x64/UnrealEditor/Development/AssetQuickOpenEditor/UnrealEditor-AssetQuickOpenEditor.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/AssetQuickOpen/Intermediate/Build/Win64/x64/UnrealEditor/Development/AssetQuickOpenEditor/UnrealEditor-AssetQuickOpenEditor.exp
+[39/91] Compile [x64] Module.CommonStartupLoadingScreen.cpp
+[40/91] Link [x64] UnrealEditor-CommonStartupLoadingScreen.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/CommonStartupLoadingScreen/Intermediate/Build/Win64/x64/UnrealEditor/Development/CommonStartupLoadingScreen/UnrealEditor-CommonStartupLoadingScreen.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/CommonStartupLoadingScreen/Intermediate/Build/Win64/x64/UnrealEditor/Development/CommonStartupLoadingScreen/UnrealEditor-CommonStartupLoadingScreen.exp
+[41/91] Compile [x64] Module.ShooterCoreRuntime.cpp
+[42/91] Link [x64] UnrealEditor-ShooterCoreRuntime.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/GameFeatures/ShooterCore/Intermediate/Build/Win64/x64/UnrealEditor/Development/ShooterCoreRuntime/UnrealEditor-ShooterCoreRuntime.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/GameFeatures/ShooterCore/Intermediate/Build/Win64/x64/UnrealEditor/Development/ShooterCoreRuntime/UnrealEditor-ShooterCoreRuntime.exp
+[43/91] Compile [x64] Module.ShooterTestsRuntime.cpp
+[44/91] Link [x64] UnrealEditor-ShooterTestsRuntime.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/GameFeatures/ShooterTests/Intermediate/Build/Win64/x64/UnrealEditor/Development/ShooterTestsRuntime/UnrealEditor-ShooterTestsRuntime.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/GameFeatures/ShooterTests/Intermediate/Build/Win64/x64/UnrealEditor/Development/ShooterTestsRuntime/UnrealEditor-ShooterTestsRuntime.exp
+[45/91] Compile [x64] Module.TopDownArenaRuntime.cpp
+[46/91] Link [x64] UnrealEditor-TopDownArenaRuntime.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/GameFeatures/TopDownArena/Intermediate/Build/Win64/x64/UnrealEditor/Development/TopDownArenaRuntime/UnrealEditor-TopDownArenaRuntime.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/GameFeatures/TopDownArena/Intermediate/Build/Win64/x64/UnrealEditor/Development/TopDownArenaRuntime/UnrealEditor-TopDownArenaRuntime.exp
+[47/91] Compile [x64] Module.GameplayMessageNodes.cpp
+[48/91] Link [x64] UnrealEditor-GameplayMessageNodes.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/GameplayMessageRouter/Intermediate/Build/Win64/x64/UnrealEditor/Development/GameplayMessageNodes/UnrealEditor-GameplayMessageNodes.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/GameplayMessageRouter/Intermediate/Build/Win64/x64/UnrealEditor/Development/GameplayMessageNodes/UnrealEditor-GameplayMessageNodes.exp
+[49/91] Compile [x64] Module.LyraExtTool.cpp
+[50/91] Link [x64] UnrealEditor-LyraExtTool.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/LyraExtTool/Intermediate/Build/Win64/x64/UnrealEditor/Development/LyraExtTool/UnrealEditor-LyraExtTool.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/LyraExtTool/Intermediate/Build/Win64/x64/UnrealEditor/Development/LyraExtTool/UnrealEditor-LyraExtTool.exp
+[51/91] Compile [x64] Module.PocketWorlds.cpp
+[52/91] Link [x64] UnrealEditor-PocketWorlds.lib
+  正在创建库 D:/TPSGunsDemo/TPSGunsDemo/Plugins/PocketWorlds/Intermediate/Build/Win64/x64/UnrealEditor/Development/PocketWorlds/UnrealEditor-PocketWorlds.lib 和对象 D:/TPSGunsDemo/TPSGunsDemo/Plugins/PocketWorlds/Intermediate/Build/Win64/x64/UnrealEditor/Development/PocketWorlds/UnrealEditor-PocketWorlds.exp
+[53/91] Compile Resource [x64] Default.rc2
+[54/91] Link [x64] UnrealEditor-LyraEditor.dll
+[55/91] Compile Resource [x64] Default.rc2
+[56/91] Link [x64] UnrealEditor-LyraGame.dll
+[57/91] Compile Resource [x64] Default.rc2
+[58/91] Link [x64] UnrealEditor-AssetQuickOpenEditor.dll
+[59/91] Compile Resource [x64] Default.rc2
+[60/91] Link [x64] UnrealEditor-AsyncMixin.dll
+[61/91] Compile Resource [x64] Default.rc2
+[62/91] Link [x64] UnrealEditor-CommonGame.dll
+[63/91] Compile Resource [x64] Default.rc2
+[64/91] Link [x64] UnrealEditor-CommonLoadingScreen.dll
+[65/91] Compile Resource [x64] Default.rc2
+[66/91] Link [x64] UnrealEditor-CommonStartupLoadingScreen.dll
+[67/91] Compile Resource [x64] Default.rc2
+[68/91] Link [x64] UnrealEditor-CommonUser.dll
+[69/91] Compile Resource [x64] Default.rc2
+[70/91] Link [x64] UnrealEditor-ShooterCoreRuntime.dll
+[71/91] Compile Resource [x64] Default.rc2
+[72/91] Link [x64] UnrealEditor-ShooterTestsRuntime.dll
+[73/91] Compile Resource [x64] Default.rc2
+[74/91] Link [x64] UnrealEditor-TopDownArenaRuntime.dll
+[75/91] Compile Resource [x64] Default.rc2
+[76/91] Link [x64] UnrealEditor-GameSettings.dll
+[77/91] Compile Resource [x64] Default.rc2
+[78/91] Link [x64] UnrealEditor-GameSubtitles.dll
+[79/91] Compile Resource [x64] Default.rc2
+[80/91] Link [x64] UnrealEditor-GameplayMessageNodes.dll
+[81/91] Compile Resource [x64] Default.rc2
+[82/91] Link [x64] UnrealEditor-GameplayMessageRuntime.dll
+[83/91] Compile Resource [x64] Default.rc2
+[84/91] Link [x64] UnrealEditor-LyraExtTool.dll
+[85/91] Compile Resource [x64] Default.rc2
+[86/91] Link [x64] UnrealEditor-ModularGameplayActors.dll
+[87/91] Compile Resource [x64] Default.rc2
+[88/91] Link [x64] UnrealEditor-PocketWorlds.dll
+[89/91] Compile Resource [x64] Default.rc2
+[90/91] Link [x64] UnrealEditor-UIExtension.dll
+[91/91] WriteMetadata LyraEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 267.21 seconds
+Output binary: D:\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 270.19 seconds
+Trace written to file C:\Users\Administrator\AppData\Local\UnrealBuildTool\Trace.uba with size 57.8kb

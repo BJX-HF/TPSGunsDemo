@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "unreal_executed": false,
+  "scope": "Actual prerequisite function executed via AST allowlist with filesystem hash/package-path adapters; does not validate engine CDO snapshots.",
+  "version": 3,
+  "asset_count": 19,
+  "prerequisite_sha256": {
+    "quality-candidate-preparation-v3.json": "e8a3ffd773e9bae8b4bef2117271d32538cca169a6fc5c6755819428452e52a2",
+    "candidate-verification-v3.json": "24a9be5c487058e2b1694502f0645491bc629bee76b4e52c648b1ea91875438b",
+    "extended-v3.json": "29f6a80febf2e42f2e5066af69029d3849f3bcc5d465bdce749088f611e91ac2",
+    "StopSweep/v3-processes.json": "4c102cc23f2bf42c5dc4204fc3490785af3ff5bc84ae01a38f2e9d10d92b0212",
+    "StopSweep/comparison-v3-stock-v2.json": "36f527a6e43d22daa506d438b223584c2ad76408409cb0024c5bc064dc82da80",
+    "prepare-v3-process.json": "2353d1b8682b5231052ec0309f08baa3b04acd9be41068d16774c85e17a723c4",
+    "verify-v3-process.json": "66ca5cc68e9ff3cd13e83cec4533bd429f91d239689635cb6616ce4500725f73",
+    "extended-v3-process.json": "9a60562917b8a10e1b912cc2fb9ecd2e2ad355a874ad4c01b6a7e21d2b06220f"
+  }
+}

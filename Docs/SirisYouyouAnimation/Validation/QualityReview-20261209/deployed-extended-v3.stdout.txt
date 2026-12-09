@@ -1,0 +1,307 @@
+LogInit: Display: Running engine for game: TPSGunsDemo
+LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+LogTrace: Display: Control listening on port 1985
+LogCsvProfiler: Display: Metadata set : platform="Windows"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-56702186"
+LogCsvProfiler: Display: Metadata set : engineversion="5.8.2-56702186+++UE5+Release-5.8"
+LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.2"
+LogCsvProfiler: Display: Metadata set : os="Windows 11 (26H2) [10.0.26300.9974] "
+LogCsvProfiler: Display: Metadata set : cpu="AuthenticAMD|AMD Ryzen 7 9700X 8-Core Processor"
+LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+LogCsvProfiler: Display: Metadata set : asan="0"
+LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+LogCsvProfiler: Display: Metadata set : compacttset="0"
+LogCsvProfiler: Display: Metadata set : commandline="" D:\TPSGunsDemo\TPSGunsDemo\TPSGunsDemo.uproject -unattended -nullrhi -NoSound -stdout -abslog=D:\TPSGunsDemo\TPSGunsDemo\Saved\SirisAnimationReview_20261209\deployed-extended-v3.log -ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocolEngine.ModelContextProtocolSettings]:bAutoStartServer=False -SirisQualityVersion=3 -run=LyraSirisPhysics -ValidateTransitions -SirisExtendedReview -SirisReviewOutput=D:\TPSGunsDemo\TPSGunsDemo\Saved\SirisAnimationReview_20261209\deployed-extended-v3.json""
+LogCsvProfiler: Display: Metadata set : loginid="a8802b314e449bcf6d8fd78a5e338e4f"
+LogCsvProfiler: Display: Metadata set : llm="0"
+LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogConfig: Display: Loading Mac ini files took 0.04 seconds
+LogConfig: Display: Loading VulkanPC ini files took 0.04 seconds
+LogConfig: Display: Loading Android ini files took 0.04 seconds
+LogConfig: Display: Loading IOS ini files took 0.04 seconds
+LogConfig: Display: Loading Windows ini files took 0.05 seconds
+LogConfig: Display: Loading VisionOS ini files took 0.05 seconds
+LogConfig: Display: Loading TVOS ini files took 0.05 seconds
+LogConfig: Display: Loading Unix ini files took 0.05 seconds
+Using bundled DotNet SDK version: 10.0 win-x64
+LogConfig: Display: Loading Linux ini files took 0.05 seconds
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="D:/TPSGunsDemo/TPSGunsDemo/TPSGunsDemo.uproject" -log="D:/TPSGunsDemo/TPSGunsDemo/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps
+Log file: D:\TPSGunsDemo\TPSGunsDemo\Saved\Logs\AutoSDKInfo.txt
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=313MiB, MaxMemoryAvailable=25690MiB
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+##PlatformValidate: Win64 VALID 10.0.22621.0
+##PlatformValidate: Mac INVALID 26.1.1
+##PlatformValidate: IOS INVALID 26.1.1
+##PlatformValidate: Android INVALID r27c
+##PlatformValidate: Linux INVALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: LinuxArm64 INVALID <UNKNOWN>
+##PlatformValidate: TVOS INVALID 26.1.1
+##PlatformValidate: VisionOS INVALID <UNKNOWN>
+Unable to find required SDK version 'MainVersion' for platform LinuxArm64. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform VisionOS. Check your SDK.json files
+Trace written to file C:\Users\Administrator\AppData\Local\UnrealBuildTool\Trace.uba with size 315b
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+[2026.12.09-04.04.05:146][  0]LogHAL: Display: Platform has ~ 24 GB [24818741248 / 34359738368 / 24], which maps to Larger [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.12.09-04.04.05:157][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.12.09-04.04.05:158][  0]LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.09-04.04.05:407][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.09-04.04.05:551][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+[2026.12.09-04.04.05:551][  0]LogCsvProfiler: Display: Metadata set : rhiname="Null"
+[2026.12.09-04.04.05:551][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.12.09-04.04.05:551][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.12.09-04.04.05:551][  0]LogCsvProfiler: Display: Metadata set : gpu=""
+[2026.12.09-04.04.05:551][  0]LogCsvProfiler: Display: Metadata set : gpudriver=""
+[2026.12.09-04.04.05:558][  0]LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+[2026.12.09-04.04.05:558][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+[2026.12.09-04.04.05:558][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+[2026.12.09-04.04.05:558][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+[2026.12.09-04.04.05:558][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+[2026.12.09-04.04.05:558][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
+[2026.12.09-04.04.05:558][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.16.dll
+[2026.12.09-04.04.05:559][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+[2026.12.09-04.04.05:559][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+[2026.12.09-04.04.05:608][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+[2026.12.09-04.04.05:642][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'IOS'
+[2026.12.09-04.04.05:679][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
+[2026.12.09-04.04.05:715][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Mac'
+[2026.12.09-04.04.05:716][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'TVOS'
+[2026.12.09-04.04.05:751][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.12.09-04.04.05:751][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.12.09-04.04.05:751][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.12.09-04.04.05:751][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.12.09-04.04.05:751][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.12.09-04.04.05:756][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+[2026.12.09-04.04.05:856][  0]LogDerivedDataCache: Display: ../../../../TPSGunsDemo/TPSGunsDemo/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1339 MiB)
+[2026.12.09-04.04.06:074][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1679 MiB)
+[2026.12.09-04.04.06:075][  0]LogZenServiceInstance: Display: Launching zen utility 'D:/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+[2026.12.09-04.04.06:684][  0]LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+[2026.12.09-04.04.06:684][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Administrator/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.12.09-04.04.06:685][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.12.09-04.04.06:685][  0]LogZenServiceInstance: Display: Installed service at 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+[2026.12.09-04.04.06:685][  0]LogZenServiceInstance: Display: Launching executable 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe', working dir 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install', data dir 'C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Data', args '--port 8558 --data-dir C:\Users\Administrator\AppData\Local\UnrealEngine\Common\Zen\Data --http asio --gc-cache-duration-seconds 1209600 --gc-interval-seconds 21600 --gc-low-diskspace-threshold 2147483648 --cache-bucket-limit-overwrites --quiet --restrict-content-types --allow-external-oidctoken-exe=false --plugins-config "C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugins_v1.json" --security-config-path "C:/Users/Administrator/AppData/Local/UnrealEngine/Common/Zen/Install/security-config.json" --owner-pid 4404  --child-id Zen_4404_Startup'
+[2026.12.09-04.04.08:889][  0]LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+[2026.12.09-04.04.08:891][  0]LogDerivedDataCache: Display: ZenLocal: Using ZenServer HTTP service at [::1] with namespace ue.ddc. Status: OK!.
+[2026.12.09-04.04.08:898][  0]LogDerivedDataCache: Display: C:/Users/Administrator/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.06ms. RandomReadSpeed=1172.81MBs, RandomWriteSpeed=171.99MBs. Assigned SpeedClass 'Local'
+[2026.12.09-04.04.08:902][  0]LogUbaHorde: Display: UBA/Horde Configuration [Uba.Provider.Horde]: Not Enabled
+[2026.12.09-04.04.08:902][  0]LogShaderCompilers: Display: No distributed shader compiler controller found
+[2026.12.09-04.04.08:902][  0]LogShaderCompilers: Display: Using 13 local workers for shader compilation
+[2026.12.09-04.04.08:910][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../TPSGunsDemo/TPSGunsDemo/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.12.09-04.04.08:910][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.12.09-04.04.09:337][  0]LogEditorDomain: Display: EditorDomain is Disabled
+[2026.12.09-04.04.09:607][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.12.09-04.04.09:607][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.12.09-04.04.09:639][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+[2026.12.09-04.04.09:642][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+[2026.12.09-04.04.09:655][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+[2026.12.09-04.04.09:655][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO On Lambda=30, Effort=Normal
+[2026.12.09-04.04.09:657][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Enabled
+[2026.12.09-04.04.09:678][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.12.09-04.04.09:678][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+[2026.12.09-04.04.09:678][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+[2026.12.09-04.04.09:678][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
+[2026.12.09-04.04.09:798][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../TPSGunsDemo/TPSGunsDemo/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
+[2026.12.09-04.04.09:798][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.12.09-04.04.09:798][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../TPSGunsDemo/TPSGunsDemo/Intermediate/ShaderAutogen/VULKAN_SM6/AutogenShaderHeaders.ush
+[2026.12.09-04.04.09:798][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.12.09-04.04.09:798][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+[2026.12.09-04.04.09:798][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+[2026.12.09-04.04.09:864][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+[2026.12.09-04.04.09:867][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 2.223 ms
+[2026.12.09-04.04.10:089][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'BitDepth'
+[2026.12.09-04.04.10:090][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'HPFCutoffFrequency'
+[2026.12.09-04.04.10:090][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'LowRateFrequency'
+[2026.12.09-04.04.10:091][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'LPFCutoffFrequency'
+[2026.12.09-04.04.10:091][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'Pan'
+[2026.12.09-04.04.10:091][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'Pitch'
+[2026.12.09-04.04.10:092][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'SampleRate'
+[2026.12.09-04.04.10:092][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'TimeOfDay'
+[2026.12.09-04.04.10:092][  0]LogAudioModulation: Display: Initialized Audio Modulation Parameter 'Volume'
+[2026.12.09-04.04.10:101][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.12.09-04.04.10:115][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.12.09-04.04.10:418][  0]LogSteamShared: Display: Loading Steam SDK 1.64
+[2026.12.09-04.04.10:694][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.09-04.04.10:694][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.09-04.04.11:146][  0]LogAssetEditorSubsystem: Display: Something went wrong while loading recent assets! Num Recent Assets  = 3, Num Recent Asset Editors = 1
+[2026.12.09-04.04.11:148][  0]LogToolsetRegistry: Display: Registering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.12.09-04.04.11:149][  0]LogToolsetRegistry: Display: Registering Toolset AIAssistant.AIAssistantToolset
+[2026.12.09-04.04.11:212][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PreLoad): 1 .ref files found, 1 referenced binaries
+[2026.12.09-04.04.11:213][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.12.09-04.04.11:213][  0]LogAssetRegistry: Display: FindShardedCacheFiles: 1 via .ref, 0 via migration fallback, 1 total
+[2026.12.09-04.04.11:213][  0]LogAssetRegistry: Display: LoadCacheFiles: loading 1 cache files, memory-mapping=enabled
+[2026.12.09-04.04.11:315][  0]LogAssetRegistry: Display: Asset registry cache read as 156.2 MiB from ../../../../TPSGunsDemo/TPSGunsDemo/Intermediate/CachedAssetRegistry/CachedAssetRegistry_0_15429E4943E4308554192086FEF2E7D6.bin (memory-mapped=yes)
+[2026.12.09-04.04.11:315][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.102s loading caches from ../../../../TPSGunsDemo/TPSGunsDemo/Intermediate/CachedAssetRegistry.
+[2026.12.09-04.04.11:383][  0]LogAbilitySystem: Display: Processing InitializeRuntimeObjectLibrary.
+[2026.12.09-04.04.11:385][  0]LogAbilitySystem: Display: Processing InitializeRuntimeObjectLibrary.
+[2026.12.09-04.04.11:387][  0]LogGameFeatures: Display: Game feature 'TopDownArena' transitioned successfully. Ending state: Registered [Registered, Active]
+[2026.12.09-04.04.11:397][  0]LogAbilitySystem: Display: Processing InitializeRuntimeObjectLibrary.
+[2026.12.09-04.04.11:402][  0]LogGameFeatures: Display: Game feature 'ShooterCore' transitioned successfully. Ending state: Registered [Registered, Active]
+[2026.12.09-04.04.11:406][  0]LogGameFeatures: Display: Game feature 'ShooterExplorer' transitioned successfully. Ending state: Registered [Registered, Active]
+[2026.12.09-04.04.11:409][  0]LogAbilitySystem: Display: Processing InitializeRuntimeObjectLibrary.
+[2026.12.09-04.04.11:412][  0]LogGameFeatures: Display: Game feature 'ShooterMaps' transitioned successfully. Ending state: Registered [Registered, Active]
+[2026.12.09-04.04.11:419][  0]LogGameFeatures: Display: Game feature 'ShooterTests' transitioned successfully. Ending state: Registered [Registered, Active]
+[2026.12.09-04.04.11:419][  0]LogGameFeatures: Display: Total built in plugin load time 0.0455s
+[2026.12.09-04.04.11:419][  0]LogLyra: Display: Startup job "InitializeGameplayCueManager()" starting
+[2026.12.09-04.04.11:419][  0]LogLyra: Display: Startup job "InitializeGameplayCueManager()" took 0.00 seconds to complete
+[2026.12.09-04.04.11:419][  0]LogLyra: Display: Startup job "GetGameData()" starting
+[2026.12.09-04.04.11:420][  0]LogLyra: Display: Startup job "GetGameData()" took 0.00 seconds to complete
+[2026.12.09-04.04.11:420][  0]LogLyra: Display: All startup jobs took 0.00 seconds to complete
+[2026.12.09-04.04.11:431][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.12.09-04.04.11:484][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.12.09-04.04.11:768][  0]LogCsvProfiler: Display: Metadata set : raytracing="0"
+[2026.12.09-04.04.11:883][  0]LogToolsetRegistry: Display: Registering Toolset AutomationTestToolset.AutomationTestToolset
+[2026.12.09-04.04.11:886][  0]LogToolsetRegistry: Display: Registering Toolset ConfigSettingsToolset.ConfigSettingsToolset
+[2026.12.09-04.04.11:889][  0]LogToolsetRegistry: Display: Registering Toolset DataflowAgent.DataflowAgentToolset
+[2026.12.09-04.04.11:893][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.EditorAppToolset
+[2026.12.09-04.04.11:893][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.LogsToolset
+[2026.12.09-04.04.11:894][  0]LogToolsetRegistry: Display: Registering Toolset GameFeaturesToolset.GameFeaturesToolset
+[2026.12.09-04.04.11:896][  0]LogToolsetRegistry: Display: Registering Toolset DataRegistryToolset.DataRegistryTools
+[2026.12.09-04.04.11:898][  0]LogToolsetRegistry: Display: Registering Toolset GameplayTagsToolset.GameplayTagsToolset
+[2026.12.09-04.04.11:899][  0]LogToolsetRegistry: Display: Registering Toolset GASToolsets.GameplayCueToolset
+[2026.12.09-04.04.11:899][  0]LogToolsetRegistry: Display: Registering Toolset GASToolsets.AttributeSetToolset
+[2026.12.09-04.04.11:899][  0]LogToolsetRegistry: Display: Registering Toolset GASToolsets.AbilitySystemInspectorToolset
+[2026.12.09-04.04.11:905][  0]LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Info
+[2026.12.09-04.04.11:909][  0]LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Component
+[2026.12.09-04.04.11:910][  0]LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Blueprint
+[2026.12.09-04.04.11:925][  0]LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_System
+[2026.12.09-04.04.11:925][  0]LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Assets
+[2026.12.09-04.04.11:930][  0]LogToolsetRegistry: Display: Registering Toolset PCGToolset.PCGToolset
+[2026.12.09-04.04.11:930][  0]LogToolsetRegistry: Display: Registering Toolset PCGToolset.PCGSpatialToolset
+[2026.12.09-04.04.11:934][  0]LogToolsetRegistry: Display: Registering Toolset PhysicsToolsets.PhysicsAssetToolset
+[2026.12.09-04.04.11:936][  0]LogToolsetRegistry: Display: Registering Toolset SemanticSearchToolset.SemanticSearchToolset
+[2026.12.09-04.04.11:938][  0]LogToolsetRegistry: Display: Registering Toolset PluginToolset.PluginToolset
+[2026.12.09-04.04.11:942][  0]LogToolsetRegistry: Display: Registering Toolset SlateInspectorToolset.SlateInspectorToolset
+[2026.12.09-04.04.11:944][  0]LogToolsetRegistry: Display: Registering Toolset WorldConditionsToolset.WorldConditionTools
+[2026.12.09-04.04.11:949][  0]LogToolsetRegistry: Display: Registering Toolset UMGToolSet.UMGToolSet
+[2026.12.09-04.04.11:968][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/StateTreeToolset/Content/Python/init_unreal.py... started...
+[2026.12.09-04.04.12:036][  0]LogToolsetRegistry: Display: Registering Toolset state_tree_toolset.toolsets.state_tree.StateTreeTools
+[2026.12.09-04.04.12:036][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/StateTreeToolset/Content/Python/init_unreal.py... took 67.058 ms
+[2026.12.09-04.04.12:036][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/NiagaraToolsets/Content/Python/init_unreal.py... started...
+[2026.12.09-04.04.12:041][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/NiagaraToolsets/Content/Python/init_unreal.py... took 5.156 ms (total: 72.215 ms)
+[2026.12.09-04.04.12:041][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... started...
+[2026.12.09-04.04.12:083][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.actor.ActorTools
+[2026.12.09-04.04.12:084][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.asset.AssetTools
+[2026.12.09-04.04.12:086][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.blueprint.BlueprintTools
+[2026.12.09-04.04.12:087][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.curve_table.CurveTableTools
+[2026.12.09-04.04.12:087][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_asset.DataAssetTools
+[2026.12.09-04.04.12:087][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_table.DataTableTools
+[2026.12.09-04.04.12:088][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material.MaterialTools
+[2026.12.09-04.04.12:089][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material_instance.MaterialInstanceTools
+[2026.12.09-04.04.12:089][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.object.ObjectTools
+[2026.12.09-04.04.12:089][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.primitive.PrimitiveTools
+[2026.12.09-04.04.12:091][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.scene.SceneTools
+[2026.12.09-04.04.12:092][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.skeletal_mesh.SkeletalMeshTools
+[2026.12.09-04.04.12:093][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.static_mesh.StaticMeshTools
+[2026.12.09-04.04.12:093][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.string_table.StringTableTools
+[2026.12.09-04.04.12:093][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.programmatic.ProgrammaticToolset
+[2026.12.09-04.04.12:093][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.texture.TextureTools
+[2026.12.09-04.04.12:093][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... took 52.029 ms (total: 124.244 ms)
+[2026.12.09-04.04.12:093][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/ConversationToolset/Content/Python/init_unreal.py... started...
+[2026.12.09-04.04.12:096][  0]LogToolsetRegistry: Display: Registering Toolset conversation_toolset.toolsets.conversation.ConversationTools
+[2026.12.09-04.04.12:097][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/ConversationToolset/Content/Python/init_unreal.py... took 3.729 ms (total: 127.974 ms)
+[2026.12.09-04.04.12:097][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/AnimationAssistantToolset/Content/Python/init_unreal.py... started...
+[2026.12.09-04.04.12:121][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.controlrig.ControlRigTools
+[2026.12.09-04.04.12:126][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.sequencer.SequencerTools
+[2026.12.09-04.04.12:127][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.keyframing.SequencerKeyframingTools
+[2026.12.09-04.04.12:130][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.controlrig_sequencer.SequencerControlRigTools
+[2026.12.09-04.04.12:130][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.outliner.SequencerOutlinerTools
+[2026.12.09-04.04.12:131][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.conditions.SequencerConditionTools
+[2026.12.09-04.04.12:132][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.custom_bindings.SequencerCustomBindingTools
+[2026.12.09-04.04.12:132][  0]LogToolsetRegistry: Display: Registering Toolset animation_toolset.toolsets.import_export.SequencerImportExportTools
+[2026.12.09-04.04.12:155][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/AnimationAssistantToolset/Content/Python/init_unreal.py... took 57.915 ms (total: 185.889 ms)
+[2026.12.09-04.04.12:155][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/AIModuleToolset/Content/Python/init_unreal.py... started...
+[2026.12.09-04.04.12:159][  0]LogToolsetRegistry: Display: Registering Toolset aimodule_toolset.toolsets.behavior_tree.BehaviorTreeTools
+[2026.12.09-04.04.12:159][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/Toolsets/AIModuleToolset/Content/Python/init_unreal.py... took 4.176 ms (total: 190.066 ms)
+[2026.12.09-04.04.12:159][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
+[2026.12.09-04.04.12:163][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 3.860 ms (total: 193.926 ms)
+[2026.12.09-04.04.12:163][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.12.09-04.04.12:179][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 15.662 ms (total: 209.589 ms)
+[2026.12.09-04.04.12:179][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/MovieScene/MovieRenderPipeline/Content/Python/init_unreal.py... started...
+[2026.12.09-04.04.12:180][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/MovieScene/MovieRenderPipeline/Content/Python/init_unreal.py... took 1.779 ms (total: 211.369 ms)
+[2026.12.09-04.04.12:181][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... started...
+[2026.12.09-04.04.12:181][  0]LogPython: Display: Running start-up script D:/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... took 248 us (total: 211.617 ms)
+[2026.12.09-04.04.15:695][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 2670.191406 MiB 
+[2026.12.09-04.04.15:695][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 2670.191406 MiB 
+[2026.12.09-04.04.15:695][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 2670.191406 MiB 
+[2026.12.09-04.04.15:695][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 2670.191406 MiB 
+[2026.12.09-04.04.16:002][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 2631.214844 MiB 
+[2026.12.09-04.04.16:002][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 2631.214844 MiB 
+[2026.12.09-04.04.16:170][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 2592.492188 MiB 
+[2026.12.09-04.04.16:170][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 2592.492188 MiB 
+[2026.12.09-04.04.16:173][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 2591.617188 MiB 
+[2026.12.09-04.04.16:173][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 2591.617188 MiB 
+[2026.12.09-04.04.18:431][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 2052.292969 MiB 
+[2026.12.09-04.04.18:431][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 2052.292969 MiB 
+[2026.12.09-04.04.18:435][  0]LogTemp: Display: Siris transitions PASS: Rifle classes/components load
+[2026.12.09-04.04.18:453][  0]LogSkinnedAsset: Display: Waiting for skinned assets to be ready 0/1 (SK_Siris_Youyou) ...
+[2026.12.09-04.04.18:459][  0]LogTemp: Display: Siris transitions PASS: Rifle real cosmetic and original Lyra base preserved
+[2026.12.09-04.04.18:462][  0]LogTemp: Display: Siris transitions PASS: Rifle real linked layer instantiated, AnimationBlueprint mode
+[2026.12.09-04.04.18:462][  0]LogTemp: Display: Siris transitions PASS: Rifle extended instance stimulus properties exist with expected types
+[2026.12.09-04.04.22:491][409]LogTemp: Display: Siris transitions PASS: Rifle finite source/target observations; all requested bones exist
+[2026.12.09-04.04.22:491][409]LogTemp: Display: Siris transitions PASS: Rifle animated source foot changes more than 5cm
+[2026.12.09-04.04.22:491][409]LogTemp: Display: Siris transitions PASS: Rifle actual Idle/Start/Cycle/Stop states visited
+[2026.12.09-04.04.22:491][409]LogTemp: Display: Siris transitions PASS: Rifle actual JumpStart/FallLoop/FallLand states visited
+[2026.12.09-04.04.22:491][409]LogTemp: Display: Siris transitions PASS: Rifle forward has at least 0.5s continuous Cycle weight >0.99
+[2026.12.09-04.04.22:491][409]LogTemp: Display: Siris transitions PASS: Rifle left has at least 0.5s continuous Cycle weight >0.99
+[2026.12.09-04.04.22:492][409]LogTemp: Display: Siris transitions PASS: Rifle backward has at least 0.5s continuous Cycle weight >0.99
+[2026.12.09-04.04.22:492][409]LogTemp: Display: Siris transitions PASS: Rifle right has at least 0.5s continuous Cycle weight >0.99
+[2026.12.09-04.04.22:492][409]LogTemp: Display: Siris transitions PASS: Rifle diagonal has at least 0.5s continuous Cycle weight >0.99
+[2026.12.09-04.04.22:492][409]LogTemp: Display: Siris transitions PASS: Rifle extended long idle actually evaluates IdleBreak after countdown stimulus
+[2026.12.09-04.04.22:492][409]LogTemp: Display: Siris transitions PASS: Rifle actual active IdleBreak is interrupted by Start/Cycle movement
+[2026.12.09-04.04.22:492][409]LogTemp: Display: Siris transitions PASS: Rifle actual Base ADS property toggles on, holds and toggles off across animation ticks
+[2026.12.09-04.04.22:497][409]LogTemp: Display: Siris transitions PASS: Unarmed classes/components load
+[2026.12.09-04.04.22:499][409]LogTemp: Display: Siris transitions PASS: Unarmed real cosmetic and original Lyra base preserved
+[2026.12.09-04.04.22:501][409]LogTemp: Display: Siris transitions PASS: Unarmed real linked layer instantiated, AnimationBlueprint mode
+[2026.12.09-04.04.22:501][409]LogTemp: Display: Siris transitions PASS: Unarmed extended instance stimulus properties exist with expected types
+[2026.12.09-04.04.26:567][818]LogTemp: Display: Siris transitions PASS: Unarmed finite source/target observations; all requested bones exist
+[2026.12.09-04.04.26:567][818]LogTemp: Display: Siris transitions PASS: Unarmed animated source foot changes more than 5cm
+[2026.12.09-04.04.26:567][818]LogTemp: Display: Siris transitions PASS: Unarmed actual Idle/Start/Cycle/Stop states visited
+[2026.12.09-04.04.26:567][818]LogTemp: Display: Siris transitions PASS: Unarmed actual JumpStart/FallLoop/FallLand states visited
+[2026.12.09-04.04.26:567][818]LogTemp: Display: Siris transitions PASS: Unarmed forward has at least 0.5s continuous Cycle weight >0.99
+[2026.12.09-04.04.26:567][818]LogTemp: Display: Siris transitions PASS: Unarmed left has at least 0.5s continuous Cycle weight >0.99
+[2026.12.09-04.04.26:567][818]LogTemp: Display: Siris transitions PASS: Unarmed backward has at least 0.5s continuous Cycle weight >0.99
+[2026.12.09-04.04.26:567][818]LogTemp: Display: Siris transitions PASS: Unarmed right has at least 0.5s continuous Cycle weight >0.99
+[2026.12.09-04.04.26:567][818]LogTemp: Display: Siris transitions PASS: Unarmed diagonal has at least 0.5s continuous Cycle weight >0.99
+[2026.12.09-04.04.26:567][818]LogTemp: Display: Siris transitions PASS: Unarmed extended long idle actually evaluates IdleBreak after countdown stimulus
+[2026.12.09-04.04.26:567][818]LogTemp: Display: Siris transitions PASS: Unarmed actual active IdleBreak is interrupted by Start/Cycle movement
+[2026.12.09-04.04.26:567][818]LogTemp: Display: Siris transitions PASS: Unarmed actual Base ADS property toggles on, holds and toggles off across animation ticks
+[2026.12.09-04.04.27:780][818]LogInit: Display: 
+[2026.12.09-04.04.27:780][818]LogInit: Display: Success - 0 error(s), 0 warning(s)
+[2026.12.09-04.04.27:780][818]LogInit: Display: 
+Execution of commandlet took:  15.81 seconds, PeakPhysMemoryMB=3452 MB, PeakVirtMemoryMB=3390 MB
+[2026.12.09-04.04.29:872][818]LogToolsetRegistry: Display: Unregistering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.12.09-04.04.29:872][818]LogToolsetRegistry: Display: Unregistering Toolset AIAssistant.AIAssistantToolset
+[2026.12.09-04.04.29:872][818]LogToolsetRegistry: Display: Unregistering Toolset AutomationTestToolset.AutomationTestToolset
+[2026.12.09-04.04.29:872][818]LogToolsetRegistry: Display: Unregistering Toolset SlateInspectorToolset.SlateInspectorToolset
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/add_controls_for_selected_PY.add_controls_for_selected' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/add_null_above_selected_PY.add_null_above_selected' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_translation_rotation' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_translation_all' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_translation_x' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_translation_y' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_translation_z' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_rotation' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/align_items_PY.align_scale' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/rename_items_PY.search_replace_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/rename_items_PY.add_prefix_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/rename_items_PY.add_suffix_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/rename_items_PY.do_rename_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/set_bone_reference_pose_PY.set_bone_reference_pose' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/EditorToolset/Python/editor_toolset/toolsets/blueprint_PY.ContainerType' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/EditorToolset/Python/editor_toolset/toolsets/material_instance_PY.MaterialParameterType' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/AnimationAssistantToolset/Python/animation_toolset/toolsets/controlrig_PY.EventType' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:061][818]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/add_controls_for_selected_PY.ControlOutputFormat' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.12.09-04.04.30:066][818]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+[2026.12.09-04.04.30:066][818]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.12.09-04.04.30:383][818]LogShaderCompilers: Display: Exiting ShaderCompilingThread

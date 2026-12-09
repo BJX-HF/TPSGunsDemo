@@ -1,0 +1,3743 @@
+{
+  "audit_utc": "2026-10-23T23:30:33.152369+00:00",
+  "identity_evidence": "Docs/SirisYouyouAnimation/05-character-identity.md",
+  "read_only_audit": true,
+  "base_manifest_count": 167,
+  "unique_source_object_count": 167,
+  "unique_canonical_source_package_count": 167,
+  "base_manifest_skeleton_counts": {
+    "Game/Content/Characters/Girl/girl013b/girl013b_h_body01_skm_Skeleton.1": 20,
+    "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19": 116,
+    "Game/Content/Characters/Girl/girl013b/girl013b_face01_skm_Skeleton.0": 20,
+    "Game/Content/Characters/Girl/girl013b/girl013b_face02_skm.9": 11
+  },
+  "copied_base_file_count": 517,
+  "all_copied_base_files_match_saved_source": true,
+  "direct_animsequence_reference_count": 95,
+  "direct_reference_scope_counts": {
+    "jetboard": 5,
+    "base": 90
+  },
+  "direct_reference_checks": [
+    {
+      "reference": "/Game/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_base_add",
+      "scope": "jetboard",
+      "status": "exported",
+      "metadata": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Props\\Game\\Content\\Props\\Girl\\girl013b_prop01\\Anim\\girl013b_prop01_wp04a_skill01_base_add.uasset.json",
+      "type": "AnimSequence",
+      "skeleton": "Game/Content/Props/Girl/girl013b_prop01/girl013b_prop01_skm_Skeleton.2",
+      "companion": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Props\\Game\\Content\\Props\\Girl\\girl013b_prop01\\Anim\\girl013b_prop01_wp04a_skill01_base_add.ueanim",
+      "bytes": 634,
+      "sha256": "289e0fbc78a0b3af7b4fbfc99aa557a68013026e98ab9a8fe0b707e1ccb7a7ee"
+    },
+    {
+      "reference": "/Game/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_move_loop",
+      "scope": "jetboard",
+      "status": "exported",
+      "metadata": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Props\\Game\\Content\\Props\\Girl\\girl013b_prop01\\Anim\\girl013b_prop01_wp04a_skill01_move_loop.uasset.json",
+      "type": "AnimSequence",
+      "skeleton": "Game/Content/Props/Girl/girl013b_prop01/girl013b_prop01_skm_Skeleton.2",
+      "companion": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Props\\Game\\Content\\Props\\Girl\\girl013b_prop01\\Anim\\girl013b_prop01_wp04a_skill01_move_loop.ueanim",
+      "bytes": 2797,
+      "sha256": "1cd3692c369412b9fac9482f59196c6ff53679c9f6cf0b7ad04c1dee1ab34dfb"
+    },
+    {
+      "reference": "/Game/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_start",
+      "scope": "jetboard",
+      "status": "exported",
+      "metadata": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Props\\Game\\Content\\Props\\Girl\\girl013b_prop01\\Anim\\girl013b_prop01_wp04a_skill01_start.uasset.json",
+      "type": "AnimSequence",
+      "skeleton": "Game/Content/Props/Girl/girl013b_prop01/girl013b_prop01_skm_Skeleton.2",
+      "companion": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Props\\Game\\Content\\Props\\Girl\\girl013b_prop01\\Anim\\girl013b_prop01_wp04a_skill01_start.ueanim",
+      "bytes": 3685,
+      "sha256": "6c31d0e2fbb3a000d4a22f84e218a763c8311886b4078c09340c77cce2cb26ac"
+    },
+    {
+      "reference": "/Game/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_turn_l",
+      "scope": "jetboard",
+      "status": "exported",
+      "metadata": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Props\\Game\\Content\\Props\\Girl\\girl013b_prop01\\Anim\\girl013b_prop01_wp04a_skill01_turn_l.uasset.json",
+      "type": "AnimSequence",
+      "skeleton": "Game/Content/Props/Girl/girl013b_prop01/girl013b_prop01_skm_Skeleton.2",
+      "companion": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Props\\Game\\Content\\Props\\Girl\\girl013b_prop01\\Anim\\girl013b_prop01_wp04a_skill01_turn_l.ueanim",
+      "bytes": 628,
+      "sha256": "0a5fab66e91cfd9a799529f0353bdc4b19b8a64ab6df01a7fa014609856a7c52"
+    },
+    {
+      "reference": "/Game/Props/Girl/girl013b_prop01/Anim/girl013b_prop01_wp04a_skill01_turn_r",
+      "scope": "jetboard",
+      "status": "exported",
+      "metadata": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Props\\Game\\Content\\Props\\Girl\\girl013b_prop01\\Anim\\girl013b_prop01_wp04a_skill01_turn_r.uasset.json",
+      "type": "AnimSequence",
+      "skeleton": "Game/Content/Props/Girl/girl013b_prop01/girl013b_prop01_skm_Skeleton.2",
+      "companion": "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\SirisFreefinUEFormat\\Props\\Game\\Content\\Props\\Girl\\girl013b_prop01\\Anim\\girl013b_prop01_wp04a_skill01_turn_r.ueanim",
+      "bytes": 628,
+      "sha256": "3562903698583aec4557292dcedfc0b6de1a65682e766ef87fc95751927fbdf7"
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_001_base_reloadrun.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_001_base_reloadrun.girl013b_wp04a_001_base_reloadrun",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_base_reloadrun.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_001_base_reloadrush.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_001_base_reloadrush.girl013b_wp04a_001_base_reloadrush",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_base_reloadrush.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_001_base_reloadstand.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_001_base_reloadstand.girl013b_wp04a_001_base_reloadstand",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_base_reloadstand.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_stand.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_stand.girl013b_wp04a_aim_stand",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_stand.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_b.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_b.girl013b_wp04a_aim_walk_b",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_b.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_bl.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_bl.girl013b_wp04a_aim_walk_bl",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_bl.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_br.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_br.girl013b_wp04a_aim_walk_br",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_br.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_f.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_f.girl013b_wp04a_aim_walk_f",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_f.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_fl.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_fl.girl013b_wp04a_aim_walk_fl",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_fl.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_fr.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_fr.girl013b_wp04a_aim_walk_fr",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_fr.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_l.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_l.girl013b_wp04a_aim_walk_l",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_l.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_r.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_aim_walk_r.girl013b_wp04a_aim_walk_r",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_r.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_act_end.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_act_end.girl013b_wp04a_base_act_end",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_act_end.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_act_loop.1",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_act_loop.girl013b_wp04a_base_act_loop",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_act_loop.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_act_start.1",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_act_start.girl013b_wp04a_base_act_start",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_act_start.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_die.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_die.girl013b_wp04a_base_die",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_die.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_fall_end.1",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_fall_end.girl013b_wp04a_base_fall_end",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_end.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_fall_loop.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_fall_loop.girl013b_wp04a_base_fall_loop",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_loop.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_fall_start.1",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_fall_start.girl013b_wp04a_base_fall_start",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_start.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_idle01.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_idle01.girl013b_wp04a_base_idle01",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_idle01.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_idle02.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_idle02.girl013b_wp04a_base_idle02",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_idle02.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_jump_end.1",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_jump_end.girl013b_wp04a_base_jump_end",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_jump_end.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_jump_loop.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_jump_loop.girl013b_wp04a_base_jump_loop",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_jump_loop.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_jump_start.1",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_jump_start.girl013b_wp04a_base_jump_start",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_jump_start.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_end.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_end.girl013b_wp04a_base_run_end",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_end.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_loop.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_loop.girl013b_wp04a_base_run_loop",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_loop.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_pose_add.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_pose_add.girl013b_wp04a_base_run_pose_add",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_add.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_pose_b_add.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_pose_b_add.girl013b_wp04a_base_run_pose_b_add",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_b_add.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_pose_f_add.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_pose_f_add.girl013b_wp04a_base_run_pose_f_add",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_f_add.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_pose_l_add.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_pose_l_add.girl013b_wp04a_base_run_pose_l_add",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_l_add.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_pose_r_add.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_pose_r_add.girl013b_wp04a_base_run_pose_r_add",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_r_add.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_start_f.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_start_f.girl013b_wp04a_base_run_start_f",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_f.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_start_l.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_start_l.girl013b_wp04a_base_run_start_l",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_l.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_start_r.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_start_r.girl013b_wp04a_base_run_start_r",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_r.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_turnback_l.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_turnback_l.girl013b_wp04a_base_run_turnback_l",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_turnback_l.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_turnback_r.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_run_turnback_r.girl013b_wp04a_base_run_turnback_r",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_turnback_r.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_rush_end.1",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_rush_end.girl013b_wp04a_base_rush_end",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_end.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_rush_loop.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_rush_loop.girl013b_wp04a_base_rush_loop",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_loop.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_rush_start.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_rush_start.girl013b_wp04a_base_rush_start",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_start.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_rush_turnback_l.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_rush_turnback_l.girl013b_wp04a_base_rush_turnback_l",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_turnback_l.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_rush_turnback_r.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_rush_turnback_r.girl013b_wp04a_base_rush_turnback_r",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_turnback_r.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_stand.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_stand.girl013b_wp04a_base_stand",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_stand.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_walk_loop.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_base_walk_loop.girl013b_wp04a_base_walk_loop",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_walk_loop.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_bunker_move_fl.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_bunker_move_fl.girl013b_wp04a_bunker_move_fl",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_move_fl.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_bunker_start_l.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_bunker_start_l.girl013b_wp04a_bunker_start_l",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_start_l.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_bunker_start_r.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_bunker_start_r.girl013b_wp04a_bunker_start_r",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_start_r.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_crossover.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_crossover.girl013b_wp04a_crossover",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_crossover.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_halfbunker_move_fl.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_halfbunker_move_fl.girl013b_wp04a_halfbunker_move_fl",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_move_fl.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_halfbunker_start_l.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_halfbunker_start_l.girl013b_wp04a_halfbunker_start_l",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_start_l.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_halfbunker_start_r.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_halfbunker_start_r.girl013b_wp04a_halfbunker_start_r",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_start_r.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_hit_b.1",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_hit_b.girl013b_wp04a_hit_b",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_b.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_hit_dizzy_loop.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_hit_dizzy_loop.girl013b_wp04a_hit_dizzy_loop",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_dizzy_loop.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_hit_f.1",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_hit_f.girl013b_wp04a_hit_f",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_f.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_hithover_01.1",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_hithover_01.girl013b_wp04a_hithover_01",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hithover_01.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_hithover_02.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_hithover_02.girl013b_wp04a_hithover_02",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hithover_02.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_hithover_03.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_hithover_03.girl013b_wp04a_hithover_03",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hithover_03.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_b.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_b.girl013b_wp04a_shoot_run_b",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_b.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_bl.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_bl.girl013b_wp04a_shoot_run_bl",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_bl.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_br.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_br.girl013b_wp04a_shoot_run_br",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_br.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_f.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_f.girl013b_wp04a_shoot_run_f",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_f.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_fl.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_fl.girl013b_wp04a_shoot_run_fl",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_fl.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_fr.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_fr.girl013b_wp04a_shoot_run_fr",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_fr.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_l.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_l.girl013b_wp04a_shoot_run_l",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_l.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_r.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_run_r.girl013b_wp04a_shoot_run_r",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_r.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_stand.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_stand.girl013b_wp04a_shoot_stand",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_stand.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_stand_turn_l20.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_stand_turn_l20.girl013b_wp04a_shoot_stand_turn_l20",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_stand_turn_l20.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_stand_turn_r20.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_shoot_stand_turn_r20.girl013b_wp04a_shoot_stand_turn_r20",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_stand_turn_r20.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_dash.2",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_dash.girl013b_wp04a_skill01_dash",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_dash.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_dash_add.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_dash_add.girl013b_wp04a_skill01_dash_add",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_dash_add.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_move_attack_B.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_move_attack_B.girl013b_wp04a_skill01_move_attack_B",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_attack_B.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_move_loop.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_move_loop.girl013b_wp04a_skill01_move_loop",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_loop.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_move_loop_base.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_move_loop_base.girl013b_wp04a_skill01_move_loop_base",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_loop_base.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_special_attack_A.1",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_special_attack_A.girl013b_wp04a_skill01_special_attack_A",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_special_attack_A.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_special_attack_B.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_special_attack_B.girl013b_wp04a_skill01_special_attack_B",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_special_attack_B.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_sprint.1",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_sprint.girl013b_wp04a_skill01_sprint",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_sprint.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_start.1",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_start.girl013b_wp04a_skill01_start",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_start.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_turn_l.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_turn_l.girl013b_wp04a_skill01_turn_l",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_turn_l.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_turn_r.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill01_turn_r.girl013b_wp04a_skill01_turn_r",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_turn_r.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill03_end.1",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill03_end.girl013b_wp04a_skill03_end",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill03_end.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill03_start.3",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill03_start.girl013b_wp04a_skill03_start",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill03_start.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill04_end.3",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill04_end.girl013b_wp04a_skill04_end",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_end.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill04_special_idle_A.3",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill04_special_idle_A.girl013b_wp04a_skill04_special_idle_A",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_A.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill04_special_idle_A1.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill04_special_idle_A1.girl013b_wp04a_skill04_special_idle_A1",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_A1.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill04_special_idle_B.3",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill04_special_idle_B.girl013b_wp04a_skill04_special_idle_B",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_B.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill04_special_idle_B1.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill04_special_idle_B1.girl013b_wp04a_skill04_special_idle_B1",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_B1.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill04_start.2",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_skill04_start.girl013b_wp04a_skill04_start",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_start.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_special_01.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04a/girl013b_wp04a_special_01.girl013b_wp04a_special_01",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_special_01.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04b/girl013b_wp04b_001_base_reloadrun.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04b/girl013b_wp04b_001_base_reloadrun.girl013b_wp04b_001_base_reloadrun",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04b\\girl013b_wp04b_001_base_reloadrun.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04b/girl013b_wp04b_001_base_reloadrush.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04b/girl013b_wp04b_001_base_reloadrush.girl013b_wp04b_001_base_reloadrush",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04b\\girl013b_wp04b_001_base_reloadrush.ueanim"
+      ]
+    },
+    {
+      "reference": "Game/Content/Characters/Girl/girl013b/Anim/wp04b/girl013b_wp04b_001_base_reloadstand.0",
+      "scope": "base",
+      "status": "exported",
+      "source_object": "Game/Content/Characters/Girl/girl013b/Anim/wp04b/girl013b_wp04b_001_base_reloadstand.girl013b_wp04b_001_base_reloadstand",
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "files": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04b\\girl013b_wp04b_001_base_reloadstand.ueanim"
+      ]
+    }
+  ],
+  "same_basename_groups": [
+    {
+      "name": "girl013b_ui_accessory01",
+      "source_objects": [
+        "Game/Content/Characters/Girl/girl013b/Anim/girl013b_ui_accessory01.girl013b_ui_accessory01",
+        "Game/Content/Characters/Girl/girl013b/AnimPart00/girl013b_ui_accessory01.girl013b_ui_accessory01"
+      ],
+      "export_paths": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_accessory01.ueanim",
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_accessory01.ueanim"
+      ],
+      "preserved_separately": true,
+      "skeletons": [
+        "Game/Content/Characters/Girl/girl013b/girl013b_h_body01_skm_Skeleton.1",
+        "Game/Content/Characters/Girl/girl013b/girl013b_face01_skm_Skeleton.0"
+      ]
+    },
+    {
+      "name": "girl013b_ui_login01",
+      "source_objects": [
+        "Game/Content/Characters/Girl/girl013b/Anim/girl013b_ui_login01.girl013b_ui_login01",
+        "Game/Content/Characters/Girl/girl013b/AnimPart00/girl013b_ui_login01.girl013b_ui_login01"
+      ],
+      "export_paths": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_login01.ueanim",
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_login01.ueanim"
+      ],
+      "preserved_separately": true,
+      "skeletons": [
+        "Game/Content/Characters/Girl/girl013b/girl013b_h_body01_skm_Skeleton.1",
+        "Game/Content/Characters/Girl/girl013b/girl013b_face01_skm_Skeleton.0"
+      ]
+    },
+    {
+      "name": "girl013b_ui_seawave01",
+      "source_objects": [
+        "Game/Content/Characters/Girl/girl013b/Anim/girl013b_ui_seawave01.girl013b_ui_seawave01",
+        "Game/Content/Characters/Girl/girl013b/AnimPart00/girl013b_ui_seawave01.girl013b_ui_seawave01"
+      ],
+      "export_paths": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_seawave01.ueanim",
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_seawave01.ueanim"
+      ],
+      "preserved_separately": true,
+      "skeletons": [
+        "Game/Content/Characters/Girl/girl013b/girl013b_h_body01_skm_Skeleton.1",
+        "Game/Content/Characters/Girl/girl013b/girl013b_face01_skm_Skeleton.0"
+      ]
+    },
+    {
+      "name": "girl013b_ui_stand01",
+      "source_objects": [
+        "Game/Content/Characters/Girl/girl013b/Anim/girl013b_ui_stand01.girl013b_ui_stand01",
+        "Game/Content/Characters/Girl/girl013b/AnimPart00/girl013b_ui_stand01.girl013b_ui_stand01"
+      ],
+      "export_paths": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_stand01.ueanim",
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_stand01.ueanim"
+      ],
+      "preserved_separately": true,
+      "skeletons": [
+        "Game/Content/Characters/Girl/girl013b/girl013b_h_body01_skm_Skeleton.1",
+        "Game/Content/Characters/Girl/girl013b/girl013b_face01_skm_Skeleton.0"
+      ]
+    },
+    {
+      "name": "girl013b_ui_surfboard01",
+      "source_objects": [
+        "Game/Content/Characters/Girl/girl013b/Anim/girl013b_ui_surfboard01.girl013b_ui_surfboard01",
+        "Game/Content/Characters/Girl/girl013b/AnimPart00/girl013b_ui_surfboard01.girl013b_ui_surfboard01"
+      ],
+      "export_paths": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_surfboard01.ueanim",
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_surfboard01.ueanim"
+      ],
+      "preserved_separately": true,
+      "skeletons": [
+        "Game/Content/Characters/Girl/girl013b/girl013b_h_body01_skm_Skeleton.1",
+        "Game/Content/Characters/Girl/girl013b/girl013b_face01_skm_Skeleton.0"
+      ]
+    },
+    {
+      "name": "girl013b_ui_think01",
+      "source_objects": [
+        "Game/Content/Characters/Girl/girl013b/Anim/girl013b_ui_think01.girl013b_ui_think01",
+        "Game/Content/Characters/Girl/girl013b/AnimPart00/girl013b_ui_think01.girl013b_ui_think01"
+      ],
+      "export_paths": [
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_think01.ueanim",
+        "D:\\TPSGunsDemo\\TPSGunsDemo\\SourceArt\\Characters\\Siris_Youyou\\ExtractedAnimations\\UEFormat\\Base\\Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_think01.ueanim"
+      ],
+      "preserved_separately": true,
+      "skeletons": [
+        "Game/Content/Characters/Girl/girl013b/girl013b_h_body01_skm_Skeleton.1",
+        "Game/Content/Characters/Girl/girl013b/girl013b_face01_skm_Skeleton.0"
+      ]
+    }
+  ],
+  "indexed_base_animation_candidates": 167,
+  "missing_indexed_base_animation_candidates": [],
+  "pose_support_outside_167_manifest": [
+    {
+      "package": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Calf_L_POSE",
+      "type": "AnimSequence",
+      "name": "girl013b_Calf_L_POSE",
+      "frames": 12,
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "in_167_manifest": false,
+      "role": "calf/forearm corrective pose support"
+    },
+    {
+      "package": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Calf_L_POSE_PoseAsset",
+      "type": "PoseAsset",
+      "name": "girl013b_Calf_L_POSE_PoseAsset",
+      "frames": null,
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "in_167_manifest": false,
+      "role": "calf/forearm corrective pose support"
+    },
+    {
+      "package": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Calf_R_POSE",
+      "type": "AnimSequence",
+      "name": "girl013b_Calf_R_POSE",
+      "frames": 12,
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "in_167_manifest": false,
+      "role": "calf/forearm corrective pose support"
+    },
+    {
+      "package": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Calf_R_POSE_PoseAsset",
+      "type": "PoseAsset",
+      "name": "girl013b_Calf_R_POSE_PoseAsset",
+      "frames": null,
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "in_167_manifest": false,
+      "role": "calf/forearm corrective pose support"
+    },
+    {
+      "package": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Forearm_L_POSE",
+      "type": "AnimSequence",
+      "name": "girl013b_Forearm_L_POSE",
+      "frames": 10,
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "in_167_manifest": false,
+      "role": "calf/forearm corrective pose support"
+    },
+    {
+      "package": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Forearm_L_POSE_PoseAsset",
+      "type": "PoseAsset",
+      "name": "girl013b_Forearm_L_POSE_PoseAsset",
+      "frames": null,
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "in_167_manifest": false,
+      "role": "calf/forearm corrective pose support"
+    },
+    {
+      "package": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Forearm_R_POSE",
+      "type": "AnimSequence",
+      "name": "girl013b_Forearm_R_POSE",
+      "frames": 10,
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "in_167_manifest": false,
+      "role": "calf/forearm corrective pose support"
+    },
+    {
+      "package": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Forearm_R_POSE_PoseAsset",
+      "type": "PoseAsset",
+      "name": "girl013b_Forearm_R_POSE_PoseAsset",
+      "frames": null,
+      "skeleton": "Game/Content/Characters/Girl/girl013b/girl013b_body01_skm_Skeleton.19",
+      "in_167_manifest": false,
+      "role": "calf/forearm corrective pose support"
+    }
+  ],
+  "pose_scope_note": "These four corrective AnimSequence and four PoseAsset support packages were outside the original Anim/AnimPart00 filter. They are not missing locomotion or missing Montage clips. Toolchain notified to archive separately.",
+  "montage_scope_note": "95 reference targets count only properties whose ObjectName type is AnimSequence; Montage/BlendSpace configuration not converted as editable UE assets is not counted as missing animation.",
+  "base_errors": [],
+  "base_and_95_direct_reference_audit_passed": true,
+  "file_copy_checks": [
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_accessory01.uasset.girl013b_ui_accessory01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_accessory01.uasset.json",
+      "bytes": 15570,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_accessory01.ueanim",
+      "bytes": 1520770,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_login01.uasset.girl013b_ui_login01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_login01.uasset.json",
+      "bytes": 15697,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_login01.ueanim",
+      "bytes": 2232618,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_seawave01.uasset.girl013b_ui_seawave01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_seawave01.uasset.json",
+      "bytes": 31974,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_seawave01.ueanim",
+      "bytes": 1463632,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_stand01.uasset.girl013b_ui_stand01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_stand01.uasset.json",
+      "bytes": 15558,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_stand01.ueanim",
+      "bytes": 256398,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_surfboard01.uasset.girl013b_ui_surfboard01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_surfboard01.uasset.json",
+      "bytes": 20413,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_surfboard01.ueanim",
+      "bytes": 2125382,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_think01.uasset.girl013b_ui_think01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_think01.uasset.json",
+      "bytes": 15567,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\girl013b_ui_think01.ueanim",
+      "bytes": 2077790,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_aim_shoot_add.uasset.girl013b_wp04a_001_aim_shoot_add.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_aim_shoot_add.uasset.json",
+      "bytes": 17572,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_aim_shoot_add.ueanim",
+      "bytes": 76065,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_base_reloadrun.uasset.girl013b_wp04a_001_base_reloadrun.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_base_reloadrun.uasset.json",
+      "bytes": 14824,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_base_reloadrun.ueanim",
+      "bytes": 150136,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_base_reloadrush.uasset.girl013b_wp04a_001_base_reloadrush.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_base_reloadrush.uasset.json",
+      "bytes": 14826,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_base_reloadrush.ueanim",
+      "bytes": 154619,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_base_reloadstand.uasset.girl013b_wp04a_001_base_reloadstand.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_base_reloadstand.uasset.json",
+      "bytes": 14828,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_base_reloadstand.ueanim",
+      "bytes": 232358,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_shoot_add.uasset.girl013b_wp04a_001_shoot_add.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_shoot_add.uasset.json",
+      "bytes": 17568,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_001_shoot_add.ueanim",
+      "bytes": 74785,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_002_aim_shoot_add.uasset.girl013b_wp04a_002_aim_shoot_add.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_002_aim_shoot_add.uasset.json",
+      "bytes": 17584,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_002_aim_shoot_add.ueanim",
+      "bytes": 76069,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_002_shoot_add.uasset.girl013b_wp04a_002_shoot_add.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_002_shoot_add.uasset.json",
+      "bytes": 17580,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_002_shoot_add.ueanim",
+      "bytes": 74785,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_a_stand01.uasset.girl013b_wp04a_a_stand01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_a_stand01.uasset.json",
+      "bytes": 15258,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_a_stand01.ueanim",
+      "bytes": 211318,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_stand.uasset.girl013b_wp04a_aim_stand.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_stand.uasset.json",
+      "bytes": 14787,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_stand.ueanim",
+      "bytes": 163321,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_b.uasset.girl013b_wp04a_aim_walk_b.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_b.uasset.json",
+      "bytes": 14862,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_b.ueanim",
+      "bytes": 106420,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_bl.uasset.girl013b_wp04a_aim_walk_bl.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_bl.uasset.json",
+      "bytes": 14864,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_bl.ueanim",
+      "bytes": 97331,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_br.uasset.girl013b_wp04a_aim_walk_br.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_br.uasset.json",
+      "bytes": 14864,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_br.ueanim",
+      "bytes": 98363,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_f.uasset.girl013b_wp04a_aim_walk_f.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_f.uasset.json",
+      "bytes": 14862,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_f.ueanim",
+      "bytes": 101980,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_fl.uasset.girl013b_wp04a_aim_walk_fl.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_fl.uasset.json",
+      "bytes": 14864,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_fl.ueanim",
+      "bytes": 99339,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_fr.uasset.girl013b_wp04a_aim_walk_fr.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_fr.uasset.json",
+      "bytes": 14864,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_fr.ueanim",
+      "bytes": 107131,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_l.uasset.girl013b_wp04a_aim_walk_l.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_l.uasset.json",
+      "bytes": 14795,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_l.ueanim",
+      "bytes": 100592,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_r.uasset.girl013b_wp04a_aim_walk_r.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_r.uasset.json",
+      "bytes": 14795,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_aim_walk_r.ueanim",
+      "bytes": 98296,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_atob_idle01.uasset.girl013b_wp04a_atob_idle01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_atob_idle01.uasset.json",
+      "bytes": 22133,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_atob_idle01.ueanim",
+      "bytes": 316300,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_atoc_idle01.uasset.girl013b_wp04a_atoc_idle01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_atoc_idle01.uasset.json",
+      "bytes": 22093,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_atoc_idle01.ueanim",
+      "bytes": 325600,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_b1_stand01.uasset.girl013b_wp04a_b1_stand01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_b1_stand01.uasset.json",
+      "bytes": 17339,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_b1_stand01.ueanim",
+      "bytes": 168689,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_b1toa_idle01.uasset.girl013b_wp04a_b1toa_idle01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_b1toa_idle01.uasset.json",
+      "bytes": 19743,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_b1toa_idle01.ueanim",
+      "bytes": 332279,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_b1toc_idle01.uasset.girl013b_wp04a_b1toc_idle01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_b1toc_idle01.uasset.json",
+      "bytes": 22353,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_b1toc_idle01.ueanim",
+      "bytes": 344227,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_b_stand01.uasset.girl013b_wp04a_b_stand01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_b_stand01.uasset.json",
+      "bytes": 17339,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_b_stand01.ueanim",
+      "bytes": 172870,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_act_end.uasset.girl013b_wp04a_base_act_end.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_act_end.uasset.json",
+      "bytes": 14799,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_act_end.ueanim",
+      "bytes": 173902,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_act_loop.uasset.girl013b_wp04a_base_act_loop.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_act_loop.uasset.json",
+      "bytes": 17251,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_act_loop.ueanim",
+      "bytes": 150633,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_act_start.uasset.girl013b_wp04a_base_act_start.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_act_start.uasset.json",
+      "bytes": 17247,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_act_start.ueanim",
+      "bytes": 160544,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_born.uasset.girl013b_wp04a_base_born.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_born.uasset.json",
+      "bytes": 14793,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_born.ueanim",
+      "bytes": 263629,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_die.uasset.girl013b_wp04a_base_die.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_die.uasset.json",
+      "bytes": 14785,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_die.ueanim",
+      "bytes": 242578,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_end.uasset.girl013b_wp04a_base_fall_end.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_end.uasset.json",
+      "bytes": 16919,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_end.ueanim",
+      "bytes": 259005,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_loop.uasset.girl013b_wp04a_base_fall_loop.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_loop.uasset.json",
+      "bytes": 14796,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_loop.ueanim",
+      "bytes": 103752,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_start.uasset.girl013b_wp04a_base_fall_start.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_start.uasset.json",
+      "bytes": 17055,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_fall_start.ueanim",
+      "bytes": 96887,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_idle01.uasset.girl013b_wp04a_base_idle01.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_idle01.uasset.json",
+      "bytes": 18399,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_idle01.ueanim",
+      "bytes": 1027947,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_idle02.uasset.girl013b_wp04a_base_idle02.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_idle02.uasset.json",
+      "bytes": 18406,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_idle02.ueanim",
+      "bytes": 2198607,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_jump_end.uasset.girl013b_wp04a_base_jump_end.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_jump_end.uasset.json",
+      "bytes": 16911,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_jump_end.ueanim",
+      "bytes": 177433,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_jump_loop.uasset.girl013b_wp04a_base_jump_loop.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_jump_loop.uasset.json",
+      "bytes": 14796,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_jump_loop.ueanim",
+      "bytes": 107348,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_jump_start.uasset.girl013b_wp04a_base_jump_start.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_jump_start.uasset.json",
+      "bytes": 17058,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_jump_start.ueanim",
+      "bytes": 110191,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_end.uasset.girl013b_wp04a_base_run_end.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_end.uasset.json",
+      "bytes": 14818,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_end.ueanim",
+      "bytes": 219050,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_loop.uasset.girl013b_wp04a_base_run_loop.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_loop.uasset.json",
+      "bytes": 14752,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_loop.ueanim",
+      "bytes": 82293,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_add.uasset.girl013b_wp04a_base_run_pose_add.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_add.uasset.json",
+      "bytes": 12815,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_add.ueanim",
+      "bytes": 35539,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_b_add.uasset.girl013b_wp04a_base_run_pose_b_add.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_b_add.uasset.json",
+      "bytes": 14002,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_b_add.ueanim",
+      "bytes": 35545,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_f_add.uasset.girl013b_wp04a_base_run_pose_f_add.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_f_add.uasset.json",
+      "bytes": 14101,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_f_add.ueanim",
+      "bytes": 35545,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_l_add.uasset.girl013b_wp04a_base_run_pose_l_add.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_l_add.uasset.json",
+      "bytes": 14385,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_l_add.ueanim",
+      "bytes": 35545,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_r_add.uasset.girl013b_wp04a_base_run_pose_r_add.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_r_add.uasset.json",
+      "bytes": 14147,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_pose_r_add.ueanim",
+      "bytes": 35545,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_f.uasset.girl013b_wp04a_base_run_start_f.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_f.uasset.json",
+      "bytes": 14807,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_f.ueanim",
+      "bytes": 181170,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_l.uasset.girl013b_wp04a_base_run_start_l.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_l.uasset.json",
+      "bytes": 14801,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_l.ueanim",
+      "bytes": 218010,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_r.uasset.girl013b_wp04a_base_run_start_r.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_r.uasset.json",
+      "bytes": 14807,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_start_r.ueanim",
+      "bytes": 170242,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_turnback_l.uasset.girl013b_wp04a_base_run_turnback_l.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_turnback_l.uasset.json",
+      "bytes": 14803,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_turnback_l.ueanim",
+      "bytes": 226407,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_turnback_r.uasset.girl013b_wp04a_base_run_turnback_r.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_turnback_r.uasset.json",
+      "bytes": 14797,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_run_turnback_r.ueanim",
+      "bytes": 255411,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_end.uasset.girl013b_wp04a_base_rush_end.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_end.uasset.json",
+      "bytes": 16935,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_end.ueanim",
+      "bytes": 294241,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_loop.uasset.girl013b_wp04a_base_rush_loop.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_loop.uasset.json",
+      "bytes": 14882,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_loop.ueanim",
+      "bytes": 84740,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_start.uasset.girl013b_wp04a_base_rush_start.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_start.uasset.json",
+      "bytes": 14798,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_start.ueanim",
+      "bytes": 103031,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_turnback_l.uasset.girl013b_wp04a_base_rush_turnback_l.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_turnback_l.uasset.json",
+      "bytes": 14815,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_turnback_l.ueanim",
+      "bytes": 342418,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_turnback_r.uasset.girl013b_wp04a_base_rush_turnback_r.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_turnback_r.uasset.json",
+      "bytes": 14805,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_rush_turnback_r.ueanim",
+      "bytes": 298726,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_stand.uasset.girl013b_wp04a_base_stand.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_stand.uasset.json",
+      "bytes": 14728,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_stand.ueanim",
+      "bytes": 230404,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_walk_loop.uasset.girl013b_wp04a_base_walk_loop.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_walk_loop.uasset.json",
+      "bytes": 14802,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_base_walk_loop.ueanim",
+      "bytes": 79636,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_btoa_idle01.uasset.girl013b_wp04a_btoa_idle01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_btoa_idle01.uasset.json",
+      "bytes": 22282,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_btoa_idle01.ueanim",
+      "bytes": 302628,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_btoc_idle01.uasset.girl013b_wp04a_btoc_idle01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_btoc_idle01.uasset.json",
+      "bytes": 17345,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_btoc_idle01.ueanim",
+      "bytes": 322368,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_loop_l.uasset.girl013b_wp04a_bunker_loop_l.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_loop_l.uasset.json",
+      "bytes": 14800,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_loop_l.ueanim",
+      "bytes": 129013,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_loop_r.uasset.girl013b_wp04a_bunker_loop_r.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_loop_r.uasset.json",
+      "bytes": 14819,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_loop_r.ueanim",
+      "bytes": 128853,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_move_fl.uasset.girl013b_wp04a_bunker_move_fl.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_move_fl.uasset.json",
+      "bytes": 14802,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_move_fl.ueanim",
+      "bytes": 81716,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_move_fr.uasset.girl013b_wp04a_bunker_move_fr.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_move_fr.uasset.json",
+      "bytes": 14802,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_move_fr.ueanim",
+      "bytes": 80296,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_shoot_stand_l.uasset.girl013b_wp04a_bunker_shoot_stand_l.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_shoot_stand_l.uasset.json",
+      "bytes": 14814,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_shoot_stand_l.ueanim",
+      "bytes": 125002,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_shoot_stand_r.uasset.girl013b_wp04a_bunker_shoot_stand_r.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_shoot_stand_r.uasset.json",
+      "bytes": 14814,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_shoot_stand_r.ueanim",
+      "bytes": 126694,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_start_l.uasset.girl013b_wp04a_bunker_start_l.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_start_l.uasset.json",
+      "bytes": 14803,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_start_l.ueanim",
+      "bytes": 105364,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_start_r.uasset.girl013b_wp04a_bunker_start_r.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_start_r.uasset.json",
+      "bytes": 14803,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_bunker_start_r.ueanim",
+      "bytes": 109956,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_c_stand01.uasset.girl013b_wp04a_c_stand01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_c_stand01.uasset.json",
+      "bytes": 17333,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_c_stand01.ueanim",
+      "bytes": 170170,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_crossover.uasset.girl013b_wp04a_crossover.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_crossover.uasset.json",
+      "bytes": 14806,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_crossover.ueanim",
+      "bytes": 168297,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_ctoa_idle01.uasset.girl013b_wp04a_ctoa_idle01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_ctoa_idle01.uasset.json",
+      "bytes": 19738,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_ctoa_idle01.ueanim",
+      "bytes": 303568,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_ctob1_idle01.uasset.girl013b_wp04a_ctob1_idle01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_ctob1_idle01.uasset.json",
+      "bytes": 17418,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_ctob1_idle01.ueanim",
+      "bytes": 337883,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_loop_l.uasset.girl013b_wp04a_halfbunker_loop_l.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_loop_l.uasset.json",
+      "bytes": 14827,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_loop_l.ueanim",
+      "bytes": 127325,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_loop_r.uasset.girl013b_wp04a_halfbunker_loop_r.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_loop_r.uasset.json",
+      "bytes": 14827,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_loop_r.ueanim",
+      "bytes": 125325,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_move_fl.uasset.girl013b_wp04a_halfbunker_move_fl.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_move_fl.uasset.json",
+      "bytes": 14804,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_move_fl.ueanim",
+      "bytes": 103544,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_move_fr.uasset.girl013b_wp04a_halfbunker_move_fr.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_move_fr.uasset.json",
+      "bytes": 14804,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_move_fr.ueanim",
+      "bytes": 104624,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_start_l.uasset.girl013b_wp04a_halfbunker_start_l.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_start_l.uasset.json",
+      "bytes": 14830,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_start_l.ueanim",
+      "bytes": 72512,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_start_r.uasset.girl013b_wp04a_halfbunker_start_r.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_start_r.uasset.json",
+      "bytes": 14811,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_halfbunker_start_r.ueanim",
+      "bytes": 77872,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_add.uasset.girl013b_wp04a_hit_add.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_add.uasset.json",
+      "bytes": 19930,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_add.ueanim",
+      "bytes": 141209,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_b.uasset.girl013b_wp04a_hit_b.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_b.uasset.json",
+      "bytes": 16876,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_b.ueanim",
+      "bytes": 148473,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_dizzy_loop.uasset.girl013b_wp04a_hit_dizzy_loop.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_dizzy_loop.uasset.json",
+      "bytes": 14797,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_dizzy_loop.ueanim",
+      "bytes": 191576,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_f.uasset.girl013b_wp04a_hit_f.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_f.uasset.json",
+      "bytes": 16876,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hit_f.ueanim",
+      "bytes": 178021,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hithover_01.uasset.girl013b_wp04a_hithover_01.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hithover_01.uasset.json",
+      "bytes": 16911,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hithover_01.ueanim",
+      "bytes": 122263,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hithover_02.uasset.girl013b_wp04a_hithover_02.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hithover_02.uasset.json",
+      "bytes": 14790,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hithover_02.ueanim",
+      "bytes": 110367,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hithover_03.uasset.girl013b_wp04a_hithover_03.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hithover_03.uasset.json",
+      "bytes": 14791,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_hithover_03.ueanim",
+      "bytes": 215287,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_b.uasset.girl013b_wp04a_shoot_run_b.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_b.uasset.json",
+      "bytes": 14796,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_b.ueanim",
+      "bytes": 88259,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_bl.uasset.girl013b_wp04a_shoot_run_bl.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_bl.uasset.json",
+      "bytes": 14798,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_bl.ueanim",
+      "bytes": 83046,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_br.uasset.girl013b_wp04a_shoot_run_br.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_br.uasset.json",
+      "bytes": 14798,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_br.ueanim",
+      "bytes": 83898,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_f.uasset.girl013b_wp04a_shoot_run_f.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_f.uasset.json",
+      "bytes": 14796,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_f.ueanim",
+      "bytes": 83483,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_fl.uasset.girl013b_wp04a_shoot_run_fl.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_fl.uasset.json",
+      "bytes": 14798,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_fl.ueanim",
+      "bytes": 85106,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_fr.uasset.girl013b_wp04a_shoot_run_fr.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_fr.uasset.json",
+      "bytes": 14798,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_fr.ueanim",
+      "bytes": 84050,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_l.uasset.girl013b_wp04a_shoot_run_l.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_l.uasset.json",
+      "bytes": 14796,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_l.ueanim",
+      "bytes": 83763,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_r.uasset.girl013b_wp04a_shoot_run_r.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_r.uasset.json",
+      "bytes": 14796,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_run_r.ueanim",
+      "bytes": 83899,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_stand.uasset.girl013b_wp04a_shoot_stand.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_stand.uasset.json",
+      "bytes": 14730,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_stand.ueanim",
+      "bytes": 204495,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_stand_turn_l20.uasset.girl013b_wp04a_shoot_stand_turn_l20.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_stand_turn_l20.uasset.json",
+      "bytes": 14815,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_stand_turn_l20.ueanim",
+      "bytes": 110102,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_stand_turn_r20.uasset.girl013b_wp04a_shoot_stand_turn_r20.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_stand_turn_r20.uasset.json",
+      "bytes": 14815,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_shoot_stand_turn_r20.ueanim",
+      "bytes": 101650,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_show_idle01.uasset.girl013b_wp04a_show_idle01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_show_idle01.uasset.json",
+      "bytes": 24390,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_show_idle01.ueanim",
+      "bytes": 1537124,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_show_stand01.uasset.girl013b_wp04a_show_stand01.skeleton.json",
+      "bytes": 145766,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_show_stand01.uasset.json",
+      "bytes": 14378,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_show_stand01.ueanim",
+      "bytes": 262463,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_collide_A.uasset.girl013b_wp04a_skill01_collide_A.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_collide_A.uasset.json",
+      "bytes": 17945,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_collide_A.ueanim",
+      "bytes": 67457,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_dash.uasset.girl013b_wp04a_skill01_dash.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_dash.uasset.json",
+      "bytes": 19793,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_dash.ueanim",
+      "bytes": 176534,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_dash_add.uasset.girl013b_wp04a_skill01_dash_add.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_dash_add.uasset.json",
+      "bytes": 14402,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_dash_add.ueanim",
+      "bytes": 92126,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_end.uasset.girl013b_wp04a_skill01_end.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_end.uasset.json",
+      "bytes": 20369,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_end.ueanim",
+      "bytes": 258299,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_falling.uasset.girl013b_wp04a_skill01_falling.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_falling.uasset.json",
+      "bytes": 17938,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_falling.ueanim",
+      "bytes": 89359,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_add.uasset.girl013b_wp04a_skill01_move_add.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_add.uasset.json",
+      "bytes": 8020,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_add.ueanim",
+      "bytes": 35422,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_add_base.uasset.girl013b_wp04a_skill01_move_add_base.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_add_base.uasset.json",
+      "bytes": 7421,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_add_base.ueanim",
+      "bytes": 35437,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_attack_B.uasset.girl013b_wp04a_skill01_move_attack_B.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_attack_B.uasset.json",
+      "bytes": 14966,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_attack_B.ueanim",
+      "bytes": 186577,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_base_add.uasset.girl013b_wp04a_skill01_move_base_add.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_base_add.uasset.json",
+      "bytes": 14348,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_base_add.ueanim",
+      "bytes": 35437,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_idle.uasset.girl013b_wp04a_skill01_move_idle.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_idle.uasset.json",
+      "bytes": 17750,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_idle.ueanim",
+      "bytes": 194997,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_loop.uasset.girl013b_wp04a_skill01_move_loop.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_loop.uasset.json",
+      "bytes": 14921,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_loop.ueanim",
+      "bytes": 272477,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_loop_base.uasset.girl013b_wp04a_skill01_move_loop_base.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_loop_base.uasset.json",
+      "bytes": 12921,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_move_loop_base.ueanim",
+      "bytes": 35440,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_rush_loop.uasset.girl013b_wp04a_skill01_rush_loop.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_rush_loop.uasset.json",
+      "bytes": 17988,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_rush_loop.ueanim",
+      "bytes": 94085,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_special_attack_A.uasset.girl013b_wp04a_skill01_special_attack_A.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_special_attack_A.uasset.json",
+      "bytes": 18079,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_special_attack_A.ueanim",
+      "bytes": 241078,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_special_attack_B.uasset.girl013b_wp04a_skill01_special_attack_B.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_special_attack_B.uasset.json",
+      "bytes": 14941,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_special_attack_B.ueanim",
+      "bytes": 300118,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_special_attack_B_sprint.uasset.girl013b_wp04a_skill01_special_attack_B_sprint.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_special_attack_B_sprint.uasset.json",
+      "bytes": 10600,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_special_attack_B_sprint.ueanim",
+      "bytes": 59451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_sprint.uasset.girl013b_wp04a_skill01_sprint.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_sprint.uasset.json",
+      "bytes": 17941,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_sprint.ueanim",
+      "bytes": 135864,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_start.uasset.girl013b_wp04a_skill01_start.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_start.uasset.json",
+      "bytes": 17270,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_start.ueanim",
+      "bytes": 185165,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_turn_l.uasset.girl013b_wp04a_skill01_turn_l.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_turn_l.uasset.json",
+      "bytes": 14683,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_turn_l.ueanim",
+      "bytes": 35416,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_turn_r.uasset.girl013b_wp04a_skill01_turn_r.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_turn_r.uasset.json",
+      "bytes": 14519,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill01_turn_r.ueanim",
+      "bytes": 35416,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill03_end.uasset.girl013b_wp04a_skill03_end.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill03_end.uasset.json",
+      "bytes": 17374,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill03_end.ueanim",
+      "bytes": 311447,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill03_start.uasset.girl013b_wp04a_skill03_start.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill03_start.uasset.json",
+      "bytes": 22007,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill03_start.ueanim",
+      "bytes": 340369,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_attack.uasset.girl013b_wp04a_skill04_attack.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_attack.uasset.json",
+      "bytes": 14854,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_attack.ueanim",
+      "bytes": 50536,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_end.uasset.girl013b_wp04a_skill04_end.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_end.uasset.json",
+      "bytes": 22214,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_end.ueanim",
+      "bytes": 108415,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_rush.uasset.girl013b_wp04a_skill04_rush.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_rush.uasset.json",
+      "bytes": 10425,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_rush.ueanim",
+      "bytes": 107478,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_attack.uasset.girl013b_wp04a_skill04_special_attack.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_attack.uasset.json",
+      "bytes": 10535,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_attack.ueanim",
+      "bytes": 104068,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_A.uasset.girl013b_wp04a_skill04_special_idle_A.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_A.uasset.json",
+      "bytes": 22185,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_A.ueanim",
+      "bytes": 726488,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_A1.uasset.girl013b_wp04a_skill04_special_idle_A1.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_A1.uasset.json",
+      "bytes": 14772,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_A1.ueanim",
+      "bytes": 35443,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_B.uasset.girl013b_wp04a_skill04_special_idle_B.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_B.uasset.json",
+      "bytes": 22195,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_B.ueanim",
+      "bytes": 784888,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_B1.uasset.girl013b_wp04a_skill04_special_idle_B1.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_B1.uasset.json",
+      "bytes": 14772,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_special_idle_B1.ueanim",
+      "bytes": 35443,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_start.uasset.girl013b_wp04a_skill04_start.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_start.uasset.json",
+      "bytes": 19890,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_skill04_start.ueanim",
+      "bytes": 249953,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_special_01.uasset.girl013b_wp04a_special_01.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_special_01.uasset.json",
+      "bytes": 14795,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04a\\girl013b_wp04a_special_01.ueanim",
+      "bytes": 234200,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04b\\girl013b_wp04b_001_base_reloadrun.uasset.girl013b_wp04b_001_base_reloadrun.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04b\\girl013b_wp04b_001_base_reloadrun.uasset.json",
+      "bytes": 14824,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04b\\girl013b_wp04b_001_base_reloadrun.ueanim",
+      "bytes": 158008,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04b\\girl013b_wp04b_001_base_reloadrush.uasset.girl013b_wp04b_001_base_reloadrush.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04b\\girl013b_wp04b_001_base_reloadrush.uasset.json",
+      "bytes": 14826,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04b\\girl013b_wp04b_001_base_reloadrush.ueanim",
+      "bytes": 146315,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04b\\girl013b_wp04b_001_base_reloadstand.uasset.girl013b_wp04b_001_base_reloadstand.skeleton.json",
+      "bytes": 336451,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04b\\girl013b_wp04b_001_base_reloadstand.uasset.json",
+      "bytes": 14828,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\Anim\\wp04b\\girl013b_wp04b_001_base_reloadstand.ueanim",
+      "bytes": 226770,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_a_stand01.uasset.girl013b_a_stand01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_a_stand01.uasset.json",
+      "bytes": 86504,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_a_stand01.ueanim",
+      "bytes": 40317,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_atob_idle01.uasset.girl013b_atob_idle01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_atob_idle01.uasset.json",
+      "bytes": 110272,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_atob_idle01.ueanim",
+      "bytes": 74227,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_atoc_idle01.uasset.girl013b_atoc_idle01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_atoc_idle01.uasset.json",
+      "bytes": 109931,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_atoc_idle01.ueanim",
+      "bytes": 73743,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_b1_stand01.uasset.girl013b_b1_stand01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_b1_stand01.uasset.json",
+      "bytes": 86921,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_b1_stand01.ueanim",
+      "bytes": 40544,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_b1toa_idle01.uasset.girl013b_b1toa_idle01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_b1toa_idle01.uasset.json",
+      "bytes": 86852,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_b1toa_idle01.ueanim",
+      "bytes": 76286,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_b1toc_idle01.uasset.girl013b_b1toc_idle01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_b1toc_idle01.uasset.json",
+      "bytes": 92569,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_b1toc_idle01.ueanim",
+      "bytes": 82350,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_b_stand01.uasset.girl013b_b_stand01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_b_stand01.uasset.json",
+      "bytes": 86526,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_b_stand01.ueanim",
+      "bytes": 40585,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_btoa_idle01.uasset.girl013b_btoa_idle01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_btoa_idle01.uasset.json",
+      "bytes": 85438,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_btoa_idle01.ueanim",
+      "bytes": 70667,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_btoc_idle01.uasset.girl013b_btoc_idle01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_btoc_idle01.uasset.json",
+      "bytes": 105072,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_btoc_idle01.ueanim",
+      "bytes": 65191,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_c_stand01.uasset.girl013b_c_stand01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_c_stand01.uasset.json",
+      "bytes": 86919,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_c_stand01.ueanim",
+      "bytes": 40965,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ctoa_idle01.uasset.girl013b_ctoa_idle01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ctoa_idle01.uasset.json",
+      "bytes": 99345,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ctoa_idle01.ueanim",
+      "bytes": 78979,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ctob1_idle01.uasset.girl013b_ctob1_idle01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ctob1_idle01.uasset.json",
+      "bytes": 101019,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ctob1_idle01.ueanim",
+      "bytes": 79842,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_base_idle01.uasset.girl013b_fight_base_idle01.skeleton.json",
+      "bytes": 2913,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_base_idle01.uasset.json",
+      "bytes": 784220,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_base_idle01.ueanim",
+      "bytes": 14430,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_base_idle02.uasset.girl013b_fight_base_idle02.skeleton.json",
+      "bytes": 2913,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_base_idle02.uasset.json",
+      "bytes": 1428236,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_base_idle02.ueanim",
+      "bytes": 26086,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_basepose.uasset.girl013b_fight_basepose.skeleton.json",
+      "bytes": 2913,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_basepose.uasset.json",
+      "bytes": 9756,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_basepose.ueanim",
+      "bytes": 453,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_die01.uasset.girl013b_fight_die01.skeleton.json",
+      "bytes": 2913,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_die01.uasset.json",
+      "bytes": 149362,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_die01.ueanim",
+      "bytes": 2956,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_hurt01.uasset.girl013b_fight_hurt01.skeleton.json",
+      "bytes": 2913,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_hurt01.uasset.json",
+      "bytes": 137586,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_hurt01.ueanim",
+      "bytes": 2751,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_skill03.uasset.girl013b_fight_skill03.skeleton.json",
+      "bytes": 2913,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_skill03.uasset.json",
+      "bytes": 264204,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_skill03.ueanim",
+      "bytes": 5034,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_skill03_end.uasset.girl013b_fight_skill03_end.skeleton.json",
+      "bytes": 2913,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_skill03_end.uasset.json",
+      "bytes": 190292,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_skill03_end.ueanim",
+      "bytes": 3718,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_skill03_start.uasset.girl013b_fight_skill03_start.skeleton.json",
+      "bytes": 2913,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_skill03_start.uasset.json",
+      "bytes": 295999,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_skill03_start.ueanim",
+      "bytes": 5636,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_skill04_end.uasset.girl013b_fight_skill04_end.skeleton.json",
+      "bytes": 2913,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_skill04_end.uasset.json",
+      "bytes": 99691,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_skill04_end.ueanim",
+      "bytes": 2086,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_skill04_start.uasset.girl013b_fight_skill04_start.skeleton.json",
+      "bytes": 2913,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_skill04_start.uasset.json",
+      "bytes": 160157,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_skill04_start.ueanim",
+      "bytes": 3180,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_stand01.uasset.girl013b_fight_stand01.skeleton.json",
+      "bytes": 2913,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_stand01.uasset.json",
+      "bytes": 224342,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_fight_stand01.ueanim",
+      "bytes": 4314,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_show_idle01.uasset.girl013b_show_idle01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_show_idle01.uasset.json",
+      "bytes": 645045,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_show_idle01.ueanim",
+      "bytes": 380875,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_accessory01.uasset.girl013b_ui_accessory01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_accessory01.uasset.json",
+      "bytes": 1025579,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_accessory01.ueanim",
+      "bytes": 263043,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_login01.uasset.girl013b_ui_login01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_login01.uasset.json",
+      "bytes": 846582,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_login01.ueanim",
+      "bytes": 372363,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_seawave01.uasset.girl013b_ui_seawave01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_seawave01.uasset.json",
+      "bytes": 930297,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_seawave01.ueanim",
+      "bytes": 327828,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_stand01.uasset.girl013b_ui_stand01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_stand01.uasset.json",
+      "bytes": 222459,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_stand01.ueanim",
+      "bytes": 52607,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_surfboard01.uasset.girl013b_ui_surfboard01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_surfboard01.uasset.json",
+      "bytes": 1028603,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_surfboard01.ueanim",
+      "bytes": 470163,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_think01.uasset.girl013b_ui_think01.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_think01.uasset.json",
+      "bytes": 1337978,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_ui_think01.ueanim",
+      "bytes": 346559,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_victory.uasset.girl013b_victory.skeleton.json",
+      "bytes": 37640,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_victory.uasset.json",
+      "bytes": 216426,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\AnimPart00\\girl013b_victory.ueanim",
+      "bytes": 124972,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\girl013b_body01_skm.uasset.json",
+      "bytes": 35609,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\girl013b_body01_skm.uemodel",
+      "bytes": 3125841,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\girl013b_body01_skm_Skeleton.uasset.bones.json",
+      "bytes": 246099,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\girl013b_body01_skm_Skeleton.uasset.json",
+      "bytes": 374623,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\girl013b_body01_skm_Skeleton.uemodel",
+      "bytes": 28518,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\girl013b_face01_skm_Skeleton.uemodel",
+      "bytes": 3080,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\girl013b_face02_skm\\girl013b_face02_skm_Skeleton.uemodel",
+      "bytes": 346,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\girl013b_h_body01_skm.uasset.json",
+      "bytes": 21982,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\girl013b_h_body01_skm.uemodel",
+      "bytes": 4507366,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\girl013b_h_body01_skm_Skeleton.uasset.bones.json",
+      "bytes": 114147,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\girl013b_h_body01_skm_Skeleton.uasset.json",
+      "bytes": 158310,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "Game\\Content\\Characters\\Girl\\girl013b\\girl013b_h_body01_skm_Skeleton.uemodel",
+      "bytes": 12293,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "inventory.json",
+      "bytes": 25836,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "results.json",
+      "bytes": 116726,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "runs\\20261023T232350698Z\\inventory.json",
+      "bytes": 25836,
+      "matches_saved_source": true
+    },
+    {
+      "relative_path": "runs\\20261023T232350698Z\\results.json",
+      "bytes": 116726,
+      "matches_saved_source": true
+    }
+  ]
+}

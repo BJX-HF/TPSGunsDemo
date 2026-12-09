@@ -1,0 +1,227 @@
+[
+  {
+    "Type": "SkeletalMeshSocket",
+    "Name": "SkeletalMeshSocket_0",
+    "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Class": "UScriptClass'SkeletalMeshSocket'",
+    "Outer": {
+      "ObjectName": "Skeleton'girl013b_prop01_skm_Skeleton'",
+      "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/girl013b_prop01_skm_Skeleton.2"
+    },
+    "Properties": {
+      "SocketName": "Socket01",
+      "BoneName": "root_01"
+    }
+  },
+  {
+    "Type": "SkeletalMeshSocket",
+    "Name": "SkeletalMeshSocket_1",
+    "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+    "Class": "UScriptClass'SkeletalMeshSocket'",
+    "Outer": {
+      "ObjectName": "Skeleton'girl013b_prop01_skm_Skeleton'",
+      "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/girl013b_prop01_skm_Skeleton.2"
+    },
+    "Properties": {
+      "SocketName": "SocketTail",
+      "BoneName": "FootIKPoint02"
+    }
+  },
+  {
+    "Type": "Skeleton",
+    "Name": "girl013b_prop01_skm_Skeleton",
+    "Flags": "RF_Public | RF_Standalone | RF_WasLoaded | RF_LoadCompleted",
+    "Class": "UScriptClass'Skeleton'",
+    "Package": "Game/Content/Props/Girl/girl013b_prop01/girl013b_prop01_skm_Skeleton",
+    "Properties": {
+      "BoneTree": [
+        {
+          "TranslationRetargetingMode": "EBoneTranslationRetargetingMode::Animation"
+        },
+        {
+          "TranslationRetargetingMode": "EBoneTranslationRetargetingMode::Animation"
+        },
+        {
+          "TranslationRetargetingMode": "EBoneTranslationRetargetingMode::Animation"
+        },
+        {
+          "TranslationRetargetingMode": "EBoneTranslationRetargetingMode::Animation"
+        },
+        {
+          "TranslationRetargetingMode": "EBoneTranslationRetargetingMode::Animation"
+        }
+      ],
+      "Sockets": [
+        {
+          "ObjectName": "SkeletalMeshSocket'girl013b_prop01_skm_Skeleton:SkeletalMeshSocket_0'",
+          "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/girl013b_prop01_skm_Skeleton.0"
+        },
+        {
+          "ObjectName": "SkeletalMeshSocket'girl013b_prop01_skm_Skeleton:SkeletalMeshSocket_1'",
+          "ObjectPath": "Game/Content/Props/Girl/girl013b_prop01/girl013b_prop01_skm_Skeleton.1"
+        }
+      ],
+      "SlotGroups": [
+        {
+          "GroupName": "DefaultGroup",
+          "SlotNames": [
+            "DefaultSlot"
+          ]
+        }
+      ]
+    },
+    "ReferenceSkeleton": {
+      "FinalRefBoneInfo": [
+        {
+          "Name": "root_01",
+          "ParentIndex": -1
+        },
+        {
+          "Name": "Control_All",
+          "ParentIndex": 0
+        },
+        {
+          "Name": "Bone_M",
+          "ParentIndex": 1
+        },
+        {
+          "Name": "FootIKPoint01",
+          "ParentIndex": 1
+        },
+        {
+          "Name": "FootIKPoint02",
+          "ParentIndex": 1
+        }
+      ],
+      "FinalRefBonePose": [
+        {
+          "Rotation": {
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": -2.9802326E-08,
+            "W": 1.0,
+            "IsNormalized": true,
+            "Size": 1.0,
+            "SizeSquared": 1.0
+          },
+          "Translation": {
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "Scale3D": {
+            "X": 0.99999994,
+            "Y": 0.99999994,
+            "Z": 1.0
+          },
+          "IsRotationNormalized": true
+        },
+        {
+          "Rotation": {
+            "X": -0.4999998,
+            "Y": 0.50000024,
+            "Z": 0.4999995,
+            "W": -0.5000005,
+            "IsNormalized": true,
+            "Size": 1.0,
+            "SizeSquared": 1.0
+          },
+          "Translation": {
+            "X": 2.8857613,
+            "Y": -2.3841858E-07,
+            "Z": 60.0
+          },
+          "Scale3D": {
+            "X": 1.0,
+            "Y": 1.0,
+            "Z": 1.0
+          },
+          "IsRotationNormalized": true
+        },
+        {
+          "Rotation": {
+            "X": 1.0,
+            "Y": -7.212182E-07,
+            "Z": 2.6027425E-07,
+            "W": 1.2517187E-07,
+            "IsNormalized": true,
+            "Size": 1.0,
+            "SizeSquared": 1.0
+          },
+          "Translation": {
+            "X": -1.12268786E-07,
+            "Y": 6.9201815E-06,
+            "Z": 1.5745151E-06
+          },
+          "Scale3D": {
+            "X": 1.0000001,
+            "Y": 1.0000001,
+            "Z": 1.0000001
+          },
+          "IsRotationNormalized": true
+        },
+        {
+          "Rotation": {
+            "X": 0.7071075,
+            "Y": -5.126121E-07,
+            "Z": -0.7071061,
+            "W": -5.1261304E-07,
+            "IsNormalized": true,
+            "Size": 1.0,
+            "SizeSquared": 1.0
+          },
+          "Translation": {
+            "X": 5.4481163E-05,
+            "Y": 31.539375,
+            "Z": 4.868455
+          },
+          "Scale3D": {
+            "X": 0.999999,
+            "Y": 1.0,
+            "Z": 0.999999
+          },
+          "IsRotationNormalized": true
+        },
+        {
+          "Rotation": {
+            "X": 0.70710784,
+            "Y": -7.233457E-07,
+            "Z": -0.70710576,
+            "W": -7.233478E-07,
+            "IsNormalized": true,
+            "Size": 1.0,
+            "SizeSquared": 1.0
+          },
+          "Translation": {
+            "X": -7.786378E-05,
+            "Y": -30.634182,
+            "Z": 6.2406435
+          },
+          "Scale3D": {
+            "X": 1.0,
+            "Y": 1.0,
+            "Z": 0.999999
+          },
+          "IsRotationNormalized": true
+        }
+      ],
+      "FinalNameToIndexMap": {
+        "root_01": 0,
+        "Control_All": 1,
+        "Bone_M": 2,
+        "FootIKPoint01": 3,
+        "FootIKPoint02": 4
+      }
+    },
+    "Guid": "FBE2DA17-4D2F1FAA-A3E04B82-C81EF2D0",
+    "AnimRetargetSources": {},
+    "NameMappings": {
+      "AnimationCurves": {
+        "GuidMap": null,
+        "UidMap": null,
+        "CurveMetaDataMap": {}
+      }
+    },
+    "ExistingMarkerNames": null
+  }
+]

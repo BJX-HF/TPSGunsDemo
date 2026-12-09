@@ -1,0 +1,2556 @@
+{
+  "scope": "Common-frame V1/V2 low-ankle audit. Actual Cycle state does not imply settled direction input.",
+  "input_sha256": {
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-comparison-v2.json": "355201e3c832679f85608617c18694c740fa35ee7097d4564cd4a1690356b74f",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-candidate.json": "42c05fa11938dfb0d6168af910e4fd10ef604618c23f4bbb08f2dfbe8435fdee",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\extended-candidate-v2.json": "d183e8d5ca6e86012e258e12c6720527bb3134c90ff09f8a77536b085885a46f"
+  },
+  "rows": [
+    {
+      "style": "Rifle",
+      "direction": "backward",
+      "domain": "source_bones",
+      "bone": "foot_l",
+      "common_frames": {
+        "all": {
+          "frames": [
+            508,
+            509,
+            510,
+            511,
+            512,
+            513,
+            543,
+            544,
+            545,
+            546,
+            576,
+            577,
+            578,
+            579,
+            580,
+            608,
+            609,
+            610,
+            611,
+            612,
+            613,
+            643,
+            644,
+            645,
+            646
+          ],
+          "statistics": {
+            "before": {
+              "count": 25,
+              "min": 11.688948376917986,
+              "median": 64.07343986464379,
+              "p95": 174.0862617210951,
+              "p99": 192.39965299986437,
+              "max": 192.65759170704192,
+              "mean": 68.20584909539922
+            },
+            "after": {
+              "count": 25,
+              "min": 1.106732668857861,
+              "median": 28.993018334775154,
+              "p95": 147.17109004036055,
+              "p99": 171.31110146764894,
+              "max": 171.57779915868775,
+              "mean": 36.312076965844966
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            508,
+            509,
+            510,
+            511,
+            512,
+            513,
+            543,
+            544,
+            545,
+            546,
+            576,
+            577,
+            578,
+            579,
+            580,
+            608,
+            609,
+            610,
+            611,
+            612,
+            613,
+            643,
+            644,
+            645,
+            646
+          ],
+          "statistics": {
+            "before": {
+              "count": 25,
+              "min": 11.688948376917986,
+              "median": 64.07343986464379,
+              "p95": 174.0862617210951,
+              "p99": 192.39965299986437,
+              "max": 192.65759170704192,
+              "mean": 68.20584909539922
+            },
+            "after": {
+              "count": 25,
+              "min": 1.106732668857861,
+              "median": 28.993018334775154,
+              "p95": 147.17109004036055,
+              "p99": 171.31110146764894,
+              "max": 171.57779915868775,
+              "mean": 36.312076965844966
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [],
+          "statistics": {
+            "before": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            },
+            "after": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            }
+          }
+        }
+      },
+      "only_v1_frames": [],
+      "only_v2_frames": []
+    },
+    {
+      "style": "Rifle",
+      "direction": "backward",
+      "domain": "source_bones",
+      "bone": "foot_r",
+      "common_frames": {
+        "all": {
+          "frames": [
+            489,
+            490,
+            491,
+            492,
+            493,
+            494,
+            495,
+            496,
+            497,
+            524,
+            525,
+            526,
+            527,
+            528,
+            529,
+            530,
+            558,
+            559,
+            560,
+            561,
+            562,
+            563,
+            591,
+            592,
+            593,
+            594,
+            595,
+            596,
+            597,
+            624,
+            625,
+            626,
+            627,
+            628,
+            629,
+            630,
+            658,
+            659,
+            660,
+            661,
+            662,
+            663
+          ],
+          "statistics": {
+            "before": {
+              "count": 42,
+              "min": 30.525239494360665,
+              "median": 108.4508695241548,
+              "p95": 179.3439512919328,
+              "p99": 224.0976344630216,
+              "max": 247.2444528422652,
+              "mean": 110.72844517126099
+            },
+            "after": {
+              "count": 42,
+              "min": 29.18121098527431,
+              "median": 33.843056256056045,
+              "p95": 290.9348788685819,
+              "p99": 335.2718980924061,
+              "max": 344.46553514340843,
+              "mean": 89.3067650916947
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            524,
+            525,
+            526,
+            527,
+            528,
+            529,
+            530,
+            558,
+            559,
+            560,
+            561,
+            562,
+            563,
+            591,
+            592,
+            593,
+            594,
+            595,
+            596,
+            597,
+            624,
+            625,
+            626,
+            627,
+            628,
+            629,
+            630,
+            658,
+            659,
+            660,
+            661,
+            662,
+            663
+          ],
+          "statistics": {
+            "before": {
+              "count": 33,
+              "min": 30.525239494360665,
+              "median": 107.3457791411306,
+              "p95": 141.36166586213233,
+              "p99": 145.91628813926908,
+              "max": 145.92804389359665,
+              "mean": 97.12074870059324
+            },
+            "after": {
+              "count": 33,
+              "min": 29.249936240976965,
+              "median": 29.3226103451577,
+              "p95": 144.4519248117643,
+              "p99": 185.12264667447317,
+              "max": 185.1311255725483,
+              "mean": 51.70436238525619
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [
+            489,
+            490,
+            491,
+            492,
+            493,
+            494,
+            495,
+            496,
+            497
+          ],
+          "statistics": {
+            "before": {
+              "count": 9,
+              "min": 93.16993597135634,
+              "median": 168.59034773931137,
+              "p95": 224.66219100885698,
+              "p99": 242.72800047558357,
+              "max": 247.2444528422652,
+              "mean": 160.6233322303761
+            },
+            "after": {
+              "count": 9,
+              "min": 29.18121098527431,
+              "median": 244.3773356236268,
+              "p95": 335.4961331424306,
+              "p99": 342.67165474321286,
+              "max": 344.46553514340843,
+              "mean": 227.18224168196926
+            }
+          }
+        }
+      },
+      "only_v1_frames": [],
+      "only_v2_frames": []
+    },
+    {
+      "style": "Rifle",
+      "direction": "backward",
+      "domain": "target_bones",
+      "bone": "足首D_L",
+      "common_frames": {
+        "all": {
+          "frames": [
+            509,
+            510,
+            511,
+            512,
+            513,
+            543,
+            544,
+            545,
+            546,
+            576,
+            577,
+            578,
+            579,
+            580,
+            609,
+            610,
+            611,
+            612,
+            613,
+            643,
+            644,
+            645,
+            646
+          ],
+          "statistics": {
+            "before": {
+              "count": 23,
+              "min": 11.688973797742683,
+              "median": 64.07315199173232,
+              "p95": 100.74040157518846,
+              "p99": 103.84000228297909,
+              "max": 104.09993941964967,
+              "mean": 57.430672204789005
+            },
+            "after": {
+              "count": 23,
+              "min": 1.1067344617963844,
+              "median": 28.208251477626384,
+              "p95": 52.112064787451175,
+              "p99": 53.67706790408106,
+              "max": 53.98923689067196,
+              "mean": 24.59817071637484
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            509,
+            510,
+            511,
+            512,
+            513,
+            543,
+            544,
+            545,
+            546,
+            576,
+            577,
+            578,
+            579,
+            580,
+            609,
+            610,
+            611,
+            612,
+            613,
+            643,
+            644,
+            645,
+            646
+          ],
+          "statistics": {
+            "before": {
+              "count": 23,
+              "min": 11.688973797742683,
+              "median": 64.07315199173232,
+              "p95": 100.74040157518846,
+              "p99": 103.84000228297909,
+              "max": 104.09993941964967,
+              "mean": 57.430672204789005
+            },
+            "after": {
+              "count": 23,
+              "min": 1.1067344617963844,
+              "median": 28.208251477626384,
+              "p95": 52.112064787451175,
+              "p99": 53.67706790408106,
+              "max": 53.98923689067196,
+              "mean": 24.59817071637484
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [],
+          "statistics": {
+            "before": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            },
+            "after": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            }
+          }
+        }
+      },
+      "only_v1_frames": [],
+      "only_v2_frames": []
+    },
+    {
+      "style": "Rifle",
+      "direction": "backward",
+      "domain": "target_bones",
+      "bone": "足首D_R",
+      "common_frames": {
+        "all": {
+          "frames": [
+            489,
+            490,
+            491,
+            492,
+            493,
+            494,
+            495,
+            496,
+            497,
+            525,
+            526,
+            527,
+            528,
+            529,
+            530,
+            559,
+            560,
+            561,
+            562,
+            563,
+            592,
+            593,
+            594,
+            595,
+            596,
+            597,
+            625,
+            626,
+            627,
+            628,
+            629,
+            630,
+            659,
+            660,
+            661,
+            662,
+            663
+          ],
+          "statistics": {
+            "before": {
+              "count": 37,
+              "min": 30.52526371447599,
+              "median": 107.34579876273881,
+              "p95": 181.8071951663017,
+              "p99": 227.405221460909,
+              "max": 248.00194419203874,
+              "mean": 106.99545540209166
+            },
+            "after": {
+              "count": 37,
+              "min": 29.249960724950608,
+              "median": 29.551196258213828,
+              "p95": 298.1159285199558,
+              "p99": 334.4293520703877,
+              "max": 341.39721281456167,
+              "mean": 84.92077474230186
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            525,
+            526,
+            527,
+            528,
+            529,
+            530,
+            559,
+            560,
+            561,
+            562,
+            563,
+            592,
+            593,
+            594,
+            595,
+            596,
+            597,
+            625,
+            626,
+            627,
+            628,
+            629,
+            630,
+            659,
+            660,
+            661,
+            662,
+            663
+          ],
+          "statistics": {
+            "before": {
+              "count": 28,
+              "min": 30.52526371447599,
+              "median": 104.83689804135054,
+              "p95": 119.54835841022263,
+              "p99": 121.98268190494113,
+              "max": 121.98846650378428,
+              "mean": 89.73086439237979
+            },
+            "after": {
+              "count": 28,
+              "min": 29.249960724950608,
+              "median": 29.314732173471967,
+              "p95": 81.65465311223339,
+              "p99": 107.71317343258765,
+              "max": 117.35014091962462,
+              "mean": 39.411315847908625
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [
+            489,
+            490,
+            491,
+            492,
+            493,
+            494,
+            495,
+            496,
+            497
+          ],
+          "statistics": {
+            "before": {
+              "count": 9,
+              "min": 93.16995693296222,
+              "median": 168.59037436345352,
+              "p95": 225.11669671300564,
+              "p99": 243.42489469623212,
+              "max": 248.00194419203874,
+              "mean": 160.7075163211953
+            },
+            "after": {
+              "count": 9,
+              "min": 33.27661757419119,
+              "median": 244.712784135512,
+              "p95": 333.6551453210351,
+              "p99": 339.8487993158563,
+              "max": 341.39721281456167,
+              "mean": 226.50575796930303
+            }
+          }
+        }
+      },
+      "only_v1_frames": [
+        558,
+        591,
+        658
+      ],
+      "only_v2_frames": [
+        488
+      ],
+      "largest_v2_common_samples": [
+        {
+          "frame": 489,
+          "settled_velocity": false,
+          "velocity_cm_s": [
+            -150.00000447034836,
+            -299.99999552965164,
+            0
+          ],
+          "variants": {
+            "before": {
+              "frame": 489,
+              "ankle_world_height_cm": 15.790509400953404,
+              "horizontal_world_speed_cm_s": 248.00194419203874,
+              "vertical_world_speed_cm_s": -22.534042041781163,
+              "source_right_foot_planar_speed_cm_s": 247.2444528422652
+            },
+            "after": {
+              "frame": 489,
+              "ankle_world_height_cm": 16.663818385527343,
+              "horizontal_world_speed_cm_s": 341.39721281456167,
+              "vertical_world_speed_cm_s": -4.382385185752793,
+              "source_right_foot_planar_speed_cm_s": 344.46553514340843
+            }
+          }
+        },
+        {
+          "frame": 497,
+          "settled_velocity": false,
+          "velocity_cm_s": [
+            -450,
+            0,
+            0
+          ],
+          "variants": {
+            "before": {
+              "frame": 497,
+              "ankle_world_height_cm": 15.112292294399872,
+              "horizontal_world_speed_cm_s": 152.1024270180412,
+              "vertical_world_speed_cm_s": 21.744021824444488,
+              "source_right_foot_planar_speed_cm_s": 152.1024032579757
+            },
+            "after": {
+              "frame": 497,
+              "ankle_world_height_cm": 15.149446493450348,
+              "horizontal_world_speed_cm_s": 322.04204408074514,
+              "vertical_world_speed_cm_s": 20.566581865638796,
+              "source_right_foot_planar_speed_cm_s": 322.04203014096396
+            }
+          }
+        },
+        {
+          "frame": 496,
+          "settled_velocity": false,
+          "velocity_cm_s": [
+            -412.5000089406967,
+            -37.499991059303284,
+            0
+          ],
+          "variants": {
+            "before": {
+              "frame": 496,
+              "ankle_world_height_cm": 15.309068023190555,
+              "horizontal_world_speed_cm_s": 168.59037436345352,
+              "vertical_world_speed_cm_s": -7.340017926342475,
+              "source_right_foot_planar_speed_cm_s": 168.59034773931137
+            },
+            "after": {
+              "frame": 496,
+              "ankle_world_height_cm": 15.367390895324164,
+              "horizontal_world_speed_cm_s": 292.1343996297586,
+              "vertical_world_speed_cm_s": -8.587962982468827,
+              "source_right_foot_planar_speed_cm_s": 292.13438260259613
+            }
+          }
+        },
+        {
+          "frame": 495,
+          "settled_velocity": false,
+          "velocity_cm_s": [
+            -375.00001788139343,
+            -74.99998211860657,
+            0
+          ],
+          "variants": {
+            "before": {
+              "frame": 495,
+              "ankle_world_height_cm": 15.356955825285112,
+              "horizontal_world_speed_cm_s": 190.78882549445606,
+              "vertical_world_speed_cm_s": -6.455040429039318,
+              "source_right_foot_planar_speed_cm_s": 190.7887982587447
+            },
+            "after": {
+              "frame": 495,
+              "ankle_world_height_cm": 15.435707558135455,
+              "horizontal_world_speed_cm_s": 268.1443260224463,
+              "vertical_world_speed_cm_s": -7.530566781388151,
+              "source_right_foot_planar_speed_cm_s": 268.1443079223139
+            }
+          }
+        },
+        {
+          "frame": 490,
+          "settled_velocity": false,
+          "velocity_cm_s": [
+            -187.50000894069672,
+            -262.4999910593033,
+            0
+          ],
+          "variants": {
+            "before": {
+              "frame": 490,
+              "ankle_world_height_cm": 15.750155826777302,
+              "horizontal_world_speed_cm_s": 179.5617875842632,
+              "vertical_world_speed_cm_s": -8.217577727905178,
+              "source_right_foot_planar_speed_cm_s": 179.56178004036656
+            },
+            "after": {
+              "frame": 490,
+              "ankle_world_height_cm": 16.633856089777908,
+              "horizontal_world_speed_cm_s": 244.712784135512,
+              "vertical_world_speed_cm_s": -7.204071490533441,
+              "source_right_foot_planar_speed_cm_s": 244.3773356236268
+            }
+          }
+        },
+        {
+          "frame": 491,
+          "settled_velocity": false,
+          "velocity_cm_s": [
+            -225.00002682209015,
+            -224.99997317790985,
+            0
+          ],
+          "variants": {
+            "before": {
+              "frame": 491,
+              "ankle_world_height_cm": 15.516586486139914,
+              "horizontal_world_speed_cm_s": 103.09225021716811,
+              "vertical_world_speed_cm_s": -6.111511350122904,
+              "source_right_foot_planar_speed_cm_s": 103.09224248945415
+            },
+            "after": {
+              "frame": 491,
+              "ankle_world_height_cm": 16.423679463018516,
+              "horizontal_world_speed_cm_s": 214.3460464405885,
+              "vertical_world_speed_cm_s": -12.994188467758528,
+              "source_right_foot_planar_speed_cm_s": 214.37323988326617
+            }
+          }
+        },
+        {
+          "frame": 494,
+          "settled_velocity": false,
+          "velocity_cm_s": [
+            -337.5,
+            -112.5,
+            0
+          ],
+          "variants": {
+            "before": {
+              "frame": 494,
+              "ankle_world_height_cm": 15.524238910294791,
+              "horizontal_world_speed_cm_s": 175.20523172601864,
+              "vertical_world_speed_cm_s": -0.7799461917149741,
+              "source_right_foot_planar_speed_cm_s": 175.20520507169164
+            },
+            "after": {
+              "frame": 494,
+              "ankle_world_height_cm": 15.618413139500895,
+              "horizontal_world_speed_cm_s": 212.3459521557703,
+              "vertical_world_speed_cm_s": -7.652718627021073,
+              "source_right_foot_planar_speed_cm_s": 214.43894661617767
+            }
+          }
+        },
+        {
+          "frame": 597,
+          "settled_velocity": true,
+          "velocity_cm_s": [
+            -450,
+            0,
+            0
+          ],
+          "variants": {
+            "before": {
+              "frame": 597,
+              "ankle_world_height_cm": 15.081298572433852,
+              "horizontal_world_speed_cm_s": 45.63249793533944,
+              "vertical_world_speed_cm_s": 22.815649248115612,
+              "source_right_foot_planar_speed_cm_s": 45.63247467487575
+            },
+            "after": {
+              "frame": 597,
+              "ankle_world_height_cm": 15.07249800958067,
+              "horizontal_world_speed_cm_s": 117.35014091962462,
+              "vertical_world_speed_cm_s": 22.939651769977495,
+              "source_right_foot_planar_speed_cm_s": 117.35012200889828
+            }
+          }
+        },
+        {
+          "frame": 493,
+          "settled_velocity": false,
+          "velocity_cm_s": [
+            -300.0000089406967,
+            -149.99999105930328,
+            0
+          ],
+          "variants": {
+            "before": {
+              "frame": 493,
+              "ankle_world_height_cm": 15.382954378789115,
+              "horizontal_world_speed_cm_s": 135.8548493623559,
+              "vertical_world_speed_cm_s": -0.665924708077351,
+              "source_right_foot_planar_speed_cm_s": 135.85482440221912
+            },
+            "after": {
+              "frame": 493,
+              "ankle_world_height_cm": 15.690801584863387,
+              "horizontal_world_speed_cm_s": 110.15243887015359,
+              "vertical_world_speed_cm_s": -17.469193108151327,
+              "source_right_foot_planar_speed_cm_s": 115.48318622009597
+            }
+          }
+        },
+        {
+          "frame": 630,
+          "settled_velocity": true,
+          "velocity_cm_s": [
+            -450,
+            0,
+            0
+          ],
+          "variants": {
+            "before": {
+              "frame": 630,
+              "ankle_world_height_cm": 14.991592091058465,
+              "horizontal_world_speed_cm_s": 30.52526371447599,
+              "vertical_world_speed_cm_s": 8.049541020325712,
+              "source_right_foot_planar_speed_cm_s": 30.525239494360665
+            },
+            "after": {
+              "frame": 630,
+              "ankle_world_height_cm": 14.992707455582668,
+              "horizontal_world_speed_cm_s": 81.65766874541355,
+              "vertical_world_speed_cm_s": 8.325579616233057,
+              "source_right_foot_planar_speed_cm_s": 81.65764760220546
+            }
+          }
+        },
+        {
+          "frame": 530,
+          "settled_velocity": true,
+          "velocity_cm_s": [
+            -450,
+            0,
+            0
+          ],
+          "variants": {
+            "before": {
+              "frame": 530,
+              "ankle_world_height_cm": 14.992095659816435,
+              "horizontal_world_speed_cm_s": 30.534205514797865,
+              "vertical_world_speed_cm_s": 8.047223006861579,
+              "source_right_foot_planar_speed_cm_s": 30.534181307549115
+            },
+            "after": {
+              "frame": 530,
+              "ankle_world_height_cm": 14.992936230094806,
+              "horizontal_world_speed_cm_s": 81.64905265061311,
+              "vertical_world_speed_cm_s": 8.32041577036983,
+              "source_right_foot_planar_speed_cm_s": 81.64903150849426
+            }
+          }
+        },
+        {
+          "frame": 563,
+          "settled_velocity": true,
+          "velocity_cm_s": [
+            -450,
+            0,
+            0
+          ],
+          "variants": {
+            "before": {
+              "frame": 563,
+              "ankle_world_height_cm": 15.062707256743401,
+              "horizontal_world_speed_cm_s": 34.83065656903756,
+              "vertical_world_speed_cm_s": 0.2876976131429373,
+              "source_right_foot_planar_speed_cm_s": 34.83063237378655
+            },
+            "after": {
+              "frame": 563,
+              "ankle_world_height_cm": 15.062707674847175,
+              "horizontal_world_speed_cm_s": 54.00107035295712,
+              "vertical_world_speed_cm_s": 0.06658865219593034,
+              "source_right_foot_planar_speed_cm_s": 54.001047485902795
+            }
+          }
+        }
+      ]
+    },
+    {
+      "style": "Rifle",
+      "direction": "left",
+      "domain": "source_bones",
+      "bone": "foot_l",
+      "common_frames": {
+        "all": {
+          "frames": [
+            307,
+            308,
+            309,
+            310,
+            341,
+            342,
+            343,
+            344,
+            375,
+            376,
+            377,
+            378,
+            408,
+            409,
+            410,
+            411,
+            441,
+            442,
+            443,
+            444,
+            475,
+            476,
+            477,
+            478
+          ],
+          "statistics": {
+            "before": {
+              "count": 24,
+              "min": 6.292848488694964,
+              "median": 71.05556163943828,
+              "p95": 107.58148149502888,
+              "p99": 112.77372217801127,
+              "max": 114.21941000496311,
+              "mean": 63.07765329844852
+            },
+            "after": {
+              "count": 24,
+              "min": 1.3814775354785505,
+              "median": 22.511835420504248,
+              "p95": 107.58148149502888,
+              "p99": 112.77372217801127,
+              "max": 114.21941000496311,
+              "mean": 33.96191933908051
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            341,
+            342,
+            343,
+            344,
+            375,
+            376,
+            377,
+            378,
+            408,
+            409,
+            410,
+            411,
+            441,
+            442,
+            443,
+            444,
+            475,
+            476,
+            477,
+            478
+          ],
+          "statistics": {
+            "before": {
+              "count": 20,
+              "min": 6.292848488694964,
+              "median": 61.55105740249465,
+              "p95": 89.62739976056531,
+              "p99": 89.62782370384711,
+              "max": 89.62792968966757,
+              "mean": 54.75544415812576
+            },
+            "after": {
+              "count": 20,
+              "min": 1.3814775354785505,
+              "median": 22.4697518884771,
+              "p95": 39.245408496476436,
+              "p99": 39.24646129234274,
+              "max": 39.24672449130931,
+              "mean": 19.816563406884157
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [
+            307,
+            308,
+            309,
+            310
+          ],
+          "statistics": {
+            "before": {
+              "count": 4,
+              "min": 91.01662622937656,
+              "median": 106.7593798829547,
+              "p95": 113.2765701178206,
+              "p99": 114.0308420275346,
+              "max": 114.21941000496311,
+              "mean": 104.68869900006226
+            },
+            "after": {
+              "count": 4,
+              "min": 91.01662622937656,
+              "median": 106.7593798829547,
+              "p95": 113.2765701178206,
+              "p99": 114.0308420275346,
+              "max": 114.21941000496311,
+              "mean": 104.68869900006226
+            }
+          }
+        }
+      },
+      "only_v1_frames": [],
+      "only_v2_frames": []
+    },
+    {
+      "style": "Rifle",
+      "direction": "left",
+      "domain": "source_bones",
+      "bone": "foot_r",
+      "common_frames": {
+        "all": {
+          "frames": [
+            324,
+            325,
+            326,
+            327,
+            328,
+            356,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            389,
+            390,
+            391,
+            392,
+            393,
+            394,
+            395,
+            423,
+            424,
+            425,
+            426,
+            427,
+            428,
+            456,
+            457,
+            458,
+            459,
+            460,
+            461,
+            462
+          ],
+          "statistics": {
+            "before": {
+              "count": 32,
+              "min": 37.58808585203698,
+              "median": 121.55343464623883,
+              "p95": 152.97859846831568,
+              "p99": 157.81585530317568,
+              "max": 159.25392311011734,
+              "mean": 108.0497798685348
+            },
+            "after": {
+              "count": 32,
+              "min": 22.475200140548786,
+              "median": 25.664640677619566,
+              "p95": 153.60079972249218,
+              "p99": 176.1744245311447,
+              "max": 186.3146562392844,
+              "mean": 51.246196733096085
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            324,
+            325,
+            326,
+            327,
+            328,
+            356,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            389,
+            390,
+            391,
+            392,
+            393,
+            394,
+            395,
+            423,
+            424,
+            425,
+            426,
+            427,
+            428,
+            456,
+            457,
+            458,
+            459,
+            460,
+            461,
+            462
+          ],
+          "statistics": {
+            "before": {
+              "count": 32,
+              "min": 37.58808585203698,
+              "median": 121.55343464623883,
+              "p95": 152.97859846831568,
+              "p99": 157.81585530317568,
+              "max": 159.25392311011734,
+              "mean": 108.0497798685348
+            },
+            "after": {
+              "count": 32,
+              "min": 22.475200140548786,
+              "median": 25.664640677619566,
+              "p95": 153.60079972249218,
+              "p99": 176.1744245311447,
+              "max": 186.3146562392844,
+              "mean": 51.246196733096085
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [],
+          "statistics": {
+            "before": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            },
+            "after": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            }
+          }
+        }
+      },
+      "only_v1_frames": [],
+      "only_v2_frames": []
+    },
+    {
+      "style": "Rifle",
+      "direction": "left",
+      "domain": "target_bones",
+      "bone": "足首D_L",
+      "common_frames": {
+        "all": {
+          "frames": [
+            307,
+            308,
+            309,
+            310,
+            341,
+            342,
+            343,
+            344,
+            375,
+            376,
+            377,
+            378,
+            408,
+            409,
+            410,
+            411,
+            441,
+            442,
+            443,
+            444,
+            475,
+            476,
+            477,
+            478
+          ],
+          "statistics": {
+            "before": {
+              "count": 24,
+              "min": 6.292857128972322,
+              "median": 71.05558379442675,
+              "p95": 107.58147243848632,
+              "p99": 112.77370869553567,
+              "max": 114.21939523961886,
+              "mean": 63.07763675797961
+            },
+            "after": {
+              "count": 24,
+              "min": 1.3814993389422778,
+              "median": 22.51186080663625,
+              "p95": 107.58147243848632,
+              "p99": 112.77370869553567,
+              "max": 114.21939523961886,
+              "mean": 33.96193142013315
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            341,
+            342,
+            343,
+            344,
+            375,
+            376,
+            377,
+            378,
+            408,
+            409,
+            410,
+            411,
+            441,
+            442,
+            443,
+            444,
+            475,
+            476,
+            477,
+            478
+          ],
+          "statistics": {
+            "before": {
+              "count": 20,
+              "min": 6.292857128972322,
+              "median": 61.55102708951944,
+              "p95": 89.62736850763937,
+              "p99": 89.627792451358,
+              "max": 89.62789843728767,
+              "mean": 54.755426265000025
+            },
+            "after": {
+              "count": 20,
+              "min": 1.3814993389422778,
+              "median": 22.46977729816372,
+              "p95": 39.24537988123516,
+              "p99": 39.24643267745252,
+              "max": 39.246695876506855,
+              "mean": 19.816579859584262
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [
+            307,
+            308,
+            309,
+            310
+          ],
+          "statistics": {
+            "before": {
+              "count": 4,
+              "min": 91.01661938721173,
+              "median": 106.75937113233982,
+              "p95": 113.27655618912982,
+              "p99": 114.03082742952105,
+              "max": 114.21939523961886,
+              "mean": 104.68868922287757
+            },
+            "after": {
+              "count": 4,
+              "min": 91.01661938721173,
+              "median": 106.75937113233982,
+              "p95": 113.27655618912982,
+              "p99": 114.03082742952105,
+              "max": 114.21939523961886,
+              "mean": 104.68868922287757
+            }
+          }
+        }
+      },
+      "only_v1_frames": [],
+      "only_v2_frames": []
+    },
+    {
+      "style": "Rifle",
+      "direction": "left",
+      "domain": "target_bones",
+      "bone": "足首D_R",
+      "common_frames": {
+        "all": {
+          "frames": [
+            324,
+            325,
+            326,
+            327,
+            328,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            390,
+            391,
+            392,
+            393,
+            394,
+            395,
+            424,
+            425,
+            426,
+            427,
+            428,
+            457,
+            458,
+            459,
+            460,
+            461,
+            462
+          ],
+          "statistics": {
+            "before": {
+              "count": 28,
+              "min": 37.58810990572167,
+              "median": 120.60892274191903,
+              "p95": 132.1358643448919,
+              "p99": 148.96348237880156,
+              "max": 154.61501235791405,
+              "mean": 101.80785162492211
+            },
+            "after": {
+              "count": 28,
+              "min": 22.4752245212348,
+              "median": 22.537894386324652,
+              "p95": 139.14639631922722,
+              "p99": 153.6025635500862,
+              "max": 153.60424817901634,
+              "mean": 42.48977743656145
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            324,
+            325,
+            326,
+            327,
+            328,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            390,
+            391,
+            392,
+            393,
+            394,
+            395,
+            424,
+            425,
+            426,
+            427,
+            428,
+            457,
+            458,
+            459,
+            460,
+            461,
+            462
+          ],
+          "statistics": {
+            "before": {
+              "count": 28,
+              "min": 37.58810990572167,
+              "median": 120.60892274191903,
+              "p95": 132.1358643448919,
+              "p99": 148.96348237880156,
+              "max": 154.61501235791405,
+              "mean": 101.80785162492211
+            },
+            "after": {
+              "count": 28,
+              "min": 22.4752245212348,
+              "median": 22.537894386324652,
+              "p95": 139.14639631922722,
+              "p99": 153.6025635500862,
+              "max": 153.60424817901634,
+              "mean": 42.48977743656145
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [],
+          "statistics": {
+            "before": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            },
+            "after": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            }
+          }
+        }
+      },
+      "only_v1_frames": [
+        356,
+        389,
+        423,
+        456
+      ],
+      "only_v2_frames": []
+    },
+    {
+      "style": "Unarmed",
+      "direction": "backward",
+      "domain": "source_bones",
+      "bone": "foot_l",
+      "common_frames": {
+        "all": {
+          "frames": [
+            513,
+            514,
+            515,
+            516,
+            517,
+            546,
+            547,
+            548,
+            549,
+            550,
+            578,
+            580,
+            581,
+            582,
+            583,
+            613,
+            614,
+            615,
+            616,
+            617,
+            646,
+            647,
+            648,
+            649,
+            650
+          ],
+          "statistics": {
+            "before": {
+              "count": 25,
+              "min": 11.807544874682474,
+              "median": 60.945205441348016,
+              "p95": 80.44418528920473,
+              "p99": 166.46208211231883,
+              "max": 193.60072211152126,
+              "mean": 58.33962045569517
+            },
+            "after": {
+              "count": 25,
+              "min": 1.4928454228247443,
+              "median": 29.273899654892976,
+              "p95": 60.284223486054216,
+              "p99": 148.77242345199602,
+              "max": 176.6901196403907,
+              "mean": 32.367700936425194
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            513,
+            514,
+            515,
+            516,
+            517,
+            546,
+            547,
+            548,
+            549,
+            550,
+            578,
+            580,
+            581,
+            582,
+            583,
+            613,
+            614,
+            615,
+            616,
+            617,
+            646,
+            647,
+            648,
+            649,
+            650
+          ],
+          "statistics": {
+            "before": {
+              "count": 25,
+              "min": 11.807544874682474,
+              "median": 60.945205441348016,
+              "p95": 80.44418528920473,
+              "p99": 166.46208211231883,
+              "max": 193.60072211152126,
+              "mean": 58.33962045569517
+            },
+            "after": {
+              "count": 25,
+              "min": 1.4928454228247443,
+              "median": 29.273899654892976,
+              "p95": 60.284223486054216,
+              "p99": 148.77242345199602,
+              "max": 176.6901196403907,
+              "mean": 32.367700936425194
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [],
+          "statistics": {
+            "before": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            },
+            "after": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            }
+          }
+        }
+      },
+      "only_v1_frames": [],
+      "only_v2_frames": [
+        545,
+        645
+      ]
+    },
+    {
+      "style": "Unarmed",
+      "direction": "backward",
+      "domain": "source_bones",
+      "bone": "foot_r",
+      "common_frames": {
+        "all": {
+          "frames": [
+            494,
+            495,
+            496,
+            497,
+            498,
+            499,
+            500,
+            528,
+            529,
+            530,
+            531,
+            532,
+            533,
+            561,
+            562,
+            563,
+            564,
+            565,
+            566,
+            567,
+            594,
+            595,
+            596,
+            597,
+            598,
+            599,
+            600,
+            628,
+            629,
+            630,
+            631,
+            632,
+            633,
+            661,
+            662,
+            663,
+            664,
+            665
+          ],
+          "statistics": {
+            "before": {
+              "count": 38,
+              "min": 28.985631027885358,
+              "median": 107.77897235537833,
+              "p95": 346.46667098143064,
+              "p99": 373.80429660474476,
+              "max": 377.75301488268775,
+              "mean": 132.61443461542854
+            },
+            "after": {
+              "count": 38,
+              "min": 17.85338109518354,
+              "median": 29.319765311625314,
+              "p95": 311.1025810423537,
+              "p99": 336.7911053225918,
+              "max": 344.29055582849946,
+              "mean": 86.34486719391525
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            498,
+            499,
+            500,
+            528,
+            529,
+            530,
+            531,
+            532,
+            533,
+            561,
+            562,
+            563,
+            564,
+            565,
+            566,
+            567,
+            594,
+            595,
+            596,
+            597,
+            598,
+            599,
+            600,
+            628,
+            629,
+            630,
+            631,
+            632,
+            633,
+            661,
+            662,
+            663,
+            664
+          ],
+          "statistics": {
+            "before": {
+              "count": 33,
+              "min": 28.985631027885358,
+              "median": 107.43744979068305,
+              "p95": 156.57609823779785,
+              "p99": 239.69449708835938,
+              "max": 272.44860988026153,
+              "mean": 106.90987916269611
+            },
+            "after": {
+              "count": 33,
+              "min": 29.24305852868895,
+              "median": 29.31341041772179,
+              "p95": 162.32074445681474,
+              "p99": 211.82693560797446,
+              "max": 217.89719450358942,
+              "mean": 60.395958973327836
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [
+            494,
+            495,
+            496,
+            497,
+            665
+          ],
+          "statistics": {
+            "before": {
+              "count": 5,
+              "min": 90.70150750405473,
+              "median": 342.8288829215632,
+              "p95": 375.6185725702861,
+              "p99": 377.3261264202074,
+              "max": 377.75301488268775,
+              "mean": 302.2645006034626
+            },
+            "after": {
+              "count": 5,
+              "min": 17.85338109518354,
+              "median": 308.8227240479342,
+              "p95": 340.2367987982791,
+              "p99": 343.4798044224554,
+              "max": 344.29055582849946,
+              "mean": 257.60766144979215
+            }
+          }
+        }
+      },
+      "only_v1_frames": [],
+      "only_v2_frames": []
+    },
+    {
+      "style": "Unarmed",
+      "direction": "backward",
+      "domain": "target_bones",
+      "bone": "足首D_L",
+      "common_frames": {
+        "all": {
+          "frames": [
+            513,
+            514,
+            515,
+            516,
+            517,
+            546,
+            547,
+            548,
+            549,
+            550,
+            580,
+            581,
+            582,
+            583,
+            613,
+            614,
+            615,
+            616,
+            617,
+            646,
+            647,
+            648,
+            649,
+            650
+          ],
+          "statistics": {
+            "before": {
+              "count": 24,
+              "min": 11.8075183722379,
+              "median": 56.6552327364989,
+              "p95": 80.12388073115409,
+              "p99": 80.4323355791298,
+              "max": 80.52302425474996,
+              "mean": 52.70372276113462
+            },
+            "after": {
+              "count": 24,
+              "min": 1.4928598128457475,
+              "median": 29.270868741101776,
+              "p95": 57.637093223259136,
+              "p99": 60.2718698967135,
+              "max": 60.36635626838333,
+              "mean": 26.354280063660408
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            513,
+            514,
+            515,
+            516,
+            517,
+            546,
+            547,
+            548,
+            549,
+            550,
+            580,
+            581,
+            582,
+            583,
+            613,
+            614,
+            615,
+            616,
+            617,
+            646,
+            647,
+            648,
+            649,
+            650
+          ],
+          "statistics": {
+            "before": {
+              "count": 24,
+              "min": 11.8075183722379,
+              "median": 56.6552327364989,
+              "p95": 80.12388073115409,
+              "p99": 80.4323355791298,
+              "max": 80.52302425474996,
+              "mean": 52.70372276113462
+            },
+            "after": {
+              "count": 24,
+              "min": 1.4928598128457475,
+              "median": 29.270868741101776,
+              "p95": 57.637093223259136,
+              "p99": 60.2718698967135,
+              "max": 60.36635626838333,
+              "mean": 26.354280063660408
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [],
+          "statistics": {
+            "before": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            },
+            "after": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            }
+          }
+        }
+      },
+      "only_v1_frames": [],
+      "only_v2_frames": []
+    },
+    {
+      "style": "Unarmed",
+      "direction": "backward",
+      "domain": "target_bones",
+      "bone": "足首D_R",
+      "common_frames": {
+        "all": {
+          "frames": [
+            494,
+            495,
+            496,
+            497,
+            498,
+            499,
+            500,
+            529,
+            530,
+            531,
+            532,
+            533,
+            562,
+            563,
+            564,
+            565,
+            566,
+            567,
+            596,
+            597,
+            598,
+            599,
+            600,
+            629,
+            630,
+            631,
+            632,
+            633,
+            662,
+            663,
+            664,
+            665
+          ],
+          "statistics": {
+            "before": {
+              "count": 32,
+              "min": 28.985655352072055,
+              "median": 106.66274921869191,
+              "p95": 353.7422638781754,
+              "p99": 374.4446468892871,
+              "max": 377.7530320566446,
+              "mean": 131.95787417904432
+            },
+            "after": {
+              "count": 32,
+              "min": 17.85340047257685,
+              "median": 29.31314924757519,
+              "p95": 315.66231607915813,
+              "p99": 337.9969093401241,
+              "max": 344.27558582456294,
+              "mean": 82.31937199129939
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            498,
+            499,
+            500,
+            529,
+            530,
+            531,
+            532,
+            533,
+            562,
+            563,
+            564,
+            565,
+            566,
+            567,
+            596,
+            597,
+            598,
+            599,
+            600,
+            629,
+            630,
+            631,
+            632,
+            633,
+            662,
+            663,
+            664
+          ],
+          "statistics": {
+            "before": {
+              "count": 27,
+              "min": 28.985655352072055,
+              "median": 105.85894058151057,
+              "p95": 153.76039634568377,
+              "p99": 245.83590812514672,
+              "max": 272.4486242353892,
+              "mean": 100.4196067207142
+            },
+            "after": {
+              "count": 27,
+              "min": 29.243083088284678,
+              "median": 29.311874119207413,
+              "p95": 129.74065651616732,
+              "p99": 197.10213911740374,
+              "max": 217.89721056058198,
+              "mean": 49.85912916947438
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [
+            494,
+            495,
+            496,
+            497,
+            665
+          ],
+          "statistics": {
+            "before": {
+              "count": 5,
+              "min": 90.70152724837641,
+              "median": 342.82889827356775,
+              "p95": 375.61859001318817,
+              "p99": 377.3261436479533,
+              "max": 377.7530320566446,
+              "mean": 302.26451845402687
+            },
+            "after": {
+              "count": 5,
+              "min": 17.85340047257685,
+              "median": 308.82274592381225,
+              "p95": 340.2248268023443,
+              "p99": 343.46543402011923,
+              "max": 344.27558582456294,
+              "mean": 257.60468322915443
+            }
+          }
+        }
+      },
+      "only_v1_frames": [
+        528,
+        595,
+        628
+      ],
+      "only_v2_frames": []
+    },
+    {
+      "style": "Unarmed",
+      "direction": "left",
+      "domain": "source_bones",
+      "bone": "foot_l",
+      "common_frames": {
+        "all": {
+          "frames": [
+            313,
+            314,
+            344,
+            345,
+            346,
+            347,
+            378,
+            379,
+            380,
+            381,
+            411,
+            412,
+            413,
+            414,
+            444,
+            445,
+            446,
+            447,
+            478,
+            479,
+            480,
+            481
+          ],
+          "statistics": {
+            "before": {
+              "count": 22,
+              "min": 6.258721032449518,
+              "median": 68.94184548808,
+              "p95": 212.7686376399487,
+              "p99": 222.15322160034674,
+              "max": 222.92978954934398,
+              "mean": 70.01964887001604
+            },
+            "after": {
+              "count": 22,
+              "min": 2.07910094390412,
+              "median": 22.495159146863905,
+              "p95": 201.55510825192985,
+              "p99": 212.41190250509615,
+              "max": 213.06971481189686,
+              "mean": 37.36707983304171
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            344,
+            345,
+            346,
+            347,
+            378,
+            379,
+            380,
+            381,
+            411,
+            412,
+            413,
+            414,
+            444,
+            445,
+            446,
+            447,
+            478,
+            479,
+            480,
+            481
+          ],
+          "statistics": {
+            "before": {
+              "count": 20,
+              "min": 6.258721032449518,
+              "median": 61.60273427838328,
+              "p95": 89.93781993695013,
+              "p99": 89.96169281348521,
+              "max": 89.96766103261899,
+              "mean": 54.91353193279688
+            },
+            "after": {
+              "count": 20,
+              "min": 2.07910094390412,
+              "median": 22.478664883256755,
+              "p95": 42.26594903165939,
+              "p99": 42.28833795052454,
+              "max": 42.29393518024084,
+              "mean": 19.95343831296588
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [
+            313,
+            314
+          ],
+          "statistics": {
+            "before": {
+              "count": 2,
+              "min": 219.23184693507142,
+              "median": 221.0808182422077,
+              "p95": 222.74489241863034,
+              "p99": 222.89281012320126,
+              "max": 222.92978954934398,
+              "mean": 221.0808182422077
+            },
+            "after": {
+              "count": 2,
+              "min": 209.93727525570307,
+              "median": 211.50349503379996,
+              "p95": 212.91309283408717,
+              "p99": 213.03839041633492,
+              "max": 213.06971481189686,
+              "mean": 211.50349503379996
+            }
+          }
+        }
+      },
+      "only_v1_frames": [],
+      "only_v2_frames": []
+    },
+    {
+      "style": "Unarmed",
+      "direction": "left",
+      "domain": "source_bones",
+      "bone": "foot_r",
+      "common_frames": {
+        "all": {
+          "frames": [
+            326,
+            327,
+            328,
+            329,
+            330,
+            331,
+            359,
+            360,
+            361,
+            362,
+            363,
+            364,
+            392,
+            393,
+            394,
+            395,
+            396,
+            397,
+            398,
+            426,
+            427,
+            428,
+            429,
+            430,
+            431,
+            459,
+            460,
+            461,
+            462,
+            463,
+            464
+          ],
+          "statistics": {
+            "before": {
+              "count": 31,
+              "min": 36.21990698900639,
+              "median": 122.00536825881521,
+              "p95": 151.1088958338745,
+              "p99": 156.42560584521152,
+              "max": 158.70204912140278,
+              "mean": 111.02117744511857
+            },
+            "after": {
+              "count": 31,
+              "min": 22.45622684254607,
+              "median": 23.976250990900144,
+              "p95": 110.39769098474547,
+              "p99": 160.87706153333284,
+              "max": 180.2054470252383,
+              "mean": 42.99277990770195
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            326,
+            327,
+            328,
+            329,
+            330,
+            331,
+            359,
+            360,
+            361,
+            362,
+            363,
+            364,
+            392,
+            393,
+            394,
+            395,
+            396,
+            397,
+            398,
+            426,
+            427,
+            428,
+            429,
+            430,
+            431,
+            459,
+            460,
+            461,
+            462,
+            463,
+            464
+          ],
+          "statistics": {
+            "before": {
+              "count": 31,
+              "min": 36.21990698900639,
+              "median": 122.00536825881521,
+              "p95": 151.1088958338745,
+              "p99": 156.42560584521152,
+              "max": 158.70204912140278,
+              "mean": 111.02117744511857
+            },
+            "after": {
+              "count": 31,
+              "min": 22.45622684254607,
+              "median": 23.976250990900144,
+              "p95": 110.39769098474547,
+              "p99": 160.87706153333284,
+              "max": 180.2054470252383,
+              "mean": 42.99277990770195
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [],
+          "statistics": {
+            "before": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            },
+            "after": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            }
+          }
+        }
+      },
+      "only_v1_frames": [],
+      "only_v2_frames": []
+    },
+    {
+      "style": "Unarmed",
+      "direction": "left",
+      "domain": "target_bones",
+      "bone": "足首D_L",
+      "common_frames": {
+        "all": {
+          "frames": [
+            313,
+            314,
+            344,
+            345,
+            346,
+            347,
+            378,
+            379,
+            380,
+            381,
+            411,
+            412,
+            413,
+            414,
+            444,
+            445,
+            446,
+            447,
+            478,
+            479,
+            480,
+            481
+          ],
+          "statistics": {
+            "before": {
+              "count": 22,
+              "min": 6.258716499806411,
+              "median": 68.94186777444324,
+              "p95": 212.76863817414403,
+              "p99": 222.1532145902646,
+              "max": 222.92978008930638,
+              "mean": 70.01963102384347
+            },
+            "after": {
+              "count": 22,
+              "min": 2.0790765248445826,
+              "median": 22.495184668330147,
+              "p95": 201.55510056367743,
+              "p99": 212.41190313182148,
+              "max": 213.06971735397678,
+              "mean": 37.36709213217876
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            344,
+            345,
+            346,
+            347,
+            378,
+            379,
+            380,
+            381,
+            411,
+            412,
+            413,
+            414,
+            444,
+            445,
+            446,
+            447,
+            478,
+            479,
+            480,
+            481
+          ],
+          "statistics": {
+            "before": {
+              "count": 20,
+              "min": 6.258716499806411,
+              "median": 61.602730571495556,
+              "p95": 89.93778870110586,
+              "p99": 89.96166157590231,
+              "max": 89.96762979460142,
+              "mean": 54.913512664688085
+            },
+            "after": {
+              "count": 20,
+              "min": 2.0790765248445826,
+              "median": 22.478690376995978,
+              "p95": 42.2659202631637,
+              "p99": 42.28830918036196,
+              "max": 42.293906409661524,
+              "mean": 19.953452043845456
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [
+            313,
+            314
+          ],
+          "statistics": {
+            "before": {
+              "count": 2,
+              "min": 219.23184914148848,
+              "median": 221.08081461539743,
+              "p95": 222.74488354191547,
+              "p99": 222.89280077982818,
+              "max": 222.92978008930638,
+              "mean": 221.08081461539743
+            },
+            "after": {
+              "count": 2,
+              "min": 209.93726867704683,
+              "median": 211.50349301551182,
+              "p95": 212.91309492013028,
+              "p99": 213.03839286720748,
+              "max": 213.06971735397678,
+              "mean": 211.50349301551182
+            }
+          }
+        }
+      },
+      "only_v1_frames": [],
+      "only_v2_frames": []
+    },
+    {
+      "style": "Unarmed",
+      "direction": "left",
+      "domain": "target_bones",
+      "bone": "足首D_R",
+      "common_frames": {
+        "all": {
+          "frames": [
+            327,
+            328,
+            329,
+            330,
+            331,
+            360,
+            361,
+            362,
+            363,
+            364,
+            393,
+            394,
+            395,
+            396,
+            397,
+            398,
+            427,
+            428,
+            429,
+            430,
+            431,
+            460,
+            461,
+            462,
+            463,
+            464
+          ],
+          "statistics": {
+            "before": {
+              "count": 26,
+              "min": 36.21993110822938,
+              "median": 120.62069836118548,
+              "p95": 129.05186248109845,
+              "p99": 131.90846963010807,
+              "max": 132.8597118582979,
+              "mean": 103.46481877992349
+            },
+            "after": {
+              "count": 26,
+              "min": 22.456251464376567,
+              "median": 22.535341503541332,
+              "p95": 71.46825412276644,
+              "p99": 104.74161276783413,
+              "max": 115.77751459139844,
+              "mean": 32.51277204901996
+            }
+          }
+        },
+        "settled_velocity": {
+          "frames": [
+            327,
+            328,
+            329,
+            330,
+            331,
+            360,
+            361,
+            362,
+            363,
+            364,
+            393,
+            394,
+            395,
+            396,
+            397,
+            398,
+            427,
+            428,
+            429,
+            430,
+            431,
+            460,
+            461,
+            462,
+            463,
+            464
+          ],
+          "statistics": {
+            "before": {
+              "count": 26,
+              "min": 36.21993110822938,
+              "median": 120.62069836118548,
+              "p95": 129.05186248109845,
+              "p99": 131.90846963010807,
+              "max": 132.8597118582979,
+              "mean": 103.46481877992349
+            },
+            "after": {
+              "count": 26,
+              "min": 22.456251464376567,
+              "median": 22.535341503541332,
+              "p95": 71.46825412276644,
+              "p99": 104.74161276783413,
+              "max": 115.77751459139844,
+              "mean": 32.51277204901996
+            }
+          }
+        },
+        "changing_velocity": {
+          "frames": [],
+          "statistics": {
+            "before": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            },
+            "after": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "mean": null
+            }
+          }
+        }
+      },
+      "only_v1_frames": [
+        326,
+        359,
+        392,
+        426,
+        459
+      ],
+      "only_v2_frames": []
+    }
+  ],
+  "limitations": [
+    "A low ankle is not sole contact.",
+    "No sequence-player phase/directional blend weights are captured, so exact graph node causality remains unproven.",
+    "Common frame indices match stimuli but do not prove identical motion phase."
+  ],
+  "conclusion": "The large Rifle backward right-foot tail regression occurs during changing left-to-backward velocity input. It remains real on common support frames. Settled-velocity common samples improve; do not dismiss the directional transition regression or blame steady support feathering without phase evidence."
+}

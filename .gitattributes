@@ -92,6 +92,12 @@
 *.bin     -text
 *.zip     -text
 
+# Siris source records and validation archives contain byte-level SHA256 evidence.
+# Preserve exact bytes across clones, including JSON and script source files.
+/SourceArt/Characters/Siris_Youyou/** -text
+/Docs/SirisYouyouAnimation/** -text
+/Tools/SirisYouyouAnimation/** -text
+
 # ============================================================
 # 例外：超过 GitHub 单文件 100MB 硬限制的资产，单独走 LFS
 # （规则放在最后，覆盖上面的同类规则）

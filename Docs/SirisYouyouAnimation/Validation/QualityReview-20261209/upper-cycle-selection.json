@@ -1,0 +1,766 @@
+{
+  "analysis_completed": true,
+  "assets_modified": false,
+  "visual_inspection_performed": false,
+  "scope": "Upper period selection candidate; not a runtime fix or stop-phase sweep acceptance.",
+  "limitations": [
+    "60Hz source poses interpolated; UE preparation should confirm selected interval with exact sampling.",
+    "Minimum endpoint drift is a hypothesis for reducing Cycle-to-Stop mismatch; requires same-stimulus multiple-phase runtime comparison.",
+    "Does not alter Lyra transition duration, state machine, Distance curve or weapon grip."
+  ],
+  "records": [
+    {
+      "selected_interval": [
+        0.8172656297683716,
+        1.1076430082321167,
+        1.379120111465454
+      ],
+      "selected_score": 5.902184426821313,
+      "first_period_score": 19.359897672942125,
+      "candidate_periods": [
+        {
+          "interval": [
+            0.2725931704044342,
+            0.5457884669303894,
+            0.8172656297683716
+          ],
+          "score": 19.359897672942125,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 6.977352481804304,
+              "endpoint_position_cm": 4.5411859229619305,
+              "endpoint_angular_velocity_mismatch_degrees_s": 45.152312965977615
+            },
+            "head": {
+              "endpoint_rotation_degrees": 3.4179200732783865,
+              "endpoint_position_cm": 5.678923068453596,
+              "endpoint_angular_velocity_mismatch_degrees_s": 53.53865275975535
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 22.8019904116832,
+              "endpoint_position_cm": 8.553584044597892,
+              "endpoint_angular_velocity_mismatch_degrees_s": 69.26444791139227
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 17.52367002727519,
+              "endpoint_position_cm": 9.546106656165003,
+              "endpoint_angular_velocity_mismatch_degrees_s": 66.19277046389419
+            }
+          }
+        },
+        {
+          "interval": [
+            0.8172656297683716,
+            1.1076430082321167,
+            1.379120111465454
+          ],
+          "score": 5.902184426821313,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 5.3097911666251925,
+              "endpoint_position_cm": 10.020137720282714,
+              "endpoint_angular_velocity_mismatch_degrees_s": 26.07776898720047
+            },
+            "head": {
+              "endpoint_rotation_degrees": 6.127426962753397,
+              "endpoint_position_cm": 11.647667645083187,
+              "endpoint_angular_velocity_mismatch_degrees_s": 49.56540931882424
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 4.348189742162778,
+              "endpoint_position_cm": 6.298081606387107,
+              "endpoint_angular_velocity_mismatch_degrees_s": 35.16256039751623
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 3.102303870333205,
+              "endpoint_position_cm": 6.790588826128739,
+              "endpoint_angular_velocity_mismatch_degrees_s": 31.282427524411105
+            }
+          }
+        },
+        {
+          "interval": [
+            1.379120111465454,
+            1.6591883897781372,
+            1.97259321808815
+          ],
+          "score": 16.32480418668115,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 3.4021650576086673,
+              "endpoint_position_cm": 5.741177437196582,
+              "endpoint_angular_velocity_mismatch_degrees_s": 26.839152841560598
+            },
+            "head": {
+              "endpoint_rotation_degrees": 6.668107953058733,
+              "endpoint_position_cm": 6.593193826735812,
+              "endpoint_angular_velocity_mismatch_degrees_s": 26.90230173284257
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 19.163596860289392,
+              "endpoint_position_cm": 9.99114629918799,
+              "endpoint_angular_velocity_mismatch_degrees_s": 55.9004705365961
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 14.921160547949677,
+              "endpoint_position_cm": 5.098113273688403,
+              "endpoint_angular_velocity_mismatch_degrees_s": 72.76126937071437
+            }
+          }
+        }
+      ],
+      "selection": "Minimum weighted upper endpoint rotation plus 0.05s angular-velocity mismatch; no asset mutations.",
+      "template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Fwd",
+      "candidate": "SF_Rifle_Jog_Fwd"
+    },
+    {
+      "selected_interval": [
+        0.2520673871040344,
+        0.5046778917312622,
+        0.75263911485672
+      ],
+      "selected_score": 10.212343795661905,
+      "first_period_score": 10.212343795661905,
+      "candidate_periods": [
+        {
+          "interval": [
+            0.2520673871040344,
+            0.5046778917312622,
+            0.75263911485672
+          ],
+          "score": 10.212343795661905,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 1.247040226330433,
+              "endpoint_position_cm": 2.2270397263422375,
+              "endpoint_angular_velocity_mismatch_degrees_s": 50.83465231354404
+            },
+            "head": {
+              "endpoint_rotation_degrees": 6.23090487087543,
+              "endpoint_position_cm": 2.2577068489326857,
+              "endpoint_angular_velocity_mismatch_degrees_s": 17.168026633574147
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 6.028575156186942,
+              "endpoint_position_cm": 5.380250195533565,
+              "endpoint_angular_velocity_mismatch_degrees_s": 110.37784243332996
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 8.378718466663663,
+              "endpoint_position_cm": 6.588104669550037,
+              "endpoint_angular_velocity_mismatch_degrees_s": 89.82093443821564
+            }
+          }
+        },
+        {
+          "interval": [
+            0.75263911485672,
+            1.0129984617233276,
+            1.2749074697494507
+          ],
+          "score": 13.522253187586982,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 7.845552410661279,
+              "endpoint_position_cm": 3.642332115098756,
+              "endpoint_angular_velocity_mismatch_degrees_s": 37.76674952238818
+            },
+            "head": {
+              "endpoint_rotation_degrees": 7.935068177951233,
+              "endpoint_position_cm": 3.4092963684840973,
+              "endpoint_angular_velocity_mismatch_degrees_s": 23.5279652128382
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 11.165598756168382,
+              "endpoint_position_cm": 10.583734503271597,
+              "endpoint_angular_velocity_mismatch_degrees_s": 48.58771352892451
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 14.095838934344098,
+              "endpoint_position_cm": 11.281064064615956,
+              "endpoint_angular_velocity_mismatch_degrees_s": 47.01122691733713
+            }
+          }
+        },
+        {
+          "interval": [
+            1.2749074697494507,
+            1.5358896828256547,
+            1.7854006886482239
+          ],
+          "score": 10.689997877439463,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 8.661198408038366,
+              "endpoint_position_cm": 3.135961826269278,
+              "endpoint_angular_velocity_mismatch_degrees_s": 26.452197312142484
+            },
+            "head": {
+              "endpoint_rotation_degrees": 4.511834534312016,
+              "endpoint_position_cm": 2.503651061724007,
+              "endpoint_angular_velocity_mismatch_degrees_s": 20.049310559692444
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 9.008446471626215,
+              "endpoint_position_cm": 7.25513689102561,
+              "endpoint_angular_velocity_mismatch_degrees_s": 78.53478948490937
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 7.462038270430671,
+              "endpoint_position_cm": 5.980680539640439,
+              "endpoint_angular_velocity_mismatch_degrees_s": 52.595815885185296
+            }
+          }
+        }
+      ],
+      "selection": "Minimum weighted upper endpoint rotation plus 0.05s angular-velocity mismatch; no asset mutations.",
+      "template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Bwd",
+      "candidate": "SF_Rifle_Jog_Bwd"
+    },
+    {
+      "selected_interval": [
+        0.5333040952682495,
+        0.7679604291915894,
+        1.0380667448043823
+      ],
+      "selected_score": 7.003136370335244,
+      "first_period_score": 9.737618718495495,
+      "candidate_periods": [
+        {
+          "interval": [
+            0.002611953765153885,
+            0.27179810404777527,
+            0.5333040952682495
+          ],
+          "score": 9.737618718495495,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 3.884784974346264,
+              "endpoint_position_cm": 3.5421126301349877,
+              "endpoint_angular_velocity_mismatch_degrees_s": 39.050184232119115
+            },
+            "head": {
+              "endpoint_rotation_degrees": 6.201787981429938,
+              "endpoint_position_cm": 4.536405031104677,
+              "endpoint_angular_velocity_mismatch_degrees_s": 40.92915663619193
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 7.632709951434305,
+              "endpoint_position_cm": 10.338856919933331,
+              "endpoint_angular_velocity_mismatch_degrees_s": 65.35630702378396
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 7.346595610071653,
+              "endpoint_position_cm": 8.45498236623464,
+              "endpoint_angular_velocity_mismatch_degrees_s": 71.01244033762924
+            }
+          }
+        },
+        {
+          "interval": [
+            0.5333040952682495,
+            0.7679604291915894,
+            1.0380667448043823
+          ],
+          "score": 7.003136370335244,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 4.373484879691556,
+              "endpoint_position_cm": 8.075199229716542,
+              "endpoint_angular_velocity_mismatch_degrees_s": 34.92163763825039
+            },
+            "head": {
+              "endpoint_rotation_degrees": 4.672975917524668,
+              "endpoint_position_cm": 7.495023986321295,
+              "endpoint_angular_velocity_mismatch_degrees_s": 46.744055178062844
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 5.752420450711439,
+              "endpoint_position_cm": 6.157517313768313,
+              "endpoint_angular_velocity_mismatch_degrees_s": 23.80177617424404
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 6.075046223166068,
+              "endpoint_position_cm": 4.637563906170292,
+              "endpoint_angular_velocity_mismatch_degrees_s": 28.574829718464443
+            }
+          }
+        },
+        {
+          "interval": [
+            1.0380667448043823,
+            1.2776473760604858,
+            1.5692786760628223
+          ],
+          "score": 12.618054486994527,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 6.070862052598475,
+              "endpoint_position_cm": 4.840049980171918,
+              "endpoint_angular_velocity_mismatch_degrees_s": 25.013762434074973
+            },
+            "head": {
+              "endpoint_rotation_degrees": 6.757488421991918,
+              "endpoint_position_cm": 4.144454167444187,
+              "endpoint_angular_velocity_mismatch_degrees_s": 25.599723152259976
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 12.598820284772442,
+              "endpoint_position_cm": 8.485157506383628,
+              "endpoint_angular_velocity_mismatch_degrees_s": 46.15012602957896
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 12.775313470601509,
+              "endpoint_position_cm": 4.231469471808611,
+              "endpoint_angular_velocity_mismatch_degrees_s": 26.95732100659432
+            }
+          }
+        }
+      ],
+      "selection": "Minimum weighted upper endpoint rotation plus 0.05s angular-velocity mismatch; no asset mutations.",
+      "template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Left",
+      "candidate": "SF_Rifle_Jog_Left"
+    },
+    {
+      "selected_interval": [
+        0.7707341909408569,
+        1.0390219688415527,
+        1.299731284379959
+      ],
+      "selected_score": 13.145189946135911,
+      "first_period_score": 13.217328283870357,
+      "candidate_periods": [
+        {
+          "interval": [
+            0.1997312605381012,
+            0.5049420595169067,
+            0.7707341909408569
+          ],
+          "score": 13.217328283870357,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 2.9958503827425442,
+              "endpoint_position_cm": 4.351302632702057,
+              "endpoint_angular_velocity_mismatch_degrees_s": 72.85298249567403
+            },
+            "head": {
+              "endpoint_rotation_degrees": 4.54390593529701,
+              "endpoint_position_cm": 5.027042660570713,
+              "endpoint_angular_velocity_mismatch_degrees_s": 45.03696396184109
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 11.855832205973808,
+              "endpoint_position_cm": 6.750019970492842,
+              "endpoint_angular_velocity_mismatch_degrees_s": 116.93796860226547
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 9.22792414256511,
+              "endpoint_position_cm": 5.014038771201598,
+              "endpoint_angular_velocity_mismatch_degrees_s": 87.97619429761788
+            }
+          }
+        },
+        {
+          "interval": [
+            0.7707341909408569,
+            1.0390219688415527,
+            1.299731284379959
+          ],
+          "score": 13.145189946135911,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 2.9958503827425442,
+              "endpoint_position_cm": 4.351302632702057,
+              "endpoint_angular_velocity_mismatch_degrees_s": 22.88237491294302
+            },
+            "head": {
+              "endpoint_rotation_degrees": 4.54390593529701,
+              "endpoint_position_cm": 5.027042660570713,
+              "endpoint_angular_velocity_mismatch_degrees_s": 72.55048072232212
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 11.855832205973808,
+              "endpoint_position_cm": 6.750019970492842,
+              "endpoint_angular_velocity_mismatch_degrees_s": 111.14186466869465
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 9.22792414256511,
+              "endpoint_position_cm": 5.014038771201598,
+              "endpoint_angular_velocity_mismatch_degrees_s": 107.9116142570396
+            }
+          }
+        }
+      ],
+      "selection": "Minimum weighted upper endpoint rotation plus 0.05s angular-velocity mismatch; no asset mutations.",
+      "template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Rifle/MM_Rifle_Jog_Right",
+      "candidate": "SF_Rifle_Jog_Right"
+    },
+    {
+      "selected_interval": [
+        1.3625000715255737,
+        1.6750000715255737,
+        1.9375000447034836
+      ],
+      "selected_score": 18.368816868272642,
+      "first_period_score": 18.44713413869265,
+      "candidate_periods": [
+        {
+          "interval": [
+            0.23749999701976776,
+            0.5250000357627869,
+            0.800000011920929
+          ],
+          "score": 18.44713413869265,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 3.430804999298217,
+              "endpoint_position_cm": 0.6382185969155375,
+              "endpoint_angular_velocity_mismatch_degrees_s": 55.41729575413527
+            },
+            "head": {
+              "endpoint_rotation_degrees": 8.882827807967606,
+              "endpoint_position_cm": 1.8527908779520754,
+              "endpoint_angular_velocity_mismatch_degrees_s": 33.579396252547696
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 12.107645846383388,
+              "endpoint_position_cm": 5.200264818981565,
+              "endpoint_angular_velocity_mismatch_degrees_s": 160.31742699704574
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 15.404884266395657,
+              "endpoint_position_cm": 9.50485175722028,
+              "endpoint_angular_velocity_mismatch_degrees_s": 189.19866240244448
+            }
+          }
+        },
+        {
+          "interval": [
+            0.800000011920929,
+            1.087499976158142,
+            1.3625000715255737
+          ],
+          "score": 26.381246190979606,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 4.303374639105643,
+              "endpoint_position_cm": 3.2611049109334727,
+              "endpoint_angular_velocity_mismatch_degrees_s": 55.50342252575814
+            },
+            "head": {
+              "endpoint_rotation_degrees": 9.33302592887623,
+              "endpoint_position_cm": 3.840841096027876,
+              "endpoint_angular_velocity_mismatch_degrees_s": 68.42177148603079
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 24.449500891991665,
+              "endpoint_position_cm": 11.412610594693087,
+              "endpoint_angular_velocity_mismatch_degrees_s": 196.50429814888668
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 13.440344274829146,
+              "endpoint_position_cm": 8.080642817694216,
+              "endpoint_angular_velocity_mismatch_degrees_s": 362.1113088487511
+            }
+          }
+        },
+        {
+          "interval": [
+            1.3625000715255737,
+            1.6750000715255737,
+            1.9375000447034836
+          ],
+          "score": 18.368816868272642,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 4.660625154774663,
+              "endpoint_position_cm": 2.8619293866364837,
+              "endpoint_angular_velocity_mismatch_degrees_s": 33.139601048436546
+            },
+            "head": {
+              "endpoint_rotation_degrees": 2.611336383824258,
+              "endpoint_position_cm": 2.178960050573789,
+              "endpoint_angular_velocity_mismatch_degrees_s": 15.433108802002454
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 29.324736721160267,
+              "endpoint_position_cm": 8.319055428345141,
+              "endpoint_angular_velocity_mismatch_degrees_s": 123.61324615608227
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 3.6187006537840025,
+              "endpoint_position_cm": 3.5648301884070426,
+              "endpoint_angular_velocity_mismatch_degrees_s": 147.7119229084406
+            }
+          }
+        }
+      ],
+      "selection": "Minimum weighted upper endpoint rotation plus 0.05s angular-velocity mismatch; no asset mutations.",
+      "template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Fwd",
+      "candidate": "SF_Unarmed_Jog_Fwd"
+    },
+    {
+      "selected_interval": [
+        0.512499988079071,
+        0.7750000357627869,
+        1.037500023841858
+      ],
+      "selected_score": 18.1345232511323,
+      "first_period_score": 18.1345232511323,
+      "candidate_periods": [
+        {
+          "interval": [
+            0.512499988079071,
+            0.7750000357627869,
+            1.037500023841858
+          ],
+          "score": 18.1345232511323,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 6.740739519366216,
+              "endpoint_position_cm": 2.565295722110111,
+              "endpoint_angular_velocity_mismatch_degrees_s": 64.66750790116926
+            },
+            "head": {
+              "endpoint_rotation_degrees": 8.846414549009461,
+              "endpoint_position_cm": 4.274269025421633,
+              "endpoint_angular_velocity_mismatch_degrees_s": 14.422626405784516
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 14.226029356158595,
+              "endpoint_position_cm": 3.793061238387816,
+              "endpoint_angular_velocity_mismatch_degrees_s": 96.3461867033453
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 16.913390538652983,
+              "endpoint_position_cm": 5.661849991377564,
+              "endpoint_angular_velocity_mismatch_degrees_s": 130.68531572195943
+            }
+          }
+        }
+      ],
+      "selection": "Minimum weighted upper endpoint rotation plus 0.05s angular-velocity mismatch; no asset mutations.",
+      "template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Bwd",
+      "candidate": "SF_Unarmed_Jog_Bwd"
+    },
+    {
+      "selected_interval": [
+        0.012500000186264515,
+        0.26250001788139343,
+        0.5375000238418579
+      ],
+      "selected_score": 13.5475581209214,
+      "first_period_score": 13.5475581209214,
+      "candidate_periods": [
+        {
+          "interval": [
+            0.012500000186264515,
+            0.26250001788139343,
+            0.5375000238418579
+          ],
+          "score": 13.5475581209214,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 7.830426035954437,
+              "endpoint_position_cm": 2.4990403346683943,
+              "endpoint_angular_velocity_mismatch_degrees_s": 31.967131265370668
+            },
+            "head": {
+              "endpoint_rotation_degrees": 1.1667072262247489,
+              "endpoint_position_cm": 0.8343041381532719,
+              "endpoint_angular_velocity_mismatch_degrees_s": 25.71217912481231
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 13.22225486044491,
+              "endpoint_position_cm": 5.6263141606158635,
+              "endpoint_angular_velocity_mismatch_degrees_s": 114.54249778103627
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 9.29368055128288,
+              "endpoint_position_cm": 6.27725744122788,
+              "endpoint_angular_velocity_mismatch_degrees_s": 73.70508373052832
+            }
+          }
+        },
+        {
+          "interval": [
+            0.5375000238418579,
+            0.7875000238418579,
+            1.0625
+          ],
+          "score": 19.399928163515508,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 2.653432970403431,
+              "endpoint_position_cm": 1.3238912119686157,
+              "endpoint_angular_velocity_mismatch_degrees_s": 19.34143329607762
+            },
+            "head": {
+              "endpoint_rotation_degrees": 3.4223230662793402,
+              "endpoint_position_cm": 1.2670300593302326,
+              "endpoint_angular_velocity_mismatch_degrees_s": 46.76630469910004
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 28.814675382839674,
+              "endpoint_position_cm": 18.29502350019737,
+              "endpoint_angular_velocity_mismatch_degrees_s": 147.782984769931
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 7.852184171534235,
+              "endpoint_position_cm": 7.827311750850981,
+              "endpoint_angular_velocity_mismatch_degrees_s": 120.86763527769882
+            }
+          }
+        },
+        {
+          "interval": [
+            1.0625,
+            1.3125,
+            1.579166722483933
+          ],
+          "score": 15.048623923661479,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 7.088317893862353,
+              "endpoint_position_cm": 1.6177809289865845,
+              "endpoint_angular_velocity_mismatch_degrees_s": 49.02592820076367
+            },
+            "head": {
+              "endpoint_rotation_degrees": 4.364294473711959,
+              "endpoint_position_cm": 0.9974267452755398,
+              "endpoint_angular_velocity_mismatch_degrees_s": 62.49627019659305
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 23.598597745373784,
+              "endpoint_position_cm": 14.06710128851022,
+              "endpoint_angular_velocity_mismatch_degrees_s": 47.7714766124677
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 2.0457374562414317,
+              "endpoint_position_cm": 3.520045579697466,
+              "endpoint_angular_velocity_mismatch_degrees_s": 134.17445219989588
+            }
+          }
+        }
+      ],
+      "selection": "Minimum weighted upper endpoint rotation plus 0.05s angular-velocity mismatch; no asset mutations.",
+      "template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Left",
+      "candidate": "SF_Unarmed_Jog_Left"
+    },
+    {
+      "selected_interval": [
+        0.21250000596046448,
+        0.48750001192092896,
+        0.75
+      ],
+      "selected_score": 11.068644297230525,
+      "first_period_score": 11.068644297230525,
+      "candidate_periods": [
+        {
+          "interval": [
+            0.21250000596046448,
+            0.48750001192092896,
+            0.75
+          ],
+          "score": 11.068644297230525,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 4.111247451734417,
+              "endpoint_position_cm": 3.2001163415702054,
+              "endpoint_angular_velocity_mismatch_degrees_s": 24.427857148925217
+            },
+            "head": {
+              "endpoint_rotation_degrees": 7.509988891680857,
+              "endpoint_position_cm": 2.81996127109287,
+              "endpoint_angular_velocity_mismatch_degrees_s": 22.556179949195425
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 6.476937706475577,
+              "endpoint_position_cm": 2.2991550660651705,
+              "endpoint_angular_velocity_mismatch_degrees_s": 128.00855092944693
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 8.89715218263332,
+              "endpoint_position_cm": 6.1713351532363365,
+              "endpoint_angular_velocity_mismatch_degrees_s": 76.76969509854409
+            }
+          }
+        },
+        {
+          "interval": [
+            0.75,
+            1.037500023841858,
+            1.2375000715255737
+          ],
+          "score": 20.166717155427957,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 9.28937405837713,
+              "endpoint_position_cm": 4.819737983455472,
+              "endpoint_angular_velocity_mismatch_degrees_s": 33.15920484813451
+            },
+            "head": {
+              "endpoint_rotation_degrees": 2.4487959860686437,
+              "endpoint_position_cm": 6.463102169590098,
+              "endpoint_angular_velocity_mismatch_degrees_s": 46.736698763985814
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 26.104685511169325,
+              "endpoint_position_cm": 10.620202164594186,
+              "endpoint_angular_velocity_mismatch_degrees_s": 116.27670842873985
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 8.73857014760592,
+              "endpoint_position_cm": 12.58805228861338,
+              "endpoint_angular_velocity_mismatch_degrees_s": 162.6261243151146
+            }
+          }
+        },
+        {
+          "interval": [
+            1.2375000715255737,
+            1.524999976158142,
+            1.779166728258133
+          ],
+          "score": 18.774074361651206,
+          "bones": {
+            "spine_05": {
+              "endpoint_rotation_degrees": 6.898737206919235,
+              "endpoint_position_cm": 2.62177550031897,
+              "endpoint_angular_velocity_mismatch_degrees_s": 34.3251247003686
+            },
+            "head": {
+              "endpoint_rotation_degrees": 7.691044602857493,
+              "endpoint_position_cm": 3.8897013195333856,
+              "endpoint_angular_velocity_mismatch_degrees_s": 45.61748794030085
+            },
+            "hand_l": {
+              "endpoint_rotation_degrees": 21.675639390416624,
+              "endpoint_position_cm": 8.32957590470903,
+              "endpoint_angular_velocity_mismatch_degrees_s": 118.83390530669769
+            },
+            "hand_r": {
+              "endpoint_rotation_degrees": 13.108162626442516,
+              "endpoint_position_cm": 16.054721382891433,
+              "endpoint_angular_velocity_mismatch_degrees_s": 82.05461482819635
+            }
+          }
+        }
+      ],
+      "selection": "Minimum weighted upper endpoint rotation plus 0.05s angular-velocity mismatch; no asset mutations.",
+      "template": "/Game/Characters/Heroes/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Jog_Right",
+      "candidate": "SF_Unarmed_Jog_Right"
+    }
+  ],
+  "input_sha256": {
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisYouyouAnimation\\lyra-animation-contracts.json": "f864c5c68501390a10399f845bc29467234a5b086a063af9104a6e81a23ad89e",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Rifle_Jog_Fwd.json": "00a1d77a0bb41f6dd1eda38c8ab0ea0913c8e472b79c52b0a2c7bbd07c50732a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Rifle_Jog_Bwd.json": "4c14aeb5ee112ffd97898e6c8506f328fee385412e0d1911e338304457b927ff",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Rifle_Jog_Left.json": "8cd0167f648bcd7eab63dc44affdb4db4690541b4d4738090b19acf1c74c4b0a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Rifle_Jog_Right.json": "27e3eb42def4c032f7c5cb787030049257ff9552254c2664e4da3413b684d09d",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Unarmed_Jog_Fwd.json": "9051b964fd28c7dd9e4670fd1102846be1edda416ce63758e1d933fef4476abe",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Unarmed_Jog_Bwd.json": "12a63b85e084f89a2f8bfdc01fb74c0152e2fa206f2ae1b7529c82ec642da93a",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Unarmed_Jog_Left.json": "6aefa9a033f7c9cce8daacd7a7f0039fb7b3b78a5cce471b764fdcd8acb6f2b2",
+    "D:\\TPSGunsDemo\\TPSGunsDemo\\Saved\\SirisAnimationReview_20261209\\MM_Unarmed_Jog_Right.json": "4438c84b77a11eb1bfd5732fe360195ed6e6fe12c1073f614dc8a4ce0ebf301b"
+  }
+}

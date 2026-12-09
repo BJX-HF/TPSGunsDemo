@@ -1,0 +1,21 @@
+{
+  "successes": [
+    {
+      "path": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Calf_L_POSE_PoseAsset.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Calf_R_POSE_PoseAsset.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Forearm_L_POSE_PoseAsset.uasset",
+      "raw": true
+    },
+    {
+      "path": "Game/Content/Characters/Girl/girl013b/POSE/girl013b_Forearm_R_POSE_PoseAsset.uasset",
+      "raw": true
+    }
+  ],
+  "failures": []
+}
