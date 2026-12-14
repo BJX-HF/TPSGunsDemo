@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>139 打在了谁身上？ · 盲玩与画面返工记录</title>
+<link rel="stylesheet" href="../site.css">
+<style>
+.compare{margin:10px 0 14px;background:var(--dark);color:#f5fbfc;border-radius:10px;overflow:hidden}
+.selectors{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;padding:16px 20px}
+.selectors fieldset{padding:0;margin:0;border:0;min-width:0}
+.selectors legend{padding:0;color:#bed3e2;letter-spacing:.03em;font-size:.8rem;line-height:1.5;margin-bottom:4px}
+.selectors fieldset div{display:flex;flex-wrap:wrap;gap:6px}
+.selectors label{cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;font-size:.91rem;line-height:1.5;font-weight:650;padding:10px 16px;min-height:44px;border:1px solid #688195;border-radius:5px}
+.selectors input{margin:0 8px 0 0;accent-color:var(--teal);width:16px;height:16px;flex-shrink:0}
+.selectors label:hover{border-color:#b8ee86}
+.selectors label:has(input:checked){color:var(--dark);border-color:var(--lime);background:var(--lime)}
+.selectors label:focus-within{outline:3px solid #ffb74b;outline-offset:2px}
+.selectors label input:focus-visible{outline:0}
+.selectors>.wide{margin-left:auto;align-self:flex-end}
+.compare figure,.panels figure{min-width:0;margin:0}
+.compare figcaption{margin:0;padding:12px 20px;color:#e2eff7}
+.compare figcaption strong{color:var(--lime);margin-right:10px}
+.compare figcaption a{color:#b0f5e2}
+.crop{display:block;position:relative;overflow:hidden;aspect-ratio:var(--ratio,2.25);background:var(--dark)}
+.crop img{position:absolute;max-width:none;width:var(--scale,218%);left:50%;top:50%;transform:translate(-50%,var(--y,-44%));height:auto;border-radius:0}
+.crop:focus-visible{outline-offset:-4px}
+@media screen{
+ .compare:has(#before:checked) .after,.compare:has(#after:checked) .before,
+ .compare:has(#impact:checked) .turn,.compare:has(#turn:checked) .impact{display:none}
+ .compare:has(#wide:checked) .crop{--ratio:16/9;--scale:100%;--y:-50%}
+}
+.panels{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0}
+.panels .crop{border-radius:6px}
+.panels figcaption b{display:block;font-size:1rem;color:var(--ink)}
+.panels.pair{grid-template-columns:repeat(2,minmax(0,1fr));--scale:225%;--ratio:2.12;--y:-48%}
+.panels.fill{--scale:340%;--ratio:2.65;--y:-57%}
+.panels.boss{--scale:354%;--ratio:1.45;--y:-48%}
+.panels.boss figure:first-child{--scale:210%;--y:-47%}
+.strip{border-top:1px solid var(--rule);padding-top:15px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.strip b{font-family:var(--mono);font-size:1rem}
+@media(max-width:760px){
+ .panels,.panels.pair{grid-template-columns:minmax(0,1fr);gap:10px}
+ .selectors{padding:13px;gap:10px}
+ .selectors>.wide{margin-left:0}
+ .selectors label{padding:8px 11px;font-size:.86rem}
+ .compare figcaption{padding:13px}
+ .compare{--scale:328%;--ratio:1.48}
+}
+@media(max-width:530px){
+ .selectors{display:grid;grid-template-columns:minmax(0,1fr)}
+ .selectors fieldset div{display:grid;grid-template-columns:1fr 1fr}
+ .selectors legend{font-size:.77rem}
+ .selectors label{padding:5px 3px}
+ .compare{--scale:368%;--ratio:1.27}
+}
+@media print{
+ #compare .selectors{display:none}
+ #compare figure{display:block}
+ #compare,#compare figcaption,#compare figcaption strong,#compare figcaption a{background:white;color:black}
+ #compare .crop{--scale:218%;--ratio:2.25;--y:-44%}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">验收记录</a><a href="gemini.html">双曜实测</a><a href="../03-design/reload.html">换弹时间轴</a></nav><aside class="note"><b>旧版实机记录</b>　以下保留当时的界面、用词和观察。当前版本的操作请看<a href="play.html">一分钟上手</a>。新画面见<a href="../04-art/ui-style.html">界面规范</a>。</aside>
+<header>
+<p class="eyebrow">05　/　盲玩回访　·　中间版本实机记录</p>
+<h1>139 打在了谁身上？</h1>
+<p class="lead">左边的跑单仔碎了，金色的 139 却落在右边那只的耳朵间。镜头转过去，右边的血条还是满的。把同一段操作重放两遍，就能看清这个误会是怎么发生的。</p>
+</header>
+<section class="compare" id="compare" aria-label="第 132 与 133 组同输入回放">
+<div class="selectors">
+ <fieldset><legend>切换版本</legend><div>
+  <label><input type="radio" name="version" id="before" checked>调整前</label>
+  <label><input type="radio" name="version" id="after">调整后</label>
+ </div></fieldset>
+ <fieldset><legend>切换操作</legend><div>
+  <label><input type="radio" name="step" id="impact" checked>39 · 命中</label>
+  <label><input type="radio" name="step" id="turn">40 · 转向</label>
+ </div></fieldset>
+ <label class="wide"><input type="checkbox" id="wide">显示完整画面</label>
+</div>
+<div aria-live="polite" aria-atomic="true">
+ <figure class="before impact">
+  <a class="crop" href="img/feedback/132-0039.png"><img width="1600" height="900" src="img/feedback/132-0039.png" alt="左边准星处爆出碎片，139 却叠在右边跑单仔的双耳间"></a>
+  <figcaption><strong>调整前 · 第 39 步</strong>数字压在右边的目标上，左边的碎片才是命中点。<a href="img/feedback/132-0039.png">原图 132–0039</a></figcaption>
+ </figure>
+ <figure class="after impact">
+  <a class="crop" href="img/feedback/133-0039.png"><img width="1600" height="900" src="img/feedback/133-0039.png" alt="139 出现在左边金色光圈正上方，右边两耳之间空出"></a>
+  <figcaption><strong>调整后 · 第 39 步</strong>数字回到金色光圈上方，和右边的耳朵拉开距离。<a href="img/feedback/133-0039.png">原图 133–0039</a></figcaption>
+ </figure>
+ <figure class="before turn">
+  <a class="crop" href="img/feedback/132-0040.png"><img width="1600" height="900" src="img/feedback/132-0040.png" alt="转向右侧后，139 位于满血跑单仔的名字上方，碎片在左侧"></a>
+  <figcaption><strong>调整前 · 第 40 步</strong>准星移到另一只身上。它的血条完整，139 却还在名字上方。<a href="img/feedback/132-0040.png">原图 132–0040</a></figcaption>
+ </figure>
+ <figure class="after turn">
+  <a class="crop" href="img/feedback/133-0040.png"><img width="1600" height="900" src="img/feedback/133-0040.png" alt="准星指向满血的跑单仔，139 留在左侧碎片处"></a>
+  <figcaption><strong>调整后 · 第 40 步</strong>同样转过镜头，139 留在左侧碎片上方。下一只的名字和血条都能看清。<a href="img/feedback/133-0040.png">原图 133–0040</a></figcaption>
+ </figure>
+</div>
+</section>
+<p class="small">用 <kbd>Tab</kbd> 在两组选择项间跳转，按 <kbd>←</kbd> <kbd>→</kbd> 切换，按空格切换复选框。所有图片都可以点开原图，页面只放大了观察区域。</p>
+<p>在<a href="img/feedback/133-0038.png">出手前一刻</a>，两只跑单仔并排，准星对着左边。修改后，数字优先沿命中点正上方寻找空位，避开准星、名字、血条和身旁未受击的目标。上方拥挤时再往下找。第 39 步原图宽 1600 像素，数字中心的横坐标由约 927 移到约 808，靠近准星所在的 800。</p>
+<div class="actions"><a href="img/feedback/131-0039.png">看盲玩当时的第 39 步</a><a href="#reload">比较两次回邮</a><a href="#boss">看总机受击</a><a href="#method">核对复测方法</a></div>
+<h2 id="reload">两次都跳出 84 和 42，为什么要提前按 R？</h2>
+<p>第 131 组的盲玩代理在<a href="img/feedback/131-0005.png">展台</a>试过补左币、留右币。进场后，<a href="img/feedback/131-0011.png">第 11 步出现三戳和快装提示</a>，下一步就按了 <kbd>R</kbd>。后来它又试了连续发出两枚、等空仓自动回邮。两次都看到了 84 点直击和 42 点回邮，旧界面只写了装填方式，很难从静止画面判断能省多少时间。</p>
+<div class="panels pair">
+ <figure>
+  <a class="crop" href="img/feedback/133-0012.png"><img loading="lazy" width="1600" height="900" src="img/feedback/133-0012.png" alt="保留一枚右币，准星下方出现薄荷绿色的快速装填 0.38 秒"></a>
+  <figcaption><b>留一枚，主动回邮 · 0.38 秒</b>第 12 步。跑单仔已满三戳，按 R 结算，右币还在。<a href="img/feedback/131-0012.png">看未标秒数的盲玩原图</a></figcaption>
+ </figure>
+ <figure>
+  <a class="crop" href="img/feedback/133-0016.png"><img loading="lazy" width="1600" height="900" src="img/feedback/133-0016.png" alt="余量为零，准星下方出现黄色的空仓自动装填 1.08 秒"></a>
+  <figcaption><b>打空后自动回邮 · 1.08 秒</b>第 16 步。另一个目标也收到三戳回邮，双曜已空，这次按普通速度补满。<a href="img/feedback/131-0016.png">看盲玩原图</a></figcaption>
+ </figure>
+</div>
+<p class="note"><strong>这两次装填相差约 0.70 秒。</strong> 数字显示本次装填的总时长，进度条表示已走过的部分。无强化时，双曜快装耗时 0.378 秒，画面保留两位小数。等邮币落地的时间另算。两次打的是不同目标，浮字表示结算值，实际扣血受剩余生命限制。</p>
+<h3>在 1280 × 720 下再读一遍提示</h3>
+<div class="panels fill">
+ <figure>
+  <a class="crop" href="img/feedback/141-11_pending.png"><img loading="lazy" width="1280" height="720" src="img/feedback/141-11_pending.png" alt="飞行中显示已排队、等待落点，无秒数"></a>
+  <figcaption><b>在途 · 等待落点</b>输入已经记下，装填尚未开始，不沿用上一轮的秒数。</figcaption>
+ </figure>
+ <figure>
+  <a class="crop" href="img/feedback/141-14_mid.png"><img loading="lazy" width="1280" height="720" src="img/feedback/141-14_mid.png" alt="普通补充时提示补充左币 1.08 秒"></a>
+  <figcaption><b>补左币 · 1.08 秒</b>手里还有一枚，但没有满足快装条件。主动补充仍需完整时长。</figcaption>
+ </figure>
+ <figure>
+  <a class="crop" href="img/feedback/141-19_auto.png"><img loading="lazy" width="1280" height="720" src="img/feedback/141-19_auto.png" alt="敌人贴近时仍能读到空仓、自动装填 1.08 秒"></a>
+  <figcaption><b>空仓 · 1.08 秒</b>余量归零。两个目标同时贴近时，准星下方仍可读到自动装填提示。</figcaption>
+ </figure>
+</div>
+<p class="small">上面三张取自第 141 组不同操作节点。<a href="../03-design/reload.html">拖动换弹时间轴</a>可另看提前按键、切换取消和满仓回邮的规则。</p>
+<h2 id="boss">总机挨打时，还能看见它的脸吗？</h2>
+<p>整台总机一起亮白时，黑色脸屏、红外壳和胸口的信封几乎混成一片。把受击闪光集中到皇冠和肩臂后，玩家仍能看到亮起的位置，也能盯住胸口的标记。</p>
+<div class="panels boss">
+ <figure>
+  <a class="crop" href="img/feedback/124-43_boss.png"><img loading="lazy" width="1600" height="900" src="img/feedback/124-43_boss.png" alt="总机受击后全身泛白，脸和胸口轮廓很淡"></a>
+  <figcaption><b>第 124 组 · 整机闪白</b>总机处于超载阶段，脸屏和外壳几乎同色。</figcaption>
+ </figure>
+ <figure>
+  <a class="crop" href="img/feedback/144-44_boss_hit.png"><img loading="lazy" width="1600" height="900" src="img/feedback/144-44_boss_hit.png" alt="皇冠和肩部亮白，黑色脸屏、红壳和胸口图案保留"></a>
+  <figcaption><b>第 144 组 · 局部受击</b>皇冠和肩臂发亮，红壳仍能衬出眼睛和胸前的信封。</figcaption>
+ </figure>
+ <figure>
+  <a class="crop" href="img/feedback/144-45_boss_rest.png"><img loading="lazy" width="1600" height="900" src="img/feedback/144-45_boss_rest.png" alt="闪光退去后，皇冠金边和肩部内圈重新可见"></a>
+  <figcaption><b>第 144 组 · 闪光退去</b>肩部内圈和皇冠金边恢复，身体一直保持红色。</figcaption>
+ </figure>
+</div>
+<p class="small">总机照片的距离、剩余生命与战斗阶段不同，局部放大比例也不同。这组只用来检查闪光覆盖的部位。受击持续时间和强度不能从三张图推算。</p>
+<h2 id="method">同一段操作，三次走到选牌页</h2>
+<div class="strip"><span><b>9 件</b> 清场</span><span><b>900</b> 分</span><span><b>120</b> 生命</span><span><b>10</b> 护盾</span><span><b>3 次</b> 回邮</span><span><b>2 次</b> 快装</span></div>
+<p>第 131 组由独立代理看一张游戏截图、决定下一段操作。它只用双曜，关闭辅助，在第一站花了 15.74 秒游戏时间清场。第 132、133 组用同一个订单 740711 和相同的 47 条输入记录重放，含最后一条退出指令。两次都以固定每秒 200 帧推进，均用时 15.78 秒，结算结果相同。</p>
+<details>
+ <summary>核对记录与适用范围</summary>
+ <p>第 132 组来自初版解压包，第 133 组来自界面返工后的 Windows 独立程序。两组均以 1600 × 900 输出。步骤号代表一次操作结束时的截图，和渲染帧号无关。第 133 组在第 44 步后遇到输入文件短暂占用，恢复后沿用原记录的最后三条指令。这里使用的第 12、16、38、39、40 步均在中断之前。</p>
+ <p>项目内的 <code>Tools/PixelShift/Desk131.moves</code> 保存了这组输入。<code>CheckDetails.ps1</code> 的 <code>-PlayerReplay -FixedFPS 200</code> 选项可以在其他构建重放。后续版本的画面可能不同，复核时应同时看操作步骤、实际目标和结算记录。</p>
+ <p>本页保留的是美术迭代期间的历史切片。停下来读图给了代理额外判断时间，样本只覆盖首站的一条路线，不能据此推断真人反应、连续运动观感、声音体验，或所有密集场面下的数字位置。</p>
+</details>
+<footer><a href="index.html">回到验收记录</a><a href="gemini.html">双曜实测</a><a href="#">回到页首 ↑</a><span>夜班退货　/　盲玩回访</span></footer>
+</main>
+</body>
+</html>

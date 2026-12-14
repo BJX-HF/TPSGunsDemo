@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../site.css"><title>把多少动作交给系统，玩家还会觉得是自己打赢的 · 刷潮与构筑 01 | PIXEL SHIFT</title>
+<style>.measure{display:grid;grid-template-columns:minmax(11em,27%) 1fr 6em;gap:.8rem;align-items:center;font-size:.94rem;margin:.8em 0}.measure b{text-align:right;font-family:var(--mono)}.track{background:#dce7e8;position:relative;height:.8rem}.track i{display:block;height:100%;background:var(--teal);min-width:0}.measure:nth-child(2n) .track i{background:#a6491b}.measure:nth-child(3n) .track i{background:#406d9d}.lab{max-width:57rem}.lab input{vertical-align:middle}.lab .actions{margin-bottom:1.6em}.lab output{font-weight:bold;color:var(--teal)}.example h3{margin-top:1.8em}.example p{margin-bottom:.5em}.example .muted{margin-top:.1em}@media(max-width:580px){.measure{grid-template-columns:1fr auto;gap:.3rem;margin:.9em 0}.track{grid-row:2;grid-column:1/3}.lab input{max-width:50vw}}@media print{.lab .actions{display:none}.measure{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style>
+</head><body><main>
+<nav><a href="../../index.html">PIXEL SHIFT</a><a href="../index.html">乐趣分析</a><a href="index.html">刷潮与构筑</a><a href="#lab">交互试算</a><a href="#test">验证设计</a></nav>
+<header><p class="eyebrow">02 / 刷潮与构筑　·　01　操作与归因</p><h1>把多少动作交给系统，玩家还会觉得是自己打赢的</h1><p class="lead">自动化最有价值的时刻，是它接住了已经完成的一次判断。等它开始替人挑目标、挑时机、决定下一次收益，瞄准和转向就容易退化成陪衬。</p></header>
+<section><h2>一束追踪光替你补掉最后一个小怪</h2>
+<div class="grid"><article><p class="eyebrow">预期</p><h3>我只需要先打中它</h3><p>选完支援强化，主动对准一只落单怪。第一次命中后，追踪光立即收尾。玩家刚刚形成一个可以重复的预测。</p></article>
+<article><p class="eyebrow">受阻</p><h3>但它为什么跑远了</h3><p>第二次有三只怪。刚瞄准近处威胁，支援却飞向远处无关目标。连锁仍然发生，紧张点却从命中转向了是否还能相信这套规则。</p></article>
+<article><p class="eyebrow">反转</p><h3>这次是我选的</h3><p>如果最近一次命中能标记支援目标，下一次玩家就能刻意先打最危险的目标，再趁支援接力转身。自动化腾出的一小段时间又可以用于新的判断。</p></article></div>
+<p class="muted">开头是单人决策的假设情境。下文作品链接指向机制与来源表，动机、情绪和迁移判断均待验证。</p></section>
+<section class="example"><h2>把准星移开还会怎样</h2>
+<article id="h01"><h3>主动开火给了辅助能力一个起点</h3><p class="muted"><a href="../../01-research/horde/dawn.html#facts">H01 · 20 Minutes Till Dawn</a>　/　机制依据</p><p>定向开火和召唤并存时，一次命中可以兼顾两件事。它立刻压低前方压力，也能为后续行为提供明确的时间与位置。浇水器和花朵的分工让这种因果有了可见形状。</p><p>面向喜欢操作的人，吸引力可能是用更少的追踪时间完成同样的工作。面向喜欢搭配的人，吸引力可能是把主要攻击变成另一种能力的开关。判断二者是否真的都受益，要看空出来的时间被用来观察下一个目标，还是只能等系统播完。</p><p><strong>反例</strong>　如果第一下命中后整片区域都自动解决，第二次选目标的理由就消失了。首局可能记住大场面，复玩却只剩重复开局动作。</p></article>
+<article id="h02"><h3>瞄准辅助也可以保留信息代价</h3><p class="muted"><a href="../../01-research/horde/disfigure.html#facts">H02 · Disfigure</a>　/　机制依据</p><p>近处环视与远向视野的切换，让“看哪儿”先于“打哪儿”。辅助瞄准只处理已看见的附近目标时，选择观察方向仍然影响接下来能处理的威胁。</p><p>这对不擅长持续追踪的人尤其有意义。玩家可以把精力花在更早发现危险、抢先转向上。判断是否保留操作价值，要观察预先观察的人能否更早解除压力。准星抖动只能反映一部分瞄准负担。</p><p><strong>反例</strong>　若辅助系统提前锁住尚不可见的目标，准星移动就成了免费侦察。看似只减轻手腕负担，实质改变了观察系统提供的情报。</p></article>
+<article id="h11"><h3>自动攻击把作者身份移到队伍编排</h3><p class="muted"><a href="../../01-research/horde/squad.html#facts">H11 · Yet Another Zombie Survivors</a>　/　机制依据</p><p>小队成员自己行动时，个人贡献可以来自更早的一次配置。看到专精成员在预想的阶段处理掉关键威胁，玩家可能把这次成功归给之前放弃另一条升级路线的自己。</p><p>归因有时间差。相隔越久，就越需要让人认出是哪位成员完成任务、哪项升级正在发挥作用。历史记录可以帮助比较伤害来源，兼顾防护时还要找救场过程，单张总伤害榜给不出全部答案。</p><p><strong>反例</strong>　当每名成员的特效都同时覆盖目标时，最亮的效果会抢走解释权。即使统计页事后证明另一个人贡献更高，战斗中的即时反馈也已经断了。</p></article>
+<article id="h19"><h3>独立定向的机会成本，是换一个决策维度</h3><p class="muted"><a href="../../01-research/horde/ruin.html#facts">H19 · Army of Ruin</a>　/　机制依据</p><p>允许玩家一边往安全位置移动，一边朝另一个方向集中处理目标，便能把逃离和反击拆成两个可调整动作。早期更新还通过节奏和速度代价给定向操作设置了选择成本。</p><p>可选定向适合想偶尔接管目标优先级的人。重要时刻点一下能获得价值，普通敌群可以少操心。升级结束后保留此前的切换偏好，则让刚建立的操作习惯不必每轮重新启动。</p><p><strong>反例</strong>　如果惩罚太重，喜欢主动瞄准的人会发现自己越认真，反而越吃亏。若手动方式又总能压倒自动方式，原本用于减负的模式就变成了隐含的低难度标签。</p></article>
+</section><section id="lab"><h2>把输出交给系统，会丢掉多少主动影响</h2><p>设定同样的时间窗，全部主动命中时的总效果为 100。第一种支援按时间自动生效，第二种把同样份额绑定在每一次命中。这里将命中一半和完全停手分开比较，先忽略是否选对目标。</p>
+<div class="card lab"><div class="actions" id="actions" hidden><label for="adjust">交给支援的份额</label><input type="range" min="0" max="100" step="5" value="60" id="adjust"><output id="value" for="adjust">60%</output><button type="button" id="again">还原示例</button></div>
+<div id="bars"><div class="measure"><span>自主支援 · 命中一半</span><span class="track" aria-hidden="true"><i style="width:80%"></i></span><b>80</b></div>
+<div class="measure"><span>命中绑定 · 命中一半</span><span class="track" aria-hidden="true"><i style="width:50%"></i></span><b>50</b></div>
+<div class="measure"><span>自主支援 · 完全停手</span><span class="track" aria-hidden="true"><i style="width:60%"></i></span><b>60</b></div>
+<div class="measure"><span>命中绑定 · 完全停手</span><span class="track" aria-hidden="true"><i style="width:0%"></i></span><b>0</b></div></div><p id="report" class="callout" aria-live="polite">支援占 60% 时，从命中一半提高到全中，自主版只能再争取 20 点，绑定版还能争取 50 点。这个差距描述主动命中的影响，不能代替对辅助舒适度的测试。</p><p class="muted">自主支援总效果等于支援份额加上剩余份额乘命中率。绑定版所有贡献按命中率折算。此模型没有命中门槛、溢出损失和传播上限。　算例数字为自设条件，未使用竞品掉率或项目实测数据。</p></div></section>
+<section><h2>换一种玩家，结论还成立吗</h2><table><thead><tr><th>行为偏好</th><th>可能期待的回报</th><th>可能适得其反的地方</th></tr></thead><tbody>
+<tr><td>追求操作上限</td><td>提前转身、精准指定威胁、借助支援省下第二次瞄准。</td><td>独立追踪替他处理最难的一步，导致精度差异难以兑现。</td></tr>
+<tr><td>偏好构筑实验</td><td>发现自己选的支援能接上另一件装备，主动制造一次验证机会。</td><td>触发顺序不明，只有结算数字说明曾发生过什么。</td></tr>
+<tr><td>希望降低持续操作负担</td><td>缩短持续追踪时间，把注意力还给观察和路线。</td><td>强制重复确认每个微小目标，辅助反而增加输入次数。</td></tr>
+</tbody></table><h3>回到本项目的肩后视角</h3><p>原主角与镜头保持现状时，可以把辅助发生的位置放在玩家上一眼已经看过的区域。把危险目标交给玩家标记，系统只接手可预测的收尾或传播，成功后留出一次新的转向需求。手部负担和目标决策可以分别调节，避免把二者捆成同一个“难度”。</p></section>
+<section id="test"><h2>怎样推翻这个判断</h2><div class="grid"><article><h3>比较条件</h3><p>保持敌群、武器、移动和理论满命中产出一致。A 版支援定时自主寻找目标，B 版支援只响应主动命中。先后顺序交叉安排。</p></article>
+<article><h3>记录行为</h3><p>单独记录停手时仍发生的贡献、玩家主动改标的次数、急需处理的目标存活时间，以及玩家对下一次支援位置的预测。</p></article>
+<article><h3>反证信号</h3><p>若 B 版只能增加点击次数，预判准确性、主动改标和关键目标处理都没有变化，就不能宣称命中绑定增加了动作控制感。</p></article>
+<article><h3>混淆因素</h3><p>锁定范围、同一目标的过量伤害、怪物朝向和镜头遮挡都影响结果。还要让两组听见同样清晰的触发提示，排除只因某版更醒目的差异。</p></article></div><p class="muted">这是待执行的实验设计。个别代理试玩只能定位案例，不能用来估计人群偏好或成功率。</p></section>
+<footer><a href="index.html">专题目录</a><a href="index.html#works">按游戏查找</a><span><a href="route.html">02 · 移动与期待</a></span></footer></main>
+<script>(function(){
+const estimate=n=>{const v=n+(100-n)*.5;return [[["自主支援 · 命中一半",v,"",100],["命中绑定 · 命中一半",50,"",100],["自主支援 · 完全停手",n,"",100],["命中绑定 · 完全停手",0,"",100]],"支援占 "+n+"% 时，从命中一半提高到全中，自主版只能再争取 "+(100-v)+" 点，绑定版还能争取 50 点。这个差距描述主动命中的影响，不能代替对辅助舒适度的测试。"]};
+const el=id=>document.getElementById(id), adjust=el("adjust"), rows=el("bars").querySelectorAll(".measure");
+function update(){const n=Number(adjust.value), [values,report]=estimate(n);el("value").textContent=n+"%"; values.forEach(([label,val,unit,max],index)=>{const row=rows[index];row.querySelector("b").textContent=Number(val.toFixed(1))+unit;row.querySelector("i").style.width=Math.max(0,Math.min(100,val/max*100))+"%";});el("report").textContent=report;}
+el("again").onclick=()=>{adjust.value=adjust.defaultValue;update()};adjust.addEventListener("input",update);el("actions").hidden=false;update();})();</script></body></html>

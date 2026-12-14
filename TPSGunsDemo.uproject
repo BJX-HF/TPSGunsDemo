@@ -408,7 +408,8 @@
 			"Name": "IKRig",
 			"Enabled": true,
 			"TargetAllowList": [
-				"Editor"
+				"Editor",
+				"Game"
 			]
 		},
 		{

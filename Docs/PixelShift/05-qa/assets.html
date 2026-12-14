@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>六块留白侧板是怎样验收的 · 夜班退货</title><link rel="stylesheet" href="../site.css"><style>.sample{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:middle;border:1px solid #12253644}pre{white-space:pre-wrap;word-break:break-word}</style></head>
+<body><main><nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">实机验收</a><a href="play.html">试玩指南</a></nav>
+<header><p class="eyebrow">05　/　资产复核　·　UE 5.9</p><h1>六块留白侧板是怎样验收的</h1><p class="lead">赤隼、双曜和潮汐左右各一块纯色侧板。六处原编号区的覆盖物均为零，数字和替代图案都没有出现。余量仍可从装备灯和界面读取。</p></header>
+
+<figure><a href="../04-art/cast-kit.png"><img src="../04-art/cast-kit.png" width="1880" height="958" alt="赤隼、双曜、潮汐的红、金、青侧板和对应的光签、邮币、光环"></a><figcaption>当前 Blender 模型。<a href="../04-art/cast.html#details">放大查看三块侧板</a>　/　<a href="gear.html">此前独立包的双面与换弹记录</a></figcaption></figure>
+<h2>源模型与导出</h2>
+<p><a href="../../../Tools/PixelShift/audit_cast.py">侧板检查脚本</a>在 Blender 中读取 <code>Cast.blend</code>，逐顶点比对导出数据，检查轴心、顶点颜色、发光权重和面朝向。再按侧板边界检查外侧有没有覆盖几何。下表的索引用于定位源文件里的色块，游戏里看不到这些索引。</p>
+<table><thead><tr><th>装备</th><th>左、右色块索引</th><th>面板底色</th><th>左 / 右覆盖物</th><th>留白区域外的特征</th></tr></thead><tbody><tr><td>赤隼</td><td>68、95</td><td><span class="sample" style="background:#D92440"></span>D92440</td><td>0 / 0</td><td>后脊折翼、白斜带、六格顶灯、横条尾灯</td></tr><tr><td>双曜</td><td>57、222</td><td><span class="sample" style="background:#FFC638"></span>FFC638</td><td>0 / 0</td><td>中央固定章、两枚邮币上的深色信封折缝</td></tr><tr><td>潮汐</td><td>57、64</td><td><span class="sample" style="background:#178EA2"></span>178EA2</td><td>0 / 0</td><td>侧鳍的两层波峰、分段转环与尾部六组灯</td></tr></tbody></table>
+<p>本次校验涵盖 62 个网格、3,664 个体素块、29,312 个顶点和 21,984 个四边形。按 0.04 厘米的接触容差，12 组模型在静止时各自连成一体。双曜的左右邮币各 88 块，与飞行邮币逐块一致。补充过程中，币面外缘距中心最远 3.861 厘米，圆框内可用半径至少 4.405 厘米。潮汐尾灯每组两小段，正上方最先熄灭，右上方最后熄灭。</p>
+<p class="note">以上是当前源模型与导出数据的检查结果。运行时的材质、遮挡和补充动作需要在游戏内观察。<a href="animation-review.html">动作审查</a>中的历史帧只代表各自取样的版本。</p>
+<h2>战斗信号与 UE 导入</h2>
+<p><a href="../../../Tools/PixelShift/audit_signals.py">信号检查脚本</a>复核了 11 个网格、800 个体素块和 6,400 个顶点。其中<a href="../04-art/index.html#signals">折翼、日轮、浪尖与回邮信封</a>共 552 块。四种图形厚度均为 4 厘米，折翼中央留出 12 厘米，日轮内侧与中心的距离大于 37 厘米。尺寸按 Blender 原始比例计，游戏中会随动作缩放。</p>
+<p>UE 5.9 的导入日志分别确认 Cast 62 件、Signals 11 件。加上港口的 12 件，<a href="../04-art/index.html#files">三个源工程</a>合计 85 个网格、16,651 个体素块。引擎资源清单列出 85 个模型、34 段声音和 6 种材质。</p>
+<p>单独重画投递鲸与总机抛出的警示信。新模型用 122 个体素贯穿正反两面，额外校验折边、叹号与方点的分隔。导出前后逐组比较，另外 10 个网格不变。UE 重新导入 Signals 组时会重建该组所有静态网格。</p>
+<h2>项目新增资产占用</h2>
+<p><code>Content/PixelShift/</code> 下共 126 个文件，合计 17.14 MiB。统计读取磁盘上的编辑器资源，范围不含原主角、地图、引擎、文档或开发包。126 份 SHA-256 摘要互不相同，语义相似的造型仍需单独看。</p>
+<table><thead><tr><th>分类</th><th>数量</th><th>磁盘占用</th><th>主用途</th></tr></thead><tbody><tr><td>Cast</td><td>62</td><td>1106.5 KiB</td><td>怪物、装备、发射物</td></tr><tr><td>Port</td><td>12</td><td>1305.1 KiB</td><td>四站与码头布景</td></tr><tr><td>Signals</td><td>11</td><td>193.8 KiB</td><td>战斗信号、预警轮廓和碎片</td></tr><tr><td>Sound</td><td>34</td><td>14874.3 KiB</td><td>三段音乐与音效</td></tr><tr><td>Surfaces</td><td>6</td><td>45.0 KiB</td><td>顶点色、地面、水面与特效材质</td></tr><tr><td>PixelShift</td><td>1</td><td>24.9 KiB</td><td>供关卡加载的资源清单</td></tr></tbody></table>
+<p>占用最大的五个文件依次为 <code>A_Shift.uasset</code> 5.88 MiB、<code>A_Overtime.uasset</code> 3.95 MiB、<code>A_Lobby.uasset</code> 3.93 MiB、<code>SM_Horizon.uasset</code> 0.34 MiB、<code>SM_Zone3.uasset</code> 0.16 MiB。前三个分别对应战斗、首领战和登港音乐。<a href="../04-art/index.html">美术与声音目录</a>提供试听。没有引入网上下载的音效或材质包。</p>
+<h2>重建和复查</h2>
+<ol><li>源场景分别放在 <code>SourceArt/PixelShift/</code> 下的 Cast、Port 和 Signals 三个 Blender 文件中。生成脚本与听觉合成脚本都在 <code>Tools/PixelShift/</code>。重新生成会覆盖同名源文件，保留手工修改时应同步更改生成脚本。</li>
+<li>使用 <code>Build.ps1 -Step Art</code> 重建。角色按模型名组织，动态部件使用模型名加下划线和部件名。UE 的 <code>SM_</code> 表示静态网格，<code>M_</code> 表示材质，<code>A_</code> 表示音频，<code>DA_</code> 表示清单。场景标识不作为装备贴花。</li>
+<li>仅检查现有源模型时，在项目根目录执行下方命令。校验应输出六次 <code>overlays=0</code>。导入、打包和显卡复核详见<a href="build.html">构建记录</a>。</li></ol>
+<pre><code>&amp; 'D:\Blender\blender.exe' --background --factory-startup --disable-autoexec .\SourceArt\PixelShift\Cast.blend --python-exit-code 1 --python .\Tools\PixelShift\audit_cast.py
+&amp; 'D:\Blender\blender.exe' --background --factory-startup --disable-autoexec .\SourceArt\PixelShift\Signals.blend --python-exit-code 1 --python .\Tools\PixelShift\audit_signals.py</code></pre>
+<h2>资产流程评审记录</h2>
+<p class="muted">以下保留此前的流程评审分数。本次仅更新模型复核、UE 导入统计和磁盘占用。</p>
+<table><thead><tr><th>维度</th><th>分数</th><th>证据与边界</th></tr></thead><tbody><tr><td>命名和目录</td><td>2 / 2</td><td>源工程、生成脚本和运行资产分开，网格和动态部件遵守命名约定。</td></tr><tr><td>格式</td><td>1 / 2</td><td>色块、轴心和法线通过。声音验证在源文件和运行加载层完成，未抽查每一段打包后的编码设置。</td></tr><tr><td>占用预算</td><td>1 / 2</td><td>有文件级实测。尚未对目标低配机器确定显存、音频内存及 LOD 预算。</td></tr><tr><td>风格</td><td>2 / 2</td><td>场景与怪物统一为体素造型，发光图案和余量灯保留各自颜色。主角按指定使用原资源。</td></tr><tr><td>自动化</td><td>2 / 2</td><td>脚本生成、UE 导入、模型与声音校验、构建有统一入口。</td></tr><tr><td>冗余</td><td>1 / 2</td><td>SHA-256 文件级重复数为零。清单中共用图元和嵌入字形按用途复核，未对所有原有项目依赖执行剥离分析。</td></tr><tr><td>文档</td><td>1 / 2</td><td>有命名、源文件、渲染和生成步骤。分平台上限仍待多机测量。</td></tr></tbody></table>
+<p class="note">合计 10 / 14，当前原型可以继续验证。设备范围和声音编码还有验证缺口。这里评的是资产生产过程，画面表现另见<a href="quality.html">综合复核</a>。</p>
+<footer><a href="../index.html">回到总览</a><a href="#">回到页首 ↑</a><span>夜班退货　/　2026.12.14</span></footer></main></body></html>

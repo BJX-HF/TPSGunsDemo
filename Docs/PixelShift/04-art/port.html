@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../site.css">
+<title>夜班退货 · 07 号港场景图册 · PIXEL SHIFT</title>
+<style>
+.bays{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:1.3rem}
+.bays button{border-radius:5px;border-color:#b7cace;line-height:1.55;text-align:left;padding:12px;color:#264455}
+.bays button::before{content:"";background:var(--c);display:inline-block;width:11px;height:11px;margin-right:.65em}
+.bays button[aria-pressed=true]{background:#102338;color:#fff;border-color:#102338}
+.bays button:hover{border-color:var(--teal)}
+.walk figure{margin:12px 0 1.4rem}
+.walk figcaption{display:flex;align-items:baseline;gap:.8em;flex-wrap:wrap}
+.walk b{font-weight:800;color:#213949}
+.walk a,.pair a{display:block;background:#0d2236;border-radius:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair figure{margin:12px 0}
+@media(max-width:730px){.pair{grid-template-columns:1fr;gap:2px}.bays{grid-template-columns:1fr 1fr}.bays button{padding:10px}}
+@media print{.walk figure[hidden]{display:block!important}.bays{display:none}}
+</style>
+</head>
+<body><main>
+<nav><a href="../index.html">PIXEL SHIFT</a><a href="../03-design/level.html">关卡平面图</a><a href="../01-research/visual-reference.html">镜头参考</a><a href="sound.html">港口试听室</a></nav>
+<header><p class="eyebrow">04　/　环境美术　·　BLENDER 4.2 LTS</p>
+<h1>同一座夜港，四次进场</h1>
+<p class="lead">岸吊还悬着一件没落地的货，急件列车已停在月台上方。切换作业区，留意脚下的箭头、货物间的空隙和远处的站牌如何一起变化。</p>
+</header>
+<div class="bays" role="group" aria-label="按相同机位比较作业区" hidden>
+<button type="button" style="--c:#53eec8" aria-controls="bay1">01　仓库前院</button>
+<button type="button" style="--c:#70d5ff" aria-controls="bay2">02　冷藏仓库</button>
+<button type="button" style="--c:#ff995c" aria-controls="bay3">03　货运月台</button>
+<button type="button" style="--c:#bf91ff" aria-controls="bay4">04　退货总闸</button>
+</div>
+<div class="walk" aria-live="polite">
+<figure id="bay1"><a href="port-01.png"><img width="1280" height="720" src="port-01.png" alt="青绿岸吊下，两只发光封箱之间留出一条中央通道"></a>
+<figcaption><b>01　仓库前院</b>青绿色吊架的一端压着配重，另一端吊着普通货柜。近处的两只黄箱都有亮角。</figcaption></figure>
+<figure id="bay2"><a href="port-02.png"><img width="1280" height="720" src="port-02.png" alt="贴着雪花的冷库、三台风扇和错开摆放的浅色冷柜"></a>
+<figcaption><b>02　冷藏仓库</b>冷罐上的冰蓝灯带和雪花标出冷库。远处的三台排风扇在近处变成两台小风扇，装在错位的冷柜侧面。</figcaption></figure>
+<figure id="bay3"><a href="port-03.png"><img width="1280" height="720" src="port-03.png" alt="橙色高架列车横跨月台，地面双箭头在正前方货柜两侧分流"></a>
+<figcaption><b>03　货运月台</b>车窗和轨道在头顶横向延伸。正中货柜挡住直路，地面双箭头分别引向左右两侧。</figcaption></figure>
+<figure id="bay4"><a href="port-04.png"><img width="1280" height="720" src="port-04.png" alt="退货总闸的两座紫色配重塔夹着深色闸门，两只封箱都靠近外围"></a>
+<figcaption><b>04　退货总闸</b>配重塔和反向箭头指向合拢的闸门。货柜退到两侧，首领进场时能在深色门板前完整露出轮廓。</figcaption></figure>
+</div>
+<p class="small">全页为 Blender Cycles 资产预览。前四张使用同一相机，离地 2.05 米，向下约 4°。点图可看原尺寸。水面、灯光、雾和湿地反射供建模时比较，游戏中的最终效果以 UE 5.9 实机画面为准。</p>
+
+<h2>封条、箱角和地面留下的印子</h2>
+<div class="pair">
+<figure><a href="port-detail.png"><img loading="lazy" width="1280" height="720" src="port-detail.png" alt="黄箱特写，亮色直角扣包住棕色立柱，两面都有菱形闪电封条"></a>
+<figcaption><b>黄箱</b>　四个朝向都能看到亮角和菱形封签。普通货柜用压筋、铰链、插销与条码区分。</figcaption></figure>
+<figure><a href="port-berth.png"><img loading="lazy" width="1280" height="720" src="port-berth.png" alt="俯瞰矩形作业平台，货柜、工位编号、维护舱盖和周围的水面"></a>
+<figcaption><b>仓库前院俯视</b>　外圈编号靠近排水沟。箱位角线属于地面，箱子拆掉后仍能看出原来的位置。</figcaption></figure>
+</div>
+<h2>回身看水面</h2>
+<figure><a href="port-west.png"><img loading="lazy" width="1280" height="720" src="port-west.png" alt="红白引航灯塔和跨港吊桥，远处楼顶露出分层的冷光窗带"></a>
+<figcaption>桥两侧的吊索沿弧线下垂。灯塔的暖窗、引航灯和桥塔竖灯分开布置，转身时能找到方向。</figcaption></figure>
+<div class="pair">
+<figure><a href="port-ship.png"><img loading="lazy" width="1280" height="720" src="port-ship.png" alt="入口背后的港务站与停靠货轮，船首标有港口编号 07"></a>
+<figcaption><b>值班站和泊船</b>　有尾翼的信封是港务标记，同一个图案也印在柜体和车身上。</figcaption></figure>
+<figure><a href="port-north.png"><img loading="lazy" width="1280" height="720" src="port-north.png" alt="护栏外的冷罐、风力发电机和分层的临海天际线"></a>
+<figcaption><b>海风一侧</b>　风机在第二排冷罐后面，灯桅退到甲板四角以外。最近的护栏只到腰部以下。</figcaption></figure>
+</div>
+
+<h2>模型与复现</h2>
+<p>场景由 Blender 脚本逐块建模。船头的编号、冷罐上的雪花和地面箭头都是实体网格。所有色块带有顶点颜色和发光强度，导出文件只包含游戏使用的十二个部件，合计 12,187 个方块。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>网格</th><th>方块数量</th><th>定位依据</th></tr></thead>
+<tbody>
+<tr><td>Deck</td><td>1,335</td><td>36 × 32 米，地面中心为原点。连同分区标线，最高装饰离地 1.04 厘米。</td></tr>
+<tr><td>Wharf</td><td>785</td><td>护栏、救生圈、系船桩与四角照明台。海平面低于地面 1.75 米。</td></tr>
+<tr><td>Horizon</td><td>2,946</td><td>环绕一周的城市、泊船、灯塔、吊桥和风机。</td></tr>
+<tr><td>Zone1 至 Zone4</td><td>1,268 / 1,406 / 1,425 / 1,384</td><td>作业区各用一组水岸设施、地标、箭头与工位线。</td></tr>
+<tr><td>Cargo1 至 Cargo4</td><td>344 / 440 / 332 / 332</td><td>基础外框 5 × 2.7 × 2.55 米，原点在底面中心。各工位按平面图调整长宽和朝向。</td></tr>
+<tr><td>SealCrate</td><td>190</td><td>边长 1.9 米，原点在底面中心。各区依次放置 2、3、3、2 只。</td></tr>
+</tbody></table></div>
+<p><a href="../../../SourceArt/PixelShift/Port.blend">Blender 源场景</a>　/　<a href="../../../SourceArt/PixelShift/Port.json">网格交换文件</a>　/　<a href="../../../Tools/PixelShift/port_art.py">建模和相机脚本</a>　/　<a href="../../../Tools/PixelShift/vox.py">公共建模模块</a></p>
+<details><summary>在项目根目录重新生成</summary>
+<p>用 Blender 4.2.23 LTS 在 PowerShell 中运行下列命令。移除末尾的 <code>-- --proof all</code> 可只重建模型和交换文件。源场景默认摆出仓库前院，供预览的相机和陈列用副本位于单独的 Inspection 集合。</p>
+<pre>&amp; D:\Blender\blender.exe --background --factory-startup --python-exit-code 1 --python Tools/PixelShift/port_art.py -- --proof all</pre>
+<p>建模脚本校验四种货柜与封箱的外框尺寸、远景半径和网格数量。施工中对比了入口、背向、侧面和俯视机位，缩小并后移岸吊、降低部分楼群，修正了护角和门锁的共面色块。预览没有放入角色，战斗视角、穿行和碰撞由游戏测试复核。</p>
+</details>
+<footer><a href="../index.html">回到总览</a><a href="#">返回页首 ↑</a><span>TPSGunsDemo　/　2026.12</span></footer>
+</main>
+<script>
+(() => {
+  const strip = document.querySelector('.bays')
+  const keys = [...strip.querySelectorAll('button')]
+  function select(active) {
+    keys.forEach(key => {
+      const chosen = key === active
+      key.setAttribute('aria-pressed', String(chosen))
+      document.getElementById(key.getAttribute('aria-controls')).hidden = !chosen
+    })
+  }
+  keys.forEach(key => key.addEventListener('click', () => select(key)))
+  strip.hidden = false
+  select(keys[0])
+})()
+</script>
+</body></html>

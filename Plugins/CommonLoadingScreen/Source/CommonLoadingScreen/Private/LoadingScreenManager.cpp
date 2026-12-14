@@ -7,6 +7,7 @@
 #include "Engine/GameInstance.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/Engine.h"
+#include "Engine/World.h"
 #include "GameFramework/GameStateBase.h"
 #include "GameFramework/WorldSettings.h"
 #include "Misc/CommandLine.h"
@@ -125,6 +126,12 @@ public:
 //////////////////////////////////////////////////////////////////////
 // ULoadingScreenManager
 
+static bool IsDirectEntryMap(const FString& MapName)
+{
+	const FSoftObjectPath& DirectEntryMap = GetDefault<UCommonLoadingScreenSettings>()->DirectEntryMap;
+	return !DirectEntryMap.IsNull() && UWorld::RemovePIEPrefix(MapName) == DirectEntryMap.GetLongPackageName();
+}
+
 void ULoadingScreenManager::Initialize(FSubsystemCollectionBase& Collection)
 {
 	FCoreUObjectDelegates::PreLoadMapWithContext.AddUObject(this, &ThisClass::HandlePreLoadMap);
@@ -132,6 +139,12 @@ void ULoadingScreenManager::Initialize(FSubsystemCollectionBase& Collection)
 
 	const UGameInstance* LocalGameInstance = GetGameInstance();
 	check(LocalGameInstance);
+
+	// PIE duplicates the editor world before subsystem initialization, bypassing PreLoadMap.
+	if (const UWorld* World = LocalGameInstance->GetWorld())
+	{
+		bDirectEntry = IsDirectEntryMap(World->GetPackage()->GetName());
+	}
 }
 
 void ULoadingScreenManager::Deinitialize()
@@ -203,6 +216,7 @@ void ULoadingScreenManager::HandlePreLoadMap(const FWorldContext& WorldContext, 
 	if (WorldContext.OwningGameInstance == GetGameInstance())
 	{
 		bCurrentlyInLoadMap = true;
+		bDirectEntry = IsDirectEntryMap(MapName);
 
 		// Update the loading screen immediately if the engine is initialized
 		if (GEngine->IsInitialized())
@@ -432,6 +446,12 @@ bool ULoadingScreenManager::ShouldShowLoadingScreen()
 	bool bWantToForceShowLoadingScreen = false;
 	if (bNeedToShowLoadingScreen)
 	{
+		// A later request (including pending travel) must use the normal loading screen.
+		if (TimeLoadingScreenLastDismissed >= 0.0)
+		{
+			bDirectEntry = false;
+		}
+
 		// Still need to show it
 		TimeLoadingScreenLastDismissed = -1.0;
 	}
@@ -439,7 +459,7 @@ bool ULoadingScreenManager::ShouldShowLoadingScreen()
 	{
 		// Don't *need* to show the screen anymore, but might still want to for a bit
 		const double CurrentTime = FPlatformTime::Seconds();
-		const bool bCanHoldLoadingScreen = (!GIsEditor || Settings->HoldLoadingScreenAdditionalSecsEvenInEditor);
+		const bool bCanHoldLoadingScreen = !bDirectEntry && (!GIsEditor || Settings->HoldLoadingScreenAdditionalSecsEvenInEditor);
 		const double HoldLoadingScreenAdditionalSecs = bCanHoldLoadingScreen ? LoadingScreenCVars::HoldLoadingScreenAdditionalSecs : 0.0;
 
 		if (TimeLoadingScreenLastDismissed < 0.0)
@@ -498,15 +518,23 @@ void ULoadingScreenManager::ShowLoadingScreen()
 	}
 	else
 	{
-		UE_LOG(LogLoadingScreen, Log, TEXT("Showing loading screen when 'IsShowingInitialLoadingScreen()' is false."));
-		UE_LOG(LogLoadingScreen, Log, TEXT("%s"), *DebugReasonForShowingOrHidingLoadingScreen);
-
 		UGameInstance* LocalGameInstance = GetGameInstance();
 
 		// Eat input while the loading screen is displayed
 		StartBlockingInput();
 
 		LoadingScreenVisibilityChanged.Broadcast(/*bIsVisible=*/ true);
+
+		// Keep the unfinished world hidden and input blocked only while the map is actually loading.
+		if (bDirectEntry)
+		{
+			UE_LOG(LogLoadingScreen, Log, TEXT("Direct entry: waiting for the map without a loading widget."));
+			ChangePerformanceSettings(/*bEnableLoadingScreen=*/ true);
+			return;
+		}
+
+		UE_LOG(LogLoadingScreen, Log, TEXT("Showing loading screen when 'IsShowingInitialLoadingScreen()' is false."));
+		UE_LOG(LogLoadingScreen, Log, TEXT("%s"), *DebugReasonForShowingOrHidingLoadingScreen);
 
 		// Create the loading screen widget
 		TSubclassOf<UUserWidget> LoadingScreenWidgetClass = Settings->LoadingScreenWidget.TryLoadClass<UUserWidget>();
@@ -580,8 +608,11 @@ void ULoadingScreenManager::HideLoadingScreen()
 		UE_LOG(LogLoadingScreen, Log, TEXT("Hiding loading screen when 'IsShowingInitialLoadingScreen()' is false."));
 		UE_LOG(LogLoadingScreen, Log, TEXT("%s"), *DebugReasonForShowingOrHidingLoadingScreen);
 
-		UE_LOG(LogLoadingScreen, Log, TEXT("Garbage Collecting before dropping load screen"));
-		GEngine->ForceGarbageCollection(true);
+		if (!bDirectEntry)
+		{
+			UE_LOG(LogLoadingScreen, Log, TEXT("Garbage Collecting before dropping load screen"));
+			GEngine->ForceGarbageCollection(true);
+		}
 
 		RemoveWidgetFromViewport();
 	
@@ -594,7 +625,14 @@ void ULoadingScreenManager::HideLoadingScreen()
 	CSV_EVENT(LoadingScreen, TEXT("Hide"));
 
 	const double LoadingScreenDuration = FPlatformTime::Seconds() - TimeLoadingScreenShown;
-	UE_LOG(LogLoadingScreen, Log, TEXT("LoadingScreen was visible for %.2fs"), LoadingScreenDuration);
+	if (bDirectEntry)
+	{
+		UE_LOG(LogLoadingScreen, Log, TEXT("Direct entry: viewport and input ready after %.2fs"), LoadingScreenDuration);
+	}
+	else
+	{
+		UE_LOG(LogLoadingScreen, Log, TEXT("LoadingScreen was visible for %.2fs"), LoadingScreenDuration);
+	}
 
 	bCurrentlyShowingLoadingScreen = false;
 }

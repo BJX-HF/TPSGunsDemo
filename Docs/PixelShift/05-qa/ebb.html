@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>为什么多打一圈，反而慢了？ · 夜班退货</title><link rel="stylesheet" href="../site.css">
+<style>
+:root{--blue:#071b36;--foam:#77f6d1;--amber:#ffd468}
+#bench{background:var(--blue);color:#eff8ff;margin:1.4em 0 2em;border-bottom:4px solid var(--foam);box-shadow:0 4px 0 #234767}
+#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#0b223c}
+#bench button{font-size:.92rem;line-height:1.5;padding:7px 13px;border:0;border-radius:0;background:#1c3b58;color:#d2e8f7}
+#bench button:hover{color:#fff;background:#2c5271}
+#bench button:focus-visible{outline-offset:-4px;outline-color:#ffb36c}
+#bench #choices button{text-align:left;padding:15px 20px;font-size:1rem}
+#choices b{display:block;color:var(--foam);font:700 .87rem/1.6 var(--mono);margin-bottom:2px}
+#choices button:last-child b{color:var(--amber)}
+#bench #choices button[aria-pressed="true"]{box-shadow:inset 0 4px var(--foam);background:#26516d;color:white}
+#bench #choices button:last-child[aria-pressed="true"]{box-shadow:inset 0 4px var(--amber)}
+#bench #beats button[aria-pressed="true"]{color:#081f37;background:var(--foam);font-weight:700}
+#controls,#beats,.status{display:flex;align-items:center;flex-wrap:wrap;gap:9px}#controls,.status{padding:14px 17px}
+#bench #focus{margin-left:auto;color:#f9df91;background:none;border:1px solid #5a7789}
+#bench #focus[aria-pressed=true]{background:#ffdb78;color:var(--blue)}
+#raw{display:block;overflow:hidden;position:relative;aspect-ratio:16/9;background:#05162b}
+#raw img{width:100%;display:block;border-radius:0}
+#raw.zoom{aspect-ratio:3.65/1}
+#raw.zoom img{position:absolute;max-width:none;width:285.7143%;left:-92.8571%;top:-485.76%}
+.status{color:#e7f3f8;margin:0;align-items:baseline;line-height:1.75;gap:10px 18px;min-height:86px}
+.status output{font:700 1rem/1.55 var(--mono);white-space:nowrap;color:var(--foam)}
+.status a{color:var(--amber);white-space:nowrap}.status span{flex:1 1 530px;font-size:1rem}
+.clock{margin-top:1.2rem;padding:14px 20px;background:#fdfbf4;border-left:4px solid #187c75}
+.clock p{display:flex;align-items:center;gap:8px 20px;margin:7px 0;max-width:none}
+.clock b{flex-basis:10em;flex-shrink:0;font-size:.94rem}
+.clock span{flex:auto;background:#dee9e8;height:14px}
+.clock i{width:var(--n);display:block;background:#087d77;height:100%}
+.clock p:last-child i{background:#bf5d34}.clock em{display:inline-block;min-width:6em;text-align:right;font:700 1rem/1.6 var(--mono)}
+.grid article{border-radius:0;border-top:3px solid #2c5f79}.grid h3{margin:0 0 .6em}
+@media(max-width:700px){
+#bench #choices button{padding:11px 7px 9px;font-size:.88rem}#choices b{font-size:.81rem}
+#controls,.status{padding:11px 9px}#beats{gap:5px}#bench button{font-size:.82rem;padding:7px 9px}
+#bench #focus{margin:2px 0 0 auto}#bench #choices span{display:block}
+.status{gap:5px}.status span{order:3;font-size:.93rem}.status a{margin-left:auto}
+.clock p{display:grid;grid-template-columns:1fr 6em}.clock span{grid-column:1/3;grid-row:2}.clock b{font-size:.88rem}
+.clock{padding:10px 13px}.clock p:last-child{margin-top:16px}
+}
+</style></head>
+<body><main><nav><a href="../index.html">夜班退货</a><a href="index.html">实机验收</a><a href="../03-design/specializations.html">专属规则</a><a href="../03-design/reload.html">换弹时间轴</a></nav>
+<header><p class="eyebrow">05　/　冷藏仓库　·　同一局 740711　·　潮汐专属</p><h1>为什么多打一圈，反而慢了？</h1>
+<p class="lead">同一个敌人，三次都拿了 100 分。只打三圈就按 R，能省一次攻击，换弹还快了 0.845 秒。</p></header>
+<p>按 <kbd>R</kbd> 前先看右下角。还剩 <strong>27</strong> 时，第三圈刚飞出。松开左键，按 R 就能引爆三层标记。剩 <strong>26</strong> 时，第四圈已经飞出，会在引爆前打败这个敌人。</p>
+<figure id="bench">
+<div id="choices" role="group" aria-label="比较三种操作">
+<button data-case="0" aria-pressed="false"><b>余 27</b>第三圈<span>结束后按 R</span></button>
+<button data-case="1" aria-pressed="true"><b>余 27</b>第三圈<span>飞出时按 R</span></button>
+<button data-case="2" aria-pressed="false"><b>余 26</b>第四圈<span>飞出时按 R</span></button></div>
+<div id="controls"><div id="beats" role="group" aria-label="观察时刻"></div><button id="focus" aria-pressed="false" aria-controls="raw">放大底栏</button></div>
+<a id="raw" href="img/ebb/1-93_request.png" title="查看完整实机截图"><img id="still" src="img/ebb/1-93_request.png" width="1600" height="900" alt="第三圈还在飞，已按 R"></a>
+<figcaption class="status"><output id="time">2.1667 秒</output><span id="reading" aria-live="polite">已按 R，等最后一圈结束。敌人身上仍有三层标记。</span><a id="original" href="img/ebb/1-93_request.png">看原图 ↗</a></figcaption>
+</figure>
+<noscript><p>可直接比较<a href="img/ebb/0-95_confirm.png">停手再按 R</a>、<a href="img/ebb/1-95_confirm.png">提前按 R</a>与<a href="img/ebb/2-95_confirm.png">第四圈先击败敌人</a>。</p></noscript>
+<h2>差了 0.845 秒，差在哪里？</h2>
+<div class="clock" aria-label="开始换弹到弹药补满的时间">
+<p><b>三圈，快速换弹</b><span><i style="--n:35%"></i></span><em>0.455 秒</em></p>
+<p><b>四圈，普通换弹</b><span><i style="--n:100%"></i></span><em>1.300 秒</em></p>
+</div>
+<p class="small">这里只比较换弹时间。按 R 后等光环飞完的时间另计。实测第三圈刚飞出就按 R，比看见标记再按早约 0.13 秒换好。</p>
+<div class="grid">
+<article><h3>前两圈，剩 52 点生命</h3><p>第一圈打中这一个敌人，标记加一层，光环消失再加一层。第二圈打中时已经叠满，光环消失后改为追加 18 点伤害。两圈总计 38 点。</p></article>
+<article><h3>第三圈，剩 24 点生命</h3><p>再打 10 点，追加 18 点。三层标记能引爆 42 点，实际只扣 24 点就能击败它。还剩 27 发，触发快速换弹。</p></article>
+<article><h3>第四圈，敌人已被击败</h3><p>白字 10 × 4，箭头旁 18 × 3。总计 94 点，实扣 90 点。最后一次追加伤害先打掉剩余的 14 点，标记随敌人消失，按过的 R 只会换弹。</p></article>
+</div>
+<p class="note"><strong>三圈适合这个敌人。</strong> 打两圈就引爆，38 加 42 还差 10 点。遇到生命更多的敌人，第四圈后可能仍有标记。一圈打中两个敌人，就没有专属奖励。<a href="../03-design/specializations.html">查看潮汐专属的触发条件</a>。</p>
+<h2>敌人的攻击和自己的引爆，怎么分？</h2>
+<p>红信带着白色叹号，是投递鲸的攻击。看到地面亮圈就躲开。带青绿色尾迹、朝自己飞来的信封表示引爆成功。选「第四圈」再点「确认」，只有红信飞来，这次只换了弹。</p>
+<p>看底部能知道有几个敌人带标记。攻击还在飞时，可以先按 R，游戏会等最后一次攻击结束再引爆。若最后一个有标记的敌人提前被击败，底部会说明这次只换弹。<a href="../04-art/ui-style.html">查看界面规范</a>。</p>
+<details><summary>16 张画面如何复现</summary>
+<p>Windows 独立版以每秒 60 步运行。三路第一站均用时 24.7914 秒，选择潮汐专属，第二区未开启挑战，辅助瞄准与自动攻击关闭。试验始终对准同一目标，编号 84，90 点生命。三路只改连续攻击时长和 R 的时机。</p>
+<p>图旁秒数从第二站开始，取输入与状态日志。截图取同次请求对应的画面，界面可能已前进到相邻的渲染帧。两位小数的时间标签用于读屏，规则时长和日志保留到毫秒。最后一张是首次观察到弹药回到 30 的时间。</p>
+<pre><code>.\Tools\PixelShift\CheckEbb.ps1 -Start 970 -Height 900
+.\Tools\PixelShift\CheckEbb.ps1 -Start 973 -Height 720</code></pre>
+<p>依次执行三圈后按 R、第三圈飞出就按 R、第四圈飞出再按 R。核对目标生命、引爆层数、换弹时长和提示消失时刻。复跑时选没有使用过的起始编号。</p></details>
+<footer><a href="retarget.html">再试赤隼换目标</a><a href="gemini.html">看双曜命中</a><a href="#">页首 ↑</a><span>夜班退货　/　潮汐专属</span></footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const labels=['飞出','命中后','按 R','结果','确认','补满'];
+const files=['91_outgoing','92_ready','93_request','94_settle','95_confirm','96_full'];
+const third='第三圈已飞出，前两圈留下三层标记。敌人还有 52 点生命。现在就可以按 R。';
+const done='引爆三层标记，获得 100 分，开始快速换弹。右下仍是 27，换好才会显示 30。';
+const series=[
+[['2.1333',third],['2.2333','第三圈结束，敌人还剩 24 点生命。可以快速换弹了。'],['2.3667','按下 R，立刻引爆三层标记。'],['2.3833',done],['2.5000','底部出现青绿色信封。引爆成功，正在快速换弹。'],['2.8333','弹药已补满，可以继续攻击。']],
+[['2.1333',third],null,['2.1667','已按 R，等最后一圈结束。敌人身上仍有三层标记。'],['2.2500',done],['2.3667','三层标记全部引爆，和等第三圈结束后再按的结果相同。'],['2.7000','弹药已补满。这次早了约 0.13 秒。']],
+[['2.2500','第三圈结束，敌人还剩 24 点生命。弹药只剩 26，第四圈已经飞出。'],null,['2.2833','已经按了 R。敌人身上的三层标记要等第四圈结束后才会引爆。'],['2.3500','最后 14 点生命被第四圈的追加伤害打掉。没有标记可以引爆，进入普通换弹。'],['2.4667','同样加了 100 分。准星旁是普通换弹进度，底部说明敌人已经被击败。'],['3.6667','弹药已补满。这次没有引爆，换弹提示消失。']]
+];
+let branch=1, moment=2;
+function draw(rebuild){
+ const data=series[branch];
+ if(!data[moment])moment=2;
+ if(rebuild){
+   $('beats').replaceChildren();
+   data.forEach((row,i)=>{
+     if(!row)return;
+     const b=document.createElement('button');b.type='button';b.textContent=labels[i];b.dataset.beat=i;
+     b.onclick=()=>{moment=i;draw(false)};$('beats').append(b)
+   });
+ }
+ for(const b of $('choices').children)b.setAttribute('aria-pressed',String(+b.dataset.case===branch));
+ for(const b of $('beats').children)b.setAttribute('aria-pressed',String(+b.dataset.beat===moment));
+ const url='img/ebb/'+branch+'-'+files[moment]+'.png';
+ $('raw').href=$('original').href=$('still').src=url;
+ $('time').textContent=data[moment][0]+' 秒';$('reading').textContent=data[moment][1];
+ $('still').alt=labels[moment]+'。'+data[moment][1];
+}
+for(const b of $('choices').children)b.onclick=()=>{branch=+b.dataset.case;draw(true)};
+$('focus').onclick=()=>{
+ const zoom=$('raw').classList.toggle('zoom');
+ $('focus').setAttribute('aria-pressed',String(zoom));$('focus').textContent=zoom?'查看全屏画面':'放大底栏';
+};
+draw(true);
+</script></body></html>

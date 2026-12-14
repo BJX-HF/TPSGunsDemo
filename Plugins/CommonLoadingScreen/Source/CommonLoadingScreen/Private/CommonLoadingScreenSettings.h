@@ -26,6 +26,10 @@ public:
 	UPROPERTY(config, EditAnywhere, Category=Display, meta=(MetaClass="/Script/UMG.UserWidget"))
 	FSoftClassPath LoadingScreenWidget;
 
+	// Let this map show its own UI as soon as loading completes, without a widget or streaming delay.
+	UPROPERTY(config, EditAnywhere, Category=Display, meta=(AllowedClasses="/Script/Engine.World"))
+	FSoftObjectPath DirectEntryMap;
+
 	// The z-order of the loading screen widget in the viewport stack
 	UPROPERTY(config, EditAnywhere, Category=Display)
 	int32 LoadingScreenZOrder = 10000;

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../site.css"><title>旧版实测 · 把一层标记留给谁 · 三把武器的实测与改版 · PIXEL SHIFT</title>
+<style>
+.stops{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:.25em 0 1.3em}
+.stops span{background:#143348;color:#fff;min-width:0;text-align:center;line-height:1.6;font-size:.88rem;padding:9px 3px}
+.stops span:nth-child(3){background:#944127}.stops span:nth-child(4){background:#644487}
+.stops b{display:block;font-size:1.16em;color:#fff7b9}
+#receipt{margin-top:15px}#receipt img{aspect-ratio:16/9}#frames{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#frames select{flex:auto}
+.draft{background:#102538;color:#f8fbfc;padding:clamp(15px,3vw,30px)}
+.draft label{display:flex;gap:.6em;align-items:center;flex-wrap:wrap}
+.draft .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:1rem}
+.draft input{max-width:8rem}.draft select{min-width:8rem}.draft button{color:var(--dark);background:#c4ef93;font-weight:bold}
+#slips{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#slips h3{color:#a8eedb}
+#slips p{font-size:.92rem;line-height:1.7}
+#slips article{min-width:0}#slips ol{list-style:none;padding:0;margin:0}
+#slips li{border-top:1px dashed #4d6577;padding:.6rem 0 0;margin:.35rem 0}
+#slips small{color:#b7cbd9;display:block}
+#slips span{display:inline-block;color:#bcd3db;margin-right:.55rem}
+#slips b{display:inline-block;color:#fff4ba;margin-right:.55rem}
+#slips .chosen{text-decoration:underline;text-underline-offset:4px}
+#slips .fresh{color:#a0edd5}
+@media(max-width:680px){#slips{grid-template-columns:1fr}.stops span{font-size:.79rem}}
+@media print{.draft,.draft *{color:#102538!important;background:white}.stops span{print-color-adjust:exact}}
+</style>
+</head>
+<body><main>
+<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">关卡设计</a><a href="perks.html">现行强化规则</a><a href="specializations.html">旧版专属对照实验</a><a href="../05-qa/trials.html">策略数据</a></nav>
+<header>
+<p class="eyebrow">03　/　旧版玩法复盘　·　武器与选牌</p>
+<h1>旧版实测 · 把下一层标记留给谁？</h1>
+<p class="lead">同样的开局，双曜引爆了 26 次，每次只引爆一个敌人。潮汐有 20 次同时引爆多个敌人，最后却没能击败首领。这两种打法各缺什么？</p>
+</header>
+<p class="note"><b>历史实测　2026 年 12 月 14 日</b>　下面的四轮 UE 5.9 独立程序实测、截图和发牌计算都保留当时的规则。那时一局选三次，没有首波强化。文中的专属和重抽规则已停用。规则模拟、脚本操作和分段输入分别记录，不能据此推算真人胜率。</p>
+<p>第一次玩请看<a href="../05-qa/play.html">一分钟上手</a>。现在第一波结束就选分叉弹、大号弹或追踪弹。<a href="perks.html#draftLab">试选整局强化</a>　<a href="perks.html#special">看现行武器专属</a></p>
+<nav><a href="#routes">同局实测</a><a href="#special">旧版专属打法</a><a href="#draft">旧版发牌对比</a><a href="#pressure">关卡压力</a></nav>
+<h2 id="routes">同一局跑三条路</h2>
+<p>对局 <b>740711</b>，1600 × 900，固定 60 帧。三轮都在第一关清场后按 Tab 重选，开启一次挑战，依次带走「满层爆发」「引爆回盾」「首击增伤」。由同一套控制脚本负责移动、选目标和射击，游戏自带的 F1 辅瞄和 J 连续射击均关闭。</p>
+<table>
+<thead><tr><th>实机组别</th><th>路线</th><th>结果</th><th>提前引爆 / 全部</th><th>同时引爆多个敌人</th><th>受击</th></tr></thead>
+<tbody>
+<tr><td>700</td><td>赤隼 → 双曜 → 潮汐转赤隼 → 赤隼</td><td>92.79 秒通关<br>58 生命</td><td>8 / 19</td><td>3 次</td><td>11 次</td></tr>
+<tr><td>701</td><td>双曜到底</td><td>78.61 秒通关<br>98 生命</td><td>13 / 26</td><td>0 次</td><td>7 次</td></tr>
+<tr><td>702</td><td>潮汐到底</td><td>135.58 秒失败<br>最后受击来自投递鲸</td><td>23 / 33</td><td>20 次</td><td>13 次</td></tr>
+</tbody></table>
+<div id="frames"><label for="scene">查看原始截图</label><select id="scene">
+<option value="701-90_victory">701　双曜结算</option>
+<option value="702-64_mid">702　潮汐与总机</option>
+<option value="702-91_loss">702　潮汐结算</option>
+<option value="700-90_victory">700　轮换结算</option>
+<option value="700-31_offer">700　首轮通用强化</option>
+<option value="700-34_reroll">700　首轮重选</option>
+<option value="700-32_offer">700　第二轮通用强化</option>
+<option value="700-33_offer">700　第三轮通用强化</option>
+<option value="703-0006">703　原地遭遇落点攻击</option>
+<option value="703-0008">703　站在原地的结果</option>
+</select><a id="fullshot" href="img/evolution/701-90_victory.png">打开原图 ↗</a></div>
+<figure id="receipt"><img id="shot" width="1600" height="900" src="img/evolution/701-90_victory.png" alt="双曜引爆 26 次，单次最多 1 个敌人"><figcaption id="caption" aria-live="polite">701 组。双曜引爆 26 次，每次只引爆 1 个敌人。要求同时引爆多个敌人的强化在本局没有机会生效。</figcaption></figure>
+<p>双曜一发就能叠满三层，接着引爆，逐个击败敌人已经够快。潮汐共打出 543 圈，直接命中 545 次，因为同一圈可以扫到多个敌人。最后一关约第 14 秒，首领仍有 2274 / 3200 点生命，第一波增援还没来，最多扫中四个敌人的优势暂时用不上。</p>
+<h2 id="special">首版原案 · 用一张通用强化的位置，换一种操作</h2>
+<p class="note"><b>早期方案</b>　下面保留第一版操作和算式。后来赤隼从额外加一层改为给上一个敌人补满三层。双曜也从只标记被溅射的敌人，改为寻找落点五米内的另一个敌人。<a href="specializations.html#actions">看当时第二轮规则和分组对照</a>，或<a href="specializations.html#artfive">看专属触发的连续实机截图</a>。</p>
+<p>当时的设计让强化页的 <kbd>V</kbd> 往返于通用和专属。<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 取走当前页的一张，一局三次取牌机会中最多一次给专属。先看清通用强化再决定，切页不花重选机会。可以继续使用其他武器，敌人身上的标记继续保留。</p>
+<h3>赤隼 · 补满标记的早期版本</h3>
+<p><b>先打 A，再换目标打 B。</b> 当时打中 A 后，1.5 秒内打中没有标记的 B，只要 A 还活着、有标记但没满三层，两个敌人之间无遮挡，A 就多一层标记。一直打 A 不触发。先按 R 引爆会清掉记录。</p>
+<p>先打中 A 两次，再打中 B 一次，按 R 能引爆 A 的三层和 B 的一层。「满层爆发」可给 A 追加 52 点。「群体引爆」让两人的引爆伤害都乘 1.65。也可以不引爆，换双曜或潮汐继续打 A，触发「满层追击」。标记上限始终是三层。</p>
+<h3>双曜 · 双重标记的早期版本</h3>
+<p><b>等两个敌人靠近，再打前面那个。</b> 当时只在 2.6 米溅射范围内，给最近的、仍活着且没有标记的另一个敌人加一层。每枚最多额外标记一个敌人，打墙或黄箱都不会触发。第一枚就能完成，第二枚可以留着。</p>
+<p>原目标受到 84 点伤害，另一个敌人受到 38 点。两者都活着时，第一发就能触发「群体引爆」。若原目标被击败，只剩另一个敌人的一层标记，不一定能快速换弹。可以换赤隼补两发，也可以把第二枚硬币留给下一个敌人。</p>
+<h3>潮汐 · 单体追击</h3>
+<p><b>横移半步，让下一圈只擦到一个敌人。</b> 看完整个光环扫过的目标数，恰好一个敌人且它仍存活，收圈时给它补一层标记。若这时已满三层，改为追加 18 点。扫到两个敌人以上保留原本的群体处理能力。收束用到了整圈结果，空扫不奖励，换装不抹掉已发出的光环。</p>
+<p>面对总机，第一圈留下两层标记，第二圈把第三层标记补齐并触发 18 点。此时用「满层爆发」立即收回，或者留着三层标记让「满层追击」继续提高直击。增援挤上来时，决定将目标并入光环，还是转到侧边保持只打一个目标。</p>
+<table>
+<caption>不计算弱点、挑战、其他卡牌、护甲或击杀截断。目标有足够生命，数值为拟定规则的纸面校验。</caption>
+<thead><tr><th>固定射击和一次 R</th><th>通用基础</th><th>专属生效</th><th>变化来自哪里</th></tr></thead>
+<tbody>
+<tr><td>赤隼 · 先打 A 两次，再打 B 一次</td><td>51 + 42 = 93</td><td>51 + 56 = 107</td><td>A 从两层补到三层，B 有一层。</td></tr>
+<tr><td>双曜 · 第一发打中 A 并溅射到 B</td><td>122 + 42 = 164</td><td>122 + 56 = 178</td><td>B 从没有标记变为一层，引爆的敌人数从一变二。</td></tr>
+<tr><td>潮汐 · 连续两圈独扫 A</td><td>20 + 28 = 48</td><td>20 + 18 + 42 = 80</td><td>首圈额外标记，次圈收束追加伤害。</td></tr>
+</tbody></table>
+<p>三项专属有共同的代价。它们用掉一次本可以拿「伤害减免」或「快速连射」的机会。盯着单个目标、敌人相距很远、怪群挤在一起时，三种专属各有一项会失效，这时换装仍有意义。</p>
+<h2 id="draft">旧版重抽后，下一关为何还是旧牌？</h2>
+<p>700 组第一关看过六张牌，第二关一翻，引爆回盾、快速连射、引爆增伤全部见过。第三关只多见一张范围爆炸。此前抽牌只排除了已拿到的牌，以及按下 Tab 当时桌上的三张。不同关卡之间没有记住之前亮过的牌。</p>
+<p>当时的改动只作用于花掉 Tab 后的通用页。先保留原来的三张抽取及排序，若本局未亮相的牌少于两张，就从最右边的重复项起，用同组的未见卡补足两张。这样仍可能捡回一张之前错过的牌。没有使用 Tab 时，普通出牌序列保持原样。</p>
+<section class="draft" aria-labelledby="draw-title">
+<h3 id="draw-title" style="margin-top:0">旧版发牌对比 · 输入编号重现当时的选项</h3>
+<p>这里只对照当年的两种发牌算法。15 关版通用池有 14 项，重抽时排除眼前三项，某类中看过的选项可能再次出现。<a href="perks.html#draftLab">改用现行选牌练习</a></p>
+<div class="controls"><label>对局编号 <input id="seed" type="number" min="1" max="999999" value="740711"></label>
+<label>使用 Tab <select id="reroll"><option value="0">第一关</option><option value="1">第二关</option><option value="2">第三关</option><option value="-1">不使用</option></select></label>
+<button type="button" id="restore-order">回到实测对局</button></div>
+<p>薄荷色为本局第一次亮相，灰色为旧牌。下划线标出脚本选走的牌，其中旧牌用浅金色突出。</p>
+<div id="slips" aria-live="polite"></div>
+</section>
+<p class="small">这里复现旧版 UE 5.9 项目根据对局编号发牌的顺序，以及实机 Pilot 的选牌方式。脚本从左往右扫描「满层爆发」「首击增伤」「满层追击」「生命提升」，拿取最后遇到的优先牌，若没有就取第一张。模拟器只比较发牌，不计算通关结果，也不进入专属分支。</p>
+<table><caption>把对局 1 到 10000 各走一遍。固定第一关使用 Tab，每局查看四页通用强化。下列为发牌模型计算，未启动一万局游戏。</caption>
+<thead><tr><th>通用出牌</th><th>每局看过的不同牌数</th><th>至少有一页全为旧牌</th><th>至少有一页新牌不满两张</th></tr></thead>
+<tbody><tr><td>改版前</td><td>7.8725</td><td>5783 局</td><td>9781 局</td></tr><tr><td>重选后补新牌</td><td>10.0145</td><td>0 局</td><td>0 局</td></tr></tbody>
+</table>
+<h2 id="pressure">先看玩家在哪一关被拦住</h2>
+<p>703 组通过分段键鼠输入打开 <kbd>F1</kbd> 辅助瞄准和 <kbd>J</kbd> 连续射击，始终站定，不主动按 R。第一关满血清场后拿快速连射，第二关结算有 97 生命，再拿满层追击。第三关被货柜挡住视线，脚下仍有投递鲸的落点，57.30 秒时倒在最后一只前。</p>
+<p>相同对局编号，按 Enter 重试，辅助设置仍在，第二关结算有 108 生命。第三关推进到 43.4 秒后为后续编译退出。两次开始射击的时刻不同，不能把这 11 点差值归因于卡牌变化。</p>
+<div class="stops" aria-label="720 局策略模拟各关失败数"><span>仓库前院<b>0 败</b></span><span>冷藏仓库<b>0 败</b></span><span>货运月台<b>171 败</b></span><span>退货总闸<b>130 败</b></span></div>
+<p>12 个探索对局和 36 个独立复核对局，各跑 15 条简化输入策略，合计 720 局。所有策略都采用首张射击、次张引爆、末张生存，未使用重选。前两关全过，不能据此推算真人都能到第三关。移动偏慢、瞄准误差较大的策略在第三关失败 44 / 48。下一轮应观察玩家有没有学会横移离开落区，以及会不会在货柜挡住视线时换边。</p>
+<table><thead><tr><th>路径，均为 48 局</th><th>通关</th><th>可观察到的选择</th></tr></thead>
+<tbody>
+<tr><td>赤隼等弹药用完 → 提早引爆</td><td>23 → 39</td><td>共同通关的 19 局，提早引爆平均快 6.55 秒。</td></tr>
+<tr><td>双曜 → 总闸换赤隼</td><td>34 → 34</td><td>换装新增 2 胜，也损失 2 胜。全程使用双曜时有 33 局从未同时引爆多个敌人。</td></tr>
+<tr><td>潮汐 → 总闸换赤隼</td><td>2 → 21</td><td>最后一关换装新增 19 胜。强化只打一个目标的动机来自这里，群扫仍需留出价值。</td></tr>
+<tr><td>赤隼提早引爆 → 同策略全挑战</td><td>39 → 36</td><td>共同通关 31 局，挑战平均多 1790.32 分，多 0.60 秒，多受击 0.23 次。</td></tr>
+</tbody></table>
+<p>在这轮测试之后，第三关新增了明确的加分目标。开启挑战后，第一波同时引爆红蜂和其他敌人，过关多得 200 分。上表保留改动前数据。还需观察玩家能否在躲开预警和换武器的同时完成挑战。</p>
+<details><summary>复核依据与局限</summary>
+<ul>
+<li>2026 年 12 月 14 日，Windows 开发包 PostHud，内部主程序 SHA-256 前 12 位 <code>0F40D64B34CA</code>。组 700、701、702 采用 Run、Gemini、Tide，组 703 采用 PixelDesk，分步读图时冻结模拟。</li>
+<li>工作区可查 <code>Saved/PixelShift/GameplayReview</code> 内的四份 Play 日志和 <code>Desk703.moves</code>。前三轮选牌与结局来自实际输入日志、状态记录及上方截图。</li>
+<li>策略数据来自 <code>Trials.csv</code> 与 <code>Validation.csv</code>，前 12 位哈希分别为 <code>05B54B3708D4</code> 和 <code>5E19456EFFC5</code>，详见<a href="../05-qa/trials.html">原始策略复盘</a>。这些是同一组种子上的不同控制规则，单条策略样本为 48。</li>
+<li>同一个控制脚本可能偏爱某件武器。不同路线的照准、切换和主动引爆条件不同。这里不能据此排序真人偏好、检验声效、估计反应速度或次日留存。</li>
+</ul></details>
+<footer><a href="index.html">回到关卡设计</a><a href="reload.html">换弹与引爆时间轴</a><a href="#">返回页首 ↑</a><span>TPSGunsDemo　/　2026.12</span></footer>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const captions = [
+'701 组。双曜 26 次引爆，单次最多 1 个敌人。需要同时引爆多个敌人的强化没有触发。',
+'702 组。总机还有 2274 生命，附近还没有其他敌人能一起扫中。此时可以保留三层标记继续打，或用满层爆发提前引爆。',
+'702 组。33 次引爆，单次最多 3 个敌人。失去最后生命的攻击来自投递鲸。',
+'700 组。轮换路线 6500 分，三张牌依次为满层爆发、引爆回盾、首击增伤。',
+'700 组。首轮可选快速连射、伤害减免、引爆增伤。',
+'700 组。按 Tab 后是首击增伤、引爆回盾、满层爆发。这一轮取走第三张，并开启挑战。',
+'700 组。首次重选后的下一关，三张都出现过。第一张引爆回盾被取走。',
+'700 组。第三关只见一张新面孔，脚本拿走首击增伤。',
+'703 组。辅助全开、站在原地。货柜挡住了视线，却挡不住脚下的落区。',
+'703 组。提前引爆 0 次。第三关还剩最后一只，最后受击来自投递鲸。'
+];
+byId('scene').onchange = event => {
+ const picker = event.target;
+ const path = 'img/evolution/' + picker.value + '.png';
+ byId('shot').src = path;
+ byId('fullshot').href = path;
+ byId('caption').textContent = byId('shot').alt = captions[picker.selectedIndex];
+};
+const names = ['引爆增伤','范围爆炸','满层爆发','群体引爆','首击增伤','近距增伤','满层追击','快速连射','过关护盾','引爆回盾','生命提升','伤害减免'];
+function drawOrder(seed, reroll, patch) {
+ const seen = new Set(), owned = new Set(), pages = [];
+ for (let room=0; room<3; room++) {
+  let previous = [];
+  for (let again=0; again<=(room===reroll?1:0); again++) {
+   let x = seed + 1337*room + (again?1723:123);
+   const rand = n => {
+    x = (Math.imul(x,196314165)+907633515)>>>0;
+    return Math.trunc(Math.fround((x>>>9)*n/8388608));
+   };
+   const fresh = id => !seen.has(id);
+   const group = i => [4*i,4*i+1,4*i+2,4*i+3];
+   const cards = [0,1,2].map(i=>{
+    const pool=group(i).filter(id=>!owned.has(id) && !previous.includes(id));
+    return pool[rand(pool.length)];
+   });
+   for (let i=2; i>=0; --i) {
+    const j=rand(i+1);
+    [cards[i],cards[j]]=[cards[j],cards[i]];
+   }
+   if(patch && reroll>=0 && (room>reroll || again)) {
+    for(let i=2; i>=0 && cards.filter(fresh).length<2; --i){
+     if(fresh(cards[i])) continue;
+     const pool=group(Math.floor(cards[i]/4)).filter(fresh);
+     if(pool.length) cards[i]=pool[rand(pool.length)];
+    }
+   }
+   const tossed=room===reroll && !again;
+   const picked=tossed ? -1 : [...cards].reverse().find(id=>[2,4,6,10].includes(id)) ?? cards[0];
+   pages.push({room,again,cards,picked,newCards:cards.filter(fresh)});
+   cards.forEach(id=>seen.add(id));
+   if(!tossed) owned.add(picked);
+   previous=cards;
+  }
+ }
+ return {pages, count:seen.size};
+}
+function showCards(){
+ const value=byId('seed').valueAsNumber;
+ if(!Number.isInteger(value)||value<1||value>999999){
+  byId('slips').textContent='请输入 1 至 999999 的整数对局编号。';
+  return;
+ }
+ const reroll=Number(byId('reroll').value);
+ byId('slips').replaceChildren();
+ for(const patch of [false,true]){
+  const result=drawOrder(value,reroll,patch);
+  const column=document.createElement('article');
+  const title=document.createElement('h3');
+  title.textContent=(patch?'重选后补新牌':'改版前')+' · 共见 '+result.count+' 张';
+  const list=document.createElement('ol');
+  for(const p of result.pages){
+   const row=document.createElement('li'), legend=document.createElement('small');
+   legend.textContent='0'+(p.room+1)+(p.again?' 重选':' 首抽')+'　新牌 '+p.newCards.length+' 张'+(p.picked===-1?'　换掉本页':'');
+   row.append(legend);
+   for(const id of p.cards){
+    const card=document.createElement(id===p.picked?'b':'span');
+    card.textContent=names[id];
+    if(p.newCards.includes(id))card.classList.add('fresh');
+    if(id===p.picked)card.classList.add('chosen');
+    row.append(card);
+   }
+   list.append(row);
+  }
+  column.append(title,list);
+  byId('slips').append(column);
+ }
+}
+byId('seed').oninput=byId('reroll').onchange=showCards;
+byId('restore-order').onclick=()=>{
+ byId('seed').value='740711';
+ byId('reroll').value='0';
+ showCards();
+};
+showCards();
+</script>
+</body></html>

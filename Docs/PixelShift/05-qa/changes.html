@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>玩家卡在哪里，后来改了什么 · 夜班退货</title><link rel="stylesheet" href="../site.css"></head>
+<body><main><nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">实机验收</a><a href="play.html">试玩指南</a></nav><aside class="note"><b>旧版实机记录</b>　以下保留当时的界面、用词和观察。当前版本的操作请看<a href="play.html">一分钟上手</a>。新画面见<a href="../04-art/ui-style.html">界面规范</a>。</aside>
+<header><p class="eyebrow">05　/　试玩与返工　·　UE 5.9</p><h1>玩家卡在哪里，后来改了什么</h1><p class="lead">记录首次体验、模型盲评、开发包复玩以及对应返工。先区分“我看不清”和“规则没执行”，再决定改模型、提示还是状态逻辑。</p></header>
+
+<h2>可追溯的三轮观察</h2>
+<ol><li><a href="first-player.html">首次体验</a>由玩家代理自行决定输入，根据 90 步画面完成四站，开启过两项辅助，拿到 8,000 分。使用早期道具与早期界面，旧名称仅在原记录和历史图保留。</li>
+<li>三名评审代理分别从轮廓、初见理解、动作衔接出发。先看图，再核对展台和实机帧。美术返工与相机遮挡由不同的执行代理处理，主工程统一整合。<a href="gear.html">看动作帧序</a>和<a href="animation-review.html">动画复验</a>。</li>
+<li><a href="player-return.html">独立包复玩</a>回到新版登港页，从展台开始，试用三种发出物和补充。试玩者有先前经验，因此第二轮不能代表第一次见到该玩法的人。</li></ol>
+<h2>最影响体验的四个瞬间</h2>
+<table><thead><tr><th>观察</th><th>处理</th><th>怎样复核</th></tr></thead><tbody><tr><td>重试后抬头过高，第一次按键似乎没用</td><td>开始和换站时恢复预设肩后方向。重试输入和结算动作同步检查。</td><td>对照同一种子失败前后的 <code>BEGIN</code>、<code>RETRY</code>。分段控制能验证恢复位置，无法代表所有鼠标设备的灵敏度。</td></tr><tr><td>近身时跑单仔和大钳短暂遮住主角</td><td>相机视线检测纳入耳朵、钳子和跳跃高度。遮挡时只隐藏造型，接触、移动、方向预警照常。</td><td><code>CameraCutaway</code> 覆盖镜头前后与伤害，另取站立不动时的近身画面。</td></tr><tr><td>回邮件数与伤害数字相互遮挡</td><td>件数和戳数固定在下方。飘字尝试多个位置，拥挤时优先保留警示与准星。</td><td>同时命中多件，检查下方回执和画面中央。代收的归属仍可能需要回看。</td></tr><tr><td>黄圈和红圈让人误以为有两种落点</td><td>投递鲸刚出现时提示“黄圈预警，离开红圈”。下方危险条只在角色位于危险范围内时显示。</td><td>黄色预告先出现，红色外缘对应范围，收缩虚线给出剩余时间。观察站内移动和落点画面。</td></tr></tbody></table>
+<div class="grid"><figure><a href="img/10-11_eleven.png"><img loading="lazy" src="img/10-11_eleven.png" width="1600" height="900" alt="近身静置取样。相机后方的遮挡物让开画面，接触仍会扣血。"></a><figcaption>近身静置取样。相机后方的遮挡物让开画面，接触仍会扣血。</figcaption></figure><figure><a href="img/11-25_zone.png"><img loading="lazy" src="img/11-25_zone.png" width="1600" height="900" alt="投递鲸落点。判断位置看外缘，判断剩余时间看内部的收缩圈。"></a><figcaption>投递鲸落点。判断位置看外缘，判断剩余时间看内部的收缩圈。</figcaption></figure></div>
+<h2>装备和补充</h2>
+<table><thead><tr><th>问题</th><th>处理</th><th>证据</th></tr></thead><tbody><tr><td>最初的日用品造型无法解释发出物</td><td>重新设计扁签、双币、光环与对应装备。移除额外的侧面数字，保留原来的大色块。</td><td><a href="assets.html">六个侧面与 Blender 结构检查</a></td></tr><tr><td>双曜少一枚时换弹看不出保留哪一枚</td><td>右币不动，左币出现时先缩小且确认灯保持熄灭，完成才计数。</td><td><a href="img/09-14_half.png">补到一半</a>、<a href="img/09-16_restore.png">切回后</a>、<a href="img/09-24_rear_ready.png">尾灯</a></td></tr><tr><td>打空立刻按 R 曾比自动路径早</td><td>最后一次动作仍在冷却时不会跳过等待。排队和已结算分开处理。</td><td><code>EmptyRecovery</code> 与 <code>QueueAndCommit</code> 检查状态边界。</td></tr><tr><td>切换时把上一条中断提示带到了下一动作</td><td>中断提示的生命周期独立管理。再次出手、排队或开始补充时清理，不清理首领警报与选卡通知。</td><td><a href="img/08-18_empty.png">复验发现的旧冲突</a>与<a href="build.html#visual">新包同帧</a></td></tr><tr><td>展台靠近下方说明带，部分角度滚轮变化过小</td><td>改为按投影和移动范围限制缩放。把两侧邮币一并计入，避免打出左币后画幅改变。</td><td><code>ShelfFraming</code> 检查极限角度，实际包再看边缘与文字。</td></tr><tr><td>角色腾空时暂停，重力和补充需同时停下</td><td>暂停交给世界暂停机制处理，保留进入菜单前的运动。</td><td>同一暂停区间比较高度、相机和补充百分比，恢复后检查位置与进度继续变化。</td></tr></tbody></table>
+<div class="grid"><figure><a href="img/08-30_sweep.png"><img loading="lazy" src="img/08-30_sweep.png" width="1600" height="900" alt="早期战斗样本。肩后视角主要看尾灯和右下可用余量。"></a><figcaption>早期战斗样本。肩后视角主要看尾灯和右下可用余量。</figcaption></figure><figure><a href="img/11-23_stamp.png"><img loading="lazy" src="img/11-23_stamp.png" width="1600" height="900" alt="回邮件数与目标头顶的数字采用不同位置。"></a><figcaption>回邮件数与目标头顶的数字采用不同位置。</figcaption></figure></div>
+<h2>下一次真人试玩该看什么</h2>
+<p>找第一次接触本作的人，先让他自己开始一局，记录第一次主动回邮、第一次无收益的换弹、第一次换工具和最远站点。尽量不要在过程中解释答案。结算后回放具体时刻，问“你当时在等什么”“这一枚为什么没补上”“你希望下一局换掉什么”。</p>
+<p>第二轮只换一个变量。若首局玩家不懂提前回邮，交替比较显示或隐藏快装提示的两版。若能解释规则却频繁被近身遮挡干扰，保留提示，改测近身镜头。把使用辅助与否、帧率、订单号和是否首次体验分开记录。单个代理的选择只能生成问题，不能推算真实留存或人群胜率。</p>
+<div class="actions"><a href="trials.html">规则策略实验</a><a href="quality.html">综合评审</a><a href="build.html">构建和截图</a></div>
+<footer><a href="../index.html">回到总览</a><a href="#">回到页首 ↑</a><span>夜班退货　/　2026.12.14</span></footer></main></body></html>

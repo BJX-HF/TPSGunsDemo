@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赤隼、双曜和潮汐 · 夜班退货</title><link rel="stylesheet" href="../site.css">
+<style>
+.deck{background:var(--dark);padding:clamp(15px,2.6vw,30px);color:#e5f2fa;box-shadow:0 5px 0 #c0d8d7;margin:1em 0 1.6em;font-variant-numeric:tabular-nums}
+.deck a,.deck b,.deck strong,.deck .eyebrow,.deck output{color:#91f6db}.deck p:last-child{margin-bottom:0}.deck h3{color:#fff7db;margin:.25em 0 .7em}.deck small,.deck .small{color:#b4cce0}
+.deck button,.deck select,.deck input:not([type=range]){background:#1c3852;color:#f0fbff;border:1px solid #587593;border-radius:2px;padding:8px 12px}
+.deck button:hover,.deck button[aria-pressed=true],.deck button[aria-current=true]{background:#9af4d6;color:#0d2236;border-color:#9af4d6}.deck button:disabled{opacity:.5;cursor:default}
+.deck button:hover b,.deck button[aria-pressed=true] b,.deck button:hover small,.deck button[aria-pressed=true] small{color:inherit}
+.deck label{cursor:pointer}.deck .actions{gap:8px 12px}.deck input[type=checkbox]{accent-color:#75f3d4}.deck h4{color:#91f6db}.deck kbd{background:#a1f3d7;color:#112535}
+.duo{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(16px,2.5vw,28px)}.duo>*{min-width:0}.list{display:grid;grid-template-columns:minmax(6.5rem,auto) 1fr;gap:1px;background:#c9d8db;border:1px solid #c9d8db}.list>*{margin:0;padding:11px 16px;background:#fff;max-width:none}.list dt{font-weight:700;background:#e4ecea}.list kbd{white-space:nowrap}
+@media(max-width:740px){.duo{grid-template-columns:1fr}.list{grid-template-columns:1fr}.list>*{padding:9px 12px}.deck button{font-size:14px}.deck{line-height:1.7}}
+@media print{.deck{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><main>
+<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">关卡设计</a><a href="../05-qa/play.html">试玩指南</a><a href="#quick">换弹</a><a href="#rules">按键</a></nav>
+<header><p class="eyebrow">03　/　夜班退货　·　03　/　武器与动作</p><h1>赤隼、双曜和潮汐</h1><p class="lead">选武器就是选这一局的节奏。赤隼适合边走边连射，双曜用两枚金币争取空间，潮汐让追兵自己走进水龙卷。</p></header>
+<div class="actions"><a href="#travel">命中效果</a><a href="#special">武器专属</a><a href="#quick">换弹时间</a><a href="#push">击退距离</a><a href="#rules">按键</a></div>
+<figure><a href="../04-art/cast-shoulder.png"><img src="../04-art/cast-shoulder.png" width="1880" height="958" alt="Blender 肩后造型，赤隼有横灯，双曜有两盏尾灯，潮汐有一圈环灯。"></a><figcaption>肩后造型预览。侧板留白，余量看灯条、金币和环灯。精确弹量显示在游戏右下角。</figcaption></figure>
+<h2 id="travel">按住左键，三种不同的节奏</h2>
+<div class="table-wrap"><table><thead><tr><th>大厅选择</th><th>容量 / 间隔</th><th>基础命中</th><th>适合的站位</th></tr></thead><tbody>
+<tr><td>1　赤隼</td><td>18 发<br>0.128 秒</td><td>发光的扁平弹体直击 17 点。命中白色弱点时为 28.05 点。</td><td>找到能看见脸的角度，边横移边瞄准。</td></tr>
+<tr><td>2　双曜</td><td>2 枚<br>0.35 秒</td><td>旋转金币直击 84 点，击退敌人。落点周围 2.6 米内其他无遮挡的敌人各受 38 点。</td><td>让目标和旁边的追兵靠近，在转角打一枚。</td></tr>
+<tr><td>3　潮汐</td><td>6 发<br>0.70 秒</td><td>水龙卷首次碰到每个敌人时造成 40 点伤害，同一目标之后每 0.25 秒再受 26 点。</td><td>把水龙卷停在敌人必经的路口，或直接罩住总机。</td></tr>
+</tbody></table></div>
+<p class="small">表内按无强化、无额外挑战、无护甲折减的基础值计算。弱点加成是 65%。游戏显示的浮动伤害会取整。</p>
+<section class="deck">
+<div class="duo"><div><p class="eyebrow">潮汐　/　水龙卷</p><h3>从人群前方打进去</h3><p>风眼朝准星落点飞，最多飞 11 米，遇到货柜会提前停下。移动和停驻时都能伤到敌人，风眼可以留在原地 1.05 秒。普通敌人移动减慢 40%，最后一次受到影响后再持续约 0.34 秒。</p></div>
+<div><p class="eyebrow">实战示例　/　同一股水龙卷</p><h3>跑单仔追进来后，向侧面走</h3><p>首次命中 40 点，再留 0.5 秒就有机会多打两次 26 点，合计可打 92 点。第一关的跑单仔只有 90 点生命，最后一下实际扣掉 24 点。若它提前离开，就把下一股放在它前面。</p></div></div>
+</section>
+<details><summary>追踪弹和大号弹怎样影响潮汐？</summary>
+<p>水龙卷基础半径 1.45 米。拿到「大号弹」后增至 2.32 米。主水龙卷的首次伤害提高到 50 点，之后每次为 32.5 点。遇到推车蟹的外壳还要另算减伤。</p>
+<p>「追踪弹」能让水龙卷在飞行中向附近移动的目标转向。转弯消耗飞行距离，停驻后保持原位。11 米指风眼的行程，边缘仍可能碰到更远的敌人。目标和风眼之间若有货柜挡着，伤害会被挡住。</p>
+<p>主水龙卷第一次接触时，正面打到白色弱点可以增伤。后续伤害不会反复触发弱点。每股主水龙卷和两侧的小水龙卷分别计算，场上最多同时保留三股主风、左右各两股小风。</p></details>
+<details><summary>双曜已经瞄准，金币为什么有时没打中？</summary>
+<p>准星表示此刻的方向。金币从左右圆面依次飞出，两枚旋向相反，前 1.15 米内展开到原直径的四倍。以 34 米/秒飞过 14 米约需 0.412 秒，期间敌人可能转向或躲进货柜后。</p>
+<p>赤隼普通光弹飞过同样距离约要 0.085 秒，取得追踪弹后会用约 0.18 秒，留出转向时间。潮汐风眼的速度为 18 米/秒。三种弹体都受遮挡影响。</p></details>
+<h2 id="special">过关后按 V，看当前武器的专属</h2>
+<div class="grid">
+<article><h3>赤隼 · 贯穿弹</h3><p>把两个敌人对在一条线上，主弹打到前排后还能打到后面一个，第二次按 65% 计算。两只都活着时可以一起引爆。</p></article>
+<article><h3>双曜 · 冲击波</h3><p>直接命中的目标如果还活着，多受 12 点伤害。落点周围的伤害从 38 提高到 48，半径从 2.6 米增到 4.2 米。</p></article>
+<article><h3>潮汐 · 持久风暴</h3><p>主水龙卷多停留 0.6 秒，合计 1.65 秒。打在固定不动的总机身上，换弹时也能继续伤害它。</p></article>
+</div>
+<p>专属一局只选一次，按 <kbd>1</kbd> 或点击居中的卡片即可。按 <kbd>Esc</kbd> 返回原来的三张通用牌。<a href="perks.html#draftLab">用局号练习</a>。</p>
+<h2 id="quick">主动换弹要留多少弹药？</h2>
+<p>赤隼和双曜<strong>至少留一发</strong>，主动按 <kbd>R</kbd>。只要有一个敌人亮满三格、至少两个敌人亮格、或引爆能直接击败一个敌人，换弹就加快。<strong>潮汐的 R 只换弹。</strong>所有武器打空后都会自动换弹。</p>
+<div class="table-wrap"><table><thead><tr><th>武器</th><th>普通换弹</th><th>主动快速换弹</th><th>有「快速连射」时<br>普通 / 快速</th></tr></thead><tbody>
+<tr><td>赤隼</td><td>1.04 秒</td><td>0.364 秒</td><td>0.884 / 0.309 秒</td></tr>
+<tr><td>双曜</td><td>1.08 秒</td><td>0.378 秒</td><td>0.918 / 0.321 秒</td></tr>
+<tr><td>潮汐</td><td>1.35 秒</td><td>不触发</td><td>1.148 秒</td></tr>
+</tbody></table></div>
+<p>敌人头上每亮一格表示一层标记，上限三格。赤隼每次主弹直接命中点亮一格，双曜直接点亮三格。按 R 可以同时引爆所有仍活着的目标，每格追加 14 点。预先按 R 会等主弹飞完，等待时间不包含在上表内。分叉的小弹不点亮格子，也不会让你多等。</p>
+<div class="actions"><a class="button" href="reload.html#lab">拖动时间轴看十种情况</a><a href="level.html#express">看下一关挑战</a></div>
+<h2>模型怎么显示剩余弹药？</h2>
+<dl class="list">
+<dt>赤隼</dt><dd>顶部六段灯，每用完三发熄灭一段。还剩一两发时最后一段仍亮。换弹时琥珀色亮点扫过，进度完成后恢复常亮。</dd>
+<dt>双曜</dt><dd>先从左侧发射，右侧金币保留。补一枚时只有左侧长出小金币。两边都空时，左右先后显形，进度结束两盏灯一同亮起。</dd>
+<dt>潮汐</dt><dd>六段环灯，一发对应一段。水龙卷从前端出发，后面的环灯显示余量。换弹点亮的移动光点只表示进度。</dd>
+</dl>
+<h2 id="push">金币能把敌人推开多远？</h2>
+<p>直击时，仍活着的敌人会在约 0.165 秒内沿金币飞来的方向移动，先快后慢。无遮挡时，跑单仔最多后退 1.15 米，扫码蜂 0.96 米，红蜂 0.78 米，投递鲸 0.55 米，推车蟹 0.32 米。范围伤害把旁边的敌人向外推开，距离约为直击的 32%。</p>
+<p>碰到墙、箱子或边界会先停下。总机固定不动。跑单仔或推车蟹已亮出冲锋预警时，击退不会改变它们的路线，仍要横移躲开。<a href="enemies.html">查敌人动作</a>。</p>
+<h2 id="rules">开始、换弹和重开</h2>
+<ul><li>大厅按 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 选一把开始，战斗中只用这一把。鼠标转向，左键射击，全程腰射。数字键在选卡时仍然有效。</li>
+<li>大厅按 <kbd>V</kbd> 可以切换试用，按 <kbd>Enter</kbd> 带当前武器满弹开局。试用时切走会取消尚未完成的换弹，切回时沿用实际余量。</li>
+<li>打完第一波原地选卡，不补弹。进新关时补满。想换武器，先按 <kbd>Esc</kbd> 暂停再按 <kbd>H</kbd> 结束这局、回到大厅。</li></ul>
+<div class="actions"><a href="../05-qa/play.html#keys">全部按键</a><a href="../04-art/cast.html">模型与分件</a><a href="perks.html#combo">强化搭配</a><a href="balance.html#pace">战斗预算</a></div>
+<footer><a href="index.html">关卡设计</a><a href="../index.html">总览</a><a href="#">回到页首 ↑</a><span>夜班退货　/　2026.12</span></footer></main></body></html>

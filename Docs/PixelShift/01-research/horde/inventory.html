@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../site.css"><title>H10 · God Of Weapons | 位置不够时，旧物的价值才看得清</title></head>
+<body><main><nav><a href="../../index.html">研究总览</a><a href="index.html">刷潮与短局</a><a href="#facts">资料核对</a><a href="#run">单人推演</a><a href="#move">TPS 转化</a><a href="../../02-fun/horde/links.html#h10">推理与验证 ↗</a></nav>
+<header><p class="eyebrow">H10 / 21　背包与塔层　·　格子预算</p><h1>God Of Weapons</h1><p class="lead"><strong>位置不够时，旧物的价值才看得清。</strong>背包形状与容量让取舍落在具体物品上。</p></header>
+<section id="facts"><h2>哪些规则有据可查</h2><table><thead><tr><th scope="col">观察层次</th><th scope="col">规则与版本边界</th><th scope="col">查证入口</th></tr></thead><tbody>
+<tr><td>战斗与整理</td><td>爬塔过程中武器自动攻击，玩家负责闪避和收取物品。有限背包同时容纳装备与饰品，新物品要能放进已有布局。</td><td><a href="https://store.steampowered.com/app/2342950/">God Of Weapons · Steam 商店 / 游戏介绍</a></td></tr>
+<tr><td>格子与锁货</td><td>主机版评测记录了逐格扩充容量、锁住暂时放不下的物品以及按相邻关系生效的加成。评测还描述了回合结束时的自动收集。</td><td><a href="https://www.gamespew.com/2025/08/god-of-weapons-review/">GameSpew · 主机版评测与相邻物品示例</a></td></tr>
+<tr><td>位置的例外</td><td>社区条目列出的 Shackle 会检查邻接武器是否还挨着其他武器，并让背包内物品数量参与伤害收益。具体物品规则会覆盖直觉上的“全挤在一起”。</td><td><a href="https://godofweapons.wiki.gg/wiki/Items">God of Weapons Wiki · Items（社区维护）</a></td></tr>
+<tr><td>操作可靠性</td><td>1.5.64 公告修复退回操作可能导致宝石消失的问题，也修过宽屏无边框界面。这里将其作为库存交互的测试案例。</td><td><a href="https://steamcommunity.com/app/2342950/allnews/">1.5.64 开发公告 · Put Back 修复</a></td></tr>
+</tbody></table></section>
+<section id="run"><h2>单人游玩时，决策怎样接起来</h2>
+<p class="muted">以下是依据公开规则构造的一条可能路线。每一步写的是设计推演，未记录真人操作、胜率或体验评分。</p>
+<div class="grid"><article><span class="eyebrow">01</span><h3>看见大件</h3><p>新物品当下看似更强。先把它放在脑中的现有布局上，确认腾位置需要挪走什么。</p><p><strong>代价</strong>　腾出连续空间可能同时拆开几组相邻强化，账面增益不等于净收益。</p></article>
+<article><span class="eyebrow">02</span><h3>先挪再买</h3><p>移动现有饰品，尝试保留原来的相邻收益。若下一次扩容就能放下新物品，考虑先锁住。</p><p><strong>代价</strong>　等待有战斗风险，反复整理也会让下一轮迟迟不开场。</p></article>
+<article><span class="eyebrow">03</span><h3>换一件验证</h3><p>重排完成后保持移动路径相似，观察最先接近自己的敌人是否更早倒下，再决定下次是否继续投入这组物品。</p><p><strong>代价</strong>　多件同时改动时，即使清场更快，也不容易判断原因。</p></article></div>
+<h3>随机与资源怎样互相约束</h3><p>容量和货币分别决定“能不能用”和“买不买得起”。相同货物在两种背包中估值不同，位置改变会让旧物升值或失效。可见的布局本身就能制造变化，无须假设商店权重在追踪玩家。</p>
+<h3>怎样知道刚才的决定奏效了</h3><p>拖动前后的受益范围应当立即变化，尤其要标出哪个既有关系会断开。若必须等下一场才发现邻接词条没有生效，上一轮的整理时间就变成了无法追索的沉没成本。</p>
+<h3>重开一局，可以检验什么</h3><p>保持同类攻击不变，一次优先扩容并预留连续空间，另一次尽早填满小格。观察后续出现好物时，哪种布局更容易无损调整。这里比较局内规划，不推断未核实的跨局继承细则。</p></section>
+<section id="move"><h2>搬到肩后视角，哪一步要改</h2><div class="grid"><article><h3>可试的改法</h3><p>在强化选择前预览换装后哪些能力维持、哪些条件变化。先给玩家一页清楚的差异对照，沿用“先看到损失再决定”的思路，而不增加完整的物品拼图系统。</p></article><article><h3>直接照搬的代价</h3><p>本项目主角已有操作和镜头负担。若每次清房都需要整理背包，射击时间短的玩家很可能在界面里花掉更多时间。拖放还要额外处理取消、分辨率变化与输入焦点。</p></article></div>
+<div class="callout"><p><strong>下一次验证</strong>　拿一套已有联动的配置，连续执行预览、取消、重新选择、确认。确认前后的强化列表逐项比较，检查取消后没有损失，换装后每个本应有效的触发条件都能在下一房复现。</p></div></section>
+<p class="muted">资料核对日为 2026-12-13。补丁仅说明记录时的机制，开发计划单独标记，社区攻略用于补充操作条件。以上改法属于候选设计，实际范围以关卡设计与验收页为准。</p>
+<footer><a href="snkrx.html">H09 · SNKRX</a><a href="index.html#list">全部样本</a><span><a href="squad.html">H11 · Yet Another Zombie Survivors</a></span></footer>
+</main></body></html>

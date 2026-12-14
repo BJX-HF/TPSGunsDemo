@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光签、邮币和潮汐环 · 逐帧看一次出手</title><link rel="stylesheet" href="../site.css">
+<style>
+main{width:min(1180px,94%)}nav{margin-bottom:16px}header{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:16px;padding-top:8px}
+h1{font-size:clamp(30px,3.7vw,48px);margin:.12em 0 .35em}header .lead{font-size:1rem;margin:0 0 .7em}
+#booth{--lens:50%;background:#0a1629;color:#f7f3df;box-shadow:0 6px 0 #bdcfd1}
+.row,.bank{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.row{padding:12px 17px;justify-content:space-between}.row+.row{border-top:1px solid #243750}
+#booth button,#booth select{font:600 .89rem/1.4 "Microsoft Yahei",sans-serif;border-radius:0;border:1px solid #46576d;min-height:36px;padding:6px 12px;color:#f7f3df;background:#1d304c;box-shadow:none;cursor:pointer;max-width:100%}
+#booth button:hover,#booth button[aria-pressed=true]{color:#09172d;background:#76eddb;border-color:#76eddb}
+#booth button#go{background:#ffcb48;color:#111c2c;border-color:#ffcb48;min-width:84px}
+small.lbl,.finger{font:700 .85rem/1.55 var(--mono);color:#afc6dc}
+#takesView{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#061124;isolation:isolate}
+video{width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:contain;background:#061124}
+#takesView[data-cut=old] #now{visibility:hidden}
+#takesView[data-cut=split] #now{clip-path:inset(0 0 0 var(--lens))}
+#takesView[data-cut=split]:after{content:"";background:#ffe694;position:absolute;top:0;bottom:0;left:var(--lens);width:2px;box-shadow:0 0 1px #101e36;pointer-events:none}
+#mask{display:flex;align-items:center;gap:14px;width:100%;font-size:.86rem;color:#f7f3df}#mask[hidden]{display:none}
+#booth input[type=range]{accent-color:#71ecd7;min-width:40px;margin:0;padding:0;cursor:ew-resize;background:none;width:100%;flex:1;min-height:28px}
+#mask input[type=range]{accent-color:#ffcb48}#transport{flex-wrap:nowrap}
+#time{font:700 1rem/1.5 var(--mono);color:#a0fbea;white-space:nowrap;min-width:94px;text-align:right}
+#markerbar{padding-top:10px;padding-bottom:16px}.focus{color:#f9c747;font-size:.9rem;font-weight:700}
+#callout{display:grid;grid-template-columns:14em 1fr;gap:18px;background:#fdfdf9;padding:24px;border-bottom:1px solid var(--rule);margin:0 0 8px}
+#callout h3,#callout p{margin:0}#callout h3{font-size:1.14rem;align-self:center}
+#callout .eyebrow{color:#a14721;display:block;margin-bottom:.35em}
+#parts h3{margin-top:0}#parts{margin-top:12px}#parts a{font-weight:bold}
+#tracks{margin-bottom:12px}#tracks thead th{font-size:.82rem}#tracks td:first-child{min-width:0}
+#files a{color:#a0fbea}#files{font-size:.83rem}#notes{font-size:.88rem}
+#booth:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#020915;overflow:auto}#booth:fullscreen #takesView{min-height:160px;flex:1;aspect-ratio:auto}
+@media(max-width:755px){header,#callout{grid-template-columns:1fr;gap:4px}.row{padding:10px}#time{font-size:.82rem;min-width:65px}#transport{display:grid;grid-template-columns:auto 1fr auto}#go{grid-column:1}#scrub{grid-column:2/4}#transport #time{grid-column:1;grid-row:2;text-align:left}#booth button,#booth select{font-size:.82rem;padding:6px 9px}#transport #prev,#transport #next{grid-row:2}#callout{padding:17px}.bank{gap:6px}#booth:fullscreen{justify-content:flex-start}#booth:fullscreen #takesView{flex:auto}.finger{font-size:.76rem}}
+</style></head>
+<body><main>
+<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">实机验收</a><a href="../04-art/ui-style.html">界面规范</a><a href="../index.html#preview">有声实机剪辑</a><a href="gemini.html">双曜实测</a><a href="../03-design/specializations.html">专属打法</a></nav>
+<header><div><p class="eyebrow">05　/　实机回放　·　1600 × 900　·　60 FPS</p><h1>一发出去，看哪三处？</h1></div><p class="lead">先看东西从哪里飞出来，再看哪件包裹作出了反应。按 R 后，留意信封的方向和灯亮的时刻。拖动分界线，可以在同一帧比较两轮画面。</p></header>
+<section id="booth" aria-label="两版实机视频对照">
+<div class="row"><div class="bank"><label for="take">片段</label><select id="take">
+<option>01　双曜　·　旋转邮币</option><option>02　赤隼　·　三张光签</option><option>03　潮汐　·　五道扩环</option>
+<option>04　双曜　·　近距离</option><option>05　赤隼　·　近距离</option><option>06　潮汐　·　近距离</option>
+<option>07　黄封箱　·　破坏</option><option>08　空投　·　没有命中</option></select></div>
+<div class="bank" id="cuts"><button data-cut="old" aria-pressed="false">初版</button><button data-cut="split" aria-pressed="false">左右对照</button><button data-cut="now" aria-pressed="true">本版</button>
+<button type="button" id="enlarge">全屏</button></div>
+<div id="mask" hidden><span>左 · 初版</span><input type="range" id="slice" aria-label="左右分界位置" min="0" max="100" value="50"><span>本版 · 右</span></div></div>
+<div id="takesView" data-cut="now"><video id="old" muted playsinline preload="auto" aria-label="第一轮实机"></video><video id="now" muted playsinline preload="auto" aria-label="本轮实机"></video></div>
+<div id="transport" class="row"><button id="go">播放</button><button id="prev" aria-label="上一帧">− 1 帧</button><input id="scrub" type="range" min="0" max="89" value="0" step="1" aria-label="当前帧"><button id="next" aria-label="下一帧">+ 1 帧</button><output id="time" for="scrub">0 / 89</output></div>
+<div class="row" id="markerbar"><div class="bank" id="jumps"></div>
+<div class="bank"><label for="rate">速度</label><select id="rate"><option value=".25">¼ 倍</option><option value=".5" selected>½ 倍</option><option value="1">原速</option></select><label><input type="checkbox" id="repeat" checked> 循环</label></div></div>
+<div class="row"><small class="lbl" id="meta"></small><span id="files"><a id="srcOld">初版视频</a>　<a id="srcNow">本版视频</a></span></div>
+</section>
+<div id="callout"><h3><span class="eyebrow" id="cue"></span><span id="headline"></span></h3><p id="explain"></p></div>
+<p class="muted">停在任意一帧，按方向键或点 ±1 帧。分界线可以用自己的方向键调整。记录从第 0 帧开始，每格约 16.67 毫秒。视频无声，浏览器解码时可能略有错帧，单步时两版都重新定位。声音可在<a href="../04-art/sound.html#effects">试听室</a>单独对照。</p>
+<details id="details"><summary>查看本段的实际事件帧与文件校验值</summary>
+<div class="scroll"><table id="tracks"><thead><tr><th>帧</th><th>发生了什么</th><th>游戏内记录</th></tr></thead><tbody></tbody></table></div>
+<p id="notes"></p><p class="small" id="hashes"></p></details>
+<h2>动作怎样反过来决定造型</h2>
+<div id="parts" class="grid"><article><h3>赤隼要让人想到折回</h3><p>一张扁签在肩后视角很容易只剩一条线。让折翼先出现在后脊，在离手时再展一次。连续命中同一件时让计数递增，停手后一起淡去。拿到转寄副签后，才有一道折返上一件的标记。</p><a href="../04-art/cast.html#details">看无字侧板与后脊</a></article>
+<article><h3>双曜要让人敢留一枚</h3><p>两枚邮币前后都保留信封折纹。投出一枚后，深色空座和尾灯能说明还有哪个位置可用。命中时只让目标先退，再把碎片甩出去。补给邻件的只是一枚戳，不能看起来像第二枚实体邮币。</p><a href="gemini.html">对照飞行、旋转和位移</a></article>
+<article><h3>潮汐要留下空心</h3><p>双鳍顺着环面的形状展开，光环中央保持可见。靠近时仍能从空心看清敌人的亮芯。直击次数可以叠，退潮追加另记。专属对应的水滴和低音也分开，连续追加时给危险预警留出空隙。</p><a href="../03-design/perks.html#combo">看哪些牌改变按 R 的时机</a></article></div>
+<figure><img loading="lazy" src="../04-art/signals.png" alt="Blender 制作的回执、太阳印、折翼和浪头"><figcaption>体素轮廓从手持物延续到落点。上图为 Blender 资产图，页首为独立游戏包的实际录像。</figcaption></figure>
+<h2>这些镜头能说明什么</h2>
+<p>两组录像使用同一张 740711 订单，取第一站的正常输入路径。三件装备各录一段常规距离和一段等目标走近的片段，再各取一段黄封箱与空投。每组 718 帧，完整保留起手、结算和余波。事件表对照两版的帧号、类别与数值。空投组在第二轮先稳定视角，两段的背景存在差别。</p>
+<p>这些片段用于检查传递顺序和能见度，尚未选牌。专属的实际命中、每局触发次数和反例见<a href="../03-design/specializations.html">专属对照</a>。画面由游戏按固定时间步长逐帧输出，录制开销会改变墙钟时长，不能据此推算帧率或真人反应时间。</p>
+<footer><a href="index.html">回到实机验收</a><a href="#">回到页首 ↑</a><span>夜班退货　/　07 号港</span></footer>
+</main><script id="takes" type="application/json">[[{"run":160,"frames":90,"path":"img/reel/before-Gemini.mp4","sha":"d36b7b2642337f6e439c7e5555fe3d56d2fe3e3e979b5ff8ad8ebbf6b15e4f4c","events":[[13,"cast",0.0],[30,"hit",84.0],[30,"land",260.0],[44,"return",3.0],[44,"break",1.0],[66,"filled",0.0]]},{"run":220,"frames":90,"path":"img/reel/after-Gemini.mp4","sha":"b065507504af5719fcc29ee4c7eac0c80c36f9a868cdf0ec190f3374b8b5f4dd","events":[[13,"cast",0.0],[30,"hit",84.0],[30,"land",260.0],[44,"return",3.0],[44,"break",1.0],[66,"filled",0.0]]}],[{"run":161,"frames":91,"path":"img/reel/before-Falcon.mp4","sha":"17dfc6c8988b87e99f07569b1e3c43f0d91bdf33c349838a83c42b924d361637","events":[[13,"cast",0.0],[16,"hit",17.0],[21,"cast",0.0],[24,"hit",17.0],[28,"cast",0.0],[31,"hit",17.0],[45,"return",3.0],[45,"break",1.0],[66,"filled",0.0]]},{"run":221,"frames":91,"path":"img/reel/after-Falcon.mp4","sha":"bb04e25d0aab13ee62b336c8f840963adc4c624fd7a984d9df4218dd00817653","events":[[13,"cast",0.0],[16,"hit",17.0],[21,"cast",0.0],[24,"hit",17.0],[28,"cast",0.0],[31,"hit",17.0],[45,"return",3.0],[45,"break",1.0],[66,"filled",0.0]]}],[{"run":162,"frames":105,"path":"img/reel/before-Tide.mp4","sha":"e2ba7b378ccf58a427317f2538ad4c5697712591b86ac2f4ff11e01876e3e149","events":[[13,"cast",0.0],[18,"hit",10.0],[20,"cast",0.0],[24,"hit",10.0],[26,"cast",0.0],[31,"hit",10.0],[33,"cast",0.0],[37,"hit",10.0],[39,"cast",0.0],[43,"hit",10.0],[59,"return",3.0],[59,"break",1.0],[86,"filled",0.0]]},{"run":222,"frames":105,"path":"img/reel/after-Tide.mp4","sha":"92044aa50c3423c73850d5ce47187fe91d4fdc33d7aa031fab6e1210d26aa813","events":[[13,"cast",0.0],[18,"hit",10.0],[20,"cast",0.0],[24,"hit",10.0],[26,"cast",0.0],[31,"hit",10.0],[33,"cast",0.0],[37,"hit",10.0],[39,"cast",0.0],[43,"hit",10.0],[59,"return",3.0],[59,"break",1.0],[86,"filled",0.0]]}],[{"run":163,"frames":83,"path":"img/reel/before-GeminiNear.mp4","sha":"a17f05a4e7931514a8cf2491eae20eb2502e6c4e64a8606d3b04c6b5d61cffc0","events":[[14,"cast",0.0],[23,"hit",84.0],[23,"land",260.0],[37,"return",3.0],[37,"break",1.0],[59,"filled",0.0]]},{"run":223,"frames":83,"path":"img/reel/after-GeminiNear.mp4","sha":"8aac2bc4c9824df25bdf0a73d2131883c5a060cbacefadd5f2da4ce13b7fe0f3","events":[[14,"cast",0.0],[23,"hit",84.0],[23,"land",260.0],[37,"return",3.0],[37,"break",1.0],[59,"filled",0.0]]}],[{"run":164,"frames":91,"path":"img/reel/before-FalconNear.mp4","sha":"6180a25f46f06ac44a9e884280f86f6b0340796d957fa971748635a0d78c61d6","events":[[14,"cast",0.0],[16,"hit",17.0],[22,"cast",0.0],[23,"hit",17.0],[29,"cast",0.0],[31,"hit",17.0],[45,"return",3.0],[45,"break",1.0],[66,"filled",0.0]]},{"run":224,"frames":91,"path":"img/reel/after-FalconNear.mp4","sha":"b0539b1b8f2c94e5a29f52c6c0246465b1cdb45bcbab6a6598306a4bf166708a","events":[[14,"cast",0.0],[16,"hit",17.0],[22,"cast",0.0],[23,"hit",17.0],[29,"cast",0.0],[31,"hit",17.0],[45,"return",3.0],[45,"break",1.0],[66,"filled",0.0]]}],[{"run":165,"frames":106,"path":"img/reel/before-TideNear.mp4","sha":"91807202f0c3ee6b7f611a1073401f1a2c84bf4b53bf927f8f043107d70f5115","events":[[14,"cast",0.0],[17,"hit",10.0],[21,"cast",0.0],[24,"hit",10.0],[27,"cast",0.0],[30,"hit",10.0],[34,"cast",0.0],[36,"hit",10.0],[40,"cast",0.0],[42,"hit",10.0],[60,"return",3.0],[60,"break",1.0],[87,"filled",0.0]]},{"run":225,"frames":106,"path":"img/reel/after-TideNear.mp4","sha":"2ba0466e8b0ef72207d20a8d9f346bd277f43cfb3ff1d17307343b1987f8b920","events":[[14,"cast",0.0],[17,"hit",10.0],[21,"cast",0.0],[24,"hit",10.0],[27,"cast",0.0],[30,"hit",10.0],[34,"cast",0.0],[36,"hit",10.0],[40,"cast",0.0],[42,"hit",10.0],[60,"return",3.0],[60,"break",1.0],[87,"filled",0.0]]}],[{"run":166,"frames":76,"path":"img/reel/before-Box.mp4","sha":"c4d142528b6ec30d065a9d010783aeb54704d5300b5248d0e5561c78c057b4e0","events":[[13,"cast",0.0],[29,"crate",84.0],[29,"open",450.0],[29,"splash",90.0],[29,"break",1.0],[29,"land",260.0]]},{"run":226,"frames":76,"path":"img/reel/after-Box.mp4","sha":"9e2f3f9f3ac9442b6d5f1001a6e78b24fd970941ddd4cfdfa8da4e4461cfb580","events":[[13,"cast",0.0],[29,"crate",84.0],[29,"open",450.0],[29,"splash",90.0],[29,"break",1.0],[29,"land",260.0]]}],[{"run":167,"frames":76,"path":"img/reel/before-Free.mp4","sha":"044ca9f4c34e732f4378af721ddbce1180b1aafc04bff24061469a793459814f","events":[[13,"cast",0.0]]},{"run":227,"frames":76,"path":"img/reel/after-Free.mp4","sha":"d60649e953ce2f377ebe29446af12e8cc2a7ba4b64687e7b470d0c02e50bcac5","events":[[13,"cast",0.0]]}]]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), takes=JSON.parse($('takes').textContent);
+const movies=[$('old'),$('now')], ctl=$('scrub'), box=$('takesView');
+const notes=[
+['亮纹转过来，才看出是一枚币','左币离座后转动，折纹一明一暗。落点先给出 84，跑单仔还剩 6 点生命。按 R 后信封旁显示本次回邮的标称值 42，真正扣掉的生命只有剩余的 6 点。看空座与尾灯有没有提前补亮。'],
+['从第一张追到第三张','看短促的折翼、扁平的光签与接触处的方向。三次命中各 17 点，同一串数字递增到 ×3。停手后计数整体淡去，回邮另起一行，前一串不会倒数。'],
+['看空心，数第五次接触','光环从外缘散开，连续五次各 10 点。观察环心有没有把脸盖住，收手时从 ×5 直接淡出。转成回邮后，中心要留给下一件目标。'],
+['让开近处的那张脸','近处飞行时间缩短。先确认还能辨认旋转，再看黄圈在地板上铺开、受击的躯干向后让。比较回邮时薄荷色信封与数字有没有相互盖住。'],
+['折翼和耳朵能否各自看清','光签飞到近处只用几帧。注意亮色集中在接触点，暗色脸板仍然可见。切换版本观察受击后躯干、耳朵和脚的动作先后。'],
+['把快装提示让到脸旁边','距离越近，准星、亮芯与快装信息越容易挤到一起。第五次命中后停几帧，检查环与计数是否清楚。按 R 以后再看信封与装填的提示是否留出了瞄准空间。'],
+['先看箱角，再看地板','邮币直接命中黄封箱。箱子破开，地面出现范围波纹，邻近目标受到开箱波及。观察板块与小碎片的落向，区分箱子破坏和敌人解体。'],
+['没有落点，就不该有回执','朝空处投出一枚邮币。尾迹和转动照常发生，但没有伤害、击退和回邮。两轮取景有所不同，本段用来检查空投是否制造假命中。']
+];
+const names={cast:'出手',hit:'直击',core:'亮芯',land:'落点',break:'解体',return:'回邮',filled:'补满',crate:'碰箱',open:'开箱',splash:'波及'};
+let row, step=0, rev=0, playing=false, token=0, active=[], action=0;
+const limit=f=>Math.max(0,Math.min(Number(ctl.max),Math.round(f)));
+function paint(f){
+  step=limit(f); ctl.value=String(step); $('time').textContent=step+' / '+ctl.max;
+  const at=active.filter(e=>e[0]<=step).at(-1);
+  $('cue').textContent=(step/60).toFixed(3)+' 秒　/　'+(at?at[1]:'起手前');
+  for(const b of $('jumps').children)b.setAttribute('aria-pressed',String(!!at&&+b.dataset.frame===at[0]));
+}
+function pause(){
+  ++action;playing=false;cancelAnimationFrame(token);
+  for(const v of movies)v.pause();
+  $('go').textContent='播放';
+}
+function seek(f){
+  pause();paint(f);
+  for(const v of movies){
+    if(v.readyState>=1)v.currentTime=(step+.25)/60;
+  }
+}
+function tick(){
+  if(!playing)return;
+  const t=movies[1].currentTime;
+  if(movies[1].ended||t>=row.frames/60-.001){
+    seek($('repeat').checked?0:row.frames-1);
+    if($('repeat').checked)play();
+    return;
+  }
+  if(!movies[0].seeking&&Math.abs(movies[0].currentTime-t)>.035)movies[0].currentTime=t;
+  paint(Math.floor(t*60));
+  token=requestAnimationFrame(tick);
+}
+async function play(){
+  if(playing){seek(step);return;}
+  if(step>=row.frames-1)seek(0);
+  const request=++action;
+  playing=true;$('go').textContent='暂停';
+  try{
+    await Promise.all(movies.map(v=>v.play()));
+    if(request===action)tick();
+  }catch(error){
+    if(request===action){ pause();$('meta').textContent='请点下方原视频链接，或在支持 H.264 的浏览器中打开。'; }
+  }
+}
+const value=(k,n)=>({cast:'消耗一次余量',return:n+' 枚戳',filled:'余量已确认',land:n+' 厘米的落点环',open:n+' 厘米的开箱范围',break:'目标已离场'}[k]||n+' 点');
+function loadTake(i){
+  pause();
+  const version=++rev, [before,latest]=takes[i];row=latest;
+  $('headline').textContent=notes[i][0];$('explain').textContent=notes[i][1];
+  $('meta').textContent='组 '+before.run+' ↔ '+latest.run+'　·　'+latest.frames+' 帧　·　'+(latest.frames/60).toFixed(2)+' 秒';
+  $('srcOld').href=before.path;$('srcNow').href=latest.path;
+  $('hashes').textContent='SHA-256　初版 '+before.sha+'　本版 '+latest.sha;
+  $('notes').textContent='表中伤害按单次事件记录。敌人生命不足时，实际扣除值会低于显示值。按 R 触发后，表中记录回邮戳数，具体伤害由各件持有的戳数和强化计算。';
+  ctl.max=String(latest.frames-1);
+  const entries=new Map(),body=$('tracks').tBodies[0];body.replaceChildren();
+  for(const [frame,k,n] of latest.events){
+    const name=names[k]||k,tr=body.insertRow();
+    for(const item of [frame,name,value(k,n)])tr.insertCell().textContent=item;
+    if(!entries.has(k)&&!['break','land','splash','open'].includes(k))entries.set(k,[frame,name]);
+  }
+  active=[[0,'起手前'],...entries.values()];
+  if(latest.events.filter(e=>e[1]==='hit').length>1){
+    const last=latest.events.filter(e=>e[1]==='hit').at(-1);
+    active.push([last[0],'末次命中']);
+  }
+  if(i===7)active.push([20,'旋转'],[34,'远离']);
+  if(i===6)active.push([34,'碎片'],[54,'消散']);
+  active.sort((a,b)=>a[0]-b[0]);
+  const jumps=$('jumps');jumps.replaceChildren();
+  for(const [f,label] of active){
+    const b=document.createElement('button');b.dataset.frame=f;b.textContent=label+' '+f;
+    b.onclick=()=>seek(f);jumps.append(b);
+  }
+  const start=i===7?20:latest.events.find(e=>['hit','crate'].includes(e[1]))[0]+1;
+  paint(start);
+  for(const [j,v] of movies.entries()){
+    v.onloadedmetadata=()=>{ if(version===rev){v.playbackRate=+$('rate').value;v.currentTime=(step+.25)/60;} };
+    v.src=takes[i][j].path;v.load();
+  }
+}
+$('take').onchange=e=>loadTake(e.target.selectedIndex);
+$('go').onclick=play;$('prev').onclick=()=>seek(step-1);$('next').onclick=()=>seek(step+1);
+ctl.oninput=()=>seek(+ctl.value);
+$('rate').onchange=()=>movies.forEach(v=>{v.playbackRate=+$('rate').value;});
+$('slice').oninput=e=>$('booth').style.setProperty('--lens',e.target.value+'%');
+for(const b of $('cuts').querySelectorAll('[data-cut]'))b.onclick=()=>{
+  box.dataset.cut=b.dataset.cut;
+  for(const x of $('cuts').querySelectorAll('[data-cut]'))x.setAttribute('aria-pressed',String(x===b));
+  $('mask').hidden=b.dataset.cut!=='split';
+  if(!playing)seek(step);
+};
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(['ArrowRight','ArrowLeft'].includes(e.key)){
+    e.preventDefault();seek(step+(e.key==='ArrowRight'?1:-1));
+  }
+});
+$('enlarge').hidden=!document.fullscreenEnabled;
+$('enlarge').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('booth').requestFullscreen();}catch{ $('enlarge').hidden=true; }};
+document.onfullscreenchange=()=>$('enlarge').textContent=document.fullscreenElement?'退出全屏':'全屏';
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+loadTake(0);
+</script></body></html>

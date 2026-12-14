@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15 关的战斗预算 · 夜班退货</title><link rel="stylesheet" href="../site.css">
+<style>
+.deck{background:var(--dark);padding:clamp(15px,2.6vw,30px);color:#e5f2fa;box-shadow:0 5px 0 #c0d8d7;margin:1em 0 1.6em;font-variant-numeric:tabular-nums}
+.deck a,.deck b,.deck strong,.deck .eyebrow,.deck output{color:#91f6db}.deck p:last-child{margin-bottom:0}.deck h3{color:#fff7db;margin:.25em 0 .7em}.deck small,.deck .small{color:#b4cce0}
+.deck button,.deck select,.deck input:not([type=range]){background:#1c3852;color:#f0fbff;border:1px solid #587593;border-radius:2px;padding:8px 12px}
+.deck button:hover,.deck button[aria-pressed=true],.deck button[aria-current=true]{background:#9af4d6;color:#0d2236;border-color:#9af4d6}.deck button:disabled{opacity:.5;cursor:default}
+.deck button:hover b,.deck button[aria-pressed=true] b,.deck button:hover small,.deck button[aria-pressed=true] small{color:inherit}
+.deck label{cursor:pointer}.deck .actions{gap:8px 12px}.deck input[type=checkbox]{accent-color:#75f3d4}.deck h4{color:#91f6db}.deck kbd{background:#a1f3d7;color:#112535}
+.duo{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(16px,2.5vw,28px)}.duo>*{min-width:0}.list{display:grid;grid-template-columns:minmax(6.5rem,auto) 1fr;gap:1px;background:#c9d8db;border:1px solid #c9d8db}.list>*{margin:0;padding:11px 16px;background:#fff;max-width:none}.list dt{font-weight:700;background:#e4ecea}.list kbd{white-space:nowrap}
+@media(max-width:740px){.duo{grid-template-columns:1fr}.list{grid-template-columns:1fr}.list>*{padding:9px 12px}.deck button{font-size:14px}.deck{line-height:1.7}}
+@media print{.deck{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#budget input[type=range]{max-width:420px}#budget .actions{margin:10px 0 15px}#budget .actions button{padding:4px 12px}
+#budgetScore,#dur{display:block;color:#fff0c5;font:700 clamp(1.3rem,2.2vw,1.85rem)/1.6 var(--mono)}
+#split{margin-top:18px}.cost{display:grid;grid-template-columns:8em 1fr 5em;align-items:center;gap:8px;height:30px;font-size:.9rem;line-height:1.4;--tint:#95f1da}
+.cost span:last-child{text-align:right;color:#c4ddef;font-family:var(--mono)}.cost i{display:block;height:10px;background:linear-gradient(to right,var(--tint) var(--cost),#243f59 var(--cost))}
+.cost.chief{--tint:#ff9c70;color:#ffbf92}
+#totals{padding-top:17px;border-top:1px solid #40536a;margin:18px 0}
+#ledger,#pressure{margin-top:9px}
+@media(max-width:640px){.cost{grid-template-columns:6.5em 1fr 4.6em;font-size:.84rem;gap:5px}.cost i{height:8px}}
+@media print{#split .cost i{print-color-adjust:exact}}
+</style></head><body><main>
+<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">关卡设计</a><a href="../05-qa/play.html">试玩指南</a><a href="#budget">估时</a><a href="#pace">成长</a><a href="#score">评分</a></nav>
+<header><p class="eyebrow">03　/　夜班退货　·　07　/　数值设计</p><h1>15 关的战斗预算</h1><p class="lead">总机倒下，剩余援军就会退场。先清援军能多拿多少分？把目标改成快速通关，又能省出多少时间？</p></header>
+<div class="actions"><a href="#budget">计算清场时间</a><a href="#pace">生命与伤害</a><a href="#special">武器手算</a><a href="#score">分数与恢复</a></div>
+<section id="budget" class="deck" aria-labelledby="budgetHeading">
+<h3 id="budgetHeading">按平均有效伤害估算一局</h3>
+<p>试着把一场战斗里敌人实际损失的生命除以战斗秒数，再把结果填到下方。初始的每秒 150 点是示例，滑块会改变全部 15 关的估计用时。</p>
+<label for="v">每秒有效伤害　<output for="v" id="ov">150 点 / 秒</output></label>
+<div class="actions"><input type="range" id="v" min="50" max="350" value="150" step="1"><button data-baseline="100" type="button">100</button><button data-baseline="150" type="button">150</button><button data-baseline="200" type="button">200</button><button data-baseline="250" type="button">250</button></div>
+<div class="actions"><label><input type="checkbox" id="rush"> 每关都接挑战</label><label><input type="checkbox" id="pair" disabled> 第 3 关同时引爆成功</label><label><input type="checkbox" id="skip"> 首领关只打总机</label><button type="button" id="reset">重置</button></div>
+<div id="totals" aria-live="polite">
+<div class="duo"><div>战斗估时<output id="dur">5.7 分钟</output></div><div>预计得分<output id="budgetScore">通关 30,200 分</output></div></div>
+<div id="pressure"></div><div class="small" id="ledger"></div>
+</div>
+<div id="split" aria-label="各关战斗估时"></div>
+<noscript><p>下方表格可直接查询生命总量。按每秒有效伤害 150 点算，打完所有敌人约需 5.7 分钟。</p></noscript>
+</section>
+<p class="small">每关估时等于计入的生命总量除以给定平均伤害。平均伤害包含移动、换弹和未命中对效率的影响。未单独推算选牌、暂停或读取时间，不能当作实机时长。接挑战从第 2 关开始，潮汐无法接。挑战增伤已包含在你填入的平均伤害中。</p>
+<h2 id="pace">敌人的生命和攻击如何增长？</h2>
+<p>前三关保持基础数值，主要增加新敌人。第 4 关起，每关普通敌人生命比上一关多出基础值的 2.5%，攻击多出基础值的 1.8%。三台总机分别有 2,600、3,900 和 5,600 点生命。</p>
+<div class="table-wrap"><table><caption>普通敌人数包含首领援军。生命合计包含首领，不计可选红蜂。无尽只列出几个节点。</caption><thead><tr><th>战斗</th><th>场地</th><th>普通敌人</th><th>普通生命倍率</th><th>攻击倍率</th><th>生命合计</th></tr></thead><tbody>
+<tr><td>第 1 关</td><td>仓库前院</td><td>9</td><td>× 1.000</td><td>× 1.000</td><td>860</td></tr>
+<tr><td>第 2 关</td><td>冷藏仓库</td><td>12</td><td>× 1.000</td><td>× 1.000</td><td>1,410</td></tr>
+<tr><td>第 3 关</td><td>货运月台</td><td>14</td><td>× 1.000</td><td>× 1.000</td><td>2,175</td></tr>
+<tr><td>第 4 关</td><td>分拣前场</td><td>15</td><td>× 1.025</td><td>× 1.018</td><td>2,002</td></tr>
+<tr><td>第 5 关</td><td>退货闸口 · 首领</td><td>6</td><td>× 1.050</td><td>× 1.036</td><td>3,339</td></tr>
+<tr><td>第 6 关</td><td>低温库区</td><td>17</td><td>× 1.075</td><td>× 1.054</td><td>2,571</td></tr>
+<tr><td>第 7 关</td><td>装卸平台</td><td>17</td><td>× 1.100</td><td>× 1.072</td><td>2,810</td></tr>
+<tr><td>第 8 关</td><td>转运前院</td><td>19</td><td>× 1.125</td><td>× 1.090</td><td>2,861</td></tr>
+<tr><td>第 9 关</td><td>霜冻库房</td><td>19</td><td>× 1.150</td><td>× 1.108</td><td>2,924</td></tr>
+<tr><td>第 10 关</td><td>复检闸口 · 首领</td><td>9</td><td>× 1.175</td><td>× 1.126</td><td>5,305</td></tr>
+<tr><td>第 11 关</td><td>重货月台</td><td>21</td><td>× 1.200</td><td>× 1.144</td><td>4,032</td></tr>
+<tr><td>第 12 关</td><td>发运广场</td><td>23</td><td>× 1.225</td><td>× 1.162</td><td>3,954</td></tr>
+<tr><td>第 13 关</td><td>深冷仓库</td><td>23</td><td>× 1.250</td><td>× 1.180</td><td>4,260</td></tr>
+<tr><td>第 14 关</td><td>末班月台</td><td>25</td><td>× 1.275</td><td>× 1.198</td><td>5,025</td></tr>
+<tr><td>第 15 关</td><td>退货总闸 · 首领</td><td>13</td><td>× 1.300</td><td>× 1.216</td><td>8,061</td></tr>
+<tr><td>无尽 1 波</td><td>仓库前院</td><td>10</td><td>× 1.356</td><td>× 1.255</td><td>1,743</td></tr>
+<tr><td>无尽 4 波</td><td>仓库前院</td><td>13</td><td>× 1.544</td><td>× 1.360</td><td>2,921</td></tr>
+<tr><td>无尽 7 波</td><td>仓库前院</td><td>16</td><td>× 1.758</td><td>× 1.465</td><td>3,838</td></tr>
+<tr><td>无尽 10 波</td><td>仓库前院</td><td>16</td><td>× 2.000</td><td>× 1.570</td><td>4,370</td></tr>
+<tr><td>无尽 20 波</td><td>冷藏仓库</td><td>16</td><td>× 3.000</td><td>× 1.920</td><td>6,825</td></tr>
+</tbody></table></div>
+<p>无尽每波只打一批。第一波 10 只，第 7 波就到 16 只。之后只看数量会低估难度。第 20 波依然 16 只，普通生命倍率已达 3.0，攻击倍率为 1.92。<a href="level.html#campaign">查其他波次</a>。</p>
+<details><summary>复核算式</summary><p>主线令 k 为关号减三，负值取零。普通敌人生命倍率为 1 + 0.025 × k，攻击倍率为 1 + 0.018 × k。使用实际基础生命乘倍率后逐个取整，才计算总量。</p><p>无尽波次 n 从 1 开始。生命倍率为 1.30 + 0.055 × n + 0.0015 × n²，攻击倍率为 1.22 + 0.035 × n。第 20 波生命倍率为 3.00。阵容取 <code>ShiftRules.cpp</code> 中的 WaveList，普通敌人数由跑单仔、扫码蜂、投递鲸、推车蟹四项相加。</p></details>
+<h2 id="special">一次攻击值多少？</h2>
+<p>按打中普通目标身体、没有额外挑战和通用强化计算。只比较一发或一次换弹里的效果。战斗中有护甲、过量伤害、走位和提前击败目标等差异。</p>
+<dl class="list">
+<dt>赤隼</dt><dd>打中跑单仔三次是 51 点，再引爆三格增加 42 点，合计 93 点。足够击败早期生命为 90 点的目标。带贯穿弹时，后面那一只每次还会受 11.05 点基础伤害。</dd>
+<dt>双曜</dt><dd>一枚金币直击 84 点。带冲击波后，主目标若存活再受 12 点，附近其他敌人受 48 点。若旁边有两只都在 4.2 米内且无遮挡，这次最多按 84 + 12 + 48 × 2 = 192 点算，不计后续引爆。</dd>
+<dt>潮汐</dt><dd>假设一只敌人先受 40 点，再吃到四次 26 点，合计 144 点。持久风暴把停驻从 1.05 秒增加到 1.65 秒。只要又多打两次，便能再增加 52 点。实际次数受目标何时进入、何时离开影响。</dd>
+</dl>
+<p>弱点直击按 1.65 倍计算。火力提升和弱点增伤分别按基础值每级再加 15% 与 35%。同时持有一级火力提升和一级弱点增伤时，弱点命中倍率为 1 + 0.65 + 0.15 + 0.35 = 2.15。近距增伤在此之后再乘 1.35。<a href="perks.html#common">查看卡片</a>。</p>
+<h2 id="score">分数与恢复</h2>
+<ul>
+<li>普通敌人、红蜂和援军各 100 分。每位首领 2,000 分。主线完整击败 242 只普通敌人和三位首领共 30,200 分。每次只打首领跳过援军，共 27,400 分。两例都未接挑战。</li>
+<li>赤隼和双曜最多能接 14 次挑战。每次多一只红蜂，另外还有过关奖励。只有第 3 关未达成同时引爆时，奖励会从 500 变成 300。<a href="level.html#pair">看具体条件</a>。</li>
+<li>开局 120 点生命，护盾上限 60。普通关恢复 24 生命，第 5 和第 10 关恢复 40，第 15 关直接结算。进入无尽时补满生命。无尽每波清完恢复 12 点。</li>
+<li>「过关修补」每级额外恢复 6 点生命。「过关护盾」拿到时加 30 点，以后过关再加 15 点。黄箱单次最多补 10 点护盾。所有恢复受各自上限限制。</li>
+</ul>
+<p class="note">本页是规则估算。<a href="../05-qa/index.html">实机验收</a>会区分输入脚本、规则模拟和试玩记录。<a href="balance-4.html">四关版本的旧预算</a>保留原先的计算方式，方便查设计演进。</p>
+<script>
+(()=>{
+'use strict';
+const rooms=[["仓库前院",0,[[4,0,0,0],[3,2,0,0]],0],["冷藏仓库",1,[[3,2,1,0],[3,2,1,0]],0],["货运月台",2,[[2,2,1,1],[3,2,1,2]],0],["分拣前场",0,[[5,1,0,1],[3,3,1,1]],0],["退货闸口",3,[[2,1,0,0],[1,1,1,0]],2600],["低温库区",1,[[3,3,1,1],[4,2,2,1]],0],["装卸平台",2,[[4,2,0,2],[3,3,1,2]],0],["转运前院",0,[[6,2,1,0],[4,2,2,2]],0],["霜冻库房",1,[[3,4,2,0],[4,3,2,1]],0],["复检闸口",3,[[2,2,0,0],[2,1,1,1]],3900],["重货月台",2,[[4,3,1,2],[3,3,2,3]],0],["发运广场",0,[[6,2,1,2],[5,4,1,2]],0],["深冷仓库",1,[[4,4,2,1],[4,3,3,2]],0],["末班月台",2,[[5,3,1,3],[4,4,2,3]],0],["退货总闸",3,[[3,2,1,0],[2,2,1,2]],5600]];
+const roster=[["跑单仔",90],["扫码蜂",115],["投递鲸",205],["推车蟹",285]];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const counts=(a,b)=>a.map((x,i)=>x+(b?b[i]:0));
+const total=waves=>waves.reduce((a,b)=>counts(a,b),[0,0,0,0]);
+function endless(n){
+ const extra=(n-1)%3, count=Math.min(16,9+n);
+ const bee=Math.floor(count/4)+(extra===0), whale=Math.floor(count/6)+(extra===1), crab=Math.floor(count/6)+(extra===2);
+ return [rooms[extra][0],extra,[[count-bee-whale-crab,bee,whale,crab]],0];
+}
+function scale(i){
+ const n=i-14;
+ return i<15?[Math.fround(1+Math.fround(Math.fround(.025)*Math.max(0,i-2))),1+.018*Math.max(0,i-2)]:
+ [Math.fround(Math.fround(Math.fround(1.30)+Math.fround(Math.fround(.055)*n))+Math.fround(Math.fround(Math.fround(.0015)*n)*n)),1.22+.035*n];
+}
+const life=(i,h)=>Math.floor(Math.fround(h*scale(i)[0])+.5);
+const mobLife=(i,row)=>sum(row.map((x,j)=>x*life(i,roster[j][1])));
+const num=n=>n.toLocaleString('zh-CN');
+const $=k=>document.getElementById(k);
+function estimate(rate,rush,paired,skip){
+ const costs=rooms.map(([name,arena,waves,boss],i)=>{
+  const bonus=rush&&i>0;
+  const enemies=skip&&boss?[0,0,0,0]:total(waves);
+  const red=bonus&&(!boss||!skip)?1:0;
+  const hp=mobLife(i,enemies)+boss+(red?life(i,200):0);
+  const kills=sum(enemies)+red;
+  const award=bonus?(i===2&&!paired?300:500):0;
+  const score=kills*100+(boss?2000:0)+award;
+  const seconds=hp/rate;
+  return {name,kills,hp,seconds,award,score,boss};
+ });
+ const all=field=>sum(costs.map(c=>c[field]));
+ return {costs,hp:all('hp'),kills:all('kills'),score:all('score'),seconds:all('seconds'),award:all('award')};
+}
+function pressure(i){
+ const [name,_,waves,boss]=i>=15?endless(i-14):rooms[i];
+ const size=total(waves);
+ const [health,damage]=scale(i);
+ return {title:i<15?'第 '+(i+1)+' 关':'无尽 '+(i-14)+' 波',name,kills:sum(size),hp:mobLife(i,size)+boss,boss,health:health.toFixed(3),damage:damage.toFixed(3)};
+}
+function budget(){
+ const rush=$('rush').checked,skip=$('skip').checked;
+ $('pair').disabled=!rush;
+ if(!rush)$('pair').checked=false;
+ const paired=$('pair').checked,rate=+$('v').value;
+ const q=estimate(rate,rush,paired,skip);
+ $('ov').textContent=rate+' 点 / 秒';
+ $('dur').textContent=(q.seconds/60).toFixed(1)+' 分钟';
+ $('budgetScore').textContent='通关 '+num(q.score)+' 分';
+ $('pressure').textContent='合计 '+num(q.hp)+' 点生命　/　普通敌人 '+q.kills+' 只　/　首领 3 台';
+ $('ledger').textContent='击败分 '+num(q.score-q.award)+'　＋　挑战奖励 '+num(q.award);
+ const max=Math.max(...q.costs.map(c=>c.seconds));
+ $('split').replaceChildren();
+ q.costs.forEach((item,i)=>{
+  const row=document.createElement('div');
+  row.className='cost'+(item.boss?' chief':'');
+  const label=document.createElement('span'),time=document.createElement('span'),bar=document.createElement('i');
+  label.textContent=String(i+1).padStart(2,'0')+' '+item.name;
+  time.textContent=item.seconds.toFixed(1)+' 秒';
+  bar.style.setProperty('--cost',(item.seconds/max*100).toFixed(2)+'%');
+  row.title=item.name+' · '+num(item.hp)+' 生命 · '+num(item.score)+' 分';
+  row.append(label,bar,time);$('split').append(row);
+ });
+}
+$('reset').onclick=()=>{$('rush').checked=$('skip').checked=$('pair').checked=false;$('v').value=150;budget()};
+for(const k of ['v','rush','skip','pair']) $(k).addEventListener('input',budget);
+for(const b of document.querySelectorAll('[data-baseline]')){
+ b.onclick=()=>{$('v').value=b.dataset.baseline;budget()};
+}
+budget();
+})();
+</script>
+<footer><a href="index.html">关卡设计</a><a href="../index.html">总览</a><a href="#">回到页首 ↑</a><span>夜班退货　/　2026.12</span></footer></main></body></html>

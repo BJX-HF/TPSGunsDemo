@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../site.css">
+<title>敌人、装备与换弹图册 · 夜班退货 · PIXEL SHIFT</title>
+<style>
+.cast-select{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.2rem 0 .6rem}
+.cast-select[hidden]{display:none}
+.cast-select button{padding:.42em 1.1em;font-size:.94rem;border-radius:6px}
+.cast-select button[aria-pressed=true]{background:var(--dark);color:var(--lime);border-color:var(--dark)}
+.cast-group figure{margin:.8rem 0 1.4rem}
+.cast-group figure[hidden]{display:none}
+.cast-select button:focus-visible{outline-offset:3px}
+.cast-group img{background:#0b2033}
+.cast-pair{display:grid;grid-template-columns:1.15fr 1fr;gap:1.3rem}
+.cast-pair figure{margin:.8rem 0}
+figure a{display:block;background:#0b2033;border-radius:6px}
+figure a:focus-visible{outline-offset:5px}
+.steps td{font-variant-numeric:tabular-nums}
+.steps code{font-size:.87rem}
+@media(max-width:715px){.cast-pair{grid-template-columns:1fr;gap:.3rem}}
+@media print{.cast-select{display:none}.cast-group figure[hidden]{display:block!important}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">美术总览</a><a href="port.html">07 号港</a><a href="sound.html">声音</a><a href="#field">敌人</a><a href="#boss">总机</a><a href="#desk">装备</a><a href="#reload">换弹</a><a href="#parts">分件规格</a></nav>
+<header>
+<p class="eyebrow">04　/　夜班退货　·　体素图册</p>
+<h1>今晚，包裹自己跑了</h1>
+<p class="lead">兔耳从封箱胶带里探出来，邮筒叼着一封没投完的信，后台总机还在不停地吐小票。它们都带着一枚白色扫描芯。看清轮廓，便能猜到下一步动作。</p>
+</header>
+<figure>
+<a href="cast-family.png"><img src="cast-family.png" width="1800" height="906" alt="中央是红白冠形退货总机，上方两只扫码蜂，下方是投递鲸、跑单仔和推车蟹"></a>
+<figcaption>夜班合影　/　Blender 4.2.23 的 Cycles 渲染。为便于对照，各机种在图版中单独缩放。点击任一图片可看原图，实际尺寸见<a href="#parts">分件规格</a>。</figcaption>
+</figure>
+
+<h2 id="field">从兔耳、蜂翼到车轮</h2>
+<p>近处能看出封条、邮戳和条码。拉开距离后，辨识任务交给直立的耳朵、成对的飞翼、宽大的顶盖、张开的双钳。预备动作继续放大这些特征。</p>
+<section class="cast-group" aria-label="敌人角度比较">
+<div class="cast-select" role="group" aria-label="选择敌人视角" hidden>
+<button type="button" aria-controls="field-a">前侧</button>
+<button type="button" aria-controls="field-b">背侧</button>
+<button type="button" aria-controls="field-c">动作姿态</button>
+</div>
+<figure id="field-a"><a href="cast-field.png"><img loading="lazy" width="1640" height="1030" src="cast-field.png" alt="从斜前方看橙色兔耳包裹、黄壳电视蜂、带红签的急件蜂、紫色邮筒鲸和青绿推车蟹"></a>
+<figcaption>上排从左至右是跑单仔、扫码蜂和红蜂。下排是投递鲸与推车蟹。红蜂多了一张向外斜挂的感叹号吊牌，外壳和翼片也换了颜色。</figcaption></figure>
+<figure id="field-b"><a href="cast-turn.png"><img loading="lazy" width="1640" height="1030" src="cast-turn.png" alt="背侧可见跑单仔的绒尾与围巾、蜂腹条纹、鲸的尾鳍和推车里未送达的纸箱"></a>
+<figcaption>转过身后，绒尾、蜂腹的黑色条纹、折成两瓣的鲸尾和车斗里的纸箱都能帮助辨认机种。扫码蜂与挑战版共用翼轴。</figcaption></figure>
+<figure id="field-c"><a href="cast-action.png"><img loading="lazy" width="1690" height="977" src="cast-action.png" alt="上排展示掀盖、举钳、吊臂外展，下排是跑动的兔耳包裹和不同翼角的两只蜂"></a>
+<figcaption>Blender 分件摆姿　/　上排试开合、抬钳与展臂，下排试单脚抬起和两种翼角。图中没有加入游戏内的落点、警戒线或受击闪光。</figcaption></figure>
+</section>
+<div class="grid">
+<article><h3>跑单仔</h3><p>深色面板里，鼻尖是一点白光。左右耳朝外倾斜的角度不同，红白鞋底随步幅交替，背后的蓝围巾留住跑动方向。</p></article>
+<article><h3>扫码蜂</h3><p>四个取景角围住整枚白色镜头。一长一短的翼叶分出一道空隙，蓄力时张翼，给空中目标留出清晰的起手动作。</p></article>
+<article><h3>投递鲸与推车蟹</h3><p>投递鲸抬起弧顶，露出投递槽。推车蟹的眼睛架在车斗上方，双钳之间让出白色信封。两种慢速机件各有一条容易盯住的边缘。</p></article>
+</div>
+<p>动作时序与对应的玩法见<a href="../03-design/enemies.html">四类敌人与退货总机</a>。</p>
+
+<h2 id="boss">总机还在打印</h2>
+<div class="cast-pair">
+<figure><a href="cast-boss.png"><img loading="lazy" width="1800" height="1196" src="cast-boss.png" alt="退货总机正面，五根金边扫描齿、红白吊臂、两只夹爪和胸前的白色信封芯"></a><figcaption>正面　/　五根扫码齿合成一顶冠，中央的回转箭头与胸口的信封上下呼应。每只吊臂的外缘都有一圈灯。</figcaption></figure>
+<figure><a href="cast-receipt.png"><img loading="lazy" width="1200" height="916" src="cast-receipt.png" alt="退货总机背面，票据从深色打印槽里垂下来，底部有撕纸齿"></a><figcaption>背面　/　送纸口下方还挂着小票。折线、齿口、回执图形都有实体厚度。</figcaption></figure>
+</div>
+<p>白芯和表情面板分开建模，蓄力时白芯会单独向前移动。左右臂绕肩轴抬起时，手腕再转回一小段，就能让夹爪继续朝下。这个动作在<a href="#field-c">动作姿态</a>图版里做了试摆。</p>
+
+<h2 id="desk">一片光签、两枚邮币和一圈涟漪</h2>
+<p>赤隼的红、双曜的金、潮汐的青都保留了整块底色，左右两面都没有编号。辨认装备靠轮廓，辨认余量靠顶灯、尾灯和界面。转到正面，每种发射物都有形状相符的起点。</p>
+<section class="cast-group" aria-label="武器与发射物对照">
+<div class="cast-select" role="group" aria-label="选择装备视角" hidden>
+<button type="button" aria-controls="desk-b">肩后</button>
+<button type="button" aria-controls="desk-a">前侧</button>
+<button type="button" aria-controls="desk-front">正面</button>
+<button type="button" aria-controls="desk-c">换弹中</button>
+</div>
+<figure id="desk-b"><a href="cast-shoulder.png"><img loading="lazy" width="1880" height="958" src="cast-shoulder.png" alt="赤隼、双曜、潮汐三把武器的侧后方。侧板留白，尾部依次是青色横条、一对黄灯和青色空心环。"></a>
+<figcaption>肩后方向的 Blender 造型图。横条、双点、空心环与前端的形状对应。赤隼的横条随余量减短，双曜每枚邮币对应一个灯点，潮汐的尾环从上方开始逐组熄灭。游戏里还会受到角色、镜头和环境光的影响。</figcaption></figure>
+<figure id="desk-a"><a href="cast-kit.png"><img loading="lazy" width="1880" height="958" src="cast-kit.png" alt="赤隼长而扁，双曜有成对的金色圆面，潮汐由多层空心圆环包围。右下角是光签、邮币、光环的独立模型。"></a>
+<figcaption>前侧　/　右下从左至右是光签、邮币与光环，分别放大以便辨认。三者都在同一个 Blender 源文件中，飞行时沿用模型本身的轮廓。</figcaption></figure>
+<figure id="desk-front"><a href="cast-mouth.png"><img loading="lazy" width="1880" height="958" src="cast-mouth.png" alt="三种装备的正面分别有一道横光缝、两枚带信封的邮币、一圈青色发光边。"></a>
+<figcaption>正面　/　所有左右说明均以持用者为准。面对双曜时，画面右侧的那枚邮币先飞出。青色光环从潮汐最前方的亮边展开，靠后的转环负责显示余量。</figcaption></figure>
+<figure id="desk-c"><a href="cast-service.png"><img loading="lazy" width="1640" height="489" src="cast-service.png" alt="赤隼脊板后移，双曜左侧的邮币较小、右侧的邮币保持完整，潮汐的尾灯只亮半圈。"></a>
+<figcaption>换弹中　/　Blender 静态试摆。赤隼的六格顶灯只亮两格，尾部光条变短。双曜左币尚未完全成形，右币仍然完整。潮汐前方的环转动，固定的尾灯只亮半圈。这里没有绘制 UE 的移动光点、完成闪光或切换中断。</figcaption></figure>
+</section>
+
+<h3 id="details">三处侧板近看</h3>
+<section class="cast-group" aria-label="武器放大图">
+<div class="cast-select" role="group" aria-label="选择武器" hidden>
+<button type="button" aria-controls="detail-falcon">赤隼</button>
+<button type="button" aria-controls="detail-gemini">双曜</button>
+<button type="button" aria-controls="detail-tide">潮汐</button>
+</div>
+<figure id="detail-falcon"><a href="cast-01.png"><img loading="lazy" width="1600" height="830" src="cast-01.png" alt="赤隼近景。红色侧板保持纯色，白色斜边和前方两片薄翼勾出长轮廓，顶部有六格灯。"></a>
+<figcaption><strong>赤隼</strong>　/　上下两道红色轮廓夹着青白光带。扁平光签从前端的横向光缝飞出。后脊上的短翼像折起的纸角，和六格顶灯一起后移。攻击时能在光签两侧看到同样的折翼。</figcaption></figure>
+<figure id="detail-gemini"><a href="cast-02.png"><img loading="lazy" width="1600" height="830" src="cast-02.png" alt="双曜近景。金色侧板与中央信封章相邻，前方一对信封邮币和顶部一对灯分属左右。"></a>
+<figcaption><strong>双曜</strong>　/　前端两枚邮币与飞行模型各由 88 块组成。第一枚从左侧离开，币面上深色的信封折缝随之飞走。左侧只留下一圈细边和深色凹面，同侧的顶灯和尾灯都熄灭。中央的大章始终留在原位。</figcaption></figure>
+<figure id="detail-tide"><a href="cast-03.png"><img loading="lazy" width="1600" height="830" src="cast-03.png" alt="潮汐近景。青色侧板后有三道细光，前端中空，后方十二段转环镶着白色装饰。"></a>
+<figcaption><strong>潮汐</strong>　/　侧鳍外缘两层错开的波峰随侧鳍收回。最前方的亮圈扩成光环，随后分成四片浪尖，中间留出看目标的空间。分段转环的暗区随余量减少而增大，尾端的六组小灯位置固定，方便从肩后查看。</figcaption></figure>
+</section>
+<p><a href="index.html#signals">对照折翼、日轮、浪尖和引爆成功的信封</a>　/　<a href="../05-qa/assets.html">核对六块纯色侧板</a></p>
+
+<h3 id="reload">从灯光判断换弹进度是否完成</h3>
+<p>主角仍在原来的位置握持武器。换弹动作围绕手掌展开，保留原角色模型与动画资源。换弹时装备会略微抬起、侧转再回正。已确认的余量和正在补充的进度分开显示。</p>
+<div class="table-wrap"><table class="steps">
+<thead><tr><th>装备</th><th>使用后</th><th>补充中</th><th>完成时</th></tr></thead><tbody>
+<tr><td>赤隼</td><td>18 张光签，每格顶灯代表至多 3 张。顶灯按组熄灭。游戏里尾灯左端固定，右端随每张光签离开而左移。</td><td>脊板带着六格灯后移并抬起。一枚橙色光点从首个未满的灯格开始移动。</td><td>脊板归位，六格常亮，尾灯恢复完整宽度。</td></tr>
+<tr><td>双曜</td><td>2 枚邮币，先左后右。还有一枚时，右币和右灯保持完整。</td><td>下托板退回，缺少的邮币在对应圆面旋转成形。两边都空时，左侧先开始，右侧稍后跟上。补充期间对应的灯保持熄灭。</td><td>新币达到完整尺寸，顶灯和尾灯同时亮起。若之前还有一枚，补充的只有左币。</td></tr>
+<tr><td>潮汐</td><td>30 次扩散。分段环每次转一段，尾环固定不动。每消耗 5 次，尾环熄灭一组，第一处缺口在正上方。</td><td>侧鳍收回，分段环连同灯带转一整圈，橙色光点扫过待补部分。固定尾环保持已确认的余量。</td><td>前后两圈灯各六组，每组两小段。补满时，尾灯重新围成完整的一圈。</td></tr>
+</tbody></table></div>
+<p>换弹完成时，三把武器都会短亮一次。侧板一直留白。想看当前精确余量，可以读右下角的数字和分格条。某一组只用掉一部分时，顶灯或环灯仍亮，界面条形会随余量减少而缩短。</p>
+<aside class="note"><strong>在游戏里试一次。</strong>从主菜单按 <kbd>V</kbd> 进入试用武器。按 <kbd>2</kbd> 选双曜，按住 <kbd>A</kbd> 或 <kbd>D</kbd> 看两侧，点按空格试射一枚邮币，再按 <kbd>R</kbd>。注意右边的币和灯始终保留。进关后再试一次，在左币还没补好时切换武器。切回时应当只剩一枚。若已触发引爆，切换不会撤销已经造成的伤害。展台和战斗共用分件动画，展台会放慢飞行的第一段，方便观察。</aside>
+<p class="actions"><a href="../03-design/kit.html">攻击与引爆规则</a><a href="../03-design/reload.html">拖动换弹时间轴</a><a href="../../../Source/LyraGame/PixelShift/ShiftCharge.cpp">游戏内分件动画</a><a href="../../../Source/LyraGame/PixelShift/ShiftShelf.cpp">展台控制</a></p>
+
+<h2 id="parts">分件规格</h2>
+<p>单位为厘米。以主体原点计，X 向前，Y 向右，Z 向上。下表记录静止时整组模型的外包围盒，含耳、翼、尾鳍、夹爪等突出的装饰。碰撞范围与帧间动作由游戏程序另行设置。</p>
+<div class="table-wrap"><table class="steps"><thead>
+<tr><th>机种</th><th>长 × 宽 × 高</th><th>白芯近似中心<br>X / Y / Z</th><th>活动件后缀</th></tr></thead><tbody>
+<tr><td>跑单仔 <code>Runner</code></td><td>134.823 × 122.46 × 157.37</td><td>44 / 0 / 60</td><td>EarL、EarR、FootL、FootR</td></tr>
+<tr><td>扫码蜂 <code>Bee</code></td><td>155.9 × 228.2 × 119.253</td><td>47 / 0 / 48</td><td>WingL、WingR</td></tr>
+<tr><td>红蜂 <code>Rush</code></td><td>155.9 × 228.2 × 119.253</td><td>47 / 0 / 48</td><td>WingL、WingR</td></tr>
+<tr><td>投递鲸 <code>Whale</code></td><td>223.017 × 270.088 × 201.5</td><td>77 / 0 / 96</td><td>Lid、FinL、FinR</td></tr>
+<tr><td>推车蟹 <code>Crab</code></td><td>191.243 × 269.118 × 180.93</td><td>76 / 0 / 95</td><td>ClawL、ClawR、WheelL、WheelR</td></tr>
+<tr><td>退货总机 <code>Boss</code></td><td>282.64 × 633 × 517.5</td><td>141 / 0 / 208</td><td>ArmL、ArmR、ClawL、ClawR、Crown、Core</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table class="steps"><thead>
+<tr><th>物件</th><th>长 × 宽 × 高</th><th>X 区间</th><th>分件后缀与表现</th></tr></thead><tbody>
+<tr><td>赤隼 <code>Falcon</code></td><td>100.85 × 14.92 × 36.655</td><td>−23.45 至 77.4</td><td>Crest、Bank0 至 Bank5、Signal、Port</td></tr>
+<tr><td>双曜 <code>Gemini</code></td><td>82.535 × 27.71 × 35.12</td><td>−20.97 至 61.565</td><td>Return、SunL、SunR、LampL、LampR</td></tr>
+<tr><td>潮汐 <code>Tide</code></td><td>92.24 × 33.58 × 38.8</td><td>−20.02 至 72.22</td><td>Port、Halo、Charge0 至 Charge5、Back0 至 Back5、Fin</td></tr>
+<tr><td>光签 <code>Tag</code></td><td>10.19 × 7.44 × 1.6</td><td>−10.19 至 0</td><td>前端为起点，短光迹沿飞行方向向后延伸。</td></tr>
+<tr><td>邮币 <code>Coin</code></td><td>2.764 × 8.3 × 8.3</td><td>−1.382 至 1.382</td><td>两面都有信封图案，绕自身中心旋转。</td></tr>
+<tr><td>光环 <code>Wavelet</code></td><td>1.77 × 20.89 × 20.89</td><td>−1.245 至 0.525</td><td>近处保留完整轮廓，远处改用四片浪尖与四段短光。</td></tr>
+</tbody></table></div>
+<p class="muted">上表为 Blender 原尺寸。角色持用时整体缩放为 82%，光环记录的是扩散前的原始网格。图版和展台为便于比较会调整展示比例。</p>
+
+<details><summary>查看 50 个分件的枢轴与动作</summary>
+<p>部件名以主体名加下划线连接后缀，如 <code>Whale_Lid</code>。L 对应 Y 负值，R 对应 Y 正值。成对坐标中的 ± 表示左右对称。以下是模型装配和摆姿参考。</p>
+<div class="table-wrap"><table class="steps"><thead><tr><th>部件</th><th>枢轴 X / Y / Z</th><th>动作参考</th></tr></thead><tbody>
+<tr><td>Runner 耳 / 脚</td><td>−8 / ±24 / 94<br>−4 / ±22 / 22</td><td>耳根向外展开，脚底前后交替。</td></tr>
+<tr><td>Bee 与 Rush 双翼</td><td>−23 / ±43 / 63</td><td>绕前后轴左右反向拍动，两片翼叶一起动。</td></tr>
+<tr><td>Whale 顶盖 / 鳍</td><td>−58 / 0 / 145<br>8 / ±81 / 64</td><td>试摆开盖 48°，侧鳍向外抬起。</td></tr>
+<tr><td>Crab 双钳 / 车轮</td><td>22 / ±69 / 88<br>0 / ±71 / 34</td><td>钳臂向前上方抬起，车轮半径约 34。</td></tr>
+<tr><td>Boss 肩 / 腕</td><td>−5 / ±162 / 297<br>43 / ±254 / 186</td><td>手腕先随同侧吊臂运动，再加局部转角。</td></tr>
+<tr><td>Boss 冠 / 白芯</td><td>−8 / 0 / 370<br>134 / 0 / 208</td><td>整冠上下浮动，白芯从安装座中心脉动。</td></tr>
+<tr><td>Falcon 脊板 / 六格顶灯</td><td>21 / 0 / 14</td><td>七件一起平移，换弹中点向后 4.2、上抬 1.64。顶灯可独立熄灭。</td></tr>
+<tr><td>Falcon 尾灯 / 光缝</td><td>−23.07 / 0 / 9.4<br>75.57 / 0 / 10.5</td><td>光签从前方光缝的枢轴离开。尾部横条沿局部 Y 轴缩短，向左偏移以固定左端。余量耗尽时横条完全熄灭。</td></tr>
+<tr><td>Gemini 下托板</td><td>31.6 / 0 / 7.6</td><td>换弹中点向后 3.3、下移 2.35，随后复位。</td></tr>
+<tr><td>Gemini 左右邮币 / 灯组</td><td>59.94 / ±6.39 / 10<br>41.8 / ±6.15 / 21.24</td><td>根据剩余枚数选择对应圆面，每侧顶灯和尾灯属于同一网格。补充只改变缺币的一侧。</td></tr>
+<tr><td>Tide 前缘 / 尾灯</td><td>71.15 / 0 / 10.71<br>−19.79 / 0 / 10.02</td><td>光环从前缘展开。尾灯的六组共用原点并固定朝后。Back5 在正上方，最先熄灭。Back0 在持用者的右上方，最后熄灭。</td></tr>
+<tr><td>Tide 转环与六组环灯 / 侧鳍</td><td>43.24 / 0 / 10.71<br>28 / 0 / 10</td><td>转环与灯组同轴转动，每次攻击转 30°。侧鳍换弹中点后移 4.9。</td></tr>
+</tbody></table></div>
+</details>
+
+<h2 id="audit">源工程与检查</h2>
+<p>Blender 4.2.23 只读复核了 <strong>62 个网格</strong>。其中有 6 种敌人、3 把武器、3 种发射物，12 个主体另配 50 个分件。3,664 个体素块共含 29,312 个顶点，21,984 个四边形。逐一核对了顶点坐标、枢轴、面序、法线朝向、颜色和发光值，均符合导出约定。</p>
+<div class="grid">
+<article><h3>侧板无编号</h3><p>从左右两侧分别检查三块原编号区。每处中央均为一块完整的纯色面片，没有叠放的数字或替代图案。</p></article>
+<article><h3>装饰贴合</h3><p>首次复核发现前端光条、圆章金点与青色斜边存在细缝。修整后以 0.04 厘米为静态接触容差，12 组模型各自都连接成一组，没有游离装饰。</p></article>
+<article><h3>邮币在原位重组</h3><p>左右两枚各自与飞行邮币逐块核对。按换弹期间的最大缩放计算，旋转中的币面边角均留在本侧圆框内。另一侧仍有余量时，其币面保持原尺寸。</p></article>
+</div>
+<p><a href="../../../SourceArt/PixelShift/Cast.blend">Blender 源工程</a>　/　<a href="../../../SourceArt/PixelShift/Cast.json">交换文件</a>　/　<a href="../../../Tools/PixelShift/mascot_art.py">敌人与图版</a>　/　<a href="../../../Tools/PixelShift/courier_art.py">装备与发射物</a>　/　<a href="../../../Tools/PixelShift/vox.py">几何导出</a>　/　<a href="../../../Tools/PixelShift/audit_cast.py">只读检查</a></p>
+<details><summary>复查或重建图册</summary>
+<p>在项目根目录通过 PowerShell 只读复查现有工程。脚本按导出精度核对顶点，检查六处留白、尾灯的六个分组和邮币重组位置，并输出组合尺寸。不运行渲染，也不保存源工程。</p>
+<pre><code>&amp; D:\Blender\blender.exe --background --factory-startup --disable-autoexec SourceArt/PixelShift/Cast.blend --python-exit-code 1 --python Tools/PixelShift/audit_cast.py</code></pre>
+<p>需要从建模脚本重新生成源工程、交换文件和图版时，再使用下面的命令。它会重写对应文件。追加 <code>-- mesh</code> 可跳过图版渲染。</p>
+<pre><code>&amp; D:\Blender\blender.exe --background --factory-startup --python-exit-code 1 --python Tools/PixelShift/mascot_art.py</code></pre></details>
+<p class="muted">本页的图片均为 Blender 渲染及静态试摆。接触检查只针对静止组合，无法据此判定动作中的遮挡、场景曝光或命中感。实际表现以 UE 5.9 中的玩家视角和试玩记录为准。</p>
+<footer><a href="../index.html">回到总览</a><a href="#">返回页首 ↑</a><span>TPSGunsDemo　/　2026.12</span></footer>
+</main>
+<script>
+document.querySelectorAll('.cast-group').forEach(group => {
+  const strip = group.querySelector('.cast-select')
+  const buttons = Array.from(strip.querySelectorAll('button'))
+  const activate = selected => {
+    buttons.forEach(button => {
+      const on = button === selected
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !on
+      button.setAttribute('aria-pressed',String(on))
+    })
+  }
+  buttons.forEach(button => button.addEventListener('click', () => activate(button)))
+  const showHash = () => {
+    const which = buttons.find(button => button.getAttribute('aria-controls') === location.hash.slice(1))
+    if (which) activate(which)
+  }
+  activate(buttons[0])
+  showHash()
+  window.addEventListener('hashchange', showHash)
+  strip.hidden = false
+})
+</script>
+</body>
+</html>

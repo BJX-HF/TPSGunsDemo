@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../site.css"><title>H13 · Soulstone Survivors | 持续效果什么时候开始值钱</title></head>
+<body><main><nav><a href="../../index.html">研究总览</a><a href="index.html">刷潮与短局</a><a href="#facts">资料核对</a><a href="#run">单人推演</a><a href="#move">TPS 转化</a><a href="../../02-fun/horde/boss.html#h13">精通与复盘 ↗</a></nav>
+<header><p class="eyebrow">H13 / 21　灵魂石幸存者　·　状态结算</p><h1>Soulstone Survivors</h1><p class="lead"><strong>持续效果什么时候开始值钱。</strong>同一种持续状态，换结算时机就会改变擅长处理的目标。</p></header>
+<section id="facts"><h2>哪些规则有据可查</h2><table><thead><tr><th scope="col">观察层次</th><th scope="col">规则与版本边界</th><th scope="col">查证入口</th></tr></thead><tbody>
+<tr><td>挑战结构</td><td>玩家组合主动、被动技能和武器，对抗成群敌人与大型首领。角色解锁、技能树、制作与不同诅咒提供后续调整空间。</td><td><a href="https://store.steampowered.com/app/2066020/">Soulstone Survivors · Steam 商店 / 游戏介绍</a></td></tr>
+<tr><td>提前结算</td><td>1.5d 把 Elemental Flow 从加快部分持续伤害，改成在施加燃烧、流血、中毒或末日时额外立即兑现一份对应伤害。</td><td><a href="https://steamdb.info/patchnotes/23706374/">1.5d · Gift of the Veil 更新存档</a></td></tr>
+<tr><td>代价型强化</td><td>同版调整 Focus Fire 时，同时上调了伤害收益和覆盖范围损失。另一项 Executioner 则按目标身上的负面效果获得额外收益，单项加成曾被下调。</td><td><a href="https://steamcommunity.com/app/2066020/allnews/?l=english">官方公告 · 1.5d 的 Others 与修复项</a></td></tr>
+<tr><td>连锁边界</td><td>1.5d 修复超过 100% 连锁概率时的不一致，并规定连锁产生的技能不可再多重施放，同时补偿基础连锁概率。另有离开首领危险区仍会受击的修复。</td><td><a href="https://steamcommunity.com/app/2066020/allnews/?l=english">官方公告 · 1.5d 的 Others 与修复项</a></td></tr>
+</tbody></table></section>
+<section id="run"><h2>单人游玩时，决策怎样接起来</h2>
+<p class="muted">以下是依据公开规则构造的一条可能路线。每一步写的是设计推演，未记录真人操作、胜率或体验评分。</p>
+<div class="grid"><article><span class="eyebrow">01</span><h3>先看怪物活多久</h3><p>连续碰到很快倒下的小怪时，观察自己的持续状态有没有来得及产生结果，决定要不要把收益前移。</p><p><strong>代价</strong>　瞬间清掉小怪，不代表能更快解决持续很久的首领战，特别是当主要损失来自移动和躲避。</p></article>
+<article><span class="eyebrow">02</span><h3>决定广度还是强度</h3><p>面对大批杂兵，扩大覆盖可能同时触发更多状态。面对单独首领，才有充分理由牺牲覆盖去换单体收益。</p><p><strong>代价</strong>　缩小覆盖会削弱同时维持多个目标状态的能力，上一轮选的联动也会跟着变化。</p></article>
+<article><span class="eyebrow">03</span><h3>看清下一次连锁</h3><p>出现连锁强化后，先观察它能否覆盖第二个危险目标，再估算继续提高触发机会的价值。</p><p><strong>代价</strong>　如果把连锁和多重施放错误地当成可以反复相乘，后续投入就建立在不存在的产出上。</p></article></div>
+<h3>随机与资源怎样互相约束</h3><p>延迟收益会被敌人剩余寿命截断。举一个独立算例，假设每秒结算一次、每次 5 点、最多四次，且首次结算在一秒后。敌人到 1.8 秒就消失时只兑现 5 点，能活满四秒才兑现 20 点。数字仅为示意，与原作数值无关。</p>
+<h3>怎样知道刚才的决定奏效了</h3><p>第一段附着、持续跳动和额外引爆需要不同信号。若三个阶段都只弹同色数字，难以判断是新选择生效，还是原有效果延迟到账。连锁受限时还要能分辨哪个目标是源头。</p>
+<h3>重开一局，可以检验什么</h3><p>用相同的起手技能，先选提前结算，再选扩散。比较第一群杂兵的实际结算次数、首领阶段的持续覆盖以及最危险目标的存活时间。总面板伤害不能代替这三项。</p></section>
+<section id="move"><h2>搬到肩后视角，哪一步要改</h2><div class="grid"><article><h3>可试的改法</h3><p>把一次主动命中标成根事件，允许它引发清楚的一次传播。传播伤害能否再次附着、是否消耗当前状态、能否叠加，都要在实现里逐项写清，并让表现能识别直击与次生效果。</p></article><article><h3>直接照搬的代价</h3><p>一旦所有来源都能再次触发自己，敌人越密，计算量和屏幕遮挡就越容易同时失控。单靠降低伤害数值，无法修复同一操作反复派生的事件数量。</p></article></div>
+<div class="callout"><p><strong>下一次验证</strong>　布置一个耐久目标和一簇低耐久目标，对同一触发记录根事件编号、传播次数和最后一个伤害来源。确认空场、单体、密集场景都能自然终止，暂停期间不会多算一轮状态。</p></div></section>
+<p class="muted">资料核对日为 2026-12-13。补丁仅说明记录时的机制，开发计划单独标记，社区攻略用于补充操作条件。以上改法属于候选设计，实际范围以关卡设计与验收页为准。</p>
+<footer><a href="minions.html">H12 · Boneraiser Minions</a><a href="index.html#list">全部样本</a><span><a href="death.html">H14 · Death Must Die</a></span></footer>
+</main></body></html>

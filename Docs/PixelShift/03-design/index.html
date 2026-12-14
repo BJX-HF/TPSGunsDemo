@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夜班退货 · 关卡设计</title><link rel="stylesheet" href="../site.css">
+<style>
+.deck{background:var(--dark);padding:clamp(15px,2.6vw,30px);color:#e5f2fa;box-shadow:0 5px 0 #c0d8d7;margin:1em 0 1.6em;font-variant-numeric:tabular-nums}
+.deck a,.deck b,.deck strong,.deck .eyebrow,.deck output{color:#91f6db}.deck p:last-child{margin-bottom:0}.deck h3{color:#fff7db;margin:.25em 0 .7em}.deck small,.deck .small{color:#b4cce0}
+.deck button,.deck select,.deck input:not([type=range]){background:#1c3852;color:#f0fbff;border:1px solid #587593;border-radius:2px;padding:8px 12px}
+.deck button:hover,.deck button[aria-pressed=true],.deck button[aria-current=true]{background:#9af4d6;color:#0d2236;border-color:#9af4d6}.deck button:disabled{opacity:.5;cursor:default}
+.deck button:hover b,.deck button[aria-pressed=true] b,.deck button:hover small,.deck button[aria-pressed=true] small{color:inherit}
+.deck label{cursor:pointer}.deck .actions{gap:8px 12px}.deck input[type=checkbox]{accent-color:#75f3d4}.deck h4{color:#91f6db}.deck kbd{background:#a1f3d7;color:#112535}
+.duo{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(16px,2.5vw,28px)}.duo>*{min-width:0}.list{display:grid;grid-template-columns:minmax(6.5rem,auto) 1fr;gap:1px;background:#c9d8db;border:1px solid #c9d8db}.list>*{margin:0;padding:11px 16px;background:#fff;max-width:none}.list dt{font-weight:700;background:#e4ecea}.list kbd{white-space:nowrap}
+@media(max-width:740px){.duo{grid-template-columns:1fr}.list{grid-template-columns:1fr}.list>*{padding:9px 12px}.deck button{font-size:14px}.deck{line-height:1.7}}
+@media print{.deck{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.guide{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:15px 30px;align-items:center}.guide svg{width:100%;height:auto;display:block}.guide .button{color:var(--ink)}
+.gates{display:flex;align-items:center;gap:15px;margin-bottom:12px;border-bottom:1px solid #4a637a;padding:11px 0}.gates svg{width:44px;height:44px;flex-shrink:0}.gates p{line-height:1.45;margin:0}.gates strong{display:block;margin-bottom:5px}
+@media(max-width:760px){.guide{grid-template-columns:1fr}.gates{padding:6px 0}.gates:last-child{margin-bottom:0}}
+</style></head><body><main>
+<nav><a href="../index.html">PIXEL SHIFT</a><a href="../05-qa/play.html">一分钟上手</a><a href="#rules">设计文档</a><a href="#archive">历史版本</a></nav>
+<header><p class="eyebrow">03　/　关卡设计　·　夜班退货</p><h1>一把武器，闯过 15 关</h1>
+<p class="lead">守住夜里的 07 号港。打完第一波就能让子弹分叉、变大或追踪。每五关挑战一台退货总机。最后一台倒下时，这局可以就此结束，也可以带着整套强化进入无尽。</p></header>
+<section class="deck guide" aria-label="战役指南">
+<div><p class="eyebrow">07 号港　/　选择路线</p><h3>先看哪一关？</h3><p>地图上能找到可以绕行的通道和打得碎的黄箱。选一把武器，再看对应的打法。</p><a class="button" href="level.html#campaign">展开 15 关地图</a></div>
+<div>
+<div class="gates"><svg class="sprite" width="44" height="44" viewBox="0 0 17 15" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#0b2135" d="M8 1h3v1h-3ZM6 2h2v1h-2ZM11 2h2v1h-2ZM2 3h5v1h-5ZM13 3h2v1h-2ZM5 4h1v1h-1ZM15 4h1v1h-1ZM3 5h2v1h-2ZM15 5h1v1h-1ZM2 6h1v1h-1ZM15 6h1v1h-1ZM15 7h1v1h-1ZM2 8h1v1h-1ZM15 8h1v1h-1ZM3 9h2v1h-2ZM15 9h1v1h-1ZM5 10h1v1h-1ZM15 10h1v1h-1ZM2 11h4v1h-4ZM14 11h1v1h-1ZM6 12h2v1h-2ZM12 12h2v1h-2ZM8 13h4v1h-4Z"/><path fill="#fff5d4" d="M8 2h2v1h-2ZM7 3h2v1h-2ZM6 4h2v1h-2ZM10 4h1v1h-1ZM5 5h2v1h-2ZM10 5h2v1h-2ZM3 6h10v1h-10ZM4 7h9v1h-9ZM10 8h2v1h-2ZM10 9h1v1h-1Z"/><path fill="#ff9181" d="M10 2h1v1h-1ZM9 3h3v1h-3ZM1 4h4v1h-4ZM8 4h2v1h-2ZM11 4h3v1h-3ZM7 5h3v1h-3ZM12 5h2v1h-2ZM13 6h1v1h-1ZM1 7h3v1h-3ZM13 7h1v1h-1ZM5 8h5v1h-5ZM12 8h2v1h-2ZM6 9h4v1h-4ZM11 9h3v1h-3ZM1 10h3v1h-3ZM7 10h6v1h-6Z"/><path fill="#dd4d46" d="M12 3h1v1h-1ZM14 4h1v1h-1ZM14 5h1v1h-1ZM14 6h1v1h-1ZM14 7h1v1h-1ZM3 8h2v1h-2ZM14 8h1v1h-1ZM5 9h1v1h-1ZM14 9h1v1h-1ZM4 10h1v1h-1ZM6 10h1v1h-1ZM13 10h2v1h-2ZM6 11h7v1h-7Z"/><path fill="#9b3251" d="M13 11h1v1h-1ZM8 12h4v1h-4Z"/></svg><p><strong>1 · 赤隼</strong><small>连射瞄准白色弱点，提前按 R 快速换弹。</small></p></div>
+<div class="gates"><svg class="sprite" width="44" height="44" viewBox="0 0 17 15" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#ffd375" d="M11 1h3v1h-3ZM10 2h1v1h-1ZM14 2h1v1h-1ZM3 3h3v1h-3ZM10 3h4v1h-4ZM15 3h1v1h-1ZM2 4h1v1h-1ZM6 4h1v1h-1ZM8 4h1v1h-1ZM15 4h1v1h-1ZM2 5h4v1h-4ZM7 5h2v1h-2ZM15 5h1v1h-1ZM0 6h1v1h-1ZM7 6h1v1h-1ZM15 6h1v1h-1ZM0 7h1v1h-1ZM7 7h1v1h-1ZM15 7h1v1h-1ZM0 8h1v1h-1ZM7 8h1v1h-1ZM9 8h1v1h-1ZM11 8h3v1h-3ZM0 9h1v1h-1ZM7 9h1v1h-1ZM9 9h1v1h-1ZM1 10h1v1h-1ZM3 10h3v1h-3ZM1 11h1v1h-1Z"/><path fill="#fff5d4" d="M11 2h3v1h-3ZM9 3h1v1h-1ZM3 4h3v1h-3ZM9 4h6v1h-6ZM1 5h1v1h-1ZM9 5h1v1h-1ZM12 5h1v1h-1ZM1 6h6v1h-6ZM9 6h3v1h-3ZM13 6h2v1h-2ZM1 7h1v1h-1ZM4 7h1v1h-1ZM9 7h6v1h-6ZM1 8h3v1h-3ZM5 8h2v1h-2ZM10 8h1v1h-1ZM1 9h6v1h-6ZM2 10h1v1h-1Z"/><path fill="#ea8647" d="M14 3h1v1h-1ZM16 4h1v1h-1ZM6 5h1v1h-1ZM16 5h1v1h-1ZM8 6h1v1h-1ZM16 6h1v1h-1ZM8 7h1v1h-1ZM16 7h1v1h-1ZM8 8h1v1h-1ZM14 8h2v1h-2ZM8 9h1v1h-1ZM10 9h5v1h-5ZM6 10h2v1h-2ZM2 11h5v1h-5Z"/><path fill="#9f4d29" d="M10 5h2v1h-2ZM13 5h2v1h-2ZM12 6h1v1h-1ZM2 7h2v1h-2ZM5 7h2v1h-2ZM4 8h1v1h-1ZM15 9h1v1h-1ZM10 10h5v1h-5ZM7 11h1v1h-1ZM2 12h5v1h-5Z"/></svg><p><strong>2 · 双曜</strong><small>旋转金币击退追兵，落点还能打到旁边的敌人。</small></p></div>
+<div class="gates"><svg class="sprite" width="44" height="44" viewBox="0 0 17 15" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#7fddff" d="M5 0h7v1h-7ZM2 1h3v1h-3ZM12 1h3v1h-3ZM1 2h1v1h-1ZM5 2h1v1h-1ZM9 2h4v1h-4ZM15 2h1v1h-1ZM0 3h2v1h-2ZM3 3h2v1h-2ZM9 3h2v1h-2ZM13 3h1v1h-1ZM1 4h4v1h-4ZM10 4h4v1h-4ZM4 5h7v1h-7ZM10 6h2v1h-2ZM2 7h1v1h-1ZM9 7h3v1h-3ZM3 8h3v1h-3ZM7 8h4v1h-4ZM14 8h1v1h-1ZM8 9h4v1h-4ZM14 9h1v1h-1ZM3 10h4v1h-4ZM11 10h1v1h-1ZM3 11h1v1h-1ZM7 11h2v1h-2ZM6 12h2v1h-2ZM5 13h2v1h-2ZM5 14h1v1h-1Z"/><path fill="#fff5d4" d="M5 1h7v1h-7ZM2 2h3v1h-3ZM13 2h2v1h-2ZM5 4h3v1h-3ZM4 7h3v1h-3ZM13 9h1v1h-1ZM8 10h3v1h-3ZM4 11h2v1h-2ZM7 13h1v1h-1Z"/><path fill="#3b9bd4" d="M6 2h3v1h-3ZM16 3h1v1h-1ZM0 4h1v1h-1ZM14 4h3v1h-3ZM1 5h3v1h-3ZM11 5h3v1h-3ZM4 6h6v1h-6ZM12 7h2v1h-2ZM2 8h1v1h-1ZM11 8h3v1h-3ZM5 9h3v1h-3ZM12 10h2v1h-2ZM9 11h3v1h-3ZM4 12h2v1h-2ZM8 13h2v1h-2ZM6 14h2v1h-2Z"/><path fill="#fff" d="M2 3h1v1h-1ZM14 3h2v1h-2ZM8 4h2v1h-2ZM3 7h1v1h-1ZM7 7h2v1h-2ZM6 8h1v1h-1ZM12 9h1v1h-1ZM7 10h1v1h-1ZM6 11h1v1h-1ZM8 12h2v1h-2Z"/><path fill="#354898" d="M14 5h2v1h-2ZM4 9h1v1h-1Z"/></svg><p><strong>3 · 潮汐</strong><small>把水龙卷留在路口，减速并持续伤害。</small></p></div>
+</div></section>
+<div class="actions"><a href="perks.html#draftLab">按局号练习选卡</a><a href="reload.html#lab">拖动换弹时间轴</a><a href="balance.html#budget">估算时间和分数</a><a href="level.html#endless">无尽规则</a></div>
+<h2 id="rules">关卡与战斗设计</h2>
+<dl class="list">
+<dt><a href="concept.html">01　核心体验</a></dt><dd>为什么开局选定一把武器，为什么第一波只给三种直接变化。</dd>
+<dt><a href="level.html">02　战役与无尽</a></dt><dd>三幕、四种场地布局、15 关阵容和挑战计分。无尽每波多一只，第 7 波起固定 16 只。</dd>
+<dt><a href="kit.html">03　武器和换弹</a></dt><dd>从肩后看剩余弹量，理解飞行、命中、换弹和水龙卷停驻。<a href="reload.html">十个换弹示例</a>。</dd>
+<dt><a href="perks.html">04　强化与搭配</a></dt><dd>14 项通用、3 项专属。按真实发牌顺序练习，查看哪些效果同时生效。<a href="direct-perks.html">直接强化的取舍</a>。</dd>
+<dt><a href="enemies.html">05　怪物与首领</a></dt><dd>看起手动作判断危险，辨认跑单仔、扫码蜂、投递鲸、推车蟹、红蜂和退货总机。</dd>
+<dt><a href="presentation.html">06　画面与声音</a></dt><dd>保留原主角的肩后视角，分清伤害、危险和强化提示。</dd>
+<dt><a href="balance.html">07　强度与节奏</a></dt><dd>各关敌人生命、恢复量、首领增援和得分。分开看理论预算和实测结果。</dd>
+<dt><a href="long-term.html">08　长线设想</a></dt><dd>先看玩家为什么再来一局，再决定哪些内容值得长期保留。</dd>
+</dl>
+<h2 id="archive">历史版本</h2>
+<p>下列资料保留当时的操作、发牌、数值与实验结果。试玩请按<a href="../05-qa/play.html">15 关版指南</a>操作。</p>
+<div class="actions"><a href="play-evolution.html">早期三种打法</a><a href="specializations.html">旧专属 864 局</a><a href="../05-qa/lineup.html">四关版强化对照</a><a href="reload-4.html">切换武器与取消换弹</a><a href="balance-4.html">四关版预算</a></div>
+<footer><a href="../02-fun/index.html">乐趣拆解</a><a href="../04-art/index.html">美术档案</a><a href="../05-qa/index.html">实机验收</a><a href="../index.html">回到总览</a><span>夜班退货　/　2026.12</span></footer>
+</main></body></html>

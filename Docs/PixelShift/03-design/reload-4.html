@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../site.css"><title>四关版归档 · 换弹时序互动页 · PIXEL SHIFT</title>
+<style>
+#lab{padding:clamp(14px,2.2vw,25px)}
+.settings,.summary,.topline{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.settings>label:first-child{flex:1.4 1 265px;min-width:0}.settings label{min-width:0;font-size:.94rem;font-weight:650}
+.settings select{width:100%;text-overflow:ellipsis;margin-top:6px}.settings .toggle{display:flex;align-items:center;gap:8px}.toggle input{width:18px;height:18px;accent-color:#006963}
+#distanceBlock{flex:1 1 198px}#distance{margin-top:19px}
+#setup{margin:19px 0 10px;max-width:unset}
+.stage{background:#10263d;color:#f3faf9;border-radius:8px;padding:clamp(14px,3.1vw,32px)}
+.stage small,.stage .scrub-caption{color:#c7d9e7;font-size:.85rem}
+.topline{border-bottom:1px solid #36526a;padding-bottom:13px;gap:8px 20px}
+#device{font-size:1.28rem}#clock{margin-left:auto;font-family:var(--mono);color:#b8ee86}
+.summary{margin:16px 0;align-items:flex-start;gap:12px 26px}
+.summary>div{flex:1 1 142px}.summary strong{display:block;font:700 clamp(1.4rem,3.2vw,2rem)/1.48 var(--mono);margin:.1em 0}
+.summary span{font-size:.9rem;color:#ccdde8}#hp{color:#ffd07c}#count{color:#88ead6}
+#lights{display:flex;gap:5px;margin:10px 0 6px}#lights i{width:23px;height:8px;background:#2a455f;border:1px solid #607a8d}
+#lights i.on{background:#8fe8db;border:1px solid #befff2}#lights[data-n="2"] i{width:15px;height:15px;border-radius:50%}
+#lights[data-n="2"] i.on{background:#ffcb68;border-color:#ffdf99}
+.timeframe{position:relative;margin:27px 0 15px}.lanes{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;row-gap:7px;line-height:1.4;font-size:.84rem;color:#c3d3e3}
+.lanes div{position:relative;height:10px;background:#263f57;border-radius:2px}
+.lanes i{display:block;position:absolute;height:100%;border-radius:2px}
+#flight{background:#f2be62}#queue{background:#82c7fa}#fill{background:#58dec2}#switch{background:#d5a2fb}
+#axis{position:absolute;inset:-3px 0 -3px 52px;pointer-events:none}#pin{position:absolute;top:0;height:100%;width:2px;background:white;box-shadow:0 0 4px #142638}
+#pin:before{content:"";position:absolute;left:-3px;width:8px;height:6px;background:white}
+.stage label{display:grid;grid-template-columns:10em auto;align-items:center;gap:8px}
+#scrub{accent-color:#b8ee86;cursor:ew-resize}
+#steps{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}
+#steps button{font-size:.84rem;color:#e6f1fd;background:#213f58;border:1px solid #46607a;padding:7px 11px;line-height:1.45}
+#steps button:hover{background:#345b7b}#steps button[aria-pressed="true"]{background:#b8ee86;color:#10263d;border-color:#b8ee86}
+#steps button span{display:block;font:700 .83rem/1.4 var(--mono)}
+#explain{margin:17px 0;max-width:unset;min-height:3.8em}
+#lab .actions{gap:9px}#lab button:disabled{cursor:default;opacity:.6}
+@media(max-width:600px){.stage label{grid-template-columns:1fr}.summary>div{flex:1 1 115px}.summary>div:first-child{flex-basis:100%}#clock{margin-left:0}}
+@media print{.stage{print-color-adjust:exact;-webkit-print-color-adjust:exact}.settings,.stage label,#steps{display:none}}
+</style></head><body><main>
+<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">夜班退货 · 关卡设计</a><a href="../02-fun/index.html">研究依据</a></nav>
+<aside class="note warn"><strong>此页保留四关版旧规则。</strong> 这里的换装、潮汐、战役与数值仅适用于旧实验。<a href="reload-4.html">打开 15 关版换弹时间轴</a>　<a href="../05-qa/play.html">看新版按键</a></aside>
+<header><p class="eyebrow">03　/　夜班退货　·　设计规格　03 B</p><h1>四关版归档 · 换弹时间轴</h1><p class="lead">从双曜打出第一枚硬币开始，分步查看命中、引爆和换弹。拖动时间轴或点击事件，观察敌人的生命、标记和自己的剩余弹药。</p></header>
+
+<p>左币还在半路，右币还亮着。先选「飞行中切换」，再看「换弹中切换」。两次切回双曜都剩右币，区别在蜂身上的三层标记。</p>
+<section id="lab" class="card" aria-label="换弹时序推演">
+<div class="settings">
+<label for="case">选择一次操作<br><select id="case">
+<option value="left">双曜 · 左币飞行时按 R</option>
+<option value="before">双曜 · 飞行中切换</option>
+<option value="after">双曜 · 换弹中切换</option>
+<option value="empty">双曜 · 右币用完，等待自动换弹</option>
+<option value="wall">双曜 · 硬币被固定墙面挡下</option>
+<option value="triple">赤隼 · 第三次命中</option>
+<option value="single">赤隼 · 一层标记还不够击败敌人</option>
+<option value="finish">赤隼 · 一层标记刚好击败敌人</option>
+<option value="pair">潮汐 · 两个敌人各一层标记</option>
+<option value="full">赤隼 · 满弹时引爆已有的三层标记</option>
+</select></label>
+<label id="distanceBlock" for="distance">硬币飞行距离　<output id="meters" for="distance">14 米</output><br><input id="distance" type="range" min="9" max="21" step="1" value="14"></label>
+<label class="toggle"><input type="checkbox" id="fast"> 已有快速连射</label>
+</div>
+<p id="setup" class="muted"></p>
+<div class="stage">
+<div class="topline"><strong id="device">双曜</strong><span id="stepName">时序</span><span id="clock"></span></div>
+<div class="summary">
+<div><small id="amountLabel">原武器剩余</small><strong id="count">1 / 2</strong><div id="lights" aria-hidden="true"></div><span id="side"></span></div>
+<div><small id="target">目标生命</small><strong id="hp">115</strong><span id="stamps"></span></div>
+<div><small>本次换弹进度</small><strong id="percent">—</strong><span id="status"></span></div>
+</div>
+<div class="timeframe">
+<div class="lanes" aria-hidden="true">
+<span>飞行</span><div><i id="flight"></i></div>
+<span>等待</span><div><i id="queue"></i></div>
+<span>换弹</span><div><i id="fill"></i></div>
+<span>切换</span><div><i id="switch"></i></div>
+</div>
+<div id="axis"><i id="pin"></i></div>
+</div>
+<label for="scrub"><span class="scrub-caption">拖动查看时序</span><input type="range" id="scrub" min="0" max="1000" step="1" value="0"></label>
+<div id="steps" aria-label="跳转到事件"></div>
+</div>
+<p id="explain" aria-live="polite"></p>
+<div class="actions">
+<button type="button" id="previous">← 上一步</button><button type="button" id="next">下一步 →</button>
+<button type="button" id="start">回到起点</button><button type="button" id="reset">恢复示例</button>
+</div>
+<noscript><p class="warn note">时间轴需要本地 JavaScript。下方表格列出默认示例及切换前后的结果。</p></noscript>
+</section>
+
+<p class="muted"><a href="../05-qa/gemini.html#motion">看改名前的双曜实拍</a>。实拍保留当时界面。这里展示按规则推算的事件顺序，单位为秒。余量图只画已确认的灯组，补充进度单独列出。时间轴以毫秒取整，假设目标静止、无弱点、无护甲、无挑战、无其他增益，场上另有一只远处的目标使战斗继续。模拟忽略每帧取样、碰撞半径差和到达后一个模拟步内的结算偏差。<a href="kit.html#rules">回到完整规则</a>。</p>
+<h2>对照实机看四个信号</h2>
+<table><thead><tr><th>阶段</th><th>游戏里看什么</th><th>时间轴上看什么</th></tr></thead><tbody>
+<tr><td>可以快速换弹</td><td>弹药还有剩余但没满，主弹已经飞完，满足条件时底部会提示「引爆＋快速换弹」。先留意黄箱或潮汐超出距离的提醒。</td><td>看敌人的生命和标记。一层也能引爆。若还有主弹在飞，它可能多加一层，也可能直接击败最后一个带标记的敌人。</td></tr>
+<tr><td>等主弹飞完</td><td>「已按 R，等待命中结果」或「攻击结束后自动换弹」表示换弹还没开始。</td><td>主弹飞行时可以提前按 R。弹药用完后还要等射击间隔结束，按 R 也不会提前。</td></tr>
+<tr><td>引爆与换弹</td><td>底部显示引爆了几个敌人和几层标记。短条显示换弹进度，秒数是本次换弹总时长。</td><td>标记先清空，弹药暂时不变。时间轴精确到毫秒，0.378 秒在实机中显示为 0.38 秒。</td></tr>
+<tr><td>确认补满</td><td>准星两侧短亮约 0.24 秒，听见该武器的完成音。右下的余量和模型上的常亮灯组同时恢复。</td><td>拖到最后一个事件才补满。看「只引爆」或中途切走的例子，余量不会增加。</td></tr>
+</tbody></table>
+<h2>同一枚硬币，何时切换更有利</h2>
+<table><thead><tr><th>14 米 · 按基础伤害计算</th><th>0.060 秒按 R</th><th>0.412 秒落点</th><th>最终结果</th></tr></thead>
+<tbody><tr><td>不切换</td><td>等待左币，保留右币。</td><td>蜂从 115 降至 31，三层标记再引爆 42 点。</td><td>击败蜂，0.378 秒快速换弹，约在 0.790 秒补到两枚。</td></tr>
+<tr><td>0.200 秒切赤隼</td><td>切换撤回了这次请求。</td><td>硬币仍旧直击，蜂剩 31 点生命，三层标记还在。</td><td>能再给别的目标添加标记，或用满弹赤隼直接引爆。双曜仍余右币。</td></tr>
+<tr><td>0.572 秒切赤隼</td><td>先等硬币抵达。</td><td>蜂解体后已在快速换弹。</td><td>切换中止补充。双曜仍余右币，已用掉的三层标记不会回来。</td></tr></tbody></table>
+<p>金色提示会说明切换武器的结果。引爆前切换会取消等待，子弹继续飞。引爆后切换只中断换弹，伤害保留。场上没有标记时切换，也会保留原有弹药。提示最多显示 1.25 秒，再次射击会提前收起。</p>
+<h2>三种看起来相同的按键</h2>
+<div class="grid">
+<article><h3>弹药用完才按</h3><p>右币离开后已经没有余量。即使它把三层标记送到投递鲸身上，也要等普通换弹。本次射击间隔结束后才能申请补充，手动和自动的最早时间相同。</p></article>
+<article><h3>满弹主动按</h3><p>双曜已经给蜂叠满三层。切到满弹的赤隼，等切换结束后按 R 就能引爆并击败蜂。动作稍作停顿，弹药数不变。</p></article>
+<article><h3>还剩一枚就按</h3><p>第一枚被墙挡住，场上没有标记。此时只补回左边的硬币，按普通时间换弹。若还有其他带标记的敌人，再看能否快速换弹。</p></article>
+</div>
+<h2>分叉的小弹还在飞，按 R 要等吗？</h2>
+<p>不用等。按 R 只等主弹。分叉的小弹和潮汐的追加光环不加标记，也不会延后引爆。上方时间轴只演示基础规则和「快速连射」，不模拟弹体和专属。下面三例分别看不同的专属。四次强化中，首波先选弹体，后三次最多拿一个专属。</p>
+<ul><li><b>赤隼 · 贯穿弹。</b> 主弹穿过甲，再打中后面的乙。两者都活着，就能各留一层标记。弹药还有剩余但没满时，主动按 R 同时引爆两人，能快速换弹。</li>
+<li><b>双曜 · 冲击波。</b> 第一枚直接命中扫码蜂，旁边一只跑单仔离落点 4 米，无遮挡。它受到 48 点伤害，没有标记。按 R 只能引爆蜂身上的三层。</li>
+<li><b>潮汐 · 双重光环。</b> 第一圈用 0.105 秒扫完，第二圈在开火 0.15 秒后才出现。提前按 R，第一圈结束就能引爆。即使第二圈也打中同一个敌人，它只会多受伤害。</li></ul>
+<p><a href="../05-qa/ebb.html">旧版潮汐的三次实拍</a>保留当时的专属和判定，仅供回顾。</p>
+<h2 id="express">第三关挑战按什么时候的标记计算？</h2>
+<p>假设红蜂已有一层标记，另一发还在飞。按 <kbd>R</kbd> 后，等主弹飞完，再看红蜂和另一个敌人是否都活着且带标记。若子弹先击败了另一个敌人，就只能引爆红蜂。</p>
+<p>主动和自动引爆都能完成挑战。两个敌人被这次引爆一起击败也算。首次完成后，过关奖励从 300 分升至 500 分，打完两波才发放。上方时间轴仍按普通对局计算。<a href="level.html#pair">查看第三关挑战规则</a>。</p>
+<p><a href="perks.html#special">核对三张专属的详细条件</a>　<a href="presentation.html#feedback">看引爆提示、追加伤害和护盾如何区分</a></p>
+<p>判定依据为 <code>ShiftCombat.cpp</code> 中的 <code>Reload</code> 与 <code>CanQuickRecall</code>、<code>ShiftEncounter.cpp</code> 中的 <code>Step</code>，以及 <code>ShiftRules.cpp</code> 的切换和三种基础参数。游戏里的正确识别仍要靠实机复核。</p>
+<script>
+(()=>{
+'use strict';
+// Times below are in milliseconds. Collapse a hit and the queued return into one event
+// whenever they share a timestamp. The real simulation processes them in adjacent steps.
+const pretty = ms => (ms/1000).toFixed(3)+' 秒';
+const cases = {
+ left:{},before:{cancel:'before'},after:{cancel:'after'},
+ empty:{ammo:1,hp:205,enemy:'投递鲸',automatic:true},
+ wall:{blocked:true},
+ triple:{id:0,ammo:16,hp:56,enemy:'跑单仔',stamps:2},
+ single:{id:0,ammo:18,hp:90,enemy:'跑单仔'},
+ finish:{id:0,ammo:18,hp:31,enemy:'残血跑单仔'},
+ pair:{id:2,ammo:30,hp:90,enemy:'跑单仔',targets:2},
+ full:{id:0,ammo:18,hp:31,stamps:3,noCast:true}
+};
+const names=['赤隼','双曜','潮汐'];
+function plan(key,distance,fast){
+ const {id=1,ammo=2,hp=115,enemy='扫码蜂',stamps=0,targets=1,automatic=false,cancel='',blocked=false,noCast=false}=cases[key];
+ const max=[18,2,30][id], weapon=names[id], rest=ammo-(noCast?0:1);
+ const flight=noCast?0:[85,Math.round(1000*distance/34),105][id];
+ const request=automatic?Math.round(350*(fast ? .78 : 1)):(noCast?100:(id===0?40:60));
+ const link=Math.max(flight,request);
+ const direct=blocked||noCast?0:[17,84,10][id];
+ const afterHP=Math.max(0,hp-direct);
+ const available=afterHP?Math.min(3,stamps+(direct?[1,3,1][id]:0)):0;
+ const canPost=cancel!=='before'&&available>0;
+ const damage=canPost?14*available:0;
+ const quick=canPost&&!automatic&&rest>0&&rest<max&&(targets>=2||available===3||afterHP<=damage);
+ const duration=Math.round([1040,1080,1300][id]*(fast ? .85 : 1)*(quick ? .35 : 1));
+ const swap=cancel==='before'?200:cancel==='after'?link+160:0;
+ const endFill=link+duration;
+ const fill=cancel!=='before'&&rest<max;
+ const queueEnd=cancel==='before'?swap:link;
+ const ends=Math.max(flight,swap?swap+220:(fill?endFill:link+160));
+ const side=ammo===2?'左':'右';
+ const opening=noCast?'持有满弹赤隼。另一把武器已经给蜂留下三层标记，本次只按 R。':
+   id===0?'光弹还需飞过约 14 米，目标开始时有 '+stamps+' 层标记。':
+   id===2?'同一圈波面接触两只目标。示意将两次命中合并到波面结束的一刻。':
+   (blocked?'左币将在固定墙面上消散，蜂在影响范围外。':side+'币向'+enemy+'飞去。')+
+   (automatic?'这次没有按 R。':cancel==='before'?'按 R 后，0.200 秒切赤隼。':cancel==='after'?'硬币抵达后 0.160 秒切赤隼。':'提前按 R，暂不切换。');
+ const marksText=targets>1?'每只':'目标';
+ const notes=[];
+ function add(at,label,message){notes.push({at,label,message});}
+ const cast=id===0?'光弹离开':id===1?side+'币离开':'波面展开';
+ const impact=blocked?'硬币被墙拦下，蜂没有获得新标记。':noCast?'蜂已有三层标记。':marksText+'受 '+direct+' 点直击，剩 '+afterHP+' 点生命，有 '+available+' 层标记。';
+ add(0,noCast?'满弹就绪':cast,noCast?opening:weapon+'从 '+ammo+' 格变为 '+rest+' 格。'+(id===1?(rest?'左边空出，右币仍在。':'右币也已经离开，两边都空了。'):'直击尚未发生。'));
+ if(request<flight) add(request,automatic?'等待自动换弹':'已按 R',(automatic?'余量已空，本次射击间隔结束。':'已按 R，重复按键不会加快换弹。')+'子弹还在飞，飞完再引爆和换弹。');
+ if(flight&&(flight<link||cancel==='before')) add(flight,blocked?'碰到遮挡':'接触目标',impact+(cancel==='before'?'已经取消等待，这三层标记可以留给下一次引爆。':'弹药已用完，等射击间隔结束后自动换弹。'));
+ if(cancel!=='before'){
+   const why=canPost?marksText+'再受 '+damage+' 点引爆伤害。':'场上没有可引爆的标记。';
+   const result=noCast?'满弹不补，原有余量保持不变。':
+     quick?'满足快速换弹条件，只需 '+pretty(duration)+'。':
+     (automatic?'弹药用完只能按普通时长补满。':'这次不满足快速换弹条件。')+'普通换弹耗时 '+pretty(duration)+'。';
+   add(link,noCast?'只引爆':canPost?(quick?'引爆 · 快速换弹':'引爆 · 普通换弹'):'普通换弹',(flight===link?impact:'')+why+result);
+ }
+ if(swap){
+   add(swap,'切到赤隼',cancel==='before'?'撤销未执行的引爆请求。已经离开的左币仍继续飞，右币保留。':'引爆已经生效，切换仅取消未完成的补充。右币保留，左币尚未补回。');
+   add(swap+220,'切换完成',flight>swap+220?'赤隼已就绪，左币仍在飞。双曜余量保持一枚。':'赤隼已就绪。'+(canPost?'引爆结果不会倒退。':'蜂身上的三层标记仍可用。')+'双曜余量保持一枚。');
+ }else{
+   add(ends,fill?'补满确认':'停顿结束',fill?'到此才把 '+rest+' 格补至 '+max+' 格。'+(id===1?'下一枚从左边出发。':'可以继续射击。'):'只引爆时短暂停顿到此结束，没有发生换弹。');
+ }
+ notes.sort((a,b)=>a.at-b.at);
+ if(notes.some((n,i)=>i>0&&n.at===notes[i-1].at)){
+   for(let i=notes.length-1;i>0;i--){
+     if(notes[i].at!==notes[i-1].at)continue;
+     notes[i-1].message+=notes[i].message;notes[i-1].label+=' · '+notes[i].label;notes.splice(i,1);
+   }
+ }
+ const lanes={flight:[0,flight],queue:[request,queueEnd],fill:[link,fill?(swap||endFill):link],switch:[swap,swap?swap+220:0]};
+ function inspect(ms){
+   const arrived=ms>=flight, posted=ms>=link&&canPost, switched=swap>0&&ms>=swap;
+   const filling=fill&&ms>=link&&!switched, done=filling&&ms>=endFill;
+   const waiting=ms>=request&&ms<queueEnd;
+   const left=done?max:rest;
+   const life=Math.max(0,(arrived?afterHP:hp)-(posted?damage:0));
+   const marked=posted?0:arrived?available:stamps;
+   const now=notes.reduce((idx,n,i)=>ms>=n.at?i:idx,0);
+   const status=noCast&&ms===ends?'停顿结束':switched?(ms<swap+220?'切换中':'已切到赤隼'):
+     waiting?'等子弹飞完':done?'已补满':filling?(quick?'快速换弹':'普通换弹'):
+     posted?'只引爆，容量不变':noCast?'满弹就绪':arrived?'等待射击间隔结束':'飞行中';
+   const progress=done?100:filling?Math.min(99,Math.floor((ms-link)/duration*100)):null;
+   return {left,life,marked,now,status,progress};
+ }
+ return {id,weapon,enemy,targets,max,opening,notes,lanes,ends,inspect};
+}
+const el=id=>document.getElementById(id);
+let model;
+function seek(t){
+ const x=Math.min(Math.max(t,0),model.ends);
+ const point=model.inspect(x);
+ el('scrub').value=x;
+ el('scrub').setAttribute('aria-valuetext',pretty(x)+'，'+point.status);
+ el('clock').textContent=pretty(x)+' / '+pretty(model.ends);
+ el('pin').style.left=x/model.ends*100+'%';
+ el('count').textContent=point.left+' / '+model.max;
+ const per=[3,1,5][model.id];
+ el('lights').replaceChildren(...Array.from({length:model.max/per},(_,i)=>{
+   const light=document.createElement('i');
+   if(model.id===1?point.left===2||(point.left===1&&i===1):i*per<point.left)light.className='on';
+   return light;
+ }));
+ el('side').textContent=model.id===1?['两边都空','仅右侧有币','左右各一枚'][point.left]:'每组灯对应 '+per+' 格';
+ el('hp').textContent=point.life||'已击败';
+ el('stamps').textContent=point.marked+' 层标记'+(model.targets===2?' / 只':'');
+ el('percent').textContent=point.progress===null?'—':point.progress+'%';
+ el('status').textContent=point.status;
+ el('stepName').textContent=model.notes[point.now].label;
+ el('explain').textContent=model.notes[point.now].message;
+ Array.from(el('steps').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(point.now===i)));
+ el('previous').disabled=x===0;el('next').disabled=x===model.ends;
+}
+function rebuild(){
+ model=plan(el('case').value,+el('distance').value,el('fast').checked);
+ el('meters').textContent=el('distance').value+' 米';
+ el('distanceBlock').hidden=model.id!==1;
+ el('device').textContent=model.weapon;
+ el('setup').textContent=model.opening;
+ el('amountLabel').textContent=model.weapon+' · 剩余弹药';
+ el('target').textContent=model.enemy+(model.targets>1?' × 2 · 每只':'')+'生命';
+ el('lights').dataset.n=String(model.id===1?2:6);
+ for(const [key,[from,to]] of Object.entries(model.lanes)){
+   el(key).style.left=from/model.ends*100+'%';el(key).style.width=Math.max(0,to-from)/model.ends*100+'%';
+ }
+ el('scrub').max=model.ends;
+ el('steps').replaceChildren(...model.notes.map(n=>{
+   const b=document.createElement('button');b.type='button';
+   const s=document.createElement('span');s.textContent=pretty(n.at);
+   b.append(s,n.label);b.addEventListener('click',()=>seek(n.at));return b;
+ }));
+ seek(0);
+}
+el('case').addEventListener('change',rebuild);el('fast').addEventListener('change',rebuild);el('distance').addEventListener('input',rebuild);
+el('scrub').addEventListener('input',e=>seek(+e.target.value));
+el('start').onclick=()=>seek(0);
+el('reset').onclick=()=>{el('case').value='left';el('distance').value=14;el('fast').checked=false;rebuild()};
+el('previous').onclick=()=>seek([...model.notes].reverse().find(n=>n.at<+el('scrub').value)?.at??0);
+el('next').onclick=()=>seek(model.notes.find(n=>n.at>+el('scrub').value)?.at??model.ends);
+rebuild();
+})();
+</script>
+<nav><a href="index.html">回到关卡目录</a><a href="kit.html">← 三把武器</a><a href="perks.html">继续看强化 →</a></nav>
+<nav aria-label="相关阅读"><a href="play-evolution.html">旧版玩法演进</a><a href="../04-art/ui-style.html">界面风格</a><a href="../05-qa/feedback.html">战斗反馈验收</a></nav>
+<footer><a href="../index.html">回到总览</a>　<a href="#">返回页首 ↑</a><span>TPSGunsDemo　/　2026.12</span></footer></main></body></html>

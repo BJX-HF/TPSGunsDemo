@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>换弹时间轴 · 夜班退货</title><link rel="stylesheet" href="../site.css">
+<style>
+.deck{background:var(--dark);padding:clamp(15px,2.6vw,30px);color:#e5f2fa;box-shadow:0 5px 0 #c0d8d7;margin:1em 0 1.6em;font-variant-numeric:tabular-nums}
+.deck a,.deck b,.deck strong,.deck .eyebrow,.deck output{color:#91f6db}.deck p:last-child{margin-bottom:0}.deck h3{color:#fff7db;margin:.25em 0 .7em}.deck small,.deck .small{color:#b4cce0}
+.deck button,.deck select,.deck input:not([type=range]){background:#1c3852;color:#f0fbff;border:1px solid #587593;border-radius:2px;padding:8px 12px}
+.deck button:hover,.deck button[aria-pressed=true],.deck button[aria-current=true]{background:#9af4d6;color:#0d2236;border-color:#9af4d6}.deck button:disabled{opacity:.5;cursor:default}
+.deck button:hover b,.deck button[aria-pressed=true] b,.deck button:hover small,.deck button[aria-pressed=true] small{color:inherit}
+.deck label{cursor:pointer}.deck .actions{gap:8px 12px}.deck input[type=checkbox]{accent-color:#75f3d4}.deck h4{color:#91f6db}.deck kbd{background:#a1f3d7;color:#112535}
+.duo{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(16px,2.5vw,28px)}.duo>*{min-width:0}.list{display:grid;grid-template-columns:minmax(6.5rem,auto) 1fr;gap:1px;background:#c9d8db;border:1px solid #c9d8db}.list>*{margin:0;padding:11px 16px;background:#fff;max-width:none}.list dt{font-weight:700;background:#e4ecea}.list kbd{white-space:nowrap}
+@media(max-width:740px){.duo{grid-template-columns:1fr}.list{grid-template-columns:1fr}.list>*{padding:9px 12px}.deck button{font-size:14px}.deck{line-height:1.7}}
+@media print{.deck{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#lab{--left:4.3rem}.timeline{margin:16px 10px 0 var(--left);position:relative}
+.track{width:100%;position:relative;height:19px;margin:21px 0;background:#203c55}
+.track b{position:absolute;left:calc(-1 * var(--left));top:-5px;font-size:.92rem}
+.track span{position:absolute;height:100%;top:0;background:#7ebbf7}.track:nth-child(2) span{background:#ffd08d}.track:nth-child(3) span{background:#78d7b4}
+#pin{position:absolute;top:-6px;bottom:-6px;width:3px;background:#fff5d4;transform:translateX(-50%)}#scrub{width:100%;margin:0}
+#distance{max-width:min(100%,12rem);margin:0}.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#486480;margin:1.2em 0}
+.numbers>div{padding:12px;background:#1b344c}.numbers b{display:block;font:700 clamp(1rem,2.5vw,1.3rem)/1.6 var(--mono)}
+#steps{margin:12px 0;gap:6px}#steps button{padding:5px 9px;font-size:.88rem}#explain{border-left:3px solid #fece7b;padding:5px 12px;color:#fff4d4;min-height:4.45em}#clock{font-size:.9rem;margin-left:auto}
+@media(max-width:670px){.numbers{grid-template-columns:1fr 1fr}#clock{margin-left:0}.timeline{margin-top:24px}.deck select{width:100%;font-size:.87rem}.deck .actions{gap:8px 10px}#distance{width:50%}}
+</style></head><body><main>
+<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">关卡设计</a><a href="../05-qa/play.html">试玩指南</a><a href="#lab">时间轴</a><a href="#express">挑战</a></nav>
+<header><p class="eyebrow">03　/　夜班退货　·　03　/　武器动作</p><h1>换弹时间轴</h1><p class="lead">赤隼和双曜可以提前按 R，等主弹落地再引爆。潮汐换弹时，水龙卷仍能替你守住路口。选一个例子，拖动时间轴，看看这两个动作何时同时发生。</p></header>
+<section id="lab" class="deck" aria-label="换弹示例">
+<div class="actions"><label for="case">动作</label><select id="case">
+<option value="left">双曜 · 第一枚还在飞时按 R</option>
+<option value="empty">双曜 · 第二枚用完，自动换弹</option>
+<option value="wall">双曜 · 金币被货柜挡住</option>
+<option value="third">赤隼 · 第三发打亮三格</option>
+<option value="single">赤隼 · 只打中一发</option>
+<option value="finish">赤隼 · 用一格收尾</option>
+<option value="pair">赤隼 · 同时打亮两只</option>
+<option value="tide">潮汐 · 还有弹药，主动换弹</option>
+<option value="storm">潮汐 · 延长停驻后提前换弹</option>
+<option value="dry">潮汐 · 打空六发</option>
+</select><label><input id="fast" type="checkbox"> 快速连射</label><button type="button" id="reset">重置</button></div>
+<p id="setup">双曜第一枚金币飞出后按 R。</p>
+<div class="actions"><label for="distance">飞行距离</label><input type="range" min="2" max="28" step="1" value="14" id="distance"><output id="meters" for="distance"></output></div>
+<div class="numbers" aria-live="polite">
+<div><small>弹药</small><b id="count">1 / 2</b></div><div><small>当前动作</small><b id="status">尚未按 R</b></div><div><small id="targetlabel">当前目标生命</small><b id="target">115 点</b></div><div><small>换弹进度</small><b id="percent">0%</b></div>
+</div>
+<div class="timeline"><div id="axis"></div><span id="pin"></span></div>
+<input type="range" min="0" max="1000" id="scrub" step="1" value="0" aria-label="拖动查看换弹时间">
+<div class="actions"><button type="button" id="previous">← 上一步</button><button type="button" id="next">下一步 →</button><output id="clock" for="scrub"></output></div>
+<div id="steps" class="actions" aria-label="跳到某一时刻"></div>
+<p id="explain" aria-live="polite">拖动时间轴或选择上方的时刻。</p>
+<noscript><p>时间轴需要 JavaScript，也可以阅读下方的换弹规则。</p></noscript>
+</section>
+<p class="small">时间轴按直线飞行距离估算。赤隼与双曜的距离量到第一次接触的位置，潮汐量到水龙卷停住的位置。主动换弹的示例都在发射后 0.06 秒按 R。计算取整到毫秒，实机有帧间隔、移动和碰撞差异。示例不模拟弱点、掩体绕行和持续伤害总量。</p>
+<h2>三个时刻要分清</h2>
+<dl class="list">
+<dt>按下 R</dt><dd>赤隼和双曜的主弹还在飞时，游戏会记住这次按键，等主弹打完再结算。不必反复按。潮汐还有余弹时，按下就能换弹。</dd>
+<dt>开始换弹</dt><dd>赤隼与双曜会根据实际命中和弹药状态判断能否加速，再一起引爆。场上没有亮格的敌人，就按普通速度换。潮汐已经放出的水龙卷继续移动、停驻和伤害敌人。</dd>
+<dt>换弹完成</dt><dd>进度走完才补满。赤隼的灯排、双曜的两枚金币、潮汐的六格环灯都回到可用状态。按暂停会冻结换弹进度，继续后才往前走。</dd>
+</dl>
+<h2>哪些操作能提前换好？</h2>
+<p>赤隼或双曜还有余弹但没装满时，主动按 <kbd>R</kbd>。一个目标亮满三格、至少两个目标亮格、或这次引爆能击败一个敌人，满足其一就够。每格基础追加 14 点伤害。<a href="kit.html#quick">看具体时长</a>。</p>
+<p>双曜第一枚命中满血扫码蜂，115 点生命减去 84 点，还剩 31 点。亮满三格再按 R 追加 42 点，足以击败它。还剩一枚时，换弹时长为 0.378 秒。用光两枚，等最后一发的间隔结束，再按普通速度换弹。</p>
+<aside class="note"><b>「快速连射」和「快速换弹」能叠加。</b>「快速连射」是三把武器都能拿的卡，换弹时间缩短 15%。「快速换弹」是赤隼和双曜主动引爆获得的操作奖励，只用平时的 35%。双曜同时触发两者时约用 0.321 秒。</aside>
+<h2>分叉的小弹和水龙卷还在飞，能换弹吗？</h2>
+<p>能。分叉的小弹不会让你多等。潮汐发出最后一股水龙卷时，本轮射击的间隔仍要走完。装好后可以继续发射。延长水龙卷停留时间不会延长换弹。</p>
+<h2 id="express">第 3 关挑战，按 R 的时机</h2>
+<p>赤隼在第 2 关末按 <kbd>G</kbd> 开启挑战。第 3 关第一波先打红蜂，再点另一只还活着的敌人。确认两只头顶都亮格，再按 R。游戏会等最后一发主弹落下。如果其中一只先被打倒，就不能按同时引爆两只算。打过这一关才发挑战分。<a href="level.html#pair">看加分规则</a>。</p>
+<details><summary>试用台允许切换，实战中怎么办？</summary><p>实战从开局到无尽都使用同一把武器，数字键和滚轮不会打断换弹。只有大厅按 <kbd>V</kbd> 进入试用台，才能在试射时切换。试用台切走会取消未完成的换弹，切回时保留剩余弹药。按 <kbd>Enter</kbd> 开局直接满弹。</p><p><a href="reload-4.html">查看四关版切换实验归档</a></p></details>
+<div class="actions"><a class="button" href="kit.html">比较三把武器</a><a href="perks.html#draftLab">练习选卡</a><a href="../04-art/ui-style.html#practice">看进度反馈</a></div>
+<script>
+(()=>{
+'use strict';
+const examples=[["left","双曜 · 第一枚还在飞时按 R",1,2,115,0,"对一只满血扫码蜂发射第一枚金币，起飞后 60 毫秒按 R。"],["empty","双曜 · 第二枚用完，自动换弹",1,1,115,0,"用最后一枚金币命中另一只满血扫码蜂，等自动换弹。"],["wall","双曜 · 金币被货柜挡住",1,2,115,0,"金币撞到货柜，敌人没受伤。场上没有亮格的敌人。"],["third","赤隼 · 第三发打亮三格",0,16,56,2,"跑单仔先挨了两发，剩 56 点生命。补第三发后主动按 R。"],["single","赤隼 · 只打中一发",0,18,90,0,"对满血跑单仔打出一发，再按 R。"],["finish","赤隼 · 用一格收尾",0,16,31,0,"一只敌人剩 31 点生命。打中后的一格刚好够引爆收尾。"],["pair","赤隼 · 同时打亮两只",0,17,115,0,"另一只敌人头上已有一格。转向新目标打出一发，再按 R。"],["tide","潮汐 · 还有弹药，主动换弹",2,6,0,0,"射出一股水龙卷后按 R。留意换弹开始时，水龙卷是否已经停下。"],["storm","潮汐 · 延长停驻后提前换弹",2,3,0,0,"已拿持久风暴。水龙卷停住后再转 1.65 秒，主动换弹与它同时进行。"],["dry","潮汐 · 打空六发",2,1,0,0,"打出最后一股水龙卷，等本次射击间隔结束后自动换弹。"]];
+const pretty=ms=>(ms/1000).toFixed(3)+' 秒';
+function plan(key,meters,fast){
+ const [,title,tool,ammo,hp,lit,description]=examples.find(row=>row[0]===key);
+ const water=tool===2, capacity=[18,2,6][tool], rest=ammo-1;
+ const automatic=rest===0;
+ const gap=[128,350,700][tool]*(fast?.78:1);
+ const contact=Math.round(1000*meters/[165,34,18][tool]);
+ const request=automatic?Math.round(gap):60;
+ const start=water?request:Math.max(contact,request);
+ const hit=key==='wall'||water?0:tool===0?17:84;
+ const after=hp-hit;
+ const slots=hit?Math.min(3,lit+[1,3,0][tool]):0;
+ const extra=slots*14;
+ const quick=!automatic&&slots>0&&(slots===3||key==='pair'||after<=extra);
+ const duration=Math.round([1040,1080,1350][tool]*(fast?.85:1)*(quick?.35:1));
+ const end=start+duration;
+ const fade=water?contact+(key==='storm'?1650:1050):0;
+ const total=Math.max(end,fade);
+ const points=new Map();
+ function add(at,copy){points.set(at,(points.get(at)||'')+copy)}
+ add(0,'按下左键，一次消耗一发。');
+ add(request,automatic?'射击间隔结束，自动请求换弹。':'按下 R。');
+ if(start>request)add(request,'还要等主弹飞完。');
+ if(water)add(contact,'水龙卷在目标位置停住。');
+ else if(hit)add(contact,'主弹打中，敌人剩 '+after+' 点生命，头顶亮 '+slots+' 格。');
+ else add(contact,'金币撞在货柜上。');
+ if(extra)add(start,'引爆追加 '+extra+' 点。'+(key==='pair'?'另一只也受 14 点。':''));
+ add(start,(quick?'快速换弹':'普通换弹')+'开始，用时 '+pretty(duration)+'。');
+ add(end,'补满 '+capacity+(tool===1?' 枚金币。':' 发。'));
+ if(water)add(fade,'这股水龙卷消散。');
+ const phases=Array.from(points.entries()).sort((a,b)=>a[0]-b[0]);
+ const tracks=[['飞行',0,contact],water?['停驻',contact,fade]:['等主弹',request,start],['换弹',start,end]];
+ function at(ms){
+  const active=ms>=start&&ms<end;
+  const count=ms<end?rest:capacity;
+  const target=water?(ms<contact?'飞向目标':ms<fade?'停在原地':'已经消散'):Math.max(0,(ms<contact?hp:after)-(ms>=start?extra:0))+' 点';
+  const fill=active?Math.min(99,Math.floor((ms-start)*100/duration)):ms<start?0:100;
+  const label=ms<request?(automatic?'射击间隔':'尚未按 R'):ms<start?'等主弹落地':ms<end?(quick?'快速换弹':'普通换弹'):'已补满';
+  const event=phases.reduce((result,x)=>ms>=x[0]?x:result,phases[0]);
+  return {count,target,fill,label,event};
+ }
+ return {title,tool,water,capacity,total,description,tracks,phases,at,duration,quick};
+}
+const $=k=>document.getElementById(k);
+let active;
+function show(t){
+ const ms=Math.max(0,Math.min(active.total,Math.round(t)));
+ const state=active.at(ms);
+ $('scrub').value=ms;
+ $('clock').textContent=pretty(ms)+' / '+pretty(active.total);
+ $('count').textContent=state.count+' / '+active.capacity;
+ $('status').textContent=state.label;
+ $('target').textContent=state.target;
+ $('percent').textContent=state.fill+'%';
+ $('pin').style.left=(ms*100/active.total)+'%';
+ $('explain').textContent=state.event[1];
+ for(const b of $('steps').children)b.setAttribute('aria-pressed',String(+b.dataset.ms===state.event[0]));
+ $('previous').disabled=ms===0;
+ $('next').disabled=ms===active.total;
+}
+function rebuild(){
+ const key=$('case').value;
+ const water=['tide','storm','dry'].includes(key);
+ $('distance').max=water?11:28;
+ const meters=+$('distance').value;
+ $('meters').textContent=meters+' 米';
+ active=plan(key,meters,$('fast').checked);
+ $('setup').textContent=active.description;
+ $('targetlabel').textContent=active.water?'水龙卷':'当前目标生命';
+ $('axis').replaceChildren();
+ for(const [title,from,to] of active.tracks){
+  const row=document.createElement('div'),bar=document.createElement('span'),label=document.createElement('b');
+  row.className='track';
+  label.textContent=title;row.append(label);
+  bar.style.left=100*from/active.total+'%';
+  bar.style.width=100*(to-from)/active.total+'%';
+  bar.title=title+' '+pretty(to-from);
+  row.append(bar);$('axis').append(row);
+ }
+ $('scrub').max=active.total;
+ $('steps').replaceChildren();
+ for(const [at,desc] of active.phases){
+  const b=document.createElement('button');
+  b.type='button';b.dataset.ms=at;b.textContent=pretty(at);b.title=desc;
+  b.onclick=()=>show(at);$('steps').append(b);
+ }
+ show(0);
+}
+$('distance').oninput=rebuild;
+$('case').onchange=rebuild;
+$('fast').onchange=rebuild;
+$('scrub').oninput=()=>show(+$('scrub').value);
+$('previous').onclick=()=>show(active.phases.filter(p=>p[0]<+$('scrub').value).at(-1)?.[0]||0);
+$('next').onclick=()=>show(active.phases.find(p=>p[0]>+$('scrub').value)?.[0]||active.total);
+$('reset').onclick=()=>{$('case').value='left';$('distance').max=28;$('distance').value=14;$('fast').checked=false;rebuild()};
+rebuild();
+})();
+</script>
+<footer><a href="index.html">关卡设计</a><a href="../index.html">总览</a><a href="#">回到页首 ↑</a><span>夜班退货　/　2026.12</span></footer></main></body></html>

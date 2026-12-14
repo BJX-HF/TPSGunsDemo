@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../site.css"><title>第一次把几样东西接起来，快乐发生在哪一步 · 刷潮与构筑 04 | PIXEL SHIFT</title>
+<style>.measure{display:grid;grid-template-columns:minmax(11em,27%) 1fr 6em;gap:.8rem;align-items:center;font-size:.94rem;margin:.8em 0}.measure b{text-align:right;font-family:var(--mono)}.track{background:#dce7e8;position:relative;height:.8rem}.track i{display:block;height:100%;background:var(--teal);min-width:0}.measure:nth-child(2n) .track i{background:#a6491b}.measure:nth-child(3n) .track i{background:#406d9d}.lab{max-width:57rem}.lab input{vertical-align:middle}.lab .actions{margin-bottom:1.6em}.lab output{font-weight:bold;color:var(--teal)}.example h3{margin-top:1.8em}.example p{margin-bottom:.5em}.example .muted{margin-top:.1em}@media(max-width:580px){.measure{grid-template-columns:1fr auto;gap:.3rem;margin:.9em 0}.track{grid-row:2;grid-column:1/3}.lab input{max-width:50vw}}@media print{.lab .actions{display:none}.measure{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style>
+</head><body><main>
+<nav><a href="../../index.html">PIXEL SHIFT</a><a href="../index.html">乐趣分析</a><a href="index.html">刷潮与构筑</a><a href="#lab">交互试算</a><a href="#test">验证设计</a></nav>
+<header><p class="eyebrow">02 / 刷潮与构筑　·　04　推理与验证</p><h1>第一次把几样东西接起来，快乐发生在哪一步</h1><p class="lead">成套图标只证明条件表填满了。玩家先猜到一件事会发生，主动制造条件，又看见场上照着这个猜想变化，才有理由把这套打法认作自己的发现。</p></header>
+<section><h2>图标亮了，下一次命中到底会不会变</h2>
+<div class="grid"><article><p class="eyebrow">预期</p><h3>我有个想法</h3><p>一件装备会让小怪留下碎片，另一张强化能在收回碎片时产生效果。玩家开始主动寻找几只挨得近的目标。</p></article>
+<article><p class="eyebrow">受阻</p><h3>看起来接上了</h3><p>两个图标都亮着，但当前武器只有击倒才产生碎片。换到单独首领面前，原本连续发生的效果突然停了。</p></article>
+<article><p class="eyebrow">反转</p><h3>我知道怎么让它再来一次</h3><p>如果玩家可以指出缺少的条件，主动改换装备或选择另一类目标，再度触发联动，刚才那段疑惑就可能成为一次可重复的发现。</p></article></div>
+<p class="muted">开头是单人决策的假设情境。下文作品链接指向机制与来源表，动机、情绪和迁移判断均待验证。</p></section>
+<section class="example"><h2>满足条件和产生结果之间差了什么</h2>
+<article id="h09"><h3>把差一件的期待变成两笔账</h3><p class="muted"><a href="../../01-research/horde/snkrx.html#facts">H09 · SNKRX</a>　/　机制依据</p><p>同名强化提升一名队员，同职业门槛牵动一组队员。一次购买有时只差最后一个副本，有时只差一个不同身份。两个快完成的目标同时出现，迫使玩家为自己的优先级下注。</p><p>门槛前一次购买的价值其实来自未来。只有人能算清这次购买离兑现还有多远，等待才会形成期待。跨过门槛后，队伍转弯时哪些位置先开始清场，又能给这次下注提供战斗证据。</p><p><strong>反例</strong>　如果界面只提示下一档会提高多少属性，却不说明哪些成员达成条件，本应是全队改变的瞬间就可能只剩一个数字。</p></article>
+<article id="h10"><h3>把关系变成能用手挪动的东西</h3><p class="muted"><a href="../../01-research/horde/inventory.html#facts">H10 · God Of Weapons</a>　/　机制依据</p><p>有限背包让旧物关系受到新物品位置影响。玩家先移开一件，看到相邻收益消失，再换个位置让两件重新受益。即使货物没有变化，也有机会靠自己的排列得到更好的结果。</p><p>这类满足感来自很短的试错距离。挪动之前可以猜，挪动之后立刻看到，猜错还能撤回。与等下一次掉落相比，摆放验证几乎不依赖新的运气。</p><p><strong>反例</strong>　如果布局关系只能进战斗后得知，玩家会难以分清是相邻规则理解错了，还是自己本轮走位差。摆放时间越长，反馈迟到的代价越高。</p></article>
+<article id="h15"><h3>无效连线会伪装成已经完成的构筑</h3><p class="muted"><a href="../../01-research/horde/bio.html#facts">H15 · Bio Prototype</a>　/　机制依据</p><p>主创观察到初代里存在大量无效连接。即使界面允许把部件放在一起，当前来源也未必能启动下游效果。配方外观、兼容关系和实际触发次数是三个不同层次。</p><p>定位故障本身也可能有满足感，前提是能得到线索。先检查源头有没有发生，再检查传递是否被条件挡住，最后看结果落在哪里。只要其中一层完全不可见，就很难从“我漏了一步”走到“我弄懂了”。</p><p><strong>反例</strong>　越复杂的连线图越容易让人产生系统很深的第一印象。若主要时间却花在找出哪些槽位没有生效，复杂度就消耗了本应用于设想新组合的精力。</p></article>
+<article id="h16"><h3>改写次数，会改变旧词条的价值</h3><p class="muted"><a href="../../01-research/horde/nova.html#facts">H16 · Nova Drift</a>　/　机制依据</p><p>把多次攻击聚成一次，或把一种攻击改成高频输出，改变的不只有场面大小。任何按次结算的旧能力都可能获得新的使用机会，也可能突然失去赖以生效的频率。</p><p>熟悉规则的人会提前想到这种副作用，并在选择前比较“单次更强”和“有更多次机会”。如果游戏允许他预测，再在下一场观察到差异，改造就成了一次对已有知识的奖励。</p><p><strong>反例</strong>　若显示中把输入、发射物和实际命中都写成“每次攻击”，同一个选择可能在不同装备上产生完全意外的收益。意外如果无法解释，很快就会被当成故障。</p></article>
+</section><section id="lab"><h2>同一句“累计后触发”，进首领房会怎样</h2><p>构造两个短片段。A 段有 8 次有效命中和 3 次击倒，B 段同样命中 8 次，但单独的首领仍存活。对比按命中和按击倒累计的触发器，改变兑现阈值，两段都从零进度开始。</p>
+<div class="card lab"><div class="actions" id="actions" hidden><label for="adjust">每次触发需要的累计数</label><input type="range" min="1" max="9" step="1" value="3" id="adjust"><output id="value" for="adjust">3 次</output><button type="button" id="again">还原示例</button></div>
+<div id="bars"><div class="measure"><span>小怪段 · 按命中</span><span class="track" aria-hidden="true"><i style="width:25%"></i></span><b>2 次</b></div>
+<div class="measure"><span>首领段 · 按命中</span><span class="track" aria-hidden="true"><i style="width:25%"></i></span><b>2 次</b></div>
+<div class="measure"><span>小怪段 · 按击倒</span><span class="track" aria-hidden="true"><i style="width:12.5%"></i></span><b>1 次</b></div>
+<div class="measure"><span>首领段 · 按击倒</span><span class="track" aria-hidden="true"><i style="width:0%"></i></span><b>0 次</b></div></div><p id="report" class="callout" aria-live="polite">每累计 3 次兑现一次。小怪段的击倒联动能兑现 1 次，单独首领存活时为零。继续提高击倒后的收益也救不了尚未发生的动作。</p><p class="muted">次数按有效事件数除以阈值再向下取整。假设没有冷却、重复命中去重、跨房继承或额外小怪。显示为零只代表此片段内没有兑现。　算例数字为自设条件，未使用竞品掉率或项目实测数据。</p></div></section>
+<section><h2>换一种玩家，结论还成立吗</h2><table><thead><tr><th>行为偏好</th><th>可能期待的回报</th><th>可能适得其反的地方</th></tr></thead><tbody>
+<tr><td>爱拆规则的人</td><td>自己预测一条看起来不显眼的组合，再用行动证明它可行。</td><td>界面提前把唯一最优组合全部标好，实验变成跟着提示点。</td></tr>
+<tr><td>只想打下一间的人</td><td>一眼看出现在能不能用，先享受一段可见效果。</td><td>必须先读多层连接表，迟迟不知道当前装备能做什么。</td></tr>
+<tr><td>频繁换装备的人</td><td>发现同一强化换到另一种装备后有新的用法。</td><td>切换后图标还亮着，却找不到任何能触发它的目标。</td></tr>
+</tbody></table><h3>回到本项目的肩后视角</h3><p>本项目强调角色带着强化换装。对照这四个样本，可以把换装前后的信息压缩成三个问题。触发源还在吗，单次能累计多少，下一个房间里有没有足够多的触发机会。提示只需指出条件和变化，给玩家留出自己判断是否值得的空间。</p></section>
+<section id="test"><h2>怎样推翻这个判断</h2><div class="grid"><article><h3>比较条件</h3><p>同一组物品提供两种说明。A 版只标联动已激活，B 版增加本轮有效源和最近一次触发记录。分别把同一组合带入密集小怪和单首领房间。</p></article>
+<article><h3>记录行为</h3><p>让观察者先预测下一次效果会何时发生，再主动触发一次。记录触发源数量、阈值、实际结果和发现失配后自行纠正的用时。</p></article>
+<article><h3>反证信号</h3><p>若补充记录后仍无法预测，或预测准确却无法主动复现，问题很可能在机制条件本身。不能只靠增加一页说明解决。</p></article>
+<article><h3>混淆因素</h3><p>固定角色移动、起始进度与敌人数量。若首领会额外召唤杂兵，单体场景假设就已改变。应单独统计召唤前后。</p></article></div><p class="muted">这是待执行的实验设计。个别代理试玩只能定位案例，不能用来估计人群偏好或成功率。</p></section>
+<footer><a href="choice.html">03 · 随机与承诺</a><a href="index.html#works">按游戏查找</a><span><a href="risk.html">05 · 压力与反转</a></span></footer></main>
+<script>(function(){
+const estimate=k=>{const h=Math.floor(8/k),d=Math.floor(3/k);return [[["小怪段 · 按命中",h," 次",8],["首领段 · 按命中",h," 次",8],["小怪段 · 按击倒",d," 次",8],["首领段 · 按击倒",0," 次",8]],"每累计 "+k+" 次兑现一次。"+(h===0?"两个片段都没达到命中阈值。能合法组合，仍然可能一次结果都看不见。":d===0?"小怪段的击倒数也不够，放宽场景限制仍解决不了阈值过高的问题。":"小怪段的击倒联动能兑现 "+d+" 次，单独首领存活时为零。继续提高击倒后的收益也救不了尚未发生的动作。")]};
+const el=id=>document.getElementById(id), adjust=el("adjust"), rows=el("bars").querySelectorAll(".measure");
+function update(){const n=Number(adjust.value), [values,report]=estimate(n);el("value").textContent=n+" 次"; values.forEach(([label,val,unit,max],index)=>{const row=rows[index];row.querySelector("b").textContent=Number(val.toFixed(1))+unit;row.querySelector("i").style.width=Math.max(0,Math.min(100,val/max*100))+"%";});el("report").textContent=report;}
+el("again").onclick=()=>{adjust.value=adjust.defaultValue;update()};adjust.addEventListener("input",update);el("actions").hidden=false;update();})();</script></body></html>

@@ -126,6 +126,9 @@ private:
 	/** True when we are between PreLoadMap and PostLoadMap */
 	bool bCurrentlyInLoadMap = false;
 
+	/** Keep the viewport clear until this map is ready to draw its own UI. */
+	bool bDirectEntry = false;
+
 	/** True when the loading screen is currently being shown */
 	bool bCurrentlyShowingLoadingScreen = false;
 };

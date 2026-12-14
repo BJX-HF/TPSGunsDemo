@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../site.css">
+<title>四关版存档 · 从开火反馈反推造型 · 夜班退货 · PIXEL SHIFT</title>
+<style>
+.compare{border:0;margin:1.45rem 0;padding:0;min-inline-size:0}
+.compare legend{font-weight:700;padding:0;margin:0 0 .5rem}
+.compare input{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden}
+.compare label{display:inline-block;cursor:pointer;border:1px solid #98b3b6;border-radius:5px;padding:.47rem .95rem;margin:0 .3rem .6rem 0;font-weight:700;color:var(--teal);background:var(--white)}
+.compare input:checked+label{background:var(--dark);border-color:var(--dark);color:var(--lime)}
+.compare input:focus-visible+label{outline:3px solid #d87124;outline-offset:3px}
+.series,.pair,.slots{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.series{display:none}
+#front:checked~.front,#rear:checked~.rear,#object:checked~.object,#impact:checked~.impact{display:grid}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.series figure,.pair figure,.slots figure{margin:.45rem 0}
+.series figcaption strong,.slots figcaption strong{display:block;font-size:1rem;color:var(--ink)}
+.crop{display:block;position:relative;overflow:hidden;border-radius:6px;background:#0b2033;aspect-ratio:var(--w)/var(--h)}
+.crop img{position:absolute;max-width:none;width:calc(100% * var(--full,1600) / var(--w));height:auto;left:calc(-100% * var(--x) / var(--w));top:calc(-100% * var(--y) / var(--h));border-radius:0}
+.front,.rear,.object{--full:1880}
+.impact{--full:1800;--w:450;--h:450;--y:7}
+.impact .crop{width:66.66667%;margin-inline:auto}
+.slots{--w:260;--h:172;--x:723;--y:319}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,4vw,3rem);padding:1.3rem 0;border-bottom:1px solid var(--rule)}
+.case figure,.case h3{margin:0 0 .55rem}
+.case p:last-child,.case figcaption{margin-bottom:0}
+.case h3{font-size:1.28rem}
+.trace{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem;margin:.5rem 0;font-size:.92rem;color:var(--grey)}
+.trace b{font-family:var(--mono);color:var(--ink)}
+.trace a{margin-left:auto}
+.letter{display:flex;align-items:center;gap:1.1rem;background:#102c41;color:#fff;padding:1rem 1.25rem;border-radius:6px}
+.letter .crop{flex:0 0 95px}
+.letter p{margin:0}
+.letter strong{color:#8bf4da}
+@media(max-width:730px){
+.case,.pair{grid-template-columns:1fr;gap:.45rem}
+.slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+.series{grid-template-columns:1fr;gap:.35rem}
+.series figure{display:grid;align-items:center;grid-template-columns:42% minmax(0,1fr);gap:.8rem;margin:.18rem 0}
+.series figcaption{line-height:1.55;margin:0}
+.compare label{padding:.45rem .65rem;margin-right:.15rem}
+.letter{padding:.7rem;gap:.6rem}
+.letter .crop{flex-basis:65px}
+.trace a{margin-left:0}
+}
+@media print{
+.compare label,.compare input,.compare legend{display:none}
+.compare .series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));break-inside:avoid}
+.series figure{display:block}
+.case,.slots,.letter{break-inside:avoid}
+.letter{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">夜港美术</a><a href="#shape">造型对照</a><a href="#seat">双曜换弹</a><a href="#beneficiary">旧版专属</a><a href="#danger">危险提示</a><a href="#decision">改形依据</a></nav>
+<header>
+<p class="eyebrow">04　/　四关版存档　·　美术与玩法联合复盘</p>
+<h1>从开火反馈反推造型</h1>
+<p class="lead">一次开火用了多少弹药？哪个敌人受到了伤害？画面里哪些东西要躲？这页用四关版实拍，复盘武器轮廓、命中和危险提示如何分工。</p>
+<p class="note"><strong>版本说明</strong>　现行 15 关版在大厅选定一把武器，战斗全程腰射。潮汐发射<a href="signals.png">竖向水龙卷</a>，按 R 只换弹。下方的连续光环、局内换枪和三种旧专属只在历史记录中保留。<a href="../05-qa/play.html">查看当前玩法</a>　<a href="../03-design/perks.html">试选新版强化</a></p>
+<p>旧版第一关未拿强化时，赤隼发射三次，双曜发射一次，潮汐发射五次。按 R 都只飞回一封信，因为三次都只打中一个敌人，它身上刚好有三层标记。<strong>看武器知道用了几发，看头顶亮格知道有几层，看底栏知道引爆了几个敌人。</strong> 这三个数可以完全不同。</p>
+</header>
+
+<fieldset class="compare" id="shape">
+<legend>换个角度，沿着同一个形状看下去</legend>
+<input type="radio" id="front" name="view" checked><label for="front">正面</label>
+<input type="radio" id="object" name="view"><label for="object">离手</label>
+<input type="radio" id="impact" name="view"><label for="impact">命中</label>
+<input type="radio" id="rear" name="view"><label for="rear">肩后</label>
+<div class="series front">
+<figure><a class="crop" style="--x:141;--y:22;--w:660;--h:440" href="cast-mouth.png"><img src="cast-mouth.png" width="1880" height="958" alt="赤隼前端的一道青白横缝"></a><figcaption><strong>赤隼 · 横缝</strong>扁签的厚度藏在这道缝里。</figcaption></figure>
+<figure><a class="crop" style="--x:1077;--y:22;--w:660;--h:440" href="cast-mouth.png"><img src="cast-mouth.png" width="1880" height="958" alt="双曜正面，两枚带有信封折纹的邮币并排"></a><figcaption><strong>双曜 · 两个圆座</strong>两枚邮币各占一个位置，能分别离开。</figcaption></figure>
+<figure><a class="crop" style="--x:129;--y:475;--w:690;--h:460" href="cast-mouth.png"><img src="cast-mouth.png" width="1880" height="958" alt="潮汐正面，青色边缘围着深色的圆心"></a><figcaption><strong>潮汐 · 空心亮边</strong>外缘先亮，中心留给前方的目标。</figcaption></figure>
+</div>
+<div class="series object">
+<figure><a class="crop" style="--x:945;--y:627;--w:264;--h:176" href="cast-mouth.png"><img src="cast-mouth.png" width="1880" height="958" alt="侧边很薄的白蓝光签"></a><figcaption><strong>赤隼 · 一张光签</strong>侧着看只剩细边，动作的起止要更醒目。</figcaption></figure>
+<figure><a class="crop" style="--x:1195;--y:595;--w:348;--h:232" href="cast-mouth.png"><img src="cast-mouth.png" width="1880" height="958" alt="飞行邮币的金色厚边和深色折缝"></a><figcaption><strong>双曜 · 一枚邮币</strong>离座后放大、旋转，转到窄面还能看到金边。</figcaption></figure>
+<figure><a class="crop" style="--x:1496;--y:592;--w:360;--h:240" href="cast-mouth.png"><img src="cast-mouth.png" width="1880" height="958" alt="离手后仍保留透明中心的青色细环"></a><figcaption><strong>潮汐 · 一道光环</strong>先看见完整小环，扩开后外缘分段。</figcaption></figure>
+</div>
+<div class="series impact">
+<figure><a class="crop" style="--x:14" href="../05-qa/img/art-compare/signals-four-stops.png"><img src="../05-qa/img/art-compare/signals-four-stops.png" width="1800" height="464" alt="折翼左右分开，白蓝尖角下有一小段珊瑚色"></a><figcaption><strong>赤隼 · 两角分开</strong>折翼在准星两边展开，白芯留在中间。</figcaption></figure>
+<figure><a class="crop" style="--x:454" href="../05-qa/img/art-compare/signals-four-stops.png"><img src="../05-qa/img/art-compare/signals-four-stops.png" width="1800" height="464" alt="四道金色弧线围出空心的日轮"></a><figcaption><strong>双曜 · 日轮展开</strong>落点只展开一轮。看外沿散开，再看目标后退。</figcaption></figure>
+<figure><a class="crop" style="--x:892" href="../05-qa/img/art-compare/signals-four-stops.png"><img src="../05-qa/img/art-compare/signals-four-stops.png" width="1800" height="464" alt="四段分开的青色浪尖，边上有白色飞沫"></a><figcaption><strong>潮汐 · 四段浪尖</strong>外圈继续走，触到目标时水花从两边散开。</figcaption></figure>
+</div>
+<div class="series rear">
+<figure><a class="crop" style="--x:141;--y:22;--w:660;--h:440" href="cast-shoulder.png"><img src="cast-shoulder.png" width="1880" height="958" alt="赤隼肩后有一枚白折角、六格顶灯与短横条"></a><figcaption><strong>赤隼 · 一道横条</strong>尾条逐张变短，顶灯每三张共用一格。</figcaption></figure>
+<figure><a class="crop" style="--x:1077;--y:22;--w:660;--h:440" href="cast-shoulder.png"><img src="cast-shoulder.png" width="1880" height="958" alt="双曜肩后的两盏黄灯与侧面的大信封章"></a><figcaption><strong>双曜 · 两点</strong>哪个位置有可用的币，哪盏灯就亮。</figcaption></figure>
+<figure><a class="crop" style="--x:129;--y:475;--w:690;--h:460" href="cast-shoulder.png"><img src="cast-shoulder.png" width="1880" height="958" alt="潮汐背面的小亮环与前方可转动的分段大环"></a><figcaption><strong>潮汐 · 一个小环</strong>每五道共用一段尾灯。前方外圈可以独立转动。</figcaption></figure>
+</div>
+<p class="small">以上为 Blender 静态图版的局部，各图单独缩放。点图看完整原稿。<a href="../05-qa/effects.html">在实机回放里比较第 04、05、06 段</a>。</p>
+</fieldset>
+
+<div class="letter"><a class="crop" style="--full:1800;--x:1366;--y:76;--w:390;--h:278" href="../05-qa/img/art-compare/signals-four-stops.png"><img src="../05-qa/img/art-compare/signals-four-stops.png" width="1800" height="464" alt="深绿描边的薄荷色引爆信封"></a><p><strong>三段共用一个收尾。</strong> 每个被引爆标记的敌人都会飞回一封青绿色的信。这三次都只引爆一个敌人身上的三层标记，额外伤害是 42。信封沿弧线飞回手边，让开向上浮的伤害数字。手里的灯稍后才会全部亮起。</p></div>
+
+<h2 id="change">哪些反馈值得改模型？</h2>
+<p>早期的订书机、烤面包机和清洁器靠日用品轮廓就能分开。问题出在动作上。比如烤面包机的两片吐司在上方，玩家从肩后看过去，没法据此判断前方哪一枚邮币会离开。改版把光签、邮币和光环各自的轮廓放到道具前端，又把可用状态放到玩家看得见的后端。三把武器沿用红、黄、青的大色块，六块侧板都去掉了小编号。</p>
+<details>
+<summary>并排看旧稿与新稿，找出消耗后会留空的位置</summary>
+<div class="pair">
+<figure><a href="../05-qa/img/kit-original.png"><img loading="lazy" width="1708" height="913" src="../05-qa/img/kit-original.png" alt="旧稿中的订书机、烤面包机、清洁器和吐司"></a><figcaption>早期静态稿。金色机身的两片吐司从顶部探出。</figcaption></figure>
+<figure><a href="cast-kit.png"><img loading="lazy" src="cast-kit.png" width="1880" height="958" alt="三件成品和右下角独立的光签、邮币及光环"></a><figcaption>成品静态稿。金色机身前面有两个独立圆座，侧面的大信封章固定不动。</figcaption></figure>
+</div>
+</details>
+
+<h3>赤隼的第二张签，只有一帧在路上</h3>
+<p>近场录像里，第二张签第 22 帧离手，第 23 帧已经命中。即使把签面画得更细，肩后也很难读完。于是保留长斜面和脊背的白折角，在离手与命中两端各展开一次短翼。折翼向两边让开，连续三次命中还可以看清同一只跑单仔的脸。再加一枚常亮白签，反倒容易让人把它算进六格顶灯。</p>
+<p>换弹时顶盖抬起后移，光点扫过灯格。亮了几格只能估计大致余量。满额用掉一张，仍然能看见六格，界面已经从 18 变成 17。</p>
+<div class="trace"><b>赤隼</b> 直击 17 × 3　·　余量 15　·　引爆第 45 帧　·　补满第 66 帧<a href="../05-qa/img/reel/after-FalconNear.mp4">看近场原片</a></div>
+
+<h3 id="seat">双曜补到一半，为什么还要留一圈黑？</h3>
+<p>看下面四张展台局部。朝向角色时，角色的左币在画面右边。暗底让新长出的小币和原来就有的整币分开。切走再回来，刚才那枚小币消失，原来的整币一直在原位。<strong>如果换弹一开始就让两面都亮，画面会比实际可用数量多报一枚。</strong></p>
+<div class="slots">
+<figure><a class="crop" href="../05-qa/img/103-11_two.png"><img loading="lazy" width="1600" height="900" src="../05-qa/img/103-11_two.png" alt="双曜正面有两枚完整邮币"></a><figcaption><strong>两枚可用</strong>两面都能看见完整折纹。</figcaption></figure>
+<figure><a class="crop" href="../05-qa/img/103-13_right_only.png"><img loading="lazy" width="1600" height="900" src="../05-qa/img/103-13_right_only.png" alt="画面右边的圆座变暗，左边整币仍在"></a><figcaption><strong>投出左币</strong>空位露出深色底面。</figcaption></figure>
+<figure><a class="crop" href="../05-qa/img/103-14_half.png"><img loading="lazy" width="1600" height="900" src="../05-qa/img/103-14_half.png" alt="一枚小币正在深色底面中央显形"></a><figcaption><strong>只补空位</strong>小币周围仍有一圈黑，左灯尚未确认。</figcaption></figure>
+<figure><a class="crop" href="../05-qa/img/103-16_restore.png"><img loading="lazy" width="1600" height="900" src="../05-qa/img/103-16_restore.png" alt="中断再切回，画面右边又是空位"></a><figcaption><strong>中断再切回</strong>右币仍能用，余量为 1。</figcaption></figure>
+</div>
+<p>飞行中才把邮币放大，左右币向相反方向转。落点处的日轮和脚边的短碎屑分别告诉玩家币到了哪里、敌人往哪里退。槽里的另一枚保持原尺寸，这样能把第一次投出和第二次投出分开看。</p>
+<div class="trace"><b>双曜</b> 直击 84　·　余量 1　·　引爆第 37 帧　·　补满第 59 帧<a href="../05-qa/img/reel/after-GeminiNear.mp4">看近场原片</a></div>
+
+<h3>旧版潮汐打了五次，为什么只亮三格？</h3>
+<p>第三圈时标记已满。再扫两圈，命中次数增到五，敌人头上仍是三层标记。连续的实心亮面会挡住这个区别。手边小环亮起的同时，向外扩开的四片浪尖已经能看清。白色飞沫只在边缘，中心和四角都能透出背景。下一圈穿过时，还看得见眼睛、标记和地上的预警。</p>
+<p>换弹时，前方外圈转动、侧鳍收回，提示换弹尚未完成。尾环按已有余量分段常亮。换弹完成时才合成满环，正好能和赤隼的直条、双曜的两点分开。</p>
+<div class="trace"><b>潮汐</b> 直击 10 × 5　·　余量 25　·　引爆第 60 帧　·　补满第 87 帧<a href="../05-qa/img/reel/after-TideNear.mp4">看近场原片</a></div>
+<p class="small">三段都是同一开局第一关的独立录像，按每秒 60 帧记录，帧号从 0 开始。这里取引爆前的剩余弹药。<a href="../05-qa/gear.html">展台四图来自第 103 组</a>，取样间隔不同，不能用来计时。</p>
+
+<h2 id="beneficiary">旧版专属生效，画面该动在哪里？</h2>
+<p>专属可以让附近的敌人获得标记，也能给当前目标追加伤害。把图形放在受影响的敌人身上，就可以保留手里原有的形状和消耗节奏。以下是第二关的实机局部，点图可核对整屏。</p>
+<article class="case">
+<figure><a class="crop" style="--x:399;--y:121;--w:721;--h:359" href="../03-design/img/specializations/230-75_visible.png"><img loading="lazy" src="../03-design/img/specializations/230-75_visible.png" width="1600" height="900" alt="右上扫码蜂只有一层标记，左下跑单仔第二、第三格抬起，两者间有短折线"></a><figcaption>补满标记　/　新目标在右上，获得额外标记的原目标在左下。</figcaption></figure>
+<div><h3>赤隼 · 两格抬起，说明是原目标补满</h3>
+<p>扫码蜂刚中了光签，跑单仔原有一层标记。珊瑚色纸角沿折线回指跑单仔，第二、第三格一起抬起。两帧后已经<a href="../03-design/img/specializations/230-77_follow.png">分别收回 42 和 14</a>。</p>
+<p>早期的折线从起点慢慢长出来，遇到立即引爆时几乎看不见。当时改为第一帧就亮出折角和目标旁的标记，补几层就亮几格。改快这一拍，比给道具再挂一张签更能说明额外标记给了谁。</p></div>
+</article>
+<article class="case">
+<figure><a class="crop" style="--x:469;--y:235;--w:450;--h:314" href="../03-design/img/specializations/231-77_follow.png"><img loading="lazy" src="../03-design/img/specializations/231-77_follow.png" width="1600" height="900" alt="右侧的敌人已被击败，金色短迹朝左侧跑单仔收尾，头上只亮一格，下方提示弹药用完自动换弹"></a><figcaption>双重标记　/　右边日轮是原落点，左边小方印指向额外被标记的敌人。</figcaption></figure>
+<div><h3>双曜 · 多一个标记，只花一枚硬币</h3>
+<p>原目标被击败，左侧跑单仔头上亮了一格。画面里的 38 来自附近溅射，专属只加标记。实际只投出一枚，金色短迹末端用方印收住。再画一枚旋转邮币，会让人误以为双曜一次花掉了两枚。</p>
+<p><a href="../03-design/img/specializations/201-71_bonus.png">早期画面</a>里被额外标记的敌人恰好在镜头外。<a href="../03-design/img/specializations/231-71_bonus.png">同一时刻复拍</a>时，左下专属强化旁也有提示，能确认额外标记生效。画外是哪一只，仍不能从这张图判断。</p></div>
+</article>
+<article class="case">
+<figure><a class="crop" style="--x:570;--y:212;--w:418;--h:313" href="../03-design/img/specializations/232-79_again.png"><img loading="lazy" src="../03-design/img/specializations/232-79_again.png" width="1600" height="900" alt="透过浪尖可见跑单仔的眼睛、三格标记、白色十乘三和内收箭头中的十八乘二"></a><figcaption>单体追击　/　白色 10 × 3 是直击，内收箭头里的 18 × 2 是追击。</figcaption></figure>
+<div><h3>潮汐 · 向外扫，向内收</h3>
+<p>只打中一个敌人时，光环结束后再加一层标记。若已满三层，两侧的小弧向内合，出现独立的追击数字。连续追击沿用这对小弧，收细亮边，白星留给首次追击。外面的大环可以继续扩开。</p>
+<p>画面上虽然还有三层标记，右下已经只剩 26 道。第四圈在路上了。想引爆这三层标记，得在第三圈攻击后松开左键。等到<a href="../03-design/img/specializations/232-80_streak.png">第四圈和第三次追击</a>，跑单仔已经解体，标记也随之消失。留出中间这块空处，才能看见选择发生在什么时候。<a href="../05-qa/ebb.html">看三种按键时机的结果</a>。</p></div>
+</article>
+<p class="small">以上三组为已选择专属后的独立取样。<a href="../03-design/specializations.html#artfive">查看触发条件、相邻帧和未触发的情况</a>。</p>
+
+<section id="danger">
+<h2>同一屏有两封信，哪一封要躲？</h2>
+<p>美术与玩法复审时，第二关出现了两封浅色信。引爆成功会有一封从敌人飞回手边，投递鲸也会抛出一封攻击玩家。两者颜色和轮廓太接近。只看静帧时，右侧的攻击很容易被当成奖励。</p>
+<div class="grid"><figure><a class="crop" style="--x:1334;--y:176;--w:201;--h:142" href="../05-qa/img/art-compare/before-letter.png"><img loading="lazy" src="../05-qa/img/art-compare/before-letter.png" width="1600" height="900" alt="修改前 · 鲸抛起的信也是浅色。"></a><figcaption>修改前 · 鲸抛起的信也是浅色。</figcaption></figure><figure><a class="crop" style="--x:1334;--y:176;--w:201;--h:142" href="../05-qa/img/art-compare/next-letter.png"><img loading="lazy" src="../05-qa/img/art-compare/next-letter.png" width="1600" height="900" alt="修改后 · 红底、白色叹号、橙色封边。"></a><figcaption>修改后 · 红底、白色叹号、橙色封边。</figcaption></figure></div>
+<p>在 Blender 里重做敌方信封的两面。122 个体素组成警示图案。原来的青边弧线留给玩家。危险信即使翻面，叹号仍然可见。下方两张是同一个时刻的不同位置，点开任意一张可看完整画面。</p>
+<div class="grid"><figure><a class="crop" style="--x:572;--y:292;--w:304;--h:218" href="../05-qa/img/art-compare/next-letter.png"><img loading="lazy" src="../05-qa/img/art-compare/next-letter.png" width="1600" height="900" alt="左侧 · 引爆三层，额外伤害 42，浅色信朝自己飞来。"></a><figcaption>左侧 · 引爆三层，额外伤害 42，浅色信朝自己飞来。</figcaption></figure><figure><a class="crop" style="--x:1273;--y:192;--w:304;--h:218" href="../05-qa/img/art-compare/next-letter.png"><img loading="lazy" src="../05-qa/img/art-compare/next-letter.png" width="1600" height="900" alt="右侧 · 投递鲸抛出红信，留意地面上的圈。"></a><figcaption>右侧 · 投递鲸抛出红信，留意地面上的圈。</figcaption></figure></div>
+<p>再让第四圈先击败目标。没有标记可以引爆，<a href="../05-qa/img/ebb/2-95_confirm.png">同一位置仍能看到红信</a>。说明危险来自敌人。<a href="../05-qa/ebb.html">查看三次操作</a>。</p>
+<h2>飞出的光片和手边的闪光怎么分？</h2>
+<p>下面两张图都截在第一发离手时。原有的浅色折角容易和飞出的光片混在一起。修改后，手边的珊瑚红双色折角亮约 42 毫秒，飞出的光片保留蓝白亮头。敌人身上亮起数字才算命中。</p>
+<div class="grid"><figure><a class="crop" style="--x:625;--y:392;--w:231;--h:171" href="../05-qa/img/art-compare/before-wing.png"><img loading="lazy" src="../05-qa/img/art-compare/before-wing.png" width="1600" height="900" alt="修改前 · 手边闪光与光片靠得很近。"></a><figcaption>修改前 · 手边闪光与光片靠得很近。</figcaption></figure><figure><a class="crop" style="--x:625;--y:392;--w:231;--h:171" href="../05-qa/img/art-compare/next-wing.png"><img loading="lazy" src="../05-qa/img/art-compare/next-wing.png" width="1600" height="900" alt="修改后 · 珊瑚红留在手边，蓝白亮头飞向敌人。"></a><figcaption>修改后 · 珊瑚红留在手边，蓝白亮头飞向敌人。</figcaption></figure></div>
+<p class="small">两组对照都取自 Windows 独立包。前者固定同一开局和按键时刻，后者取每秒 60 帧录像中编号 0014 的画面。图中位置用网页裁切，原图没有加工。点击局部查看完整帧，<a href="../05-qa/effects.html">播放逐帧对照</a>。</p>
+<details><summary>核对完整帧与采集编号</summary>
+<p>四张图均使用局号 740711，画面尺寸 1600 × 900，每秒固定 60 步。对照时看上面标出的局部。不同版本的底栏文字也有变化。</p>
+<table><thead><tr><th>观察位置</th><th>修改前</th><th>修改后</th></tr></thead>
+<tbody>
+<tr><td>投递鲸上方的信封</td><td><a href="../05-qa/img/art-compare/before-letter.png">ArtTen 440</a></td><td><a href="../05-qa/img/art-compare/next-letter.png">Harbor 470</a></td></tr>
+<tr><td>赤隼前端的折角</td><td><a href="../05-qa/img/art-compare/before-wing.png">ArtEight 324</a></td><td><a href="../05-qa/img/art-compare/next-wing.png">ArtNine 354</a></td></tr>
+</tbody></table>
+<p>信封对照取第二关 2.500 秒的 <code>95_confirm</code>。两次都剩 27 发，三层引爆后进入快速换弹。赤隼对照取近距离录像 <code>film_0014</code>，两次都剩 17 发。日志中第一发在第 14 帧打出，第 16 帧命中。第二发则是第 22 帧打出，第 23 帧命中。</p>
+</details>
+</section><h2 id="decision">武器造型还需要改吗？</h2>
+<ol>
+<li><strong>静止也分不清，改轮廓。</strong> 在正常肩后角度遮住文字，分别看横条、双点和小环。若常见姿态总把一种特征完全挡住，先调玩家能看见的那一小段外缘。现有三种轮廓和无字侧板保留。</li>
+<li><strong>认得出武器，却认错剩余数量，改活动部位。</strong> 在试用台让双曜补到一半再切换。如果整币、小币、空位仍混在一起，优先调暗底、显形大小和确认灯。每次只动一处，和原角度并排看。</li>
+<li><strong>静态清楚，几帧里看漏了，先查时机和遮挡。</strong> 旧版复查的三个时刻是第二发飞出、补满后立刻引爆和连续扩环。折角晚出现就提前，信封挡住数字就改路径，提示遮住脸就换位置。只有这些处理后仍读错实体动作，才回到模型上。</li>
+</ol>
+<p class="muted">判断来自 Blender 图版、独立游戏包实机取样和事件记录。它们能验证特定镜头下的可见性，不能代替真人辨认测试。</p>
+<nav><a href="cast.html#reload">分件与灯位</a><a href="index.html#signals">动作图形</a><a href="../05-qa/changes.html">改版记录</a><a href="../05-qa/effects.html">双版本逐帧对照</a><a href="../03-design/specializations.html#artfive">专属复拍</a></nav>
+<footer><a href="../index.html">回到总览</a><a href="#">返回页首 ↑</a><span>夜班退货　/　美术与玩法</span></footer>
+</main>
+</body>
+</html>

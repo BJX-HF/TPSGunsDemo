@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先看动作，再找白色弱点 · 夜班退货</title><link rel="stylesheet" href="../site.css">
+<style>
+.deck{background:var(--dark);padding:clamp(15px,2.6vw,30px);color:#e5f2fa;box-shadow:0 5px 0 #c0d8d7;margin:1em 0 1.6em;font-variant-numeric:tabular-nums}
+.deck a,.deck b,.deck strong,.deck .eyebrow,.deck output{color:#91f6db}.deck p:last-child{margin-bottom:0}.deck h3{color:#fff7db;margin:.25em 0 .7em}.deck small,.deck .small{color:#b4cce0}
+.deck button,.deck select,.deck input:not([type=range]){background:#1c3852;color:#f0fbff;border:1px solid #587593;border-radius:2px;padding:8px 12px}
+.deck button:hover,.deck button[aria-pressed=true],.deck button[aria-current=true]{background:#9af4d6;color:#0d2236;border-color:#9af4d6}.deck button:disabled{opacity:.5;cursor:default}
+.deck button:hover b,.deck button[aria-pressed=true] b,.deck button:hover small,.deck button[aria-pressed=true] small{color:inherit}
+.deck label{cursor:pointer}.deck .actions{gap:8px 12px}.deck input[type=checkbox]{accent-color:#75f3d4}.deck h4{color:#91f6db}.deck kbd{background:#a1f3d7;color:#112535}
+.duo{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(16px,2.5vw,28px)}.duo>*{min-width:0}.list{display:grid;grid-template-columns:minmax(6.5rem,auto) 1fr;gap:1px;background:#c9d8db;border:1px solid #c9d8db}.list>*{margin:0;padding:11px 16px;background:#fff;max-width:none}.list dt{font-weight:700;background:#e4ecea}.list kbd{white-space:nowrap}
+@media(max-width:740px){.duo{grid-template-columns:1fr}.list{grid-template-columns:1fr}.list>*{padding:9px 12px}.deck button{font-size:14px}.deck{line-height:1.7}}
+@media print{.deck{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><main>
+<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">关卡设计</a><a href="../05-qa/play.html">试玩指南</a><a href="#common">普通敌人</a><a href="#boss">总机</a><a href="level.html#campaign">关卡地图</a></nav>
+<header><p class="eyebrow">03　/　夜班退货　·　05　/　敌人与首领</p><h1>先看动作，再找白色弱点</h1><p class="lead">跑单仔压低身体就往旁边走。投递鲸掀盖要留意脚下。推车蟹撞停后再集中火力。黄箱上的白色闪电表示可以打破。</p></header>
+<figure><a href="../04-art/cast-family.png"><img src="../04-art/cast-family.png" width="1800" height="906" alt="左上是扫码蜂，下方是投递鲸与跑单仔。正中是退货总机，右上是红蜂，右下是推车蟹。"></a><figcaption>Blender 造型预览。先认轮廓和姿势，再看颜色。<a href="../04-art/cast.html">看动作与分件</a>。</figcaption></figure>
+<h2 id="common">认出起手动作，就能提前走</h2>
+<p>下表列基础生命和伤害。从第 4 关起，敌人的生命、攻击和移动速度逐渐提高。<a href="level.html#campaign">查本关的实际生命</a>。</p>
+<div class="table-wrap"><table><thead><tr><th>敌人</th><th>看哪里</th><th>会发生什么</th><th>怎么躲</th></tr></thead><tbody>
+<tr><td>跑单仔<br>90 生命</td><td>橙色兔耳向后，身体压低</td><td>靠近约 2.36 米后，准备 0.58 秒再向前扑，最远 2.5 米，碰到造成 13 点伤害。</td><td>侧移让它扑空。落地有 0.71 秒停顿。</td></tr>
+<tr><td>扫码蜂<br>115 生命</td><td>金黄色机身、两侧翅膀</td><td>看得见你时，蓄力 0.85 秒，发出一枚每秒飞 9 米的光块，命中 11 点。</td><td>等它开始蓄力再横移，或让货柜挡住光块。</td></tr>
+<tr><td>投递鲸<br>205 生命</td><td>紫色圆背、头顶大盖子</td><td>掀盖 0.65 秒后抛出包裹。飞行 1.6 秒，砸中半径 2.6 米内的目标，伤害 18 点。</td><td>地面出现黄圈就离开。货柜挡不住从天而降的攻击。</td></tr>
+<tr><td>推车蟹<br>285 生命</td><td>青绿双钳抬起，地面出现直线冲撞带</td><td>距离不足 10.1 米且没有遮挡时，准备 1.05 秒，沿锁定方向冲出最多 9.2 米，伤害 21 点。碰到障碍停下。</td><td>往冲撞带侧面走。等它停住再打，有 2 秒破绽。</td></tr>
+<tr><td>红蜂<br>200 生命</td><td>红色机身，翅膀旁有红色折角</td><td>只在可选挑战的第一波出现。和扫码蜂一样发射光块，移动更快。</td><td>用货柜挡住它的视线。第 3 关想拿满挑战分时，把它和另一只活着的敌人一起引爆。</td></tr>
+</tbody></table></div>
+<aside class="note"><strong>蟹壳为什么这么硬？</strong> 推车蟹还没撞停时，打在壳上的普通直击只剩 55% 伤害。打中正面的白色弱点，或用赤隼、双曜按 R 引爆，就能绕过这层减伤。潮汐可以先减慢它的冲锋，等它停住再补一股水龙卷。</aside>
+<h2 id="boss">第 5、10、15 关 · 退货总机</h2>
+<p>总机固定在闸口，一边转向你，一边交替打出扇形光块和三处落点。盯紧两臂和地面。首领还活着就能继续打，击败它就过关，剩余援军随之退场。</p>
+<section class="deck">
+<p class="eyebrow">生命刻度　/　两批援军，中途加快</p>
+<svg viewBox="0 0 600 83" role="img" aria-label="首领从满血到归零，在七成时来第一批援军，半血加速，剩三成半时来第二批援军">
+<g transform="translate(16 6)"><rect width="568" height="16" fill="#f28668"/><rect width="369" height="16" fill="#ffb56a"/><rect width="284" height="16" fill="#ef725f"/><rect width="170.4" height="16" fill="#88edc6"/><path d="M170.4 -3V26M284 -3V26M369.2 -3V26" stroke="#fff1cf" stroke-width="3"/>
+<g fill="#eff6eb" text-anchor="middle" font-family="Consolas, sans-serif" font-size="17"><text x="21" y="46">100%</text><text x="170.4" y="46">70%</text><text x="284" y="46">50%</text><text x="369.2" y="46">35%</text><text x="555" y="46">0%</text></g>
+<g fill="#f8dfa1" text-anchor="middle" font-size="15"><text x="170.4" y="68">第一次增援</text><text x="284" y="68">攻击加快</text><text x="369.2" y="68">第二次增援</text></g></g></svg>
+<p>扇形光块蓄力 1 秒，从正面一次打出 5 枚。首领生命降到一半后，下一轮扇形攻击增到 7 枚，攻击后的等待从 2.12 秒缩短到 1.34 秒。</p>
+<p>三处落点在你当时的位置和左右两侧出现。避到圈外，别只往旁边挪一小步。靠近场边时几个圈会挤到一起。脚边看不全时，按小图里的白色人形和红区判断方向。</p>
+</section>
+<div class="table-wrap"><table><thead><tr><th>首领关</th><th>首领生命</th><th>剩 70%</th><th>剩 50%</th><th>剩 35%</th></tr></thead><tbody>
+<tr><td>5　退货闸口</td><td>2600</td><td>1820 生命<br>跑单仔 × 2，扫码蜂 × 1</td><td>1300 生命<br>攻击加快</td><td>910 生命<br>跑单仔 × 1，扫码蜂 × 1，投递鲸 × 1</td></tr>
+<tr><td>10　复检闸口</td><td>3900</td><td>2730 生命<br>跑单仔 × 2，扫码蜂 × 2</td><td>1950 生命<br>攻击加快</td><td>1365 生命<br>跑单仔 × 2，扫码蜂 × 1，投递鲸 × 1，推车蟹 × 1</td></tr>
+<tr><td>15　退货总闸</td><td>5600</td><td>3920 生命<br>跑单仔 × 3，扫码蜂 × 2，投递鲸 × 1</td><td>2800 生命<br>攻击加快</td><td>1960 生命<br>跑单仔 × 2，扫码蜂 × 2，投递鲸 × 1，推车蟹 × 2</td></tr>
+</tbody></table></div>
+<h2>混在一起，先处理谁？</h2>
+<dl class="list">
+<dt>跑单仔和扫码蜂</dt><dd>跑单仔已经压低身体就先横移。若蜂正在蓄力，借货柜挡住光块，再回头处理追兵。赤隼在第一关打中跑单仔三次，趁还有余弹按 R 就能击败它。</dd>
+<dt>投递鲸和扫码蜂</dt><dd>先离开落点，再让冷柜挡住光块。双曜第一枚打中早期的扫码蜂，立即按 R 就有机会击败它。没有落点威胁再打鲸。</dd>
+<dt>推车蟹和跑单仔</dt><dd>把冲锋路线引向货柜，侧移到安全处。潮汐在路口留一股水龙卷，等蟹停下后再补到它脚边。</dd>
+<dt>总机和红蜂</dt><dd>击败总机直接获得正常的通关挑战分。想再多拿 100 分要先击败红蜂。若同时有落点和冲锋，先走出危险区。</dd>
+</dl>
+<h2>敌人倒下了，危险还在吗？</h2>
+<p>光块和已经抛出的包裹会继续飞，直到这一波清完。总机被击败、玩家失败或换波时，场上飞行物会被清掉。角色受击后有 0.62 秒保护，屏障挡住第一击后也会有这段保护。</p>
+<p>普通敌人的入场动作约 0.62 至 0.95 秒，总机约 1.35 秒。它们还没开始追击时就能被命中。<a href="../02-fun/rhythm.html">读攻击节奏</a>　<a href="../02-fun/space.html">理解移动的取舍</a></p>
+<footer><a href="index.html">关卡设计</a><a href="../index.html">总览</a><a href="#">回到页首 ↑</a><span>夜班退货　/　2026.12</span></footer></main></body></html>
