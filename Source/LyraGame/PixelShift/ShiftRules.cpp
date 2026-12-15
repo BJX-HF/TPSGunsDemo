@@ -5,9 +5,9 @@ namespace Shift
 	const FMachine& Tool(ETool Id)
 	{
 		static const FMachine Data[] = {
-			{TEXT("赤隼"),TEXT("Falcon"),TEXT("快速连射，弱点伤害高"),18,.128f,1.04f,17,1},
-			{TEXT("双曜"),TEXT("Gemini"),TEXT("旋转金币，击退敌人"),2,.35f,1.08f,84,3},
-			{TEXT("潮汐"),TEXT("Tide"),TEXT("水龙卷，减速并持续伤害"),6,.70f,1.35f,40,0}
+			{TEXT("赤隼"),TEXT("Falcon"),TEXT("快速连射，弱点伤害高"),18,.128f,1.04f,26},
+			{TEXT("双曜"),TEXT("Gemini"),TEXT("旋转金币，击退敌人"),2,.35f,1.08f,125},
+			{TEXT("潮汐"),TEXT("Tide"),TEXT("水龙卷，减速并持续伤害"),6,.70f,1.35f,56}
 		};
 		return Data[int32(Id)];
 	}
@@ -28,33 +28,27 @@ namespace Shift
 	const FCard& Card(int32 Id)
 	{
 		static const FCard Deck[] = {
-			{TEXT("引爆增伤"),TEXT("引爆时，每层标记的伤害"),TEXT("从14点提高到22点")},
-			{TEXT("范围爆炸"),TEXT("引爆波及3.8米内的其他敌人"),TEXT("每次24点伤害，每人最多2次")},
-			{TEXT("满层爆发"),TEXT("引爆有3层标记的敌人"),TEXT("额外造成52点伤害")},
-			{TEXT("群体引爆"),TEXT("同时引爆至少2个敌人"),TEXT("引爆伤害提高65%")},
-			{TEXT("首击增伤"),TEXT("直接命中没有标记的敌人"),TEXT("额外造成26点伤害")},
 			{TEXT("近距增伤"),TEXT("直击9米内的敌人"),TEXT("伤害提高35%")},
-			{TEXT("满层追击"),TEXT("直接命中有3层标记的敌人"),TEXT("这次伤害提高75%")},
 			{TEXT("快速连射"),TEXT("射击间隔缩短22%"),TEXT("换弹时间缩短15%")},
 			{TEXT("过关护盾"),TEXT("立即获得30点护盾"),TEXT("每过一关再得15点")},
-			{TEXT("引爆回盾"),TEXT("引爆标记时获得6点护盾"),TEXT("每2.5秒最多触发一次")},
 			{TEXT("生命提升"),TEXT("生命上限增加35点"),TEXT("同时恢复35点生命")},
 			{TEXT("伤害减免"),TEXT("受到的伤害减少18%"),TEXT("对护盾和生命都有效")},
-			{TEXT("补满标记"),TEXT("1.5 秒内改打没标记的敌人"),TEXT("前一个敌人有1到2层就补满")},
-			{TEXT("双重标记"),TEXT("命中后，在5米内找无标记敌人"),TEXT("给最近的一个加 1 层标记")},
-			{TEXT("单体追击"),TEXT("光环只打中一个敌人时"),TEXT("加1层标记，已满就多打18点")},
 			{TEXT("分叉弹"),TEXT("开火时，左右各多一发"),TEXT("侧弹各有35%基础伤害")},
 			{TEXT("大号弹"),TEXT("弹体和水龙卷变大60%"),TEXT("主弹伤害提高25%")},
 			{TEXT("追踪弹"),TEXT("弹体转向准星附近的敌人"),TEXT("不能穿墙")},
 			{TEXT("贯穿弹"),TEXT("主弹能多穿过1个敌人"),TEXT("第二次命中造成65%伤害")},
-			{TEXT("冲击波"),TEXT("主目标+12伤害并被击退"),TEXT("4.2米内旁敌受48伤害")},
+			{TEXT("弹跳金币"),TEXT("主币命中，弹向6米内另一敌"),TEXT("弹跳一次，造成75%伤害")},
 			{TEXT("持久风暴"),TEXT("主水龙卷停留更久"),TEXT("停留时间增加0.6秒")},
 			{TEXT("连锁闪电"),TEXT("主弹命中，电击6米内另一敌"),TEXT("每级50%基础伤害")},
 			{TEXT("击杀爆炸"),TEXT("击败敌人，周围3米爆炸"),TEXT("每级60伤害，爆炸不连锁")},
 			{TEXT("屏障"),TEXT("每关挡住第一次受伤"),TEXT("进入下一关时恢复")},
 			{TEXT("火力提升"),TEXT("每级直击伤害+15%"),TEXT("按基础伤害计算")},
 			{TEXT("弱点增伤"),TEXT("命中弱点时额外增伤"),TEXT("每级增加35%基础伤害")},
-			{TEXT("过关修补"),TEXT("过关时额外恢复生命"),TEXT("每级恢复6点")}
+			{TEXT("过关修补"),TEXT("过关时额外恢复生命"),TEXT("每级恢复6点")},
+			{TEXT("旋转护刃"),TEXT("两片护刃绕身旋转"),TEXT("碰到敌人造成38伤害")},
+			{TEXT("火焰脚印"),TEXT("移动留下1.5秒火路"),TEXT("敌人踩上每0.35秒受22伤害")},
+			{TEXT("弱点落雷"),TEXT("主弹命中弱点立刻落雷"),TEXT("周围敌人受50%主弹伤害")},
+			{TEXT("支援机"),TEXT("自动攻击12米内的敌人"),TEXT("每0.8秒攻击一次，伤害24")}
 		};
 		static_assert(UE_ARRAY_COUNT(Deck)==CardCount);
 		static_assert(CardCount<=32);
@@ -228,18 +222,18 @@ namespace Shift
 		Wave=0;
 		BossFlags=0;
 		bBossDown=false;
-		bPending=bPendingAuto=bPendingMarked=bLostBatch=false;
-		bQuickRefill=bPostedInRefill=false;
-		bExpress=bRequest && !IsEndless() && Current!=ETool::Tide;
+		bExpress=bRequest && !IsEndless();
 		bBarrierReady=Has(EPerk::Barrier);
-		bRushPaired=false;
+		bRushFirst=false;
+		RoomStartKills=Stats.Kills;
 		bRequest=false;
 		SwitchDelay=Wait=Refill=Delay=0;
-		Protection=Insurance=0;
+		Protection=0;
 		Age=0;
-		PreviousTag=INDEX_NONE;
-		PreviousTagAge=0;
-		LastFilled=LastRecall=LastFire=100;
+		DroneReady=TrailTravel=0;
+		bTrailStarted=false;
+		FirePatches.Reset();
+		LastFilled=LastFire=100;
 		Boxes=Layout(Room);
 		Flights.Reset();
 		Mobs.Reset();
@@ -266,7 +260,9 @@ namespace Shift
 			return;
 		}
 
-		static constexpr EPerk Effects[]={EPerk::SplitShot,EPerk::HeavyShot,EPerk::SeekingShot,EPerk::Arc,EPerk::DeathBurst};
+		static constexpr EPerk OpeningEffects[]={EPerk::SplitShot,EPerk::HeavyShot,EPerk::SeekingShot,EPerk::Arc,EPerk::DeathBurst};
+		static constexpr EPerk Effects[]={EPerk::SplitShot,EPerk::HeavyShot,EPerk::SeekingShot,EPerk::Arc,EPerk::DeathBurst,
+			EPerk::Orbit,EPerk::Trail,EPerk::Thunder,EPerk::Drone};
 		static constexpr EPerk Offense[]={EPerk::Fast,EPerk::Close,EPerk::Power,EPerk::Precision};
 		static constexpr EPerk Defense[]={EPerk::Foam,EPerk::Night,EPerk::Cover,EPerk::Barrier,EPerk::Repair};
 		// Only the draft consumes this stream, so effects and firing cannot change the deal.
@@ -276,7 +272,7 @@ namespace Shift
 		const auto Pick=[&](const auto& Pool)
 		{
 			if (Next.Num()==OfferCount) { return false; }
-			TArray<int32,TInlineAllocator<5>> Available;
+			TArray<int32,TInlineAllocator<9>> Available;
 			int32 BestPriority=-1;
 			for (const EPerk Perk:Pool)
 			{
@@ -298,7 +294,16 @@ namespace Shift
 			return true;
 		};
 
-		Pick(Effects);
+		// The first wave shows all three projectiles. Offer a second one after the first boss
+		// without making players wait for every new effect to appear first.
+		if (Room==4 && !bAgain)
+		{
+			int32 Held=0;
+			for (const EPerk Perk:Projectile) { Held+=Has(Perk); }
+			if (Held==1) { Pick(Projectile); }
+		}
+		if (Room==0) { Pick(OpeningEffects); }
+		if (Next.IsEmpty()) { Pick(Effects); }
 		Pick(Offense);
 		Pick(Defense);
 		while (Next.Num()<OfferCount)
@@ -338,9 +343,7 @@ namespace Shift
 		if (State!=EState::Choice || Which<0 || Which>=int32(UE_ARRAY_COUNT(Offer))) { return false; }
 		const int32 Id=Offer[Which];
 		const bool bProjectile=Id>=int32(EPerk::SplitShot) && Id<=int32(EPerk::SeekingShot);
-		const bool bOrdinary=bProjectile || (Id>=int32(EPerk::Arc) && Id<CardCount) ||
-			Id==int32(EPerk::Close) || Id==int32(EPerk::Fast) || Id==int32(EPerk::Foam) ||
-			Id==int32(EPerk::Night) || Id==int32(EPerk::Cover);
+		const bool bOrdinary=Id>=0 && Id<CardCount && (Id<SpecialFirst || Id>=SpecialFirst+SpecialCount);
 		if (!bOrdinary || (FirstWaveDraft() && !bProjectile) || (Owned.Contains(Id) && !Stackable(Id))) { return false; }
 		ApplyCard(Id);
 		return true;
@@ -374,7 +377,12 @@ namespace Shift
 			{EPerk::SplitShot,EPerk::SeekingShot,TEXT("两侧的小弹也能追踪")},
 			{EPerk::HeavyShot,EPerk::SeekingShot,TEXT("大号弹也能转弯追踪")},
 			{EPerk::FalconPierce,EPerk::HeavyShot,TEXT("大号主弹也能贯穿")},
-			{EPerk::TideStorm,EPerk::HeavyShot,TEXT("水龙卷更大，也停得更久")}
+			{EPerk::GeminiBounce,EPerk::HeavyShot,TEXT("更大的金币也能弹向下一只")},
+			{EPerk::TideStorm,EPerk::HeavyShot,TEXT("水龙卷更大，也停得更久")},
+			{EPerk::Orbit,EPerk::HeavyShot,TEXT("两片护刃也会变大")},
+			{EPerk::Trail,EPerk::HeavyShot,TEXT("火路也会变宽")},
+			{EPerk::Thunder,EPerk::HeavyShot,TEXT("大号主弹的落雷更强")},
+			{EPerk::Drone,EPerk::Fast,TEXT("支援机也会打得更快")}
 		};
 		for (const FPair& Hint:Tips)
 		{
@@ -418,11 +426,9 @@ namespace Shift
 	void FSimulation::Equip(ETool NewTool)
 	{
 		if (!bShowroom || !Playing() || NewTool==Current || int32(NewTool)>=UE_ARRAY_COUNT(Ammo)) { return; }
-		const int32 Interrupted=bPending ? 1 : (Refill>0 ? (bPostedInRefill?3:2) : 0);
+		const int32 Interrupted=Refill>0?2:0;
 		Stats.Cancelled+=Interrupted!=0;
 		Current=NewTool;
-		bPending=bPendingAuto=bPendingMarked=bLostBatch=false;
-		bQuickRefill=bPostedInRefill=false;
 		LastFilled=100;
 		Refill=0;
 		SwitchDelay=.22f;
@@ -434,7 +440,7 @@ namespace Shift
 	FName FSimulation::Port() const
 	{
 		// Resolve the artist-authored pivot before the current charge is spent.
-		// The first stamp leaves L, the second R. Refill always restores L.
+		// The first coin leaves L, the second R. Refill always restores L.
 		if (Current==ETool::Gemini) { return Count()==1 ? TEXT("Gemini_SunR") : TEXT("Gemini_SunL"); }
 		return Current==ETool::Tide ? TEXT("Tide_Port") : TEXT("Falcon_Port");
 	}
@@ -448,8 +454,9 @@ namespace Shift
 
 	void FSimulation::EndActions()
 	{
-		bPending=bPendingAuto=bPendingMarked=bLostBatch=false;
-		bQuickRefill=bPostedInRefill=false;
+		FirePatches.Reset();
+		bTrailStarted=false;
+		TrailTravel=0;
 		Refill=SwitchDelay=Wait=0;
 		LastFire=LastFilled=100;
 		Flights.Reset();
@@ -459,44 +466,20 @@ namespace Shift
 	{
 		float D=Base*(1.f+.15f*Rank(EPerk::Power)+(bCore?.65f+.35f*Rank(EPerk::Precision):0.f));
 		if (Has(EPerk::Close) && FVector::DistSquared2D(Input.Hero,To.Pos)<=900.*900.) { D*=1.35f; }
-		if (Has(EPerk::Series) && To.Stamps>=3) { D*=1.75f; }
-		if (Has(EPerk::First) && !To.Stamps) { D+=26; }
 		if (!bCore && To.Type==EKind::Crab && To.Act!=EAct::Rest) { D*=.55f; }
 		return D;
 	}
 
-	bool FSimulation::RushPairAvailable() const
+	bool FSimulation::RushFirstAvailable() const
 	{
-		if (!bExpress || Room!=2 || bRushPaired || State!=EState::Fight || Wave!=0) { return false; }
-		return Remaining()>1 && Mobs.ContainsByPredicate([](const FParcel& P)
-		{
-			return P.Alive() && P.Type==EKind::Rush;
-		});
+		return bExpress && Room==2 && State==EState::Fight && Wave==0 && Stats.Kills==RoomStartKills &&
+			Mobs.ContainsByPredicate([](const FParcel& P){ return P.Alive() && P.Type==EKind::Rush; });
 	}
 
 	int32 FSimulation::RushScore() const
 	{
 		if (!bExpress) { return 0; }
-		return Room==2 && !bRushPaired?300:500;
-	}
-
-	float FSimulation::Refund(int32 Stamps,int32 Batch) const
-	{
-		float D=Stamps*(Has(EPerk::Steel)?22.f:14.f);
-		if (Stamps==3 && Has(EPerk::Full)) { D+=52; }
-		if (Batch>=2 && Has(EPerk::Batch)) { D*=1.65f; }
-		return bExpress ? D*1.25f : D;
-	}
-
-	int32 FSimulation::TotalMarked(int32* Stamps) const
-	{
-		int32 N=0, S=0;
-		for (const auto& P : Mobs)
-		{
-			if (P.Alive() && P.Stamps) { ++N; S+=P.Stamps; }
-		}
-		if (Stamps) { *Stamps=S; }
-		return N;
+		return Room==2 && bRushFirst?500:300;
 	}
 
 	int32 FSimulation::Remaining() const
@@ -515,6 +498,7 @@ namespace Shift
 	FFeedback& FSimulation::Event(EPulse What,const FVector& At,float Amount,int32 Who,EKind From,const FVector& End)
 	{
 		Events.Add({What,At,End,Who,Amount,From,Current});
+		Events.Last().EffectTime=Age;
 		return Events.Last();
 	}
 }

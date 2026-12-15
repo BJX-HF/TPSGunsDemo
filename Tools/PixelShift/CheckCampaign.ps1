@@ -4,9 +4,9 @@ param(
     [ValidateRange(1,9999)][int]$Set=930,
     [ValidateRange(1,999999)][int]$Seed=740711,
     [ValidateRange(720,2160)][int]$Height=900,
-    [ValidateSet(18,19,20)][int]$Weapon=18,
+    [ValidateSet(8,9,10)][int]$Weapon=8,
     [ValidateRange(0,50)][int]$Endless=3,
-    [ValidateRange(15,17)][int]$Opening,
+    [ValidateRange(5,7)][int]$Opening,
     [ValidateRange(30,120)][int]$Fps=60,
     [switch]$NoPhotos,
     [switch]$Film,
@@ -35,7 +35,7 @@ $Text=Get-Content -Raw -Encoding UTF8 -LiteralPath $Log
 Select-String -LiteralPath $Log -Pattern 'PixelShift (END |PERF|ENDLESS|CAMPAIGN|FILM|DIRECT)' | ForEach-Object { $_.Line }
 if ($Proc.ExitCode -ne 0 -or $Text -notmatch 'Log file closed' -or
     $Text -match 'Fatal error:|: Error:|Ensure condition failed:|PixelShift STATE=.*assist=1') { throw "Bad exit or assist in $Log" }
-$Id=$Weapon-18
+$Id=$Weapon-8
 if ($Text -notmatch "PixelShift BEGIN seed=$Seed tool=$Id" -or
     $Text -match "PixelShift (?:CHECK|STATE|ENTER).*? tool=(?!$Id\b)\d") { throw "Changed weapon in $Log" }
 if ($Explore -and $Text -match 'PixelShift END LOST ') { Write-Output 'Defeat recorded.'; return }

@@ -4,6 +4,7 @@ import math
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from vox import model, box, save
+from build_effects import make_effects
 
 # Unit-size primitives are scaled to world dimensions by each effect.
 model("Chip")
@@ -21,10 +22,6 @@ for i in range(56):
     theta = i * 360 / 56
     x, y = math.cos(math.radians(theta)), math.sin(math.radians(theta))
     box((x*98,y*98,0),(3,11.15,1.0),'FF7435',.8,rot=(0,0,theta))
-model('Alert',display=(0,720,0))
-for i in range(4):
-    for sign in (-1,1):
-        box((0,(3-i)*sign*6,i*6),(4,6,6),'FFA657',.85)
 model('Glint',display=(0,830,0))
 box((0,0,0),(7,7,7),'FFFFFF',1)
 for i in range(3):
@@ -41,12 +38,11 @@ for angle in range(0,360,90):
     y, z=math.cos(math.radians(angle)), math.sin(math.radians(angle))
     box((-10,14*y,14*z),(24,5,5),'FF6837',.65)
 
-# Film-facing motifs have coloured through-voxels. A turning slip or ring
-# retains its artwork on the reverse side, with no translucent backplate.
-def tiles(rows, palette, unit=2., depth=4., bottom=None):
+# Through-voxels keep the rotating warning visible from either side.
+def tiles(rows, palette, unit=2., depth=4.):
     assert len({len(row) for row in rows}) == 1
     width = len(rows[0])
-    z0 = -len(rows)*unit*.5 if bottom is None else bottom
+    z0 = -len(rows)*unit*.5
     for iy,row in enumerate(reversed(rows)):
         left = 0
         while left < width:
@@ -84,26 +80,9 @@ tiles([
 ], {'D':('421B31',.027), 'R':('EE273D',.33), 'O':('FF672D',.28),
     'G':('FFC441',.34), 'W':('FFF3C8',.36), 'S':('981D39',.10)},depth=9.)
 
-model('ReturnSlip',display=(0,1080,0))
-tiles([
-    '.DDDDDDDDDDDDDDD.',
-    'DDTTTTTTTTTTTTTDD',
-    'DTMWPPPPPPPPPWMTD',
-    'DTMMMWWWWWWWMMMTD',
-    'DTPPTMMWWWMMTPPTD',
-    'DTPPPTTMMMTTPPPTD',
-    'DTPPPPTTMTTPPPPTD',
-    'DTWWPPPTTTPPPWWTD',
-    'DTWWWWWWWWWWWWWTD',
-    'DDTTTTTTTTTTTTTDD',
-    '.DDDDDDDDDDDDDDD.',
-], {'D':('0B2B40',.018),'T':('097478',.04),'M':('23F2B6',.31),
-    'W':('FFF9DD',.26),'P':('FFEAB5',.14)})
-
 model('SunSeal',display=(0,1200,0))
 def sun(y,z):
-    # Four pores cut through the diagonal sectors. The open centre remains
-    # transparent at every phase so the face and its stamps are visible.
+    # Keep the impact point visible through the centre and four diagonal gaps.
     a,b=sorted((abs(y),abs(z)))
     r=math.hypot(a,b)
     if 25 <= b <= 32 and a <= (2 if b<29 else 1):
@@ -132,24 +111,6 @@ wing=[
 ]
 tiles([half[::-1]+'......'+half for half in wing],
     {'D':('143C6D',.035),'I':('72DDFD',.26),'W':('E8F9FF',.50),'C':('FF6A54',.16)})
-
-model('TideCrest',display=(0,1470,0))
-def crest(y,z):
-    # One crest lives above the pivot. Instances can turn independently
-    # around local X and keep clear gaps between adjacent arcs.
-    d=abs(y)
-    if (d,z) in {(19,50),(18,50),(14,53),(13,53),(6,54),(6,55)}: return 'W'
-    if (d,z) in {(19,49),(14,52),(5,54)}: return 'M'
-    h=round(math.sqrt(50**2-d*d))
-    lip=2 if d in (8,9,16,17) else 1 if d in (7,10,15,18) else 0
-    if z>h+lip or z<h-2: return '.'
-    if z==h-2: return 'D'
-    if z==h-1 or (lip and z==h): return 'M'
-    return 'W'
-
-tiles([''.join(crest(y,z) for y in range(-21,22)) for z in range(55,42,-1)],
-    {'D':('08718C',.065),'M':('36EAC7',.28),'W':('CAFFF2',.50)},bottom=85.)
-
 
 # One rigid spiral in Blender, with its pivot on the eye. A rendered instance
 # spins about local Z. All corners stay inside a radius of 100 cm, so both
@@ -193,4 +154,5 @@ for i in range(7):
     if i in (2, 3, 4):
         current(angle, radius, z+6, (6, 23, 4), 'BEFFF1', .34)
 
+make_effects(model, box)
 save('Signals')

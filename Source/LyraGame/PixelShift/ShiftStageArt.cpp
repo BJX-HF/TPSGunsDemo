@@ -36,6 +36,47 @@ namespace ShiftMotion
 		return Mass*((Act==EAct::Tell || Act==EAct::Lunge)?.32f:1.f);
 	}
 
+	// Keep the shell compressed while the first two frames of the hit are
+	// visible. The hinge and the loose parts peak later, in that order.
+	struct FImpactPose
+	{
+		float Snap,Spring,Flop,Lag;
+		float Squeeze,Rock;
+	};
+
+	static FImpactPose ImpactPose(float Age,float Force,EKind Type,EAct Act,float Slide)
+	{
+		const float Weight=Force*Give(Type,Act);
+		const float Snap=Weight*(1.f-FMath::SmoothStep(.019f,.065f,Age));
+		const float Spring=Weight*(Pulse(Age,0,.096f)-.32f*Pulse(Age,.081f,.078f));
+		const float Flop=Weight*(Pulse(Age,.009f,.093f)-.36f*Pulse(Age,.089f,.090f));
+		const float Lag=Weight*(Pulse(Age,.025f,.092f)-.29f*Pulse(Age,.104f,.088f));
+		const float Squeeze=Snap-.24f*Weight*Pulse(Age,.055f,.071f);
+		// The coin already moves the whole body. Keep the impact itself
+		// intact, easing just the extra tilt as the physical slide peaks.
+		const float Rock=(.44f*Snap+.92f*Spring)*(1.f-.40f*Slide);
+		return {Snap,Spring,Flop,Lag,Squeeze,Rock};
+	}
+
+	static FTransform ShellPose(const FParcel& P,const FImpactPose& Impact,
+		FVector Base,FRotator Angle,float Squash,float Arrival,FVector EyeOffset)
+	{
+		// Compress the front silhouette as well as the depth. Even a head-on
+		// hit must read when the view hides most of the backward rotation.
+		const float Width=1.f+.37f*(1.f-Squash);
+		const FVector Scale=FVector(Width,Width,Squash)*Arrival*
+			(FVector::OneVector-FVector(.105,.125,.16)*Impact.Squeeze);
+		FTransform Pose(Angle,Base,Scale);
+		// Bound the visible lens to the inner third of the same sphere used
+		// by Intersect. Allow a little travel on contact and pivot the rest of
+		// the shell around it. An arriving mesh grows from the floor as before.
+		const FType& Shape=Kind(P.Type);
+		const FVector Anchor=Arrival==1.f?P.Core():FMath::Lerp(P.Base(),P.Core(),double(Arrival));
+		const FVector Drift=Pose.TransformPosition(Shape.Eye+EyeOffset)-Anchor;
+		Pose.AddToTranslation(Drift.GetClampedToMaxSize(Shape.Core*.32*Arrival)-Drift);
+		return Pose;
+	}
+
 	static FTransform CastPose(const FTransform& Palm,ETool ToolId,float Age)
 	{
 		// Start exactly at the socket. This offset is visual only and never
@@ -56,17 +97,19 @@ namespace ShiftMotion
 
 void FShiftRig::React(const FFeedback& Event,const FVector& Origin)
 {
-	if (Event.bVortexTick || Event.Amount<=0.f) { return; }
-	const bool bRelay=Event.bArc || Event.bDeathBurst || Event.bPierced;
+	if (Event.bVortexTick || Event.PerkSource==EPerkSource::Trail || Event.Amount<=0.f) { return; }
+	const bool bRelay=Event.bArc || Event.bDeathBurst || Event.bPierced || Event.bBounced;
 	const FVector Direction=(Event.Pos-(bRelay?Event.End:Origin)).GetSafeNormal2D();
 	float Strength=Event.Device==ETool::Falcon?.86f:(Event.Device==ETool::Gemini?1.28f:1.14f);
-	if (Event.What==EPulse::Core) { Strength*=1.18f; }
-	if (Event.What==EPulse::Link) { Strength=1.07f; }
-	if (Event.What==EPulse::Burst) { Strength=Event.bDeathBurst?1.12f:(Event.bArc?.84f:.68f); }
+	if (Event.bBounced) { Strength=1.07f; }
+	if (Event.What==EPulse::Core) { Strength*=1.26f; }
+	// Indirect contacts never outrank even a normal direct hit. Protect its
+	// return stroke from a late side hit without suppressing the next shot.
+	const bool bIndirect=Event.What==EPulse::Burst || Event.bSecondary;
+	if (Event.What==EPulse::Burst) { Strength=Event.bDeathBurst?.84f:(Event.bArc?.76f:.68f); }
 	if (Event.bSecondary) { Strength*=.48f; }
-	// A weaker side contact must not restart the larger impact. Equal hits
-	// from the same simulation slice share the first direction.
-	if (HitAge<.078f && HitForce>=Strength) { return; }
+	if (HitAge<(bIndirect?.133f:.078f) && HitForce>=Strength) { return; }
+	bBladeContact=Event.PerkSource==EPerkSource::Orbit;
 	HitForce=Strength;
 	HitDirection=Direction;
 	HitAge=0;
@@ -89,6 +132,7 @@ void FShiftRig::Reset()
 	HitDirection=FVector::ZeroVector;
 	HitAge=100;
 	HitForce=0;
+	bBladeContact=false;
 }
 
 UStaticMeshComponent* FPixelRun::Part(FName Name,USceneComponent* Parent,bool bShadow)
@@ -195,6 +239,7 @@ void FPixelRun::BuildRoom(int Room,bool bDisplay)
 		Collision->SetBoxExtent(B.Half);
 		Collision->SetRelativeLocation(B.Center);
 		Collision->SetCollisionProfileName(TEXT("BlockAllDynamic"));
+		Collision->SetCollisionResponseToChannel(ECC_Camera,ECR_Ignore);
 		Collision->SetCanEverAffectNavigation(false);
 		Collision->SetGenerateOverlapEvents(false);
 		Collision->SetHiddenInGame(true);
@@ -268,9 +313,23 @@ void FPixelRun::BuildRoom(int Room,bool bDisplay)
 
 void FPixelRun::UpdateStageProps(float Dt)
 {
+	if (Sim.State==EState::Lobby) { return; }
 	for (int32 Index=0;Index<Sim.Boxes.Num() && Index<Cargo.Num();++Index)
 	{
 		const auto& B=Sim.Boxes[Index];
+		if (B.Active())
+		{
+			auto* Mesh=Cargo[Index];
+			const double Floor=B.bCameraCut ? FMath::Min(0.,14.-2.*B.Half.Z) : 0.;
+			const FVector Previous=Mesh->GetRelativeLocation();
+			if (Previous.Z!=Floor)
+			{
+				// Expose the shoulder immediately, then restore the full silhouette.
+				const double Height=B.bCameraCut ? Floor : FMath::FInterpConstantTo(Previous.Z,0.,double(Dt),3100.);
+				Mesh->SetRelativeLocation(FVector(B.Center.X,B.Center.Y,Height));
+			}
+			continue;
+		}
 		if (!B.Active() && Cargo[Index]->IsVisible())
 		{
 			Cargo[Index]->SetVisibility(false);
@@ -400,44 +459,39 @@ void FPixelRun::PoseMob(FShiftRig& Rig,const FParcel& P)
 	const float H=FMath::Clamp(P.Flash/.082f,0.f,1.f);
 	// Store the impact vector in world space. Turning toward the player during
 	// recovery must not drag an earlier side hit around with the face.
-	const auto Pulse=[&Rig](float Delay,float Span)
-	{
-		return ShiftMotion::Pulse(Rig.HitAge,Delay,Span);
-	};
 	const FVector Forward=P.Heading();
 	const FVector Direction=Rig.HitDirection.IsNearlyZero()?-Forward:Rig.HitDirection;
 	const float Side=float(FVector::DotProduct(Direction,FVector::CrossProduct(FVector::UpVector,Forward)));
 	const float Front=float(-FVector::DotProduct(Direction,Forward));
-	const float Give=Rig.HitForce*ShiftMotion::Give(P.Type,P.Act);
-	const float Snap=Give*FMath::Square(FMath::Max(0.f,1.f-Rig.HitAge/.072f));
-	const float Spring=Give*(Pulse(0,.083f)-.33f*Pulse(.074f,.102f));
-	const float Flop=Give*(Pulse(.014f,.097f)-.38f*Pulse(.095f,.115f));
-	const float Lag=Give*(Pulse(.038f,.099f)-.32f*Pulse(.119f,.106f));
-	// The physical slide is already in P.Base(). Limit the second, purely
-	// visual tilt so the face stays on its target while the limbs follow through.
 	const bool bFlying=P.Type==EKind::Bee || P.Type==EKind::Rush;
 	const float Lean=P.PushLeft>0?FMath::Sin(UE_PI*P.PushLeft/CoinMotion::PushTime):0.f;
-	const float Body=(1.f-.4f*Lean)*FMath::Min(1.f,(bFlying?.70f:.98f)/FMath::Max(.01f,Give));
-	const float Rock=(Snap*.55f+Spring)*Body;
+	const auto Impact=ShiftMotion::ImpactPose(Rig.HitAge,Rig.HitForce,P.Type,P.Act,Lean);
+	const float Snap=Impact.Snap,Spring=Impact.Spring,Flop=Impact.Flop,Lag=Impact.Lag,Rock=Impact.Rock;
 	const bool bRanged=P.Type!=EKind::Runner && P.Type!=EKind::Crab;
 	const float Released=bRest && bRanged?FMath::Max(0.f,P.Span-P.Timer):1.f;
 	const float Launch=ShiftMotion::Pulse(Released,0,.16f);
 	const float Charge=bTell?P.Progress():FMath::Square(FMath::Max(0.f,1.f-Released/.096f));
 	float Arrival=1;
 	if (P.Act==EAct::Arrive) { Arrival=FMath::Clamp(P.Progress()*2.f,.03f,1.f); }
-	FVector Base=P.Base()+Direction*((Snap*3.3f+Spring*4.6f)*Body);
-	FRotator Angle(Front*Rock*4.7f,P.Yaw+Side*Rock*3.4f,Side*Rock*5.8f);
-	float Squash=1-.105f*Snap+.046f*Spring;
+	FVector Base=P.Base();
+	FRotator Angle(Front*Rock*9.f,P.Yaw+Side*Rock*4.f,Side*Rock*9.f);
+	float Squash=1.f;
+	FVector EyeOffset=FVector::ZeroVector;
 	if (P.Type==EKind::Runner)
 	{
 		const float Brace=FMath::Clamp(.88f*Snap+Spring*.96f+(P.PushLeft>0?P.PushLeft/CoinMotion::PushTime:0.f),0.f,1.f);
 		const float Stride=bRunning?Beat*(1-Brace):0;
-		Squash-=Charge*.3f;
+		// Keep the feet on the ground when folding into the warning stance.
+		// Most of the wind-up comes from the long ears above the lens.
+		Squash-=Charge*.13f;
 		Base.Z+=FMath::Abs(Stride)*8;
-		Angle.Pitch-=Charge*9;
-		Angle.Roll+=Stride*5+Spring*2*Body;
-		Rig.Pose(TEXT("EarL"),FRotator(-10+Breath*5-26*Charge+Flop*34,0,Beat*5+Flop*(17-12*Side)));
-		Rig.Pose(TEXT("EarR"),FRotator(-8+Breath*7-26*Charge+Lag*29,0,-Beat*5-Lag*(16+12*Side)));
+		Angle.Pitch-=Charge*4.5f;
+		Angle.Roll+=Stride*5+Rock*3;
+		// Fold the ear roots in with the lid, then let the tips whip back
+		// out of phase. Their outline remains visible above the contact FX.
+		const float Fold=Snap*11.f;
+		Rig.Pose(TEXT("EarL"),FRotator(-10+Breath*5-26*Charge+Flop*34,0,Beat*5+Fold+Flop*(17-12*Side)));
+		Rig.Pose(TEXT("EarR"),FRotator(-8+Breath*7-26*Charge+Lag*29,0,-Beat*5-Fold-Lag*(16+12*Side)));
 		Rig.Pose(TEXT("FootL"),FRotator(Stride*13-Brace*10,0,0),FVector(Stride*17+Brace*8,-Brace*4,FMath::Max(0.f,Stride*10)));
 		Rig.Pose(TEXT("FootR"),FRotator(-Stride*13-Brace*6,0,0),FVector(-Stride*17-Brace*6,Brace*4,FMath::Max(0.f,-Stride*10)));
 	}
@@ -446,8 +500,8 @@ void FPixelRun::PoseMob(FShiftRig& Rig,const FParcel& P)
 		const float Wing=FMath::Sin(Time*27)*26*(1-Charge)+16*Charge+Launch*19;
 		Rig.Pose(TEXT("WingL"),FRotator(0,Charge*29+Spring*21,Wing-37*Flop));
 		Rig.Pose(TEXT("WingR"),FRotator(0,-Charge*29-Spring*21,-Wing+34*Lag));
-		Angle.Roll+=Breath*5+Spring*Body*(P.Type==EKind::Bee?7:-6);
-		Base.Z-=Spring*9*Body;
+		Angle.Roll+=Breath*5+Rock*(P.Type==EKind::Bee?6:-5);
+		Base.Z-=Rock*6;
 		Angle.Pitch+=Charge*12-Launch*6;
 	}
 	else if (P.Type==EKind::Whale)
@@ -461,16 +515,7 @@ void FPixelRun::PoseMob(FShiftRig& Rig,const FParcel& P)
 	}
 	else if (P.Type==EKind::Crab)
 	{
-		// The Blender wheel radius is 34 cm. Integrate signed travel rather than
-		// multiplying age by a state-dependent speed, which snaps at each transition.
-		if (Sim.State!=EState::Lobby && P.Act!=EAct::Arrive)
-		{
-			const double Travel=FVector::DotProduct(Base-Rig.Root->GetComponentLocation(),P.Heading());
-			Rig.WheelDegrees=float(FRotator::NormalizeAxis(Rig.WheelDegrees-FMath::RadiansToDegrees(Travel/34.)));
-		}
 		const float Open=(bRest?41:6*Breath-18*Charge)+Flop*24;
-		Rig.Pose(TEXT("WheelL"),FRotator(Rig.WheelDegrees,0,0));
-		Rig.Pose(TEXT("WheelR"),FRotator(Rig.WheelDegrees,0,0));
 		Rig.Pose(TEXT("ClawL"),FRotator(25*Charge+Spring*(32-13*Side),-Open,Flop*11));
 		Rig.Pose(TEXT("ClawR"),FRotator(25*Charge+Spring*(32+13*Side),Open,-Lag*11));
 		Angle.Pitch+=bRest?-7:0;
@@ -484,8 +529,8 @@ void FPixelRun::PoseMob(FShiftRig& Rig,const FParcel& P)
 		Rig.Pose(TEXT("ClawL"),FRotator(-Tilt*.74f,Reach,Beat*5));
 		Rig.Pose(TEXT("ClawR"),FRotator(-Tilt*.74f,-Reach,Beat*5));
 		Rig.Pose(TEXT("Crown"),FRotator(Flop*8,0,Side*Lag*9),FVector(0,0,Breath*3+Charge*21+Flop*51));
-		Rig.Pose(TEXT("Core"),FRotator::ZeroRotator,FVector(Charge*12-Rock*12,0,0));
-		Squash=1-.050f*Snap+.018f*Spring;
+		EyeOffset.X=Charge*12-Rock*12;
+		Rig.Pose(TEXT("Core"),FRotator::ZeroRotator,EyeOffset);
 	}
 	if (P.PushLeft>0)
 	{
@@ -493,18 +538,30 @@ void FPixelRun::PoseMob(FShiftRig& Rig,const FParcel& P)
 		Angle.Pitch-=FVector::DotProduct(P.Heading(),Tilt);
 		Angle.Roll+=FVector::DotProduct(FVector::CrossProduct(FVector::UpVector,P.Heading()),Tilt);
 	}
-	const float Width=1+.37f*(1-Squash);
-	Rig.Root->SetWorldTransform(FTransform(Angle,Base,FVector(Width,Width,Squash)*Arrival));
+	const FTransform BodyPose=ShiftMotion::ShellPose(P,Impact,Base,Angle,Squash,Arrival,EyeOffset);
+	if (P.Type==EKind::Crab)
+	{
+		// Compare two displayed poses so pivot correction cannot accumulate
+		// extra wheel rotation when the shell tips and returns in place.
+		if (Sim.State!=EState::Lobby && P.Act!=EAct::Arrive)
+		{
+			const double Travel=FVector::DotProduct(BodyPose.GetLocation()-Rig.Root->GetComponentLocation(),Forward);
+			Rig.WheelDegrees=float(FRotator::NormalizeAxis(Rig.WheelDegrees-FMath::RadiansToDegrees(Travel/34.)));
+		}
+		Rig.Pose(TEXT("WheelL"),FRotator(Rig.WheelDegrees,0,0));
+		Rig.Pose(TEXT("WheelR"),FRotator(Rig.WheelDegrees,0,0));
+	}
+	Rig.Root->SetWorldTransform(BodyPose);
 	const bool bMachine=P.Type==EKind::Boss;
 	// The primary hit lights the silhouette before the limbs spring back.
 	// Water ticks may use the small flash but never restart the pose.
 	const float Contact=FMath::Clamp((.079f-Rig.HitAge)/.054f,0.f,1.f);
-	const float Hit=FMath::Max(FMath::Square(H)*.63f,FMath::Square(Contact)*FMath::Min(Rig.HitForce,1.24f));
+	const float Hit=Rig.ContactLight()*FMath::Max(FMath::Square(H)*.63f,FMath::Square(Contact)*FMath::Min(Rig.HitForce,1.24f));
 	const float Tell=bTell?1+Beat:0.f;
-	Rig.Glow->SetScalarParameterValue(TEXT("Flash"),Hit*(bMachine?.16f:.21f)+Tell*(bMachine?.03f:.045f));
+	Rig.Glow->SetScalarParameterValue(TEXT("Flash"),Hit*(bMachine?.16f:.15f)+Tell*(bMachine?.03f:.045f));
 	if (Rig.ShellGlow)
 	{
-		Rig.ShellGlow->SetScalarParameterValue(TEXT("Flash"),Hit*(bMachine?.083f:.056f)+Tell*(bMachine?.016f:.009f));
+		Rig.ShellGlow->SetScalarParameterValue(TEXT("Flash"),Hit*(bMachine?.083f:.043f)+Tell*(bMachine?.016f:.009f));
 	}
 }
 
@@ -576,6 +633,43 @@ namespace ShiftMotion
 		Event.What=EPulse::Core;
 		Rig.React(Event,FVector::ZeroVector);
 		TestTrue(TEXT("A weak point is stronger"),Rig.HitForce>First);
+		const auto Normal=[First](float Age)
+		{
+			return ImpactPose(Age,First,EKind::Runner,EAct::Chase,0.f);
+		};
+		const auto Strike=Normal(0),Tilt=Normal(.048f),Return=Normal(.120f),Rest=Normal(.20f);
+		const auto Heavy=ImpactPose(.048f,Rig.HitForce,EKind::Runner,EAct::Chase,0.f);
+		FParcel Runner;
+		Runner.Action(EAct::Chase,1);
+		const FVector Scale=ShellPose(Runner,Strike,Runner.Base(),FRotator(0,Runner.Yaw,0),1,1,FVector::ZeroVector).GetScale3D();
+		TestTrue(TEXT("Normal contact compresses the visible width and height immediately"),
+			Scale.Y<.90 && Scale.Z<.87 && Scale.X<1.);
+		TestTrue(TEXT("Compression survives a 30 Hz frame before the hinge peaks"),
+			Normal(1.f/60).Squeeze==Strike.Squeeze && Normal(1.f/30).Squeeze>Strike.Squeeze*.70f &&
+			Tilt.Squeeze<Strike.Squeeze*.4f && Tilt.Rock>Strike.Rock*2.f);
+		TestTrue(TEXT("Heavy tilt exceeds normal tilt and the tips follow the shell"),
+			Heavy.Rock>Tilt.Rock*1.2f && Tilt.Flop>Tilt.Lag && Normal(.070f).Lag>Normal(.070f).Flop);
+		TestTrue(TEXT("One counter-motion then complete rest"),
+			Normal(.09f).Squeeze<0 && Return.Rock<0 && -Return.Rock<Tilt.Rock*.4f &&
+			Rest.Squeeze==0 && Rest.Rock==0 && Rest.Flop==0 && Rest.Lag==0);
+		for (EKind Type:{EKind::Runner,EKind::Bee,EKind::Rush,EKind::Whale,EKind::Crab,EKind::Boss})
+		{
+			FParcel Target;
+			Target.Type=Type;
+			Target.Yaw=137.f;
+			Target.Pos=FVector(85,-222,31);
+			Target.Action(EAct::Chase,1);
+			const auto& Shape=Kind(Type);
+			for (float Age:{0.f,.033f,.048f,.09f,.12f,.20f})
+			{
+				const auto Pose=ImpactPose(Age,1.28f*1.26f,Type,Target.Act,0.f);
+				const FVector Offset=Type==EKind::Boss?FVector(-12*Pose.Rock,0,0):FVector::ZeroVector;
+				const FRotator Lean(9*Pose.Rock,Target.Yaw,9*Pose.Rock);
+				const FTransform Body=ShellPose(Target,Pose,Target.Base(),Lean,1,1,Offset);
+				TestTrue(TEXT("Even combined pitch and roll keep the visible lens inside the core"),
+					FVector::Dist(Body.TransformPosition(Shape.Eye+Offset),Target.Core())<=Shape.Core*.321);
+			}
+		}
 		Rig.HitAge=.035f;
 		Event.bSecondary=true;
 		Rig.React(Event,FVector(80,40,0));
@@ -589,6 +683,10 @@ namespace ShiftMotion
 		TestEqual(TEXT("Sustained water does not replay the full motion"),Rig.HitAge,.25f);
 		Event.bVortexTick=false;
 		Event.What=EPulse::Burst;
+		Event.PerkSource=EPerkSource::Trail;
+		Rig.React(Event,FVector::ZeroVector);
+		TestEqual(TEXT("A fire tick leaves a resting rig alone"),Rig.HitAge,.25f);
+		Event.PerkSource=EPerkSource::None;
 		Event.End=FVector(80,-15,40);
 		Event.bArc=true;
 		Rig.React(Event,FVector::ZeroVector);
@@ -598,6 +696,40 @@ namespace ShiftMotion
 		Event.End=FVector(80,15,40);
 		Rig.React(Event,FVector::ZeroVector);
 		TestTrue(TEXT("Blast travels away from the defeated target"),Rig.HitDirection.Equals(-FVector::RightVector));
+		Event.bDeathBurst=false;
+		Event.PerkSource=EPerkSource::Orbit;
+		Rig.HitAge=.25f;
+		Rig.React(Event,FVector::ZeroVector);
+		TestTrue(TEXT("Blade contact leaves the shell readable without losing force"),Rig.ContactLight()==.40f && Rig.HitForce==.68f);
+		Event.What=EPulse::Hit;
+		Event.PerkSource=EPerkSource::None;
+		Rig.React(Event,FVector::ZeroVector);
+		TestTrue(TEXT("A simultaneous projectile gets its full light"),Rig.ContactLight()==1.f);
+		Event.PerkSource=EPerkSource::Orbit;
+		Event.What=EPulse::Burst;
+		Rig.React(Event,FVector::ZeroVector);
+		TestTrue(TEXT("A following blade cannot dim that hit"),Rig.ContactLight()==1.f);
+		FFeedback Plain{};
+		Plain.Device=ETool::Falcon;
+		Plain.What=EPulse::Hit;
+		Plain.Pos=FVector(100,0,0);
+		Plain.Amount=26;
+		Rig.HitAge=.25f;
+		Rig.React(Plain,FVector::ZeroVector);
+		Rig.HitAge=.092f;
+		Event.PerkSource=EPerkSource::None;
+		Event.bDeathBurst=true;
+		Rig.React(Event,FVector::ZeroVector);
+		TestTrue(TEXT("A late blast cannot flatten the primary rebound"),
+			Rig.HitAge==.092f && Rig.HitForce==First && Rig.HitDirection.Equals(FVector::ForwardVector));
+		Rig.React(Plain,FVector::ZeroVector);
+		TestEqual(TEXT("The next rapid direct hit can still start immediately"),Rig.HitAge,0.f);
+		Rig.HitAge=.25f;
+		Plain.bBounced=true;
+		Plain.Device=ETool::Gemini;
+		Plain.End=FVector(100,55,0);
+		Rig.React(Plain,FVector::ZeroVector);
+		TestTrue(TEXT("A bounce leans away from the first recipient"),Rig.HitDirection.Equals(-FVector::RightVector));
 		TestTrue(TEXT("Boss resists displacement"),Give(EKind::Boss,EAct::Chase)<.25f);
 		TestTrue(TEXT("Warning and lunge retain their line"),
 			Give(EKind::Crab,EAct::Lunge)==Give(EKind::Crab,EAct::Tell) &&

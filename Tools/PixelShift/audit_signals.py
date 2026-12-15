@@ -8,7 +8,8 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from audit_cast import verify_part
+from audit_cast import export_fbx, verify_part
+from build_effects import NAMES, check_effect
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'SourceArt' / 'PixelShift'
@@ -20,14 +21,16 @@ def check():
     manifest = json.loads((SOURCE / 'Signals.json').read_bytes())
     items = {m['name']:m for m in manifest['meshes']}
     meshes = {o.name:o for o in SCENE.objects if o.type == 'MESH'}
-    assert len(items) == len(manifest['meshes']) == 12
-    assert 'Vortex' in items
+    assert len(items) == len(manifest['meshes'])
+    assert items.keys() == {'Chip','DottedRing','Radius','Glint','Bolt','Mail',
+                            'SunSeal','RushWing','Vortex'} | NAMES
     assert items.keys() == meshes.keys()
-    sizes = {'RushWing':(4,40,16), 'ReturnSlip':(4,34,22), 'SunSeal':(4,130,130)}
+    sizes = {'RushWing':(4,40,16), 'SunSeal':(4,130,130)}
     count = 0
     for name, part in items.items():
         blocks = list(verify_part(part, meshes[name]))
         count += len(blocks)
+        check_effect(name, part, blocks)
         if name == 'Vortex':
             assert part['pivot'] == [0,0,0]
             assert 90 <= len(blocks) <= 125
@@ -51,12 +54,11 @@ def check():
             assert light == [-10,-8,-2,0,2,4,6,8], light
             print('MOTIF',name,len(blocks),'two matching warning faces and a detached dot')
             continue
-        if name not in sizes and name != 'TideCrest':
+        if name not in sizes:
             continue
         assert part['pivot'] == [0,0,0] and len({b.rgb for b in blocks}) >= 3
         assert all(b.lo[0] == -2 and b.hi[0] == 2 for b in blocks)
-        if name in sizes:
-            assert tuple(meshes[name].dimensions) == sizes[name]
+        assert tuple(meshes[name].dimensions) == sizes[name]
         if name == 'RushWing':
             assert all(b.hi[1] <= -6 or b.lo[1] >= 6 for b in blocks)
         if name == 'SunSeal':
@@ -64,8 +66,6 @@ def check():
                 # The nearest point on the YZ rectangle must leave the centre open.
                 r2 = sum(max(0,b.lo[k],-b.hi[k])**2 for k in (1,2))
                 assert r2 > 37**2, b.label
-        if name == 'TideCrest':
-            assert min(b.lo[2] for b in blocks) >= 85 and max(b.hi[2] for b in blocks) <= 111
         print('MOTIF',name,len(blocks),'bounds',tuple(meshes[name].dimensions))
     print('PASS',len(items),'signals',count,'cuboids',count*8,'vertices')
     return meshes
@@ -76,7 +76,7 @@ def plate(meshes):
     for obj in meshes.values():
         obj.hide_render = True
     for name, y, scale in [('RushWing',-210,2.85),('SunSeal',-70,.91),
-                           ('Vortex',70,.60),('ReturnSlip',210,3.)]:
+                           ('Vortex',70,.60),('Mail',210,2.42)]:
         obj = meshes[name]
         obj.hide_render = False
         obj.location = (0,-y,0)
@@ -117,5 +117,6 @@ def plate(meshes):
 
 if __name__ == '__main__':
     objects=check()
+    export_fbx()
     if '--' in sys.argv and 'plate' in sys.argv[sys.argv.index('--')+1:]:
         plate(objects)

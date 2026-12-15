@@ -156,7 +156,7 @@ namespace Shift
 				Event(EPulse::Bee,P.Core(),0,P.Id,P.Type);
 			}
 			P.Shots++;
-			P.Ready=bBoss ? (bFast?1.16f:1.78f) : (bBee?2.06f:2.77f);
+			P.Ready=bBoss ? (bFast?1.16f:1.78f) : (bBee?2.06f:3.58f);
 			P.Action(EAct::Rest,bDrop?.8f:.46f);
 			return;
 		}
@@ -169,7 +169,8 @@ namespace Shift
 		if (P.Ready<=0 && bClose && (bCanSee || bBoss || bWhale))
 		{
 			const float Windup=bRunner?.48f:(bCrab?.86f:(bDrop?.61f:(bBoss?.90f:.73f)));
-			const float Lead=bMelee?(bCrab?.27f:.13f):(bDrop?.42f:.70f);
+			// Keep the whale's landing close to the position visible at its windup.
+			const float Lead=bMelee?(bCrab?.27f:.13f):(bWhale?.12f:(bDrop?.42f:.70f));
 			const FVector Offset=(HeroVelocity*Lead).GetClampedToMaxSize2D(bMelee?105.f:265.f);
 			FVector AimPoint=Input.Hero+Offset;
 			if (bDrop)

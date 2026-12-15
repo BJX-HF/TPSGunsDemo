@@ -1,24 +1,24 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../site.css"><title>构筑让谁更自由 · PIXEL SHIFT</title></head><body><main>
 <nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">乐趣分析</a><a href="../01-research/index.html">回看资料库</a></nav>
-<header><p class="eyebrow">02　/　乐趣拆解　·　05</p><h1>构筑让谁更自由</h1><p class="lead">同一个“命中后连锁”，放在慢速大效果和快速多段效果上，可能相差几十倍。先规定一次动作能拿几次奖励，才谈得上玩家是否愿意换装。</p></header>
+<header><p class="eyebrow">02　/　乐趣拆解　·　05</p><h1>构筑让谁更自由</h1><p class="lead">同一个“命中后连锁”，放在慢速大效果和快速多段效果上，可能相差几十倍。先规定每次出手能影响哪些敌人，再比较同一张卡对不同开局的价值。</p></header>
 <h2>同一件事，按哪一层计数</h2><p>假设只比较游戏里的直接命中。A 每次动作都会产生多段判定，B 每次只有一段。设每段相互独立，命中机会相同。下表可以直接调参。它用于比较触发口径，不代表任何竞品或当前工程的实测值。</p>
 <div class="grid"><article><h3>多段动作</h3><label for="av">每秒动作数　<output id="avo">4</output></label><input type="range" id="av" min="1" max="16" value="4"><label for="an">每次判定段数　<output id="ano">5</output></label><input type="range" id="an" min="1" max="12" value="5"><label for="ap">单段命中率 %　<output id="apo">70</output></label><input type="range" id="ap" min="0" max="100" value="70"></article><article><h3>单段动作</h3><label for="bv">每秒动作数　<output id="bvo">2</output></label><input type="range" id="bv" min="1" max="16" value="2"><label for="bn">每次判定段数　<output id="bno">1</output></label><input type="range" id="bn" min="1" max="12" value="1"><label for="bp">单段命中率 %　<output id="bpo">90</output></label><input type="range" id="bp" min="0" max="100" value="90"></article></div>
 <table aria-live="polite"><thead><tr><th>每秒期望次数</th><th>A</th><th>B</th><th>A 相对 B</th></tr></thead><tbody id="procs"></tbody></table>
 <script>
 const el=id=>document.getElementById(id), compute=key=>{
  let [v,n,p]=['v','n','p'].map(k=>{let x=+el(key+k).value;el(key+k+'o').textContent=x;return x});p/=100;
- return [v*n*p,v*(1-Math.pow(1-p,n)),p];
+ return [v*n*p,v*(1-Math.pow(1-p,n)),v*p];
 };
 function recalc(){let a=compute('a'),b=compute('b');
-el('procs').innerHTML=['每个命中段均触发','一次动作最多一次','按归一化命中份额累计'].map((t,i)=>'<tr><td>'+t+'</td><td>'+a[i].toFixed(2)+'</td><td>'+b[i].toFixed(2)+'</td><td>'+(b[i]?(a[i]/b[i]).toFixed(2)+' 倍':'分母为零')+'</td></tr>').join('')}
+el('procs').innerHTML=['每个命中段均触发','一次动作最多一次','只看主弹首次接触'].map((t,i)=>'<tr><td>'+t+'</td><td>'+a[i].toFixed(2)+'</td><td>'+b[i].toFixed(2)+'</td><td>'+(b[i]?(a[i]/b[i]).toFixed(2)+' 倍':'分母为零')+'</td></tr>').join('')}
 document.querySelectorAll('input').forEach(x=>x.addEventListener('input',recalc));recalc()
 </script>
-<ul><li><strong>逐段计数</strong>。每秒动作数 × 段数 × 命中率。最能保留多段身份，但会把本就频繁的事件再放大。</li><li><strong>同动作只认一次</strong>。每秒动作数 × [1 − (1 − 命中率)<sup>段数</sup>]。能制止同一动作重复领取，不会消除动作频率差。若多段判定高度相关，这个独立近似会偏高。</li><li><strong>按份额累计</strong>。每个成功段贡献 1 ÷ (每秒动作数 × 段数)，蓄满 1 点触发。长时间连续动作下期望速度接近命中率。它压平节奏差，并可能使单次大动作等候过久，只适合确实想统一的效果。表格给出长期平均，不是每一秒必定触发。</li></ul>
-<h2>换装自由要从三个角度检查</h2><table><thead><tr><th>参考</th><th>保留的部分</th><th>刻意改变的部分</th><th>对单人原型的约束</th></tr></thead><tbody><tr><td><a href="../01-research/action/shoulders.html">Shoulders of Giants</a></td><td>玩家可以从两位搭档看出不同动作职责。</td><td>局内能力改变接近、位移和进攻顺序。</td><td>用装备轮廓与攻击形态承担差异，别让玩家为识别当前动作去翻菜单。</td></tr><tr><td><a href="../01-research/action/valhalla.html">英灵神殿</a></td><td>已熟悉的基础动作在新尝试中仍能使用。</td><td>每次出发的部分选择和临时强化。</td><td>习惯的移动、观察、瞄准继续生效。重开主要清理临时选择。</td></tr><tr><td><a href="../01-research/action/spire.html">杀戮尖塔</a></td><td>选择历史让下一张牌有上下文。</td><td>路径与后续选项改变当前最缺的功能。</td><td>给下一场的主要威胁预告，减少盲选，不给成品答案。</td></tr><tr><td><a href="../01-research/rooms/archvale.html">Archvale</a></td><td>玩家已经投入的学习和养成。</td><td>新装备需要新的动作习惯，专属投入还会加大更换成本。</td><td>能按下按键不等于有换装自由。已取得的通用强化应能继续工作。</td></tr></tbody></table>
+<ul><li><strong>逐段计数</strong>。每秒动作数 × 段数 × 命中率。最能保留多段身份，但会把本就频繁的事件再放大。</li><li><strong>同动作只认一次</strong>。每秒动作数 × [1 − (1 − 命中率)<sup>段数</sup>]。能制止同一动作重复领取，不会消除动作频率差。若多段判定高度相关，这个独立近似会偏高。</li><li><strong>只看主弹首次接触</strong>。每秒动作数 × 单段命中率。设每次出手只有第一段属于主弹，其他都是侧弹或后续伤害。主弹打空时，即使侧弹命中也没有这次连锁机会。表格只算触发机会，能否命中旁敌还要检查距离和遮挡。</li></ul>
+<h2>新一局怎么保留熟悉感</h2><table><thead><tr><th>参考</th><th>保留的部分</th><th>刻意改变的部分</th><th>对单人原型的约束</th></tr></thead><tbody><tr><td><a href="../01-research/action/shoulders.html">Shoulders of Giants</a></td><td>玩家可以从两位搭档看出不同动作职责。</td><td>局内能力改变接近、位移和进攻顺序。</td><td>用装备轮廓与攻击形态承担差异，别让玩家为识别当前动作去翻菜单。</td></tr><tr><td><a href="../01-research/action/valhalla.html">英灵神殿</a></td><td>已熟悉的基础动作在新尝试中仍能使用。</td><td>每次出发的部分选择和临时强化。</td><td>习惯的移动、观察、瞄准继续生效。重开主要清理临时选择。</td></tr><tr><td><a href="../01-research/action/spire.html">杀戮尖塔</a></td><td>选择历史让下一张牌有上下文。</td><td>路径与后续选项改变当前最缺的功能。</td><td>给下一场的主要威胁预告，减少盲选，不给成品答案。</td></tr><tr><td><a href="../01-research/rooms/archvale.html">Archvale</a></td><td>玩家已经投入的学习和养成。</td><td>新装备需要新的动作习惯，专属投入还会加大更换成本。</td><td>在大厅做同一目标的试射比较，让玩家开局前理解每把的节奏。</td></tr></tbody></table>
 <h2>三种看起来强、实际很窄的组合</h2><h3>一　杀掉才能触发，首领没有杂兵</h3><p>假设一张卡的唯一效果是击败后获得两秒强化。首领是一对一，战斗中没有其他怪。获得这份回报的唯一时间点是胜利以后。解决办法可以是首领阶段加入少量有明确功能的目标，或给它一条对首领也能使用的弱点条件。不要把奖励悄悄改成加伤而不更新说明。</p>
 <h3>二　连锁自己触发自己</h3><p>假设一次命中平均引发 r 次同样能触发后续的命中，暂时忽略目标耗尽。只算到三次传播，事件总期望是 1 + r + r² + r³。当 r 等于 0.5 时约为 1.88，当 r 等于 2 时是 15。两个效果各自看似合理，叠在一起就可能同时挤爆视觉、音频和帧预算。让次级结果有明确来源与硬上限。</p>
-<h3>三　整套强化跟着换，效果却不再有机会触发</h3><p>某效果每连续命中六次触发，切换后工具只有两次容量，重装又会清空计数。卡还挂在屏幕上，实际收益却已经归零。可让计数跨正常补充保留，或者按一次成功动作贡献的点数换算。将“计数何时重置”写进规则，别让玩家靠死亡猜。</p>
+<h3>三　看见了弹跳，却没有第二次伤害</h3><p>双曜主币击中后，弹跳金币会寻找 6 米内另一只可见敌人。目标在飞行途中离开，或金币被箱子挡住，第二次命中就不会发生。碰到障碍只播撞击，真的碰到敌人才让它受力。单独记录弹向旁敌和实际碰撞，才能分清中途落空与表现缺失。</p>
 <h2>怎样让意外变成创造</h2><p>每个选项使用同一套语法。先说玩家做什么，再说改变什么，最后说明限制。第一件单独工作，第二件改变第一件的价值，第三件让它在原先吃力的场合也有用。组合第一次发生时，用一条短路径或一次状态跳变给出解释。下一轮让玩家有机会刻意再现。</p>
 <blockquote>推荐的量化问题是“获得强化后，下一场有多少次可以触发，其中多少次真的触发，玩家有没有改动作”。只看总伤害会把一次偶然的高值错当成有延展性的构筑。</blockquote><nav><a href="index.html">机制目录</a><a href="diagnostics.html">怎样做出一款好的射击肉鸽 →</a></nav>
 <footer><a href="../index.html">回到总览</a>　<a href="#">返回页首 ↑</a><span>TPSGunsDemo　/　2026.12</span></footer></main></body></html>

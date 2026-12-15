@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="../../site.css"><title>H16 · Nova Drift | 同一件装备能改写几种操作</title></head>
 <body><main><nav><a href="../../index.html">研究总览</a><a href="index.html">刷潮与短局</a><a href="#facts">资料核对</a><a href="#run">单人推演</a><a href="#move">TPS 转化</a><a href="../../02-fun/horde/links.html#h16">推理与验证 ↗</a></nav>
-<header><p class="eyebrow">H16 / 21　新星漂移　·　规则重写</p><h1>Nova Drift</h1><p class="lead"><strong>同一件装备能改写几种操作。</strong>将形态变化挂在共同事件上，换装备后也保留构筑主题。</p></header>
+<header><p class="eyebrow">H16 / 21　新星漂移　·　规则重写</p><h1>Nova Drift</h1><p class="lead"><strong>同一件装备能改写几种操作。</strong>同一强化随攻击形态改变，单发与连射会得到不同收益。</p></header>
 <section id="facts"><h2>哪些规则有据可查</h2><table><thead><tr><th scope="col">观察层次</th><th scope="col">规则与版本边界</th><th scope="col">查证入口</th></tr></thead><tbody>
 <tr><td>构筑骨架</td><td>舰体、护盾和武器都能定义起点。官方示例把碰撞、护盾破裂、范围爆发与快速恢复接成一条循环。</td><td><a href="https://store.steampowered.com/app/858210/">Nova Drift · Steam 商店 / 游戏介绍</a></td></tr>
 <tr><td>行为改写</td><td>商店介绍中的 Barrage 会把武器改成连续密集发射，Singular Strike 则强调聚合成一次大投射。Mayhem 公告提供早期形态，后续日志记录过重做，不沿用早期倍率。</td><td><a href="https://store.steampowered.com/app/858210/">Nova Drift · Steam 商店 / 游戏介绍</a><br><a href="https://blog.novadrift.io/nova-drift-mayhem/">Nova Drift · Mayhem 更新原始设计</a><br><a href="https://blog.novadrift.io/patch-notes/">Nova Drift · 历次补丁与触发修复</a></td></tr>
@@ -17,8 +17,8 @@
 <h3>随机与资源怎样互相约束</h3><p>模组的机会成本取决于它改变哪一种计量方式。以一次输入、一次发射、一个目标或一次命中为单位，同一个“追加效果”会产生完全不同的上限。版本修复说明这类边界应该被实现和测试共同记录。</p>
 <h3>怎样知道刚才的决定奏效了</h3><p>行为改变应表现为节奏、覆盖角度或路径改变。若改造前后只是伤害数字不同，就很难感到自己设计了一种新打法。护盾再生、破裂和爆发也要在时序上能够区分。</p>
 <h3>重开一局，可以检验什么</h3><p>先让一个短组合在普通敌人上闭合，再把同一组合带入长时间挑战，区分靠一次大爆发取得的优势与可以稳定重复的行为。预组模式适合查组合是否成立，随机局才适合查是否容易获得。</p></section>
-<section id="move"><h2>搬到肩后视角，哪一步要改</h2><div class="grid"><article><h3>可试的改法</h3><p>让三把武器共享“有效命中”“一次完成回收”等动作，强化保留在角色身上。高频与低频武器分别校正每次收益，明确一次输入打中多个目标时的结算上限。</p></article><article><h3>直接照搬的代价</h3><p>若每个碎片都复制整份命中收益，多发形态会把所有按次强化吸走。若全部按输入只算一次，又可能让多目标手感落空。单体和群体都需要具体用例。</p></article></div>
-<div class="callout"><p><strong>下一次验证</strong>　同一强化分别搭配单发、连续、多目标三种游戏内表现。对固定时长内的主动输入、有效命中、追加收益和最大发生次数做并排记录，验证换装后哪些打法变化、哪些触发仍有效。</p></div></section>
-<p class="muted">资料核对日为 2026-12-13。补丁仅说明记录时的机制，开发计划单独标记，社区攻略用于补充操作条件。以上改法属于候选设计，实际范围以关卡设计与验收页为准。</p>
+<section id="move"><h2>搬到肩后视角，哪一步要改</h2><div class="grid"><article><h3>可试的改法</h3><p>分别检查三把武器的主弹直击、旁敌受击和击败。赤隼贯穿时核对前后两个落点，双曜弹跳后核对第二次碰撞，潮汐分开统计水龙卷首次接触与后续伤害。</p></article><article><h3>直接照搬的代价</h3><p>若每个碎片都复制整份命中收益，多发形态会把所有按次强化吸走。若全部按输入只算一次，又可能让多目标手感落空。单体和群体都需要具体用例。</p></article></div>
+<div class="callout"><p><strong>下一次验证</strong>　同一强化分别搭配单发、连续、多目标三种游戏内表现。对固定时长内的主动输入、有效命中、追加收益和最大发生次数做并排记录，验证不同开局下哪些打法变化、哪些触发仍有效。</p></div></section>
+<p class="muted">资料核对日为 2026-12-13。补丁仅说明记录时的机制，开发计划单独列明，社区攻略用于补充操作条件。以上改法属于候选设计，实际范围以关卡设计与验收页为准。</p>
 <footer><a href="bio.html">H15 · Bio Prototype</a><a href="index.html#list">全部样本</a><span><a href="halls.html">H17 · Halls of Torment</a></span></footer>
 </main></body></html>

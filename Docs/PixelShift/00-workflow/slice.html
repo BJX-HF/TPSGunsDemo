@@ -1,10 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../site.css"><title>为什么先做完整一局 · PIXEL SHIFT</title></head><body><main>
-<nav><a href="../index.html">PIXEL SHIFT</a></nav>
-<header><p class="eyebrow">GSTACK　/　PROTOTYPE SLICE PLAN</p><h1>为什么先做完整一局</h1><p class="lead">要验证的判断贯穿命中、换武器、挑强化与最后的单体战。只在一张空地图上测试命中手感，无法观察选牌是否改变下一段动作。</p></header>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../site.css"><title>一关里完成三次判断 · 夜班退货</title></head><body><main>
+<nav><a href="../index.html">夜班退货</a><a href="triage.html">工程入口</a><a href="slice.html" aria-current="page">关卡切片</a><a href="review.html">体验评审</a><a href="protocol.html">验证方法</a><a href="handoff.html">实现交接</a></nav>
+<header><p class="eyebrow">00　/　GSTACK　·　关卡切片</p><h1>一关里完成三次判断</h1><p class="lead">玩家在一次遭遇里要决定先打谁、从哪条路走、接下来把哪种能力放大。首关会连续两次给出选择，第二波就能试用第一张牌。</p></header>
 
-<h2>三种可行边界</h2><p>每项 0 至 2 分。依赖分越高，越少依赖未验证系统。范围分越高，越少旁支。</p><table><thead><tr><th>候选</th><th>有效性</th><th>可行性</th><th>信号清晰</th><th>依赖</th><th>范围</th><th>合计</th></tr></thead><tbody><tr><td>空场三只目标，一把武器</td><td>1</td><td>2</td><td>1</td><td>2</td><td>2</td><td>8</td></tr><tr><td>一座港，三段学习、三次选牌、一场总闸</td><td>2</td><td>2</td><td>2</td><td>1</td><td>2</td><td>9</td></tr><tr><td>多张随机地图，局外解锁与局内并行</td><td>2</td><td>0</td><td>1</td><td>0</td><td>0</td><td>3</td></tr></tbody></table>
-<h2>选择第二种</h2><p>首个可推翻的假设是玩家会为了引爆，在弹药用完前按 R。第二个是换武器后，刚刚选的强化还能促成另一次判断。第三个是黄箱足够清晰，第一次看到的人就愿意试着打破。</p><p>第一屏到首次可操作要短。第一场只给地面压力，第二批引入空中。允许失败重开，用同一种子比较。通过标准为完整地亲自执行一轮选择与反馈，在普通区和首领都能让至少两种打法生效。自动化只证明可达，能否理解由独立试玩报告回答。</p>
-<h2>什么时候停下来修</h2><ul><li>首间无法辨认敌人和目标，先查角色、亮度、遮挡和提示，暂停调成长。</li><li>多次主动引爆标记都比持续直击更差，先测三层标记收益和换弹时长。</li><li>环线被堵、敌人停滞、卡牌空白、胜败重叠或退出无效，均为交付阻断。</li></ul>
-<nav><a href="review.html">纸面风险</a><a href="handoff.html">工程清单 →</a></nav>
-<footer><a href="../index.html">回到总览</a>　<a href="#">返回页首 ↑</a><span>TPSGunsDemo　/　2026.12</span></footer></main></body></html>
+<h2>第一波</h2><p>用黄色箱子引导射击与补盾。场内同时存在能挡弹的货柜和可以打破的奖励箱。检查目标是否能被看到、准星是否对准真实命中点、追击者能否绕到另一侧。</p>
+<h2>第一次成长</h2><p>分叉把玩家的注意力拉向敌群，大号弹降低擦边落空的代价，追踪补偿移动目标。此处保留站位、血量、弹药和场景，选完回到同一关。第二波结束后开放常规选牌和本武器专属。</p>
+<h2>后续变化</h2><table><thead><tr><th>场面</th><th>促使玩家改变的动作</th><th>核对方式</th></tr></thead><tbody><tr><td>跑单仔近身</td><td>边撤退边留下火路，或从护刃能扫到的距离绕行。</td><td>观察命中时敌人是否真在地面火焰或刃片旁。</td></tr><tr><td>推车蟹预备冲刺</td><td>越过预警线，利用其出手后不再转向的空档。</td><td>检查箱角与低头视野，确认攻击前能看清出口。</td></tr><tr><td>投递鲸压缩安全区</td><td>优先清除投递鲸，或横移拉开路径让支援机补伤害。</td><td>同局号比较走直线、绕箱和停留打弱点。</td></tr><tr><td>首领正面</td><td>近身让分叉同时打中，或拉开距离瞄准弱点打出落雷。</td><td>区分主弹、侧弹和持续伤害的实际扣血。</td></tr></tbody></table><p><a href="../03-design/level.html#campaign">查看 15 关安排</a>　<a href="../03-design/kit.html#vortexLab">试水龙卷停点</a></p>
+<footer><a href="../index.html">回到总览</a>　<a href="../05-qa/index.html">实机验收</a></footer></main></body></html>

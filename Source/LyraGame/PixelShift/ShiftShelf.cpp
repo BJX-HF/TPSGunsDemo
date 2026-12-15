@@ -180,7 +180,7 @@ void FPixelRun::ShowKit()
 	Preview.Mobs.Reset();
 	Preview.Boxes.Reset();
 	// The noninteractive parcel is outside the frame. A backstop outside the
-	// inspection area resolves the flight without granting a stamp or score.
+	// inspection area resolves each flight without granting a score.
 	FParcel& Marker=Preview.Mobs.AddDefaulted_GetRef();
 	Marker.Id=++Preview.NextId;
 	Marker.Pos=FVector(-1000,1500,0);
@@ -265,9 +265,9 @@ void FPixelRun::UpdateShelf(float Dt)
 	Input.bFire=bFiring||bTap;
 	// Keep the three silhouettes inside the studio area even facing the camera.
 	const float Travel=S.Current==ETool::Tide?23.f:39.f;
-	// Slow just the outgoing gesture. The count, side selection, queue,
+	// Slow just the outgoing gesture. The count, side selection,
 	// switch cancellation and measured refill span use the real rule path.
-	const EShot VisibleShape=S.Current==ETool::Falcon ? EShot::Tag : S.Current==ETool::Gemini ? EShot::Coin : EShot::Wave;
+	const EShot VisibleShape=S.Current==ETool::Falcon ? EShot::Shot : S.Current==ETool::Gemini ? EShot::Coin : EShot::Wave;
 	const auto InFrame=[VisibleShape,Travel,X=Input.Origin.X](const FFlight& F)
 	{
 		return F.Type==VisibleShape && !F.bStationary && F.Pos.X>=X && F.Pos.X-X<Travel;
@@ -275,13 +275,13 @@ void FPixelRun::UpdateShelf(float Dt)
 	const auto* Flight=S.Flights.FindByPredicate(InFrame);
 	// A held command reaching readiness on this frame may start on the next.
 	// Never multiply an outstanding cooldown or the end of a refill by the preview rate.
-	Input.bFire=Input.bFire && S.Wait<=0 && S.SwitchDelay<=0 && S.Refill<=0 && S.Count()>0 && !S.bPending;
+	Input.bFire=Input.bFire && S.Wait<=0 && S.SwitchDelay<=0 && S.Refill<=0 && S.Count()>0;
 	const bool bOpening=Input.bFire;
 	float Rate=1.f;
 	if (Flight || bOpening)
 	{
 		const float Speed=Flight ? float(Flight->Velocity.Size()) :
-			(S.Current==ETool::Tide ? VortexSpeed : S.Current==ETool::Gemini ? CoinSpeed : TagSpeed);
+			(S.Current==ETool::Tide ? VortexSpeed : S.Current==ETool::Gemini ? CoinSpeed : ShotSpeed);
 		Rate=Travel/FMath::Max(Travel,.53f*Speed);
 	}
 	S.Tick(Dt*Rate,Input);
@@ -324,7 +324,7 @@ void FPixelRun::UpdateShelf(float Dt)
 			const FQuat Turn=Face.Quaternion()*FRotator(0,Dist*18.f,0).Quaternion();
 			Mark(TEXT("Vortex"),Point,FVector(.088,.088,.124)*Growth*Size*Fade,FColor::Transparent,Turn.Rotator());
 		}
-		else { Mark(TEXT("Tag"),Point,FVector(Size*Fade),FColor::Transparent,Face); }
+		else { Mark(TEXT("Shot"),Point,FVector(Size*Fade),FColor::Transparent,Face); }
 	}
 	for (int32 I=Use;I<Buffer.Num();++I) { Buffer[I]->SetVisibility(false); }
 }

@@ -29,84 +29,166 @@
 #comboTools .tag{font-size:.86rem}.library .tag{font-size:.75rem;vertical-align:middle}
 @media(max-width:730px){.library{grid-template-columns:1fr}#draftCards{grid-template-columns:1fr;gap:8px}#draftCards button{display:grid;grid-template-columns:42px 1fr;gap:3px 12px;padding:11px}#draftCards svg{grid-row:1/4;width:42px;height:42px}#draftCards small,#draftCards span{grid-column:2}#draftCards b{font-size:1rem}.library article{grid-template-columns:48px 1fr;padding:12px}.library svg{width:48px;height:48px}.library h3{font-size:1.08rem}}
 @media print{#draftLab{display:none}.library article{break-inside:avoid}}
+#routeTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.routeHead{margin:20px 0 10px;display:flex;align-items:center;gap:12px}
+.routeHead h3,.routePractice p{margin:0}#routeIcon svg{display:block;width:44px;height:44px}
+#routeRange{margin:12px 0;accent-color:#89f5cf}.routeCover{display:inline-flex;gap:5px;align-items:center;font-size:.9rem}
+.routeStats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#526a7d;margin:14px 0 10px}
+.routeStats div{background:#1c3852;display:flex;flex-direction:column;padding:12px 18px}
+.routeStats span{font-size:.86rem;color:#cde7f0}.routeStats output{font-size:1.14rem}
+#beforePair{color:#ffdfa0}
+.routePractice{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid #456580;padding-top:14px;margin:14px 0}
+#routeStart{background:#9af4d6;color:#10283d;font-weight:700}#routeStart:hover{background:#fff2d0}
+#draftGuide{padding:9px 14px;border-left:4px solid #ffda88;background:#263d51;color:#ffedc9;font-size:.92rem;line-height:1.7;margin:14px 0 0}
+@media(max-width:630px){#routeTabs{grid-template-columns:repeat(2,1fr)}.routeStats div{padding:9px}.routeStats output{font-size:.98rem}.routeStats span{font-size:.77rem}.routeHead h3{font-size:1rem}#routeIcon svg{width:40px;height:40px}.routePractice p{font-size:.9rem}}
+@media print{#buildLab{display:none}}
 </style></head><body><main>
 <nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">关卡设计</a><a href="../05-qa/play.html">试玩指南</a><a href="#draftLab">选卡练习</a><a href="#common">通用</a><a href="#special">专属</a></nav>
 <header><p class="eyebrow">03　/　夜班退货　·　04　/　强化选择</p><h1>下一发想怎么变？</h1><p class="lead">首波改变弹道，随后找一张能和它一起生效的强化。这里可以把同一局反复选几次，看看拿了不同的第一张牌，后面还能遇到什么。</p></header>
-<div class="actions"><a class="button" href="#draftLab">按局号练习选牌</a><a href="#common">通用强化</a><a href="#special">武器专属</a><a href="#builds">搭配建议</a></div>
+<div class="actions"><a class="button" href="#draftLab">按局号练习选牌</a><a href="#firstBoss">练第五关选卡</a><a href="#routes">试四种打法</a><a href="#common">通用强化</a><a href="#special">武器专属</a><a href="#builds">搭配建议</a></div>
 <h2 id="draft">首波先选一项，打完一关再选</h2>
-<p>第一波固定三选一。<b>分叉弹</b>能同时打向两边，<b>大号弹</b>更容易打中，<b>追踪弹</b>会拐弯。打过第一关后还能抽到另外两项。到最后一关，你已经选择了 15 次强化。可升级的强化会合并显示等级。</p>
-<section class="deck" id="draftLab" aria-labelledby="practiceTitle">
+<p>第一波固定三选一。<b>分叉弹</b>能同时打向两边，<b>大号弹</b>更容易打中，<b>追踪弹</b>会拐弯。首波没选的两种弹道以后仍有机会拿到。到最后一关，你已经选择了 15 次强化。可升级的强化会合并显示等级。</p>
+<section class="deck" id="draftLab" tabindex="-1" aria-labelledby="practiceTitle">
 <h3 id="practiceTitle">试着选完一局</h3>
 <p>选一把武器，点击卡片，直接练习下一次选择。修改局号或武器会从头开始。只模拟选牌，跳过战斗。</p>
 <div class="actions"><label for="draftTool">武器</label><select id="draftTool"><option value="0">赤隼</option><option value="1">双曜</option><option value="2">潮汐</option></select><label for="draftSeed">局号</label><input type="number" id="draftSeed" min="1" max="999999" step="1" value="710001"><button type="button" id="draftReset">从头选</button></div>
 <noscript><p>请打开 JavaScript 使用练习。下方有完整的强化清单与搭配建议。</p></noscript>
+<p id="draftGuide" hidden aria-live="polite"></p>
 <div aria-live="polite"><h3 id="stageName">第一关首波</h3><div id="draftCount" class="small"></div><div id="draftCards"></div></div>
 <div class="actions"><button type="button" id="draftSpecial" aria-pressed="false" disabled>查看武器专属</button><button type="button" id="draftAgain" disabled>重抽三张</button><button type="button" id="draftMore" hidden>继续无尽</button></div>
 <p class="small" id="draftMessage"></p>
 <h4>已选强化 · 最近获得的在前面</h4>
 <div id="draftHeld" aria-live="polite">还没有强化</div>
 </section>
+<section id="firstBoss" aria-labelledby="bossTitle">
+<h3 id="bossTitle">打过第 5 关，想让第一发再变一次吗？</h3>
+<p>击败第一台退货总机后，如果你手里恰好只有一种弹道，<strong>第 5 关末第一次打开的通用页</strong>会从另外两种里抽一张，和火力牌、生存牌一起打乱顺序。比如首波拿了分叉弹，这里可能出现大号弹，也可能是追踪弹。选中才会获得，原来的分叉弹仍然保留。</p>
+<p>改拿其他牌或当前武器专属，就只获得你选的那张。查看专属再返回，原来的三张还在。按 <kbd>Tab</kbd> 重抽会换掉整页，回到常规牌池。已有两种以上弹道时也照常抽。放过这次机会，第 6 关不会补送，第 10 关也没有这项优先规则。</p>
+<div class="note" id="bossPractice" hidden>
+<b>直接练第 5 关末</b>
+<p>选一种首波弹道。网页会沿用上方的局号和武器，重新开始练习，前四关末都选最左一张，全程不重抽。到了第五关末，再由你决定拿什么。</p>
+<div class="actions" role="group" aria-label="选择首波弹道并跳至第五关末">
+<button type="button" data-boss-opening="5">从分叉弹开始</button>
+<button type="button" data-boss-opening="6">从大号弹开始</button>
+<button type="button" data-boss-opening="7">从追踪弹开始</button>
+</div>
+</div></section>
 <details><summary>怎么复现某一局的选项？</summary>
 <p>输入局号，选对应武器。按当时的顺序选牌，重抽的时机和次数也要相同。击败敌人的先后不会改变牌序，拿过哪一张会影响以后的选项。</p>
-<p>每次关末优先从效果、攻击、生存各拿一张。每组先出没见过的，再出见过但没拿的，最后才是能升级的旧牌。如果有一组挑不出牌，就从其他组补齐。三张会打乱顺序。</p>
-<p>按 <kbd>Tab</kbd> 会换掉通用页全部三张，首波和专属页不消耗次数。开局有一次重抽，击败每位首领再加一次。第 15 关获得的次数可留到无尽。</p>
+<p>第一关末，效果牌从三种弹道、连锁闪电和击杀爆炸中抽。第二关末起，旋转护刃、火焰脚印、弱点落雷和支援机也会出现。</p>
+<p>关末通常从效果、火力、生存各发一张。第 5 关末首次发牌时，若只持有一种弹道，效果牌优先给另一种弹道。其他时候每组先出没见过的，再出见过但没拿的，最后才是能升级的旧牌。如果有一组挑不出牌，就从其他组补齐。三张会打乱顺序。</p>
+<p>按 <kbd>Tab</kbd> 会换掉通用页全部三张，首波和专属页不能重抽。开局有一次重抽，击败每位首领再加一次。第 15 关获得的次数可留到无尽。</p>
 <p><strong>用默认局号 710001 试一次。</strong> 选赤隼，首波拿分叉弹。第 1 关结束拿击杀爆炸，第 2 关结束按「查看赤隼专属」拿贯穿弹，第 3 关结束拿伤害减免。再从头选一次，第 2 关改拿弱点增伤，比较后续的选择。</p>
 <p class="small">练习按 <code>ShiftRules.cpp</code> 的 OfferCards 和 UE 5.9 随机数顺序计算。内置默认局号 710001。选牌演示不影响游戏进度。</p></details>
+<h2 id="routes">四种打法，试试哪一步起作用</h2>
+<p>同样面对跑单仔，靠近时可以用护刃，后退时可以铺火。想拉开距离，就试试落雷和支援机。拖动距离，看搭配前后这一击会差多少。</p>
+<section class="deck" id="buildLab" aria-labelledby="routeTitle">
+<div id="routeTabs" class="actions" role="group" aria-label="选择强化和打法">
+<button type="button" data-route="17" aria-pressed="true">旋转护刃</button>
+<button type="button" data-route="18" aria-pressed="false">火焰脚印</button>
+<button type="button" data-route="19" aria-pressed="false">弱点落雷</button>
+<button type="button" data-route="20" aria-pressed="false">支援机</button>
+</div>
+<div class="routeHead"><div id="routeIcon" aria-hidden="true"></div><h3 id="routeTitle">双曜 · 一边换弹，一边擦过追兵</h3></div>
+<p id="routeAdvice">向侧面躲开扑击，让护刃扫过跑单仔。趁它扑空补满两枚金币。看见直线预警仍要躲，护刃无法抵消伤害。</p>
+<div class="actions"><label for="routeRange" id="routeLabel">刃片中心到跑单仔中心</label><output id="routeMeters" for="routeRange">1.05 米</output></div>
+<input id="routeRange" type="range" min="0" max="180" step="5" value="105">
+<label class="routeCover"><input type="checkbox" id="routeWall"> 货柜挡在伤害来源与跑单仔之间</label>
+<div class="routeStats" aria-live="polite" aria-atomic="true">
+<div><span id="routeBase">只有旋转护刃</span><output id="beforePair">未命中</output></div>
+<div><span id="routePair">再拿大号弹</span><output id="afterPair">38 点</output></div>
+</div>
+<p id="routeWhy" class="small">计入跑单仔的身体半径，刃片能碰到的距离从 0.94 米增至 1.174 米。每次伤害仍是 38 点。</p>
+<div class="routePractice"><div><strong id="routeSeed">双曜 · 局号 710408</strong><p id="routeOrder">大号弹 → 近距增伤 → 旋转护刃</p></div>
+<button type="button" id="routeStart">从首波练这三张 ↑</button></div>
+<p class="small">按下按钮会重置上方网页练习。每一步都有对应的牌，无需重抽。只比较所选效果的一次伤害，假定跑单仔满血、站在地面，攻击已就绪。其余路线上的牌不计入对照。</p>
+<noscript>请启用 JavaScript 试选其他打法。下方有四张牌的详细说明。</noscript>
+</section>
 <h2 id="special">三把武器各有一张专属</h2>
 <p>过关后按 <kbd>V</kbd> 查当前武器。按 <kbd>1</kbd> 或点击专属卡就选定，按 <kbd>Esc</kbd> 可回原来的三张。专属也占这次选择，一局最多拿一张，之后可以继续选通用强化。</p>
 <div class="library">
-<article id="card-18"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#ff9181" d="M2 0h1v1h-1ZM6 0h1v1h-1ZM8 0h1v1h-1ZM12 0h1v1h-1ZM2 2h1v1h-1ZM6 2h1v1h-1ZM8 2h1v1h-1ZM12 2h1v1h-1ZM6 3h1v1h-1ZM12 3h1v1h-1ZM2 5h1v1h-1ZM6 5h1v1h-1ZM8 5h1v1h-1ZM12 5h1v1h-1ZM14 5h1v1h-1ZM2 6h3v1h-3ZM8 6h3v1h-3ZM15 6h1v1h-1ZM16 7h1v1h-1ZM0 9h14v1h-14ZM6 10h1v1h-1ZM12 10h1v1h-1ZM2 11h5v1h-5ZM8 11h5v1h-5ZM3 12h1v1h-1ZM6 12h1v1h-1ZM9 12h1v1h-1ZM12 12h1v1h-1Z"/><path fill="#fff" d="M2 1h1v1h-1ZM6 1h1v1h-1ZM8 1h1v1h-1ZM12 1h1v1h-1ZM4 2h1v1h-1ZM10 2h1v1h-1ZM2 3h1v1h-1ZM8 3h1v1h-1ZM5 6h1v1h-1ZM11 6h1v1h-1ZM14 6h1v1h-1ZM14 7h1v1h-1ZM14 9h1v1h-1ZM14 10h1v1h-1Z"/><path fill="#fff5d4" d="M3 2h1v1h-1ZM5 2h1v1h-1ZM9 2h1v1h-1ZM11 2h1v1h-1ZM3 4h1v1h-1ZM5 4h1v1h-1ZM9 4h1v1h-1ZM11 4h1v1h-1ZM15 7h1v1h-1ZM0 8h17v1h-17ZM15 9h1v1h-1Z"/><path fill="#0b2135" d="M3 3h3v1h-3ZM9 3h3v1h-3ZM2 4h1v1h-1ZM4 4h1v1h-1ZM6 4h1v1h-1ZM8 4h1v1h-1ZM10 4h1v1h-1ZM12 4h1v1h-1ZM3 5h3v1h-3ZM9 5h3v1h-3Z"/><path fill="#dd4d46" d="M6 6h1v1h-1ZM12 6h1v1h-1ZM2 7h5v1h-5ZM8 7h5v1h-5ZM16 9h1v1h-1ZM2 10h4v1h-4ZM8 10h4v1h-4ZM15 10h1v1h-1ZM14 11h1v1h-1ZM2 12h1v1h-1ZM4 12h2v1h-2ZM8 12h1v1h-1ZM10 12h2v1h-2ZM3 13h3v1h-3ZM9 13h3v1h-3ZM3 14h1v1h-1ZM5 14h1v1h-1ZM9 14h1v1h-1ZM11 14h1v1h-1Z"/></svg><h3>贯穿弹 <span class="tag">赤隼</span></h3><p>主弹多穿过一个敌人。第二次命中造成 65% 伤害。</p><p class="small">赤隼专属。横走几步，把两个敌人对齐再打。</p></article>
-<article id="card-19"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#ffd375" d="M7 0h1v1h-1ZM9 0h1v1h-1ZM6 1h1v1h-1ZM10 1h1v1h-1ZM5 2h1v1h-1ZM7 2h3v1h-3ZM4 3h1v1h-1ZM4 4h1v1h-1ZM11 4h1v1h-1ZM4 5h1v1h-1ZM11 5h1v1h-1ZM1 6h1v1h-1ZM4 6h1v1h-1ZM11 6h1v1h-1ZM15 6h1v1h-1ZM2 7h1v1h-1ZM5 7h6v1h-6ZM14 7h1v1h-1ZM2 8h1v1h-1ZM14 8h1v1h-1ZM2 9h1v1h-1ZM14 9h1v1h-1ZM3 10h1v1h-1ZM13 10h1v1h-1ZM1 11h1v1h-1ZM4 11h2v1h-2ZM11 11h2v1h-2ZM15 11h1v1h-1ZM2 12h1v1h-1ZM8 12h1v1h-1ZM14 12h1v1h-1ZM3 13h1v1h-1ZM8 13h1v1h-1ZM13 13h1v1h-1ZM4 14h2v1h-2ZM12 14h1v1h-1Z"/><path fill="#fff" d="M8 0h1v1h-1ZM9 1h1v1h-1ZM6 2h1v1h-1ZM10 2h1v1h-1ZM5 4h1v1h-1ZM5 5h1v1h-1ZM2 6h1v1h-1ZM5 6h1v1h-1ZM14 6h1v1h-1ZM1 8h1v1h-1ZM15 8h1v1h-1ZM0 10h1v1h-1ZM4 10h1v1h-1ZM7 10h1v1h-1ZM9 10h1v1h-1ZM12 10h1v1h-1ZM16 10h1v1h-1ZM1 12h1v1h-1ZM7 12h1v1h-1ZM9 12h1v1h-1ZM15 12h1v1h-1Z"/><path fill="#fff5d4" d="M7 1h2v1h-2ZM5 3h7v1h-7ZM8 4h1v1h-1ZM6 5h2v1h-2ZM9 5h2v1h-2ZM6 6h5v1h-5ZM1 7h1v1h-1ZM15 7h1v1h-1ZM8 10h1v1h-1ZM0 11h1v1h-1ZM6 11h5v1h-5ZM16 11h1v1h-1Z"/><path fill="#ea8647" d="M11 2h1v1h-1ZM12 3h1v1h-1ZM12 4h1v1h-1ZM12 5h1v1h-1ZM12 6h1v1h-1ZM11 7h1v1h-1ZM6 8h4v1h-4ZM3 9h1v1h-1ZM13 9h1v1h-1ZM2 13h1v1h-1ZM4 13h1v1h-1ZM12 13h1v1h-1ZM14 13h1v1h-1ZM6 14h6v1h-6Z"/><path fill="#9f4d29" d="M6 4h2v1h-2ZM9 4h2v1h-2ZM8 5h1v1h-1ZM10 8h1v1h-1ZM7 15h3v1h-3Z"/></svg><h3>冲击波 <span class="tag">双曜</span></h3><p>直接命中的目标再受 12 点伤害。4.2 米内其他敌人各受 48 点。</p><p class="small">双曜专属。让金币落在敌人密集、彼此无遮挡的位置。</p></article>
-<article id="card-20"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#7fddff" d="M3 0h5v1h-5ZM1 1h1v1h-1ZM8 1h1v1h-1ZM11 1h4v1h-4ZM1 2h5v1h-5ZM7 2h1v1h-1ZM11 2h3v1h-3ZM4 3h2v1h-2ZM1 4h1v1h-1ZM6 4h1v1h-1ZM3 5h2v1h-2ZM7 5h1v1h-1ZM5 6h1v1h-1ZM1 7h3v1h-3ZM7 7h1v1h-1ZM13 7h1v1h-1ZM1 8h1v1h-1ZM4 8h2v1h-2ZM12 8h3v1h-3ZM2 9h1v1h-1ZM4 9h1v1h-1ZM11 9h5v1h-5ZM3 10h2v1h-2ZM3 11h1v1h-1ZM2 12h1v1h-1ZM5 12h1v1h-1ZM11 12h1v1h-1ZM2 13h2v1h-2ZM10 13h1v1h-1ZM12 13h1v1h-1ZM1 14h1v1h-1ZM11 14h1v1h-1ZM1 15h1v1h-1Z"/><path fill="#fff5d4" d="M10 0h7v1h-7ZM3 1h4v1h-4ZM10 1h1v1h-1ZM16 1h1v1h-1ZM10 2h1v1h-1ZM16 2h1v1h-1ZM11 3h1v1h-1ZM15 3h1v1h-1ZM3 4h3v1h-3ZM12 4h1v1h-1ZM14 4h1v1h-1ZM13 5h1v1h-1ZM12 6h1v1h-1ZM14 6h1v1h-1ZM11 7h1v1h-1ZM15 7h1v1h-1ZM2 8h2v1h-2ZM10 8h1v1h-1ZM16 8h1v1h-1ZM10 9h1v1h-1ZM16 9h1v1h-1ZM10 10h7v1h-7ZM3 12h1v1h-1ZM11 13h1v1h-1Z"/><path fill="#fff" d="M2 1h1v1h-1ZM7 1h1v1h-1ZM6 2h1v1h-1ZM8 2h1v1h-1ZM6 3h1v1h-1ZM2 4h1v1h-1ZM7 4h1v1h-1ZM13 4h1v1h-1ZM5 5h2v1h-2ZM6 6h2v1h-2ZM4 7h2v1h-2ZM3 9h1v1h-1ZM5 9h1v1h-1ZM5 10h1v1h-1ZM4 11h2v1h-2ZM4 12h1v1h-1ZM2 14h1v1h-1Z"/><path fill="#3b9bd4" d="M15 1h1v1h-1ZM14 2h2v1h-2ZM2 3h2v1h-2ZM7 3h2v1h-2ZM12 3h3v1h-3ZM1 5h2v1h-2ZM3 6h2v1h-2ZM6 7h1v1h-1ZM6 8h1v1h-1ZM1 9h1v1h-1ZM6 9h1v1h-1ZM2 10h1v1h-1ZM6 10h1v1h-1ZM6 11h1v1h-1ZM4 13h1v1h-1ZM3 14h1v1h-1ZM2 15h1v1h-1ZM0 16h2v1h-2Z"/><path fill="#354898" d="M2 6h1v1h-1Z"/></svg><h3>持久风暴 <span class="tag">潮汐</span></h3><p>主水龙卷停留时间从 1.05 秒延长到 1.65 秒。</p><p class="small">潮汐专属。堵住转角，或者让首领多挨几次伤害。</p></article>
+<article id="card-8"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#1e2b46" d="M3 3h3v1h-3ZM9 3h3v1h-3ZM2 4h1v1h-1ZM4 4h1v1h-1ZM6 4h1v1h-1ZM8 4h1v1h-1ZM10 4h1v1h-1ZM12 4h1v1h-1ZM3 5h3v1h-3ZM9 5h3v1h-3Z"/><path fill="#fffbe9" d="M3 2h1v1h-1ZM5 2h1v1h-1ZM9 2h1v1h-1ZM11 2h1v1h-1ZM3 4h1v1h-1ZM5 4h1v1h-1ZM9 4h1v1h-1ZM11 4h1v1h-1ZM15 7h1v1h-1ZM0 8h17v1h-17ZM15 9h1v1h-1Z"/><path fill="#ff7652" d="M2 0h1v1h-1ZM6 0h1v1h-1ZM8 0h1v1h-1ZM12 0h1v1h-1ZM2 2h1v1h-1ZM6 2h1v1h-1ZM8 2h1v1h-1ZM12 2h1v1h-1ZM6 3h1v1h-1ZM12 3h1v1h-1ZM2 5h1v1h-1ZM6 5h1v1h-1ZM8 5h1v1h-1ZM12 5h1v1h-1ZM14 5h1v1h-1ZM2 6h3v1h-3ZM8 6h3v1h-3ZM15 6h1v1h-1ZM16 7h1v1h-1ZM0 9h14v1h-14ZM6 10h1v1h-1ZM12 10h1v1h-1ZM2 11h5v1h-5ZM8 11h5v1h-5ZM3 12h1v1h-1ZM6 12h1v1h-1ZM9 12h1v1h-1ZM12 12h1v1h-1Z"/><path fill="#965049" d="M6 6h1v1h-1ZM12 6h1v1h-1ZM2 7h5v1h-5ZM8 7h5v1h-5ZM16 9h1v1h-1ZM2 10h4v1h-4ZM8 10h4v1h-4ZM15 10h1v1h-1ZM14 11h1v1h-1ZM2 12h1v1h-1ZM4 12h2v1h-2ZM8 12h1v1h-1ZM10 12h2v1h-2ZM3 13h3v1h-3ZM9 13h3v1h-3ZM3 14h1v1h-1ZM5 14h1v1h-1ZM9 14h1v1h-1ZM11 14h1v1h-1Z"/><path fill="#ffb195" d="M2 1h1v1h-1ZM6 1h1v1h-1ZM8 1h1v1h-1ZM12 1h1v1h-1ZM4 2h1v1h-1ZM10 2h1v1h-1ZM2 3h1v1h-1ZM8 3h1v1h-1ZM5 6h1v1h-1ZM11 6h1v1h-1ZM14 6h1v1h-1ZM14 7h1v1h-1ZM14 9h1v1h-1ZM14 10h1v1h-1Z"/></svg><h3>贯穿弹 <span class="tag">赤隼</span></h3><p>主弹多穿过一个敌人。第二次命中造成 65% 伤害。</p><p class="small">赤隼专属。横走几步，把两个敌人对齐再打。</p></article>
+<article id="card-9"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fffbe9" d="M12 1h3v1h-3ZM11 2h1v1h-1ZM11 3h4v1h-4ZM11 4h1v1h-1ZM12 5h2v1h-2ZM2 11h3v1h-3ZM1 12h1v1h-1ZM1 13h4v1h-4ZM1 14h1v1h-1ZM2 15h2v1h-2Z"/><path fill="#ffcb47" d="M12 0h3v1h-3ZM11 1h1v1h-1ZM15 1h1v1h-1ZM10 2h1v1h-1ZM12 2h3v1h-3ZM4 3h2v1h-2ZM10 3h1v1h-1ZM15 3h1v1h-1ZM5 4h2v1h-2ZM10 4h1v1h-1ZM12 4h2v1h-2ZM15 4h1v1h-1ZM6 5h2v1h-2ZM10 5h1v1h-1ZM15 5h1v1h-1ZM7 6h2v1h-2ZM11 6h1v1h-1ZM4 7h6v1h-6ZM9 8h1v1h-1ZM8 9h1v1h-1ZM2 10h3v1h-3ZM7 10h1v1h-1ZM1 11h1v1h-1ZM5 11h1v1h-1ZM7 11h1v1h-1ZM0 12h1v1h-1ZM2 12h3v1h-3ZM6 12h1v1h-1ZM0 13h1v1h-1ZM5 13h1v1h-1ZM0 14h1v1h-1ZM2 14h2v1h-2ZM5 14h1v1h-1ZM0 15h1v1h-1ZM5 15h1v1h-1ZM1 16h1v1h-1Z"/><path fill="#968043" d="M15 2h2v1h-2ZM16 3h1v1h-1ZM16 4h1v1h-1ZM16 5h1v1h-1ZM12 6h4v1h-4ZM5 12h1v1h-1ZM6 13h1v1h-1ZM6 14h1v1h-1ZM6 15h1v1h-1ZM2 16h4v1h-4Z"/><path fill="#5c5744" d="M14 4h1v1h-1ZM12 7h3v1h-3ZM4 14h1v1h-1Z"/><path fill="#ffe08f" d="M11 5h1v1h-1ZM14 5h1v1h-1ZM9 9h1v1h-1ZM8 10h1v1h-1ZM8 11h1v1h-1ZM7 12h1v1h-1ZM1 15h1v1h-1ZM4 15h1v1h-1Z"/></svg><h3>弹跳金币 <span class="tag">双曜</span></h3><p>主币命中后弹向 6 米内最近的另一只可见敌人。弹一次，造成 75% 伤害。</p><p class="small">双曜专属。弹跳基础伤害 93.75 点，第二击不重复溅射。墙和箱子能挡住金币。</p></article>
+<article id="card-10"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fffbe9" d="M10 0h7v1h-7ZM3 1h4v1h-4ZM10 1h1v1h-1ZM16 1h1v1h-1ZM10 2h1v1h-1ZM16 2h1v1h-1ZM11 3h1v1h-1ZM15 3h1v1h-1ZM3 4h3v1h-3ZM12 4h1v1h-1ZM14 4h1v1h-1ZM13 5h1v1h-1ZM12 6h1v1h-1ZM14 6h1v1h-1ZM11 7h1v1h-1ZM15 7h1v1h-1ZM2 8h2v1h-2ZM10 8h1v1h-1ZM16 8h1v1h-1ZM10 9h1v1h-1ZM16 9h1v1h-1ZM10 10h7v1h-7ZM3 12h1v1h-1ZM11 13h1v1h-1Z"/><path fill="#64f6c8" d="M3 0h5v1h-5ZM1 1h1v1h-1ZM8 1h1v1h-1ZM11 1h4v1h-4ZM1 2h5v1h-5ZM7 2h1v1h-1ZM11 2h3v1h-3ZM4 3h2v1h-2ZM1 4h1v1h-1ZM6 4h1v1h-1ZM3 5h2v1h-2ZM7 5h1v1h-1ZM5 6h1v1h-1ZM1 7h3v1h-3ZM7 7h1v1h-1ZM13 7h1v1h-1ZM1 8h1v1h-1ZM4 8h2v1h-2ZM12 8h3v1h-3ZM2 9h1v1h-1ZM4 9h1v1h-1ZM11 9h5v1h-5ZM3 10h2v1h-2ZM3 11h1v1h-1ZM2 12h1v1h-1ZM5 12h1v1h-1ZM11 12h1v1h-1ZM2 13h2v1h-2ZM10 13h1v1h-1ZM12 13h1v1h-1ZM1 14h1v1h-1ZM11 14h1v1h-1ZM1 15h1v1h-1Z"/><path fill="#3f988b" d="M15 1h1v1h-1ZM14 2h2v1h-2ZM2 3h2v1h-2ZM7 3h2v1h-2ZM12 3h3v1h-3ZM1 5h2v1h-2ZM3 6h2v1h-2ZM6 7h1v1h-1ZM6 8h1v1h-1ZM1 9h1v1h-1ZM6 9h1v1h-1ZM2 10h1v1h-1ZM6 10h1v1h-1ZM6 11h1v1h-1ZM4 13h1v1h-1ZM3 14h1v1h-1ZM2 15h1v1h-1ZM0 16h2v1h-2Z"/><path fill="#2f6369" d="M2 6h1v1h-1Z"/><path fill="#a9f8d6" d="M2 1h1v1h-1ZM7 1h1v1h-1ZM6 2h1v1h-1ZM8 2h1v1h-1ZM6 3h1v1h-1ZM2 4h1v1h-1ZM7 4h1v1h-1ZM13 4h1v1h-1ZM5 5h2v1h-2ZM6 6h2v1h-2ZM4 7h2v1h-2ZM3 9h1v1h-1ZM5 9h1v1h-1ZM5 10h1v1h-1ZM4 11h2v1h-2ZM4 12h1v1h-1ZM2 14h1v1h-1Z"/></svg><h3>持久风暴 <span class="tag">潮汐</span></h3><p>主水龙卷停留时间从 1.05 秒延长到 1.65 秒。</p><p class="small">潮汐专属。堵住转角，或者让首领多挨几次伤害。</p></article>
 </div>
-<h2 id="common">14 项通用强化</h2>
-<p>带「可升级」提示的六项可以重复拿。每升一级再加一次卡面写的数值。其他强化每局各拿一次。</p>
+<h2 id="common">18 项通用强化</h2>
+<p>全部 21 张牌中，18 张通用，3 张武器专属。一局能选当前武器的 1 张专属，所以进入无尽后最多持有 19 种强化。带「可升级」提示的六项可以重复拿。每升一级再加一次卡面写的数值。其他强化每局各拿一次。</p>
 <h3>让下一发看起来就不一样</h3><div class="library">
-<article id="card-15"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#ff9181" d="M7 0h3v1h-3ZM6 1h1v1h-1ZM10 1h1v1h-1ZM5 2h1v1h-1ZM10 2h1v1h-1ZM5 3h1v1h-1ZM9 3h2v1h-2ZM5 4h1v1h-1ZM7 4h3v1h-3ZM1 5h3v1h-3ZM6 5h2v1h-2ZM13 5h3v1h-3ZM0 6h1v1h-1ZM8 6h1v1h-1ZM12 6h1v1h-1ZM0 7h1v1h-1ZM2 7h1v1h-1ZM9 7h1v1h-1ZM12 7h1v1h-1ZM14 7h1v1h-1ZM1 8h1v1h-1ZM9 8h1v1h-1ZM13 8h1v1h-1ZM2 9h1v1h-1ZM4 9h1v1h-1ZM9 9h1v1h-1ZM12 9h1v1h-1ZM14 9h1v1h-1ZM4 10h1v1h-1ZM8 10h2v1h-2ZM12 10h1v1h-1ZM4 11h1v1h-1ZM8 11h2v1h-2ZM12 11h1v1h-1ZM5 12h1v1h-1ZM7 12h3v1h-3ZM11 12h1v1h-1ZM8 13h1v1h-1ZM8 14h1v1h-1ZM8 15h1v1h-1Z"/><path fill="#fff5d4" d="M7 1h3v1h-3ZM6 2h3v1h-3ZM6 3h2v1h-2ZM1 6h2v1h-2ZM13 6h2v1h-2ZM1 7h1v1h-1ZM7 7h1v1h-1ZM13 7h1v1h-1ZM7 8h1v1h-1ZM7 9h1v1h-1Z"/><path fill="#fff" d="M9 2h1v1h-1ZM8 3h1v1h-1ZM6 4h1v1h-1ZM3 6h1v1h-1ZM7 6h1v1h-1ZM9 6h1v1h-1ZM15 6h1v1h-1ZM3 7h1v1h-1ZM8 7h1v1h-1ZM15 7h1v1h-1ZM8 8h1v1h-1ZM3 9h1v1h-1ZM8 9h1v1h-1ZM13 9h1v1h-1ZM3 10h1v1h-1ZM7 10h1v1h-1ZM13 10h1v1h-1ZM7 11h1v1h-1Z"/><path fill="#dd4d46" d="M11 2h1v1h-1ZM11 3h1v1h-1ZM10 4h2v1h-2ZM8 5h2v1h-2ZM4 6h1v1h-1ZM16 6h1v1h-1ZM4 7h1v1h-1ZM16 7h1v1h-1ZM2 8h2v1h-2ZM14 8h2v1h-2ZM3 11h1v1h-1ZM5 11h1v1h-1ZM11 11h1v1h-1ZM13 11h1v1h-1ZM4 12h1v1h-1ZM12 12h1v1h-1ZM5 13h2v1h-2ZM10 13h2v1h-2ZM8 16h1v1h-1Z"/><path fill="#9b3251" d="M10 5h1v1h-1ZM4 8h1v1h-1ZM12 8h1v1h-1ZM6 14h1v1h-1ZM10 14h1v1h-1Z"/></svg><h3>分叉弹</h3><p>左右各多一发小弹，各有 35% 基础伤害。</p><p class="small">只耗一发。潮汐两侧各多一股小水龙卷。</p></article>
-<article id="card-16"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fff5d4" d="M13 0h4v1h-4ZM16 1h1v1h-1ZM16 2h1v1h-1ZM6 3h4v1h-4ZM16 3h1v1h-1ZM4 4h4v1h-4ZM4 5h3v1h-3ZM4 6h2v1h-2ZM4 7h1v1h-1ZM0 13h1v1h-1ZM0 14h1v1h-1ZM0 15h1v1h-1ZM0 16h4v1h-4Z"/><path fill="#ffd375" d="M13 1h1v1h-1ZM6 2h5v1h-5ZM14 2h1v1h-1ZM4 3h1v1h-1ZM11 3h2v1h-2ZM14 3h1v1h-1ZM3 4h1v1h-1ZM11 4h3v1h-3ZM3 5h1v1h-1ZM9 5h4v1h-4ZM2 6h1v1h-1ZM8 6h6v1h-6ZM2 7h1v1h-1ZM7 7h7v1h-7ZM2 8h1v1h-1ZM5 8h8v1h-8ZM2 9h11v1h-11ZM3 10h8v1h-8ZM4 11h5v1h-5ZM2 13h1v1h-1ZM2 14h1v1h-1ZM3 15h1v1h-1Z"/><path fill="#fff" d="M14 1h2v1h-2ZM15 2h1v1h-1ZM5 3h1v1h-1ZM10 3h1v1h-1ZM8 4h3v1h-3ZM7 5h2v1h-2ZM3 6h1v1h-1ZM6 6h2v1h-2ZM3 7h1v1h-1ZM5 7h2v1h-2ZM3 8h2v1h-2ZM1 14h1v1h-1ZM1 15h2v1h-2Z"/><path fill="#ea8647" d="M13 5h1v1h-1ZM14 6h1v1h-1ZM14 7h1v1h-1ZM13 8h2v1h-2ZM13 9h2v1h-2ZM2 10h1v1h-1ZM11 10h3v1h-3ZM3 11h1v1h-1ZM9 11h4v1h-4ZM3 12h10v1h-10ZM4 13h8v1h-8Z"/><path fill="#9f4d29" d="M14 10h1v1h-1ZM13 11h1v1h-1ZM13 12h1v1h-1ZM12 13h1v1h-1ZM6 14h5v1h-5Z"/></svg><h3>大号弹</h3><p>弹体和水龙卷变大 60%，主弹伤害提高 25%。</p><p class="small">提升正面伤害，分叉的小弹也变大。</p></article>
-<article id="card-17"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fff5d4" d="M10 0h3v1h-3ZM14 0h3v1h-3ZM10 1h1v1h-1ZM16 1h1v1h-1ZM10 2h1v1h-1ZM16 2h1v1h-1ZM10 4h1v1h-1ZM16 4h1v1h-1ZM10 5h1v1h-1ZM16 5h1v1h-1ZM5 6h3v1h-3ZM10 6h3v1h-3ZM14 6h3v1h-3ZM5 7h2v1h-2Z"/><path fill="#7fddff" d="M13 2h1v1h-1ZM12 3h1v1h-1ZM14 3h1v1h-1ZM13 4h1v1h-1ZM5 5h4v1h-4ZM4 6h1v1h-1ZM8 6h1v1h-1ZM3 7h1v1h-1ZM8 7h1v1h-1ZM3 8h1v1h-1ZM6 8h2v1h-2ZM4 9h3v1h-3ZM5 10h1v1h-1ZM5 11h1v1h-1ZM5 12h1v1h-1ZM4 13h1v1h-1ZM6 13h1v1h-1ZM3 14h1v1h-1ZM5 14h1v1h-1ZM1 15h3v1h-3Z"/><path fill="#fff" d="M13 3h1v1h-1ZM4 7h1v1h-1ZM7 7h1v1h-1ZM4 8h2v1h-2ZM6 10h1v1h-1ZM6 11h1v1h-1ZM6 12h1v1h-1ZM5 13h1v1h-1ZM4 14h1v1h-1Z"/><path fill="#3b9bd4" d="M9 7h1v1h-1ZM8 8h2v1h-2ZM7 9h2v1h-2ZM7 10h1v1h-1ZM7 11h1v1h-1ZM7 12h1v1h-1ZM6 14h1v1h-1ZM4 15h2v1h-2ZM0 16h3v1h-3Z"/></svg><h3>追踪弹</h3><p>弹体会转向准星附近的敌人。</p><p class="small">掩体仍会挡住它。潮汐只在飞行中转向。</p></article>
-<article id="card-21"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#7fddff" d="M2 0h3v1h-3ZM14 0h1v1h-1ZM1 1h1v1h-1ZM11 1h1v1h-1ZM13 1h1v1h-1ZM2 2h2v1h-2ZM10 2h2v1h-2ZM1 3h1v1h-1ZM9 3h1v1h-1ZM2 4h1v1h-1ZM8 4h1v1h-1ZM11 4h1v1h-1ZM5 5h1v1h-1ZM11 5h1v1h-1ZM5 6h1v1h-1ZM7 6h1v1h-1ZM6 7h1v1h-1ZM10 7h3v1h-3ZM6 8h1v1h-1ZM9 8h1v1h-1ZM11 8h1v1h-1ZM8 9h1v1h-1ZM11 9h1v1h-1ZM7 10h1v1h-1ZM10 10h1v1h-1ZM13 10h3v1h-3ZM6 11h1v1h-1ZM9 11h1v1h-1ZM12 11h1v1h-1ZM5 12h1v1h-1ZM8 12h1v1h-1ZM11 12h1v1h-1ZM13 12h2v1h-2ZM4 13h1v1h-1ZM7 13h1v1h-1ZM11 13h1v1h-1ZM3 14h1v1h-1ZM5 14h1v1h-1ZM12 14h1v1h-1ZM2 15h2v1h-2ZM1 16h1v1h-1Z"/><path fill="#fff5d4" d="M11 0h1v1h-1ZM3 1h2v1h-2ZM1 2h1v1h-1ZM4 2h1v1h-1ZM9 4h1v1h-1ZM8 5h1v1h-1ZM8 6h6v1h-6ZM7 7h2v1h-2ZM10 9h1v1h-1ZM9 10h1v1h-1ZM7 11h1v1h-1ZM14 11h2v1h-2ZM6 12h1v1h-1ZM12 12h1v1h-1ZM15 12h1v1h-1ZM5 13h1v1h-1ZM4 14h1v1h-1Z"/><path fill="#fff" d="M12 0h2v1h-2ZM2 1h1v1h-1ZM12 1h1v1h-1ZM12 2h1v1h-1ZM2 3h3v1h-3ZM10 3h2v1h-2ZM10 4h1v1h-1ZM9 5h2v1h-2ZM9 7h1v1h-1ZM10 8h1v1h-1ZM12 8h1v1h-1ZM9 9h1v1h-1ZM8 10h1v1h-1ZM8 11h1v1h-1ZM13 11h1v1h-1ZM7 12h1v1h-1ZM6 13h1v1h-1ZM12 13h3v1h-3Z"/><path fill="#3b9bd4" d="M5 1h1v1h-1ZM14 1h1v1h-1ZM5 2h1v1h-1ZM13 2h1v1h-1ZM5 3h1v1h-1ZM12 3h1v1h-1ZM3 4h2v1h-2ZM12 4h1v1h-1ZM4 5h1v1h-1ZM14 6h1v1h-1ZM13 7h1v1h-1ZM7 8h2v1h-2ZM7 9h1v1h-1ZM16 11h1v1h-1ZM16 12h1v1h-1ZM15 13h1v1h-1ZM13 14h2v1h-2ZM2 16h1v1h-1Z"/></svg><h3>连锁闪电 <span class="tag">可升级</span></h3><p>主弹命中后电击 6 米内另一只敌人，每级造成 50% 基础伤害。</p><p class="small">找最近且没有遮挡的一只。水龙卷对同一目标只在初次命中时触发。</p></article>
-<article id="card-22"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fff5d4" d="M7 0h1v1h-1ZM3 1h1v1h-1ZM7 2h1v1h-1ZM6 3h3v1h-3ZM5 4h6v1h-6ZM4 5h8v1h-8ZM3 6h1v1h-1ZM3 7h1v1h-1ZM7 7h1v1h-1ZM9 7h1v1h-1ZM3 8h1v1h-1ZM11 8h1v1h-1ZM4 9h2v1h-2ZM7 9h1v1h-1ZM9 9h1v1h-1ZM11 9h1v1h-1ZM5 10h6v1h-6ZM6 11h4v1h-4Z"/><path fill="#ff9181" d="M6 1h1v1h-1ZM8 1h1v1h-1ZM13 1h1v1h-1ZM2 2h1v1h-1ZM6 2h1v1h-1ZM8 2h1v1h-1ZM13 2h1v1h-1ZM2 3h4v1h-4ZM9 3h3v1h-3ZM3 4h1v1h-1ZM1 5h3v1h-3ZM14 5h2v1h-2ZM1 6h2v1h-2ZM4 6h2v1h-2ZM11 6h2v1h-2ZM15 6h1v1h-1ZM1 7h1v1h-1ZM4 7h1v1h-1ZM12 7h3v1h-3ZM2 8h1v1h-1ZM4 8h1v1h-1ZM13 8h1v1h-1ZM2 9h1v1h-1ZM13 9h1v1h-1ZM1 10h1v1h-1ZM3 10h1v1h-1ZM11 10h1v1h-1ZM14 10h1v1h-1ZM2 11h1v1h-1ZM4 11h1v1h-1ZM11 11h1v1h-1ZM13 11h1v1h-1ZM2 12h2v1h-2ZM7 12h4v1h-4ZM14 12h2v1h-2ZM1 13h1v1h-1ZM3 13h1v1h-1ZM7 13h1v1h-1ZM12 13h1v1h-1ZM10 14h1v1h-1ZM9 15h1v1h-1Z"/><path fill="#fff" d="M7 1h1v1h-1ZM3 2h1v1h-1ZM12 2h1v1h-1ZM12 3h1v1h-1ZM4 4h1v1h-1ZM11 4h1v1h-1ZM12 5h2v1h-2ZM13 6h2v1h-2ZM2 7h1v1h-1ZM5 8h1v1h-1ZM12 8h1v1h-1ZM3 9h1v1h-1ZM12 9h1v1h-1ZM4 10h1v1h-1ZM12 10h2v1h-2ZM5 11h1v1h-1ZM10 11h1v1h-1ZM6 12h1v1h-1ZM9 14h1v1h-1Z"/><path fill="#dd4d46" d="M13 3h1v1h-1ZM12 4h1v1h-1ZM0 6h1v1h-1ZM16 6h1v1h-1ZM15 7h1v1h-1ZM14 8h1v1h-1ZM14 9h1v1h-1ZM2 10h1v1h-1ZM15 10h1v1h-1ZM3 11h1v1h-1ZM12 11h1v1h-1ZM14 11h1v1h-1ZM4 12h2v1h-2ZM11 12h2v1h-2ZM2 13h1v1h-1ZM5 13h2v1h-2ZM8 13h3v1h-3ZM15 13h1v1h-1ZM2 14h1v1h-1ZM6 14h1v1h-1ZM10 15h1v1h-1ZM9 16h1v1h-1Z"/><path fill="#0d2d46" d="M6 6h5v1h-5ZM5 7h2v1h-2ZM8 7h1v1h-1ZM10 7h2v1h-2ZM6 8h5v1h-5ZM6 9h1v1h-1ZM8 9h1v1h-1ZM10 9h1v1h-1Z"/></svg><h3>击杀爆炸 <span class="tag">可升级</span></h3><p>击败敌人后，周围 3 米内的敌人每级受到 60 点伤害。</p><p class="small">适合先打血少的。爆炸不会引起连环爆炸。</p></article>
+<article id="card-5"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fffbe9" d="M7 1h3v1h-3ZM6 2h3v1h-3ZM6 3h2v1h-2ZM1 6h2v1h-2ZM13 6h2v1h-2ZM1 7h1v1h-1ZM7 7h1v1h-1ZM13 7h1v1h-1ZM7 8h1v1h-1ZM7 9h1v1h-1Z"/><path fill="#ff7652" d="M7 0h3v1h-3ZM6 1h1v1h-1ZM10 1h1v1h-1ZM5 2h1v1h-1ZM10 2h1v1h-1ZM5 3h1v1h-1ZM9 3h2v1h-2ZM5 4h1v1h-1ZM7 4h3v1h-3ZM1 5h3v1h-3ZM6 5h2v1h-2ZM13 5h3v1h-3ZM0 6h1v1h-1ZM8 6h1v1h-1ZM12 6h1v1h-1ZM0 7h1v1h-1ZM2 7h1v1h-1ZM9 7h1v1h-1ZM12 7h1v1h-1ZM14 7h1v1h-1ZM1 8h1v1h-1ZM9 8h1v1h-1ZM13 8h1v1h-1ZM2 9h1v1h-1ZM4 9h1v1h-1ZM9 9h1v1h-1ZM12 9h1v1h-1ZM14 9h1v1h-1ZM4 10h1v1h-1ZM8 10h2v1h-2ZM12 10h1v1h-1ZM4 11h1v1h-1ZM8 11h2v1h-2ZM12 11h1v1h-1ZM5 12h1v1h-1ZM7 12h3v1h-3ZM11 12h1v1h-1ZM8 13h1v1h-1ZM8 14h1v1h-1ZM8 15h1v1h-1Z"/><path fill="#965049" d="M11 2h1v1h-1ZM11 3h1v1h-1ZM10 4h2v1h-2ZM8 5h2v1h-2ZM4 6h1v1h-1ZM16 6h1v1h-1ZM4 7h1v1h-1ZM16 7h1v1h-1ZM2 8h2v1h-2ZM14 8h2v1h-2ZM3 11h1v1h-1ZM5 11h1v1h-1ZM11 11h1v1h-1ZM13 11h1v1h-1ZM4 12h1v1h-1ZM12 12h1v1h-1ZM5 13h2v1h-2ZM10 13h2v1h-2ZM8 16h1v1h-1Z"/><path fill="#5c3e47" d="M10 5h1v1h-1ZM4 8h1v1h-1ZM12 8h1v1h-1ZM6 14h1v1h-1ZM10 14h1v1h-1Z"/><path fill="#ffb195" d="M9 2h1v1h-1ZM8 3h1v1h-1ZM6 4h1v1h-1ZM3 6h1v1h-1ZM7 6h1v1h-1ZM9 6h1v1h-1ZM15 6h1v1h-1ZM3 7h1v1h-1ZM8 7h1v1h-1ZM15 7h1v1h-1ZM8 8h1v1h-1ZM3 9h1v1h-1ZM8 9h1v1h-1ZM13 9h1v1h-1ZM3 10h1v1h-1ZM7 10h1v1h-1ZM13 10h1v1h-1ZM7 11h1v1h-1Z"/></svg><h3>分叉弹</h3><p>左右各多一发小弹，各有 35% 基础伤害。</p><p class="small">只耗一发。潮汐两侧的小水龙卷各走各的路线，分别刹停。</p></article>
+<article id="card-6"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fffbe9" d="M13 0h4v1h-4ZM16 1h1v1h-1ZM16 2h1v1h-1ZM6 3h4v1h-4ZM16 3h1v1h-1ZM4 4h4v1h-4ZM4 5h3v1h-3ZM4 6h2v1h-2ZM4 7h1v1h-1ZM0 13h1v1h-1ZM0 14h1v1h-1ZM0 15h1v1h-1ZM0 16h4v1h-4Z"/><path fill="#ffcb47" d="M13 1h1v1h-1ZM6 2h5v1h-5ZM14 2h1v1h-1ZM4 3h1v1h-1ZM11 3h2v1h-2ZM14 3h1v1h-1ZM3 4h1v1h-1ZM11 4h3v1h-3ZM3 5h1v1h-1ZM9 5h4v1h-4ZM2 6h1v1h-1ZM8 6h6v1h-6ZM2 7h1v1h-1ZM7 7h7v1h-7ZM2 8h1v1h-1ZM5 8h8v1h-8ZM2 9h11v1h-11ZM3 10h8v1h-8ZM4 11h5v1h-5ZM2 13h1v1h-1ZM2 14h1v1h-1ZM3 15h1v1h-1Z"/><path fill="#968043" d="M13 5h1v1h-1ZM14 6h1v1h-1ZM14 7h1v1h-1ZM13 8h2v1h-2ZM13 9h2v1h-2ZM2 10h1v1h-1ZM11 10h3v1h-3ZM3 11h1v1h-1ZM9 11h4v1h-4ZM3 12h10v1h-10ZM4 13h8v1h-8Z"/><path fill="#5c5744" d="M14 10h1v1h-1ZM13 11h1v1h-1ZM13 12h1v1h-1ZM12 13h1v1h-1ZM6 14h5v1h-5Z"/><path fill="#ffe08f" d="M14 1h2v1h-2ZM15 2h1v1h-1ZM5 3h1v1h-1ZM10 3h1v1h-1ZM8 4h3v1h-3ZM7 5h2v1h-2ZM3 6h1v1h-1ZM6 6h2v1h-2ZM3 7h1v1h-1ZM5 7h2v1h-2ZM3 8h2v1h-2ZM1 14h1v1h-1ZM1 15h2v1h-2Z"/></svg><h3>大号弹</h3><p>弹体和水龙卷变大 60%，主弹伤害提高 25%。</p><p class="small">提升正面伤害，分叉的小弹也变大。</p></article>
+<article id="card-7"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fffbe9" d="M10 0h3v1h-3ZM14 0h3v1h-3ZM10 1h1v1h-1ZM16 1h1v1h-1ZM10 2h1v1h-1ZM16 2h1v1h-1ZM10 4h1v1h-1ZM16 4h1v1h-1ZM10 5h1v1h-1ZM16 5h1v1h-1ZM5 6h3v1h-3ZM10 6h3v1h-3ZM14 6h3v1h-3ZM5 7h2v1h-2Z"/><path fill="#64f6c8" d="M13 2h1v1h-1ZM12 3h1v1h-1ZM14 3h1v1h-1ZM13 4h1v1h-1ZM5 5h4v1h-4ZM4 6h1v1h-1ZM8 6h1v1h-1ZM3 7h1v1h-1ZM8 7h1v1h-1ZM3 8h1v1h-1ZM6 8h2v1h-2ZM4 9h3v1h-3ZM5 10h1v1h-1ZM5 11h1v1h-1ZM5 12h1v1h-1ZM4 13h1v1h-1ZM6 13h1v1h-1ZM3 14h1v1h-1ZM5 14h1v1h-1ZM1 15h3v1h-3Z"/><path fill="#3f988b" d="M9 7h1v1h-1ZM8 8h2v1h-2ZM7 9h2v1h-2ZM7 10h1v1h-1ZM7 11h1v1h-1ZM7 12h1v1h-1ZM6 14h1v1h-1ZM4 15h2v1h-2ZM0 16h3v1h-3Z"/><path fill="#a9f8d6" d="M13 3h1v1h-1ZM4 7h1v1h-1ZM7 7h1v1h-1ZM4 8h2v1h-2ZM6 10h1v1h-1ZM6 11h1v1h-1ZM6 12h1v1h-1ZM5 13h1v1h-1ZM4 14h1v1h-1Z"/></svg><h3>追踪弹</h3><p>弹体会转向准星附近的敌人，无法穿墙。</p><p class="small">潮汐主风首次接触锁定目标时，若实际碰到正面弱点，额外增伤 50%。小风和持续伤害没有这项加成。</p></article>
+<article id="card-11"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fffbe9" d="M11 0h1v1h-1ZM3 1h2v1h-2ZM1 2h1v1h-1ZM4 2h1v1h-1ZM9 4h1v1h-1ZM8 5h1v1h-1ZM8 6h6v1h-6ZM7 7h2v1h-2ZM10 9h1v1h-1ZM9 10h1v1h-1ZM7 11h1v1h-1ZM14 11h2v1h-2ZM6 12h1v1h-1ZM12 12h1v1h-1ZM15 12h1v1h-1ZM5 13h1v1h-1ZM4 14h1v1h-1Z"/><path fill="#71dbff" d="M2 0h3v1h-3ZM14 0h1v1h-1ZM1 1h1v1h-1ZM11 1h1v1h-1ZM13 1h1v1h-1ZM2 2h2v1h-2ZM10 2h2v1h-2ZM1 3h1v1h-1ZM9 3h1v1h-1ZM2 4h1v1h-1ZM8 4h1v1h-1ZM11 4h1v1h-1ZM5 5h1v1h-1ZM11 5h1v1h-1ZM5 6h1v1h-1ZM7 6h1v1h-1ZM6 7h1v1h-1ZM10 7h3v1h-3ZM6 8h1v1h-1ZM9 8h1v1h-1ZM11 8h1v1h-1ZM8 9h1v1h-1ZM11 9h1v1h-1ZM7 10h1v1h-1ZM10 10h1v1h-1ZM13 10h3v1h-3ZM6 11h1v1h-1ZM9 11h1v1h-1ZM12 11h1v1h-1ZM5 12h1v1h-1ZM8 12h1v1h-1ZM11 12h1v1h-1ZM13 12h2v1h-2ZM4 13h1v1h-1ZM7 13h1v1h-1ZM11 13h1v1h-1ZM3 14h1v1h-1ZM5 14h1v1h-1ZM12 14h1v1h-1ZM2 15h2v1h-2ZM1 16h1v1h-1Z"/><path fill="#4789aa" d="M5 1h1v1h-1ZM14 1h1v1h-1ZM5 2h1v1h-1ZM13 2h1v1h-1ZM5 3h1v1h-1ZM12 3h1v1h-1ZM3 4h2v1h-2ZM12 4h1v1h-1ZM4 5h1v1h-1ZM14 6h1v1h-1ZM13 7h1v1h-1ZM7 8h2v1h-2ZM7 9h1v1h-1ZM16 11h1v1h-1ZM16 12h1v1h-1ZM15 13h1v1h-1ZM13 14h2v1h-2ZM2 16h1v1h-1Z"/><path fill="#b0e9f5" d="M12 0h2v1h-2ZM2 1h1v1h-1ZM12 1h1v1h-1ZM12 2h1v1h-1ZM2 3h3v1h-3ZM10 3h2v1h-2ZM10 4h1v1h-1ZM9 5h2v1h-2ZM9 7h1v1h-1ZM10 8h1v1h-1ZM12 8h1v1h-1ZM9 9h1v1h-1ZM8 10h1v1h-1ZM8 11h1v1h-1ZM13 11h1v1h-1ZM7 12h1v1h-1ZM6 13h1v1h-1ZM12 13h3v1h-3Z"/></svg><h3>连锁闪电 <span class="tag">可升级</span></h3><p>主弹命中后电击 6 米内另一只敌人，每级造成 50% 基础伤害。</p><p class="small">找最近且没有遮挡的一只。水龙卷对同一目标只在初次命中时触发。</p></article>
+<article id="card-12"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fffbe9" d="M7 0h1v1h-1ZM3 1h1v1h-1ZM7 2h1v1h-1ZM6 3h3v1h-3ZM5 4h6v1h-6ZM4 5h8v1h-8ZM3 6h1v1h-1ZM3 7h1v1h-1ZM7 7h1v1h-1ZM9 7h1v1h-1ZM3 8h1v1h-1ZM11 8h1v1h-1ZM4 9h2v1h-2ZM7 9h1v1h-1ZM9 9h1v1h-1ZM11 9h1v1h-1ZM5 10h6v1h-6ZM6 11h4v1h-4Z"/><path fill="#ffcb47" d="M6 1h1v1h-1ZM8 1h1v1h-1ZM13 1h1v1h-1ZM2 2h1v1h-1ZM6 2h1v1h-1ZM8 2h1v1h-1ZM13 2h1v1h-1ZM2 3h4v1h-4ZM9 3h3v1h-3ZM3 4h1v1h-1ZM1 5h3v1h-3ZM14 5h2v1h-2ZM1 6h2v1h-2ZM4 6h2v1h-2ZM11 6h2v1h-2ZM15 6h1v1h-1ZM1 7h1v1h-1ZM4 7h1v1h-1ZM12 7h3v1h-3ZM2 8h1v1h-1ZM4 8h1v1h-1ZM13 8h1v1h-1ZM2 9h1v1h-1ZM13 9h1v1h-1ZM1 10h1v1h-1ZM3 10h1v1h-1ZM11 10h1v1h-1ZM14 10h1v1h-1ZM2 11h1v1h-1ZM4 11h1v1h-1ZM11 11h1v1h-1ZM13 11h1v1h-1ZM2 12h2v1h-2ZM7 12h4v1h-4ZM14 12h2v1h-2ZM1 13h1v1h-1ZM3 13h1v1h-1ZM7 13h1v1h-1ZM12 13h1v1h-1ZM10 14h1v1h-1ZM9 15h1v1h-1Z"/><path fill="#968043" d="M13 3h1v1h-1ZM12 4h1v1h-1ZM0 6h1v1h-1ZM16 6h1v1h-1ZM15 7h1v1h-1ZM14 8h1v1h-1ZM14 9h1v1h-1ZM2 10h1v1h-1ZM15 10h1v1h-1ZM3 11h1v1h-1ZM12 11h1v1h-1ZM14 11h1v1h-1ZM4 12h2v1h-2ZM11 12h2v1h-2ZM2 13h1v1h-1ZM5 13h2v1h-2ZM8 13h3v1h-3ZM15 13h1v1h-1ZM2 14h1v1h-1ZM6 14h1v1h-1ZM10 15h1v1h-1ZM9 16h1v1h-1Z"/><path fill="#ffe08f" d="M7 1h1v1h-1ZM3 2h1v1h-1ZM12 2h1v1h-1ZM12 3h1v1h-1ZM4 4h1v1h-1ZM11 4h1v1h-1ZM12 5h2v1h-2ZM13 6h2v1h-2ZM2 7h1v1h-1ZM5 8h1v1h-1ZM12 8h1v1h-1ZM3 9h1v1h-1ZM12 9h1v1h-1ZM4 10h1v1h-1ZM12 10h2v1h-2ZM5 11h1v1h-1ZM10 11h1v1h-1ZM6 12h1v1h-1ZM9 14h1v1h-1Z"/><path fill="#12213e" d="M6 6h5v1h-5ZM5 7h2v1h-2ZM8 7h1v1h-1ZM10 7h2v1h-2ZM6 8h5v1h-5ZM6 9h1v1h-1ZM8 9h1v1h-1ZM10 9h1v1h-1Z"/></svg><h3>击杀爆炸 <span class="tag">可升级</span></h3><p>击败敌人后，周围 3 米内的敌人每级受到 60 点伤害。</p><p class="small">适合先打血少的。隔墙无效，爆炸击败其他敌人也不会再次爆炸。</p></article>
 </div>
+<h3 id="support">第二关结束起，让走位和瞄准多一种用处</h3>
+<div class="library">
+<article id="card-17"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#58ffdf" d="M4 0h3v1h-3zM3 1h1v1h-1zM9 1h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1zM15 4h1v1h-1zM7 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM5 7h1v1h-1zM11 7h1v1h-1zM16 7h1v1h-1zM1 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM5 9h1v1h-1zM11 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM9 11h1v1h-1zM1 12h1v1h-1zM9 12h1v1h-1zM9 13h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM7 15h1v1h-1zM13 15h1v1h-1zM10 16h3v1h-3z"/><path fill="#a3fde3" d="M7 0h2v1h-2zM8 1h1v1h-1zM9 2h1v1h-1zM9 3h1v1h-1zM14 4h1v1h-1zM8 5h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM3 7h1v1h-1zM15 7h1v1h-1zM2 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM8 11h1v1h-1zM2 12h1v1h-1zM7 13h1v1h-1zM7 14h1v1h-1zM8 15h1v1h-1zM8 16h2v1h-2z"/><path fill="#fffbe9" d="M4 1h4v1h-4zM7 2h2v1h-2zM8 3h1v1h-1zM8 4h1v1h-1zM15 5h1v1h-1zM15 6h1v1h-1zM4 7h1v1h-1zM13 7h2v1h-2zM3 8h2v1h-2zM8 8h1v1h-1zM12 8h2v1h-2zM2 9h2v1h-2zM12 9h1v1h-1zM1 10h1v1h-1zM1 11h1v1h-1zM8 12h1v1h-1zM8 13h1v1h-1zM8 14h2v1h-2zM9 15h4v1h-4z"/><path fill="#399d98" d="M4 2h2v1h-2zM10 2h1v1h-1zM10 3h1v1h-1zM9 4h1v1h-1zM9 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM2 7h1v1h-1zM12 7h1v1h-1zM5 8h1v1h-1zM11 8h1v1h-1zM4 9h1v1h-1zM14 9h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM7 11h1v1h-1zM7 12h1v1h-1zM6 13h1v1h-1zM6 14h1v1h-1zM11 14h2v1h-2z"/><path fill="#1e2b46" d="M7 6h3v1h-3zM6 7h1v1h-1zM10 7h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM7 10h3v1h-3z"/><path fill="#ffcb47" d="M7 7h3v1h-3zM7 8h1v1h-1zM9 8h1v1h-1zM7 9h3v1h-3z"/></svg><h3>旋转护刃</h3><p>两片护刃绕身旋转，碰到敌人造成 38 点伤害。</p><p class="small">两片共用每只敌人的 0.45 秒命中间隔。大号弹让刃片更宽。护刃不能挡住飞来的光块。</p></article>
+<article id="card-18"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#ffcb47" d="M11 0h1v1h-1zM2 2h1v1h-1zM10 8h1v1h-1zM9 9h2v1h-2zM4 10h1v1h-1zM8 10h1v1h-1zM3 11h3v1h-3zM7 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM11 12h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM8 13h3v1h-3zM4 14h1v1h-1z"/><path fill="#ff7840" d="M7 1h1v1h-1zM7 2h1v1h-1zM7 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM5 5h2v1h-2zM10 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM3 7h1v1h-1zM9 7h4v1h-4zM15 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM8 8h2v1h-2zM11 8h1v1h-1zM15 8h1v1h-1zM1 9h1v1h-1zM3 9h3v1h-3zM8 9h1v1h-1zM15 9h1v1h-1zM1 10h1v1h-1zM5 10h3v1h-3zM14 10h1v1h-1zM0 11h1v1h-1zM6 11h1v1h-1zM13 11h2v1h-2zM0 12h1v1h-1zM6 12h1v1h-1zM13 12h1v1h-1zM1 13h1v1h-1zM6 13h2v1h-2zM11 13h1v1h-1zM2 14h2v1h-2zM5 14h2v1h-2zM10 14h3v1h-3z"/><path fill="#ffb28c" d="M11 1h1v1h-1zM8 2h1v1h-1zM2 3h1v1h-1zM8 3h2v1h-2zM7 4h1v1h-1zM9 4h1v1h-1zM7 5h1v1h-1zM13 5h1v1h-1zM5 6h2v1h-2zM9 6h1v1h-1zM14 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM8 7h1v1h-1zM13 7h2v1h-2zM4 8h1v1h-1zM7 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM2 9h1v1h-1zM6 9h2v1h-2zM11 9h1v1h-1zM14 9h1v1h-1zM2 10h2v1h-2zM11 10h1v1h-1zM13 10h1v1h-1zM1 11h1v1h-1zM12 11h1v1h-1zM1 12h1v1h-1zM12 12h1v1h-1z"/><path fill="#fffbe9" d="M8 4h1v1h-1zM8 5h2v1h-2zM7 6h2v1h-2zM5 7h1v1h-1zM7 7h1v1h-1zM5 8h2v1h-2zM13 8h1v1h-1zM12 9h2v1h-2zM9 10h2v1h-2zM12 10h1v1h-1zM2 11h1v1h-1zM8 11h4v1h-4zM3 12h2v1h-2zM8 12h3v1h-3zM3 13h2v1h-2z"/><path fill="#96513f" d="M14 12h1v1h-1zM12 13h2v1h-2zM1 14h1v1h-1zM7 14h3v1h-3zM3 15h3v1h-3z"/><path fill="#5c3e42" d="M8 15h5v1h-5z"/></svg><h3>火焰脚印</h3><p>沿地面移动会留下 1.5 秒的火路。敌人踩上后每 0.35 秒受 22 点伤害。</p><p class="small">让追兵沿你的脚步跑。火路重叠时，同一只敌人仍按原间隔受伤。空中的蜂不会踩到。</p></article>
+<article id="card-19"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#d3b4ff" d="M7 0h1v1h-1zM10 0h1v1h-1zM8 1h1v1h-1zM8 2h1v1h-1zM9 3h1v1h-1zM5 4h1v1h-1zM13 4h1v1h-1zM5 5h1v1h-1zM8 5h2v1h-2zM2 6h1v1h-1zM6 6h1v1h-1zM14 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM13 7h1v1h-1zM8 8h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM0 11h4v1h-4zM5 11h1v1h-1zM11 11h1v1h-1zM13 11h4v1h-4zM6 12h1v1h-1zM10 12h1v1h-1zM3 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM2 14h1v1h-1zM14 14h1v1h-1zM1 15h1v1h-1zM8 15h1v1h-1zM15 15h1v1h-1zM8 16h1v1h-1z"/><path fill="#e6d3f5" d="M8 0h1v1h-1zM9 1h1v1h-1zM9 2h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM15 6h1v1h-1zM2 7h1v1h-1zM14 7h1v1h-1zM8 9h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM6 11h1v1h-1zM10 11h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM4 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM3 14h1v1h-1zM13 14h1v1h-1zM2 15h1v1h-1zM14 15h1v1h-1z"/><path fill="#fffbe9" d="M9 0h1v1h-1zM10 1h1v1h-1zM10 2h2v1h-2zM11 3h2v1h-2zM7 4h6v1h-6zM6 5h2v1h-2zM8 6h1v1h-1zM8 7h1v1h-1zM8 10h1v1h-1zM7 11h3v1h-3zM8 12h1v1h-1z"/><path fill="#7e73aa" d="M11 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1zM14 4h1v1h-1zM10 5h4v1h-4zM9 6h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM8 14h1v1h-1z"/><path fill="#4f507a" d="M14 5h1v1h-1z"/></svg><h3>弱点落雷</h3><p>主弹打中正面弱点，立即落雷，造成主弹伤害的 50%。</p><p class="small">落点周围 2.45 米内无遮挡的敌人都可能受伤。原目标还活着也会挨雷。大号弹能提高雷击伤害。</p></article>
+<article id="card-20"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fffbe9" d="M7 1h3v1h-3zM2 4h2v1h-2zM13 4h2v1h-2zM8 10h1v1h-1z"/><path fill="#ffe08f" d="M3 2h1v1h-1zM7 2h3v1h-3zM13 2h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM7 5h3v1h-3zM6 7h1v1h-1zM10 7h1v1h-1z"/><path fill="#ffcb47" d="M6 2h1v1h-1zM10 2h1v1h-1zM1 3h4v1h-4zM6 3h5v1h-5zM12 3h4v1h-4zM0 4h1v1h-1zM5 4h7v1h-7zM16 4h1v1h-1zM5 5h2v1h-2zM10 5h2v1h-2zM3 6h2v1h-2zM6 6h5v1h-5zM12 6h2v1h-2zM4 7h2v1h-2zM11 7h2v1h-2zM4 8h1v1h-1zM12 8h1v1h-1zM4 9h1v1h-1zM12 9h1v1h-1zM4 10h1v1h-1zM12 10h1v1h-1z"/><path fill="#968043" d="M0 5h1v1h-1zM16 5h1v1h-1zM1 6h2v1h-2zM5 6h1v1h-1zM11 6h1v1h-1zM14 6h2v1h-2zM5 8h1v1h-1zM11 8h1v1h-1zM5 9h1v1h-1zM11 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM4 11h2v1h-2zM11 11h2v1h-2zM5 12h2v1h-2zM10 12h2v1h-2zM6 13h5v1h-5z"/><path fill="#12213e" d="M1 5h1v1h-1zM4 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM7 7h3v1h-3zM6 8h5v1h-5zM6 9h1v1h-1zM10 9h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM6 11h1v1h-1zM10 11h1v1h-1zM7 12h3v1h-3z"/><path fill="#71dbff" d="M2 5h2v1h-2zM13 5h2v1h-2zM7 9h3v1h-3zM7 10h1v1h-1zM9 10h1v1h-1zM7 11h3v1h-3zM6 14h1v1h-1zM10 14h1v1h-1zM6 15h1v1h-1zM10 15h1v1h-1z"/><path fill="#5c5744" d="M3 7h1v1h-1zM13 7h1v1h-1zM5 13h1v1h-1zM11 13h1v1h-1z"/></svg><h3>支援机</h3><p>自动攻击 12 米内最近的可见敌人，每 0.8 秒攻击一次，造成 24 点伤害。</p><p class="small">换弹时也能攻击。快速连射让支援机的攻击间隔缩短到 0.624 秒。</p></article>
+</div>
+<p>这四项都只拿一次。它们打倒敌人时照常计分，伤害不会接着触发击杀爆炸、连锁闪电或新的落雷。<a href="#routes">比较四种打法</a>。</p>
 <h3>更快出手，或打得更重</h3><div class="library">
-<article id="card-7"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#0b2135" d="M7 0h5v1h-5ZM7 1h1v1h-1ZM11 1h1v1h-1ZM3 2h3v1h-3ZM8 2h3v1h-3ZM13 2h2v1h-2ZM3 3h1v1h-1ZM6 3h7v1h-7ZM15 3h1v1h-1ZM4 4h2v1h-2ZM13 4h2v1h-2ZM3 5h1v1h-1ZM8 5h1v1h-1ZM14 5h1v1h-1ZM2 6h1v1h-1ZM8 6h1v1h-1ZM15 6h1v1h-1ZM2 7h1v1h-1ZM8 7h1v1h-1ZM15 7h1v1h-1ZM2 8h1v1h-1ZM4 8h1v1h-1ZM8 8h3v1h-3ZM13 8h1v1h-1ZM15 8h1v1h-1ZM2 9h1v1h-1ZM9 9h2v1h-2ZM15 9h1v1h-1ZM2 10h1v1h-1ZM14 10h1v1h-1ZM3 11h1v1h-1ZM8 11h1v1h-1ZM15 11h1v1h-1ZM4 12h1v1h-1ZM15 12h1v1h-1ZM5 13h2v1h-2ZM13 13h1v1h-1ZM7 14h6v1h-6Z"/><path fill="#fff5d4" d="M8 1h2v1h-2ZM4 3h1v1h-1ZM13 3h1v1h-1ZM6 4h5v1h-5ZM4 5h4v1h-4ZM9 5h3v1h-3ZM3 6h5v1h-5ZM9 6h4v1h-4ZM3 7h5v1h-5ZM9 7h4v1h-4ZM3 8h1v1h-1ZM5 8h3v1h-3ZM11 8h2v1h-2ZM3 9h6v1h-6ZM11 9h2v1h-2ZM3 10h9v1h-9ZM4 11h4v1h-4ZM9 11h2v1h-2ZM1 15h9v1h-9Z"/><path fill="#ff9181" d="M10 1h1v1h-1ZM5 3h1v1h-1ZM14 3h1v1h-1ZM11 4h2v1h-2ZM12 5h2v1h-2ZM13 6h2v1h-2ZM13 7h2v1h-2ZM14 8h1v1h-1ZM13 9h2v1h-2ZM12 10h2v1h-2ZM11 11h3v1h-3ZM5 12h9v1h-9Z"/><path fill="#dd4d46" d="M14 11h1v1h-1ZM14 12h1v1h-1ZM7 13h6v1h-6ZM3 16h6v1h-6Z"/></svg><h3>快速连射</h3><p>两次射击间隔缩短 22%，换弹时间缩短 15%。</p><p class="small">能更快打出第二枚金币，记得留出走位时间。</p></article>
-<article id="card-5"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#0b2135" d="M2 2h1v1h-1ZM14 2h1v1h-1ZM1 3h1v1h-1ZM3 3h1v1h-1ZM13 3h1v1h-1ZM15 3h1v1h-1ZM1 4h1v1h-1ZM4 4h1v1h-1ZM12 4h1v1h-1ZM15 4h1v1h-1ZM1 5h1v1h-1ZM5 5h1v1h-1ZM11 5h1v1h-1ZM15 5h1v1h-1ZM0 6h2v1h-2ZM6 6h1v1h-1ZM10 6h1v1h-1ZM15 6h2v1h-2ZM0 7h1v1h-1ZM7 7h1v1h-1ZM9 7h1v1h-1ZM16 7h1v1h-1ZM0 8h1v1h-1ZM7 8h1v1h-1ZM9 8h1v1h-1ZM16 8h1v1h-1ZM0 9h1v1h-1ZM7 9h1v1h-1ZM9 9h1v1h-1ZM16 9h1v1h-1ZM0 10h2v1h-2ZM6 10h1v1h-1ZM10 10h1v1h-1ZM15 10h2v1h-2ZM1 11h1v1h-1ZM5 11h1v1h-1ZM11 11h1v1h-1ZM15 11h1v1h-1ZM1 12h1v1h-1ZM4 12h1v1h-1ZM12 12h1v1h-1ZM15 12h1v1h-1ZM1 13h1v1h-1ZM3 13h1v1h-1ZM13 13h1v1h-1ZM15 13h1v1h-1ZM2 14h1v1h-1ZM14 14h1v1h-1Z"/><path fill="#fff5d4" d="M8 2h1v1h-1ZM2 3h1v1h-1ZM7 3h3v1h-3ZM14 3h1v1h-1ZM2 4h1v1h-1ZM8 4h1v1h-1ZM14 4h1v1h-1ZM2 5h1v1h-1ZM14 5h1v1h-1ZM3 6h1v1h-1ZM13 6h1v1h-1ZM3 7h2v1h-2ZM12 7h2v1h-2ZM3 8h2v1h-2ZM12 8h2v1h-2ZM8 12h1v1h-1ZM7 13h3v1h-3ZM8 14h1v1h-1Z"/><path fill="#ff9181" d="M3 4h1v1h-1ZM13 4h1v1h-1ZM4 5h1v1h-1ZM12 5h1v1h-1ZM2 6h1v1h-1ZM5 6h1v1h-1ZM11 6h1v1h-1ZM14 6h1v1h-1ZM1 7h1v1h-1ZM6 7h1v1h-1ZM10 7h1v1h-1ZM15 7h1v1h-1ZM1 8h1v1h-1ZM6 8h1v1h-1ZM10 8h1v1h-1ZM15 8h1v1h-1ZM1 9h4v1h-4ZM12 9h4v1h-4ZM2 10h1v1h-1ZM14 10h1v1h-1ZM2 11h1v1h-1ZM14 11h1v1h-1Z"/><path fill="#fff" d="M3 5h1v1h-1ZM13 5h1v1h-1ZM4 6h1v1h-1ZM12 6h1v1h-1ZM2 7h1v1h-1ZM5 7h1v1h-1ZM11 7h1v1h-1ZM14 7h1v1h-1ZM2 8h1v1h-1ZM5 8h1v1h-1ZM11 8h1v1h-1ZM14 8h1v1h-1Z"/><path fill="#dd4d46" d="M5 9h2v1h-2ZM10 9h2v1h-2ZM3 10h2v1h-2ZM12 10h2v1h-2ZM3 11h2v1h-2ZM12 11h2v1h-2ZM2 12h1v1h-1ZM14 12h1v1h-1ZM2 13h1v1h-1ZM14 13h1v1h-1Z"/><path fill="#9b3251" d="M5 10h1v1h-1ZM11 10h1v1h-1ZM3 12h1v1h-1ZM13 12h1v1h-1Z"/></svg><h3>近距增伤</h3><p>直击 9 米内的敌人，伤害提高 35%。</p><p class="small">适合潮汐和喜欢贴近打的双曜。</p></article>
-<article id="card-24"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fff5d4" d="M8 0h1v1h-1ZM8 1h1v1h-1ZM7 2h3v1h-3ZM7 3h4v1h-4ZM6 4h6v1h-6ZM5 5h8v1h-8ZM4 6h10v1h-10ZM7 7h3v1h-3ZM7 8h3v1h-3ZM8 9h1v1h-1ZM8 10h1v1h-1ZM8 11h1v1h-1ZM2 13h1v1h-1ZM14 13h1v1h-1Z"/><path fill="#ff9181" d="M7 1h1v1h-1ZM9 1h1v1h-1ZM6 2h1v1h-1ZM10 2h1v1h-1ZM5 3h1v1h-1ZM11 3h1v1h-1ZM4 4h1v1h-1ZM12 4h1v1h-1ZM3 5h1v1h-1ZM13 5h1v1h-1ZM2 6h1v1h-1ZM14 6h1v1h-1ZM1 7h1v1h-1ZM5 7h2v1h-2ZM10 7h4v1h-4ZM15 7h1v1h-1ZM0 8h5v1h-5ZM10 8h7v1h-7ZM6 9h2v1h-2ZM10 9h1v1h-1ZM6 10h2v1h-2ZM10 10h1v1h-1ZM6 11h2v1h-2ZM10 11h1v1h-1ZM1 12h1v1h-1ZM3 12h1v1h-1ZM6 12h3v1h-3ZM10 12h1v1h-1ZM13 12h1v1h-1ZM15 12h1v1h-1ZM1 13h1v1h-1ZM6 13h4v1h-4ZM13 13h1v1h-1ZM2 14h1v1h-1ZM7 14h2v1h-2ZM14 14h1v1h-1ZM8 15h2v1h-2ZM8 16h1v1h-1Z"/><path fill="#fff" d="M6 3h1v1h-1ZM5 4h1v1h-1ZM4 5h1v1h-1ZM3 6h1v1h-1ZM2 7h3v1h-3ZM14 7h1v1h-1ZM9 9h1v1h-1ZM9 10h1v1h-1ZM9 11h1v1h-1ZM2 12h1v1h-1ZM9 12h1v1h-1ZM14 12h1v1h-1Z"/><path fill="#dd4d46" d="M5 8h2v1h-2ZM5 9h1v1h-1ZM11 9h1v1h-1ZM5 10h1v1h-1ZM11 10h1v1h-1ZM5 11h1v1h-1ZM11 11h1v1h-1ZM5 12h1v1h-1ZM11 12h1v1h-1ZM3 13h1v1h-1ZM5 13h1v1h-1ZM10 13h2v1h-2ZM15 13h1v1h-1ZM1 14h1v1h-1ZM3 14h1v1h-1ZM5 14h2v1h-2ZM9 14h3v1h-3ZM13 14h1v1h-1ZM15 14h1v1h-1ZM2 15h1v1h-1ZM6 15h2v1h-2ZM10 15h1v1h-1ZM14 15h1v1h-1Z"/></svg><h3>火力提升 <span class="tag">可升级</span></h3><p>每级额外增加 15% 基础直击伤害。</p><p class="small">持续提高输出。引爆和金币的范围伤害单独计算。</p></article>
-<article id="card-25"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fff5d4" d="M7 0h3v1h-3ZM7 1h3v1h-3ZM8 2h2v1h-2ZM0 7h2v1h-2ZM7 7h3v1h-3ZM15 7h2v1h-2ZM0 8h2v1h-2ZM8 8h1v1h-1ZM15 8h2v1h-2ZM0 9h2v1h-2ZM7 9h3v1h-3ZM15 9h2v1h-2ZM8 14h2v1h-2ZM7 15h3v1h-3ZM7 16h3v1h-3Z"/><path fill="#ff9181" d="M4 1h3v1h-3ZM10 1h3v1h-3ZM3 2h1v1h-1ZM7 2h1v1h-1ZM11 2h1v1h-1ZM2 3h1v1h-1ZM7 3h1v1h-1ZM12 3h1v1h-1ZM1 4h1v1h-1ZM3 4h1v1h-1ZM13 4h1v1h-1ZM1 5h1v1h-1ZM7 5h3v1h-3ZM1 6h2v1h-2ZM6 6h1v1h-1ZM10 6h1v1h-1ZM14 6h1v1h-1ZM3 7h2v1h-2ZM6 7h1v1h-1ZM10 7h1v1h-1ZM12 7h2v1h-2ZM2 8h2v1h-2ZM6 8h1v1h-1ZM10 8h1v1h-1ZM13 8h2v1h-2ZM2 9h3v1h-3ZM6 9h1v1h-1ZM10 9h1v1h-1ZM12 9h3v1h-3ZM7 10h4v1h-4ZM14 10h1v1h-1ZM2 12h1v1h-1ZM13 12h1v1h-1ZM3 13h1v1h-1ZM7 13h3v1h-3ZM12 13h1v1h-1ZM7 14h1v1h-1ZM11 14h1v1h-1ZM4 15h1v1h-1ZM13 15h1v1h-1Z"/><path fill="#fff" d="M4 2h2v1h-2ZM12 2h1v1h-1ZM3 3h1v1h-1ZM13 3h1v1h-1ZM2 4h1v1h-1ZM14 4h1v1h-1ZM2 5h1v1h-1ZM14 5h1v1h-1ZM7 6h3v1h-3ZM2 7h1v1h-1ZM14 7h1v1h-1ZM7 8h1v1h-1ZM9 8h1v1h-1Z"/><path fill="#dd4d46" d="M13 2h1v1h-1ZM4 3h1v1h-1ZM8 3h2v1h-2ZM14 3h1v1h-1ZM15 4h1v1h-1ZM15 5h1v1h-1ZM15 6h1v1h-1ZM4 8h1v1h-1ZM12 8h1v1h-1ZM1 10h2v1h-2ZM6 10h1v1h-1ZM15 10h1v1h-1ZM1 11h2v1h-2ZM7 11h3v1h-3ZM14 11h2v1h-2ZM1 12h1v1h-1ZM3 12h1v1h-1ZM14 12h2v1h-2ZM2 13h1v1h-1ZM4 13h1v1h-1ZM13 13h2v1h-2ZM3 14h3v1h-3ZM12 14h3v1h-3ZM5 15h2v1h-2ZM10 15h3v1h-3Z"/></svg><h3>弱点增伤 <span class="tag">可升级</span></h3><p>打中白色弱点时，每级多造成 35% 基础伤害。</p><p class="small">水龙卷只有首次正面命中能触发。</p></article>
+<article id="card-1"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#1e2b46" d="M7 0h5v1h-5ZM7 1h1v1h-1ZM11 1h1v1h-1ZM3 2h3v1h-3ZM8 2h3v1h-3ZM13 2h2v1h-2ZM3 3h1v1h-1ZM6 3h7v1h-7ZM15 3h1v1h-1ZM4 4h2v1h-2ZM13 4h2v1h-2ZM3 5h1v1h-1ZM8 5h1v1h-1ZM14 5h1v1h-1ZM2 6h1v1h-1ZM8 6h1v1h-1ZM15 6h1v1h-1ZM2 7h1v1h-1ZM8 7h1v1h-1ZM15 7h1v1h-1ZM2 8h1v1h-1ZM4 8h1v1h-1ZM8 8h3v1h-3ZM13 8h1v1h-1ZM15 8h1v1h-1ZM2 9h1v1h-1ZM9 9h2v1h-2ZM15 9h1v1h-1ZM2 10h1v1h-1ZM14 10h1v1h-1ZM3 11h1v1h-1ZM8 11h1v1h-1ZM15 11h1v1h-1ZM4 12h1v1h-1ZM15 12h1v1h-1ZM5 13h2v1h-2ZM13 13h1v1h-1ZM7 14h6v1h-6Z"/><path fill="#fffbe9" d="M8 1h2v1h-2ZM4 3h1v1h-1ZM13 3h1v1h-1ZM6 4h5v1h-5ZM4 5h4v1h-4ZM9 5h3v1h-3ZM3 6h5v1h-5ZM9 6h4v1h-4ZM3 7h5v1h-5ZM9 7h4v1h-4ZM3 8h1v1h-1ZM5 8h3v1h-3ZM11 8h2v1h-2ZM3 9h6v1h-6ZM11 9h2v1h-2ZM3 10h9v1h-9ZM4 11h4v1h-4ZM9 11h2v1h-2ZM1 15h9v1h-9Z"/><path fill="#ff7652" d="M10 1h1v1h-1ZM5 3h1v1h-1ZM14 3h1v1h-1ZM11 4h2v1h-2ZM12 5h2v1h-2ZM13 6h2v1h-2ZM13 7h2v1h-2ZM14 8h1v1h-1ZM13 9h2v1h-2ZM12 10h2v1h-2ZM11 11h3v1h-3ZM5 12h9v1h-9Z"/><path fill="#c22e39" d="M14 11h1v1h-1ZM14 12h1v1h-1ZM7 13h6v1h-6ZM3 16h6v1h-6Z"/></svg><h3>快速连射</h3><p>两次射击间隔缩短 22%，换弹时间缩短 15%。</p><p class="small">能更快打出第二枚金币，记得留出走位时间。</p></article>
+<article id="card-0"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#1e2b46" d="M2 2h1v1h-1ZM14 2h1v1h-1ZM1 3h1v1h-1ZM3 3h1v1h-1ZM13 3h1v1h-1ZM15 3h1v1h-1ZM1 4h1v1h-1ZM4 4h1v1h-1ZM12 4h1v1h-1ZM15 4h1v1h-1ZM1 5h1v1h-1ZM5 5h1v1h-1ZM11 5h1v1h-1ZM15 5h1v1h-1ZM0 6h2v1h-2ZM6 6h1v1h-1ZM10 6h1v1h-1ZM15 6h2v1h-2ZM0 7h1v1h-1ZM7 7h1v1h-1ZM9 7h1v1h-1ZM16 7h1v1h-1ZM0 8h1v1h-1ZM7 8h1v1h-1ZM9 8h1v1h-1ZM16 8h1v1h-1ZM0 9h1v1h-1ZM7 9h1v1h-1ZM9 9h1v1h-1ZM16 9h1v1h-1ZM0 10h2v1h-2ZM6 10h1v1h-1ZM10 10h1v1h-1ZM15 10h2v1h-2ZM1 11h1v1h-1ZM5 11h1v1h-1ZM11 11h1v1h-1ZM15 11h1v1h-1ZM1 12h1v1h-1ZM4 12h1v1h-1ZM12 12h1v1h-1ZM15 12h1v1h-1ZM1 13h1v1h-1ZM3 13h1v1h-1ZM13 13h1v1h-1ZM15 13h1v1h-1ZM2 14h1v1h-1ZM14 14h1v1h-1Z"/><path fill="#fffbe9" d="M8 2h1v1h-1ZM2 3h1v1h-1ZM7 3h3v1h-3ZM14 3h1v1h-1ZM2 4h1v1h-1ZM8 4h1v1h-1ZM14 4h1v1h-1ZM2 5h1v1h-1ZM14 5h1v1h-1ZM3 6h1v1h-1ZM13 6h1v1h-1ZM3 7h2v1h-2ZM12 7h2v1h-2ZM3 8h2v1h-2ZM12 8h2v1h-2ZM8 12h1v1h-1ZM7 13h3v1h-3ZM8 14h1v1h-1Z"/><path fill="#ff7652" d="M3 4h1v1h-1ZM13 4h1v1h-1ZM4 5h1v1h-1ZM12 5h1v1h-1ZM2 6h1v1h-1ZM5 6h1v1h-1ZM11 6h1v1h-1ZM14 6h1v1h-1ZM1 7h1v1h-1ZM6 7h1v1h-1ZM10 7h1v1h-1ZM15 7h1v1h-1ZM1 8h1v1h-1ZM6 8h1v1h-1ZM10 8h1v1h-1ZM15 8h1v1h-1ZM1 9h4v1h-4ZM12 9h4v1h-4ZM2 10h1v1h-1ZM14 10h1v1h-1ZM2 11h1v1h-1ZM14 11h1v1h-1Z"/><path fill="#c22e39" d="M5 9h2v1h-2ZM10 9h2v1h-2ZM3 10h2v1h-2ZM12 10h2v1h-2ZM3 11h2v1h-2ZM12 11h2v1h-2ZM2 12h1v1h-1ZM14 12h1v1h-1ZM2 13h1v1h-1ZM14 13h1v1h-1Z"/><path fill="#732c3f" d="M5 10h1v1h-1ZM11 10h1v1h-1ZM3 12h1v1h-1ZM13 12h1v1h-1Z"/><path fill="#ffb195" d="M3 5h1v1h-1ZM13 5h1v1h-1ZM4 6h1v1h-1ZM12 6h1v1h-1ZM2 7h1v1h-1ZM5 7h1v1h-1ZM11 7h1v1h-1ZM14 7h1v1h-1ZM2 8h1v1h-1ZM5 8h1v1h-1ZM11 8h1v1h-1ZM14 8h1v1h-1Z"/></svg><h3>近距增伤</h3><p>直击 9 米内的敌人，伤害提高 35%。</p><p class="small">适合潮汐和喜欢贴近打的双曜。</p></article>
+<article id="card-14"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fffbe9" d="M8 0h1v1h-1ZM8 1h1v1h-1ZM7 2h3v1h-3ZM7 3h4v1h-4ZM6 4h6v1h-6ZM5 5h8v1h-8ZM4 6h10v1h-10ZM7 7h3v1h-3ZM7 8h3v1h-3ZM8 9h1v1h-1ZM8 10h1v1h-1ZM8 11h1v1h-1ZM2 13h1v1h-1ZM14 13h1v1h-1Z"/><path fill="#ff7652" d="M7 1h1v1h-1ZM9 1h1v1h-1ZM6 2h1v1h-1ZM10 2h1v1h-1ZM5 3h1v1h-1ZM11 3h1v1h-1ZM4 4h1v1h-1ZM12 4h1v1h-1ZM3 5h1v1h-1ZM13 5h1v1h-1ZM2 6h1v1h-1ZM14 6h1v1h-1ZM1 7h1v1h-1ZM5 7h2v1h-2ZM10 7h4v1h-4ZM15 7h1v1h-1ZM0 8h5v1h-5ZM10 8h7v1h-7ZM6 9h2v1h-2ZM10 9h1v1h-1ZM6 10h2v1h-2ZM10 10h1v1h-1ZM6 11h2v1h-2ZM10 11h1v1h-1ZM1 12h1v1h-1ZM3 12h1v1h-1ZM6 12h3v1h-3ZM10 12h1v1h-1ZM13 12h1v1h-1ZM15 12h1v1h-1ZM1 13h1v1h-1ZM6 13h4v1h-4ZM13 13h1v1h-1ZM2 14h1v1h-1ZM7 14h2v1h-2ZM14 14h1v1h-1ZM8 15h2v1h-2ZM8 16h1v1h-1Z"/><path fill="#965049" d="M5 8h2v1h-2ZM5 9h1v1h-1ZM11 9h1v1h-1ZM5 10h1v1h-1ZM11 10h1v1h-1ZM5 11h1v1h-1ZM11 11h1v1h-1ZM5 12h1v1h-1ZM11 12h1v1h-1ZM3 13h1v1h-1ZM5 13h1v1h-1ZM10 13h2v1h-2ZM15 13h1v1h-1ZM1 14h1v1h-1ZM3 14h1v1h-1ZM5 14h2v1h-2ZM9 14h3v1h-3ZM13 14h1v1h-1ZM15 14h1v1h-1ZM2 15h1v1h-1ZM6 15h2v1h-2ZM10 15h1v1h-1ZM14 15h1v1h-1Z"/><path fill="#ffb195" d="M6 3h1v1h-1ZM5 4h1v1h-1ZM4 5h1v1h-1ZM3 6h1v1h-1ZM2 7h3v1h-3ZM14 7h1v1h-1ZM9 9h1v1h-1ZM9 10h1v1h-1ZM9 11h1v1h-1ZM2 12h1v1h-1ZM9 12h1v1h-1ZM14 12h1v1h-1Z"/></svg><h3>火力提升 <span class="tag">可升级</span></h3><p>每级额外增加 15% 基础直击伤害。</p><p class="small">加成作用于直击。金币溅射、闪电与击杀爆炸的伤害单独计算。</p></article>
+<article id="card-15"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fffbe9" d="M7 0h3v1h-3ZM7 1h3v1h-3ZM8 2h2v1h-2ZM0 7h2v1h-2ZM7 7h3v1h-3ZM15 7h2v1h-2ZM0 8h2v1h-2ZM8 8h1v1h-1ZM15 8h2v1h-2ZM0 9h2v1h-2ZM7 9h3v1h-3ZM15 9h2v1h-2ZM8 14h2v1h-2ZM7 15h3v1h-3ZM7 16h3v1h-3Z"/><path fill="#ff7652" d="M4 1h3v1h-3ZM10 1h3v1h-3ZM3 2h1v1h-1ZM7 2h1v1h-1ZM11 2h1v1h-1ZM2 3h1v1h-1ZM7 3h1v1h-1ZM12 3h1v1h-1ZM1 4h1v1h-1ZM3 4h1v1h-1ZM13 4h1v1h-1ZM1 5h1v1h-1ZM7 5h3v1h-3ZM1 6h2v1h-2ZM6 6h1v1h-1ZM10 6h1v1h-1ZM14 6h1v1h-1ZM3 7h2v1h-2ZM6 7h1v1h-1ZM10 7h1v1h-1ZM12 7h2v1h-2ZM2 8h2v1h-2ZM6 8h1v1h-1ZM10 8h1v1h-1ZM13 8h2v1h-2ZM2 9h3v1h-3ZM6 9h1v1h-1ZM10 9h1v1h-1ZM12 9h3v1h-3ZM7 10h4v1h-4ZM14 10h1v1h-1ZM2 12h1v1h-1ZM13 12h1v1h-1ZM3 13h1v1h-1ZM7 13h3v1h-3ZM12 13h1v1h-1ZM7 14h1v1h-1ZM11 14h1v1h-1ZM4 15h1v1h-1ZM13 15h1v1h-1Z"/><path fill="#965049" d="M13 2h1v1h-1ZM4 3h1v1h-1ZM8 3h2v1h-2ZM14 3h1v1h-1ZM15 4h1v1h-1ZM15 5h1v1h-1ZM15 6h1v1h-1ZM4 8h1v1h-1ZM12 8h1v1h-1ZM1 10h2v1h-2ZM6 10h1v1h-1ZM15 10h1v1h-1ZM1 11h2v1h-2ZM7 11h3v1h-3ZM14 11h2v1h-2ZM1 12h1v1h-1ZM3 12h1v1h-1ZM14 12h2v1h-2ZM2 13h1v1h-1ZM4 13h1v1h-1ZM13 13h2v1h-2ZM3 14h3v1h-3ZM12 14h3v1h-3ZM5 15h2v1h-2ZM10 15h3v1h-3Z"/><path fill="#ffb195" d="M4 2h2v1h-2ZM12 2h1v1h-1ZM3 3h1v1h-1ZM13 3h1v1h-1ZM2 4h1v1h-1ZM14 4h1v1h-1ZM2 5h1v1h-1ZM14 5h1v1h-1ZM7 6h3v1h-3ZM2 7h1v1h-1ZM14 7h1v1h-1ZM7 8h1v1h-1ZM9 8h1v1h-1Z"/></svg><h3>弱点增伤 <span class="tag">可升级</span></h3><p>打中白色弱点时，每级多造成 35% 基础伤害。</p><p class="small">水龙卷只有首次正面命中能触发。</p></article>
 </div>
 <h3>给自己多留一次机会</h3><div class="library">
-<article id="card-8"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fff5d4" d="M14 0h1v1h-1ZM13 1h3v1h-3ZM12 2h5v1h-5ZM2 3h7v1h-7ZM13 3h3v1h-3ZM2 4h2v1h-2ZM14 4h1v1h-1ZM2 5h1v1h-1ZM7 5h1v1h-1ZM2 6h1v1h-1ZM7 6h1v1h-1ZM2 7h1v1h-1ZM5 7h5v1h-5ZM2 8h1v1h-1Z"/><path fill="#0b2135" d="M2 2h10v1h-10ZM1 3h1v1h-1ZM1 4h1v1h-1ZM6 4h3v1h-3ZM13 4h1v1h-1ZM1 5h1v1h-1ZM6 5h1v1h-1ZM8 5h1v1h-1ZM13 5h1v1h-1ZM1 6h1v1h-1ZM4 6h3v1h-3ZM8 6h3v1h-3ZM13 6h1v1h-1ZM1 7h1v1h-1ZM4 7h1v1h-1ZM10 7h1v1h-1ZM13 7h1v1h-1ZM1 8h1v1h-1ZM4 8h3v1h-3ZM8 8h3v1h-3ZM13 8h1v1h-1ZM2 9h1v1h-1ZM6 9h1v1h-1ZM8 9h1v1h-1ZM12 9h1v1h-1ZM3 10h1v1h-1ZM6 10h3v1h-3ZM11 10h1v1h-1ZM4 11h1v1h-1ZM10 11h1v1h-1ZM5 12h1v1h-1ZM9 12h1v1h-1ZM6 13h1v1h-1ZM8 13h1v1h-1ZM7 14h1v1h-1Z"/><path fill="#69ebd0" d="M9 3h4v1h-4ZM9 4h2v1h-2ZM9 5h2v1h-2ZM4 9h2v1h-2ZM7 9h1v1h-1ZM4 10h2v1h-2ZM5 11h3v1h-3ZM6 12h1v1h-1Z"/><path fill="#fff" d="M4 4h2v1h-2ZM3 5h3v1h-3ZM3 6h1v1h-1ZM3 7h1v1h-1ZM3 8h1v1h-1ZM7 8h1v1h-1ZM3 9h1v1h-1Z"/><path fill="#21939f" d="M11 4h2v1h-2ZM11 5h2v1h-2ZM11 6h2v1h-2ZM11 7h2v1h-2ZM11 8h2v1h-2ZM9 9h3v1h-3ZM9 10h2v1h-2ZM8 11h2v1h-2ZM7 12h2v1h-2ZM7 13h1v1h-1Z"/></svg><h3>过关护盾</h3><p>立即获得 30 点护盾。以后每次过关再得 15 点。</p><p class="small">护盾上限 60，与黄箱共享。</p></article>
-<article id="card-10"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#0b2135" d="M12 0h3v1h-3ZM12 1h1v1h-1ZM14 1h1v1h-1ZM3 2h4v1h-4ZM10 2h3v1h-3ZM14 2h3v1h-3ZM2 3h1v1h-1ZM7 3h1v1h-1ZM9 3h2v1h-2ZM16 3h1v1h-1ZM1 4h1v1h-1ZM8 4h1v1h-1ZM10 4h3v1h-3ZM14 4h3v1h-3ZM0 5h1v1h-1ZM12 5h1v1h-1ZM14 5h2v1h-2ZM0 6h1v1h-1ZM12 6h3v1h-3ZM16 6h1v1h-1ZM0 7h1v1h-1ZM16 7h1v1h-1ZM0 8h1v1h-1ZM16 8h1v1h-1ZM1 9h1v1h-1ZM15 9h1v1h-1ZM2 10h1v1h-1ZM14 10h1v1h-1ZM3 11h1v1h-1ZM13 11h1v1h-1ZM4 12h1v1h-1ZM12 12h1v1h-1ZM5 13h1v1h-1ZM11 13h1v1h-1ZM6 14h1v1h-1ZM10 14h1v1h-1ZM7 15h1v1h-1ZM9 15h1v1h-1ZM8 16h1v1h-1Z"/><path fill="#fff5d4" d="M13 1h1v1h-1ZM13 2h1v1h-1ZM3 3h3v1h-3ZM11 3h5v1h-5ZM2 4h3v1h-3ZM1 5h2v1h-2ZM1 6h1v1h-1ZM1 7h1v1h-1ZM1 8h1v1h-1Z"/><path fill="#fff" d="M6 3h1v1h-1ZM13 4h1v1h-1ZM3 5h2v1h-2ZM2 6h4v1h-4ZM2 7h3v1h-3ZM2 9h1v1h-1Z"/><path fill="#69ebd0" d="M5 4h3v1h-3ZM9 4h1v1h-1ZM5 5h7v1h-7ZM13 5h1v1h-1ZM6 6h6v1h-6ZM5 7h8v1h-8ZM2 8h10v1h-10ZM3 9h9v1h-9ZM3 10h8v1h-8ZM4 11h5v1h-5ZM5 12h4v1h-4ZM6 13h3v1h-3ZM7 14h1v1h-1Z"/><path fill="#21939f" d="M15 6h1v1h-1ZM13 7h3v1h-3ZM12 8h4v1h-4ZM12 9h3v1h-3ZM11 10h3v1h-3ZM9 11h4v1h-4ZM9 12h3v1h-3ZM9 13h2v1h-2ZM8 14h2v1h-2ZM8 15h1v1h-1Z"/></svg><h3>生命提升 <span class="tag">可升级</span></h3><p>每级增加 35 点生命上限，同时恢复 35 点生命。</p><p class="small">血量低时拿，立刻多一份容错。</p></article>
-<article id="card-11"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#0b2135" d="M2 0h13v1h-13ZM1 1h1v1h-1ZM15 1h1v1h-1ZM1 2h1v1h-1ZM15 2h1v1h-1ZM1 3h1v1h-1ZM15 3h1v1h-1ZM1 4h1v1h-1ZM3 4h11v1h-11ZM15 4h1v1h-1ZM1 5h1v1h-1ZM3 5h1v1h-1ZM13 5h1v1h-1ZM15 5h1v1h-1ZM1 6h1v1h-1ZM3 6h1v1h-1ZM13 6h1v1h-1ZM15 6h1v1h-1ZM2 7h2v1h-2ZM13 7h2v1h-2ZM3 8h1v1h-1ZM13 8h1v1h-1ZM3 9h1v1h-1ZM13 9h1v1h-1ZM3 10h1v1h-1ZM13 10h1v1h-1ZM4 11h1v1h-1ZM12 11h1v1h-1ZM5 12h1v1h-1ZM11 12h1v1h-1ZM6 13h1v1h-1ZM10 13h1v1h-1ZM7 14h1v1h-1ZM9 14h1v1h-1ZM8 15h1v1h-1Z"/><path fill="#fff5d4" d="M2 1h12v1h-12ZM2 2h1v1h-1ZM2 3h1v1h-1ZM2 4h1v1h-1ZM4 5h5v1h-5ZM4 6h2v1h-2ZM4 7h1v1h-1ZM4 8h1v1h-1ZM4 9h1v1h-1Z"/><path fill="#69ebd0" d="M14 1h1v1h-1ZM9 2h5v1h-5ZM5 3h9v1h-9ZM9 5h4v1h-4ZM9 6h3v1h-3ZM7 7h5v1h-5ZM7 8h4v1h-4ZM6 9h4v1h-4ZM5 10h5v1h-5ZM5 11h4v1h-4ZM6 12h3v1h-3ZM7 13h1v1h-1Z"/><path fill="#fff" d="M3 2h6v1h-6ZM3 3h2v1h-2ZM2 5h1v1h-1ZM2 6h1v1h-1ZM6 6h3v1h-3ZM5 7h2v1h-2ZM5 8h2v1h-2ZM5 9h1v1h-1ZM4 10h1v1h-1Z"/><path fill="#21939f" d="M14 2h1v1h-1ZM14 3h1v1h-1ZM14 4h1v1h-1ZM14 5h1v1h-1ZM12 6h1v1h-1ZM14 6h1v1h-1ZM12 7h1v1h-1ZM11 8h2v1h-2ZM10 9h3v1h-3ZM10 10h3v1h-3ZM9 11h3v1h-3ZM9 12h2v1h-2ZM8 13h2v1h-2ZM8 14h1v1h-1Z"/></svg><h3>伤害减免</h3><p>受到的伤害减少 18%。</p><p class="small">护盾和生命都受保护。</p></article>
-<article id="card-23"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#69ebd0" d="M7 0h3v1h-3ZM5 1h2v1h-2ZM10 1h2v1h-2ZM2 2h3v1h-3ZM12 2h3v1h-3ZM1 3h1v1h-1ZM5 3h2v1h-2ZM10 3h2v1h-2ZM1 4h1v1h-1ZM4 4h1v1h-1ZM12 4h1v1h-1ZM1 5h1v1h-1ZM4 5h1v1h-1ZM7 5h1v1h-1ZM12 5h1v1h-1ZM1 6h1v1h-1ZM4 6h1v1h-1ZM6 6h1v1h-1ZM12 6h1v1h-1ZM2 7h2v1h-2ZM7 7h1v1h-1ZM13 7h2v1h-2ZM2 8h1v1h-1ZM7 8h1v1h-1ZM14 8h1v1h-1ZM3 9h2v1h-2ZM7 9h1v1h-1ZM12 9h2v1h-2ZM3 10h1v1h-1ZM6 10h1v1h-1ZM10 10h1v1h-1ZM5 11h1v1h-1ZM11 11h1v1h-1ZM6 12h1v1h-1ZM10 12h1v1h-1ZM7 13h1v1h-1ZM9 13h1v1h-1ZM7 14h1v1h-1ZM9 14h1v1h-1ZM8 15h1v1h-1Z"/><path fill="#fff5d4" d="M7 1h3v1h-3ZM5 2h7v1h-7ZM3 3h2v1h-2ZM12 3h2v1h-2ZM3 4h1v1h-1ZM13 4h1v1h-1ZM3 5h1v1h-1ZM8 5h2v1h-2ZM13 5h1v1h-1ZM3 6h1v1h-1ZM8 6h2v1h-2ZM13 6h1v1h-1ZM8 7h1v1h-1ZM3 8h1v1h-1ZM8 8h1v1h-1ZM13 8h1v1h-1ZM8 9h1v1h-1ZM8 10h2v1h-2ZM4 11h1v1h-1ZM12 11h1v1h-1ZM5 12h1v1h-1ZM11 12h1v1h-1ZM6 13h1v1h-1ZM10 13h1v1h-1ZM8 14h1v1h-1Z"/><path fill="#fff" d="M2 3h1v1h-1ZM14 3h1v1h-1ZM2 4h1v1h-1ZM14 4h1v1h-1ZM2 5h1v1h-1ZM14 5h1v1h-1ZM2 6h1v1h-1ZM7 6h1v1h-1ZM14 6h1v1h-1ZM4 10h1v1h-1ZM7 10h1v1h-1ZM12 10h1v1h-1Z"/><path fill="#21939f" d="M7 3h3v1h-3ZM15 3h1v1h-1ZM5 4h1v1h-1ZM11 4h1v1h-1ZM15 4h1v1h-1ZM15 5h1v1h-1ZM15 6h1v1h-1ZM1 7h1v1h-1ZM4 7h1v1h-1ZM9 7h1v1h-1ZM12 7h1v1h-1ZM15 7h1v1h-1ZM4 8h1v1h-1ZM9 8h1v1h-1ZM12 8h1v1h-1ZM2 9h1v1h-1ZM9 9h1v1h-1ZM14 9h1v1h-1ZM13 10h1v1h-1ZM3 11h1v1h-1ZM13 11h1v1h-1ZM4 12h1v1h-1ZM12 12h1v1h-1ZM5 13h1v1h-1ZM11 13h1v1h-1ZM6 14h1v1h-1ZM7 15h1v1h-1ZM8 16h1v1h-1Z"/></svg><h3>屏障</h3><p>每关抵挡第一次伤害，进下一关恢复。</p><p class="small">普通关第二波不会刷新，进入新一波无尽会刷新。</p></article>
-<article id="card-26"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#69ebd0" d="M6 0h5v1h-5ZM5 1h1v1h-1ZM5 2h1v1h-1ZM5 3h1v1h-1ZM1 4h4v1h-4ZM11 4h5v1h-5ZM0 5h1v1h-1ZM16 5h1v1h-1ZM0 6h1v1h-1ZM16 6h1v1h-1ZM1 7h3v1h-3ZM9 7h1v1h-1ZM12 7h4v1h-4ZM5 8h1v1h-1ZM9 8h2v1h-2ZM5 9h1v1h-1ZM9 9h1v1h-1ZM2 10h1v1h-1ZM6 10h4v1h-4ZM13 10h1v1h-1ZM15 10h1v1h-1ZM1 11h1v1h-1ZM2 12h2v1h-2ZM3 13h2v1h-2ZM14 13h2v1h-2ZM3 14h1v1h-1ZM5 14h9v1h-9ZM6 15h1v1h-1ZM11 15h2v1h-2Z"/><path fill="#fff" d="M6 1h1v1h-1ZM10 1h1v1h-1ZM6 2h1v1h-1ZM10 2h1v1h-1ZM6 3h1v1h-1ZM10 3h1v1h-1ZM5 4h1v1h-1ZM1 5h1v1h-1ZM15 5h1v1h-1ZM1 6h1v1h-1ZM15 6h1v1h-1ZM4 7h2v1h-2ZM10 7h2v1h-2ZM8 8h1v1h-1ZM6 9h1v1h-1ZM2 11h1v1h-1ZM2 13h1v1h-1ZM4 14h1v1h-1ZM14 14h1v1h-1ZM5 15h1v1h-1ZM7 15h4v1h-4Z"/><path fill="#fff5d4" d="M7 1h3v1h-3ZM7 2h3v1h-3ZM7 3h3v1h-3ZM6 4h5v1h-5ZM2 5h13v1h-13ZM2 6h13v1h-13ZM6 7h3v1h-3ZM6 8h2v1h-2ZM7 9h2v1h-2ZM14 9h1v1h-1ZM14 10h1v1h-1ZM14 11h1v1h-1ZM1 12h1v1h-1Z"/><path fill="#21939f" d="M11 1h1v1h-1ZM11 2h1v1h-1ZM11 3h1v1h-1ZM3 8h2v1h-2ZM11 8h2v1h-2ZM10 9h1v1h-1ZM5 10h1v1h-1ZM10 10h1v1h-1ZM3 11h1v1h-1ZM6 11h4v1h-4ZM15 14h1v1h-1ZM13 15h1v1h-1ZM7 16h4v1h-4Z"/><path fill="#0a5e73" d="M11 16h1v1h-1Z"/></svg><h3>过关修补 <span class="tag">可升级</span></h3><p>每级在过关恢复量上再加 6 点生命。</p><p class="small">从下次过关生效。普通关一级共恢复 30 点，无尽每波一级恢复 18 点。</p></article>
+<article id="card-2"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#1e2b46" d="M2 2h10v1h-10ZM1 3h1v1h-1ZM1 4h1v1h-1ZM6 4h3v1h-3ZM13 4h1v1h-1ZM1 5h1v1h-1ZM6 5h1v1h-1ZM8 5h1v1h-1ZM13 5h1v1h-1ZM1 6h1v1h-1ZM4 6h3v1h-3ZM8 6h3v1h-3ZM13 6h1v1h-1ZM1 7h1v1h-1ZM4 7h1v1h-1ZM10 7h1v1h-1ZM13 7h1v1h-1ZM1 8h1v1h-1ZM4 8h3v1h-3ZM8 8h3v1h-3ZM13 8h1v1h-1ZM2 9h1v1h-1ZM6 9h1v1h-1ZM8 9h1v1h-1ZM12 9h1v1h-1ZM3 10h1v1h-1ZM6 10h3v1h-3ZM11 10h1v1h-1ZM4 11h1v1h-1ZM10 11h1v1h-1ZM5 12h1v1h-1ZM9 12h1v1h-1ZM6 13h1v1h-1ZM8 13h1v1h-1ZM7 14h1v1h-1Z"/><path fill="#fffbe9" d="M14 0h1v1h-1ZM13 1h3v1h-3ZM12 2h5v1h-5ZM2 3h7v1h-7ZM13 3h3v1h-3ZM2 4h2v1h-2ZM14 4h1v1h-1ZM2 5h1v1h-1ZM7 5h1v1h-1ZM2 6h1v1h-1ZM7 6h1v1h-1ZM2 7h1v1h-1ZM5 7h5v1h-5ZM2 8h1v1h-1Z"/><path fill="#ffcb47" d="M9 3h4v1h-4ZM9 4h2v1h-2ZM9 5h2v1h-2ZM4 9h2v1h-2ZM7 9h1v1h-1ZM4 10h2v1h-2ZM5 11h3v1h-3ZM6 12h1v1h-1Z"/><path fill="#d46928" d="M11 4h2v1h-2ZM11 5h2v1h-2ZM11 6h2v1h-2ZM11 7h2v1h-2ZM11 8h2v1h-2ZM9 9h3v1h-3ZM9 10h2v1h-2ZM8 11h2v1h-2ZM7 12h2v1h-2ZM7 13h1v1h-1Z"/><path fill="#ffe08f" d="M4 4h2v1h-2ZM3 5h3v1h-3ZM3 6h1v1h-1ZM3 7h1v1h-1ZM3 8h1v1h-1ZM7 8h1v1h-1ZM3 9h1v1h-1Z"/></svg><h3>过关护盾</h3><p>立即获得 30 点护盾。以后每次过关再得 15 点。</p><p class="small">护盾上限 60，与黄箱共享。</p></article>
+<article id="card-3"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#1e2b46" d="M12 0h3v1h-3ZM12 1h1v1h-1ZM14 1h1v1h-1ZM3 2h4v1h-4ZM10 2h3v1h-3ZM14 2h3v1h-3ZM2 3h1v1h-1ZM7 3h1v1h-1ZM9 3h2v1h-2ZM16 3h1v1h-1ZM1 4h1v1h-1ZM8 4h1v1h-1ZM10 4h3v1h-3ZM14 4h3v1h-3ZM0 5h1v1h-1ZM12 5h1v1h-1ZM14 5h2v1h-2ZM0 6h1v1h-1ZM12 6h3v1h-3ZM16 6h1v1h-1ZM0 7h1v1h-1ZM16 7h1v1h-1ZM0 8h1v1h-1ZM16 8h1v1h-1ZM1 9h1v1h-1ZM15 9h1v1h-1ZM2 10h1v1h-1ZM14 10h1v1h-1ZM3 11h1v1h-1ZM13 11h1v1h-1ZM4 12h1v1h-1ZM12 12h1v1h-1ZM5 13h1v1h-1ZM11 13h1v1h-1ZM6 14h1v1h-1ZM10 14h1v1h-1ZM7 15h1v1h-1ZM9 15h1v1h-1ZM8 16h1v1h-1Z"/><path fill="#fffbe9" d="M13 1h1v1h-1ZM13 2h1v1h-1ZM3 3h3v1h-3ZM11 3h5v1h-5ZM2 4h3v1h-3ZM1 5h2v1h-2ZM1 6h1v1h-1ZM1 7h1v1h-1ZM1 8h1v1h-1Z"/><path fill="#ff7652" d="M5 4h3v1h-3ZM9 4h1v1h-1ZM5 5h7v1h-7ZM13 5h1v1h-1ZM6 6h6v1h-6ZM5 7h8v1h-8ZM2 8h10v1h-10ZM3 9h9v1h-9ZM3 10h8v1h-8ZM4 11h5v1h-5ZM5 12h4v1h-4ZM6 13h3v1h-3ZM7 14h1v1h-1Z"/><path fill="#c22e39" d="M15 6h1v1h-1ZM13 7h3v1h-3ZM12 8h4v1h-4ZM12 9h3v1h-3ZM11 10h3v1h-3ZM9 11h4v1h-4ZM9 12h3v1h-3ZM9 13h2v1h-2ZM8 14h2v1h-2ZM8 15h1v1h-1Z"/><path fill="#ffb195" d="M6 3h1v1h-1ZM13 4h1v1h-1ZM3 5h2v1h-2ZM2 6h4v1h-4ZM2 7h3v1h-3ZM2 9h1v1h-1Z"/></svg><h3>生命提升 <span class="tag">可升级</span></h3><p>每级增加 35 点生命上限，同时恢复 35 点生命。</p><p class="small">血量低时拿，立刻多一份容错。</p></article>
+<article id="card-4"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#1e2b46" d="M2 0h13v1h-13ZM1 1h1v1h-1ZM15 1h1v1h-1ZM1 2h1v1h-1ZM15 2h1v1h-1ZM1 3h1v1h-1ZM15 3h1v1h-1ZM1 4h1v1h-1ZM3 4h11v1h-11ZM15 4h1v1h-1ZM1 5h1v1h-1ZM3 5h1v1h-1ZM13 5h1v1h-1ZM15 5h1v1h-1ZM1 6h1v1h-1ZM3 6h1v1h-1ZM13 6h1v1h-1ZM15 6h1v1h-1ZM2 7h2v1h-2ZM13 7h2v1h-2ZM3 8h1v1h-1ZM13 8h1v1h-1ZM3 9h1v1h-1ZM13 9h1v1h-1ZM3 10h1v1h-1ZM13 10h1v1h-1ZM4 11h1v1h-1ZM12 11h1v1h-1ZM5 12h1v1h-1ZM11 12h1v1h-1ZM6 13h1v1h-1ZM10 13h1v1h-1ZM7 14h1v1h-1ZM9 14h1v1h-1ZM8 15h1v1h-1Z"/><path fill="#fffbe9" d="M2 1h12v1h-12ZM2 2h1v1h-1ZM2 3h1v1h-1ZM2 4h1v1h-1ZM4 5h5v1h-5ZM4 6h2v1h-2ZM4 7h1v1h-1ZM4 8h1v1h-1ZM4 9h1v1h-1Z"/><path fill="#ffcb47" d="M14 1h1v1h-1ZM9 2h5v1h-5ZM5 3h9v1h-9ZM9 5h4v1h-4ZM9 6h3v1h-3ZM7 7h5v1h-5ZM7 8h4v1h-4ZM6 9h4v1h-4ZM5 10h5v1h-5ZM5 11h4v1h-4ZM6 12h3v1h-3ZM7 13h1v1h-1Z"/><path fill="#d46928" d="M14 2h1v1h-1ZM14 3h1v1h-1ZM14 4h1v1h-1ZM14 5h1v1h-1ZM12 6h1v1h-1ZM14 6h1v1h-1ZM12 7h1v1h-1ZM11 8h2v1h-2ZM10 9h3v1h-3ZM10 10h3v1h-3ZM9 11h3v1h-3ZM9 12h2v1h-2ZM8 13h2v1h-2ZM8 14h1v1h-1Z"/><path fill="#ffe08f" d="M3 2h6v1h-6ZM3 3h2v1h-2ZM2 5h1v1h-1ZM2 6h1v1h-1ZM6 6h3v1h-3ZM5 7h2v1h-2ZM5 8h2v1h-2ZM5 9h1v1h-1ZM4 10h1v1h-1Z"/></svg><h3>伤害减免</h3><p>受到的伤害减少 18%。</p><p class="small">护盾和生命都受保护。</p></article>
+<article id="card-13"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fffbe9" d="M7 1h3v1h-3ZM5 2h7v1h-7ZM3 3h2v1h-2ZM12 3h2v1h-2ZM3 4h1v1h-1ZM13 4h1v1h-1ZM3 5h1v1h-1ZM8 5h2v1h-2ZM13 5h1v1h-1ZM3 6h1v1h-1ZM8 6h2v1h-2ZM13 6h1v1h-1ZM8 7h1v1h-1ZM3 8h1v1h-1ZM8 8h1v1h-1ZM13 8h1v1h-1ZM8 9h1v1h-1ZM8 10h2v1h-2ZM4 11h1v1h-1ZM12 11h1v1h-1ZM5 12h1v1h-1ZM11 12h1v1h-1ZM6 13h1v1h-1ZM10 13h1v1h-1ZM8 14h1v1h-1Z"/><path fill="#71dbff" d="M7 0h3v1h-3ZM5 1h2v1h-2ZM10 1h2v1h-2ZM2 2h3v1h-3ZM12 2h3v1h-3ZM1 3h1v1h-1ZM5 3h2v1h-2ZM10 3h2v1h-2ZM1 4h1v1h-1ZM4 4h1v1h-1ZM12 4h1v1h-1ZM1 5h1v1h-1ZM4 5h1v1h-1ZM7 5h1v1h-1ZM12 5h1v1h-1ZM1 6h1v1h-1ZM4 6h1v1h-1ZM6 6h1v1h-1ZM12 6h1v1h-1ZM2 7h2v1h-2ZM7 7h1v1h-1ZM13 7h2v1h-2ZM2 8h1v1h-1ZM7 8h1v1h-1ZM14 8h1v1h-1ZM3 9h2v1h-2ZM7 9h1v1h-1ZM12 9h2v1h-2ZM3 10h1v1h-1ZM6 10h1v1h-1ZM10 10h1v1h-1ZM5 11h1v1h-1ZM11 11h1v1h-1ZM6 12h1v1h-1ZM10 12h1v1h-1ZM7 13h1v1h-1ZM9 13h1v1h-1ZM7 14h1v1h-1ZM9 14h1v1h-1ZM8 15h1v1h-1Z"/><path fill="#4789aa" d="M7 3h3v1h-3ZM15 3h1v1h-1ZM5 4h1v1h-1ZM11 4h1v1h-1ZM15 4h1v1h-1ZM15 5h1v1h-1ZM15 6h1v1h-1ZM1 7h1v1h-1ZM4 7h1v1h-1ZM9 7h1v1h-1ZM12 7h1v1h-1ZM15 7h1v1h-1ZM4 8h1v1h-1ZM9 8h1v1h-1ZM12 8h1v1h-1ZM2 9h1v1h-1ZM9 9h1v1h-1ZM14 9h1v1h-1ZM13 10h1v1h-1ZM3 11h1v1h-1ZM13 11h1v1h-1ZM4 12h1v1h-1ZM12 12h1v1h-1ZM5 13h1v1h-1ZM11 13h1v1h-1ZM6 14h1v1h-1ZM7 15h1v1h-1ZM8 16h1v1h-1Z"/><path fill="#b0e9f5" d="M2 3h1v1h-1ZM14 3h1v1h-1ZM2 4h1v1h-1ZM14 4h1v1h-1ZM2 5h1v1h-1ZM14 5h1v1h-1ZM2 6h1v1h-1ZM7 6h1v1h-1ZM14 6h1v1h-1ZM4 10h1v1h-1ZM7 10h1v1h-1ZM12 10h1v1h-1Z"/></svg><h3>屏障</h3><p>每关抵挡第一次伤害，进下一关恢复。</p><p class="small">普通关第二波不会刷新，进入新一波无尽会刷新。</p></article>
+<article id="card-16"><svg class="sprite" width="50" height="50" viewBox="0 0 17 17" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#fffbe9" d="M7 1h3v1h-3ZM7 2h3v1h-3ZM7 3h3v1h-3ZM6 4h5v1h-5ZM2 5h13v1h-13ZM2 6h13v1h-13ZM6 7h3v1h-3ZM6 8h2v1h-2ZM7 9h2v1h-2ZM14 9h1v1h-1ZM14 10h1v1h-1ZM14 11h1v1h-1ZM1 12h1v1h-1Z"/><path fill="#64f6c8" d="M6 0h5v1h-5ZM5 1h1v1h-1ZM5 2h1v1h-1ZM5 3h1v1h-1ZM1 4h4v1h-4ZM11 4h5v1h-5ZM0 5h1v1h-1ZM16 5h1v1h-1ZM0 6h1v1h-1ZM16 6h1v1h-1ZM1 7h3v1h-3ZM9 7h1v1h-1ZM12 7h4v1h-4ZM5 8h1v1h-1ZM9 8h2v1h-2ZM5 9h1v1h-1ZM9 9h1v1h-1ZM2 10h1v1h-1ZM6 10h4v1h-4ZM13 10h1v1h-1ZM15 10h1v1h-1ZM1 11h1v1h-1ZM2 12h2v1h-2ZM3 13h2v1h-2ZM14 13h2v1h-2ZM3 14h1v1h-1ZM5 14h9v1h-9ZM6 15h1v1h-1ZM11 15h2v1h-2Z"/><path fill="#3f988b" d="M11 1h1v1h-1ZM11 2h1v1h-1ZM11 3h1v1h-1ZM3 8h2v1h-2ZM11 8h2v1h-2ZM10 9h1v1h-1ZM5 10h1v1h-1ZM10 10h1v1h-1ZM3 11h1v1h-1ZM6 11h4v1h-4ZM15 14h1v1h-1ZM13 15h1v1h-1ZM7 16h4v1h-4Z"/><path fill="#2f6369" d="M11 16h1v1h-1Z"/><path fill="#a9f8d6" d="M6 1h1v1h-1ZM10 1h1v1h-1ZM6 2h1v1h-1ZM10 2h1v1h-1ZM6 3h1v1h-1ZM10 3h1v1h-1ZM5 4h1v1h-1ZM1 5h1v1h-1ZM15 5h1v1h-1ZM1 6h1v1h-1ZM15 6h1v1h-1ZM4 7h2v1h-2ZM10 7h2v1h-2ZM8 8h1v1h-1ZM6 9h1v1h-1ZM2 11h1v1h-1ZM2 13h1v1h-1ZM4 14h1v1h-1ZM14 14h1v1h-1ZM5 15h1v1h-1ZM7 15h4v1h-4Z"/></svg><h3>过关修补 <span class="tag">可升级</span></h3><p>每级在过关恢复量上再加 6 点生命。</p><p class="small">从下次过关生效。普通关一级共恢复 30 点，无尽每波一级恢复 18 点。</p></article>
 </div>
 <h2 id="combo">搭配后会一起生效吗？</h2>
-<p id="comboTools">游戏内会在选卡时提示下面五种搭配。拿到顺序不限。提示只解释两张牌一起发生的变化，没有隐藏的额外加成。<a href="../04-art/ui-style.html#combos">看组合预览</a>。</p>
-<dl id="comboTable" class="list"><dt>分叉弹 ＋ 大号弹</dt><dd>两侧的小弹也会变大。</dd>
-<dt>分叉弹 ＋ 追踪弹</dt><dd>两侧的小弹也能追踪。</dd>
-<dt>大号弹 ＋ 追踪弹</dt><dd>大号弹也能转弯追踪。</dd>
-<dt>贯穿弹 ＋ 大号弹</dt><dd>大号主弹也能贯穿。</dd>
-<dt>持久风暴 ＋ 大号弹</dt><dd>水龙卷更大，也停得更久。</dd></dl>
-<h2 id="order">分叉的小弹能做什么？</h2>
-<p>每发侧弹按武器基础伤害的 35% 起算。它们能随「大号弹」一起变大，也能追踪。它们不会触发贯穿、冲击波、持久风暴或连锁闪电。侧弹和主弹走不同路线，打中谁就由谁承受伤害。</p>
-<p>赤隼和双曜的主弹打中存活敌人后会点亮头顶的格子。侧弹不会点亮，也不会拖延 <kbd>R</kbd>。潮汐的水龙卷在换弹时仍会伤害敌人。<a href="reload.html">试一遍换弹</a>。</p>
+<p id="comboTools">游戏内有下面十种搭配提示。拿到顺序不限。多项同时满足时，优先显示表里靠前的一条。提示只解释两张牌一起发生的变化，没有隐藏的额外加成。<a href="../04-art/ui-style.html#combos">看组合预览</a>。</p>
+<dl id="comboTable" class="list">
+<dt data-pair="5 6">分叉弹 ＋ 大号弹</dt><dd>两侧的小弹也会变大。</dd>
+<dt data-pair="5 7">分叉弹 ＋ 追踪弹</dt><dd>两侧的小弹也能追踪。</dd>
+<dt data-pair="6 7">大号弹 ＋ 追踪弹</dt><dd>大号弹也能转弯追踪。</dd>
+<dt data-pair="8 6">贯穿弹 ＋ 大号弹</dt><dd>大号主弹也能贯穿。</dd>
+<dt data-pair="9 6">弹跳金币 ＋ 大号弹</dt><dd>更大的金币也能弹向下一只。</dd>
+<dt data-pair="10 6">持久风暴 ＋ 大号弹</dt><dd>水龙卷更大，也停得更久。</dd>
+<dt data-pair="17 6">旋转护刃 ＋ 大号弹</dt><dd>两片护刃也会变大。</dd>
+<dt data-pair="18 6">火焰脚印 ＋ 大号弹</dt><dd>火路也会变宽。</dd>
+<dt data-pair="19 6">弱点落雷 ＋ 大号弹</dt><dd>大号主弹的落雷更强。</dd>
+<dt data-pair="20 1">支援机 ＋ 快速连射</dt><dd>支援机也会打得更快。</dd>
+</dl>
+<h2 id="order">一次射击能触发哪些效果？</h2>
+<div class="table-wrap"><table><thead><tr><th>命中方式</th><th>能带来的变化</th><th>不会重复发生的效果</th></tr></thead><tbody>
+<tr><td>分叉弹的侧弹</td><td>两侧各偏 14°，各有 35% 基础伤害。能变大、转弯，击败目标也能触发击杀爆炸。</td><td>不触发弱点、专属或连锁闪电。大号弹的 25% 伤害加成只给主弹。</td></tr>
+<tr><td>赤隼的贯穿</td><td>前后两次都能直接命中。目标位置合适时，后排也可以打出弱点和连锁闪电。</td><td>每发主弹最多直击两只。贯穿后的第二击不会触发弱点落雷。</td></tr>
+<tr><td>双曜的弹跳</td><td>首次落点有溅射。主币转向后，碰到敌人才造成第二击。同一只邻近敌人可能先吃到溅射，再被金币打中。</td><td>第二击不会再次溅射、触发弱点或连锁闪电。附近没有可见敌人就不弹。</td></tr>
+<tr><td>潮汐的持续伤害</td><td>每股风对每只敌人分别计时。主风首次命中可触发连锁闪电。持续伤害击败目标也能触发击杀爆炸。</td><td>同一股风对同一目标的后续伤害不重复触发弱点、连锁闪电或落雷。持久风暴只延长主风。</td></tr>
+</tbody></table></div>
+<p>弱点落雷打的是命中点周围一片。侧弹、贯穿第二击、弹跳第二击、溅射和持续伤害都不会落雷。原目标被主弹直接击败时，雷仍能打到旁边的敌人。</p>
+<p>连锁闪电每次只找一只邻近目标。若电击击败它，击杀爆炸会在它的位置发生。即使爆炸同时击败多只敌人，也不会再向外传一轮。<a href="presentation.html#feedback">看命中与连锁的区别</a>。</p>
 <h2 id="builds">三种开局，按实际抽到的卡往下走</h2>
 <div class="grid">
-<article><h3>赤隼 · 直线清场</h3><p>大号弹 → 贯穿弹 → 快速连射。边退边让跑单仔排成一列。第二个目标也被打亮时，按 R 一起引爆。</p><p>缺少贯穿时，可先选连锁闪电补到旁边的蜂。</p></article>
-<article><h3>双曜 · 成群击退</h3><p>分叉弹 → 冲击波 → 击杀爆炸。先打最脆的目标，争取让附近敌人同时吃到金币的冲击和击杀爆炸。</p><p>场上只剩首领时，火力提升或弱点增伤更直接。</p></article>
-<article><h3>潮汐 · 堵路减速</h3><p>追踪弹 → 持久风暴 → 近距增伤。先把水龙卷放到成群敌人中，靠近到 9 米内再补一股。换弹时绕到另一个出口。</p><p>总机站着不动，试试大号弹和火力提升。</p></article>
+<article><h3>赤隼 · 直线清场</h3><p>大号弹 → 贯穿弹 → 快速连射。边退边让跑单仔排成一列。主弹打穿前排后，留意后排受到的第二次伤害。</p><p>缺少贯穿时，可先选连锁闪电补到旁边的蜂。</p></article>
+<article><h3>双曜 · 成群击退</h3><p>分叉弹 → 弹跳金币 → 击杀爆炸。先打血量较低的一只，让主币弹向旁边的追兵。它们靠得足够近时，溅射和爆炸都能打中。</p><p>场上只剩首领时，火力提升或弱点增伤更直接。</p></article>
+<article><h3>潮汐 · 堵路减速</h3><p>追踪弹 → 持久风暴 → 近距增伤。想追后排，先横移一步，避免水龙卷擦到前排就停。追踪主风初次碰到锁定目标的正面弱点，基础首击从 92.4 点提高到 138.6 点。想堵路，直接打最前面的一只。靠近到 9 米内再补一股。</p><p>总机站着不动，试试大号弹和火力提升。</p></article>
 </div>
-<div class="actions"><a href="level.html#campaign">找一关练习</a><a href="direct-perks.html">直接强化设计</a><a href="balance.html#special">算伤害</a><a href="specializations.html">旧版专属实验</a></div>
+<div class="actions"><a href="level.html#campaign">找一关练习</a><a href="direct-perks.html">直接强化设计</a><a href="balance.html#special">算伤害</a><a href="reload.html#lab">看换弹时机</a></div>
 <script>
 (()=>{
 'use strict';
-const live={"5":["近距增伤","直击 9 米内的敌人，伤害提高 35%。","适合潮汐和喜欢贴近打的双曜。","CloseMail",3],"7":["快速连射","两次射击间隔缩短 22%，换弹时间缩短 15%。","能更快打出第二枚金币，记得留出走位时间。","Stopwatch",3],"8":["过关护盾","立即获得 30 点护盾。以后每次过关再得 15 点。","护盾上限 60，与黄箱共享。","Bubble",0],"10":["生命提升","每级增加 35 点生命上限，同时恢复 35 点生命。","血量低时拿，立刻多一份容错。","Moon",0],"11":["伤害减免","受到的伤害减少 18%。","护盾和生命都受保护。","Umbrella",0],"15":["分叉弹","左右各多一发小弹，各有 35% 基础伤害。","只耗一发。潮汐两侧各多一股小水龙卷。","SplitShot",3],"16":["大号弹","弹体和水龙卷变大 60%，主弹伤害提高 25%。","提升正面伤害，分叉的小弹也变大。","HeavyShot",1],"17":["追踪弹","弹体会转向准星附近的敌人。","掩体仍会挡住它。潮汐只在飞行中转向。","SeekingShot",2],"18":["贯穿弹","主弹多穿过一个敌人。第二次命中造成 65% 伤害。","赤隼专属。横走几步，把两个敌人对齐再打。","FalconPierce",3],"19":["冲击波","直接命中的目标再受 12 点伤害。4.2 米内其他敌人各受 48 点。","双曜专属。让金币落在敌人密集、彼此无遮挡的位置。","GeminiShockwave",1],"20":["持久风暴","主水龙卷停留时间从 1.05 秒延长到 1.65 秒。","潮汐专属。堵住转角，或者让首领多挨几次伤害。","TideStorm",2],"21":["连锁闪电","主弹命中后电击 6 米内另一只敌人，每级造成 50% 基础伤害。","找最近且没有遮挡的一只。水龙卷对同一目标只在初次命中时触发。","Arc",2],"22":["击杀爆炸","击败敌人后，周围 3 米内的敌人每级受到 60 点伤害。","适合先打血少的。爆炸不会引起连环爆炸。","DeathBurst",3],"23":["屏障","每关抵挡第一次伤害，进下一关恢复。","普通关第二波不会刷新，进入新一波无尽会刷新。","Barrier",0],"24":["火力提升","每级额外增加 15% 基础直击伤害。","持续提高输出。引爆和金币的范围伤害单独计算。","Power",3],"25":["弱点增伤","打中白色弱点时，每级多造成 35% 基础伤害。","水龙卷只有首次正面命中能触发。","Precision",3],"26":["过关修补","每级在过关恢复量上再加 6 点生命。","从下次过关生效。普通关一级共恢复 30 点，无尽每波一级恢复 18 点。","Repair",0]};
-const names=['赤隼','双曜','潮汐'],stackable=[10,21,22,24,25,26];
-const groups=[[15,16,17,21,22],[7,5,24,25],[8,10,11,23,26]];
+const live=Array.from({length:document.querySelectorAll('.library article[id^="card-"]').length},(_,id)=>{
+ const card=document.getElementById('card-'+id);
+ return [card.querySelector('h3').firstChild.textContent.trim(),
+         card.querySelector('p').textContent,card.querySelector('.small').textContent];
+});
+const names=['赤隼','双曜','潮汐'],stackable=[3,11,12,14,15,16];
+const projectiles=[5,6,7];
+const openingEffects=[5,6,7,11,12];
+const groups=[[5,6,7,11,12,17,18,19,20],[1,0,14,15],[2,3,4,13,16]];
+function offersSecondProjectile(room,ranks,rerolled){
+ return room===4&&!rerolled&&projectiles.filter(id=>ranks[id]).length===1;
+}
 function offer(seed,room,ranks,seen,previous,tickets){
  let result=[];
- if(room<0){result=[15,16,17];}
+ if(room<0){result=projectiles.slice();}
  else{
   let x=(seed+Math.imul(room,1337)+(previous.length?1723+Math.imul(tickets,719):123))>>>0;
   function rand(n){
@@ -123,60 +205,168 @@ function offer(seed,room,ranks,seen,previous,tickets){
    if(!available)return false;
    result.push(available[rand(available.length)]);return true;
   }
-  groups.forEach(pick);
+  if(offersSecondProjectile(room,ranks,previous.length>0))pick(projectiles);
+  if(room===0)pick(openingEffects);
+  if(!result.length)pick(groups[0]);
+  pick(groups[1]);
+  pick(groups[2]);
   while(result.length<3){if(!groups.some(pick))throw Error('Empty draft');}
   for(let i=result.length-1;i>=0;--i){const j=rand(i+1);[result[i],result[j]]=[result[j],result[i]]}
  }
  result.forEach(id=>seen.add(id));
  return result;
 }
-const tips=[[15,16,'两侧的小弹也会变大'],[15,17,'两侧的小弹也能追踪'],[16,17,'大号弹也能转弯追踪'],[18,16,'大号主弹也能贯穿'],[20,16,'水龙卷更大，也停得更久']];
+const tips=Array.from(document.querySelectorAll('#comboTable dt'),term=>
+ [...term.dataset.pair.split(' ').map(Number),term.nextElementSibling.textContent.replace(/。$/,'')]);
 function hint(id,ranks){
- const pair=tips.find(([a,b])=>(a===id&&ranks[b])||(b===id&&ranks[a]));
- return pair?pair[2]:'';
+ const combo=tips.find(([a,b])=>(a===id&&ranks[b])||(b===id&&ranks[a]));
+ return combo?combo[2]:'';
 }
 const $=id=>document.getElementById(id);
-let seed,tool,ranks,seen,held,round,tickets,picker,special,cleared;
-function restart(){
+let seed,tool,ranks,seen,held,round,tickets,picker,special,cleared,rerolled;
+function deal(previous=[]){
+ rerolled=previous.length>0;
+ picker=offer(seed,round,ranks,seen,previous,tickets);
+}
+// These seeds reproduce each path from the opening draft, without reserving or reordering any card.
+const routes={
+ 17:{tool:1,seed:710408,picks:[6,0,17],range:180,value:105,reach:[94,117.4],damage:[38,38],
+     title:'一边换弹，一边擦过追兵',label:'刃片中心到跑单仔中心',
+     advice:'向侧面躲开扑击，让护刃扫过跑单仔。趁它扑空补满两枚金币。看见直线预警仍要躲，护刃无法抵消伤害。',
+     why:'计入跑单仔的身体半径，刃片能碰到的距离从 0.94 米增至 1.174 米。护刃仍绕着你在 1.48 米处旋转，每次伤害仍是 38 点。'},
+ 18:{tool:2,seed:710149,picks:[6,2,18],range:220,value:145,reach:[113.5,165.1],damage:[22,22],
+     title:'沿退路铺火，让追兵走进风里',label:'脚印中心到跑单仔脚下',
+     advice:'沿通道后退，回头把水龙卷打在追兵身上。风让它慢下来，脚印沿路烧到追兵。看见空中的蜂还要抬头打。',
+     why:'按地面距离计算，脚印半径加上跑单仔一半的身体半径，接触距离从 1.135 米提高到 1.651 米。变宽后同一只敌人仍每 0.35 秒至多受一次脚印伤害。'},
+ 19:{tool:0,seed:710223,picks:[6,1,19],range:350,value:200,reach:[245,245],damage:[13,16.25],
+     title:'打中投递鲸的弱点，顺带劈到追兵',label:'弱点命中点到旁边跑单仔的中心',
+     advice:'横移找出投递鲸的正面白点，等跑单仔经过它身边再开火。主弹命中弱点时落雷。若只打中身体，旁边的跑单仔就不会挨雷。',
+     why:'这里比较打到邻居的雷击。赤隼主弹从 26 点变成 32.5 点，落雷取一半，半径仍是 2.45 米。弱点倍率不再乘进雷击。'},
+ 20:{tool:2,seed:711296,picks:[7,1,20],range:1600,value:1000,reach:[1200,1200],damage:[24,24],
+     title:'让支援机照看近处，主风追远处的蜂',label:'支援机到最近的跑单仔中心',
+     advice:'横移找空隙，让主风迎着蜂飞。支援机会自己选最近的敌人，换弹时也能补一击。保持你和支援机都能看见追兵。',
+     why:'攻击间隔由 0.8 秒缩短到 0.624 秒。每次伤害仍是 24 点，射程仍是 12 米。距离从支援机量起。'}
+};
+let routeId=17,guide=null;
+const routeButtons=document.querySelectorAll('#routeTabs button');
+function compare(){
+ const r=routes[routeId],cm=+$('routeRange').value,blocked=$('routeWall').checked;
+ const distance=(cm/100).toFixed(2)+' 米';
+ $('routeMeters').textContent=distance;
+ $('routeRange').setAttribute('aria-valuetext',distance);
+ ['beforePair','afterPair'].forEach((key,i)=>{
+  const cadence=routeId===20?' / '+[.8,.624][i]+' 秒':'';
+  $(key).textContent=blocked?'被挡住':cm>r.reach[i]?'未命中':r.damage[i]+' 点'+cadence;
+ });
+ $('routeWhy').textContent=(blocked?'货柜挡住了这次伤害。':'')+r.why;
+}
+function selectRoute(id){
+ const r=routes[id];
+ routeId=id;
+ for(const btn of routeButtons)btn.setAttribute('aria-pressed',String(+btn.dataset.route===id));
+ $('routeIcon').replaceChildren($('card-'+id).querySelector('svg').cloneNode(true));
+ $('routeTitle').textContent=names[r.tool]+' · '+r.title;
+ $('routeLabel').textContent=r.label;
+ $('routeAdvice').textContent=r.advice;
+ $('routeRange').max=r.range;
+ $('routeRange').value=r.value;
+ $('routeWall').checked=false;
+ $('routeBase').textContent='只有'+live[id][0];
+ $('routePair').textContent='再拿'+live[id===20?1:6][0];
+ $('routeSeed').textContent=names[r.tool]+' · 局号 '+r.seed;
+ $('routeOrder').textContent=r.picks.map(p=>live[p][0]).join(' → ');
+ compare();
+}
+for(const button of routeButtons)button.onclick=()=>selectRoute(+button.dataset.route);
+$('routeRange').oninput=compare;
+$('routeWall').onchange=compare;
+$('routeStart').onclick=()=>{
+ const r=routes[routeId];
+ $('draftSeed').value=r.seed;
+ $('draftTool').value=r.tool;
+ restart(r);
+ $('draftLab').focus();
+ $('draftLab').scrollIntoView({block:'start'});
+};
+selectRoute(routeId);
+function restart(route=null,show=true){
+ guide=route;
  seed=Math.max(1,Math.min(999999,Math.floor(+$('draftSeed').value)||710001));
  $('draftSeed').value=seed;tool=+$('draftTool').value;
  ranks={};seen=new Set();held=[];round=-1;tickets=1;special=false;cleared=false;
- picker=offer(seed,round,ranks,seen,[],tickets);
- display();
+ deal();
+ if(show)display();
 }
-function cardClick(id){
- if(cleared || (special?id!==18+tool:!picker.includes(id)))return;
- ranks[id]=(ranks[id]||0)+1;held.push(id);special=false;
+function cardClick(id,show=true){
+ if(cleared || (special?id!==8+tool:!picker.includes(id)))return;
+ if(guide&&guide.picks[held.length]!==id)guide=null;
+ ranks[id]=(ranks[id]||0)+1;
+ held=held.filter(value=>value!==id);
+ held.push(id);special=false;
  round++;
  if(round===4 || round===9 || round===14)tickets++;
  if(round===14)cleared=true;
- else picker=offer(seed,round,ranks,seen,[],tickets);
- display();
+ else deal();
+ if(show)display();
 }
+for(const button of document.querySelectorAll('#bossPractice button')){
+ button.onclick=()=>{
+  restart(null,false);
+  cardClick(+button.dataset.bossOpening,false);
+  for(let i=0;i<4;i++)cardClick(picker[0],false);
+  display();
+  $('draftLab').focus();
+  $('draftLab').scrollIntoView({block:'start'});
+ };
+}
+$('bossPractice').hidden=false;
 function display(){
  const first=round<0;
+ $('draftGuide').hidden=!guide;
+ if(guide){
+  const count=held.length;
+  $('draftGuide').textContent=count===3?'三张齐了。进入第 3 关时试试「'+live[guide.picks[2]][0]+'」。'+guide.advice:
+   (special?'先返回通用页。':'')+'第 '+(count+1)+' / 3 步，选择「'+live[guide.picks[count]][0]+'」。改选其他强化或重抽即可自由练习。';
+ }
  $('stageName').textContent=names[tool]+'　'+(first?'第 1 关首波':cleared?'第 15 关胜利':round>=15?'无尽第 '+(round-14)+' 波结束':'第 '+(round+1)+' 关结束');
- $('draftCount').textContent='已选 '+held.length+' 次　可重抽 '+tickets+' 次';
- $('draftSpecial').disabled=first||!!ranks[18+tool]||cleared;
+ $('draftCount').textContent='已选 '+Object.values(ranks).reduce((a,b)=>a+b,0)+' 次　持有 '+held.length+' / 19 种　重抽机会 '+tickets+' 次';
+ $('draftSpecial').disabled=first||!!ranks[8+tool]||cleared;
  $('draftSpecial').setAttribute('aria-pressed',String(special));
- $('draftSpecial').textContent=ranks[18+tool]?'已选专属':special?'返回通用页':'查看'+names[tool]+'专属';
+ $('draftSpecial').textContent=ranks[8+tool]?'已选专属':special?'返回通用页':'查看'+names[tool]+'专属';
  $('draftAgain').disabled=first||special||!tickets||cleared;
  $('draftMore').hidden=!cleared;
  $('draftCards').replaceChildren();
  $('draftCards').classList.toggle('one',special);
- for(const id of cleared?[]:special?[18+tool]:picker){
+ for(const id of cleared?[]:special?[8+tool]:picker){
   const [name,copy,tip]=live[id];
   const b=document.createElement('button');
   b.type='button';b.dataset.id=id;
   const icon=$('card-'+id).querySelector('svg').cloneNode(true);
   const label=document.createElement('b'),desc=document.createElement('span'),combo=document.createElement('small');
   label.textContent=name+(ranks[id]?' · 升至 '+(ranks[id]+1)+' 级':'');
-  desc.textContent=copy;combo.textContent=hint(id,ranks)||tip;
+  const water=tool===2?({
+    5:'两侧各多一股小水龙卷，各有 35% 基础伤害。',
+    6:'水龙卷半径增大 60%，主风伤害提高 25%。',
+    7:'主风追向附近敌人。首次碰到锁定目标的正面弱点时，额外增伤 50%。'
+  })[id]:'';
+  desc.textContent=water||copy;
+  const detail=id===7?(tool===2?'碰到前排就会刹停。小风和持续伤害没有这项加成。':'让目标留在视野内。前方有货柜时，先横移再出手。'):tip;
+  combo.textContent=hint(id,ranks)||detail;
   b.append(icon,label,desc,combo);b.onclick=()=>cardClick(id);$('draftCards').append(b);
  }
- $('draftMessage').textContent=cleared?'主线已完成。继续练习会跳到无尽第一波结束时的选卡。':special?'只能拿当前武器的专属。返回通用页不消耗重抽。':first?'首波固定三张。点选后直接练习下一次选卡。':'这一页只能选一张。重抽会把本页三张全部换掉。';
+ let message='这一页只能选一张。重抽会把本页三张全部换掉。';
+ if(cleared)message='主线已完成。继续练习会跳到无尽第一波结束时的选卡。';
+ else if(special)message='只能拿当前武器的专属。返回通用页不消耗重抽。';
+ else if(first)message='首波固定三张。点选后直接练习下一次选卡。';
+ else if(offersSecondProjectile(round,ranks,rerolled)){
+  const other=picker.find(id=>projectiles.includes(id));
+  message='第 5 关末可选第二种弹道「'+live[other][0]+'」。选它才会获得。重抽后回到常规牌池。';
+ }else if(round===4){
+  message=rerolled?'已重抽。这一页从常规牌池选出，不再优先给弹道。':'已有多种弹道，这一页照常选牌。';
+ }
+ $('draftMessage').textContent=message;
  $('draftHeld').replaceChildren();
- const recent=Array.from(new Set(held.slice().reverse()));
+ const recent=held.slice().reverse();
  if(!held.length)$('draftHeld').textContent='还没有强化';
  for(const id of recent){
   const entry=document.createElement('span');
@@ -184,19 +374,20 @@ function display(){
   $('draftHeld').append(entry);
  }
 }
-$('draftReset').onclick=restart;
-$('draftTool').onchange=restart;
-$('draftSeed').onchange=restart;
+$('draftReset').onclick=()=>restart();
+$('draftTool').onchange=()=>restart();
+$('draftSeed').onchange=()=>restart();
 $('draftMore').onclick=()=>{
  if(!cleared)return;
- round=15;cleared=false;picker=offer(seed,round,ranks,seen,[],tickets);display()
+ round=15;cleared=false;deal();display();
 };
 $('draftSpecial').onclick=()=>{
  if(!$('draftSpecial').disabled){special=!special;display()}
 };
 $('draftAgain').onclick=()=>{
  if($('draftAgain').disabled)return;
- tickets--;picker=offer(seed,round,ranks,seen,picker,tickets);display()
+ guide=null;
+ tickets--;deal(picker);display();
 };
 restart();
 })();

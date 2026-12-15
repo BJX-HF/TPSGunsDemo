@@ -14,6 +14,12 @@ background:var(--darkplate);color:var(--light);border-left:10px solid var(--pain
 border-bottom:4px solid var(--light);print-color-adjust:exact}
 .plate span{color:white;font:14px/1.6 var(--mono)}
 table td:nth-child(n+2){font-variant-numeric:tabular-nums}
+.port-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 1.35rem;margin:1.35rem 0}
+.port-views figure,.port-views figcaption{margin:0}
+.port-views a{display:block;cursor:zoom-in}
+.port-views strong{display:block;margin:.65rem 0 .2rem;color:var(--ink);font-size:1.04rem}
+.port-views strong span{color:var(--teal);font:700 .9rem var(--mono);margin-right:.85rem}
+@media screen and (max-width:780px){.port-views{grid-template-columns:minmax(0,1fr);gap:1.15rem}}
 @media(max-width:780px){.districts{grid-template-columns:1fr;gap:16px}}
 </style>
 </head>
@@ -34,7 +40,26 @@ table td:nth-child(n+2){font-variant-numeric:tabular-nums}
 <p>蓝绿色塔身配薄荷色灯。两台转子分列前方，第三台立在后方水面。入口的两列折线与塔上的断开式灯带呼应。</p></section>
 </div>
 <p class="small">标牌采用模型里的 11 × 7 像素图案。三行色号依次代表暗面、涂装与灯带，取自仓库前院的顶点色。实际亮度会随灯光和雾效变化。</p>
-<!-- UE_DISTRICT_CAPTURE: append one or more verified UE screenshots here. -->
+<h2 id="captures">绕过箱角，留意脚下</h2>
+<p>这组实机截图来自 DirectK 的 Windows 开发包，由脚本操控角色并采集画面。前两张看货箱怎样遮挡敌人，后两张看地面上的指路箭头和攻击预警。点击图片可打开 1600 × 900 原图。</p>
+<div class="port-views">
+<figure data-capture="Pilot_1620/31_cargo_cut.png">
+<a href="../05-qa/img/k-district-yard.png"><img loading="lazy" src="../05-qa/img/k-district-yard.png" width="1600" height="900" alt="船锚吊机下，扫码蜂靠近蓝绿货柜的左上角，角色正从柜边看过去"></a>
+<figcaption><strong><span>第 1 关</span>仓库前院</strong>顺着吊机上的船锚往下看，扫码蜂紧挨着蓝绿货柜。柜角遮住了一部分翅膀，蜂身和头顶的感叹号仍然清楚。</figcaption>
+</figure>
+<figure data-capture="Pilot_1620/32_cold_cut.png">
+<a href="../05-qa/img/k-district-cold.png"><img loading="lazy" src="../05-qa/img/k-district-cold.png" width="1600" height="900" alt="雪花招牌下，投递鲸从黄箱左侧露出白芯，黄色虚线弧横过角色脚边"></a>
+<figcaption><strong><span>第 2 关</span>冷藏仓库</strong>左边是带风扇的冷藏柜，右边是能打碎的黄箱。准星从两者之间对上投递鲸的白芯，脚下已出现黄色虚线圈，该挪位了。</figcaption>
+</figure>
+<figure data-capture="Pilot_1622/17_open.png">
+<a href="../05-qa/img/k-district-platform.png"><img loading="lazy" src="../05-qa/img/k-district-platform.png" width="1600" height="900" alt="飞艇下方，红褐色货柜横在正前方，甲板上的橙白箭头分向两侧，两边各有一只跑单仔"></a>
+<figcaption><strong><span>第 7 关</span>货运月台</strong>这一关左上角写着「装卸平台」。柜面箭头都朝右，脚下的橙白箭头却分向两侧。绕哪一头都能看到迎面来的跑单仔。</figcaption>
+</figure>
+<figure data-capture="Pilot_1621/615_mid.png">
+<a href="../05-qa/img/k-district-gate.png"><img loading="lazy" src="../05-qa/img/k-district-gate.png" width="1600" height="900" alt="退货总闸前，推车蟹正对角色，两条红色直线与脚下的黄色虚线圈相交，首领在画面右侧"></a>
+<figcaption><strong><span>第 15 关</span>退货总闸</strong>推车蟹的两条红线划出冲刺路线，脚下的黄圈预告落点。两种预警叠在一起，侧移跨过红线后，还要看脚下是否出了圈。</figcaption>
+</figure>
+</div>
 <h2>交战时要看清什么</h2>
 <p><strong>先找到能打碎的箱子。</strong> 黄箱保留四角灯和中央闪电。飞艇的暖色窗口远在甲板上方，发电塔的灯分段排列，避开黄箱的轮廓。</p>
 <p><strong>看得见敌人的起手。</strong> 首领前方的闸门仍用深色百叶。发电塔的转子和飞艇都采用静态网格，视线中央留给敌人、飞行物和地面预警。</p>

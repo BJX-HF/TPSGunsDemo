@@ -8,16 +8,14 @@ namespace Shift
 		if (!Flight) { return; }
 		Event.FlightId=Flight->Id;
 		Event.bSecondary=Flight->bSecondary;
-		Event.bEcho=Flight->bEcho;
 	}
 
-	void FSimulation::Impact(FParcel& To,float Amount,EPulse Type,const FVector& Where,ETool Device,int32 NewStamps,bool bEbb,
-		const FFlight* Flight,const FVector* Origin,bool bTick)
+	void FSimulation::Impact(FParcel& To,float Amount,EPulse Type,const FVector& Where,ETool Device,
+		const FFlight* Flight,const FVector* Origin,bool bTick,EPerkSource PerkSource,int32 EffectId)
 	{
 		if (!To.Alive() || Amount<=0) { return; }
 		const float Applied=FMath::Min(Amount,To.HP);
 		Stats.Damage+=Applied;
-		if (Type==EPulse::Link) { Stats.StampDamage+=Applied; }
 		if (To.Type==EKind::Boss)
 		{
 			Stats.BossDamage+=Applied;
@@ -25,34 +23,47 @@ namespace Shift
 		}
 		To.HP=FMath::Max(0.f,To.HP-Amount);
 		// Ticks should neither restart the hit animation nor cut short another impact.
-		To.Flash=bTick?FMath::Max(To.Flash,.022f):.082f;
-		if (!bTick) { To.SinceHit=0; }
-		To.Stamps=To.Alive()? FMath::Min(To.Stamps+NewStamps,3) : 0;
-		// An in-flight cast retains its artwork even if the player has switched.
+		const bool bQuiet=bTick || PerkSource==EPerkSource::Trail;
+		To.Flash=bQuiet?FMath::Max(To.Flash,.022f):.082f;
+		if (!bQuiet) { To.SinceHit=0; }
+		// Resolve feedback from the flight that actually made contact.
 		auto& Hit=Event(Type,Where,Amount,To.Id,To.Type,To.Center());
 		Hit.Device=Device;
-		Hit.bEbb=bEbb;
 		Hit.bVortexTick=bTick;
+		Hit.PerkSource=PerkSource;
+		Hit.EffectId=EffectId;
 		SetFlightSource(Hit,Flight);
 		if (Origin)
 		{
-			Hit.bArc=Flight!=nullptr;
-			Hit.bDeathBurst=!Flight;
+			Hit.bArc=PerkSource==EPerkSource::None && Flight!=nullptr;
+			Hit.bDeathBurst=PerkSource==EPerkSource::None && !Flight;
 			Hit.End=*Origin;
 		}
-		else if (Type!=EPulse::Burst && Flight && Flight->Pierced())
+		else if (Type!=EPulse::Burst && Flight && (Flight->Pierced() || Flight->bBounced))
 		{
-			Hit.bPierced=true;
+			Hit.bPierced=Flight->Pierced();
+			Hit.bBounced=Flight->bBounced;
 			Hit.End=Flight->PiercePoint;
 		}
 		if (To.Alive()) { return; }
 		const bool bBoss=To.Type==EKind::Boss;
+		if (bExpress && Room==2 && Wave==0 && To.Type==EKind::Rush && Stats.Kills==RoomStartKills)
+		{
+			bRushFirst=true;
+			++Stats.RushFirsts;
+		}
 		Stats.Score+=bBoss ? 2000 : 100;
 		++Stats.Kills;
 		Stats.BossKills+=bBoss;
 		bBossDown |= bBoss;
-		Event(EPulse::Kill,To.Center(),bBoss?2.8f:1.f,To.Id,To.Type).Device=Device;
-		if (!bBossDown && (!Origin || Flight) && Has(EPerk::DeathBurst)) { BurstFrom(To,Device); }
+		auto& Kill=Event(EPulse::Kill,To.Center(),bBoss?2.8f:1.f,To.Id,To.Type);
+		Kill.Device=Device;
+		Kill.PerkSource=PerkSource;
+		Kill.EffectId=EffectId;
+		if (!bBossDown && PerkSource==EPerkSource::None && (!Origin || Flight) && Has(EPerk::DeathBurst))
+		{
+			BurstFrom(To,Device);
+		}
 	}
 
 	void FSimulation::BurstFrom(const FParcel& From,ETool Device)
@@ -67,7 +78,7 @@ namespace Shift
 			if (!P.Alive() || FVector::DistSquared(P.Center(),Center)>300.*300. || !Visible(Center,P.Center())) { continue; }
 			++Stats.BurstHits;
 			Stats.BurstDamage+=FMath::Min(P.HP,Amount);
-			Impact(P,Amount,EPulse::Burst,P.Center(),Device,0,false,nullptr,&Center);
+			Impact(P,Amount,EPulse::Burst,P.Center(),Device,nullptr,&Center);
 		}
 	}
 
@@ -88,19 +99,7 @@ namespace Shift
 		const float Amount=Tool(Device).Base*.5f*Rank(EPerk::Arc);
 		++Stats.ArcHits;
 		Stats.ArcDamage+=FMath::Min(Target->HP,Amount);
-		Impact(*Target,Amount,EPulse::Burst,Target->Center(),Device,0,false,&Flight,&Center);
-	}
-
-	void FSimulation::AddSpecialStamp(FParcel& To,ETool Device,const FVector& From)
-	{
-		if (!To.Alive() || To.Stamps>=3) { return; }
-		const int32 Added=Device==ETool::Falcon?3-To.Stamps:1;
-		To.Stamps+=Added;
-		++Stats.SpecialPosts;
-		Stats.SpecialStamps+=Added;
-		auto& Mark=Event(EPulse::Special,To.Center(),Added,To.Id,To.Type,From);
-		Mark.Device=Device;
-		Mark.StampEnd=To.Stamps;
+		Impact(*Target,Amount,EPulse::Burst,Target->Center(),Device,&Flight,&Center);
 	}
 
 	float FSimulation::HitDirect(FParcel& To,ETool Which,const FVector& At,bool bCore,float Damage,const FFlight* Flight,bool bTick)
@@ -110,38 +109,20 @@ namespace Shift
 		if (Flight && Flight->bSecondary)
 		{
 			++Stats.SecondaryHits;
-			Impact(To,Direct(Damage,To,false),EPulse::Hit,At,Which,0,false,Flight,nullptr,bTick);
+			Impact(To,Direct(Damage,To,false),EPulse::Hit,At,Which,Flight,nullptr,bTick);
 			const float Dealt=Before-To.HP;
 			Stats.SecondaryDamage+=Dealt;
-			if (Flight->bEcho)
-			{
-				++Stats.EchoHits;
-				Stats.EchoDamage+=Dealt;
-			}
 			return Dealt;
 		}
 		Stats.Hits[int32(Which)]++;
 		Stats.Criticals+=bCore;
-		const FMachine& Data=Tool(Which);
-		const bool bFresh=To.Stamps==0;
-		Impact(To,Direct(Damage,To,bCore),bCore?EPulse::Core:EPulse::Hit,At,Which,Data.Stamps,false,Flight,nullptr,bTick);
+		Impact(To,Direct(Damage,To,bCore),bCore?EPulse::Core:EPulse::Hit,At,Which,Flight,nullptr,bTick);
 		const float Applied=Before-To.HP;
-		if (Flight && !bBossDown && !bTick && Has(EPerk::Arc)) { ArcFrom(To,Which,*Flight); }
-		if (Which==ETool::Falcon && Has(EPerk::ForwardTag))
+		if (bCore && Flight && !Flight->bBounced && !Flight->Pierced() && !bTick && Has(EPerk::Thunder))
 		{
-			// Keep only the last direct hit, never a chain of former recipients.
-			// A finishing hit can post back to its predecessor, but cannot receive.
-			if (bFresh && PreviousTag!=INDEX_NONE && PreviousTag!=To.Id && Age-PreviousTagAge<=1.5f)
-			{
-				FParcel* Prior=Mobs.FindByPredicate([this](const FParcel& P){ return P.Id==PreviousTag; });
-				if (Prior && Prior->Alive() && Prior->Stamps>0 && Prior->Stamps<3 && Visible(To.Center(),Prior->Center()))
-				{
-					AddSpecialStamp(*Prior,Which,To.Center());
-				}
-			}
-			PreviousTag=To.Alive()?To.Id:INDEX_NONE;
-			PreviousTagAge=Age;
+			ThunderAt(To,At,*Flight);
 		}
+		if (Flight && !Flight->bBounced && !bBossDown && !bTick && Has(EPerk::Arc)) { ArcFrom(To,Which,*Flight); }
 		return Applied;
 	}
 
@@ -208,124 +189,20 @@ namespace Shift
 		}
 	}
 
-	// Reward reading a finishing threshold or spreading stamps. Empty tools use their
-	// normal recovery, and tapping R without an outstanding return gives no advantage.
 	bool FSimulation::InTransit() const
 	{
-		// Deployed water vortices and side shots are independent of the magazine.
 		return Flights.ContainsByPredicate([](const FFlight& F)
 		{
-			return F.Life>0 && (F.Type==EShot::Tag || F.Type==EShot::Coin) && !F.bSecondary;
+			return F.Life>0 && F.PlayerCast() && !F.bSecondary && !F.bStationary;
 		});
-	}
-
-	bool FSimulation::CanQuickRecall() const
-	{
-		// An outgoing cast can still remove the last recipient, or add one.
-		// Reload() queues in that case and checks the actual batch on arrival.
-		if (Current==ETool::Tide || !Playing() || Refill>0 || SwitchDelay>0 || !Count() || Full() || bPending || InTransit()) { return false; }
-		int32 Pending=0;
-		for (const auto& P:Mobs)
-		{
-			if (!P.Alive() || !P.Stamps) { continue; }
-			if (++Pending>=2 || P.Stamps==3 || P.HP<=Refund(P.Stamps,1)) { return true; }
-		}
-		return false;
 	}
 
 	bool FSimulation::Reload(bool Automatic)
 	{
-		if (!Playing() || Refill>0 || SwitchDelay>0 || bPending) { return false; }
-		if (Current==ETool::Tide)
-		{
-			if (Full() || (!Count() && Wait>0)) { return false; }
-			Refill=RefillSpan=RefillTime();
-			LastFilled=100;
-			return true;
-		}
-		// Once the last charge has gone, tapping R has exactly the same
-		// release time as waiting, including when the last coin lands nearby.
-		if (!Count())
-		{
-			if (Wait>0) { return false; }
-			Automatic=true;
-		}
-		// The R request is latched until the last outgoing visual resolves.
-		// A switch before that point cancels the request, never the cast itself.
-		if (InTransit())
-		{
-			bPending=true;
-			bPendingAuto=Automatic;
-			bPendingMarked=!Automatic && TotalMarked()>0;
-			++Stats.Queued;
-			return true;
-		}
-		int32 Stamps=0;
-		const int32 Batch=TotalMarked(&Stamps);
-		if (Full() && !Batch) { return false; }
-		bPostedInRefill=Batch>0 && !Full();
-		bQuickRefill=!Automatic && CanQuickRecall();
-		Stats.Quick+=bQuickRefill;
-		if (!Full())
-		{
-			Refill=RefillSpan=RefillTime()*(bQuickRefill?.35f:1.f);
-			LastFilled=100;
-		}
-		else
-		{
-			// A full alternate slot may post marks, but has no missing charges.
-			Wait=FMath::Max(Wait,.16f);
-		}
-		LastRecall=0;
-		if (Batch)
-		{
-			PreviousTag=INDEX_NONE;
-			++Stats.Recalls;
-			Stats.Early+=!Automatic && Count()>0 && !Full();
-			Stats.Multi+=Batch>=2;
-			Stats.MaxBatch=FMath::Max(Stats.MaxBatch,Batch);
-			Stats.Returned+=Stamps;
-			Event(EPulse::Recall,Input.Origin,Stamps,Batch);
-			// Resolve from a snapshot. No order-dependent cascade, no re-stamping.
-			TArray<int32,TInlineAllocator<16>> Sources;
-			for (int32 i=0;i<Mobs.Num();++i)
-			{
-				if (Mobs[i].Alive() && Mobs[i].Stamps) { Sources.Add(i); }
-			}
-			// Evaluate the optional order on the same live snapshot as the
-			// return itself. The clear pays once, even across two waves.
-			if (Room==2 && bExpress && !bRushPaired && Sources.Num()>=2 &&
-				Sources.ContainsByPredicate([this](int32 I){ return Mobs[I].Type==EKind::Rush; }))
-			{
-				bRushPaired=true;
-				++Stats.RushPairs;
-			}
-			for (int32 I:Sources)
-			{
-				auto& P=Mobs[I];
-				const float Value=Refund(P.Stamps,Batch);
-				P.Stamps=0;
-				Impact(P,Value,EPulse::Link,P.Center(),Current);
-			}
-			if (Has(EPerk::NextDoor))
-			{
-				for (int32 i=0;i<Mobs.Num();++i)
-				{
-					if (!Mobs[i].Alive()) { continue; }
-					int32 Nearby=0;
-					for(int32 Other:Sources)
-					{
-						Nearby+=(i!=Other && FVector::DistSquared2D(Mobs[i].Pos,Mobs[Other].Pos)<=380.*380.);
-					}
-					if (Nearby) { Impact(Mobs[i],FMath::Min(2,Nearby)*24.f,EPulse::Burst,Mobs[i].Center(),Current); }
-				}
-			}
-			if (Has(EPerk::Receipt) && Insurance<=0)
-			{
-				Restore(6);
-				Insurance=2.5f;
-			}
-		}
+		if (!Playing() || Full() || Refill>0 || SwitchDelay>0 || (!Count() && Wait>0)) { return false; }
+		if (Automatic && Count()>0) { return false; }
+		Refill=RefillSpan=RefillTime();
+		LastFilled=100;
 		return true;
 	}
 
@@ -338,7 +215,7 @@ namespace Shift
 		const float PrimaryDamage=Data.Base*(bHeavy?1.25f:1.f);
 		Count()--;
 		++Stats.Fired[int32(Current)];
-		const float Carry=LastFire<=Interval()+.010f ? FMath::Clamp(Wait,-1.f/120.f,0.f) : 0.f;
+		const float Carry=LastFire<=Interval()+.010f ? FMath::Clamp(Wait,-MaxStepSeconds,0.f) : 0.f;
 		LastFire=0;
 		Wait=Interval()+Carry;
 		const FVector Anchor=Input.Hero+FVector(0,0,33);
@@ -377,17 +254,17 @@ namespace Shift
 		else if (Current==ETool::Gemini)
 		{
 			F.Type=EShot::Coin;
-			F.bShockwave=Has(EPerk::GeminiShockwave);
+			F.bBounce=Has(EPerk::GeminiBounce);
 			F.SpinSide=Count()==1?1.f:-1.f;
 			F.Velocity=Direction*CoinSpeed;
 			F.Life=F.Span=1.95f;
 		}
 		else
 		{
-			F.Type=EShot::Tag;
+			F.Type=EShot::Shot;
 			F.bPiercing=Has(EPerk::FalconPierce);
 			// Leave a short visible arc before the accelerated shot reaches its target.
-			F.Velocity=Direction*(F.bSeeking?7800.f:TagSpeed);
+			F.Velocity=Direction*(F.bSeeking?7800.f:ShotSpeed);
 			F.Life=F.Span=.43f;
 		}
 		const auto Launch=[this](FFlight Shot)
@@ -415,7 +292,7 @@ namespace Shift
 			FFlight Side=F;
 			Side.bSecondary=true;
 			Side.bSeeking=bSeeking;
-			Side.bPiercing=Side.bShockwave=Side.bSeekCore=false;
+			Side.bPiercing=Side.bBounce=Side.bSeekCore=false;
 			Side.SeekTarget=Side.Crate=Side.CoreTarget=INDEX_NONE;
 			Side.bStorm=false;
 			Side.Damage=Data.Base*.35f;
@@ -432,7 +309,7 @@ namespace Shift
 	void FSimulation::SteerFlight(FFlight& F,float Dt)
 	{
 		const bool bWave=F.Type==EShot::Wave;
-		const double Capture=FMath::Cos(FMath::DegreesToRadians(F.bSecondary && !F.bEcho?10.:(bWave?38.:22.)));
+		const double Capture=FMath::Cos(FMath::DegreesToRadians(F.bSecondary?10.:(bWave?38.:22.)));
 		const double Speed=F.Velocity.Size();
 		const FVector Heading=F.Velocity.GetSafeNormal();
 		const auto InSight=[this,&F,Heading,Capture,bWave](const FParcel& P,const FVector& Point)
@@ -477,45 +354,48 @@ namespace Shift
 		++Stats.SeekingTurns;
 	}
 
-	void FSimulation::LandCoin(const FFlight& F,const FPick& Hit)
+	void FSimulation::LandCoin(FFlight& F,const FPick& Hit)
 	{
-		const float SplashRadius=F.bShockwave?420.f:260.f;
-		const float SplashDamage=F.bShockwave?48.f:38.f;
-		constexpr float PostRadius=500.f;
-		Stats.Shockwaves+=F.bShockwave;
+		constexpr float SplashRadius=260.f;
 		auto& Land=Event(EPulse::Land,Hit.Point,SplashRadius,-1,EKind::Runner,F.Velocity.GetSafeNormal());
 		Land.Device=ETool::Gemini;
 		SetFlightSource(Land,&F);
-		if (F.bShockwave && Mobs.IsValidIndex(Hit.Mob) && Mobs[Hit.Mob].Alive())
+		for (int32 I=0;I<Mobs.Num() && !bBossDown;++I)
 		{
-			FParcel& Main=Mobs[Hit.Mob];
-			Stats.ShockDirectDamage+=FMath::Min(12.f,Main.HP);
-			Impact(Main,12.f,EPulse::Burst,Hit.Point,ETool::Gemini,0,false,&F);
+			FParcel& P=Mobs[I];
+			if (I==Hit.Mob || !P.Alive() || FVector::DistSquared(P.Center(),Hit.Point)>=FMath::Square(SplashRadius) ||
+				!Visible(Hit.Point,P.Center())) { continue; }
+			Impact(P,38.f,EPulse::Burst,P.Center(),ETool::Gemini,&F);
+			PushParcel(P,P.Center()-Hit.Point,.32f);
 		}
-		const bool bTwinPost=Hit.Mob>=0 && Has(EPerk::TwinPost);
-		FParcel* Neighbour=nullptr;
-		double Nearest=DBL_MAX;
-		for (int32 i=0;i<Mobs.Num();++i)
+		if (!F.bBounce || bBossDown || !Mobs.IsValidIndex(Hit.Mob)) { return; }
+
+		// Reuse the same coin. Only its next physical collision can cause the second hit.
+		const FParcel& First=Mobs[Hit.Mob];
+		const FParcel* Next=nullptr;
+		double BestDistance=600.*600.;
+		for (const FParcel& Candidate:Mobs)
 		{
-			auto& P=Mobs[i];
-			if (i==Hit.Mob || !P.Alive()) { continue; }
-			const double D=FVector::DistSquared(P.Center(),Hit.Point);
-			const bool bSplash=D<FMath::Square(SplashRadius);
-			const bool bRecipient=bTwinPost && !P.Stamps && D<=FMath::Square(PostRadius);
-			if ((!bSplash && !bRecipient) || !Visible(Hit.Point,P.Center())) { continue; }
-			if (bSplash)
-			{
-				if (F.bShockwave) { Stats.ShockwaveDamage+=FMath::Min(SplashDamage,P.HP); }
-				Impact(P,SplashDamage,EPulse::Burst,P.Center(),ETool::Gemini,0,false,&F);
-				PushParcel(P,P.Center()-Hit.Point,.32f);
-			}
-			if (bRecipient && P.Alive() && (!Neighbour || D<Nearest || (D==Nearest && P.Id<Neighbour->Id)))
-			{
-				Neighbour=&P;
-				Nearest=D;
-			}
+			if (!Candidate.Alive() || Candidate.Id==First.Id) { continue; }
+			const double D=FVector::DistSquared(First.Center(),Candidate.Center());
+			if (D>BestDistance || (D==BestDistance && Next && Next->Id<Candidate.Id) ||
+				!Visible(Hit.Point,Candidate.Center())) { continue; }
+			Next=&Candidate;
+			BestDistance=D;
 		}
-		if (Neighbour) { AddSpecialStamp(*Neighbour,ETool::Gemini,Hit.Point); }
+		if (!Next) { return; }
+		const FVector Delta=Next->Center()-Hit.Point;
+		if (Delta.IsNearlyZero()) { return; }
+		F.Touched[F.Contacts++]=First.Id;
+		F.PiercePoint=F.Pos=F.Landing=Hit.Point;
+		F.bBounced=true;
+		F.bSeeking=F.bSeekCore=false;
+		F.SeekTarget=INDEX_NONE;
+		F.SpinSide*=-1.f;
+		F.LaunchAxis=Delta.GetSafeNormal();
+		F.Velocity=F.LaunchAxis*CoinSpeed;
+		F.Damage*=CoinBounceScale;
+		F.Life=F.Span=float(Delta.Size())/CoinSpeed;
 	}
 
 	void FSimulation::AdvanceFlight(FFlight& F,float Dt)
@@ -547,7 +427,7 @@ namespace Shift
 		}
 		if (F.bSeeking && F.Crate==INDEX_NONE) { SteerFlight(F,Dt); }
 		const FVector Next=F.Pos+F.Velocity*Dt;
-		if (F.Type==EShot::Coin || F.Type==EShot::Tag)
+		if (F.Type==EShot::Coin || F.Type==EShot::Shot)
 		{
 			const bool bCoin=F.Type==EShot::Coin;
 			const double Travel=F.Velocity.Size()*Dt;
@@ -557,19 +437,18 @@ namespace Shift
 			const ETool Device=bCoin?ETool::Gemini:ETool::Falcon;
 			const float Damage=F.Damage>0?F.Damage:Tool(Device).Base;
 			const FVector Heading=F.Velocity.GetSafeNormal();
-			const FPick Hit=Intersect(F.Pos,Heading,Travel+1.,Padding);
+			const FPick Hit=Intersect(F.Pos,Heading,Travel+1.,Padding,false,&F);
 			if (Hit.Mob>=0 || Hit.Box>=0 || Next.Z<=0)
 			{
 				if (Hit.Mob>=0)
 				{
 					auto& P=Mobs[Hit.Mob];
-					HitDirect(P,Device,Hit.Point,Hit.bCore,Damage,&F);
+					const float Applied=HitDirect(P,Device,Hit.Point,Hit.bCore && !F.bBounced,Damage,&F);
+					if (F.bBounced) { ++Stats.BounceHits; Stats.BounceDamage+=Applied; }
 					Stats.SeekingHits+=F.bTurned;
 					if (bCoin && !F.bSecondary) { PushParcel(P,F.Velocity,1.f); }
 					if (F.bPiercing && !bBossDown)
 					{
-						// Resolve the flash now so R sees both contacts, and never waits
-						// on an empty stretch of air after the initial impact.
 						F.PiercePoint=Hit.Point;
 						F.Touched[F.Contacts++]=P.Id;
 						const float RemainingRange=FMath::Max(0.f,float((F.Life+Dt)*F.Velocity.Size()-Hit.Distance));
@@ -585,7 +464,7 @@ namespace Shift
 				}
 				else if (Hit.Box>=0) { Crack(Hit.Box,Damage,Hit.Point,Device,&F); }
 				F.Life=0;
-				if (bCoin && !F.bSecondary) { LandCoin(F,Hit); }
+				if (bCoin && !F.bSecondary && !F.bBounced) { LandCoin(F,Hit); }
 				return;
 			}
 		}

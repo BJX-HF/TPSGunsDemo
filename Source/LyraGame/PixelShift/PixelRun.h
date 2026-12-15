@@ -33,6 +33,8 @@ struct FShiftRig
 	float WheelDegrees=0;
 	FVector HitDirection=FVector::ZeroVector;
 	float HitForce=0, HitAge=100;
+	bool bBladeContact=false;
+	float ContactLight() const { return bBladeContact && HitAge<.082f?.40f:1.f; }
 	void React(const Shift::FFeedback& Event,const FVector& Origin);
 	void DisplayCharge(const Shift::FSimulation& State,UMaterialInterface* Cursor);
 	void Pose(FName Piece,FRotator Angle=FRotator::ZeroRotator,FVector Offset=FVector::ZeroVector);
@@ -43,8 +45,8 @@ struct FShiftBurst
 {
 	enum class EForm : uint8
 	{
-		Ring, Fragment, Launch, Contact, Receipt, ExtraStamp, Ebb, Wake, Pierce, Shock,
-		Arc, Block, Blast, SplashHit, Fracture, Hurt
+		Ring, Fragment, Launch, Contact, Wake, Pierce, Bounce,
+		Arc, Block, Blast, SplashHit, Fracture, Hurt, PerkHit, Thunder
 	};
 	FVector Pos=FVector::ZeroVector;
 	FVector Velocity=FVector::ZeroVector;
@@ -56,10 +58,10 @@ struct FShiftBurst
 	EForm Form=EForm::Fragment;
 	Shift::ETool Device=Shift::ETool::Falcon;
 	bool bCore=false;
-	int32 StampFirst=0, StampEnd=0;
 	// Only a guided or split flight allocates a short strip of actual positions.
 	TArray<FVector> Path;
-	bool bSecondary=false, bEcho=false;
+	bool bSecondary=false;
+	Shift::EPerkSource PerkSource=Shift::EPerkSource::None;
 };
 
 struct FShiftLabel
@@ -71,11 +73,12 @@ struct FShiftLabel
 	float Duration=.67f;
 	float Size=18.f;
 	int32 ParcelId=INDEX_NONE;
-	bool bReturn=false;
+	bool bPierced=false, bBounced=false;
+	bool bArc=false, bDeathBurst=false, bVortexTick=false;
 	int32 Hits=1;
 	Shift::ETool Device=Shift::ETool::Falcon;
 	Shift::EPulse Cause=Shift::EPulse::Hit;
-	bool bEbb=false;
+	Shift::EPerkSource PerkSource=Shift::EPerkSource::None;
 	static void Push(TArray<FShiftLabel>& Notes,const Shift::FFeedback& E,FString Value,FColor Color,float FontSize);
 };
 
@@ -96,7 +99,7 @@ struct FPixelRun
 	void Activate(int32 Which);
 	void ProcessEvents();
 	void Assist(float Dt);
-	const Shift::FParcel* NextAssist(bool bTransferOnly=false) const;
+	const Shift::FParcel* NextAssist() const;
 	void ResetAssistSelection();
 	void CycleAssist();
 	void SetMessage(const FString& Text,FColor Tint,float Duration);
@@ -115,7 +118,6 @@ struct FPixelRun
 	UStaticMeshComponent* Part(FName Name,USceneComponent* Parent=nullptr,bool bShadow=true);
 	UMaterialInterface* Ink(FColor Color);
 	void Mark(FName Name,FVector Pos,FVector Scale,FColor Color=FColor::Transparent,FRotator Rot=FRotator::ZeroRotator);
-	void Beam(FVector From,FVector To,float Width,FColor Color,float Span);
 	void Debris(FVector Pos,int32 Amount,FColor Tint,float Force,float Size);
 	void Ring(FVector Center,float Radius,FColor Tint,float Length);
 	void Trail(float Dt);
@@ -166,16 +168,16 @@ struct FPixelRun
 	FVector2D Viewport=FVector2D(1600,900);
 	FVector2D Layout=FVector2D(1600,900);
 	float Unit=1.f;
-	float Elapsed=0, Life=0, Banner=0, Flash=0, Ouch=0, Kill=0, Stamp=0, Reticle=0, StartDelay=0;
-	bool bCancelNotice=false;
+	float Elapsed=0, Life=0, Banner=0, Flash=0, Ouch=0, Kill=0, Reticle=0, StartDelay=0;
 	float HitValue=0, Incoming=0, HealthBonus=0;
 	float ShieldGain=0, ShieldTime=0;
 	FColor CrossColor=FColor::White, BannerColor=FColor::White;
-	int32 Use=0, CurrentBatch=0, CurrentMarks=0, Selection=0, Record=0;
+	int32 Use=0, Selection=0, Record=0;
 	FString Message;
 	bool bReady=false, bFiring=false, bTap=false, bAuto=false, bAssist=false, bAssisted=false;
 	int32 AssistId=INDEX_NONE;
 	float AssistHold=0, AssistTurn=0, LookGrace=0, LookSearch=0, NoAssistTime=0;
+	float AssistBeat=0;
 	TOptional<FRotator> LastAssistView;
 	bool bPause=false, bMenu=false, bFrozen=false, bMuted=false, bStarted=false;
 	bool bFocused=true;

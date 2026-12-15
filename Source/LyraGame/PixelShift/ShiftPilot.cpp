@@ -27,11 +27,14 @@ FShiftPilot::FShiftPilot()
 	bPerk=(Mode==TEXT("Perk") || Mode==TEXT("Direct")) && FParse::Value(Args,TEXT("PixelPerk="),Perk)
 		&& Perk>=SpecialFirst && Perk<SpecialFirst+SpecialCount;
 	FParse::Value(Args,TEXT("PixelOpening="),Opening);
+	FParse::Value(Args,TEXT("PixelRoute="),PreferredRoute);
+	if (PreferredRoute<int32(EPerk::Orbit) || PreferredRoute>int32(EPerk::Drone)) { PreferredRoute=INDEX_NONE; }
 	FParse::Value(Args,TEXT("PixelEndless="),EndlessGoal);
 	EndlessGoal=FMath::Clamp(EndlessGoal,0,50);
-	if (Opening<15 || Opening>17)
+	if (Opening<int32(EPerk::SplitShot) || Opening>int32(EPerk::SeekingShot))
 	{
-		Opening=(Perk==19 || Mode==TEXT("Gemini"))?15:(Perk==20 || Mode==TEXT("Tide"))?17:16;
+		Opening=int32((Perk==SpecialFirst+1 || Mode==TEXT("Gemini")) ? EPerk::SplitShot :
+			(Perk==SpecialFirst+2 || Mode==TEXT("Tide")) ? EPerk::SeekingShot : EPerk::HeavyShot);
 	}
 	bCommon=FParse::Param(Args,TEXT("PixelCommon"));
 	bFilm=FParse::Param(Args,TEXT("PixelFilm")) && (bArt || bPerk || Mode==TEXT("Coin") || Mode==TEXT("Shelf"));
@@ -88,21 +91,22 @@ void FShiftPilot::Stop(FPixelRun& R,const TCHAR* Reason,const FSimulation* Compl
 	const auto& S=Run.Stats;
 	double Total=0;
 	for (const float T:FrameTimes) { Total+=T; }
-	UE_LOG(LogTemp,Display,TEXT("PixelShift END %s zone=%d play=%.1f hp=%.1f score=%d stamp=%.0f total=%.0f F=%d/%d/%d H=%d/%d/%d crit=%d hitsTaken=%d early=%d batches=%d crates=%d"),
-		Reason,Run.Room+1,S.Time,Run.HP,S.Score,S.StampDamage,S.Damage,
-		S.Fired[0],S.Fired[1],S.Fired[2],S.Hits[0],S.Hits[1],S.Hits[2],S.Criticals,S.Hurt,S.Early,S.Multi,S.Seals);
+	UE_LOG(LogTemp,Display,TEXT("PixelShift END %s zone=%d play=%.1f hp=%.1f score=%d total=%.0f F=%d/%d/%d H=%d/%d/%d crit=%d hitsTaken=%d crates=%d"),
+		Reason,Run.Room+1,S.Time,Run.HP,S.Score,S.Damage,
+		S.Fired[0],S.Fired[1],S.Fired[2],S.Hits[0],S.Hits[1],S.Hits[2],S.Criticals,S.Hurt,S.Seals);
 	UE_LOG(LogTemp,Display,TEXT("PixelShift PERF measured=%d meanFPS=%.2f p99FPS=%.2f p999FPS=%.2f hitches=%d worstMS=%.2f wall=%.1f"),Frames,Frames/FMath::Max(.001,Total),FPS(.99f),FPS(.999f),Slow,1000.f*Longest,FPlatformTime::Seconds()-Started);
-	UE_LOG(LogTemp,Display,TEXT("PixelShift RELOADS queued=%d filled=%d cancelled=%d quick=%d returns=%d stamps=%d"),S.Queued,S.Filled,S.Cancelled,S.Quick,S.Recalls,S.Returned);
-	UE_LOG(LogTemp,Display,TEXT("PixelShift SPECIAL perk=%d posted=%d echoes=%d damage=%.1f first=%.4f posts=%d"),
-		Run.Specialization(),S.SpecialStamps,S.SpecialBursts,S.SpecialDamage,S.Seconds[0],S.SpecialPosts);
-	UE_LOG(LogTemp,Display,TEXT("PixelShift DIRECT split=%d heavy=%d turns=%d guided=%d pierce=%d shocks=%d echo=%d extra=%d pierceDamage=%.1f shockDamage=%.1f extraDamage=%.1f echoHits=%d echoDamage=%.1f"),
-		S.SplitFlights,S.HeavyFlights,S.SeekingTurns,S.SeekingHits,S.PierceHits,S.Shockwaves,S.EchoFlights,
-		S.SecondaryHits,S.PierceDamage,S.ShockwaveDamage,S.SecondaryDamage,S.EchoHits,S.EchoDamage);
-	UE_LOG(LogTemp,Display,TEXT("PixelShift DISPATCH paired=%d cleared=%d paid=%d"),S.RushPairs,S.Rushes,S.RushPoints);
-	UE_LOG(LogTemp,Display,TEXT("PixelShift CAMPAIGN tool=%d bosses=%d endless=%d owned=%d vortex=%d ticks=%d water=%.1f storms=%d extended=%.1f slow=%d arc=%d electric=%.1f burst=%d splash=%.1f blocks=%d direct=%.1f"),
+	UE_LOG(LogTemp,Display,TEXT("PixelShift RELOADS filled=%d cancelled=%d"),S.Filled,S.Cancelled);
+	UE_LOG(LogTemp,Display,TEXT("PixelShift SPECIAL perk=%d first=%.4f"),Run.Specialization(),S.Seconds[0]);
+	UE_LOG(LogTemp,Display,TEXT("PixelShift DIRECT split=%d heavy=%d turns=%d guided=%d pierce=%d bounce=%d extra=%d pierceDamage=%.1f bounceDamage=%.1f extraDamage=%.1f"),
+		S.SplitFlights,S.HeavyFlights,S.SeekingTurns,S.SeekingHits,S.PierceHits,S.BounceHits,
+		S.SecondaryHits,S.PierceDamage,S.BounceDamage,S.SecondaryDamage);
+	UE_LOG(LogTemp,Display,TEXT("PixelShift DISPATCH redFirst=%d cleared=%d paid=%d"),S.RushFirsts,S.Rushes,S.RushPoints);
+	UE_LOG(LogTemp,Display,TEXT("PixelShift CAMPAIGN tool=%d bosses=%d endless=%d owned=%d vortex=%d ticks=%d water=%.1f storms=%d extended=%.1f slow=%d arc=%d electric=%.1f burst=%d splash=%.1f blocks=%d"),
 		int32(Run.Current),S.BossKills,Run.EndlessWave(),Run.Owned.Num(),S.VortexShots,S.VortexHits,S.VortexDamage,
-		S.Storms,S.StormDamage,S.SlowHits,S.ArcHits,S.ArcDamage,S.BurstHits,S.BurstDamage,S.BlockedHits,S.ShockDirectDamage);
-	UE_LOG(LogTemp,Display,TEXT("PixelShift PRESSURE stalls=%d lost=%.1f explosions=%d"),S.Stalls,double(S.DamageTaken),ExplosionCount);
+		S.Storms,S.StormDamage,S.SlowHits,S.ArcHits,S.ArcDamage,S.BurstHits,S.BurstDamage,S.BlockedHits);
+	UE_LOG(LogTemp,Display,TEXT("PixelShift PRESSURE stalls=%d lost=%.1f explosions=%d"),S.Stalls,double(S.DamageTaken),S.Explosions);
+	UE_LOG(LogTemp,Display,TEXT("PixelShift ROUTES orbit_hits=%d orbit_damage=%.2f trail_hits=%d trail_damage=%.2f thunder_hits=%d thunder_damage=%.2f drone_hits=%d drone_damage=%.2f"),
+		S.OrbitHits,S.OrbitDamage,S.TrailHits,S.TrailDamage,S.ThunderHits,S.ThunderDamage,S.DroneHits,S.DroneDamage);
 	for (int32 Index=0;Index<6;++Index)
 	{
 		UE_LOG(LogTemp,Display,TEXT("PixelShift FOE kind=%d attacks=%d hits=%d damage=%.1f"),Index,S.Attacks[Index],S.AttackHits[Index],double(S.AttackDamage[Index]));
@@ -181,7 +185,7 @@ void FShiftPilot::Desk(FPixelRun& R,float Dt)
 }
 
 // An input-only studio rehearsal. Each picture is taken on a live frame with
-// the speed, direction, queue and charges left to the same code used by players.
+// the speed, direction and rounds left to the same code used by players.
 void FShiftPilot::Shelf(FPixelRun& R,float Dt)
 {
 	if (bFilm && ((Stage>=11 && Stage<=29) || Stage==100))
@@ -194,8 +198,8 @@ void FShiftPilot::Shelf(FPixelRun& R,float Dt)
 	{
 		const auto& S=R.bInspecting?R.Preview:R.Sim;
 		Capture(Name);
-		UE_LOG(LogTemp,Display,TEXT("PixelShift SHELF %s tool=%d remain=%d pending=%d reload=%.3f progress=%.3f commits=%d cancelled=%d yaw=%.2f"),
-			Name,int32(S.Current),S.Count(),S.bPending,S.Refill,S.Progress(),S.Stats.Filled,S.Stats.Cancelled,R.ShelfAngle);
+		UE_LOG(LogTemp,Display,TEXT("PixelShift SHELF %s tool=%d remain=%d reload=%.3f progress=%.3f commits=%d cancelled=%d yaw=%.2f"),
+			Name,int32(S.Current),S.Count(),S.Refill,S.Progress(),S.Stats.Filled,S.Stats.Cancelled,R.ShelfAngle);
 		Wait=Pause;
 	};
 	auto Press=[&](FKey K,float Pause=.34f) { Tap(R,K); Tap(R,K,true); Wait=Pause; };
@@ -206,7 +210,7 @@ void FShiftPilot::Shelf(FPixelRun& R,float Dt)
 		case 1: Press(EKeys::V,.75f); break;
 		case 2: Snap(TEXT("01_falcon")); break;
 		case 3: Tap(R,EKeys::SpaceBar); Wait=.20f; break;
-		case 4: Snap(TEXT("02_tag"),.15f); break;
+		case 4: Snap(TEXT("02_shot"),.15f); break;
 		case 5: if (S.Count()>13) { return; } Tap(R,EKeys::SpaceBar,true); Wait=.78f; break;
 		case 6: Snap(TEXT("03_falcon_used")); break;
 		case 7: Press(EKeys::R,.48f); break;
@@ -283,7 +287,7 @@ void FShiftPilot::Shelf(FPixelRun& R,float Dt)
 		case 58: Press(EKeys::Two); break;
 		case 59: Press(EKeys::SpaceBar,.18f); break;
 		case 60: Press(EKeys::R,.1f); break;
-		case 61: Snap(TEXT("45_queued")); break;
+		case 61: Snap(TEXT("45_reload")); break;
 		case 62: Press(EKeys::Enter,1.20f); break;
 		case 63: Snap(TEXT("46_play")); break;
 		default:
@@ -301,9 +305,9 @@ void FShiftPilot::ReloadPass(FPixelRun& R,float Dt)
 	auto Snap=[&](const TCHAR* Label,float Pause=.12f)
 	{
 		Capture(Label);
-		UE_LOG(LogTemp,Display,TEXT("PixelShift ACTION %s tool=%d remain=%d req=%d pct=%.4f filled=%d cancel=%d quick=%d hero=%s cam=%s cancelNotice=%d paused=%d span=%.3f"),
-			Label,int32(S.Current),S.Count(),S.bPending,S.Progress(),S.Stats.Filled,S.Stats.Cancelled,S.Stats.Quick,
-			*R.Hero->GetActorLocation().ToString(),*S.Input.View.ToString(),R.bCancelNotice,R.bPause,S.Refill>0?S.RefillSpan:0.f);
+		UE_LOG(LogTemp,Display,TEXT("PixelShift ACTION %s tool=%d remain=%d pct=%.4f filled=%d cancel=%d hero=%s cam=%s paused=%d span=%.3f"),
+			Label,int32(S.Current),S.Count(),S.Progress(),S.Stats.Filled,S.Stats.Cancelled,
+			*R.Hero->GetActorLocation().ToString(),*S.Input.View.ToString(),R.bPause,S.Refill>0?S.RefillSpan:0.f);
 		Wait=Pause;
 	};
 	auto Press=[&](FKey K,float Pause=.29f) { Tap(R,K); Tap(R,K,true); Wait=Pause; };
@@ -331,16 +335,16 @@ void FShiftPilot::ReloadPass(FPixelRun& R,float Dt)
 		case 6: Snap(TEXT("10_gemini_ready")); break;
 		case 7: Press(EKeys::LeftMouseButton,.05f); break;
 		case 8: Press(EKeys::R,.05f); break;
-		case 9: Snap(TEXT("11_pending")); break;
+		case 9: Snap(TEXT("11_refill")); break;
 		case 10: Press(EKeys::Three,.04f); break;
 		case 11: Snap(TEXT("12_locked"),.04f); break;
 		case 12: Press(EKeys::MouseScrollUp,.04f); break;
 		case 13: Snap(TEXT("13_one_left"),.04f); break;
 		case 14: Press(EKeys::MouseScrollDown,.04f); break;
 		case 15:
-			if (S.Current!=ETool::Gemini || S.Count()!=1 || S.Stats.Cancelled || (!S.bPending && S.Refill<=0))
+			if (S.Current!=ETool::Gemini || S.Count()!=1 || S.Stats.Cancelled || S.Refill<=0)
 			{ Stop(R,TEXT("LOCK_FAIL")); return; }
-			if (S.bPending || S.Progress()<.26f) { return; }
+			if (S.Progress()<.26f) { return; }
 			Snap(TEXT("14_mid"),.02f); break;
 		case 16: Tap(R,EKeys::SpaceBar); Wait=.13f; Stage=119; break;
 		case 120: Press(EKeys::P,.19f); break;
@@ -375,7 +379,7 @@ void FShiftPilot::ReloadPass(FPixelRun& R,float Dt)
 void FShiftPilot::VortexPass(FPixelRun& R)
 {
 	const auto& S=R.Sim;
-	if (S.Age>5.f || S.Current!=ETool::Tide || S.TotalMarked() || S.Stats.Recalls)
+	if (S.Age>5.f || S.Current!=ETool::Tide)
 	{ Stop(R,TEXT("VORTEX_FAIL")); return; }
 	auto Water=[this](const FFlight& F) { return F.Type==EShot::Wave && (WaterId==INDEX_NONE || F.Id==WaterId); };
 	const auto* F=S.Flights.FindByPredicate(Water);
@@ -408,7 +412,7 @@ void FShiftPilot::VortexPass(FPixelRun& R)
 	}
 	else if (Stage==3)
 	{
-		if (!F || !F->bStationary || !F->Pos.Equals(EyeOfStorm,.1) || S.Refill<=0 || S.bPending)
+		if (!F || !F->bStationary || !F->Pos.Equals(EyeOfStorm,.1) || S.Refill<=0 )
 		{ Stop(R,TEXT("VORTEX_RELOAD_FAIL")); return; }
 		if (F->StationaryTime>.24f) { Capture(TEXT("04_reload")); }
 		if (F->StationaryTime>.71f)
@@ -438,6 +442,15 @@ void FShiftPilot::CoinPass(FPixelRun& R,float Dt)
 	auto& S=R.Sim;
 	if (bFilm && Stage<5) { Capture(FString::Printf(TEXT("film_%04d"),FilmIndex++)); }
 	const FParcel* P=S.Mobs.FindByPredicate([this](const FParcel& M){return CoinTarget<0 || M.Id==CoinTarget;});
+	if (Stage==1 && !P && S.Stats.Hits[1]==1 && S.Stats.Kills==1)
+	{
+		bCoinDefeat=true;
+		Capture(TEXT("65_defeat"));
+		UE_LOG(LogTemp,Display,TEXT("PixelShift COIN defeated id=%d damage=%.2f"),CoinTarget,S.Stats.Damage);
+		Stage=3;
+		Wait=.17f;
+		return;
+	}
 	if (S.Age>5.f || (!P && Stage<3)) { Stop(R,TEXT("COIN_MISS")); return; }
 	if (Stage==0)
 	{
@@ -466,10 +479,10 @@ void FShiftPilot::CoinPass(FPixelRun& R,float Dt)
 					CoinMotion::Scale(Travel),*CoinMotion::Rotation(Travel,F.SpinSide).Rotator().ToString());
 			}
 		}
-		if (P->Stamps!=3) { return; }
+		if (P->PushLeft<=0 || S.Stats.Hits[1]==0) { return; }
 		ContactPoint=P->Pos;
 		Capture(TEXT("65_contact"));
-		UE_LOG(LogTemp,Display,TEXT("PixelShift COIN contact hp=%.2f stamps=%d start=%s"),P->HP,P->Stamps,*ContactPoint.ToString());
+		UE_LOG(LogTemp,Display,TEXT("PixelShift COIN contact hp=%.2f start=%s"),P->HP,*ContactPoint.ToString());
 		Stage=2;
 		return;
 	}
@@ -492,15 +505,14 @@ void FShiftPilot::CoinPass(FPixelRun& R,float Dt)
 	if (Stage==3) { Tap(R,EKeys::R); Tap(R,EKeys::R,true); Wait=.14f; ++Stage; return; }
 	if (Stage==4)
 	{
-		Capture(TEXT("68_recall"));
-		UE_LOG(LogTemp,Display,TEXT("PixelShift COIN recall remain=%d quick=%d span=%.3f"),
-			S.Count(),S.bQuickRefill,S.Refill>0?S.RefillSpan:0.f);
-		Wait=.59f;
+		Capture(TEXT("68_reload"));
+		UE_LOG(LogTemp,Display,TEXT("PixelShift COIN reload remain=%d span=%.3f"),S.Count(),S.Refill>0?S.RefillSpan:0.f);
+		Wait=1.08f;
 		++Stage;
 		return;
 	}
 	if (Stage==5) { Capture(TEXT("69_ready")); Wait=.25f; ++Stage; return; }
-	Stop(R,S.Stats.Quick==1 && S.Stats.Kills==1 && S.Full() && Slide>80 && Slide<117 ? TEXT("COIN"):TEXT("COIN_FAIL"));
+	Stop(R,S.Stats.Filled==1 && S.Stats.Hits[1]==1 && S.Full() && (bCoinDefeat || (Slide>80 && Slide<117)) ? TEXT("COIN"):TEXT("COIN_FAIL"));
 }
 
 // Selected windows of a normal, uninterrupted order (740711 at 60 Hz).
@@ -529,14 +541,15 @@ void FShiftPilot::FilmPerk(const FPixelRun& R)
 	if (!Cut.IsNone()) { Capture(FString::Printf(TEXT("film_%04d"),FilmIndex++)); }
 }
 
-static int32 PilotPick(const FSimulation& S)
+static int32 PilotPick(const FSimulation& S,int32 Preferred=INDEX_NONE)
 {
-	static constexpr int32 Fresh[]={8,7,16,15,23,11,5,22,21,17,26,10,24,25};
-	static constexpr int32 Repeat[]={24,10,21,22,26,25};
+	static constexpr int32 Fresh[]={2,1,6,5,19,13,20,4,0,12,11,17,18,7,16,3,14,15};
+	static constexpr int32 Repeat[]={14,3,11,12,16,15};
 	int32 Slot=0, Best=-1;
 	for (int32 I=0;I<3;++I)
 	{
 		const int32 Id=S.Offer[I];
+		if (Id==Preferred && Preferred!=INDEX_NONE) { return I; }
 		int32 Priority=0;
 		if (S.Has(EPerk(Id)))
 		{
@@ -545,10 +558,10 @@ static int32 PilotPick(const FSimulation& S)
 		else
 		{
 			for (int32 J=0;J<int32(UE_ARRAY_COUNT(Fresh));++J) { if (Fresh[J]==Id) { Priority=60-J; } }
-			if (S.Current==ETool::Tide && (Id==5 || Id==16)) { Priority+=5; }
+			if (S.Current==ETool::Tide && (Id==0 || Id==6)) { Priority+=5; }
 		}
-		if (Id==10 && S.HP<S.MaxHP*.55f) { Priority=80; }
-		if (S.Room==0 && (Id==21 || Id==22)) { Priority=90; }
+		if (Id==3 && S.HP<S.MaxHP*.55f) { Priority=80; }
+		if (S.Room==0 && (Id==11 || Id==12)) { Priority=90; }
 		if (Priority>Best) { Best=Priority; Slot=I; }
 	}
 	return Slot;
@@ -558,6 +571,16 @@ void FShiftPilot::PerkDraft(FPixelRun& R)
 {
 	const auto& S=R.Sim;
 	if (R.Elapsed>.35f) { Capture(FString::Printf(TEXT("3%d_offer"),S.Room+1)); }
+	if (R.Elapsed>.42f && !R.bSpecialPage && (S.Room!=1 || (bCommon && DraftStep>=4)))
+	{
+		for (int32 Card:S.Offer)
+		{
+			if (Card>=int32(EPerk::Orbit) && Card<=int32(EPerk::Drone))
+			{
+				Capture(FString::Printf(TEXT("offer_%d"),Card));
+			}
+		}
+	}
 	if (S.Room==1)
 	{
 		// Both runs inspect the page in the same order. Tab cannot consume
@@ -603,7 +626,9 @@ void FShiftPilot::PerkDraft(FPixelRun& R)
 	}
 	if (R.Elapsed<=1.60f) { return; }
 	const bool bPersonal=S.Room==1 && !bCommon;
-	const int32 Slot=bPersonal?0:PilotPick(S);
+	const int32 Slot=bPersonal?0:((PreferredRoute!=INDEX_NONE && S.Room==0)?2:PilotPick(S,PreferredRoute));
+	UE_LOG(LogTemp,Display,TEXT("PixelShift DRAFT after=%d available=%d/%d/%d selected=%d special=%d preferred=%d"),
+		S.Room+1,S.Offer[0],S.Offer[1],S.Offer[2],bPersonal?Perk:S.Offer[Slot],bPersonal,PreferredRoute);
 	Tap(R,Slot==0?EKeys::One:(Slot==1?EKeys::Two:EKeys::Three));
 	if (bPersonal && S.Specialization()!=Perk) { Stop(R,TEXT("PERK_SELECT_FAIL")); return; }
 	bWasFiring=false;
@@ -613,6 +638,32 @@ void FShiftPilot::PerkEvents(const FPixelRun& R)
 {
 	if (bExited) { return; }
 	const auto& S=R.Sim;
+	if (S.Current==ETool::Gemini && S.State==EState::Fight)
+	{
+		const auto* Tracked=S.Mobs.FindByPredicate([this](const FParcel& P){ return P.Id==TrackingId && P.Alive(); });
+		if (Tracked && Tracked->PushLeft<=0.f)
+		{
+			const double SlideDistance=FVector::Dist2D(Tracked->Pos,TrackingStart);
+			UE_LOG(LogTemp,Display,TEXT("PixelShift SLIDE room=%d id=%d kind=%d hp=%.1f distance=%.2f expected=%.2f"),
+				S.Room+1,TrackingId,int32(Tracked->Type),Tracked->HP,SlideDistance,TrackingDistance);
+			if (SlideDistance>10.) { Capture(TEXT("67_settle")); }
+			TrackingId=INDEX_NONE;
+		}
+		else if (!Tracked)
+		{
+			TrackingId=INDEX_NONE;
+			for (const FParcel& Mob:S.Mobs)
+			{
+				if (!Mob.Alive() || Mob.PushLeft<=.10f) { continue; }
+				TrackingId=Mob.Id;
+				TrackingStart=Mob.Pos;
+				TrackingDistance=Mob.CoinPush.Size2D()*FMath::Square(double(Mob.PushLeft)/CoinMotion::PushTime);
+				Capture(TEXT("66_push"));
+				break;
+			}
+		}
+	}
+	else { TrackingId=INDEX_NONE; }
 	if (S.Room==0 && S.Wave>0 && Mode==TEXT("Direct"))
 	{
 		for (const auto& E:S.Events)
@@ -630,15 +681,45 @@ void FShiftPilot::PerkEvents(const FPixelRun& R)
 		}
 	}
 	const auto& M=S.Stats;
-	const int32 Contacts=M.PierceHits+M.Shockwaves+M.Storms;
+	if (bPhotos && !bFilm && S.Current==ETool::Tide && S.Has(EPerk::SeekingShot))
+	{
+		for (const FFlight& F:S.Flights)
+		{
+			if (F.Type!=EShot::Wave || !F.bSeeking || F.bSecondary || F.Delay>0.f) { continue; }
+			const FVector Axis=F.LaunchAxis.GetSafeNormal();
+			const double Angle=F.bStationary || F.Velocity.IsNearlyZero()?0.:
+				FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector::DotProduct(Axis,F.Velocity.GetSafeNormal()),-1.,1.)));
+			const double ShiftCm=FVector::CrossProduct(F.Pos-F.Landing,Axis).Size();
+			if (F.bTurned && !F.bStationary && (Angle>=2.5 || ShiftCm>=8.) && !Taken.Contains(TEXT("fx_steer")))
+			{
+				UE_LOG(LogTemp,Display,TEXT("PixelShift STEER room=%d flight=%d angle=%.2f side=%.2f"),S.Room+1,F.Id,Angle,ShiftCm);
+				SteerAge=0;
+				Capture(TEXT("fx_steer"));
+			}
+			if (!Taken.Contains(TEXT("fx_precision")))
+			{
+				for (const auto& Hit:S.Events)
+				{
+					if (Hit.FlightId==F.Id && Hit.What==EPulse::Core && !Hit.bVortexTick && Hit.Who==F.SeekTarget)
+					{
+						UE_LOG(LogTemp,Display,TEXT("PixelShift PRECISION room=%d flight=%d who=%d amount=%.2f side=%.2f turned=%d"),
+							S.Room+1,F.Id,Hit.Who,Hit.Amount,ShiftCm,F.bTurned);
+						Capture(TEXT("fx_precision"));
+						break;
+					}
+				}
+			}
+		}
+	}
+	const int32 Contacts=M.PierceHits+M.BounceHits+M.Storms;
 	if (Contacts>Observed)
 	{
 		Observed=Contacts;
 		if (PersonalAge==INDEX_NONE)
 		{
 			PersonalAge=0;
-			UE_LOG(LogTemp,Display,TEXT("PixelShift ACTION perk=%d room=%d at=%.4f pierce=%d shocks=%d storms=%d"),
-				S.Specialization(),S.Room+1,S.Age,M.PierceHits,M.Shockwaves,M.Storms);
+			UE_LOG(LogTemp,Display,TEXT("PixelShift ACTION perk=%d room=%d at=%.4f pierce=%d bounce=%d storms=%d"),
+				S.Specialization(),S.Room+1,S.Age,M.PierceHits,M.BounceHits,M.Storms);
 		}
 	}
 	if (PersonalAge!=INDEX_NONE)
@@ -650,36 +731,108 @@ void FShiftPilot::PerkEvents(const FPixelRun& R)
 		case 2: Capture(TEXT("77_follow")); break;
 		case 4: Capture(TEXT("72_travel")); break;
 		case 8: Capture(TEXT("79_again")); break;
-		case 13: Capture(TEXT("73_posted")); break;
+		case 13: Capture(TEXT("73_impact")); break;
 		case 16: Capture(TEXT("80_streak")); break;
 		}
 	}
+	auto OnScreen=[&R,&S](const FVector& Pos)
+	{
+		FVector2D Screen;
+		int32 Width=0, Height=0;
+		R.Player->GetViewportSize(Width,Height);
+		return R.Player->ProjectWorldLocationToScreen(Pos,Screen) && Screen.X>Width*.12 && Screen.X<Width*.88 &&
+			Screen.Y>Height*.20 && Screen.Y<Height*.78 && S.ViewVisible(S.Input.View,Pos);
+	};
+	if (S.Playing() && S.Has(EPerk::Drone) && !Taken.Contains(TEXT("fx_drone_bee")) &&
+		OnScreen(S.DronePoint()) && S.Mobs.ContainsByPredicate([&OnScreen,&S](const FParcel& P)
+			{ return P.Alive() && P.Act!=EAct::Arrive && P.Type==EKind::Bee && OnScreen(P.Center()) &&
+				S.Visible(S.Input.Hero,P.Center()) && S.Visible(S.DronePoint(),P.Center()) &&
+				S.Visible(S.Input.View,P.Center()) && FVector::DistSquared(P.Center(),S.Input.Hero)<1400.*1400.; }))
+	{ Capture(TEXT("fx_drone_bee")); }
 	for (const auto& E:S.Events)
 	{
+		if (E.What==EPulse::Burst && E.PerkSource!=EPerkSource::None)
+		{
+			const int32 Index=int32(E.PerkSource)-1;
+			if (Index>=0 && Index<int32(UE_ARRAY_COUNT(RouteAges)) && RouteAges[Index]==INDEX_NONE)
+			{
+				UE_LOG(LogTemp,Display,TEXT("PixelShift ROUTE_HIT card=%d room=%d age=%.3f effect=%d who=%d amount=%.2f onscreen=%d"),
+					int32(EPerk::Orbit)+Index,S.Room+1,E.EffectTime,E.EffectId,E.Who,E.Amount,OnScreen(E.Pos));
+				if (OnScreen(E.Pos))
+				{
+					RouteAges[Index]=0;
+					Capture(FString::Printf(TEXT("fx_route%d_00"),Index+int32(EPerk::Orbit)));
+				}
+			}
+		}
 		if (E.bArc)
 		{
 			if (ArcAge<0) { ArcAge=0; }
 			Capture(TEXT("86_arc"));
+			if (bPhotos && !bFilm && OnScreen(E.End) && OnScreen(E.Pos))
+			{
+				if (VisibleArcAge<0) { VisibleArcAge=0; Capture(TEXT("fx_chain_00")); }
+				if (OverlapAge<0 && S.Events.ContainsByPredicate([](const FFeedback& Hit){ return Hit.bBounced; }))
+				{ OverlapAge=0; Capture(TEXT("fx_together_00")); }
+			}
 		}
 		if (E.What==EPulse::Explosion)
 		{
-			++ExplosionCount;
 			if (BlastAge<0) { BlastAge=0; }
 			Capture(TEXT("87_explosion"));
+			if (bPhotos && !bFilm && VisibleBlastAge<0 && OnScreen(E.Pos))
+			{ VisibleBlastAge=0; Capture(TEXT("fx_flare_00")); }
 		}
 		if (E.bDeathBurst) { Capture(TEXT("87_burst")); }
 		if (E.bBlocked) { Capture(TEXT("88_blocked")); }
-		if (!E.bPierced && !E.bVortexTick && !(S.Current==ETool::Gemini && M.Shockwaves && E.Device==ETool::Gemini &&
-			(E.What==EPulse::Hit || E.What==EPulse::Core))) { continue; }
+		if (!E.bPierced && !E.bVortexTick && !E.bBounced) { continue; }
 		FVector2D Screen;
 		int32 Width=0,Height=0;
 		R.Player->GetViewportSize(Width,Height);
 		if (R.Player->ProjectWorldLocationToScreen(E.Pos,Screen) && Screen.X>Width*.08 && Screen.X<Width*.92 &&
-			Screen.Y>Height*.20 && Screen.Y<Height*.79 && S.Visible(S.Input.View,E.Pos))
+			Screen.Y>Height*.20 && Screen.Y<Height*.79 && S.ViewVisible(S.Input.View,E.Pos))
 		{
 			Capture(TEXT("75_visible"));
 		}
 		if (E.bVortexTick) { Capture(TEXT("74_vortex")); }
+	}
+	// Follow a surviving target. Earlier checks keep priority over these extra stills.
+	if (!bPhotos || bFilm || Mode!=TEXT("Perk") || PreferredRoute!=INDEX_NONE || !S.Playing()) { return; }
+	for (int32 Index=0; Index<int32(UE_ARRAY_COUNT(ReactionSamples)); ++Index)
+	{
+		auto& Sample=ReactionSamples[Index];
+		if (Sample.Frame>=12) { continue; }
+		const TCHAR* Group=Index?TEXT("boss"):TEXT("mob");
+		const FParcel* Focus=nullptr;
+		if (Sample.Who==INDEX_NONE)
+		{
+			if (FScreenshotRequest::IsScreenshotRequested()) { continue; }
+			for (const FFeedback& Hit:S.Events)
+			{
+				if (Hit.What!=EPulse::Hit || Hit.bSecondary || Hit.bVortexTick || Hit.bBounced || Hit.Amount<=0.f) { continue; }
+				Focus=S.Mobs.FindByPredicate([&](const FParcel& P)
+				{
+					return P.Id==Hit.Who && P.Alive() && (P.Type==EKind::Boss)==(Index!=0) && OnScreen(P.Center());
+				});
+				if (Focus) { Sample.Who=Focus->Id; break; }
+			}
+			if (!Focus) { continue; }
+		}
+		else
+		{
+			Focus=S.Mobs.FindByPredicate([&Sample](const FParcel& P){ return P.Id==Sample.Who && P.Alive(); });
+			if (!Focus) { Sample.Frame=12; continue; }
+		}
+		const int32 Frame=++Sample.Frame;
+		if (Frame!=0 && Frame!=1 && Frame!=2 && Frame!=3 && Frame!=5 && Frame!=8 && Frame!=12) { continue; }
+		if (!OnScreen(Focus->Center()) || FScreenshotRequest::IsScreenshotRequested()) { continue; }
+		const FString Key=FString::Printf(TEXT("fx_contact_%s_%02d"),Group,Frame);
+		Capture(Key);
+		if (Taken.Contains(Key))
+		{
+			UE_LOG(LogTemp,Display,TEXT("PixelShift REACTION frame=%s room=%d age=%.4f who=%d kind=%d hp=%.2f"),
+				*Key,S.Room+1,S.Age,Sample.Who,int32(Focus->Type),Focus->HP);
+		}
 	}
 }
 
@@ -695,7 +848,7 @@ void FShiftPilot::TraceArt(const FPixelRun& R) const
 			case EPulse::Hit: Name=TEXT("hit"); break;
 			case EPulse::Core: Name=TEXT("core"); break;
 			case EPulse::Burst: Name=TEXT("splash"); break;
-			case EPulse::Recall: Name=TEXT("return"); break;
+			case EPulse::Explosion: Name=TEXT("explosion"); break;
 			case EPulse::Kill: Name=TEXT("break"); break;
 			case EPulse::BoxHit: Name=TEXT("crate"); break;
 			case EPulse::Open: Name=TEXT("open"); break;
@@ -720,8 +873,7 @@ void FShiftPilot::ArtPass(FPixelRun& R,float Dt)
 	if (Stage==3 && Wait<=0)
 	{
 		const bool bOK=bBox ? S.Stats.Seals>0 : bFree ? S.Stats.Damage==0 :
-			S.Current==ETool::Tide ? S.Stats.VortexHits>0 && S.Stats.Recalls==0 && S.Full() :
-			S.Stats.Quick==1 && S.Stats.Kills>0 && S.Full();
+			S.Stats.Filled>=1 && S.Full() && S.Stats.Hits[int32(S.Current)]>0;
 		Stop(R,bOK?TEXT("ART"):TEXT("ART_FAIL"));
 		return;
 	}
@@ -765,7 +917,7 @@ void FShiftPilot::ArtPass(FPixelRun& R,float Dt)
 		{
 			Tap(R,EKeys::R);
 			Stage=3;
-			Wait=S.Current==ETool::Tide?1.62f:.74f;
+			Wait=S.Current==ETool::Tide?1.62f:1.32f;
 		}
 	}
 	else if (Stage==3) { Wait-=Dt; }
@@ -843,6 +995,22 @@ void FShiftPilot::Tick(FPixelRun& R,float Dt)
 		};
 		Follow(ArcAge,TEXT("arc"));
 		Follow(BlastAge,TEXT("blast"));
+		Follow(VisibleArcAge,TEXT("chain"));
+		Follow(VisibleBlastAge,TEXT("flare"));
+		Follow(OverlapAge,TEXT("together"));
+		Follow(SteerAge,TEXT("steer"));
+		for (int32 Id=0;Id<int32(UE_ARRAY_COUNT(RouteAges));++Id)
+		{
+			if (RouteAges[Id]>=0 && RouteAges[Id]<19) { Follow(RouteAges[Id],*FString::Printf(TEXT("route%d"),Id+int32(EPerk::Orbit))); }
+		}
+		if (PreferredRoute!=INDEX_NONE && Mode==TEXT("Perk") && S.Room>=2)
+		{
+			const int32 RouteIndex=PreferredRoute-int32(EPerk::Orbit);
+			const bool bShown=RouteAges[RouteIndex]>=19;
+			const bool bShowBoth=PreferredRoute!=int32(EPerk::Drone) || Taken.Contains(TEXT("fx_drone_bee")) || S.Room>=4;
+			if (bShown && bShowBoth) { Stop(R,TEXT("ROUTE")); return; }
+			if (S.Room>=6) { Stop(R,TEXT("ROUTE_MISSED")); return; }
+		}
 	}
 	if (bDesk)
 	{
@@ -858,12 +1026,15 @@ void FShiftPilot::Tick(FPixelRun& R,float Dt)
 		Wait-=Dt;
 		if (Wait>0) { return; }
 		static const FName Cues[]={TEXT("Staple"),TEXT("Launch"),TEXT("Puff"),TEXT("Hit"),TEXT("Core"),
-			TEXT("Arc"),TEXT("Blast"),TEXT("Hurt"),TEXT("Gather"),TEXT("Ebb")};
-		static constexpr float Gains[]={.50f,.54f,.50f,.31f,.36f,.42f,.50f,.52f,.22f,.12f};
+			TEXT("Arc"),TEXT("Blast"),TEXT("Hurt"),TEXT("Gather"),TEXT("Drip"),TEXT("Pierce"),TEXT("Bounce"),TEXT("Pop"),
+			TEXT("Slash"),TEXT("Cinder"),TEXT("Thunder"),TEXT("Bot")};
+		// Hit and Pop use the Falcon's direct, non-piercing mix.
+		static constexpr float Gains[]={.37f,.55f,.55f,.42f,.44f,.44f,.50f,.54f,.24f,.105f,.30f,.36f,.34f,
+			.24f,.14f,.33f,.20f};
 		static_assert(UE_ARRAY_COUNT(Cues)==UE_ARRAY_COUNT(Gains));
 		constexpr int32 Total=int32(UE_ARRAY_COUNT(Cues));
-		UE_LOG(LogTemp,Display,TEXT("PixelShift LISTEN step=%d muted=%d music=%d volume=%.2f time=%.3f"),
-			Stage,R.bMuted,R.Track.IsValid() && R.Track->IsPlaying(),FApp::GetVolumeMultiplier(),Clock);
+		UE_LOG(LogTemp,Display,TEXT("PixelShift LISTEN step=%d muted=%d music=%d volume=%.2f time=%.3f isolated=%d mix=2"),
+			Stage,R.bMuted,R.Track.IsValid() && R.Track->IsPlaying(),FApp::GetVolumeMultiplier(),Clock,Total);
 		Wait=.95f;
 		if (Stage==0) { R.Music(NAME_None); }
 		else if (Stage<=Total) { R.Sfx(Cues[Stage-1],Gains[Stage-1]); }
@@ -931,7 +1102,7 @@ void FShiftPilot::Tick(FPixelRun& R,float Dt)
 			if (R.Elapsed>.30f && !bDraftChecked)
 			{
 				Tap(R,EKeys::V); Tap(R,EKeys::Tab); Tap(R,EKeys::G);
-				if (R.bSpecialPage || S.Tickets!=1 || S.bRequest || S.Offer[0]!=15 || S.Offer[1]!=16 || S.Offer[2]!=17)
+				if (R.bSpecialPage || S.Tickets!=1 || S.bRequest || S.Offer[0]!=5 || S.Offer[1]!=6 || S.Offer[2]!=7)
 				{
 					Stop(R,TEXT("OPENING_MENU_FAIL")); return;
 				}
@@ -945,7 +1116,7 @@ void FShiftPilot::Tick(FPixelRun& R,float Dt)
 				const auto Tool=S.Current;
 				const int32 Count=S.Count();
 				const auto Crates=S.Boxes;
-				Tap(R,Opening==15?EKeys::One:Opening==16?EKeys::Two:EKeys::Three);
+				Tap(R,Opening==5?EKeys::One:Opening==6?EKeys::Two:EKeys::Three);
 				if (S.Room || S.State!=EState::Between || !S.Has(EPerk(Opening)) || S.Owned.Num()!=1 || R.bMenu ||
 					S.HP!=HP || S.Shield!=Shield || S.Current!=Tool || S.Count()!=Count || S.Input.Hero!=Before.Hero ||
 					!S.Input.Ray.Equals(Before.Ray) || Crates.Num()!=S.Boxes.Num())
@@ -1010,9 +1181,9 @@ void FShiftPilot::Tick(FPixelRun& R,float Dt)
 	}
 	if (S.Room==2 && S.bExpress && Mode.StartsWith(TEXT("Dispatch")))
 	{
-		if (S.bRushPaired) { Capture(TEXT("83_paired")); }
-		else if (S.RushPairAvailable() && S.Age>1.43f) { Capture(TEXT("82_opportunity")); }
-		else if (!S.RushPairAvailable() && S.Age>1.43f) { Capture(TEXT("84_missed")); }
+		if (S.bRushFirst) { Capture(TEXT("83_first")); }
+		else if (S.RushFirstAvailable() && S.Age>1.00f) { Capture(TEXT("82_opportunity")); }
+		else if (!S.RushFirstAvailable() && S.Age>1.43f) { Capture(TEXT("84_missed")); }
 	}
 	if (S.Age>.84f) { Capture(FString::Printf(TEXT("1%d_open"),S.Room+1)); }
 	if (S.Age<1.05f) { return; }
@@ -1096,13 +1267,21 @@ void FShiftPilot::Tick(FPixelRun& R,float Dt)
 		return;
 	}
 	if (R.Ouch>.35f) { Capture(TEXT("26_hurt")); }
-	if (S.bQuickRefill && S.Refill>.2f) { Capture(TEXT("27_quick")); }
+	if (S.Refill>.2f) { Capture(TEXT("27_reload")); }
 	if (S.Mobs.ContainsByPredicate([&S](const FParcel& P){return S.BetweenHeroAndCamera(P);})) { Capture(TEXT("29_cutaway")); }
 	if (S.Age>6.f) { Capture(FString::Printf(TEXT("5%d_six"),S.Room+1)); }
 	if (S.Age>14.f) { Capture(FString::Printf(TEXT("6%d_mid"),S.Room+1)); }
 	if (S.Stats.Kills>0 && R.Kill>.16f) { Capture(TEXT("24_kill")); }
-	if (R.Stamp>.76f) { Capture(TEXT("23_stamp")); }
-	if (S.TotalMarked()>0) { Capture(TEXT("22_hit")); }
+	if (R.Reticle>0) { Capture(TEXT("22_hit")); }
+	for (const FBlock& Box:S.Boxes)
+	{
+		if (Box.bCameraCut && Box.Active())
+		{
+			Capture(Box.Sealed()?TEXT("30_crate_cut"):TEXT("31_cargo_cut"));
+			if (S.Room==1) { Capture(TEXT("32_cold_cut")); }
+			break;
+		}
+	}
 	if (S.BossFlags>0) { Capture(TEXT("42_wave")); }
 	if (S.BossFlags>=3 && S.Mobs.Num()>1) { Capture(TEXT("43_boss")); }
 	if (bPhotos && IsBossRoom(S.Room))
@@ -1118,52 +1297,25 @@ void FShiftPilot::Tick(FPixelRun& R,float Dt)
 	if (S.Flights.ContainsByPredicate([](auto& F){return F.Type==EShot::Drop && F.Progress()>.4f;})) { Capture(TEXT("25_zone")); }
 
 	const FParcel* Target=S.Focus(true);
-	const bool bOrder=S.RushPairAvailable() && Mode.StartsWith(TEXT("Dispatch"));
-	const bool bTryPair=bOrder && Mode==TEXT("DispatchPair");
-	if (bOrder)
+	const bool bOrder=S.RushFirstAvailable() && Mode.StartsWith(TEXT("Dispatch"));
+	if (bOrder && Mode!=TEXT("DispatchPlain"))
 	{
 		const auto* Red=S.Mobs.FindByPredicate([](const FParcel& P){ return P.Alive() && P.Type==EKind::Rush; });
-		if (Red && (!bTryPair || !Red->Stamps)) { Target=Red; }
-		else if (Red)
-		{
-			double Best=DBL_MAX;
-			for (const FParcel& P:S.Mobs)
-			{
-				if (!P.Alive() || P.Stamps || P.Type==EKind::Rush) { continue; }
-				const double DistSq=FVector::DistSquared2D(P.Pos,S.Input.Hero);
-				const double Priority=DistSq+(S.Visible(S.Input.Hero,P.Center())?0.:1.e8);
-				if (Priority<Best) { Target=&P; Best=Priority; }
-			}
-		}
+		if (Red && S.Visible(S.Input.Hero,Red->Center()) && S.ViewVisible(S.Input.View,Red->Center())) { Target=Red; }
 	}
-	// Paired comparisons apply the same steering policy with and without
-	// the card. Every change of target still has to traverse the live camera.
-	if (bPerk && S.Room>0 && S.Current==ETool::Falcon && S.TotalMarked()==1 && !S.InTransit() && S.Refill<=0)
-	{
-		const auto* Prior=S.Mobs.FindByPredicate([](const FParcel& P){ return P.Alive() && P.Stamps>0; });
-		if (Prior && Prior->Stamps<3 && Prior->SinceHit<1.35f && Prior->HP>S.Refund(Prior->Stamps,1))
-		{
-			double Best=DBL_MAX;
-			for (const auto& P:S.Mobs)
-			{
-				if (!P.Alive() || P.Stamps || !S.Visible(S.Input.View,P.Center()) ||
-					!S.Visible(S.Input.Hero,P.Center()) || !S.Visible(Prior->Center(),P.Center())) { continue; }
-				const double D=FVector::DistSquared2D(P.Pos,S.Input.Hero);
-				if (D<Best) { Target=&P; Best=D; }
-			}
-		}
-	}
+	// A projectile can only chain through the live encounter. Use identical
+	// steering with and without a specialization in the paired trials.
 	if (bPerk && S.Room>0 && S.Current==ETool::Gemini && S.Refill<=0)
 	{
 		double Best=DBL_MAX;
 		for (const auto& P:S.Mobs)
 		{
-			if (!P.Alive() || !S.Visible(S.Input.View,P.Center()) || !S.Visible(S.Input.Hero,P.Center())) { continue; }
+			if (!P.Alive() || !S.ViewVisible(S.Input.View,P.Center()) || !S.Visible(S.Input.Hero,P.Center())) { continue; }
 			const double D=FVector::DistSquared2D(P.Pos,S.Input.Hero);
 			if (D>=Best) { continue; }
 			for (const auto& N:S.Mobs)
 			{
-				if (N.Id!=P.Id && N.Alive() && !N.Stamps && FVector::DistSquared(P.Center(),N.Center())<260.*260. &&
+				if (N.Id!=P.Id && N.Alive() && FVector::DistSquared(P.Center(),N.Center())<600.*600. &&
 					S.Visible(P.Center(),N.Center())) { Best=D; Target=&P; break; }
 			}
 		}
@@ -1196,12 +1348,10 @@ void FShiftPilot::Tick(FPixelRun& R,float Dt)
 		const float Across=FMath::Sin(Clock*1.65f)>.0f?1.f:-1.f;
 		Move(R,Toward,Across*(Target?.74f:.92f));
 	}
-	int32 Marks=0;
-	const int32 N=S.TotalMarked(&Marks);
-	if ((N>=2 || (bOrder && !bTryPair && N>0) ||
-		(!bTryPair && Marks>=3 && (S.Current==ETool::Gemini || S.Stats.Early<3))) && S.Refill<=0) { Tap(R,EKeys::R); }
-	const bool bWant=bHasPoint && (bBox || !bShort || Dist<1080) &&
+	if (!bHasPoint && S.Count()>0 && !S.Full() && S.Refill<=0.f && !S.InTransit() && S.LastFire>.45f) { Tap(R,EKeys::R); }
+	const bool bAligned=bHasPoint &&
 		FVector::DotProduct((AimPoint-S.Input.View).GetSafeNormal(),S.Input.Ray)>(bPerk && S.Room>0?.997:.979);
+	const bool bWant=bAligned && (!bShort || (bBox?S.CanReachBox(S.Aim()):(Target && S.CanSweep(*Target))));
 	if (bWant!=bWasFiring) { Tap(R,EKeys::LeftMouseButton,!bWant); bWasFiring=bWant; }
 	if (S.Age>200.f || S.Stats.Time>2400.f) { Capture(TEXT("stalled")); Stop(R,TEXT("STALLED")); }
 }

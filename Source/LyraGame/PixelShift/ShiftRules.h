@@ -7,47 +7,54 @@
 namespace Shift
 {
 	constexpr float SweepRange=1100.f;
+	constexpr float MaxStepSeconds=1.f/120.f;
 	constexpr float DangerRadius=260.f;
-	constexpr float TagSpeed=16500.f;
+	constexpr float ShotSpeed=16500.f;
 	constexpr float CoinSpeed=3400.f;
+	constexpr float CoinBounceScale=.75f;
 	constexpr int32 CampaignRooms=15;
 	constexpr int32 EndlessMobCap=16;
 	constexpr float VortexSpeed=1800.f;
 	constexpr float VortexBrakeTime=1.f/15.f;
+	constexpr float VortexBrakeDistance=.5f*VortexSpeed*VortexBrakeTime;
 	constexpr float WaveSpan=SweepRange/VortexSpeed;
 	constexpr float VortexHold=1.05f;
 	constexpr float VortexPeriod=.25f;
 	constexpr float VortexTickScale=.65f;
+	constexpr float VortexSeekingCoreScale=1.5f;
 	constexpr float VortexBaseRadius=145.f;
 	constexpr float VortexExtension=.60f;
 	constexpr float Widen=0.f; // No expanding fan on older preview meshes.
 	constexpr float SplitAngle=14.f;
 	constexpr float SideWaveScale=.62f;
 	constexpr float HeavyScale=1.6f;
+	constexpr float TrailDuration=1.5f;
+	constexpr float OrbitRadius=148.f;
+	constexpr float OrbitBladeRadius=39.f;
+	constexpr float ThunderRadius=245.f;
+	constexpr float DroneRange=1200.f;
 	enum class ETool : uint8 { Falcon, Gemini, Tide };
 	enum class EKind : uint8 { Runner, Bee, Whale, Crab, Boss, Rush };
 	enum class EState : uint8 { Lobby, Fight, Between, Cleared, Choice, Defeat, Victory };
 	enum class EAct : uint8 { Arrive, Chase, Tell, Lunge, Rest };
-	enum class EShot : uint8 { Coin, Bolt, Drop, Tag, Wave };
+	enum class EShot : uint8 { Coin, Bolt, Drop, Shot, Wave };
 	enum class EPulse : uint8
 	{
-		Fire, Miss, Guard, Hurt, Hit, Core, Recall, Link, Burst, Kill, BoxHit, Open, Reload, Switch,
-		Wave, Telegraph, Dash, Bee, Land, Alarm, Clear, Lose, Win, Pick, Sort, Start, Special, Explosion
+		Fire, Miss, Guard, Hurt, Hit, Core, Burst, Kill, BoxHit, Open, Reload, Switch,
+		Wave, Telegraph, Dash, Bee, Land, Alarm, Clear, Lose, Win, Pick, Sort, Start, Explosion, Thunder
 	};
+	enum class EPerkSource : uint8 { None, Orbit, Trail, Thunder, Drone };
 	enum class EPerk : uint8
 	{
-		Steel, NextDoor, Full, Batch,
-		First, Close, Series, Fast,
-		Foam, Receipt, Night, Cover,
-		ForwardTag, TwinPost, Ebb,
+		Close, Fast, Foam, Night, Cover,
 		SplitShot, HeavyShot, SeekingShot,
-		FalconPierce, GeminiShockwave, TideStorm,
-		Arc, DeathBurst, Barrier, Power, Precision, Repair
+		FalconPierce, GeminiBounce, TideStorm,
+		Arc, DeathBurst, Barrier, Power, Precision, Repair, Orbit, Trail, Thunder, Drone
 	};
-	constexpr int32 LegacySpecialFirst=int32(EPerk::ForwardTag);
 	constexpr int32 SpecialFirst=int32(EPerk::FalconPierce);
 	constexpr int32 SpecialCount=int32(EPerk::TideStorm)-SpecialFirst+1;
-	constexpr int32 CardCount=int32(EPerk::Repair)+1;
+	constexpr int32 CardCount=int32(EPerk::Drone)+1;
+	static_assert(int32(EPerk::Orbit)==17 && CardCount==21);
 	constexpr bool Stackable(int32 Id)
 	{
 		return Id==int32(EPerk::Night) || Id==int32(EPerk::Arc) || Id==int32(EPerk::DeathBurst) ||
@@ -68,7 +75,6 @@ namespace Shift
 		float Interval;
 		float Reload;
 		float Base;
-		int32 Stamps;
 	};
 
 	struct FType
@@ -96,6 +102,7 @@ namespace Shift
 		FVector Center;
 		FVector Half;
 		float Health; // Negative is permanent. Zero is gone.
+		bool bCameraCut=false;
 		bool Active() const { return Health!=0.f; }
 		bool Sealed() const { return Health>0.f; }
 	};
@@ -116,7 +123,6 @@ namespace Shift
 		float HP=90;
 		float MaxHP=0;
 		float SlowLeft=0;
-		int32 Stamps=0;
 		float Age=0;
 		float Flash=0;
 		float SinceHit=100;
@@ -138,6 +144,7 @@ namespace Shift
 		FVector CoinPush=FVector::ZeroVector;
 		float PushLeft=0;
 		bool bHitPlayer=false;
+		float NextOrbitHit=0, NextTrailHit=0;
 
 		bool Alive() const { return HP>0; }
 		float Progress() const { return 1.f-FMath::Clamp(Timer/Span,0.f,1.f); }
@@ -146,6 +153,7 @@ namespace Shift
 		FVector Base() const;
 		FVector Center() const;
 		FVector Core() const;
+		double VortexReach(float Radius) const { return double(Radius)+Kind(Type).Radius*.6; }
 		FVector Crown() const { return Base()+FVector(0,0,Kind(Type).Height+18); }
 		void Action(EAct Next,float Time) { Act=Next; Timer=Span=FMath::Max(Time,.001f); }
 	};
@@ -176,12 +184,12 @@ namespace Shift
 		FVector PiercePoint=FVector::ZeroVector;
 		int32 SeekTarget=INDEX_NONE;
 		bool bSecondary=false;
-		bool bEcho=false;
 		bool bSeeking=false;
 		bool bSeekCore=false;
 		bool bTurned=false;
 		bool bPiercing=false;
-		bool bShockwave=false;
+		bool bBounce=false;
+		bool bBounced=false;
 		bool bStationary=false;
 		bool bStorm=false;
 		float TravelLeft=0;
@@ -192,14 +200,14 @@ namespace Shift
 		TArray<FVortexContact> VortexContacts;
 		int32 Touched[4]={};
 		int32 Contacts=0;
-		bool PlayerCast() const { return Type==EShot::Tag || Type==EShot::Coin || Type==EShot::Wave; }
+		bool PlayerCast() const { return Type==EShot::Shot || Type==EShot::Coin || Type==EShot::Wave; }
 		bool Crossed(int32 Key) const
 		{
 			for (int32 i=0;i<Contacts;++i) { if (Touched[i]==Key) { return true; } }
 			return false;
 		}
 		bool Pierced() const { return bPiercing && Contacts>0; }
-		float WaveScale() const { return SizeScale*(bSecondary && !bEcho ? SideWaveScale : 1.f); }
+		float WaveScale() const { return SizeScale*(bSecondary ? SideWaveScale : 1.f); }
 		float VortexRadius() const { return VortexBaseRadius*WaveScale(); }
 		float Progress() const { return FMath::Clamp(1.f-Life/Span,0.f,1.f); }
 	};
@@ -213,16 +221,25 @@ namespace Shift
 		float Amount;
 		EKind Source;
 		ETool Device;
-		bool bEbb=false;
-		int32 StampEnd=0;
 		bool bSecondary=false;
-		bool bEcho=false;
+		bool bBounced=false;
 		bool bPierced=false;
 		int32 FlightId=INDEX_NONE;
 		bool bArc=false;
 		bool bDeathBurst=false;
 		bool bBlocked=false;
 		bool bVortexTick=false;
+		EPerkSource PerkSource=EPerkSource::None;
+		float EffectTime=0.f;
+		int32 EffectId=INDEX_NONE;
+	};
+
+	struct FFirePatch
+	{
+		int32 Id;
+		FVector Pos;
+		float Born;
+		float Radius;
 	};
 
 	struct FInput
@@ -252,15 +269,8 @@ namespace Shift
 	{
 		int32 Fired[3]={0,0,0};
 		int32 Hits[3]={0,0,0};
-		int32 Recalls=0;
-		int32 Early=0;
-		int32 Quick=0;
 		int32 Cancelled=0;
 		int32 Filled=0;
-		int32 Queued=0;
-		int32 Multi=0;
-		int32 Returned=0;
-		int32 MaxBatch=0;
 		int32 Kills=0;
 		int32 Seals=0;
 		int32 Criticals=0;
@@ -273,26 +283,18 @@ namespace Shift
 		int32 Explosions=0;
 		int32 Rushes=0;
 		int32 RushPoints=0;
-		int32 RushPairs=0;
-		int32 SpecialPosts=0;
-		int32 SpecialStamps=0;
-		int32 SpecialBursts=0;
-		float SpecialDamage=0;
+		int32 RushFirsts=0;
 		int32 SplitFlights=0;
 		int32 HeavyFlights=0;
 		int32 SeekingTurns=0;
 		int32 SeekingHits=0;
 		int32 PierceHits=0;
-		int32 Shockwaves=0;
-		int32 EchoFlights=0;
-		int32 EchoHits=0;
+		int32 BounceHits=0;
 		int32 SecondaryHits=0;
 		float PierceDamage=0;
-		float ShockwaveDamage=0;
-		float EchoDamage=0;
+		float BounceDamage=0;
 		float SecondaryDamage=0;
 		int32 Score=0;
-		float StampDamage=0;
 		float Damage=0;
 		float Time=0;
 		float Seconds[CampaignRooms]={};
@@ -317,7 +319,8 @@ namespace Shift
 		int32 BurstHits=0;
 		float BurstDamage=0;
 		int32 BlockedHits=0;
-		float ShockDirectDamage=0;
+		int32 OrbitHits=0, TrailHits=0, ThunderHits=0, DroneHits=0;
+		float OrbitDamage=0, TrailDamage=0, ThunderDamage=0, DroneDamage=0;
 
 		FStats() { for (int32& Pick:Cards) { Pick=INDEX_NONE; } }
 	};
@@ -340,21 +343,13 @@ namespace Shift
 		ETool Current=ETool::Falcon;
 		EKind LastHurt=EKind::Runner;
 		bool bExpress=false;
-		bool bRushPaired=false;
+		bool bRushFirst=false;
 		bool bRequest=false;
 		bool bBossDown=false;
 		bool bBarrierReady=false;
-		bool bQuickRefill=false;
-		bool bPostedInRefill=false;
-		bool bPending=false;
-		bool bPendingAuto=false;
-		// Remember a manual request with live recipients. A cast may remove
-		// them all before the request settles. This never awards a return.
-		bool bPendingMarked=false;
-		bool bLostBatch=false;
 		float MaxHP=120, HP=120, Shield=0;
-		float Protection=0, Insurance=0, Refill=0, RefillSpan=1, SwitchDelay=0, Wait=0, Delay=0;
-		float Age=0, LastFire=100, LastRecall=100, LastFilled=100;
+		float Protection=0, Refill=0, RefillSpan=1, SwitchDelay=0, Wait=0, Delay=0;
+		float Age=0, LastFire=100, LastFilled=100;
 		FVector LastSource=FVector::ZeroVector;
 		FStats Stats;
 		FInput Input;
@@ -362,19 +357,22 @@ namespace Shift
 		TArray<FParcel> Mobs;
 		TArray<FFlight> Flights;
 		TArray<FFeedback> Events;
+		TArray<FFirePatch> FirePatches;
+		FVector OrbitPoint(int32 Blade) const;
+		bool OrbitOpen(int32 Blade) const;
+		FVector DronePoint() const;
 
 		void Start(int32 InSeed, ETool Initial,bool bPreview=false);
 		bool IsEndless() const { return Room>=CampaignRooms; }
 		int32 EndlessWave() const { return IsEndless()?Room-CampaignRooms+1:0; }
 		bool CanStartEndless() const { return Room==CampaignRooms-1 && State==EState::Victory; }
 		bool StartEndless();
-		bool CanRequest() const { return State==EState::Choice && !FirstWaveDraft() && !IsEndless() && Current!=ETool::Tide; }
+		bool CanRequest() const { return State==EState::Choice && !FirstWaveDraft() && !IsEndless(); }
 		void Enter(int32 Zone);
 		void Tick(float Dt, const FInput& Controls);
 		void Equip(ETool NewTool);
 		bool Reload(bool Automatic=false);
-		bool CanQuickRecall() const;
-		bool RushPairAvailable() const;
+		bool RushFirstAvailable() const;
 		int32 RushScore() const;
 		bool InTransit() const;
 		bool Full() const { return Count()>=Tool(Current).Capacity; }
@@ -392,14 +390,12 @@ namespace Shift
 		int32 Rank(EPerk P) const { return Has(P)?1+ExtraRanks[int32(P)]:0; }
 		bool Playing() const { return State==EState::Fight || State==EState::Between; }
 		bool WonOrLost() const { return State==EState::Victory || State==EState::Defeat; }
-		int32 TotalMarked(int32* Stamps=nullptr) const;
 		int32 Remaining() const;
 		int32& Count() { return Ammo[int32(Current)]; }
 		int32 Count() const { return Ammo[int32(Current)]; }
 		float RefillTime() const { return Tool(Current).Reload*(Has(EPerk::Fast)?.85f:1); }
 		float Interval() const { return Tool(Current).Interval*(Has(EPerk::Fast)?.78f:1); }
 		float Direct(float Base, const FParcel& To, bool bCore) const;
-		float Refund(int32 Stamps,int32 Batch) const;
 		FPick Aim() const;
 		bool BetweenHeroAndCamera(const FParcel& P) const;
 		bool CanSweep(const FParcel& P) const;
@@ -410,10 +406,9 @@ namespace Shift
 		// Explicit player selection. Keep a parcel Id across ticks, never its array index or address.
 		const FParcel* AssistTarget(int32 Id) const;
 		const FParcel* FocusAfterLook() const;
-		const FParcel* NextFocus(int32 FromId=INDEX_NONE,bool bTransferOnly=false,
+		const FParcel* NextFocus(int32 FromId=INDEX_NONE,
 			const TFunction<bool(const FParcel&)>& OnScreen={}) const;
-		bool CanForwardTo(const FParcel& P) const;
-		float ForwardTimeLeft() const;
+		bool ViewVisible(const FVector& From,const FVector& To) const;
 		bool Visible(const FVector& From, const FVector& To) const;
 		const FParcel* Boss() const;
 		static bool TraceBlock(const FVector& From,const FVector& To,const FBlock& B,float Expand,float& Distance);
@@ -424,15 +419,20 @@ namespace Shift
 		bool bShowroom=false;
 		FVector HeroVelocity=FVector::ZeroVector;
 		FVector LastHero=FVector::ZeroVector;
-		int32 PreviousTag=INDEX_NONE;
-		float PreviousTagAge=0;
-		const FParcel* ForwardSource() const;
+		int32 RoomStartKills=0;
+		int32 NextEffectId=0;
+		float DroneReady=0, TrailTravel=0;
+		FVector LastFoot=FVector::ZeroVector;
+		bool bTrailStarted=false;
+		void TickPerks();
+		void LayTrail();
+		void ThunderAt(const FParcel& Target,const FVector& At,const FFlight& Flight);
+		void PerkHit(FParcel& Target,float Amount,EPerkSource Source,const FVector& Origin,int32 EffectId);
 		void Step(float Dt);
 		void ResolvePort();
 		void EndActions();
 		void OfferCards(bool bAgain);
 		void ApplyCard(int32 Id);
-		void AddSpecialStamp(FParcel& To,ETool Device,const FVector& From);
 		void SpawnWave();
 		void NextBatch();
 		void AddMob(EKind Type,FVector Requested);
@@ -446,14 +446,15 @@ namespace Shift
 		void ApplyVortex(FFlight& F);
 		void ArcFrom(const FParcel& From,ETool Device,const FFlight& Flight);
 		void BurstFrom(const FParcel& From,ETool Device);
-		void LandCoin(const FFlight& F,const FPick& Hit);
+		void LandCoin(FFlight& F,const FPick& Hit);
 		void UpdateMob(FParcel& P,float Dt);
 		float Runway(const FVector& From,const FVector& Direction,float Reach,float Radius) const;
 		void MoveMob(FParcel& P,const FVector& Desired,float Dt);
 		void PushParcel(FParcel& P,const FVector& Direction,float Strength);
 		void SlideParcel(FParcel& P,float Dt);
-		void Impact(FParcel& To,float Amount,EPulse Type,const FVector& Where,ETool Device,int32 NewStamps=0,bool bEbb=false,
-			const FFlight* Flight=nullptr,const FVector* Origin=nullptr,bool bTick=false);
+		void Impact(FParcel& To,float Amount,EPulse Type,const FVector& Where,ETool Device,
+			const FFlight* Flight=nullptr,const FVector* Origin=nullptr,bool bTick=false,
+			EPerkSource PerkSource=EPerkSource::None,int32 EffectId=INDEX_NONE);
 		float HitDirect(FParcel& To,ETool Which,const FVector& P,bool bCore,float Damage,const FFlight* Flight=nullptr,bool bTick=false);
 		void Crack(int32 Box,float Amount,const FVector& Where,ETool Device,const FFlight* Flight=nullptr);
 		void Fire();

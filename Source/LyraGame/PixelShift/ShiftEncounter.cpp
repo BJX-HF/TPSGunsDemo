@@ -97,6 +97,9 @@ namespace Shift
 
 	void FSimulation::NextBatch()
 	{
+		FirePatches.Reset();
+		bTrailStarted=false;
+		TrailTravel=0;
 		Flights.Reset();
 		Mobs.Reset();
 		if (!IsBossRoom(Room) && Wave+1<WavesInRoom(Room))
@@ -153,11 +156,12 @@ namespace Shift
 		LastHero=Controls.Hero;
 		Input=Controls;
 		ResolvePort();
+		if (State==EState::Fight && Dt>.0001f && Has(EPerk::Trail)) { LayTrail(); }
 		// Short substeps keep rapid shots, sweeps and dart timing consistent across frame rates.
 		Dt=FMath::Clamp(Dt,0.f,.15f);
 		while (Dt>0)
 		{
-			const float Slice=FMath::Min(Dt,1.f/120.f);
+			const float Slice=FMath::Min(Dt,MaxStepSeconds);
 			Step(Slice);
 			Dt-=Slice;
 		}
@@ -177,11 +181,9 @@ namespace Shift
 		if (IsEndless()) { Stats.EndlessTime+=Dt; }
 		else { Stats.Seconds[Room]+=Dt; }
 		Protection=FMath::Max(0.f,Protection-Dt);
-		Insurance=FMath::Max(0.f,Insurance-Dt);
 		SwitchDelay=FMath::Max(0.f,SwitchDelay-Dt);
 		Wait-=Dt;
 		LastFire+=Dt;
-		LastRecall+=Dt;
 		LastFilled+=Dt;
 		if (Refill>0)
 		{
@@ -190,7 +192,6 @@ namespace Shift
 			{
 				Count()=Tool(Current).Capacity;
 				ResolvePort();
-				bQuickRefill=bPostedInRefill=bLostBatch=false;
 				LastFilled=0;
 				++Stats.Filled;
 				Event(EPulse::Reload);
@@ -207,16 +208,8 @@ namespace Shift
 			}
 		}
 		if (State==EState::Fight && (bBossDown || Remaining()==0)) { NextBatch(); return; }
-		if (bPending && !InTransit())
-		{
-			const bool Automatic=bPendingAuto;
-			const bool HadRecipients=bPendingMarked;
-			bPending=bPendingAuto=bPendingMarked=false;
-			const bool Settled=Reload(Automatic);
-			bLostBatch=Settled && HadRecipients && Refill>0 && !bPostedInRefill;
-		}
-		if (Count()==0 && !bPending && Refill<=0 && Wait<=0) { Reload(true); }
-		if (Input.bFire && !bPending && Wait<=0 && SwitchDelay<=0 && Refill<=0 && Count()>0 && State==EState::Fight)
+		if (Count()==0 && Refill<=0 && Wait<=0) { Reload(true); }
+		if (Input.bFire && Wait<=0 && SwitchDelay<=0 && Refill<=0 && Count()>0 && State==EState::Fight)
 		{
 			Fire();
 			ResolvePort();
@@ -232,6 +225,7 @@ namespace Shift
 			if (State!=EState::Fight || bBossDown) { break; }
 			AdvanceFlight(F,Dt);
 		}
+		if (State==EState::Fight && !bBossDown) { TickPerks(); }
 		if (State==EState::Defeat) { EndActions(); return; }
 		Flights.RemoveAll([](const FFlight& F){return F.Life<=0;});
 		Mobs.RemoveAll([](const FParcel& P){return !P.Alive();});
@@ -265,6 +259,6 @@ namespace Shift
 		F.Pos=P.Base()+FVector(0,0,Kind(P.Type).Height-24);
 		F.Landing=FVector(FMath::Clamp(Landing.X,-1770.,1770.),FMath::Clamp(Landing.Y,-1570.,1570.),4);
 		F.Life=F.Span=1.36f;
-		F.Damage=P.Type==EKind::Boss?23:21;
+		F.Damage=P.Type==EKind::Boss?23:18;
 	}
 }

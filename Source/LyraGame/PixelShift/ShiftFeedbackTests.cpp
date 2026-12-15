@@ -1,8 +1,43 @@
 #include "PixelRun.h"
 #include "ShiftThreatMap.h"
+#include "ShiftLens.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftCargoSight,"PixelShift.Automation.CargoSight",
+	EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+
+bool FShiftCargoSight::RunTest(const FString&)
+{
+	using namespace Shift;
+	FSimulation Scene;
+	FInput V;
+	V.Hero=FVector(0,0,92);
+	V.View=FVector(-265,52,168);
+	V.Ray=FVector::ForwardVector;
+	V.Origin=FVector(81,27,122);
+	FBlock& Box=Scene.Boxes.Add_GetRef({FVector(-195,0,130),FVector(125,250,130),-1.f});
+	const FVector Target(800,52,168);
+	TestFalse(TEXT("camera starts in solid cargo"),Scene.ViewVisible(V.View,Target));
+	Box.bCameraCut=ObscuresShoulder(Box,V);
+	TestTrue(TEXT("back to wall clears camera"),Box.bCameraCut && Scene.ViewVisible(V.View,Target));
+	TestFalse(TEXT("visual cut does not open a path for projectiles"),Scene.Visible(V.View,Target));
+	TestFalse(TEXT("visual cut does not open a path for movement"),FSimulation::Passable(Box.Center,36.f,Scene.Boxes));
+	Box.Center.X=235;
+	Box.bCameraCut=ObscuresShoulder(Box,V);
+	TestFalse(TEXT("turning restores the wall"),Box.bCameraCut || Scene.ViewVisible(V.View,Target));
+	Box.Center=FVector(-120,16,66);
+	Box.Half=FVector(60,60,66);
+	Box.Health=20;
+	TestTrue(TEXT("reward box covers low shoulder"),ObscuresShoulder(Box,V));
+	Box.Health=0;
+	TestFalse(TEXT("opening removes the reward box"),ObscuresShoulder(Box,V));
+	Box.Health=20;
+	Box.Center.Y=160;
+	TestFalse(TEXT("side box stays visible"),ObscuresShoulder(Box,V));
+	return true;
+}
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftLabels,"PixelShift.Feedback.HitLabelLifetime",
 	EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
@@ -26,9 +61,9 @@ bool FShiftLabels::RunTest(const FString&)
 	Append();
 	TestEqual(TEXT("new run after gap"),Notes.Num(),2);
 	TestEqual(TEXT("previous total cannot count down"),Notes[0].Hits,5);
-	E.What=EPulse::Link;
+	E.What=EPulse::Core;
 	Append();
-	TestTrue(TEXT("return stays independent"),Notes.Num()==3 && Notes.Last().bReturn);
+	TestTrue(TEXT("weak point is independent of normal damage"),Notes.Num()==3 && Notes.Last().Cause==EPulse::Core);
 	E.What=EPulse::Hit;
 	E.Device=ETool::Gemini;
 	Append();
@@ -36,11 +71,36 @@ bool FShiftLabels::RunTest(const FString&)
 	E.Who=8;
 	Append();
 	TestEqual(TEXT("another parcel"),Notes.Num(),5);
-	E.bEbb=true;
+	E.bBounced=true;
 	Append();
-	TestTrue(TEXT("ebb keeps its identity if the printed amount matches"),Notes.Num()==6 && Notes.Last().bEbb && Notes.Last().Hits==1);
+	TestTrue(TEXT("bounce with matching amount stays separate"),Notes.Num()==6 && Notes.Last().bBounced && Notes.Last().Hits==1);
 	Append();
-	TestTrue(TEXT("consecutive ebbs still group together"),Notes.Num()==6 && Notes.Last().Hits==2);
+	TestTrue(TEXT("consecutive bounces group together"),Notes.Num()==6 && Notes.Last().Hits==2);
+	E.bBounced=false;
+	E.bArc=true;
+	Append();
+	TestTrue(TEXT("arc damage is independent"),Notes.Num()==7 && Notes.Last().bArc);
+	E.bArc=false;
+	E.bDeathBurst=true;
+	Append();
+	TestTrue(TEXT("blast damage is independent"),Notes.Num()==8 && Notes.Last().bDeathBurst);
+	E.bDeathBurst=false;
+	E.Device=ETool::Tide;
+	E.Who=7;
+	E.bVortexTick=true;
+	Append();
+	TestTrue(TEXT("periodic hits last less time"),Notes.Num()==9 && Notes.Last().bVortexTick && Notes.Last().Duration<Notes[0].Duration);
+	E.bVortexTick=false;
+	Append();
+	TestTrue(TEXT("another direct hit continues its own total after a tick"),
+		Notes.Num()==9 && !Notes.Last().bVortexTick && Notes.Last().Hits==2);
+	E.Device=ETool::Falcon;
+	Append();
+	E.bPierced=true;
+	Append();
+	TestTrue(TEXT("piercing a target groups separately from a direct hit with the same amount"),
+		Notes.Num()==11 && Notes.Last().bPierced && Notes.Last().Hits==1);
+	E.bPierced=false;
 	for (int32 I=20;I<55;++I) { E.Who=I; Append(); }
 	TestEqual(TEXT("bounded label budget"),Notes.Num(),24);
 	TestEqual(TEXT("most recent still visible"),Notes.Last().ParcelId,54);

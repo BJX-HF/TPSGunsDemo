@@ -1,14 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../site.css"><title>一关的实现与验收边界 · PIXEL SHIFT</title></head><body><main>
-<nav><a href="../index.html">PIXEL SHIFT</a></nav>
-<header><p class="eyebrow">GSTACK　/　IMPLEMENTATION HANDOFF</p><h1>一关的实现与验收边界</h1><p class="lead">目标平台为本机 Windows。工程只使用 UE 5.9.0 Preview 2，原有主角和旧演示资产保留。以下是开工前的约定。完成版本另加三个武器专属强化和挑战敌人红蜂。<a href="../05-qa/play.html">当前操作</a>　<a href="../05-qa/build.html">构建和验收</a></p></header>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../site.css"><title>从源文件复测到 Windows 包 · 夜班退货</title></head><body><main>
+<nav><a href="../index.html">夜班退货</a><a href="triage.html">工程入口</a><a href="slice.html">关卡切片</a><a href="review.html">体验评审</a><a href="protocol.html">验证方法</a><a href="handoff.html" aria-current="page">实现交接</a></nav>
+<header><p class="eyebrow">00　/　GSTACK　·　实现交接</p><h1>从源文件复测到 Windows 包</h1><p class="lead">玩家版从独立程序启动。开发验证需要完整的 TPSGunsDemo 工程、UE 5.9.0 Preview 2 和对应的 Windows 编译环境。</p></header>
 
-<h2>01　交付</h2><p>能从入口直接运行或重开的一整局第三人称射击肉鸽。检查可用的独立启动路径。保留实现、Blender 源工程、可复现导入方法和 HTML 记录。</p>
-<h2>02　范围</h2><table><thead><tr><th>优先级</th><th>交付边界</th></tr></thead><tbody><tr><td>必做</td><td>一张地图四关、三把武器、十二张卡、五种敌人、主动引爆标记、胜败重开、可拆障碍、主角原样。</td></tr><tr><td>应做</td><td>可重复种子、挑战、一次整组重选、清晰的受击方向和来源、首领两轮增援。</td></tr><tr><td>可选</td><td>操作辅助、额外环境动画和无关卡依赖的装饰。</td></tr><tr><td>可模拟</td><td>远岸、港务设备与背景水面只做景观，不建立完整物流仿真。</td></tr><tr><td>排除</td><td>旧角色重做、联机后端、常驻成长、外部付费资源、电影或视频中的模型搬运。</td></tr></tbody></table>
-<h2>03　操作契约</h2><p>以<a href="../03-design/kit.html">工具时序</a>、<a href="../03-design/perks.html">强化计算</a>和<a href="../03-design/enemies.html">敌人预告</a>为准。按下当帧攻击或确认等待状态。提示、运动、碰撞、扣除和音效共用结算事件。</p>
-<h2>04　系统依赖</h2><p>原工程提供控制器、角色、镜头与姿势。新关卡管理出场、输入、换弹、引爆、伤害、产出、布置与结果。规则层可以脱离帧循环检查，随机源与视觉碎片分开。分离战斗和 UI 输入。</p>
-<h2>05　资产</h2><p>Blender 统一厘米和朝向，动件分枢轴，原色加自发光标记传入 UE。按远景、地面、障碍、怪物、武器与发射物分组。原始主角资产仅引用，旧地图保留。音效优先独立合成。</p>
-<h2>06　功能验证</h2><p>编译通过，导入无丢失，奖励无重复、切换不复制收益、失败能重开、全流程可达、原角色出现，包或启动器能实际启动。核对改动路径，记录基线告警。</p>
-<h2>07　体验验证</h2><p>实机检查起始镜头、近战、地面预告、拆箱、选择、总机和结算。邀请独立 agent 从第一屏自己开始玩，收集最早困惑、最好的一次决定、最不愿重试的原因。其他 agent 修，主开发再验。</p>
-<h2>08　风险与取证</h2><p>风险顺序为原项目默认行为污染、读图、输入焦点、卡死、打包。必要时使用开发构建的辅助输入或逐次截图，不让测试专用指令进入正常体验。编译、自动化、视觉、试玩结果分栏记录。</p><nav><a href="../03-design/index.html">返回设计目录</a><a href="triage.html">查看起点</a><a href="protocol.html">首次试玩方案</a></nav>
-<footer><a href="../index.html">回到总览</a>　<a href="#">返回页首 ↑</a><span>TPSGunsDemo　/　2026.12</span></footer></main></body></html>
+<h2>代码与数据</h2><p><code>Source/LyraGame/PixelShift</code> 管理本局规则。<code>ShiftEncounter</code> 安排怪物与波次，<code>ShiftMovement</code> 处理追击，<code>ShiftCombat</code> 和 <code>ShiftVortex</code> 处理命中，<code>ShiftPerks</code> 管理四种额外攻击。</p><p><code>PixelRun</code> 连接角色、相机、输入与音频。<code>ShiftSignals</code> 通过事件位置产生表现，<code>ShiftHUD</code> 呈现来源和危险提示。战斗只用腰射，R 只换弹。飞行中的攻击继续按实际碰撞结算。</p>
+<h2>资产重建</h2><p>Blender 源与导出位于 <code>SourceArt/PixelShift</code>。修改模型后先核对原点、朝向和尺寸，再用 <code>Tools/PixelShift/Build.ps1</code> 的 Art 与 Import 步骤重建。声音用 <code>sound.py</code> 合成，重新导入后需要完整烘焙。项目沿用原角色外观和动作。</p>
+<h2>测试与发布</h2><p>使用引擎目录 <code>E:\UE_5.9</code>。Editor 与 Test 先验证规则，再跑 Special、Lineup、Validation 与 Dispatch。开发包用 Development，玩家包用 Shipping，分别记录清单。开发包的测试输入与采集开关不会成为玩家的默认操作。</p><p>归档时保留玩家的存档目录，逐文件核对哈希。压缩包内含可执行程序、文档、原创模型和新增模块源码，可用对应的完整工程继续开发。<a href="../05-qa/build.html">发布验收记录</a>。</p>
+<footer><a href="../index.html">回到总览</a>　<a href="../05-qa/index.html">实机验收</a></footer></main></body></html>

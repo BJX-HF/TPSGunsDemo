@@ -21,10 +21,10 @@
 </style>
 </head>
 <body><main>
-<nav><a href="../index.html">PIXEL SHIFT</a><a href="../03-design/level.html">关卡平面图</a><a href="../01-research/visual-reference.html">镜头参考</a><a href="sound.html">港口试听室</a></nav>
+<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">美术总览</a><a href="districts.html">三幕色板</a><a href="../03-design/level.html">关卡平面图</a><a href="#models">模型规格</a><a href="../01-research/visual-reference.html">镜头参考</a><a href="sound.html">港口试听室</a></nav>
 <header><p class="eyebrow">04　/　环境美术　·　BLENDER 4.2 LTS</p>
-<h1>同一座夜港，四次进场</h1>
-<p class="lead">岸吊还悬着一件没落地的货，急件列车已停在月台上方。切换作业区，留意脚下的箭头、货物间的空隙和远处的站牌如何一起变化。</p>
+<h1>三幕夜港，四个作业区</h1>
+<p class="lead">第一幕的门架挂着船锚，第二幕的飞艇停在港口上空，第三幕能看见发电塔。15 关共用四种布局。切换下方的作业区，沿地面箭头找一条绕开货柜的路。</p>
 </header>
 <div class="bays" role="group" aria-label="按相同机位比较作业区" hidden>
 <button type="button" style="--c:#53eec8" aria-controls="bay1">01　仓库前院</button>
@@ -36,15 +36,27 @@
 <figure id="bay1"><a href="port-01.png"><img width="1280" height="720" src="port-01.png" alt="青绿岸吊下，两只发光封箱之间留出一条中央通道"></a>
 <figcaption><b>01　仓库前院</b>青绿色吊架的一端压着配重，另一端吊着普通货柜。近处的两只黄箱都有亮角。</figcaption></figure>
 <figure id="bay2"><a href="port-02.png"><img width="1280" height="720" src="port-02.png" alt="贴着雪花的冷库、三台风扇和错开摆放的浅色冷柜"></a>
-<figcaption><b>02　冷藏仓库</b>冷罐上的冰蓝灯带和雪花标出冷库。远处的三台排风扇在近处变成两台小风扇，装在错位的冷柜侧面。</figcaption></figure>
+<figcaption><b>02　冷藏仓库</b>雪花下方一字排开三台风扇。近处冷柜的侧面也有小风扇，两个错开的箱角之间留出了通道。</figcaption></figure>
 <figure id="bay3"><a href="port-03.png"><img width="1280" height="720" src="port-03.png" alt="橙色高架列车横跨月台，地面双箭头在正前方货柜两侧分流"></a>
 <figcaption><b>03　货运月台</b>车窗和轨道在头顶横向延伸。正中货柜挡住直路，地面双箭头分别引向左右两侧。</figcaption></figure>
 <figure id="bay4"><a href="port-04.png"><img width="1280" height="720" src="port-04.png" alt="退货总闸的两座紫色配重塔夹着深色闸门，两只封箱都靠近外围"></a>
 <figcaption><b>04　退货总闸</b>配重塔和反向箭头指向合拢的闸门。货柜退到两侧，首领进场时能在深色门板前完整露出轮廓。</figcaption></figure>
 </div>
-<p class="small">全页为 Blender Cycles 资产预览。前四张使用同一相机，离地 2.05 米，向下约 4°。点图可看原尺寸。水面、灯光、雾和湿地反射供建模时比较，游戏中的最终效果以 UE 5.9 实机画面为准。</p>
+<p class="small">本页为 Blender Cycles 模型预览。上面四张统一使用第一幕的船锚外观，相机离地 2.05 米，向下约 4°。01 至 04 是布局编号，具体关数见下表。点击图片可看原尺寸。游戏内的水面、灯光和反射由 UE 5.9 绘制。</p>
 
-<h2>封条、箱角和地面留下的印子</h2>
+<div class="table-wrap"><table>
+<caption>点布局名称可切换到相应机位。表中数字为主线关数。</caption>
+<thead><tr><th>布局</th><th>第一幕 · 船锚</th><th>第二幕 · 飞艇</th><th>第三幕 · 转子</th><th>货柜 / 黄箱</th></tr></thead>
+<tbody>
+<tr><td><a href="#bay1">仓库前院</a></td><td>1、4</td><td>8</td><td>12</td><td>2 / 2</td></tr>
+<tr><td><a href="#bay2">冷藏仓库</a></td><td>2</td><td>6、9</td><td>13</td><td>3 / 3</td></tr>
+<tr><td><a href="#bay3">货运月台</a></td><td>3</td><td>7</td><td>11、14</td><td>3 / 3</td></tr>
+<tr><td><a href="#bay4">退货总闸</a></td><td>5</td><td>10</td><td>15</td><td>2 / 2</td></tr>
+</tbody></table></div>
+<p>主线每幕第五关都在闸口迎战退货总机。通关后选择无尽，前院、冷库、月台按波次依次轮换，港区外观每四波更换一幕。布局与外观各自循环，左上角显示当前关数或波次。</p>
+<p class="actions"><a href="districts.html">三幕的门牌和灯色</a><a href="../03-design/level.html">逐关查看路线</a><a href="cast.html#boss">查看总机的正反面</a></p>
+<h2>为什么黄箱的四角会亮</h2>
+<p>亮角和闪电图案让玩家从任意一侧都能认出可打碎的黄箱。黄箱有 54 点耐久，破裂时给玩家补充最多 10 点护盾，并对水平距离 4.5 米内的敌人造成 90 点伤害。普通货柜固定在原处，挡住弹体。</p>
 <div class="pair">
 <figure><a href="port-detail.png"><img loading="lazy" width="1280" height="720" src="port-detail.png" alt="黄箱特写，亮色直角扣包住棕色立柱，两面都有菱形闪电封条"></a>
 <figcaption><b>黄箱</b>　四个朝向都能看到亮角和菱形封签。普通货柜用压筋、铰链、插销与条码区分。</figcaption></figure>
@@ -56,27 +68,32 @@
 <figcaption>桥两侧的吊索沿弧线下垂。灯塔的暖窗、引航灯和桥塔竖灯分开布置，转身时能找到方向。</figcaption></figure>
 <div class="pair">
 <figure><a href="port-ship.png"><img loading="lazy" width="1280" height="720" src="port-ship.png" alt="入口背后的港务站与停靠货轮，船首标有港口编号 07"></a>
-<figcaption><b>值班站和泊船</b>　有尾翼的信封是港务标记，同一个图案也印在柜体和车身上。</figcaption></figure>
+<figcaption><b>值班站和泊船</b>　值班站窗下是一排冷光灯，船身的 07 与货柜侧板上的港口编号相同。</figcaption></figure>
 <figure><a href="port-north.png"><img loading="lazy" width="1280" height="720" src="port-north.png" alt="护栏外的冷罐、风力发电机和分层的临海天际线"></a>
 <figcaption><b>海风一侧</b>　风机在第二排冷罐后面，灯桅退到甲板四角以外。最近的护栏只到腰部以下。</figcaption></figure>
 </div>
 
-<h2>模型与复现</h2>
-<p>场景由 Blender 脚本逐块建模。船头的编号、冷罐上的雪花和地面箭头都是实体网格。所有色块带有顶点颜色和发光强度，导出文件只包含游戏使用的十二个部件，合计 12,187 个方块。</p>
+<h2 id="models">模型与复现</h2>
+<p>场景由 Blender 脚本逐块建模。船头的编号、冷罐上的雪花和地面箭头都是实体网格。所有色块带有顶点颜色和发光强度，20 个导出网格共 24,533 个体素块。其中 12 个网格分别对应三幕的四种布局，每次进场按幕次和布局选用一件。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>网格</th><th>方块数量</th><th>定位依据</th></tr></thead>
 <tbody>
-<tr><td>Deck</td><td>1,335</td><td>36 × 32 米，地面中心为原点。连同分区标线，最高装饰离地 1.04 厘米。</td></tr>
+<tr><td>Deck</td><td>1,335</td><td>36 × 32 米，地面中心为原点。甲板最高 0.60 厘米，叠上分区工位线后最高 1.04 厘米。</td></tr>
 <tr><td>Wharf</td><td>785</td><td>护栏、救生圈、系船桩与四角照明台。海平面低于地面 1.75 米。</td></tr>
 <tr><td>Horizon</td><td>2,946</td><td>环绕一周的城市、泊船、灯塔、吊桥和风机。</td></tr>
-<tr><td>Zone1 至 Zone4</td><td>1,268 / 1,406 / 1,425 / 1,384</td><td>作业区各用一组水岸设施、地标、箭头与工位线。</td></tr>
+<tr><td>Zone1 至 Zone4</td><td>1,228 / 1,371 / 1,383 / 1,337</td><td>船锚门牌、岸边设施、箭头与工位线。</td></tr>
+<tr><td>Act2Zone1 至 Act2Zone4</td><td>1,392 / 1,535 / 1,545 / 1,499</td><td>飞艇、系留站与杏色灯带。</td></tr>
+<tr><td>Act3Zone1 至 Act3Zone4</td><td>1,534 / 1,677 / 1,687 / 1,641</td><td>发电塔、转子与薄荷色灯带。</td></tr>
 <tr><td>Cargo1 至 Cargo4</td><td>344 / 440 / 332 / 332</td><td>基础外框 5 × 2.7 × 2.55 米，原点在底面中心。各工位按平面图调整长宽和朝向。</td></tr>
 <tr><td>SealCrate</td><td>190</td><td>边长 1.9 米，原点在底面中心。各区依次放置 2、3、3、2 只。</td></tr>
 </tbody></table></div>
 <p><a href="../../../SourceArt/PixelShift/Port.blend">Blender 源场景</a>　/　<a href="../../../SourceArt/PixelShift/Port.json">网格交换文件</a>　/　<a href="../../../Tools/PixelShift/port_art.py">建模和相机脚本</a>　/　<a href="../../../Tools/PixelShift/vox.py">公共建模模块</a></p>
-<details><summary>在项目根目录重新生成</summary>
-<p>用 Blender 4.2.23 LTS 在 PowerShell 中运行下列命令。移除末尾的 <code>-- --proof all</code> 可只重建模型和交换文件。源场景默认摆出仓库前院，供预览的相机和陈列用副本位于单独的 Inspection 集合。</p>
-<pre>&amp; D:\Blender\blender.exe --background --factory-startup --python-exit-code 1 --python Tools/PixelShift/port_art.py -- --proof all</pre>
+<p>冷藏仓库和货运月台的工位线已按实际箱位更新。逐项比较 <a href="../../../Source/LyraGame/PixelShift/ShiftRules.cpp">Layout</a> 与建模脚本，四区的 10 组货柜和 10 只黄箱均按同一坐标布置。<a href="../../../Source/LyraGame/PixelShift/ShiftStageArt.cpp">场景绘制</a>会将挡住肩后镜头的箱体暂时压低，角色和弹体仍受原碰撞范围限制。</p>
+<details><summary>在项目根目录检查或重建</summary>
+<p>只读复核 <a href="../../../Tools/PixelShift/audit_act.py">三幕网格、地面净空、箱体尺寸和地标</a>。</p>
+<pre><code>python -B Tools/PixelShift/audit_act.py</code></pre>
+<p>用 Blender 4.2.23 LTS 在 PowerShell 中运行下列命令。下方命令会重建源场景、JSON 与四张入口预览。省略 <code>-- --proof 01,02,03,04</code> 可只重建模型和交换文件。源场景默认摆出仓库前院，供预览的相机和陈列用副本位于单独的 Inspection 集合。</p>
+<pre>&amp; D:\Blender\blender.exe --background --factory-startup --python-exit-code 1 --python Tools/PixelShift/port_art.py -- --proof 01,02,03,04</pre>
 <p>建模脚本校验四种货柜与封箱的外框尺寸、远景半径和网格数量。施工中对比了入口、背向、侧面和俯视机位，缩小并后移岸吊、降低部分楼群，修正了护角和门锁的共面色块。预览没有放入角色，战斗视角、穿行和碰撞由游戏测试复核。</p>
 </details>
 <footer><a href="../index.html">回到总览</a><a href="#">返回页首 ↑</a><span>TPSGunsDemo　/　2026.12</span></footer>
@@ -92,9 +109,18 @@
       document.getElementById(key.getAttribute('aria-controls')).hidden = !chosen
     })
   }
-  keys.forEach(key => key.addEventListener('click', () => select(key)))
+  const showHash = () => {
+    const match = keys.find(key => key.getAttribute('aria-controls') === location.hash.slice(1))
+    if (match) select(match)
+  }
+  keys.forEach(key => key.addEventListener('click', () => {
+    select(key)
+    history.replaceState(null, '', '#' + key.getAttribute('aria-controls'))
+  }))
   strip.hidden = false
   select(keys[0])
+  showHash()
+  window.addEventListener('hashchange', showHash)
 })()
 </script>
 </body></html>

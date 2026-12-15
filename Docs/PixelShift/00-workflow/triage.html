@@ -1,6 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../site.css"><title>从后坐力演示到可重复挑战的一局 · PIXEL SHIFT</title></head><body><main>
-<nav><a href="../index.html">PIXEL SHIFT</a></nav>
-<header><p class="eyebrow">00　/　项目入口　·　TRIAGE</p><h1>从后坐力演示到可重复挑战的一局</h1><p class="lead">原型基础已经存在。要验证的是拿到新效果后，下一次遭遇的瞄准、换装和站位有没有发生变化。</p></header>
-<h2>工程盘点</h2><p><code>D:\TPSGunsDemo\TPSGunsDemo</code>　main　·　579c994b　·　2026-12-13　·　Sakiko</p><p>按 gstack 的资料分类属于 IDEA。上次记录为 2026-12-09 的 BLANK，彼时已有工程。按内容看，目前有射击演示和书面概念，缺少把它们接成一次挑战的规则。</p><table><tr><th>已有材料</th><th>能据此确认的事</th></tr><tr><td>TPSGunsDemo.uproject、AGENTS.md、引擎 Build.version</td><td>UE 5.9.0 Preview 2，60738873。旧概念稿所列版本已过时。</td></tr><tr><td>Docs/concept.md、共享概念稿 draft-04</td><td>房间战、成长跟人、可换枪、日用品主题。终点为首领。尚无正式关卡规格。</td></tr><tr><td>Docs/ConceptArt/HouseholdArsenal-v01、Docs/SirisYouyouAnimation、Source/LyraGame</td><td>现有主角和 TPS 表现可接入，概念图仅代表候选。受击、敌群、选择、重玩需要新证据。</td></tr><tr><td>共享目录</td><td>四份旧概念稿、一份分诊记录，均为同根目录。没有发现本次肉鸽关的旧评审、交付或 QA 记录。</td></tr></table><h2>本轮路线</h2><p>按委托自主推进，提问 0 次。先做竞品事实卡，再单独解释玩家行动和情绪转折。用 $game-ideation 整理原型方向，经 $game-review 检查，再进入切片、开发与验收。文档使用 HTML，原概念稿及旧报告保留。</p><blockquote>本页仅记录初始状态。编译、实机表现与试玩均以后续验收页为准。</blockquote><p class="muted">取代先前的分诊结论　Administrator-main-triage-20261209-initial.md　·　DONE</p>
-<footer><a href="../index.html">回到总览</a>　<a href="#">返回页首 ↑</a><span>TPSGunsDemo　/　2026.12</span></footer></main></body></html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../site.css"><title>从后坐力演示到 15 关挑战 · 夜班退货</title></head><body><main>
+<nav><a href="../index.html">夜班退货</a><a href="triage.html" aria-current="page">工程入口</a><a href="slice.html">关卡切片</a><a href="review.html">体验评审</a><a href="protocol.html">验证方法</a><a href="handoff.html">实现交接</a></nav>
+<header><p class="eyebrow">00　/　GSTACK　·　工程入口</p><h1>从后坐力演示到 15 关挑战</h1><p class="lead">原工程提供了第三人称移动、镜头与角色。改造的重点是让射击、走位和选牌彼此影响，让一次挑战能从大厅开始，在结算后重开或继续。</p></header>
+
+<h2>现在可以玩到什么</h2><p>大厅先试射或选定赤隼、双曜、潮汐。开局后一直使用这一把，战斗用腰射。第一波结束就能给攻击加上分叉、大号或追踪。第 5、10、15 关有首领。第 15 关胜利后可以继续无尽。</p>
+<h2>资料怎么读</h2><ol><li>从<a href="../01-research/index.html">竞品资料</a>查具体游戏与依据，再读<a href="../02-fun/index.html">乐趣拆解</a>，分开看机制事实与设计推断。</li><li>看<a href="../03-design/index.html">关卡与强化</a>，在<a href="../03-design/perks.html#routes">练习页</a>试着挪动敌人、摆放遮挡。</li><li>从<a href="../04-art/index.html">美术规范</a>核对像素体块、怪物动作、命中和声音。</li><li>对照<a href="../05-qa/index.html">实机验收</a>。遇到数字差异时，先核对版本、局号、武器、是否启用辅助和取牌顺序。</li></ol>
+<h2>改造边界</h2><p>使用 UE 5.9.0 Preview 2，构建号 60738873。保留原有 Siris 主角资产和动作，游戏新增敌群、四个场景、破坏物、攻击和关卡管理。局外成长只做方向规划，试玩版的主要进度留在本次挑战内。</p>
+<footer><a href="../index.html">回到总览</a>　<a href="../05-qa/index.html">实机验收</a></footer></main></body></html>

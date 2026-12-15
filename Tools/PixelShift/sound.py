@@ -42,20 +42,19 @@ class Cue:
 
 
 EFFECTS = [
-    Cue("Staple", "赤隼光片", .094, -17, .42, .54, "低音短击后，光片发出两声脆响。"),
+    Cue("Staple", "赤隼能量弹", .094, -17, .42, .50, "低音短击后，能量弹发出两声脆响。"),
     Cue("Launch", "双曜金轮", .258, -16.5, .47, .56, "一声短重击接金属滑音，跟随金轮旋转。"),
     Cue("Puff", "潮汐发射", .309, -16.5, .45, .55, "气流先压低，再听见三股向上攀升的水花。尾音渐弱，留出停驻提示的位置。"),
-    Cue("ClickIn", "赤隼顶灯亮起", .168, -19, .36, .47, "顶盖合拢时的两下轻响。仅在光签确实补齐后播放。"),
-    Cue("Ding", "双曜邮币就绪", .415, -21, .34, .43, "小钟余音轻轻摇摆。补一枚或两枚都只在确认完成时响一次。"),
+    Cue("ClickIn", "赤隼顶灯亮起", .168, -19, .36, .47, "顶盖合拢时的两下轻响。仅在弹药补齐后播放。"),
+    Cue("Ding", "双曜金轮就绪", .415, -21, .34, .43, "小钟余音轻轻摇摆。补一枚或两枚都只在确认完成时响一次。"),
     Cue("Spin", "潮汐环灯合拢", .298, -20, .38, .47, "分段环合拢时，旋转声滑落，低音落在完整一圈的终点。"),
     Cue("Switch", "切换武器", .154, -20, .34, .44, "短滑动接木质扣响，和换弹完成分开。"),
-    Cue("Hit", "普通直击", .089, -17.5, .28, .34, "硬壳破裂的脆响紧跟低沉撞击，连射时保留空隙。"),
-    Cue("Core", "弱点直击", .145, -17, .32, .39, "硬壳裂开，玻璃音向上跳两次。"),
-    Cue("Stamp", "引爆标记", .462, -17, .51, .62, "向内滑动，印面着纸，B、D、E 三个音像回执一样弹出。每批一次。"),
-    Cue("Pop", "击败小型敌人", .216, -20, .27, .35, "五粒不同大小的方块依次散落，越弹越轻。"),
+    Cue("Hit", "普通直击", .089, -16.5, .32, .40, "硬壳破裂的脆响紧跟低沉撞击，连射时保留空隙。"),
+    Cue("Core", "弱点直击", .145, -16.5, .37, .44, "硬壳裂开，玻璃音向上跳两次。"),
+    Cue("Pop", "击败小型敌人", .216, -19, .33, .43, "五粒不同大小的方块依次散落，越弹越轻。"),
     Cue("Crush", "拆开黄封箱", .406, -18, .38, .46, "硬纸撕口，箱板倒下，低处一圈余振。"),
     Cue("Hurt", "玩家受伤", .317, -17, .47, .56, "两股错开的低音骤然下折，尾部压低。"),
-    Cue("Guard", "得到护盾", .397, -20, .34, .44, "玻璃泛音向上展开，避开引爆的低音头。"),
+    Cue("Guard", "得到护盾", .397, -20, .34, .44, "玻璃泛音向上展开，避开击杀爆炸的低音。"),
     Cue("Warn", "攻击预告", .272, -18, .48, .58, "两次上扬的短哨，相隔 118 毫秒，第二次更高。"),
     Cue("Dash", "推车蟹冲撞", .384, -18, .36, .46, "双轮越过接缝，金属震动加速。"),
     Cue("Beep", "扫码蜂光块", .174, -21, .27, .36, "窄脉冲从高到低扫过，与起手双哨分开。"),
@@ -65,23 +64,27 @@ EFFECTS = [
     Cue("Tap", "菜单与副弹轻触", .089, -21, .12, .40, "按键有清楚的触底音。分叉小弹打中敌人时更轻更高，打在箱子上会低一点。"),
     Cue("Choice", "选择强化", .419, -19, .39, .49, "短和弦向上打开，末端保留一声软响。"),
     Cue("Sort", "重选卡片", .340, -20, .36, .46, "三张纸依次划过，最后一张落桌。"),
-    Cue("Start", "开局", .887, -19, .39, .49, "上班钟敲出引爆主题，末音落在 E。"),
-    Cue("Clear", "普通区清场", 1.386, -18, .42, .52, "低声部接住三音回执，上方留下选牌前的余韵。"),
+    Cue("Start", "开局", .887, -19, .39, .49, "上班钟敲出开场主题，末音落在 E。"),
+    Cue("Clear", "普通区清场", 1.386, -18, .42, .52, "低声部接住三音动机，上方留下选牌前的余韵。"),
     Cue("Victory", "打烊", 3.214, -18, .44, .55, "相同的三音向上续写，收束在带六度的明亮大和弦。"),
     Cue("Defeat", "本班中断", 2.372, -19, .42, .53, "较慢的下行答句。最后一盏灯暗下，保留九度余音。"),
-    Cue("Forward", "后排命中 · 赤隼贯穿", .136, -20, .21, .30, "贯穿的同一发再次打到后排，折纸般的脆响会比直击更高。至少相隔 0.11 秒。"),
-    Cue("TwinPost", "冲击波 · 双曜", .214, -20, .22, .34, "大金币打出冲击波时，两声金属泛音向下压。与快速换弹结束的铃声区分，至少相隔 0.18 秒。"),
+    Cue("Pierce", "贯穿 · 赤隼", .136, -18.5, .24, .32, "贯穿的同一发再次打到后排，脆响比直击更高。至少相隔 0.11 秒。"),
+    Cue("Bounce", "反弹 · 双曜", .214, -18.5, .25, .39, "金轮反弹命中时，金属泛音上扬后快速收住。换弹完成的钟声更长。"),
     Cue("Gather", "水龙卷停下", .226, -20, .20, .25, "主水龙卷停驻时，水柱溅开，低音下沉。两侧的小水龙卷省去这一声。"),
-    Cue("Ebb", "水龙卷持续伤害", .118, -21, .10, .15, "持续伤害用两滴轻水声。多股水龙卷同时命中时，水声至少间隔 0.45 秒。"),
+    Cue("Drip", "水龙卷持续伤害", .118, -21, .10, .15, "持续伤害用两滴轻水声。多股水龙卷同时命中时，水声至少间隔 0.45 秒。"),
     Cue("Arc", "连锁闪电", .215, -17, .34, .44, "断续的短电火花从高到低掠过，在下一个目标处弹起。"),
     Cue("Blast", "击杀爆炸", .422, -16.5, .41, .52, "一声重击向下沉，碎块分三次落地。"),
+    Cue("Slash", "旋转护刃", .121, -20, .22, .26, "护刃擦到敌人时，一声玻璃刮响向下滑过。连续触碰至少间隔 0.16 秒。"),
+    Cue("Cinder", "火路灼伤", .184, -23, .12, .16, "敌人被火路灼伤时，一小簇火星在低处噼啪作响。多处灼伤共用 0.34 秒的声音间隔。"),
+    Cue("Thunder", "弱点落雷", .318, -20, .30, .36, "打中正面弱点时，短促的裂响接一声低雷。保留直击声，雷声至少间隔 0.40 秒。"),
+    Cue("Bot", "支援机短束", .104, -21, .18, .22, "支援机向可见的敌人发射时，短促的电子音收成一声轻扣。至少间隔 0.25 秒。"),
 ]
 MUSIC = [
     Cue("Lobby", "灯塔换班", 16 * 240 / 90, -19, .35, .48,
         "开局 · 码头的水声托住电钢琴。汽笛和木琴隔着一个小节互相应答。", 90),
-    Cue("Shift", "七号传送带", 32 * 240 / 128, -18, .27, .37,
+    Cue("Shift", "七号传送带", 32 * 240 / 128, -18, .27, .33,
         "普通区 · 错位的贝斯与方波领奏交班。中段收起鼓组，最后八小节带回高八度的答句。", 128),
-    Cue("Overtime", "最后一车", 24 * 240 / 144, -18, .25, .35,
+    Cue("Overtime", "最后一车", 24 * 240 / 144, -18, .25, .31,
         "退货总闸 · 低音反复催动同一组三音。中间改用半拍速感，结尾用短鼓填回到第一拍。", 144),
 ]
 CUES = EFFECTS + MUSIC
@@ -227,7 +230,8 @@ def sound(cue):
         block(.086, 366, .67, .065)
         block(.091, 811, .34)
     elif name == "Hit":
-        sweep(0, .085, 560, 104, 1.25, 18., .38, .001)
+        sweep(0, .085, 680, 92, 1.33, 19., .36, .0007)
+        sweep(.004, .082, 255, 130, .52, 11, .24, .001)
         air(.001, .049, 930, 4280, .43, .001, 15)
         block(0, 550, .66, .053)
         block(.002, 1715, .39, .034)
@@ -253,40 +257,56 @@ def sound(cue):
         air(.001, .18, 480, 4290, .41, .002, 12)
         air(.018, .398, 133, 962, .58, .005, 5)
         flurry(.112, [(0, 612, .84), (.048, 401, .74), (.132, 277, .58)], .49)
-    elif name == "Forward":
+    elif name == "Slash":
+        # A single sliding edge with two unequal glass resonances.
+        air(0, .081, 1830, 4850, .38, .011, 2.5)
+        sweep(.003, .064, 3480, 1650, .34, 1.8, .02, .012)
+        for freq, weight in ((1849, .45), (2971, .23)):
+            sweep(.017, .102, freq*1.06, freq, weight, 4.6, .025, .0018)
+    elif name == "Cinder":
+        # Five irregular embers against filtered air. No pitched tick.
+        air(0, .183, 275, 546, .38, .014, 2.1)
+        air(.012, .123, 2580, 3790, .069, .017, 2.8)
+        for at, strength in ((.008, .59), (.032, .36), (.046, .84), (.097, .46), (.125, .26)):
+            air(at, .028, 1760, 4240, strength, .0008, 7)
+    elif name == "Thunder":
+        # Start on contact. Let Core lead the transient, then open into a roll.
+        air(0, .059, 1940, 4980, .19, .014, 4)
+        air(.016, .074, 390, 2860, .56, .0013, 6)
+        air(.021, .185, 176, 740, .54, .006, 4)
+        air(.023, .293, 68, 235, .63, .027, 2.6)
+        sweep(.021, .261, 142, 74, .57, 2.1, .09, .009, 19)
+    elif name == "Bot":
+        # A compact FM pulse, followed by the emitter closing.
+        t = time(.077)
+        p = glide(t, 1140, 1530, 4)
+        beam = np.sin(p + 1.16 * np.sin(.69*p) * np.exp(-32*t))
+        put(0, beam * shape(t, .024, .016, 2.2), .68)
+        air(.001, .036, 980, 2850, .073, .011, 3)
+        block(.052, 402, .33, .051)
+    elif name == "Pierce":
         air(0, .067, 1170, 4220, .38, .026, .65)
         sweep(.003, .047, 720, 1020, .27, .62, .08, .013)
         block(.042, 871, .87, .053)
         block(.048, 450, .69, .079)
         air(.044, .034, 610, 3220, .19)
-    elif name == "TwinPost":
-        block(0, 495, .72)
-        chime(.006, 76, .127, .51, .44)
-        block(.055, 987, .41)
-        chime(.057, 83, .151, .77, .72)
-        sweep(.063, .122, 1982, 1961, .18, 4.2, .09, .004, 23)
+    elif name == "Bounce":
+        block(0, 431, .87, .061)
+        air(.001, .03, 1410, 4830, .29, .0012, 31)
+        sweep(.002, .064, 439, 155, .70, 14, .16, .001)
+        chime(.003, 78, .094, .5, .27)
+        sweep(.015, .065, 984, 1534, .26, 6, .13, .005, 21)
+        chime(.043, 90, .160, .58, .44)
     elif name == "Gather":
         sweep(0, .222, 341, 103, .96, 6, .11, .005)
         air(.002, .182, 280, 1920, .48, .012, 7.5)
         air(.035, .187, 610, 3660, .18, .023, 6)
         sweep(.047, .089, 309, 586, .34, 7, .05, .006)
         sweep(.097, .107, 417, 768, .19, 12, .06, .004)
-    elif name == "Ebb":
+    elif name == "Drip":
         air(0, .107, 290, 1710, .26, .006, 5)
         sweep(.001, .073, 281, 437, .68, 8., .07, .008)
         sweep(.042, .076, 365, 622, .41, 9., .04, .005)
-    elif name == "Stamp":
-        # The rubber foot, its handle, then the three-note return receipt.
-        sweep(0, .079, 517, 140, .33, .28, .24, .024)
-        air(0, .083, 290, 2320, .19, .067, .15)
-        block(0, 770, .35)
-        block(.060, 272, 1.05, .121)
-        block(.063, 488, .71, .092)
-        sweep(.061, .248, 188, 73, 1.08, 4.7, .22)
-        air(.060, .106, 435, 3230, .34)
-        block(.100, 757, .49)
-        for i, note in enumerate((71, 74, 76)):
-            chime(.081 + .052 * i, note, .193 + .041 * i, .39 + .025 * i, .67)
     elif name == "Pop":
         sweep(0, .115, 425, 131, .69, 3.6, .32)
         flurry(.003, [(0, 287, .82), (.023, 514, .67), (.048, 731, .45),
@@ -467,7 +487,7 @@ def drum_kit(rng):
 
 
 # Each row is one four-beat bar. Notes are (sixteenth, MIDI number, length).
-# The B-D-E pickup in the receipt stamp is stretched, displaced and answered.
+# The B-D-E pickup in the lobby cue is stretched, displaced and answered.
 A = [
     [(0, 71, 1.4), (2, 74, .9), (3, 76, 3.9), (8, 74, 1.5), (11, 71, 2.7)],
     [(1, 67, 1.6), (4, 71, 2.3), (7, 69, 1.5), (10, 67, 3.5)],
@@ -808,8 +828,8 @@ def audit(cue, audio):
     return m
 
 
-def overlap():
-    """Deterministic rehearsal of a fast load, missed cues and a return.
+def overlap(extra=False):
+    """Deterministic rehearsal of fast shots, regular hits, perk effects and refills.
 
     For an intentionally conservative peak estimate, duplicate all mono events
     into both channels at the top of their recommended ranges, with no distance
@@ -817,6 +837,14 @@ def overlap():
     """
     levels = {cue.name: cue.high for cue in CUES}
     clips = {cue.name: read(cue) * cue.high for cue in EFFECTS}
+    if extra:
+        # Leave the first 15 ms of the direct hit in front, even when all
+        # four perks coincide. This level check cannot establish audibility.
+        window = round(SR * .015)
+        layer = sum(clips[key][:window] for key in ("Slash", "Cinder", "Thunder", "Bot"))
+        lead = min(decibels(rms(clips[key][:window]) / rms(layer)) for key in ("Hit", "Core"))
+        print(f"Hit/Core vs four perks over first 15 ms: at least {lead:.2f} dB")
+        assert lead >= 6 and len(clips["Thunder"]) < SR * .40
     schedules = (("Staple", 18, .128, "ClickIn", 1.04),
                  ("Puff", 6, .70, "Spin", 1.35),
                  ("Launch", 2, .35, "Ding", 1.08))
@@ -835,11 +863,16 @@ def overlap():
 
                 start = .073
                 water_ticks = []
+                last_thunder = -1.
+                travel = .081 if tool == "Launch" else .38 if tool == "Puff" else .003
                 for j in range(count):
                     at = start + j * gap * ratio
                     trigger(at, tool)
-                    contact = at + (.081 if tool == "Launch" else .38 if tool == "Puff" else .003)
+                    contact = at + travel
                     trigger(contact, "Core" if j % 3 == 1 else "Hit")
+                    if extra and j % 3 == 1 and contact - last_thunder >= .40:
+                        trigger(contact, "Thunder")
+                        last_thunder = contact
                     if tool == "Puff":
                         trigger(contact + .07, "Gather")
                         water_ticks.extend(contact + k*.25 for k in range(1, 7 if specialized else 5))
@@ -848,29 +881,37 @@ def overlap():
                             trigger(contact+.015, "Arc")
                             trigger(contact+.049, "Blast")
                         if tool == "Launch":
-                            trigger(contact, "TwinPost")
+                            trigger(contact + .097, "Bounce")
                         elif tool == "Staple" and j % 2 == 1:
-                            trigger(contact, "Forward")
+                            trigger(contact, "Pierce")
                         if j % 2 == 0:
                             trigger(contact + .018, "Tap")
                     if j % 5 == 3:
                         trigger(at + .019, "Pop")
-                last_ebb = -1.
+                last_drip = -1.
                 for tick in sorted(water_ticks):
-                    if tick - last_ebb >= .45:
-                        trigger(tick, "Ebb")
-                        last_ebb = tick
+                    if tick - last_drip >= .45:
+                        trigger(tick, "Drip")
+                        last_drip = tick
                 back = start + count * gap * ratio
                 trigger(start + .036, "Warn")
                 trigger(start + .42, "Hurt")
-                if tool != "Puff":
-                    trigger(back, "Stamp")
                 trigger(back + .012, "Pop")
                 trigger(back + .028, "Guard")
-                trigger(back + reload_time * (.85 if ratio < 1 else 1.), done)
+                ready = back + reload_time * (.85 if ratio < 1 else 1.)
+                trigger(ready, done)
+                if extra:
+                    # All four coincide at the first weak point. Continue at
+                    # the minimum sound intervals even through the refill.
+                    first_core = start + gap * ratio + travel
+                    for key, interval in (("Slash", .16), ("Cinder", .34), ("Bot", .25)):
+                        assert len(clips[key]) < interval * SR
+                        for at in np.arange(first_core, ready, interval):
+                            trigger(at, key)
                 for off in np.linspace(0, len(music_bed) - len(one), 8, dtype=int):
                     worst = max(worst, np.max(np.abs(one + music_bed[off:off + len(one)])))
-            print(f"{tune.name} + {tool} / overlap max {decibels(worst):.2f} dBFS")
+            mode = "with Slash/Cinder/Thunder/Bot" if extra else "baseline"
+            print(f"{tune.name} + {tool} / {mode} overlap max {decibels(worst):.2f} dBFS")
             results[tune.name, tool] = decibels(worst)
     assert max(results.values()) < -1.
     return results
@@ -888,7 +929,7 @@ def waveform(meters, cue):
             f'<path d="{data}" stroke="currentColor" stroke-width="2.4"/></svg>')
 
 
-def sheet(meters, peaks):
+def sheet(meters, peaks, layered):
     """Build the offline listening page alongside the validated assets."""
     def album(cue):
         bars = round(cue.seconds * cue.bpm / 240)
@@ -915,8 +956,8 @@ UE 音量 {cue.low:.2f}–{cue.high:.2f}　<a href="{link(cue)}">{cue.name}.wav<
                 f"<td>{m.rms:.1f}</td><td>{m.seam:.1f}</td><td>{m.slope:.1f}</td>"
                 f"<td>{m.width:.2f} dB</td></tr>")
 
-    sections = (("攻击与换弹", 0, 7), ("引爆、拆箱与生存", 7, 14),
-                ("行动信号与预告", 14, 20), ("开局、强化和结算", 20, 27), ("武器专属与强化反馈", 27, len(EFFECTS)))
+    sections = (("攻击与换弹", 0, 7), ("击中、拆箱与生存", 7, 13),
+                ("行动信号与预告", 13, 19), ("开局、强化和结算", 19, 26), ("武器专属与强化反馈", 26, len(EFFECTS)))
     gallery = "".join(
         f'<h3>{title}</h3><div class="grid clips">' +
         "".join(effect(cue) for cue in EFFECTS[first:last]) + "</div>"
@@ -925,6 +966,7 @@ UE 音量 {cue.low:.2f}–{cue.high:.2f}　<a href="{link(cue)}">{cue.name}.wav<
     high_band = max(m.high for m in meters.values())
     most_dc = max(m.dc for m in meters.values())
     tune, tool = max(peaks, key=peaks.get)
+    extra_tune, extra_tool = max(layered, key=layered.get)
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -945,15 +987,15 @@ UE 音量 {cue.low:.2f}–{cue.high:.2f}　<a href="{link(cue)}">{cue.name}.wav<
 <a href="#effects">音效</a><a href="#check">数值验证</a></nav>
 <header><p class="eyebrow">04 / 原创素材　·　07 号港</p>
 <h1>夜班退货 · 试听室</h1>
-<p class="lead">先听橡皮印章落在纸上的一拍，再留意跟上来的 B、D、E。主菜单里它们很舒展，到了退货总闸，三个音挤进了同一拍。</p></header>
-<div class="actions"><button type="button" class="button" id="receipt">▶ 听一次引爆标记</button>
+<p class="lead">从一发能量弹开始，听它撞上硬壳、击中弱点，再把闪电传到旁边的敌人。开着配乐试听，更容易判断哪一声会被盖住。</p></header>
+<div class="actions"><button type="button" class="button" id="hitPreview">▶ 听一次弱点击中</button>
 <button type="button" id="stop">停止全部</button><span role="status" id="status"></span></div>
 <p class="small">点开任一配乐，再点音效即可叠听。每次只播放一段配乐和一个音效。浏览器初始音量取建议区间的中点。点击文件名可以直接打开原始 WAV。</p>
 <h2 id="loops">从开局到退货总闸</h2>
 <div class="grid">{"".join(album(c) for c in MUSIC)}</div>
 <p class="small">条形图把每首曲子等分为 96 段，按各段相对全曲的均方根电平绘制。三段都按完整小节循环，使用独立编写的旋律和合成音色。</p>
 <h2 id="effects">{len(EFFECTS)} 个短音效</h2>
-<p>三把武器各有攻击声和换弹完成声。赤隼和双曜一次引爆多个目标时，只播放一组确认音。潮汐的 R 只换弹，水龙卷停驻与持续伤害各有独立提示。</p>
+<p>三把武器各有攻击声和换弹完成声。普通命中短促，弱点有上扬的玻璃声。赤隼贯穿、双曜反弹、水龙卷停驻各有提示。三把武器的 R 都只换弹。</p>
 {gallery}
 <h2 id="check">从交付的 WAV 回读验证</h2>
 <p class="note"><strong>验证范围</strong>　全部声音由数学波形、固定种子的噪声和手写乐谱合成。这里记录源文件的数值检查，尚无真人听评。浏览器解码间隙、UE 压缩、空间衰减和现场声部数量可能影响实际听感。</p>
@@ -966,7 +1008,8 @@ UE 音量 {cue.low:.2f}–{cue.high:.2f}　<a href="{link(cue)}">{cue.name}.wav<
 <h3>连续动作能否听清收尾</h3>
 <p>赤隼连射、潮汐水龙卷、双曜金轮的音效分别约 94、309、258 毫秒。取得快速连射后，间隔仍有 99.84、546、273 毫秒。按标称音高计算，三个声部都能在下一次出手前结束。实机会轻微随机变调，并可能与其他声部重叠。</p>
 <p>用两段战斗配乐、三把武器、普通与加速两档、有无专属两组，各取八个配乐起点，共模拟 192 次叠加。潮汐每组发射六次，计算停驻、每 0.25 秒的伤害以及 0.45 秒的声音间隔。将短音效按建议音量上限复制到左右声道，
-加入直击、预告、受伤、引爆、碎块、护盾和归位声。最高采样峰值为 {max(peaks.values()):.2f} dBFS，出现在 {tune} 与 {tool} 的组合中。游戏中更多声部同时播放的情况需要另行验证。</p>
+加入直击、预告、受伤、闪电、爆炸、碎块、护盾和归位声。最高采样峰值为 {max(peaks.values()):.2f} dBFS，出现在 {tune} 与 {tool} 的组合中。游戏中更多声部同时播放的情况需要另行验证。</p>
+<p>在相同的 192 组里，让护刃、灼伤、落雷和支援机在首次弱点命中时同时发声。随后护刃、灼伤和支援机各按最短声音间隔重复到换弹结束。落雷只随弱点命中触发，至少间隔 0.40 秒。最高采样峰值为 {max(layered.values()):.2f} dBFS，出现在 {extra_tune} 与 {extra_tool} 的组合中。能否听清直击和敌人预警仍需实听。</p>
 <h3>复现与复核</h3>
 <p>在项目根目录使用 Python 3.10 及以上版本和 NumPy 运行<a href="../../../Tools/PixelShift/sound.py">合成脚本</a>。
 <code>--check</code> 只读取文件，<code>--compare</code> 还会在内存中重做一遍并逐字节比较 PCM。省略参数会重新生成音频与本页。跨平台浮点与 NumPy 版本差异可能影响个别量化采样。</p>
@@ -1018,7 +1061,7 @@ PLAYER = """<script>
   }
   fx.addEventListener('ended', release)
   for (const key of keys) key.addEventListener('click', () => trigger(key))
-  document.querySelector('#receipt').onclick = () => trigger(keys.find(k => k.dataset.sample.endsWith('/Stamp.wav')))
+  document.querySelector('#hitPreview').onclick = () => trigger(keys.find(k => k.dataset.sample.endsWith('/Core.wav')))
   document.querySelector('#stop').onclick = stop
   window.addEventListener('pagehide', stop)
 })()
@@ -1044,7 +1087,7 @@ def main():
         if generate:
             write(cue, data)
         meters[cue.name] = audit(cue, read(cue, data))
-    report = sheet(meters, overlap())
+    report = sheet(meters, overlap(), overlap(extra=True))
     if generate:
         SHEET.write_text(report, encoding="utf-8", newline="\n")
     assert SHEET.read_text(encoding="utf-8") == report, "The listening page is stale."

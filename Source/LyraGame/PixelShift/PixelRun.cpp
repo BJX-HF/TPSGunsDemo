@@ -4,8 +4,10 @@
 #include "PixelShiftDepot.h"
 #include "PixelShiftPlayer.h"
 #include "ShiftPilot.h"
+#include "ShiftLens.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
+#include "Camera/PlayerCameraManager.h"
 #include "Camera/LyraCameraComponent.h"
 #include "Components/AudioComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -29,6 +31,12 @@ FPixelRun::FPixelRun(APixelShiftStage& Stage) : Scene(Stage), Depot(*Stage.Depot
 		Pilot=MakeShared<FShiftPilot>();
 	}
 #endif
+	// Register the display meshes during BeginPlay while the player is still loading.
+	BuildRoom(0,true);
+	for (const FParcel& Parcel:Showcase)
+	{
+		PoseMob(Rigs.Add(Parcel.Id,MakeRig(Kind(Parcel.Type).Mesh)),Parcel);
+	}
 }
 
 void FPixelRun::Finish()
@@ -68,7 +76,7 @@ void FPixelRun::ShowLobby()
 	bStarted=false;
 	bSpecialPage=false;
 	Sim=FSimulation();
-	BuildRoom(0,true);
+	if (Showcase.IsEmpty()) { BuildRoom(0,true); }
 	Elapsed=0;
 	ACameraActor* Camera=Portrait.Get();
 	if (!Camera)
@@ -84,6 +92,12 @@ void FPixelRun::ShowLobby()
 		Camera->GetCameraComponent()->bConstrainAspectRatio=false;
 		Camera->GetCameraComponent()->bOverrideAspectRatioAxisConstraint=false;
 		Player->SetViewTarget(Camera);
+		// The stage ticks after the normal camera update. Draw the lobby from its own camera this frame.
+		if (APlayerCameraManager* Manager=Player->PlayerCameraManager)
+		{
+			Manager->SetGameCameraCutThisFrame();
+			Manager->UpdateCamera(0.f);
+		}
 	}
 	EnterMenu(true);
 	Music(TEXT("Lobby"));
@@ -360,7 +374,6 @@ bool FPixelRun::HandleKey(FKey Key,EInputEvent Event)
 
 void FPixelRun::SetMessage(const FString& Text,FColor Tint,float Duration)
 {
-	bCancelNotice=false;
 	Message=Text;
 	Banner=Duration;
 	BannerColor=Tint;
@@ -383,7 +396,7 @@ FInput FPixelRun::GetInput() const
 	}
 	// Let a deliberate click through, even when the optional continuous
 	// input is waiting for the camera to finish a player-requested change.
-	bool bReadyToFire=bAuto && AssistTurn<=0;
+	bool bReadyToFire=bAuto && AssistTurn<=0 && AssistBeat<=0;
 	if (bReadyToFire && Sim.Current==ETool::Tide && !bFiring && !bTap)
 	{
 		// Use the same range and cover checks as the reticle. Manual casts
@@ -401,17 +414,17 @@ FInput FPixelRun::GetInput() const
 void FPixelRun::ResetAssistSelection()
 {
 	AssistId=INDEX_NONE;
-	AssistHold=AssistTurn=LookGrace=LookSearch=NoAssistTime=0;
+	AssistHold=AssistTurn=LookGrace=LookSearch=NoAssistTime=AssistBeat=0;
 	LastAssistView.Reset();
 }
 
-const FParcel* FPixelRun::NextAssist(bool bTransferOnly) const
+const FParcel* FPixelRun::NextAssist() const
 {
 	if (!Player.IsValid() || !Sim.Playing()) { return nullptr; }
 	int32 W=0,H=0;
 	Player->GetViewportSize(W,H);
 	if (W<=0 || H<=0) { return nullptr; }
-	return Sim.NextFocus(AssistId,bTransferOnly,[this,W,H](const FParcel& P)
+	return Sim.NextFocus(AssistId,[this,W,H](const FParcel& P)
 	{
 		FVector2D At;
 		const FVector Spot=Sim.Current==ETool::Tide?P.Center():P.Core();
@@ -429,7 +442,7 @@ void FPixelRun::CycleAssist()
 		Sfx(TEXT("Tap"),.21f,.82f,.15f);
 		return;
 	}
-	NoAssistTime=LookGrace=LookSearch=0;
+	NoAssistTime=LookGrace=LookSearch=AssistBeat=0;
 	AssistId=Next->Id;
 	AssistHold=1.65f;
 	AssistTurn=.40f;
@@ -438,8 +451,8 @@ void FPixelRun::CycleAssist()
 #if !UE_BUILD_SHIPPING
 	if (Pilot)
 	{
-		UE_LOG(LogTemp,Display,TEXT("PixelShift RETARGET id=%d room=%d canForward=%d count=%d time=%.3f"),
-			AssistId,Sim.Room+1,Sim.CanForwardTo(*Next),Sim.Count(),Sim.Age);
+		UE_LOG(LogTemp,Display,TEXT("PixelShift RETARGET id=%d room=%d count=%d time=%.3f"),
+			AssistId,Sim.Room+1,Sim.Count(),Sim.Age);
 	}
 #endif
 }
@@ -490,6 +503,28 @@ void FPixelRun::Assist(float Dt)
 		LookSearch=0;
 	}
 	AssistHold=FMath::Max(0.f,AssistHold-Dt);
+	// Let a centred defeat read before the optional camera changes targets.
+	// Manual input and a requested focus change always take precedence.
+	if (bFiring || bTap || AssistTurn>0) { AssistBeat=0; }
+	else if (Sim.Events.ContainsByPredicate([this](const FFeedback& E)
+	{
+		return E.What==EPulse::Kill && FVector::DotProduct((E.Pos-Sim.Input.View).GetSafeNormal(),Sim.Input.Ray)>.996;
+	}))
+	{
+		AssistBeat=.09f;
+		return;
+	}
+	if (AssistBeat>0)
+	{
+		AssistBeat=FMath::Max(0.f,AssistBeat-Dt);
+		if (AssistBeat>0) { return; }
+		if (const auto* NextFocus=Sim.Focus())
+		{
+			AssistId=NextFocus->Id;
+			AssistHold=.36f;
+			AssistTurn=.26f;
+		}
+	}
 	const auto* P=AssistHold>0?Sim.AssistTarget(AssistId):nullptr;
 	if (!P)
 	{
@@ -553,12 +588,16 @@ void FPixelRun::Tick(float Dt)
 	Flash=FMath::Max(0.f,Flash-Dt);
 	Ouch=FMath::Max(0.f,Ouch-Dt);
 	Kill=FMath::Max(0.f,Kill-Dt);
-	Stamp=FMath::Max(0.f,Stamp-Dt);
 	ShieldTime=FMath::Max(0.f,ShieldTime-Dt);
 	if (Sim.State!=EState::Lobby && StartDelay<=0)
 	{
 		const auto Before=Sim.State;
-		Sim.Tick(Dt,GetInput());
+		const FInput Controls=GetInput();
+		for (FBlock& Box:Sim.Boxes)
+		{
+			Box.bCameraCut=ObscuresShoulder(Box,Controls);
+		}
+		Sim.Tick(Dt,Controls);
 		if (bAssist && Sim.Playing()) { Assist(Dt); }
 		bTap=false;
 		if (Before!=Sim.State)
@@ -570,9 +609,9 @@ void FPixelRun::Tick(float Dt)
 				Music(Sim.WonOrLost()?NAME_None:MusicCue);
 				if (Track.IsValid()) { Track->SetVolumeMultiplier(bMuted?0.f:.15f); }
 				Record=FMath::Max(Record,Sim.Stats.Score);
-				UE_LOG(LogTemp,Display,TEXT("PixelShift STATE=%d seed=%d zone=%d hp=%.1f shield=%.1f score=%d kills=%d time=%.2f recalls=%d early=%d multi=%d boxes=%d assist=%d tool=%d bosses=%d endless=%d"),
+				UE_LOG(LogTemp,Display,TEXT("PixelShift STATE=%d seed=%d zone=%d hp=%.1f shield=%.1f score=%d kills=%d time=%.2f filled=%d hurt=%d taken=%.1f boxes=%d assist=%d tool=%d bosses=%d endless=%d"),
 					int32(Sim.State),Sim.Seed,Sim.Room+1,Sim.HP,Sim.Shield,Sim.Stats.Score,Sim.Stats.Kills,Sim.Stats.Time,
-					Sim.Stats.Recalls,Sim.Stats.Early,Sim.Stats.Multi,Sim.Stats.Seals,bAssisted,int32(Sim.Current),Sim.Stats.BossKills,Sim.EndlessWave());
+					Sim.Stats.Filled,Sim.Stats.Hurt,Sim.Stats.DamageTaken,Sim.Stats.Seals,bAssisted,int32(Sim.Current),Sim.Stats.BossKills,Sim.EndlessWave());
 			}
 		}
 	}

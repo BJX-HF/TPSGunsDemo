@@ -27,7 +27,7 @@ SIDES = [(-1, 'L'), (1, 'R')]
 HOME = dict(Runner=(214,207,0), Bee=(0,474,266), Rush=(0,-474,286),
             Whale=(0,475,0), Crab=(0,-475,0), Boss=(-180,0,48),
             Falcon=(380,113,12), Gemini=(380,39,12),
-            Tide=(380,-38,12), Coin=(397,-118,23), Tag=(372,-118,23), Wavelet=(421,-118,23))
+            Tide=(380,-38,12), Coin=(397,-118,23), Shot=(372,-118,23))
 CAST = {}
 _transform = Matrix.Identity(4)
 
@@ -109,7 +109,7 @@ def disc(x,y,z, depth,r,c, axis=0, g=.022, steps=2):
                [(.10*r,.6*r),(.16*r,.34*r),(.23*r,.14*r)])
     rect(x,y,z,*dim,c,profile,axis,g)
 
-def stamp(x,y,z, grid, palette, unit, depth, axis=0, flip=1, g=.022):
+def pixels(x,y,z, grid, palette, unit, depth, axis=0, flip=1, g=.022):
     """Merge equal colour runs of an original pixel drawing into relief."""
     cols = max(map(len, grid))
     rows = len(grid)
@@ -138,8 +138,8 @@ def stamp(x,y,z, grid, palette, unit, depth, axis=0, flip=1, g=.022):
             b(*centre,*size,col,light)
 
 def post(x,y,z, u,axis=0,c=CREAM,fold=CORAL,light=.025):
-    """Courier's envelope mark. All five families carry it."""
-    stamp(x,y,z, ('WWWWWWWWW','WHWWWWWHW','WWHWWWHWW','WWWHWHWWW',
+    """Decorative envelope on the courier props."""
+    pixels(x,y,z, ('WWWWWWWWW','WHWWWWWHW','WWHWWWHWW','WWWHWHWWW',
                    'WWWWHWWWW','WWWWWWWWW'), {'W':(c,light),'H':(fold,.038)},u,.55*u,axis)
 
 def label(x,y,z, u,axis=0,colour=CREAM):
@@ -149,7 +149,7 @@ def label(x,y,z, u,axis=0,colour=CREAM):
     b(x,y,z,*dims,colour)
     p = [x,y,z]
     p[axis] += (1 if p[axis] > 0 else -1)*u*.35
-    stamp(*p, ('KKKK...RR','.......RR','K.KK.K.KK','K.KK.K.KK','K.KK.K.KK'),
+    pixels(*p, ('KKKK...RR','.......RR','K.KK.K.KK','K.KK.K.KK','K.KK.K.KK'),
           {'K':EDGE,'R':RED}, u,.22*u,axis)
 
 def runner():
@@ -189,13 +189,13 @@ def runner():
     rect(40,0,63,4,76,41,INK,6)
     rect(41.7,0,77,1,58,5,NAVY,2)
     for s,_ in SIDES:
-        stamp(42.6,s*21,65, ('WW...','WWW..','WWWWW','.WWWW','.WWWW','.CCC.'),
+        pixels(42.6,s*21,65, ('WW...','WWW..','WWWWW','.WWWW','.WWWW','.CCC.'),
               {'W':(IVORY,.62),'C':(MINT,.35)},3.55,2,flip=-s)
         b(42.6,s*27,50,2,9,4,PINK,.17)
         b(42.8,s*32.5,72,2,3,6,SLATE)
         # Stitched side tape with a bent packing arrow.
         b(5,s*45,62,17,2,27,TOP)
-        stamp(6,s*46.2,68, ('..W..','.WWW.','WWWWW','..W..','..W..'),
+        pixels(6,s*46.2,68, ('..W..','.WWW.','WWWWW','..W..','..W..'),
               {'W':CREAM},2.6,1,1)
         b(-18,s*45.4,76,13,1.4,4,LIP)
         # Tiny angular sleeves and white paws poised for the next landing.
@@ -207,9 +207,9 @@ def runner():
             b(41,s*48,47,5,11,11,IVORY)
             b(40,s*41,50,6,6,6,BONE)
         b(-7,s*22,23,17,18,15,EDGE)
-    stamp(43.4,0,60, ('.WWW.','WWWWW','.WWW.','..W..'),
+    pixels(43.4,0,60, ('.WWW.','WWWWW','.WWW.','..W..'),
           {'W':(IVORY,.96)},3.25,3.3)
-    stamp(42.8,0,49, ('..C..','CC.CC'),{'C':(SKY,.5)},2.6,2.3)
+    pixels(42.8,0,49, ('..C..','CC.CC'),{'C':(SKY,.5)},2.6,2.3)
     for s,name in SIDES:
         ear = (-8,s*24,94)
         part('Runner_Ear'+name,ear)
@@ -303,7 +303,7 @@ def bee(rush=False):
             rect(42,-53,53,6,25,41,MAROON,4)
             rect(45,-53,53,4,21,37,RED,3)
             b(47.7,-53,67,2,6,4,STEEL)
-            stamp(47.9,-53,51, ('WW','WW','WW','..','..','WW'),
+            pixels(47.9,-53,51, ('WW','WW','WW','..','..','WW'),
                   {'W':(IVORY,.4)},3.7,2)
     else:
         b(27,-32,85,20,10,5,GOLD)
@@ -334,8 +334,8 @@ def bee(rush=False):
             colours = {'B': ('B44970' if rush else '24729D',.05),
                        'C': (PINK if rush else SKY,.12),
                        'G': ('FFC3BE' if rush else '86EEFE',.12), 'W':(ICE,.19)}
-            stamp(-25,s*83,90,upper,colours,4.6,6.5,flip=s)
-            stamp(-25,s*75,54,lower,colours,4.8,6.5,flip=s)
+            pixels(-25,s*83,90,upper,colours,4.6,6.5,flip=s)
+            pixels(-25,s*75,54,lower,colours,4.8,6.5,flip=s)
 
 
 # ---------------------------------------------------------------------------
@@ -385,7 +385,7 @@ def whale():
     rect(71,0,99,9,126,53,INK,[(6,14),(6,6)])
     b(75.6,0,121,1.6,83,5,NAVY)
     for s,_ in SIDES:
-        stamp(76,s*38,102, ('.WWWWWW','WWWWWW.','WWWWWW.','.CCCC..'),
+        pixels(76,s*38,102, ('.WWWWWW','WWWWWW.','WWWWWW.','.CCCC..'),
               {'W':(IVORY,.55),'C':(MINT,.39)},4.1,3.2,flip=s)
         b(77,s*46,86,4,16,6,PINK,.17)
         b(77,s*46,118,3,14,4,SLATE)
@@ -472,7 +472,7 @@ def crab():
         rect(47,s*34,151,31,42,39,T,7)
         rect(58,s*34,151,15,39,36,EDGE,5)
         rect(63,s*34,151,9,34,29,INK,5)
-        stamp(68,s*34,150, ('..WWW','.WWWW','WWWWW','WWWWW','.CCC.'),
+        pixels(68,s*34,150, ('..WWW','.WWWW','WWWWW','WWWWW','.CCC.'),
               {'W':(IVORY,.55),'C':(MINT,.37)},4.3,3.5,flip=s)
         with turn((60,s*34,164),rx=s*12):
             rect(57,s*34,164,31,45,11,H,4)
@@ -630,7 +630,7 @@ def boss():
     rect(114,0,302,13,240,89,INK,[(11,25),(12,11)])
     b(121,0,339,5,153,7,EDGE)
     for s,_ in SIDES:
-        stamp(123,s*62,307, ('.......RRR','.....RRRRR','...RRRWWWW','.RRRWWWWWW',
+        pixels(123,s*62,307, ('.......RRR','.....RRRRR','...RRRWWWW','.RRRWWWWWW',
                               'RRWWWWWWW.','.WWWWWWWW.','..WWWWWW..','...GGGG...'),
               {'W':(IVORY,.7),'G':(GOLD,.39),'R':(CORAL,.34)},7.55,6.4,flip=s)
         b(124,s*97,284,8,20,7,RED,.29)
@@ -642,7 +642,7 @@ def boss():
             b(120,s*84,368,24,71,6,HI)
         b(99,s*135,294,25,25,40,CREAM)
         b(109,s*139,294,11,15,24,SH)
-    stamp(122,0,278, ('WW..WW..WW..WW','.W..WW..WW..W.','.W...W..W...W.'),
+    pixels(122,0,278, ('WW..WW..WW..WW','.W..WW..WW..W.','.W...W..W...W.'),
           {'W':(CREAM,.24)},5.25,6)
     # Dark socket surrounding the physical, independently pulsing white core.
     rect(99,0,206,27,182,99,SH,18)
@@ -684,7 +684,7 @@ def boss():
     # Central insignia with a folded return arrow, readable as a shape.
     disc(57,0,432,26,46,GOLD,steps=2)
     disc(71,0,432,15,39,SH,steps=2)
-    stamp(81,0,432, ('......W..','......WW.','.WWWWWWWW','WW....WW.',
+    pixels(81,0,432, ('......W..','......WW.','.WWWWWWWW','WW....WW.',
                       'WW....W..','WW.......','.WWWWWW..'),
           {'W':(IVORY,.21)},6.7,7)
     for s,side in SIDES:
@@ -921,6 +921,10 @@ def plate(name, frames, w, h, elev=12, floor=False, pose=None, hidden=()):
     bpy.ops.render.render(write_still=True)
 
 def gallery():
+    if 'shot' in OPTIONS:
+        for suffix,angle,elevation in [('rear',180,0),('side',90,0),('quarter',134,16)]:
+            plate('shot-'+suffix,[('Shot',angle,240,144,384,216)],480,288,elevation)
+        return
     if 'blind' in OPTIONS:
         for key,yaw,elev in [('A',57,16),('B',9,7),('C',139,18)]:
             plate('blind-'+key,[('Falcon',yaw,323,319,581,472),
@@ -953,14 +957,22 @@ def gallery():
         plate('cast-boss',[('Boss',31,900,598,1600,1055)],1800,1196,11)
         plate('cast-receipt',[('Boss',-140,600,458,1100,798)],1200,916,16)
     if ('serviceonly' not in OPTIONS) and (not DRAFT or 'tools' in OPTIONS):
+        # Import the actual spiral after saving Cast. One authoritative mesh
+        # serves the in-game effect and the three studio views.
+        with bpy.data.libraries.load(str(ROOT/'SourceArt'/'PixelShift'/'Signals.blend')) as (_, target):
+            target.objects = ['Vortex']
+        bpy.context.scene.collection.objects.link(target.objects[0])
+        CAST['Vortex'] = target.objects
         for suffix,angle in [('kit',57),('shoulder',139),('mouth',10)]:
             plate('cast-'+suffix,[('Falcon',angle,473,708,843,360),
                               ('Gemini',angle,1405,708,830,392),
                               ('Tide',angle,473,250,843,411),
-                              ('Tag',64,1077,245,191,172),('Coin',34,1362,245,228,216),
-                              ('Wavelet',25,1660,245,220,211)],1880,958,10 if suffix=='mouth' else 20)
+                              ('Shot',angle,1077,245,224,185),('Coin',34,1362,245,228,216),
+                              ('Vortex',25,1660,245,237,243)],1880,958,10 if suffix=='mouth' else 20)
+        if 'kitplates' in OPTIONS:
+            return
         if not DRAFT or 'singles' in OPTIONS:
-            for i, (group,shot) in enumerate([('Falcon','Tag'),('Gemini','Coin'),('Tide','Wavelet')]):
+            for i, group in enumerate(('Falcon','Gemini','Tide')):
                 plate('cast-0'+str(i+1),[(group,58,800,414,1465,657)],1600,830,16)
     if 'kitonly' not in OPTIONS and (not DRAFT or 'motion' in OPTIONS):
         plate('cast-action',[('Whale',54,260,717,441,410),('Crab',30,795,717,483,410),
@@ -984,7 +996,7 @@ def main():
     crab()
     boss()
     from courier_art import make_kit
-    make_kit(part,b,rect,turn,disc,stamp,post)
+    make_kit(part,b,rect,turn,disc,pixels,post)
     studio()
     if DRAFT or 'renderonly' in OPTIONS:
         import vox

@@ -2,14 +2,18 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="site.css"><title>夜班退货 · PIXEL SHIFT</title><style>
 :root{--night:#071934;--ice:#66f1cf;--gold:#ffcf51;--fault:#f57a57}
 main{width:min(1240px,92%)}nav{margin-bottom:22px}
-#preview{background:var(--night);color:white;padding:0;display:grid;align-items:stretch;grid-template-columns:minmax(278px,.95fr) minmax(0,2.1fr);position:relative;box-shadow:0 5px #295874}
-.dispatch{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(18px,2.3vw,38px);border-top:6px solid var(--ice);background:linear-gradient(142deg,#153458 0%,#0b2444 58%,#071934 100%)}
-.dispatch h1{font-size:clamp(2.45rem,4.25vw,3.9rem);letter-spacing:.01em;margin:.35em 0 .32em;line-height:1.25}
-.dispatch .lead{font-size:clamp(1rem,1.24vw,1.15rem);line-height:1.9;color:#dce8f5}
-.dock{display:flex;gap:12px;align-items:center;color:var(--ice);font:700 .93rem/1.7 var(--mono)}
-.dock b{color:var(--night);background:var(--ice);font:900 1.5rem/1 var(--mono);padding:.32em .45em;letter-spacing:.03em;box-shadow:3px 3px #035866}
-.dispatch .actions{margin-top:6px;gap:13px 22px}.dispatch a{color:var(--ice)}.dispatch .button{color:#101f33;border-radius:0;border:none;box-shadow:3px 3px #b3612c;background:var(--gold)}.dispatch .button:hover{background:#ffe99f}
-#preview figure{margin:0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center}#preview video{background:#020b1a;display:block;aspect-ratio:16/9;width:100%}
+#preview{position:relative;background:#05182d;isolation:isolate}
+#preview figure{margin:0}
+#preview video{display:block;aspect-ratio:16/9;width:100%;height:auto;object-fit:contain;background:#061629}
+.dispatch{position:absolute;z-index:2;left:4%;top:19%;width:min(33rem,75%);color:white;pointer-events:none;text-shadow:0 2px 3px #021024,0 0 10px #021024,1px 1px 0 #021024}
+.dispatch h1{font-size:4rem;margin:.14em 0;line-height:1.18;color:white;letter-spacing:0}
+.dock{display:flex;align-items:center;gap:12px;color:white;font:700 1rem/1.7 var(--mono)}
+.dock b{background:var(--ice);color:#071934;font:900 1.4rem/1 var(--mono);padding:.34rem .5rem;text-shadow:none}
+#preview.played .dispatch{display:none}
+#launch{display:flex;align-items:center;justify-content:space-between;gap:26px;padding:15px 0 25px;border-bottom:2px solid #b7cbd0}
+#launch p{margin:0;max-width:46em;color:#173655;font-size:1.06rem;line-height:1.7}
+#launch .actions{flex:0 0 auto;gap:15px;margin:0}
+#launch .button{border-radius:0}
 #chapters{display:flex;gap:2px;background:#091b35;margin:0;border-top:2px solid #061831}
 #chapters button{flex:1 0 auto;border:none;border-radius:0;min-width:0;font-size:.94rem;padding:12px 5px;color:#f5f9fc;background:#173655;box-shadow:inset 0 3px transparent}
 #chapters button[aria-current],#chapters button:hover{background:#254961;box-shadow:inset 0 3px var(--gold);color:var(--gold)}
@@ -19,31 +23,31 @@ main{width:min(1240px,92%)}nav{margin-bottom:22px}
 .brief b{font-size:.93rem;white-space:nowrap;color:var(--orange)}.brief p{max-width:none;margin:0}
 .grid a.card{border-radius:2px;border-top:4px solid var(--dark)}.grid a.card:hover{border-top-color:var(--teal)}
 @media(max-width:1120px){#chapters button{padding:7px 4px}#chapters small{display:block;margin:0}}
-@media(max-width:880px){#preview{grid-template-columns:1fr}.dispatch{padding:21px}.dispatch h1{font-size:2.3rem}.dispatch .lead{max-width:none}.dock{font-size:.83rem}.dock b{font-size:1.05rem}.brief{display:block}.brief b{display:block;margin-bottom:.45rem}}
-@media(max-width:500px){#chapters button{font-size:.83rem;padding:8px 4px}#chapters small{font-size:.71rem}.brief{font-size:.94rem;padding:13px}#playback{font-size:.81rem;margin-bottom:17px}.dispatch .lead{line-height:1.7;font-size:.98rem}.dispatch h1{font-size:2.15rem}.dispatch .button{padding:8px 13px}}
+@media(max-width:880px){#launch{display:block}#launch .actions{margin-top:14px}.dispatch h1{font-size:2.6rem}.dock{font-size:.84rem}.dock b{font-size:1rem}.brief{display:block}.brief b{display:block;margin-bottom:.45rem}}
+@media(max-width:500px){#chapters button{font-size:.82rem;padding:8px 3px}#chapters small{font-size:.7rem}#playback{font-size:.83rem;margin-bottom:12px}.dispatch{top:13%}.dispatch h1{font-size:1.65rem}.dock{font-size:.74rem;gap:6px}.dock b{font-size:.88rem;padding:.2rem .26rem}#launch p{font-size:1rem}}
 @media print{#preview{display:block}#chapters,#playback{display:none}.dispatch{print-color-adjust:exact}}
 </style></head><body><main>
 <nav><a href="index.html">PIXEL SHIFT</a><a href="05-qa/play.html">试玩</a><a href="01-research/index.html">竞品</a><a href="02-fun/index.html">乐趣</a><a href="03-design/index.html">关卡</a><a href="04-art/index.html">美术与原声</a><a href="05-qa/index.html">实机验证</a></nav>
 <header id="preview">
 <div class="dispatch"><div class="dock"><b>07</b><span>号港　/　夜班分拣站</span></div>
-<h1>夜班退货</h1>
-<p class="lead">开局选一把武器，打完 15 关。用赤隼贯穿敌阵，用双曜击退逼近的敌人，或放出水龙卷封住路口。通关后可带着整套强化挑战无尽。</p>
-<div class="actions"><a class="button" href="05-qa/play.html">上手指南</a><a href="03-design/perks.html#draftLab">练习选强化</a></div></div>
-<figure><video id="clip" playsinline controls preload="metadata" width="1600" height="900" poster="05-qa/img/104-14_open.png" src="05-qa/img/preview.mp4" aria-label="夜班退货实机剪辑。按下方按钮可跳至试用台、选强化、战斗、首领和无尽">可以<a href="05-qa/img/preview.mp4">直接打开 MP4</a>。</video>
-<figcaption id="chapters" aria-label="实机片段"><button data-cut="0"><small></small>试用</button><button data-cut="5"><small></small>选卡</button><button data-cut="6"><small></small>战斗</button><button data-cut="9"><small></small>首领</button><button data-cut="13"><small></small>无尽</button></figcaption></figure>
+<h1>夜班退货</h1></div>
+<figure><video id="clip" playsinline controls preload="metadata" width="1600" height="900" poster="05-qa/img/play.jpg" src="05-qa/img/preview.mp4" aria-label="夜班退货实机剪辑。按下方按钮可跳至试用台、选强化、战斗、首领和无尽">可以<a href="05-qa/img/preview.mp4">直接打开 MP4</a>。</video>
+<figcaption id="chapters" aria-label="实机片段"><button data-cut="0"><small></small>试用</button><button data-cut="5"><small></small>选卡</button><button data-cut="7"><small></small>战斗</button><button data-cut="9"><small></small>首领</button><button data-cut="12"><small></small>无尽</button></figcaption></figure>
 </header>
+<div id="launch"><p>选定一把武器，打完 15 关。用赤隼贯穿敌阵，用双曜击退近敌，或用潮汐放出水龙卷封住路口。通关后带上整套强化挑战无尽。</p><div class="actions"><a class="button" href="05-qa/play.html">上手指南</a><a href="03-design/perks.html#routes">试搭四种流派</a></div></div>
 <div id="playback"><span>Windows 实机　·　60 帧 / 秒　·　固定步长录制。游戏原声按事件时间和音高离线混合，另配本作的循环音乐。</span><a href="05-qa/img/preview.mp4">单独打开视频 ↗</a></div>
 <div class="brief"><b>开始游戏</b><p>双击项目或解压目录里的 <code>PlayPixelShift.cmd</code>。用 <kbd>1</kbd>、<kbd>2</kbd>、<kbd>3</kbd> 选定本局武器。<kbd>WASD</kbd> 移动，左键腰射，<kbd>R</kbd> 换弹。</p></div>
-<script id="edits" type="application/json">[]</script>
+<script id="edits" type="application/json">[{"run":1640,"section":"Shelf","start":12,"end":151,"timeline":0,"events":1,"sounds":["Launch"]},{"run":1641,"section":"ArtGemini","start":0,"end":125,"timeline":139,"events":4,"sounds":["Ding","Launch","Pop","Slam"]},{"run":1642,"section":"ArtFalcon","start":0,"end":126,"timeline":264,"events":7,"sounds":["ClickIn","Hit","Staple"]},{"run":1643,"section":"ArtTide","start":0,"end":151,"timeline":390,"events":5,"sounds":["Core","Gather","Pop","Puff","Spin"]},{"run":1644,"section":"ArtBox","start":0,"end":76,"timeline":541,"events":5,"sounds":["Crush","Guard","Hit","Launch","Pop"]},{"run":1645,"section":"Choice","start":0,"end":50,"timeline":617,"events":1,"sounds":["Choice"]},{"run":1645,"section":"Personal","start":259,"end":528,"timeline":667,"events":26,"sounds":["ClickIn","Core","Hit","Pop","Slam","Staple","Warn"]},{"run":1646,"section":"Opening","start":50,"end":259,"timeline":936,"events":19,"sounds":["Beep","Core","Crush","Ding","Guard","Launch","Pop","Slam","Tap","Warn"]},{"run":1647,"section":"Platform","start":528,"end":767,"timeline":1145,"events":29,"sounds":["Arc","Beep","Bot","Core","Dash","Drip","Gather","Hit","Pop","Puff","Spin","Warn"]},{"run":1647,"section":"Machine","start":767,"end":1067,"timeline":1384,"events":45,"sounds":["Alarm","Beep","Bot","Core","Drip","Gather","Puff","Slam","Spawn","Tap","Thunder","Warn"]},{"run":1647,"section":"Final","start":1067,"end":1448,"timeline":1684,"events":108,"sounds":["Arc","Beep","Bot","Cinder","Core","Dash","Drip","Gather","Hit","Hurt","Pop","Puff","Slam","Spin","Tap","Thunder","Victory","Warn","bLast"]},{"run":1647,"section":"Win","start":1448,"end":1557,"timeline":2065,"events":0,"sounds":[]},{"run":1647,"section":"Endless","start":1557,"end":1834,"timeline":2174,"events":50,"sounds":["Arc","Beep","Bot","Cinder","Core","Drip","Gather","Hit","Pop","Puff","Slam","Slash","Tap","Thunder","Warn","bLast"]}]</script>
 <script>
 (()=>{
  const clip=document.getElementById('clip'), controls=Array.from(document.querySelectorAll('#chapters button'));
+ clip.addEventListener('playing',()=>document.getElementById('preview').classList.add('played'));
  const cuts=JSON.parse(document.getElementById('edits').textContent);
  if(!cuts.length)return;
  const moments=controls.map(b=>cuts[Number(b.dataset.cut)].timeline/60);
  controls.forEach((b,i)=>{
    const start=moments[i];
-   b.querySelector('small').textContent='0:'+String(Math.floor(start)).padStart(2,'0');
+   b.querySelector('small').textContent=String(Math.floor(start/60))+':'+String(Math.floor(start%60)).padStart(2,'0');
    b.onclick=()=>{clip.currentTime=start+.005;clip.play().catch(()=>clip.focus())};
  });
  function sync(){
@@ -58,21 +62,22 @@ main{width:min(1240px,92%)}nav{margin-bottom:22px}
 </script>
 <div class="grid">
 <a class="card" href="03-design/level.html#campaign"><span class="eyebrow">01　至　15</span><h3>三幕港区</h3><p>每五关遇到一位首领。查看每一波的敌人、进场路线和三把武器的应对方式。</p></a>
-<a class="card" href="03-design/perks.html#draftLab"><span class="eyebrow">14 张通用　·　3 张专属</span><h3>从第一发开始搭配</h3><p>先选分叉、大号或追踪。后续把连锁闪电、击杀爆炸和当前武器的专属效果配起来。</p></a>
-<a class="card" href="05-qa/campaign-lab.html"><span class="eyebrow">同一批局号　·　两版对照</span><h3>潮汐能走到哪一关？</h3><p>按武器、打法和开局强化查看关卡损失，核对水龙卷首击、减速和后续伤害。</p></a>
+<a class="card" href="03-design/perks.html#draftLab"><span class="eyebrow">18 张通用　·　3 张专属</span><h3>从第一发开始搭配</h3><p>先选分叉、大号或追踪。之后贴身用护刃、绕箱留下火路，或瞄准弱点召来落雷。</p></a>
+<a class="card" href="05-qa/pressure.html"><span class="eyebrow">同一批局号　·　多版对照</span><h3>潮汐能走到哪一关？</h3><p>按武器、打法和开局强化查看关卡损失，核对水龙卷首击、减速和后续伤害。</p></a>
 </div>
 <h2>为什么想再来一局</h2>
+<p><a href="02-fun/risk-gap.html"><strong>和《雨中冒险 2》对照</strong></a>　何时该让玩家躲，何时让一发闪电替他清掉整群敌人？从前两关压力、强化组合和命中反馈看还缺什么。</p>
 <div class="grid">
 <a class="card" href="02-fun/anatomy.html"><span class="eyebrow">乐趣拆解</span><h3>从一次命中到下一局</h3><p>九种满足感各自在什么时候成立，又会因为什么消失？</p></a>
 <a class="card" href="04-art/districts.html"><span class="eyebrow">Blender　·　像素港区</span><h3>船锚、飞艇和转子</h3><p>对照四种场地与三套夜景，看哪些结构能让人在移动时认路。</p></a>
-<a class="card" href="04-art/ui-style.html"><span class="eyebrow">界面与反馈</span><h3>同一个 R 键</h3><p>赤隼和双曜会引爆打中过的目标，潮汐只换弹。试着在水龙卷还在转时换弹。</p></a>
+<a class="card" href="04-art/ui-style.html"><span class="eyebrow">界面与反馈</span><h3>同一个 R 键</h3><p>三把武器都按 R 换弹。金币弹跳和水龙卷持续伤害可以在装填期间继续。</p></a>
 </div>
 <div class="actions"><a href="03-design/reload.html">换弹时间轴</a><a href="03-design/balance.html#budget">挑战与得分</a><a href="04-art/feedback-design.html">美术演进</a><a href="04-art/sound.html">原声试听</a><a href="05-qa/build.html">Windows 实机记录</a></div>
 <h2>从事实到关卡</h2>
-<p><a href="05-qa/decisions.html"><strong>从十六个案例看一局中的八个决定 →</strong></a>　回看早期原型，追溯拆箱、选武器和挑战的设计依据。</p>
+<p><a href="05-qa/feedback.html"><strong>看一次攻击如何落在目标身上</strong></a>　用实机画面对照普通命中、弱点、击败和连锁反应。</p>
 <div class="grid"><a class="card" href="01-research/index.html"><span class="eyebrow">01 / 研究资料库</span><h3>87 个游戏与模式</h3><p>三维射击 24，房间与弹幕 24，刷潮与构筑 21，动作与空间 18。分清直接竞品与机制对照。支持离线检索。</p></a><a class="card" href="02-fun/index.html"><span class="eyebrow">02 / 机制对读</span><h3>24 个乐趣专题</h3><p>从操作、构筑、走位、冒险、失败解释玩家下一步会怎么做。配可调算例和小实验。</p></a><a class="card" href="03-design/index.html"><span class="eyebrow">03 / 关卡设计</span><h3>从开局到击败首领</h3><p>武器、强化、怪物预警、房间、数值与首领。末尾仅保留长线方向。</p></a></div>
 <h2>带着问题看</h2>
-<ul><li>早期的引爆规则有哪些误解？看<a href="05-qa/desk295.html">旧版盲玩的 49 步操作</a>。</li>
+<ul><li>贴在集装箱边还能看清目标吗？看<a href="05-qa/feedback.html">镜头与命中反馈</a>。</li>
 <li>光照与体素怎样共存？读<a href="01-research/visual-reference.html">视频的九段观察与电影视效访谈</a>。</li>
 <li>为什么开箱有时值得、有时该留着？试试<a href="02-fun/space.html">路线与破坏成本</a>。</li>
 <li>为什么同一张强化在两把武器上可能相差几十倍？调整<a href="02-fun/build.html">命中与触发模型</a>。</li>

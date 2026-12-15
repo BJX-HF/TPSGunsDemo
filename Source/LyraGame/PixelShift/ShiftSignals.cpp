@@ -12,25 +12,20 @@ using namespace Shift;
 namespace ShiftInk
 {
 	using EForm=FShiftBurst::EForm;
+	constexpr int32 MaxSignals=300;
 	const FColor White(255,250,231), Mint(88,255,223), Amber(255,198,53), Red(255,65,52);
 	const FColor Ice(170,240,255), Blue(55,154,242), Coral(255,115,83);
 	const FColor Honey(255,232,134), Copper(228,106,24), Surf(25,166,178), Foam(187,255,242);
 	const FColor Shell(38,55,78);
-	const FColor Voltage(255,222,26), Violet(102,48,203), Flame(255,103,15), Ember(198,45,12), Charcoal(75,28,42);
+	const FColor Voltage(100,221,255), Indigo(49,43,171), Peach(255,167,116), Mist(201,210,225);
+	const FColor Flame(255,103,15), Charcoal(75,28,42);
+	const FColor Lilac(211,180,255), Violet(118,67,232);
 
 	void Stroke(FPixelRun& Run,FVector From,FVector To,double Width,FColor Tint)
 	{
 		const FVector Delta=To-From;
 		if (Delta.SizeSquared()<1. || Width<.35) { return; }
 		Run.Mark(TEXT("Chip"),(From+To)*.5,FVector(Delta.Size(),Width,Width),Tint,Delta.Rotation());
-	}
-
-	// Each wave tile is centred 100 cm above its pivot. Offset it back
-	// onto the authored radius when thinning the rim at long range.
-	void DrawCrest(FPixelRun& Run,FVector Center,FRotator Face,double Radius,double Width,double Thickness)
-	{
-		const FVector Pivot=Center+Face.Quaternion().GetAxisZ()*(Radius-100.*Thickness);
-		Run.Mark(TEXT("TideCrest"),Pivot,FVector(1.,Width,Thickness),FColor::Transparent,Face);
 	}
 
 	// The break between these four highlights keeps the face visible even
@@ -45,13 +40,22 @@ namespace ShiftInk
 		}
 	}
 
+	bool TurnedVortex(const FFlight& F)
+	{
+		if (!F.bSeeking || !F.bTurned || F.Velocity.IsNearlyZero() || F.LaunchAxis.IsNearlyZero()) { return false; }
+		const double Heading=FVector::DotProduct(F.Velocity.GetSafeNormal(),F.LaunchAxis);
+		return Heading<=FMath::Cos(FMath::DegreesToRadians(2.5)) ||
+			FVector::CrossProduct(F.Pos-F.Landing,F.LaunchAxis).SizeSquared()>=64.;
+	}
+
 	// A short strip of observed positions distinguishes actual turns from a
 	// straight shot with the same card. Never draw from the live muzzle.
 	void SampleWake(FPixelRun& Run,const FFlight& F)
 	{
-		const bool Split=F.bSecondary && !F.bEcho;
-		const bool LargeTag=F.Type==EShot::Tag && F.SizeScale>1.f && !F.bSecondary;
-		if (!F.bTurned && !Split && !LargeTag) { return; }
+		const bool Split=F.bSecondary;
+		const bool GuidedWave=F.Type==EShot::Wave && F.bSeeking;
+		const bool LargeShot=F.Type==EShot::Shot && F.SizeScale>1.f && !F.bSecondary;
+		if (!GuidedWave && !F.bTurned && !Split && !LargeShot) { return; }
 		auto* Trail=Run.Particles.FindByPredicate([&F](const FShiftBurst& B)
 		{
 			return B.Form==EForm::Wake && B.Recipient==F.Id;
@@ -62,11 +66,11 @@ namespace ShiftInk
 			Trail->Form=EForm::Wake;
 			Trail->Recipient=F.Id;
 			Trail->bSecondary=F.bSecondary;
-			Trail->End=F.Type==EShot::Wave?.050f:(LargeTag?.096f:.082f);
+			Trail->End=F.Type==EShot::Wave?.050f:(LargeShot?.096f:.082f);
 			Trail->Path.Reserve(8);
 			Trail->Path.Add(F.Landing);
 		}
-		const double Spacing=F.Type==EShot::Coin?38.:(F.Type==EShot::Wave?90.:72.);
+		const double Spacing=GuidedWave?49.:(F.Type==EShot::Coin?38.:(F.Type==EShot::Wave?90.:72.));
 		if (Trail->Path.Num()>1 && FVector::DistSquared(Trail->Path.Last(1),Trail->Path.Last())<Spacing*Spacing)
 		{
 			Trail->Path.Last()=F.Pos;
@@ -76,13 +80,63 @@ namespace ShiftInk
 			if (Trail->Path.Num()==8) { Trail->Path.RemoveAt(0,1,EAllowShrinking::No); }
 			Trail->Path.Add(F.Pos);
 		}
-		Trail->Ink=F.bTurned?Mint:(LargeTag?Amber:Coral);
-		Trail->Scale.X=(F.bSecondary?3.6:(LargeTag?4.3:5.2))*F.SizeScale;
+		Trail->Ink=F.bTurned?Mint:(LargeShot?Amber:Coral);
+		if (GuidedWave)
+		{
+			// Sample before the first turn, but keep the strip invisible
+			// until the simulated velocity or lateral travel warrants it.
+			const bool Bent=TurnedVortex(F);
+			Trail->Device=ETool::Tide;
+			Trail->Velocity=F.Velocity.GetSafeNormal();
+			Trail->Ink=Bent?Mint:(Split?Coral:FColor::Transparent);
+			Trail->End=Bent?.14f:.050f;
+		}
+		Trail->Scale.X=(F.bSecondary?3.6:(LargeShot?4.3:5.2))*F.SizeScale;
 		Trail->T=0;
 	}
 
-	void Wake(FPixelRun& Run,const FShiftBurst& B,float T)
+	void VortexWake(FPixelRun& Run,const FShiftBurst& B,float T,bool Compact)
 	{
+		const int32 Last=B.Path.Num()-1;
+		if (Last<1) { return; }
+		const auto& Input=Run.Sim.Input;
+		const FVector Drop(0,0,12.);
+		const FVector Tip=B.Path.Last()-Drop;
+		const FVector FromView=Tip-Input.View;
+		const double Depth=FVector::DotProduct(FromView,Input.Ray);
+		if (Depth<=185. || Tip.Z<20.) { return; }
+		const double Scale=FMath::Clamp(Depth/660.,.35,1.15)*(1.-T*T);
+		const int32 Segments=B.bSecondary && Compact?1:3;
+		const bool Outline=!Compact && !B.bSecondary;
+		for (int32 I=Last;I>0 && Last-I<Segments;--I)
+		{
+			const FVector A=B.Path[I]-Drop,C=B.Path[I-1]-Drop;
+			if (C.Z<20. || FVector::DotProduct(C-Input.View,Input.Ray)<140.) { break; }
+			const double W=Scale*(1.-.22*(Last-I))*(B.bSecondary?.61:1.);
+			const FVector End=FMath::Lerp(A,C,.92);
+			const FVector Lift=Outline?(Input.View-(A+C)*.5).GetSafeNormal()*(5.*W):FVector::ZeroVector;
+			if (Outline) { Stroke(Run,A,End,10.*W,Shell); }
+			Stroke(Run,A+Lift,End+Lift,5.5*W,Mint);
+		}
+		if (!Outline) { return; }
+		// Only project the observed tangent. A head-on track has no
+		// meaningful screen direction and gets no arrow.
+		const FVector Eye=FromView.GetSafeNormal();
+		const FVector Tangent=B.Velocity-Eye*FVector::DotProduct(Eye,B.Velocity);
+		if (Tangent.SizeSquared()<.005) { return; }
+		const FVector Dir=Tangent.GetSafeNormal();
+		const FVector Side=FVector::CrossProduct(Eye,Dir);
+		const FVector Head=Tip-Eye*(7.*Scale);
+		for (double Sign:{-1.,1.})
+		{
+			Stroke(Run,Head,Head+(Side*(Sign*10.)-Dir*14.)*Scale,5.6*Scale,Foam);
+		}
+	}
+
+	void Wake(FPixelRun& Run,const FShiftBurst& B,float T,bool Compact)
+	{
+		if (B.Ink==FColor::Transparent) { return; }
+		if (B.Device==ETool::Tide && B.Ink==Mint) { VortexWake(Run,B,T,Compact); return; }
 		const int32 Last=B.Path.Num()-1;
 		for (int32 I=Last;I>0;--I)
 		{
@@ -128,30 +182,39 @@ namespace ShiftInk
 		Run.Mark(TEXT("Glint"),Head,FVector(.75,1.1,1.1)*Fade,Ice,Face);
 	}
 
-	void Shock(FPixelRun& Run,const FShiftBurst& B,float T)
+	void CoinTrace(FPixelRun& Run,const FVector& Origin,const FVector& End,double Scale,bool Compact)
 	{
-		// Project the sphere onto the deck once. The chips moving towards
-		// its edge stop at solid cover and leave the middle open for tells.
-		const double Open=1.-FMath::Square(1.-FMath::Min(1.,T*1.45));
-		const double Fade=1.-T*T;
-		const double Radius=B.Scale.X;
-		for (int I=0;I<12;++I)
+		// The second leg is a straight physical flight. A dark rim and a
+		// gold centre preserve that line across white decks and blue arcs.
+		const FVector Delta=End-Origin;
+		const FVector Front=(Run.Sim.Input.View-(Origin+End)*.5).GetSafeNormal();
+		const int32 Steps=Compact?2:4;
+		for (int I=0;I<Steps;++I)
 		{
-			const FRotator Angle(0,I*30.,0);
-			const FVector Dir=Angle.Vector();
-			const FVector Edge=B.Pos+Dir*Radius;
-			if (!Run.Sim.Visible(B.Velocity,Edge)) { continue; }
-			// Enemy tells already use a yellow dotted circle. The player's
-			// kick propagates outwards as cold, broken arrows, no countdown.
-			const double Reach=Radius*(.1+.9*Open);
-			const double Step=FMath::Min(22.,Reach*.18);
-			const FVector Tip=B.Pos+Dir*Reach;
-			const FVector Side=Angle.Quaternion().GetAxisY();
-			for (double Sign:{-1.,1.})
-			{
-				Stroke(Run,Tip,Tip+(Side*Sign-Dir)*Step,9.*Fade,Ice);
-			}
-			Run.Mark(TEXT("Chip"),Tip-Dir*Step*1.15,FVector(Step*2.,11,5)*Fade,Blue,Angle);
+			const double W=Scale*(.66+.34*(I+1)/Steps);
+			const FVector A=Origin+Delta*(double(I)/Steps);
+			const FVector D=Origin+Delta*((I+.90)/Steps);
+			if (!Compact) { Stroke(Run,A,D,16.*W,Charcoal); }
+			const FVector Lift=Front*(8.*W);
+			Stroke(Run,A+Lift,D+Lift,10.*W,I==Steps-1?Honey:Amber);
+		}
+	}
+
+	void Bounce(FPixelRun& Run,const FShiftBurst& B,float T,bool Compact)
+	{
+		// The coin already arrived. Keep its final face at the true hit
+		// while the trace clears from the first contact towards the second.
+		const FVector End=B.Pos+B.Velocity;
+		const double Fade=B.Scale.X*(1.-FMath::SmoothStep(.22,1.,double(T)));
+		CoinTrace(Run,B.Pos+B.Velocity*(.79*T*T),End,Fade,Compact);
+		FRotator Face=(End-Run.Sim.Input.View).Rotation();
+		Face.Roll=19.+T*91.;
+		const FVector At=End-Face.Vector()*(14.*B.Scale.X);
+		Run.Mark(TEXT("Coin"),At,FVector(5.5*Fade),FColor::Transparent,Face);
+		if (!Compact)
+		{
+			Run.Mark(TEXT("Glint"),At+Face.Quaternion().GetAxisZ()*(18.*Fade),
+				FVector(.48,2.4,1.6)*Fade,White,Face);
 		}
 	}
 
@@ -164,28 +227,39 @@ namespace ShiftInk
 		Run.Mark(TEXT("Glint"),Point-Face.Vector()*(2.5*Scale),FVector(.35,.64*Stretch,.66)*Scale,White,Face);
 	}
 
-	void Arc(FPixelRun& Run,const FShiftBurst& B,float T)
+	void Arc(FPixelRun& Run,const FShiftBurst& B,float T,bool Compact)
 	{
-		// A fixed set of kinks, a short yellow after-image, then a smaller
-		// return stroke. Both discharges end on the same recorded victim.
+		// Strike immediately. The brief second pulse begins at 214 ms,
+		// after even the longest coin impact (205 ms) has cleared.
 		const FVector Axis=B.Rot.Vector();
-		const FVector Side=FVector::CrossProduct(Axis,B.Velocity).GetSafeNormal(UE_SMALL_NUMBER,B.Rot.Quaternion().GetAxisZ());
-		const bool Second=T>.49f;
-		const double U=Second?(T-.49)/.51:T/.49;
-		const double Power=(Second?.80:1.)*(1.-U*U);
+		const FQuat Frame=B.Rot.Quaternion();
+		const FVector Side=FVector::CrossProduct(Axis,B.Velocity).GetSafeNormal(UE_SMALL_NUMBER,Frame.GetAxisZ());
+		const bool Second=T>=.62f;
+		const double U=Second?(T-.62)/.38:T/.62;
+		const double Power=Second?.94*(1.-FMath::SmoothStep(.28,1.,U)):1.-.85*FMath::SmoothStep(.14,.80,U);
 		const double S=B.Scale.X;
-		const double Bend=FMath::Min(58.*S,B.Velocity.Size()*.175)*(Second?-.70:1.);
+		const double Length=B.Velocity.Size();
+		const double Bend=FMath::Min(54.*S,Length*.18)*(Second?-.86:1.);
+		// A depth-aligned arc would otherwise collapse to a single line
+		// on the target. Lift the middle while keeping both true endpoints.
+		const double Overlap=FMath::Abs(FVector::DotProduct(Axis,B.Velocity))/FMath::Max(Length,1.);
+		const double Depth=FMath::SmoothStep(.54,.98,Overlap);
+		const FVector Arch=Frame.GetAxisZ()*.52+Frame.GetAxisY()*(B.Spin*.85);
+		// Give a simultaneous coin its own straight lane between targets.
+		// Only the middle bends of the electricity move out of its way.
+		const double Clear=B.Device==ETool::Gemini?FMath::Min(82.*S,.27*Length)*(1.-Depth):0.;
+		const FVector Lift=Arch*(FMath::Min(155.*S,.58*Length)*Depth)+Side*(B.Spin*Clear);
+		const double W=S*Power;
 		constexpr double Steps[]={0.,.20,.37,.55,.73,1.};
 		constexpr double Bends[]={0.,.79,-.54,.96,-.61,0.};
 		FVector From=B.Pos;
 		for (int I=1;I<=5;++I)
 		{
-			const FVector To=B.Pos+B.Velocity*Steps[I]+Side*(Bends[I]*Bend);
-			const double W=S*(Second?Power:.34+.66*Power);
-			Stroke(Run,From,To,15.*W,Violet);
-			const FVector Offset=-Axis*(7.*W);
-			Stroke(Run,From+Offset,To+Offset,9.5*W,(I%2==0 && U<.44)?White:Voltage);
-			if (U<.78 && I==(Second?2:3))
+			const FVector To=B.Pos+B.Velocity*Steps[I]+Side*(Bends[I]*Bend)+Lift*(4.*Steps[I]*(1.-Steps[I]));
+			if (!Compact) { Stroke(Run,From,To,18.*W,Indigo); }
+			const FVector Offset=-Axis*(9.*W);
+			Stroke(Run,From+Offset,To+Offset,11.*W,(I==(Second?4:2) && U<.44)?White:Voltage);
+			if (!Compact && U<.78 && I==(Second?2:3))
 			{
 				const FVector Root=To+Offset;
 				const FVector Joint=Root+Side*(.53*Bend)-B.Velocity*.036;
@@ -194,72 +268,238 @@ namespace ShiftInk
 			}
 			From=To;
 		}
+		// A socket at the source and a taller spark at the receiving end.
+		Run.Mark(TEXT("Chip"),B.Pos-Axis*(9.*W),FVector(12,17,17)*W,Voltage,B.Rot);
 		FRotator Face=B.Rot;
-		Face.Roll=Second?-29.:24.;
-		Spark(Run,From-Axis*8.,Face,4.6*S*Power,Voltage,.64);
+		Face.Roll=Second?-23.:17.;
+		Run.Mark(TEXT("Glint"),From-Axis*(12.*W),FVector(.61,2.8,4.6)*W,Voltage,Face);
 	}
 
-	void Blast(FPixelRun& Run,const FShiftBurst& B,float T)
+	// One vertical discharge per real weak-point strike. The source is
+	// independent of the number of neighbours caught in the discharge.
+	void Thunder(FPixelRun& Run,const FShiftBurst& B,float T,bool Compact)
 	{
-		// A compact pixel fireball splits into separate hot lobes, then
-		// cools to dark debris. Leave space between outward-moving streaks.
-		const FQuat Frame=B.Rot.Quaternion();
-		const FVector Front=-Frame.GetAxisX(),Right=Frame.GetAxisY(),Up=Frame.GetAxisZ();
-		const double R=B.Scale.X;
-		const double Open=1.-FMath::Square(1.-T);
-		const double Heat=1.-FMath::SmoothStep(.19,.86,double(T));
-		if (T<.50f)
+		const FVector ToEye=Run.Sim.Input.View-B.Pos;
+		const double Depth=FVector::DotProduct(-ToEye,Run.Sim.Input.Ray);
+		if (Depth<=110.) { return; }
+		const FVector Front=ToEye.GetSafeNormal();
+		const FVector Side=FVector::CrossProduct(Front,B.Velocity).GetSafeNormal();
+		const double Scale=FMath::Clamp(Depth/1120.,.32,1.6);
+		const double Power=1.-FMath::SmoothStep(.14,.83,double(T));
+		const double Width=Scale*Power;
+		// A single angular kink near the contact reads differently from
+		// the long, horizontal repeating zigzag of a chain arc.
+		const double Length=FMath::Max(1.,B.Velocity.Size());
+		const double Bend=FMath::Min(Length*.38,FMath::Min(B.Scale.X*.64,127.*Scale));
+		const FVector Corner=B.Pos+B.Velocity*(Bend/Length);
+		const FVector Edges[]={B.Pos,Corner-Side*(Bend*.32),
+			Corner+B.Velocity*(.26*Bend/Length)+Side*(Bend*.31),B.Pos+B.Velocity};
+		for (int32 I=0;I<3 && Width>.035;++I)
 		{
-			const double Flash=R*(1.-2.*T);
-			Run.Mark(TEXT("Chip"),B.Pos,FVector(.23,.41,.36)*Flash,Flame,B.Rot);
-			Spark(Run,B.Pos+Front*(.16*Flash),B.Rot,Flash*.029,Amber,1.52);
+			const FVector A=Edges[I],C=Edges[I+1];
+			if (!Compact) { Stroke(Run,A,C,19.*Width,Violet); }
+			const FVector Lift=Front*(10.*Width);
+			Stroke(Run,A+Lift,C+Lift,9.*Width,Compact?Lilac:White);
 		}
-		for (int I=0;I<7;++I)
+		// The diamond remains briefly after the stem fades. Keep the
+		// main hit and its damage number visible below the final bend.
+		const double Size=Scale*(1.-T*T);
+		const FVector SparkPos=B.Pos+Front*(11.*Size)+FVector(0,0,19.*Size);
+		Run.Mark(TEXT("SkySpark"),SparkPos,FVector(1.69*Size),FColor::Transparent,(-Front).Rotation());
+	}
+
+	void BladeCut(FPixelRun& Run,FShiftBurst& B,float T,bool Compact)
+	{
+		// Keep the cut on a charging target, even if it crosses the camera
+		// in a few frames. A lethal hit uses the last real contact instead.
+		const auto& S=Run.Sim;
+		const auto* Target=S.Mobs.FindByPredicate([&B](const FParcel& P){ return P.Id==B.Recipient; });
+		if (Target)
 		{
-			const double Angle=I*(2.*UE_DOUBLE_PI/7.)+.22;
-			const FVector Dir=Right*FMath::Cos(Angle)+Up*FMath::Sin(Angle);
-			const double Reach=R*(I%2?.84:1.);
-			const FVector At=B.Pos+Dir*(Reach*(.09+.28*Open))+Up*(R*.18*T);
-			const double Puff=Reach*(.11+.09*Open)*(1.-T*T);
-			Run.Mark(TEXT("Chip"),At,FVector(.63,1.,.91)*Puff,T<.37f?Ember:(T<.64f?Charcoal:Shell),B.Rot);
-			if (Heat>.02)
+			B.Pos=Target->Center();
+			if (S.BetweenHeroAndCamera(*Target)) { return; }
+		}
+		const FVector View=B.Pos-S.Input.View;
+		const double Depth=FVector::DotProduct(View,S.Input.Ray);
+		if (Depth<=115. || !S.ViewVisible(S.Input.View,B.Pos)) { return; }
+
+		// The tangent is fixed at contact. Only project it into the new
+		// view, never infer the stroke direction from the camera or aim.
+		const FVector Eye=View.GetSafeNormal();
+		const FVector Tangent=B.Rot.Vector();
+		const FQuat Face=View.Rotation().Quaternion();
+		const FVector Up=Face.GetAxisZ(),Right=Face.GetAxisY();
+		const double Along=FVector::DotProduct(Eye,Tangent);
+		const FVector Across=Tangent-Eye*Along;
+		const double Projection=Across.Size();
+		const FVector Side=-B.Velocity.GetSafeNormal();
+		const double Radius=FMath::Min(B.Scale.Y,Depth*.25);
+		const double X=FVector::DotProduct(Side,Right)*.64;
+		const double Z=FMath::Clamp(FVector::DotProduct(Side,Up)*.41-.22,-.51,-.12);
+		const FVector At=B.Pos-Eye*(Radius+8.)+(Right*X+Up*Z)*Radius;
+		const double Sweep=1.-FMath::Square(1.-T);
+		// Trim only the decorative slash when a living face crosses the
+		// reticle. The rotating mesh stays at its actual contact radius.
+		const double AimGap=FVector::CrossProduct(View,S.Input.Ray).Size();
+		const double Clear=Target && Target->Alive()?1.-FMath::SmoothStep(.5*Radius,1.25*Radius,AimGap):0.;
+		const double Width=B.Scale.X*FMath::Clamp(Depth/680.,.28,1.12)*(1.-FMath::SmoothStep(.29,1.,double(T)))*
+			(1.-.51*Clear);
+		if (Projection<.065)
+		{
+			// A head-on blade has no reliable direction in the image.
+			Run.Mark(TEXT("Glint"),At,FVector(.52,1.8,1.8)*Width,Mint,Face.Rotator());
+			return;
+		}
+		const FVector Dir=Across/Projection;
+		const FVector Normal=FVector::CrossProduct(Eye,Dir);
+		const double Length=B.Scale.X*FMath::Min(Depth*.156,Radius*1.22)*FMath::Clamp(Projection*1.85,.18,1.);
+		const FVector Tip=At+Dir*(Length*(.79*Sweep+.21));
+		const FVector Tail=FMath::Lerp(At+Dir*(Length*(1.22*Sweep-.68)),Tip,.63*Clear);
+		// A dark edge survives both pale flash and mint-coloured armour.
+		// The narrow hot tip leads two much smaller, directional chips.
+		const FVector Lift=-Eye*(9.*Width);
+		Stroke(Run,Tail,Tip,17.*Width,Shell);
+		Stroke(Run,Tail+Lift,Tip+Lift,9.5*Width,Mint);
+		const FVector Hot=Lift-Eye*(5.*Width);
+		Stroke(Run,FMath::Lerp(Tail,Tip,.56+.22*Clear)+Hot,Tip+Hot,5.5*Width,White);
+		if (Compact || B.Scale.X<1. || Projection<.12 || Clear>.5) { return; }
+		for (double Sign:{-1.,1.})
+		{
+			const FVector Out=Dir+Normal*(Sign*.51);
+			const FVector Chip=Tip+Lift+Out*((6.+29.*Sweep)*Width);
+			Stroke(Run,Chip,Chip+Out*((Sign>0?18.:11.)*Width),6.4*Width,Sign>0?Honey:Ice);
+		}
+	}
+
+	void PerkHit(FPixelRun& Run,FShiftBurst& B,float T,bool Compact)
+	{
+		if (B.PerkSource==EPerkSource::Orbit) { BladeCut(Run,B,T,Compact); return; }
+		if (B.PerkSource==EPerkSource::Trail)
+		{
+			// Stay at the victim's feet as it leaves the patch. A lethal
+			// tick retains the last real foot position.
+			if (const auto* Target=Run.Sim.Mobs.FindByPredicate([&B](const FParcel& P){ return P.Id==B.Recipient; }))
 			{
-				Run.Mark(TEXT("Chip"),At+Front*(.38*Puff)-Dir*(.14*Puff),FVector(.45,.80,.81)*Puff*Heat,
-					T<.26f?(I%2?White:Honey):(T<.48f?Flame:Ember),B.Rot);
+				B.Pos=Target->Base();
 			}
-			if (T>.66f) { continue; }
-			const FVector Tip=B.Pos+Dir*(Reach*(.31+.55*Open));
-			if (Tip.Z>0. && Run.Sim.Visible(B.Pos,Tip))
+		}
+		const FVector View=B.Pos-Run.Sim.Input.View;
+		const double Depth=FVector::DotProduct(View,Run.Sim.Input.Ray);
+		if (Depth<=85.) { return; }
+		const FRotator Face=View.Rotation();
+		const FVector Right=Face.Quaternion().GetAxisY(),Up=Face.Quaternion().GetAxisZ();
+		const double Size=FMath::Clamp(Depth/1140.,.27,1.43);
+		const double Fade=Size*(1.-T*T);
+		const double Open=1.-FMath::Square(1.-T);
+		const FVector At=B.Pos-Face.Vector()*FMath::Min(B.Scale.Y+5.,Depth*.16);
+		if (B.PerkSource==EPerkSource::Trail)
+		{
+			// Bias the sparks towards the patch that dealt damage. Keep
+			// them above the floor lines, clear of the yellow warning ring.
+			const double Side=FMath::Clamp(FVector::DotProduct(-B.Velocity,Right),-.55*B.Scale.Y,.55*B.Scale.Y);
+			const FVector Foot=B.Pos-View.GetSafeNormal2D()*(B.Scale.Y*.82)+Right*Side;
+			for (int I=0;I<(Compact?2:3);++I)
 			{
-				Stroke(Run,Tip-Dir*(Reach*.24*Heat),Tip,Reach*.055*Heat,T<.25f?Honey:Flame);
+				const double Sign=I==2?0.:(I?1.:-1.);
+				const FVector Ash=Foot+Right*(Sign*(11.+24.*Open)*Size)+
+					FVector(0,0,13.+(I==2?62.:I?36.:46.)*Open*Size);
+				Run.Mark(TEXT("Chip"),Ash,FVector(9,10,22)*Fade,I==2?Flame:Red,FRotator(0,Face.Yaw,Sign*19.));
+			}
+		}
+		else if (B.PerkSource==EPerkSource::Thunder)
+		{
+			// Only actual victims receive the small secondary spark.
+			const FVector Edge=At+Right*(B.Scale.Y*.53)+Up*(Open*16.*Size);
+			Run.Mark(TEXT("SkySpark"),Edge,FVector(1.08*Fade),FColor::Transparent,Face);
+		}
+		else if (B.PerkSource==EPerkSource::Drone)
+		{
+			// Hold the actual source for the opening 52 ms. Retracting from
+			// the first substep can leave a visible gap beside the emitter.
+			const FVector Source=B.Pos-B.Velocity;
+			const FVector Start=Source+B.Velocity*(.83*FMath::SmoothStep(.45,1.,double(T)));
+			if (!Compact) { Stroke(Run,Start,B.Pos,6.3*Fade,Surf); }
+			const FVector Lift=-Face.Vector()*(3.5*Fade);
+			Stroke(Run,Start+Lift,B.Pos+Lift,3.5*Fade,Ice);
+			Run.Mark(TEXT("Glint"),At,FVector(.45,1.7,1.7)*Fade,Honey,Face);
+		}
+	}
+
+	void Blast(FPixelRun& Run,const FShiftBurst& B,float T,bool Compact)
+	{
+		// Broken hot fronts, never a filled fireball. The elevated wave
+		// leaves the reticle, nearby feet and floor warnings unobstructed.
+		const FQuat Frame=B.Rot.Quaternion();
+		const FVector Right=Frame.GetAxisY(),Up=Frame.GetAxisZ(),Front=-Frame.GetAxisX();
+		const double Depth=FVector::Distance(B.Pos,Run.Sim.Input.View);
+		const double Radius=FMath::Min(B.Scale.X,Depth*.34);
+		const double Open=1.-FMath::Square(1.-T);
+		const double Reach=Radius*(.26+.69*Open);
+		const double Heat=1.-FMath::SmoothStep(.29,1.,double(T));
+		const double Width=FMath::Min(Radius*.084,Depth*.016)*Heat;
+		const double Lower=FMath::SmoothStep(675.,1050.,Depth);
+		const int32 Count=Compact?6:12;
+		for (int32 I=0;I<Count;++I)
+		{
+			const double A=2.*UE_DOUBLE_PI*I/Count+.12;
+			const double X=FMath::Cos(A),Y=FMath::Sin(A);
+			if (Y<-.12 && Lower<.18) { continue; }
+			const double Height=Y>0.?.62:.34+.06*Lower;
+			const FVector Direction=Right*X+Up*(Y*Height);
+			const FVector Tangent=-Right*Y+Up*(X*Height);
+			const FVector Edge=B.Pos+Direction*Reach;
+			const FVector Half=Tangent*(Reach*(Compact?.31:.184));
+			if (Edge.Z-FMath::Abs(Half.Z)<35.+Width || !Run.Sim.Visible(B.Pos,Edge) ||
+				!Run.Sim.Visible(B.Pos,Edge-Half) || !Run.Sim.Visible(B.Pos,Edge+Half)) { continue; }
+			Stroke(Run,Edge-Half,Edge+Half,Width,Flame);
+			if (!Compact)
+			{
+				const FVector Lip=Edge+Front*(Width*.49)+Direction*(Width*.35);
+				Stroke(Run,Lip-Half*.86,Lip+Half*.65,Width*.57,T<.34f?Honey:Amber);
 			}
 		}
 	}
 
-	void SplashHit(FPixelRun& Run,const FShiftBurst& B,float T)
+	void SplashHit(FPixelRun& Run,const FShiftBurst& B,float T,bool Compact)
 	{
 		const double S=B.Scale.X*(1.-T*T);
 		const FVector Direction=B.Velocity.GetSafeNormal();
 		const FVector At=B.Pos+Direction*(T*26.*B.Scale.X);
+		if (B.Ink==Flame)
+		{
+			// Only an actual explosion victim lights up. Both edges flash on
+			// the damage frame, independently of the expanding wave's age.
+			const FVector Right=B.Rot.Quaternion().GetAxisY();
+			const FVector Up=B.Rot.Quaternion().GetAxisZ();
+			for (double Side:{-1.,1.})
+			{
+				const FVector Edge=B.Pos+Right*(Side*B.Scale.Y*(.72+.27*T));
+				Stroke(Run,Edge-Up*(21.*S),Edge+Up*(21.*S),13.*S,Flame);
+				if (!Compact) { Stroke(Run,Edge,Edge-Right*(Side*17.*S),10.*S,Honey); }
+			}
+			if (!Compact) { Stroke(Run,At-Direction*(54.*S),At,9.*S,Flame); }
+			return;
+		}
 		Spark(Run,At,B.Rot,3.15*S,B.Ink,.70);
 		Stroke(Run,At-Direction*(52.*S),At,9.*S,B.Ink);
 	}
 
 	void Fracture(FPixelRun& Run,const FShiftBurst& B,float T)
 	{
-		// The body has left the stage. A compact jagged cut outlines the
-		// two halves only until their physical fragments have separated.
-		const FVector Right=B.Rot.Quaternion().GetAxisY(),Up=B.Rot.Quaternion().GetAxisZ();
-		const double R=B.Scale.X;
-		const double Width=R*.17*(1.-T*T);
-		for (double Sign:{-1.,1.})
+		// Three chipped corners open a hole through the shell. The long
+		// zigzag silhouette is reserved for an actual lightning strike.
+		const double R=FMath::Min(B.Scale.X,FVector::Distance(B.Pos,Run.Sim.Input.View)*.13);
+		const double Open=1.-FMath::Square(1.-T);
+		for (int I=0;I<3;++I)
 		{
-			const FVector Edge=B.Pos+Right*(Sign*R*(.08+.72*T));
-			const FVector A=Edge+Up*(R*.92)+Right*(R*.27);
-			const FVector D=Edge-Up*(R*.93)-Right*(R*.32);
-			Stroke(Run,A,Edge-Right*(R*.16),Width,White);
-			Stroke(Run,Edge-Right*(R*.16),Edge+Right*(R*.22),Width,B.Ink);
-			Stroke(Run,Edge+Right*(R*.22),D,Width,White);
+			FRotator Face=B.Rot;
+			Face.Roll=I*120.+19.+Open*27.;
+			const FVector Out=Face.Quaternion().GetAxisZ();
+			const double S=R*(1.-T*T)*(I==1?.76:1.);
+			const FVector Edge=B.Pos+Out*((.23+.68*Open)*R);
+			Run.Mark(TEXT("Chip"),Edge,FVector(.22,.45,.29)*S,B.Ink,Face);
+			Run.Mark(TEXT("Chip"),Edge+Face.RotateVector(FVector(-.08,.11,-.16)*S),
+				FVector(.14,.23,.21)*S,White,Face);
 		}
 	}
 
@@ -274,6 +514,19 @@ namespace ShiftInk
 			const FVector Tip=A+(Right*.8+Up*.45)*((27.-5.*I)*(1.-T*T));
 			Stroke(Run,A,Tip,6.*(1.-T*T),I==1 && T<.36f?White:Red);
 		}
+	}
+
+	// One bent sheet and a detached droplet. Carry the velocity along
+	// the lip first, then kick upwards and break into foam.
+	void Spray(FPixelRun& Run,FVector Base,FVector Out,FVector Curl,double Reach,double Strength,double Open)
+	{
+		const FVector Joint=Base+(Out*.52+Curl*.21+FVector::UpVector*.16)*Reach;
+		const FVector Tip=Joint+(Out*.22+Curl*.32+FVector::UpVector*.51)*Reach;
+		const FVector Drop=Tip+(Out*.31+Curl*.17+FVector::UpVector*(.19+.31*Open))*Reach;
+		if (!Run.Sim.Visible(Base,Drop)) { return; }
+		Stroke(Run,Base,Joint,15.*Strength,Surf);
+		Stroke(Run,Joint,Tip,11.*Strength,Mint);
+		Run.Mark(TEXT("Chip"),Drop,FVector(11.,11.,14.)*Strength,Foam);
 	}
 
 	void Vortex(FPixelRun& Run,const FFlight& F)
@@ -307,7 +560,7 @@ namespace ShiftInk
 		}
 		if (F.bStationary && !F.bSecondary && F.StationaryTime<.10f)
 		{
-			Run.Sfx(TEXT("Gather"),.31f,1.f,.28f);
+			Run.Sfx(TEXT("Gather"),.24f,1.f,.28f);
 		}
 		if (Depth<110. || Scale<.21) { return; }
 		// A pair of swept-back whitecaps makes the moving column read as
@@ -316,7 +569,7 @@ namespace ShiftInk
 		{
 			const FVector Forward=F.Velocity.GetSafeNormal();
 			const FVector Side=FVector::CrossProduct(FVector::UpVector,Forward).GetSafeNormal();
-			const double SpeedLine=FMath::Min(double(F.Travelled)*.72,F.bTurned?62.:131.);
+			const double SpeedLine=FMath::Min(double(F.Travelled)*.72,TurnedVortex(F)?62.:131.);
 			const double Reach=Width*86.;
 			for (double Sign:{-1.,1.})
 			{
@@ -329,22 +582,18 @@ namespace ShiftInk
 		}
 		if (F.bStationary && F.StationaryTime<.19f && !F.bSecondary)
 		{
-			// A single splash on braking. The middle stays open and the
-			// jets stay inside the simulated radius, even beside cover.
+			// Follow the two broken lips of the Blender mesh, not the much
+			// larger damage radius. This keeps heavy, close splashes attached.
 			const double U=F.StationaryTime/.19;
 			const double Open=1.-FMath::Square(1.-U);
-			const double Kick=Scale*(.42+.58*Near);
-			const FVector ViewSide=FromView.Rotation().Quaternion().GetAxisY();
-			for (double Sign:{-1.,1.})
+			const double Strength=FMath::Min(Scale,Depth/600.)*(1.-U*U);
+			const double Reach=FMath::Min(Width*71.,Depth*.058)*(.71+.29*Open);
+			for (int I=0;I<2;++I)
 			{
-				const FVector Dir=ViewSide*Sign;
-				const FVector Edge=Eye+Dir*(Radius*(.31+.33*Open)*Kick);
-				const FVector Tip=Edge+(Dir*.21+FVector::UpVector*.47)*(Radius*Kick);
-				if (!Run.Sim.Visible(Eye,Tip)) { continue; }
-				const double Strength=Kick*(1.-U*U);
-				Stroke(Run,Edge,Tip,16.*Strength,Blue);
-				Stroke(Run,Edge+Dir*(9.*Kick),Tip+Dir*(9.*Kick),9.*Strength,Foam);
-				Run.Mark(TEXT("Chip"),Tip+FVector(0,0,18.*Kick),FVector(12.)*Strength,Mint);
+				const FVector Out=Frame.RotateVector(FRotator(0,I?225.:79.5,0).Vector());
+				const FVector Curl=FVector::CrossProduct(Out,FVector::UpVector);
+				const FVector Lip=Eye+Out*((I?88.:80.)*Width)+FVector(0,0,(I?83.:74.5)*Height);
+				if (Run.Sim.Visible(Eye,Lip)) { Spray(Run,Lip,Out,Curl,Reach,Strength,Open); }
 			}
 		}
 		// A couple of loose spray pixels turn independently of the body.
@@ -388,7 +637,7 @@ namespace ShiftInk
 		if (B.Device==ETool::Falcon)
 		{
 			const FVector Hinge=B.Pos+Axis*(9.+10.*Open);
-			const double S=B.Scale.X>1.?1.24:1.;
+			const double S=B.Scale.X>1.?.89:.76;
 			const FVector Scale(.68,.68+.33*Open,.65*Fade);
 			const FVector Rise=B.Rot.Quaternion().GetAxisZ()*((9.+6.*Open)*S);
 			FRotator Under=B.Rot;
@@ -396,13 +645,13 @@ namespace ShiftInk
 			Run.Mark(TEXT("RushWing"),Hinge+Rise,Scale*S,Coral,B.Rot);
 			Run.Mark(TEXT("RushWing"),Hinge-Rise,Scale*S,FColor(216,48,70),Under);
 			Face.Roll=16.;
-			Spark(Run,Hinge,Face,1.64*Fade*S,Coral,1.57);
+			Spark(Run,Hinge,Face,1.32*Fade*S,Coral,1.28);
 			Stroke(Run,Hinge,Hinge+Axis*((52.-29.*Open)*S),8.*Fade*S,White);
 			if (B.Scale.X>1.)
 			{
 				FRotator Burst=B.Rot;
 				Burst.Roll=45.;
-				Rim(Run,Hinge+Burst.Vector()*10.,Burst,12.+10.*Open,FVector(6,5,9)*Fade,Honey);
+				Rim(Run,Hinge+Burst.Vector()*10.,Burst,(12.+10.*Open)*S,FVector(6,5,9)*Fade*S,Honey);
 			}
 			return;
 		}
@@ -441,7 +690,7 @@ namespace ShiftInk
 		}
 	}
 
-	void Contact(FPixelRun& Run,const FShiftBurst& B,float T)
+	void Contact(FPixelRun& Run,const FShiftBurst& B,float T,bool Compact)
 	{
 		const double Open=1.-FMath::Square(1.-T);
 		const double Size=B.Scale.X;
@@ -449,34 +698,92 @@ namespace ShiftInk
 		FRotator Face=B.Rot;
 		if (B.bSecondary)
 		{
-			// Side hits must not resemble a full solar splash or a second
-			// primary hit. Echoes close in cyan and split hits in coral.
-			const FColor Tint=B.bEcho?Foam:Coral;
+			// A split shot has a smaller coral spark than the main impact.
 			Face.Roll=31.;
-			Run.Mark(TEXT("Glint"),B.Pos,FVector(.6,2.25,2.25)*Fade,Tint,Face);
+			Run.Mark(TEXT("Glint"),B.Pos,FVector(.6,2.25,2.25)*Fade,Coral,Face);
+			if (Compact) { return; }
 			for (double Side:{-1.,1.})
 			{
 				const FVector Offset=Face.RotateVector(FVector(0,Side*(16.+Open*21.),Open*13.-3.)*Size);
-				Run.Mark(TEXT("Chip"),B.Pos+Offset,FVector(5,9,13)*Fade,Tint,Face);
+				Run.Mark(TEXT("Chip"),B.Pos+Offset,FVector(5,9,13)*Fade,Coral,Face);
 			}
 			return;
 		}
+		// One hard contact per projectile. Open the centre again before
+		// the enemy's recoil reaches its peak, so the next shot is legible.
+		const bool Gold=B.Device==ETool::Gemini;
+		const bool Wet=B.Device==ETool::Tide;
+		const FColor Tint=Gold?Flame:(Wet?Blue:Coral);
+		const FVector Point=B.Pos-Face.Vector()*(6.*Size);
+		if (B.Device==ETool::Falcon && !B.bCore && B.Recipient!=INDEX_NONE)
+		{
+			// Keep the contact short enough to clear before the next fast
+			// shot. Peel three chips from the shell in the recoil direction.
+			Face.Roll=23.;
+			Spark(Run,Point,Face,3.1*Size*(1.-FMath::SmoothStep(.1,.55,double(T))),Coral);
+			const FVector Right=B.Rot.Quaternion().GetAxisY(),Up=B.Rot.Quaternion().GetAxisZ();
+			for (int I=0;I<(Compact?2:3);++I)
+			{
+				const double Sign=I==0?-1.:1.;
+				const FVector Out=Right*(Sign*(I==2?.58:1.))+Up*(I==2?-.71:(I==0?.56:.29));
+				const FVector Chip=Point+(Out*(13.+52.*Open)+B.Velocity*(23.*Open))*Size;
+				Run.Mark(TEXT("Chip"),Chip,FVector(19,11,13)*Fade,I==2?Shell:B.Ink,Out.Rotation());
+			}
+			return;
+		}
+		if (Gold && !B.bCore && B.Recipient!=INDEX_NONE)
+		{
+			// No centre star on a surviving body hit, even in the first
+			// frame. Two gold arcs flare out past the edges of the face.
+			const FVector Right=Face.Quaternion().GetAxisY(),Up=Face.Quaternion().GetAxisZ();
+			const double Force=Size*(1.-FMath::SmoothStep(.24,.82,double(T)));
+			const double Spread=FMath::Max(35.*Size,.67*B.Scale.Y)+46.*Size*Open;
+			for (double Sign:{-1.,1.})
+			{
+				const FVector Side=Right*Sign;
+				const FVector Root=Point+Side*Spread-B.Velocity*(20.*Size*Open);
+				const FVector Bend=Root+Side*(15.*Force);
+				const FVector Lift=-Face.Vector()*(7.*Force);
+				for (double Z:{-1.,1.})
+				{
+					const FVector Tip=Root+Up*(Z*32.*Force);
+					if (!Compact) { Stroke(Run,Tip,Bend,14.*Force,Copper); }
+					Stroke(Run,Tip+Lift,Bend+Lift,9.*Force,Z>0.?Honey:Amber);
+				}
+			}
+			return;
+		}
+		const double Snap=1.-FMath::SmoothStep(.18,.58,double(T));
+		if (B.bCore)
+		{
+			// A dark edge survives a white shell flash. Four disconnected
+			// gold facets shoot out of the weak point and leave the face open.
+			FRotator Tilt=Face;
+			Tilt.Roll=45.;
+			if (Snap>.02)
+			{
+				Run.Mark(TEXT("Glint"),Point,FVector(.38,6.9,6.9)*Size*Snap,Charcoal,Tilt);
+				Spark(Run,Point-Face.Vector()*(6.*Size),Tilt,5.73*Size*Snap,Amber);
+			}
+			if (!Compact)
+			{
+				Rim(Run,Point,Tilt,Size*(28.+66.*Open),FVector(10,15,37)*Fade,T<.4f?Honey:Amber);
+			}
+		}
+		else if (Snap>.02)
+		{
+			FRotator Tilt=Face;
+			Tilt.Roll=Gold?9.:(Wet?-18.:23.);
+			const double Hit=(Gold?5.6:(Wet?4.74:4.08))*Size*Snap;
+			Spark(Run,Point,Tilt,Hit,Tint,Gold?1.44:1.28);
+		}
+		if (Compact) { return; }
 		if (B.Device==ETool::Gemini)
 		{
-			// Land supplies the full solar seal on both scenery and enemies.
-			// A direct core adds only a brief central diamond.
-			if (B.bCore)
-			{
-				Face.Roll=45.;
-				Spark(Run,B.Pos-Face.Vector()*10.,Face,5.55*Fade,Amber);
-				Rim(Run,B.Pos,Face,Size*(51.+48.*Open),FVector(9,12,31)*Fade,Honey);
-				return;
-			}
 			Face.Roll=8+24*Open;
 			const double Radius=(.74+.43*Open)*Size;
 			if (T<.65f) { Run.Mark(TEXT("SunSeal"),B.Pos,FVector(Radius),FColor::Transparent,Face); }
-			else { Rim(Run,B.Pos,Face,(60+23*Open)*Size,FVector(7,8,24)*Fade,Honey); }
-			if (T<.43f) { Spark(Run,B.Pos,Face,5.6*Fade,Flame,1.48); }
+			else if (!B.bCore) { Rim(Run,B.Pos,Face,(60+23*Open)*Size,FVector(7,8,24)*Fade,Honey); }
 			for (int I=0;I<6;++I)
 			{
 				Face.Roll+=60.;
@@ -489,17 +796,11 @@ namespace ShiftInk
 		{
 			// Two short banks of spray peel up and out. The moving wave
 			// already describes the coverage, so don't add a second circle.
-			FRotator Tilt=Face;
-			Tilt.Roll=-18.;
-			Spark(Run,B.Pos,Tilt,4.45*Fade,Blue,1.18);
 			for (double Side:{-1.,1.})
 			{
-				const double Offset=FMath::Min(B.Scale.Y*.72,53.*Size)+27.*Open*Size;
-				const FVector Edge=B.Pos+Face.RotateVector(FVector(0,Side*Offset,(27*Open-16)*Size));
-				const FVector Tip=Edge+Face.RotateVector(FVector(-18,Side*29,48)*Size);
-				Stroke(Run,Edge,Tip,14.*Fade,Mint);
-				Stroke(Run,Tip,Tip+Face.RotateVector(FVector(-9,Side*4,19)*Size),9.*Fade,Foam);
-				Run.Mark(TEXT("Chip"),Tip+Face.RotateVector(FVector(0,Side*12,34*Open)*Size),FVector(11)*Fade,Foam,Face);
+				const double Offset=FMath::Min(B.Scale.Y*.63,39.*Size)+19.*Open*Size;
+				const FVector Edge=B.Pos+Face.RotateVector(FVector(0,Side*Offset,(14.*Open-18.)*Size));
+				Spray(Run,Edge,Face.Quaternion().GetAxisY()*Side,-Face.Vector(),(38.+17.*Open)*Size,Fade,Open);
 			}
 		}
 		else
@@ -507,7 +808,6 @@ namespace ShiftInk
 			const FVector Spread(Size,(2.08+1.33*Open)*Size,1.8*Fade);
 			Run.Mark(TEXT("RushWing"),B.Pos,Spread,FColor::Transparent,Face);
 			Face.Roll=23.;
-			Spark(Run,B.Pos-Face.Vector()*8.,Face,3.61*Fade,Coral,1.37);
 			for (double Sign:{-1.,1.})
 			{
 				const FVector Dir=Face.Quaternion().GetAxisZ()*Sign;
@@ -515,130 +815,93 @@ namespace ShiftInk
 				Stroke(Run,Start,Start+Dir*(44.*Fade),8.5*Fade,Ice);
 			}
 		}
-		if (B.bCore)
-		{
-			Face.Roll=45.;
-			Rim(Run,B.Pos,Face,Size*(39+57*Open),FVector(8,12,31)*Fade,Amber);
-			Spark(Run,B.Pos-Face.Vector()*14.,Face,4.8*Fade,Amber);
-		}
 	}
 
-	// Ease in screen space so a distant receipt does not spend the whole
-	// return hiding under the reticle, then jump into the player's hand.
-	void Receipt(FPixelRun& Run,const FShiftBurst& B,float T)
+	bool FloorWarning(const FSimulation& S,const FVector& At)
 	{
-		const FVector Eye=Run.Sim.Input.View;
-		const FVector End=Run.Sim.Input.Origin;
-		const double Far=FMath::Max(1.,FVector::Distance(Eye,B.Pos));
-		const double Near=FMath::Max(1.,FVector::Distance(Eye,End));
-		// Bend towards the hand, away from the column of rising amounts.
-		const FVector Bend=B.Rot.RotateVector(FVector(0,B.Spin*.67,.71))*FMath::Min(79.,FVector::Distance(B.Pos,End)*.12);
-		const auto Point=[&](double Step)
+		for (const auto& F:S.Flights)
 		{
-			const double U=FMath::Clamp(Step,0.,1.);
-			const double Alpha=U*Far/((1.-U)*Near+U*Far);
-			return FMath::Lerp(B.Pos,End,Alpha)+Bend*(4.*Alpha*(1.-Alpha));
-		};
-		const double U=FMath::Lerp(double(T),FMath::SmoothStep(0.,1.,double(T)),.45);
-		const FVector Here=Point(U);
-		const double Size=FMath::Clamp(FVector::Distance(Eye,Here)/945.,.2,1.62);
-		const double Fade=1.-FMath::SmoothStep(.72,1.,double(T));
-		FRotator Face=(Eye-Here).Rotation();
-		Face.Roll=B.Spin*(13.-24.*U);
-		Run.Mark(TEXT("ReturnSlip"),Here,FVector(Size*Fade),FColor::Transparent,Face);
-		for (int I=0;I<3;++I)
-		{
-			const double Back=U-.045-I*.14;
-			if (Back<=0.) { break; }
-			Stroke(Run,Point(Back),Point(Back-.10),B.Scale.Y*Size*Fade*(1.-I*.18),I?B.Ink:Foam);
+			if (F.Type==EShot::Drop && F.Delay<=0.f &&
+				FVector::DistSquared2D(F.Landing,At)<FMath::Square(DangerRadius+40.f)) { return true; }
 		}
+		for (const auto& P:S.Mobs)
+		{
+			if (P.Act!=EAct::Tell) { continue; }
+			if (P.Type==EKind::Runner || P.Type==EKind::Crab)
+			{
+				const FVector Span=P.Target-P.Pos;
+				const FVector Axis=Span.GetSafeNormal2D();
+				const double Along=FMath::Clamp(FVector::DotProduct(At-P.Pos,Axis),0.,Span.Size2D());
+				const FVector Closest=P.Pos+Axis*Along;
+				if (FVector::DistSquared2D(At,Closest)<FMath::Square(P.Type==EKind::Crab?173.:135.)) { return true; }
+			}
+			else if ((P.Type==EKind::Whale || (P.Type==EKind::Boss && P.Shots%2)) &&
+				FVector::DistSquared2D(P.Target,At)<FMath::Square(DangerRadius+40.f)) { return true; }
+		}
+		return false;
 	}
 
-	// Special events carry the actual beneficiary's parcel id. Follow its
-	// moving outside edge, and retire a stamp as soon as it has been posted.
-	void Special(FPixelRun& Run,const FShiftBurst& B,float T)
+	// The simulation owns every origin and lifetime. No decorative copies
+	// across gaps, behind closed blades, or in a guessed direction of fire.
+	void PerkActors(FPixelRun& Run,bool Compact)
 	{
-		const FParcel* Parcel=Run.Sim.Mobs.FindByPredicate([&B](const FParcel& P){ return P.Id==B.Recipient; });
-		const bool bEbb=B.Form==EForm::Ebb;
-		if (!bEbb && (!Parcel || Parcel->Stamps<B.StampEnd || B.StampFirst>=B.StampEnd)) { return; }
-		const FVector Eye=Run.Sim.Input.View;
-		const FVector Center=Parcel?Parcel->Center():B.Pos;
-		const double Radius=B.Scale.X;
-		if (FVector::DotProduct(Center-Eye,Run.Sim.Input.Ray)<=Radius+48.) { return; }
-		const FRotator Face=(Center-Eye).Rotation();
-		const FQuat Frame=Face.Quaternion();
-		const FVector Surface=Center-Frame.GetAxisX()*(Radius+7.);
-		const double Size=FMath::Clamp(FVector::Distance(Surface,Eye)/1100.,.32,1.65);
-		const double Side=B.Spin;
-		const FVector Stop=Surface+Frame.RotateVector(FVector(0,Side*(Radius*.94+9.*Size),15.*Size));
-		const double Arrive=B.Device==ETool::Tide?.48:(B.Device==ETool::Falcon?.34:.46);
-		const double U=FMath::SmoothStep(0.,Arrive,double(T));
-		const double Fade=1.-FMath::SmoothStep(.69,1.,double(T));
-		if (B.Device==ETool::Tide)
+		const FSimulation& S=Run.Sim;
+		if (!S.Playing()) { return; }
+		const auto Depth=[&S](const FVector& At){ return FVector::DotProduct(At-S.Input.View,S.Input.Ray); };
+		if (S.Has(EPerk::Orbit))
 		{
-			// Only a single resolved contact may call the crests back.
-			// The two banks converge beside the face, never across it.
-			const bool bRepeated=bEbb && Run.Numbers.ContainsByPredicate([&B](const FShiftLabel& N)
+			// The authored blade spans 75.71 cm. Match the active contact
+			// radius, including the large-projectile upgrade, before near fade.
+			const double Radius=OrbitBladeRadius*(S.Has(EPerk::HeavyShot)?HeavyScale:1.f);
+			for (int32 Blade=0;Blade<2;++Blade)
 			{
-				return N.bEbb && N.ParcelId==B.Recipient && N.T<.24f && N.Hits>1;
-			});
-			const double R=Radius+(4.+(bRepeated?26.:41.)*(1.-U))*Size;
-			for (double Sign:{-1.,1.})
-			{
-				FRotator Arc=Face;
-				Arc.Roll=Sign*90.;
-				DrawCrest(Run,Surface,Arc,R,(.78-.23*U)*Size*Fade,(bRepeated?.63:.94)*Size*Fade);
-			}
-			if (bRepeated || T<Arrive-.09) { return; }
-		}
-		else if (T<Arrive)
-		{
-			const bool bForward=B.Device==ETool::Falcon;
-			const FVector Start=B.Pos-Frame.GetAxisX()*(bForward?55.:8.);
-			const double Distance=FVector::Distance(Start,Stop);
-			const FVector Lift=Frame.GetAxisZ()*FMath::Min(39.*Size,Distance*.24);
-			const FVector Fold=(Start+Stop)*.5+Lift;
-			const auto Path=[&](double Step)
-			{
-				const double A=FMath::Clamp(Step,0.,1.);
-				if (!bForward) { return FMath::Lerp(Start,Stop,A)+Lift*(4.*A*(1.-A)); }
-				return A<.5?FMath::Lerp(Start,Fold,A*2.):FMath::Lerp(Fold,Stop,A*2.-1.);
-			};
-			// A broken paper trail points back to the previous recipient.
-			// Gemini releases one fleck from the seal, never a second coin.
-			// A recall can happen on the next tick. Begin at the fold so the
-			// first frame already shows a direction outside the impact.
-			const double Step=FMath::Min(.17,64.*Size/FMath::Max(1.,Distance));
-			const double Lead=.5+.5*U;
-			const FVector Head=Path(Lead);
-			Stroke(Run,Head,Path(Lead-Step),7.*Size,bForward?Coral:Amber);
-			Stroke(Run,Path(Lead-Step*1.35),Path(Lead-Step*2.15),4.3*Size,bForward?Ice:Honey);
-			const double Tip=.83+.17*U;
-			Stroke(Run,Path(Tip),Path(Tip-Step*.64),4.*Size*(1.-U),bForward?Coral:Amber);
-			FRotator Tilt=Face;
-			Tilt.Roll=Side*(bForward?61.:45.);
-			Run.Mark(TEXT("Chip"),Head,FVector(5,18,12)*Size,bForward?Coral:Honey,Tilt);
-			if (bForward)
-			{
-				Run.Mark(TEXT("Chip"),Head+Tilt.RotateVector(FVector(-2,5,4)*Size),FVector(4,8,6)*Size,Ice,Tilt);
+				if (!S.OrbitOpen(Blade)) { continue; }
+				const FVector At=S.OrbitPoint(Blade);
+				const double Distance=Depth(At);
+				if (Distance<90.) { continue; }
+				const double Scale=(2.*Radius/75.71)*FMath::Clamp(Distance/340.,.32,1.);
+				const FRotator Spin(0,FMath::Fmod(S.Age*672.f+Blade*43.f,360.f),0);
+				Run.Mark(TEXT("OrbitBlade"),At,FVector(Scale),FColor::Transparent,Spin);
 			}
 		}
-		if (bEbb)
+		if (S.Has(EPerk::Drone))
 		{
-			FRotator Tilt=Face;
-			Tilt.Roll=45.;
-			Run.Mark(TEXT("Glint"),Stop,FVector(1.46*Size*Fade),White,Tilt);
-			return;
+			const FVector At=S.DronePoint();
+			const double Distance=Depth(At);
+			if (Distance>80. && S.Visible(S.Input.Hero,At))
+			{
+				FRotator Face=S.Input.Ray.Rotation();
+				float Newest=1.f;
+				for (const auto& Burst:Run.Particles)
+				{
+					if (Burst.Form==EForm::PerkHit && Burst.PerkSource==EPerkSource::Drone && Burst.T<Newest)
+					{
+						Face=Burst.Velocity.Rotation();
+						Newest=Burst.T;
+					}
+				}
+				Face.Pitch+=FMath::Sin(S.Age*5.f)*3.f;
+				Face.Roll=FMath::Sin(S.Age*3.8f)*4.f;
+				Run.Mark(TEXT("WingBot"),At,FVector(FMath::Clamp(Distance/495.,.23,.68)),FColor::Transparent,Face);
+			}
 		}
-		// One perforation for one added stamp. No new amount or cast cue.
-		const double Pulse=Size*Fade*(.86+.32*FMath::Sin(U*UE_DOUBLE_PI*.5));
-		const int32 Added=B.StampEnd-B.StampFirst;
-		for (int32 I=0;I<Added;++I)
+		for (const auto& Patch:S.FirePatches)
 		{
-			const FVector Tooth=Stop+Frame.GetAxisZ()*((I-.5*(Added-1))*23.*Pulse);
-			Run.Mark(TEXT("Chip"),Tooth,FVector(3,20,20)*Pulse,Shell,Face);
-			Run.Mark(TEXT("Chip"),Tooth-Frame.GetAxisX()*(2.*Pulse),FVector(3,14,14)*Pulse,Mint,Face);
-			Run.Mark(TEXT("Chip"),Tooth-Frame.GetAxisX()*(4.*Pulse),FVector(3,6,6)*Pulse,Surf,Face);
+			if (Run.Use>=MaxSignals-8) { break; }
+			const double Age=S.Age-Patch.Born;
+			if (Age<0. || Age>=TrailDuration || Depth(Patch.Pos)<76.) { continue; }
+			const bool Warning=FloorWarning(S,Patch.Pos);
+			const double Beat=FMath::Sin(Age*21.+Patch.Id*2.73);
+			const double Heat=(1.-FMath::SmoothStep(double(TrailDuration)-.31,double(TrailDuration),Age))*
+				(.72+.28*FMath::SmoothStep(0.,.08,Age));
+			// Ground coverage follows the actual patch radius. Cap only its
+			// height so a larger footprint does not hide a charge warning.
+			const double Size=double(Patch.Radius)/72.*Heat;
+			const double Width=Size*(Warning?.64:1.);
+			const double Height=FMath::Min(Size,1.38)*(Warning?.23:(Compact?.63:.91))*(1.+.14*Beat);
+			const FRotator Face(0,FMath::Fmod(Patch.Id*137.,360.),0);
+			Run.Mark(TEXT("Ember"),FVector(Patch.Pos.X,Patch.Pos.Y,1.5),FVector(Width*(1.-.09*Beat),Width,Height),
+				FColor::Transparent,Face);
 		}
 	}
 
@@ -657,7 +920,7 @@ namespace ShiftInk
 		Split.Rot=Face;
 		Split.Scale=FVector(Type.Radius);
 		Split.Ink=Type.Color;
-		Split.End=bBoss?.24f:.14f;
+		Split.End=bBoss?.20f:.121f;
 		const int First=Run.Particles.Num();
 		Run.Debris(E.Pos,bBoss?22:8,Type.Color,310,Size);
 		for (int I=First;I<Run.Particles.Num();++I)
@@ -690,7 +953,7 @@ UMaterialInterface* FPixelRun::Ink(FColor Color)
 
 void FPixelRun::Mark(FName Name,FVector Pos,FVector Scale,FColor Color,FRotator Rot)
 {
-	if (Use>=300) { return; }
+	if (Use>=ShiftInk::MaxSignals) { return; }
 	if (Use>=Buffer.Num()) { Buffer.Add(Part(Name,nullptr,false)); }
 	auto* Component=Buffer[Use++];
 	auto* Mesh=Depot.Meshes.FindChecked(Name).Get();
@@ -699,19 +962,6 @@ void FPixelRun::Mark(FName Name,FVector Pos,FVector Scale,FColor Color,FRotator 
 	if (Component->GetMaterial(0)!=M) { Component->SetMaterial(0,M); }
 	Component->SetWorldTransform(FTransform(Rot,Pos,Scale));
 	if (!Component->IsVisible()) { Component->SetVisibility(true); }
-}
-
-void FPixelRun::Beam(FVector From,FVector To,float Width,FColor Color,float Span)
-{
-	if (From.Equals(To)) { return; }
-	auto& B=Particles.AddDefaulted_GetRef();
-	B.Form=ShiftInk::EForm::Receipt;
-	B.Pos=From;
-	B.Rot=(From-Sim.Input.View).Rotation();
-	B.Spin=FVector::DotProduct(To-From,B.Rot.Quaternion().GetAxisY())<0.?-1.f:1.f;
-	B.Scale=FVector(Width);
-	B.Ink=Color;
-	B.End=Span;
 }
 
 void FPixelRun::Ring(FVector Center,float Radius,FColor Tint,float Length)
@@ -743,22 +993,48 @@ void FPixelRun::Debris(FVector Pos,int32 Amount,FColor Tint,float Force,float Si
 void FPixelRun::Trail(float Dt)
 {
 	using namespace ShiftInk;
-	// Keep the opening frame of a cast, an incoming hit or an upgrade
-	// readable even when several split shots break a crowd in one tick.
+	// When a whole group breaks on the same frame, simplify completed
+	// effects together instead of dropping the last few impacts entirely.
+	int32 Cost=Use;
+	Cost+=Sim.FirePatches.Num()+(Sim.Has(EPerk::Orbit)?2:0)+(Sim.Has(EPerk::Drone)?1:0);
+	for (const auto& B:Particles)
+	{
+		if (B.Form==EForm::Blast) { Cost+=24; }
+		else if (B.Form==EForm::Arc) { Cost+=14; }
+		else if (B.Form==EForm::Thunder) { Cost+=7; }
+		else if (B.Form==EForm::PerkHit)
+		{
+			Cost+=B.PerkSource==EPerkSource::Orbit?5:
+				(B.PerkSource==EPerkSource::Thunder?1:3);
+		}
+		else if (B.Form==EForm::Contact) { Cost+=B.bSecondary?3:14; }
+		else if (B.Form==EForm::Launch) { Cost+=12; }
+		else if (B.Form==EForm::Fracture) { Cost+=6; }
+		else if (B.Form==EForm::Bounce) { Cost+=10; }
+		else if (B.Form==EForm::SplashHit) { Cost+=B.Ink==Flame?5:3; }
+		else if (B.Form==EForm::Pierce) { Cost+=8; }
+		else if (B.Form==EForm::Wake && B.Ink!=FColor::Transparent)
+		{
+			if (B.Device==ETool::Tide && B.Ink==Mint) { Cost+=B.bSecondary?3:8; }
+			else { Cost+=B.Path.Num()-1+(B.Ink==Mint && !B.bSecondary?(B.Path.Num()-1)/2:0); }
+		}
+	}
+	const bool Compact=Cost>MaxSignals-12;
 	const auto DrawSignal=[&](FShiftBurst& B)
 	{
 		const float T=B.T/B.End;
 		switch (B.Form)
 		{
 			case EForm::Launch: Launch(*this,B,T); break;
-			case EForm::Contact: Contact(*this,B,T); break;
-			case EForm::Receipt: Receipt(*this,B,T); break;
-			case EForm::Wake: Wake(*this,B,T); break;
+			case EForm::Contact: Contact(*this,B,T,Compact); break;
+			case EForm::Wake: Wake(*this,B,T,Compact); break;
 			case EForm::Pierce: Pierce(*this,B,T); break;
-			case EForm::Shock: Shock(*this,B,T); break;
-			case EForm::Arc: Arc(*this,B,T); break;
-			case EForm::Blast: Blast(*this,B,T); break;
-			case EForm::SplashHit: SplashHit(*this,B,T); break;
+			case EForm::Bounce: Bounce(*this,B,T,Compact); break;
+			case EForm::Arc: Arc(*this,B,T,Compact); break;
+			case EForm::Thunder: Thunder(*this,B,T,Compact); break;
+			case EForm::PerkHit: PerkHit(*this,B,T,Compact); break;
+			case EForm::Blast: Blast(*this,B,T,Compact); break;
+			case EForm::SplashHit: SplashHit(*this,B,T,Compact); break;
 			case EForm::Fracture: Fracture(*this,B,T); break;
 			case EForm::Hurt: Hurt(*this,B,T); break;
 			case EForm::Block:
@@ -772,8 +1048,6 @@ void FPixelRun::Trail(float Dt)
 				}
 				break;
 			}
-			case EForm::ExtraStamp:
-			case EForm::Ebb: Special(*this,B,T); break;
 			case EForm::Ring:
 			{
 				const float R=1.f-FMath::Square(1.f-FMath::Min(1.f,T+Dt/B.End));
@@ -784,14 +1058,20 @@ void FPixelRun::Trail(float Dt)
 		}
 		B.T+=Dt;
 	};
-	for (bool Priority:{true,false})
+	for (int32 Pass=0;Pass<4;++Pass)
 	{
+		// Enemy warnings and primary hits have already claimed their slots.
+		if (Pass==2) { PerkActors(*this,Compact); }
 		for (auto& B:Particles)
 		{
 			if (B.Form==EForm::Fragment) { continue; }
-			const bool Important=B.Form==EForm::Launch || B.Form==EForm::Hurt || B.Form==EForm::Block ||
-				B.Form==EForm::Arc || B.Form==EForm::Blast || (B.Form==EForm::Contact && !B.bSecondary);
-			if (Priority==Important) { DrawSignal(B); }
+			const bool Immediate=B.Form==EForm::Launch || B.Form==EForm::Hurt || B.Form==EForm::Block ||
+				(B.Form==EForm::Ring && B.Ink==Red);
+			const bool Strike=B.Form==EForm::Arc || B.Form==EForm::Blast || B.Form==EForm::Bounce ||
+				B.Form==EForm::Pierce || (B.Form==EForm::Contact && !B.bSecondary) ||
+				(B.Form==EForm::SplashHit && B.Ink==Flame);
+			const bool Extra=B.Form==EForm::Thunder || B.Form==EForm::PerkHit;
+			if (Pass==(Immediate?0:(Strike?1:(Extra?2:3)))) { DrawSignal(B); }
 		}
 	}
 	for (auto& B:Particles)
@@ -825,7 +1105,7 @@ void FPixelRun::RenderSignals()
 	for (const auto& F:Sim.Flights)
 	{
 		if (F.Delay>0.f) { continue; }
-		if (!F.bStationary) { SampleWake(*this,F); }
+		if (!F.bStationary && !F.bBounced) { SampleWake(*this,F); }
 		if (F.Type==EShot::Drop)
 		{
 			// Outer border is the actual blast radius. Only the inner dotted ring contracts.
@@ -862,7 +1142,8 @@ void FPixelRun::RenderSignals()
 			{
 				const FQuat Axis=Face.Quaternion();
 				const FQuat Turn=Axis*CoinMotion::Rotation(Travel,F.SpinSide);
-				const double Size=.95*CoinMotion::Scale(Travel)*SizeScale;
+				const double Bloom=CoinMotion::Scale(Travel);
+				const double Size=.95*(F.bBounced?FMath::Max(Bloom,3.1):Bloom)*SizeScale;
 				Mark(TEXT("Coin"),F.Pos,FVector(Size),FColor::Transparent,Turn.Rotator());
 				// A hot nick rides the gold rim. It flashes as the spinning
 				// face turns edge-on, keeping the face itself unobstructed.
@@ -870,6 +1151,14 @@ void FPixelRun::RenderSignals()
 				{
 					const double Shine=.42+.24*FMath::Abs(FVector::DotProduct(Turn.GetAxisY(),Along));
 					Mark(TEXT("Glint"),F.Pos+Turn.GetAxisZ()*(3.4*Size),FVector(Shine*Size*.64),White,Turn.Rotator());
+				}
+				if (F.bBounced)
+				{
+					// Trace only the distance this coin has actually covered,
+					// even if a box intercepts the shot before its next target.
+					const double Weight=FMath::Clamp(FVector::Distance(F.Pos,Sim.Input.View)/1120.,.28,1.4);
+					CoinTrace(*this,F.Landing,F.Pos,Weight,Use>=MaxSignals-70);
+					continue;
 				}
 				// Sample the actual rolling edge. The two ribbons splay as
 				// they cool, keeping the envelope visible between them.
@@ -895,7 +1184,7 @@ void FPixelRun::RenderSignals()
 			else
 			{
 				const double Open=FMath::SmoothStep(5.f,110.f,Travel);
-				Mark(TEXT("Tag"),F.Pos,(FVector(.82)+FVector(1.58,1.17,1.04)*Open)*SizeScale,FColor::Transparent,Face);
+				Mark(TEXT("Shot"),F.Pos,(FVector(.82)+FVector(1.58,1.17,1.04)*Open)*SizeScale,FColor::Transparent,Face);
 				if (!F.bSecondary && F.SizeScale>1.f)
 				{
 					FRotator Tilt=Face;
@@ -961,7 +1250,7 @@ void FPixelRun::RenderSignals()
 	}
 	// From straight behind the character a metre of travel can project to
 	// very few pixels. Leave a short, broken wake at the moving feet. Draw
-	// after all enemy warnings, and keep it out of the face and stamp area.
+	// after all enemy warnings, and keep it below the weak point.
 	for (const auto& P:Sim.Mobs)
 	{
 		if (!P.Alive()) { continue; }
@@ -1005,8 +1294,7 @@ void FPixelRun::ClearFX()
 	for (auto* C:Buffer) { C->SetVisibility(false); }
 	Particles.Reset(); Numbers.Reset();
 	Use=0;
-	bCancelNotice=false;
-	Banner=Flash=Ouch=Kill=Stamp=Reticle=0;
+	Banner=Flash=Ouch=Kill=Reticle=0;
 	ShieldTime=ShieldGain=0;
 }
 
@@ -1018,7 +1306,10 @@ void FShiftLabel::Push(TArray<FShiftLabel>& Notes,const FFeedback& E,FString Val
 	for (int32 I=Notes.Num()-1;I>=0 && E.Who!=INDEX_NONE;--I)
 	{
 		const auto& Prior=Notes[I];
-		if (Prior.ParcelId!=E.Who || Prior.Cause!=E.What || Prior.Device!=E.Device || Prior.bEbb!=E.bEbb ||
+		if (Prior.ParcelId!=E.Who || Prior.Cause!=E.What || Prior.Device!=E.Device ||
+			Prior.PerkSource!=E.PerkSource ||
+			Prior.bPierced!=E.bPierced || Prior.bBounced!=E.bBounced || Prior.bArc!=E.bArc ||
+			Prior.bDeathBurst!=E.bDeathBurst || Prior.bVortexTick!=E.bVortexTick ||
 			Prior.Copy!=Value || Prior.Ink!=Color || Prior.Size!=FontSize) { continue; }
 		if (Prior.T<.24f)
 		{
@@ -1027,17 +1318,44 @@ void FShiftLabel::Push(TArray<FShiftLabel>& Notes,const FFeedback& E,FString Val
 		}
 		break;
 	}
-	if (Notes.Num()>=24) { Notes.RemoveAt(0); }
-	Notes.Add({E.Pos+FVector(0,0,25),MoveTemp(Value),Color,0,.65f,FontSize,E.Who,
-		E.What==EPulse::Link,Count,E.Device,E.What,E.bEbb});
+	if (Notes.Num()>=24)
+	{
+		const int32 Extra=Notes.IndexOfByPredicate([](const FShiftLabel& N)
+		{
+			return N.PerkSource!=EPerkSource::None;
+		});
+		if (Extra==INDEX_NONE && E.PerkSource!=EPerkSource::None) { return; }
+		Notes.RemoveAt(Extra==INDEX_NONE?0:Extra);
+	}
+	auto& Note=Notes.AddDefaulted_GetRef();
+	Note.Point=E.Pos+FVector(0,0,25);
+	Note.Copy=MoveTemp(Value);
+	Note.Ink=Color;
+	Note.Duration=E.bVortexTick || E.PerkSource==EPerkSource::Trail?.34f:
+		(E.PerkSource!=EPerkSource::None?.51f:.65f);
+	Note.Size=FontSize;
+	Note.ParcelId=E.Who;
+	Note.Hits=Count;
+	Note.Device=E.Device;
+	Note.Cause=E.What;
+	Note.PerkSource=E.PerkSource;
+	Note.bPierced=E.bPierced;
+	Note.bBounced=E.bBounced;
+	Note.bArc=E.bArc;
+	Note.bDeathBurst=E.bDeathBurst;
+	Note.bVortexTick=E.bVortexTick;
 }
 
 void FPixelRun::ProcessEvents()
 {
 	using namespace ShiftInk;
+	const auto SurvivingTarget=[this](const FFeedback& Hit)
+	{
+		return Sim.Mobs.FindByPredicate([&Hit](const FParcel& P){return P.Id==Hit.Who && P.Alive();});
+	};
 	for (const FFeedback& E:Sim.Events)
 	{
-		if (E.FlightId!=INDEX_NONE && E.Device!=ETool::Tide &&
+		if (E.FlightId!=INDEX_NONE && E.Device!=ETool::Tide && !E.bBounced && !E.bPierced &&
 			(E.What==EPulse::Hit || E.What==EPulse::Core || E.What==EPulse::BoxHit || E.What==EPulse::Land))
 		{
 			// End the sampled path at the world contact, including when the
@@ -1060,40 +1378,28 @@ void FPixelRun::ProcessEvents()
 			FShiftLabel::Push(Numbers,E,MoveTemp(Value),C,Size);
 		};
 		const auto& Type=Kind(E.Source);
-		const FVector Foot=E.Pos+FVector(0,0,5-Type.Eye.Z);
-		const auto AddSpecial=[&]()
-		{
-			auto& Extra=Particles.AddDefaulted_GetRef();
-			Extra.Form=E.bEbb?EForm::Ebb:EForm::ExtraStamp;
-			Extra.Device=E.Device;
-			Extra.Recipient=E.Who;
-			Extra.StampEnd=E.StampEnd;
-			Extra.StampFirst=E.bEbb?0:E.StampEnd-int32(E.Amount);
-			// The sound follows the originating cast, including after a switch.
-			// On repeated receding waves, let warning cues through between pulses.
-			if (E.bEbb) { Sfx(TEXT("Ebb"),.22f,1.f,.26f); }
-			else if (E.Device==ETool::Tide) { Sfx(TEXT("Gather"),.24f,1.f,.22f); }
-			else if (E.Device==ETool::Gemini) { Sfx(TEXT("TwinPost"),.31f,1.f,.19f); }
-			else { Sfx(TEXT("Forward"),.28f,E.Amount>1.f?1.1f:1.f,.14f); }
-			Extra.Pos=E.bEbb?E.Pos:E.End;
-			Extra.Scale=FVector(Type.Radius);
-			const FVector Right=(E.Pos-Sim.Input.View).Rotation().Quaternion().GetAxisY();
-			Extra.Spin=E.Device!=ETool::Tide && FVector::DotProduct(E.End-E.Pos,Right)<0.?-1.f:1.f;
-			Extra.End=E.Device==ETool::Tide?.084f:(E.Device==ETool::Gemini?.18f:.20f);
-		};
-		const auto AddContact=[&](FVector Direction,double Depth,bool bCore)
+		const auto AddContact=[&](FVector Direction,double Depth,bool bCore,const FParcel* Surviving=nullptr)
 		{
 			auto& Touch=Particles.AddDefaulted_GetRef();
 			Touch.Form=EForm::Contact;
 			Touch.Device=E.Device;
 			Touch.bCore=bCore;
 			Touch.bSecondary=E.bSecondary;
-			Touch.bEcho=E.bEcho;
+			if (Surviving)
+			{
+				Touch.Recipient=Surviving->Id;
+				Touch.Velocity=E.What==EPulse::Land?E.End:(E.Pos-Sim.Input.Origin).GetSafeNormal();
+			}
 			Touch.Pos=E.Pos-Direction*Depth;
 			Touch.Rot=Direction.Rotation();
 			Touch.Scale=FVector(FMath::Clamp(FVector::Distance(Sim.Input.View,Touch.Pos)/1220.,.39,1.36));
-			Touch.Scale.Y=Type.Radius;
+			Touch.Scale.Y=Surviving?Kind(Surviving->Type).Radius:Type.Radius;
 			Touch.End=E.bSecondary?.103f:(E.Device==ETool::Gemini?(bCore?.14f:.205f):(E.Device==ETool::Tide?.17f:.128f));
+			if (Surviving && E.Device==ETool::Falcon)
+			{
+				Touch.Ink=Type.Color;
+				Touch.End=.096f;
+			}
 		};
 		const auto AddSplash=[&](FVector Origin,FColor Tint)
 		{
@@ -1102,19 +1408,17 @@ void FPixelRun::ProcessEvents()
 			Impact.Form=EForm::SplashHit;
 			Impact.Pos=E.Pos-Axis*(Type.Radius+6.);
 			Impact.Scale=FVector(FMath::Clamp(FVector::Distance(Impact.Pos,Sim.Input.View)/1030.,.36,1.5));
+			Impact.Scale.Y=Type.Radius;
 			Impact.Velocity=E.Pos-Origin;
 			Impact.Rot=Axis.Rotation();
-			Impact.Rot.Roll=32.;
+			Impact.Rot.Roll=Tint==Flame?0.:32.;
 			Impact.Ink=Tint;
-			Impact.End=.149f;
+			Impact.End=Tint==Flame?.193f:.149f;
 		};
 		switch (E.What)
 		{
 			case EPulse::Fire:
 			{
-				// A previous receipt cannot confirm a new, unresolved delivery.
-				Stamp=0;
-				if (bCancelNotice) { Banner=0; bCancelNotice=false; }
 				const float V=Visual.FRandRange(.96f,1.06f);
 				// This records the cast, not the next port selected by the counter.
 				auto& Flare=Particles.AddDefaulted_GetRef();
@@ -1126,8 +1430,8 @@ void FPixelRun::ProcessEvents()
 				if (E.Device==ETool::Falcon)
 				{
 					Flare.Scale.X=Sim.Has(EPerk::HeavyShot)?HeavyScale:1.f;
-					Flare.End=Flare.Scale.X>1.?.092f:.076f;
-					Sfx(TEXT("Staple"),.50f,V);
+					Flare.End=Flare.Scale.X>1.?.062f:.054f;
+					Sfx(TEXT("Staple"),.37f,V);
 				}
 				else if (E.Device==ETool::Gemini)
 				{
@@ -1142,6 +1446,12 @@ void FPixelRun::ProcessEvents()
 				break;
 			}
 			case EPulse::Miss:
+				// The same wall contact can also emit Land. Let that event
+				// supply the main coin's chips without adding a second spray.
+				if (E.Device==ETool::Gemini && Sim.Events.ContainsByPredicate([&E](const FFeedback& Land)
+				{
+					return Land.What==EPulse::Land && Land.Who<0 && Land.Pos.Equals(E.Pos,1.);
+				})) { break; }
 				if (FVector::DistSquared2D(E.Pos,Sim.Input.Hero)<4000.*4000.) { Debris(E.Pos,3,FColor(132,179,216),157,4); }
 				break;
 			case EPulse::Hurt:
@@ -1157,6 +1467,19 @@ void FPixelRun::ProcessEvents()
 				Sfx(TEXT("Hurt"),.54f);
 				break;
 			}
+			case EPulse::Thunder:
+			{
+				auto& Bolt=Particles.AddDefaulted_GetRef();
+				Bolt.Form=EForm::Thunder;
+				Bolt.PerkSource=EPerkSource::Thunder;
+				Bolt.Pos=E.Pos;
+				Bolt.Velocity=E.End-E.Pos;
+				Bolt.Scale=FVector(E.Amount);
+				Bolt.T=FMath::Clamp(float(Sim.Age-E.EffectTime),0.f,.030f);
+				Bolt.End=.234f;
+				Sfx(TEXT("Thunder"),.33f,1.f,.40f);
+				break;
+			}
 			case EPulse::Explosion:
 			{
 				// One burst per source. A miss still plays the card's effect,
@@ -1164,10 +1487,10 @@ void FPixelRun::ProcessEvents()
 				auto& Pop=Particles.AddDefaulted_GetRef();
 				Pop.Form=EForm::Blast;
 				Pop.Pos=E.Pos;
-				Pop.End=.315f;
+				Pop.End=.304f;
 				Pop.Rot=(E.Pos-Sim.Input.View).Rotation();
-				Pop.Scale=FVector(FMath::Min(double(E.Amount),FVector::Distance(E.Pos,Sim.Input.View)*.32));
-				Debris(E.Pos,13,Flame,750,13);
+				Pop.Scale=FVector(E.Amount);
+				Debris(E.Pos,6,Flame,715,9);
 				Sfx(TEXT("Blast"),.50f,1.f,.16f);
 				break;
 			}
@@ -1185,20 +1508,85 @@ void FPixelRun::ProcessEvents()
 				ShieldTime=.55f;
 				Sfx(TEXT("Guard"),.39f,1,.20f);
 				break;
-			case EPulse::Special:
-				AddSpecial();
-				break;
 			case EPulse::Hit:
 			case EPulse::Core:
 			case EPulse::Burst:
-			case EPulse::Link:
 			{
+				if (E.PerkSource!=EPerkSource::None)
+				{
+					// Supplementary hits have their own small marks and sounds.
+					// Leave the reticle, primary flinch and main impact cue alone.
+					if (E.Amount<=0.f) { break; }
+					const bool bFirePatch=E.PerkSource==EPerkSource::Trail;
+					// OrbitPoint increases its yaw around the hero. At this
+					// exact simulation step Z cross radius is its velocity axis.
+					const bool bBlade=E.PerkSource==EPerkSource::Orbit;
+					const FVector Cut=bBlade?FVector::CrossProduct(FVector::UpVector,E.End-Sim.Input.Hero).GetSafeNormal2D():
+						FVector::ZeroVector;
+					if (auto* Rig=Rigs.Find(E.Who))
+					{
+						if (!bFirePatch || Rig->HitAge>.36f) { Rig->React(E,bBlade?E.Pos-Cut*OrbitBladeRadius:E.End); }
+					}
+					FColor Tint=White;
+					float Duration=.142f;
+					switch (E.PerkSource)
+					{
+						case EPerkSource::Orbit:
+							Tint=Mint;
+							Sfx(TEXT("Slash"),.24f,1.f,.16f);
+							break;
+						case EPerkSource::Trail:
+							Tint=Peach;
+							Duration=.166f;
+							Sfx(TEXT("Cinder"),.14f,1.f,.34f);
+							break;
+						case EPerkSource::Thunder:
+							Tint=Lilac;
+							Duration=.174f;
+							// The source event carries the only thunderclap.
+							break;
+						case EPerkSource::Drone:
+							Tint=Honey;
+							Duration=.115f;
+							Sfx(TEXT("Bot"),.20f,1.f,.25f);
+							break;
+						case EPerkSource::None: break;
+					}
+					Label(FString::FromInt(FMath::RoundToInt(E.Amount)),Tint,
+						bFirePatch?16.f:(E.PerkSource==EPerkSource::Thunder?20.f:18.f));
+					// The source diamond already represents this target. Avoid
+					// covering the primary weak point with a second flash.
+					if (E.PerkSource==EPerkSource::Thunder && Sim.Events.ContainsByPredicate([&E](const FFeedback& Strike)
+					{
+						return Strike.What==EPulse::Thunder && Strike.EffectId==E.EffectId && Strike.Who==E.Who;
+					})) { break; }
+					auto& Impact=Particles.AddDefaulted_GetRef();
+					Impact.Form=EForm::PerkHit;
+					Impact.PerkSource=E.PerkSource;
+					Impact.Recipient=E.Who;
+					Impact.Pos=E.Pos;
+					Impact.Velocity=E.Pos-E.End;
+					if (bFirePatch) { Impact.Pos.Z-=Type.Eye.Z; }
+					if (bBlade)
+					{
+						Impact.Rot=Cut.Rotation();
+						const bool Primary=Sim.Events.ContainsByPredicate([&E](const FFeedback& Other)
+						{
+							return Other.Who==E.Who && (Other.What==EPulse::Hit || Other.What==EPulse::Core) &&
+								!Other.bSecondary && !Other.bVortexTick;
+						});
+						Impact.Scale.X=Primary?.70:1.;
+					}
+					Impact.Scale.Y=Type.Radius;
+					Impact.T=FMath::Clamp(float(Sim.Age-E.EffectTime),0.f,.030f);
+					Impact.End=Duration;
+					break;
+				}
 				if (!E.bVortexTick)
 				{
 					if (auto* Rig=Rigs.Find(E.Who)) { Rig->React(E,Sim.Input.Origin); }
 				}
 				const bool bCore=E.What==EPulse::Core;
-				const bool bPost=E.What==EPulse::Link;
 				const bool bSide=E.What==EPulse::Burst;
 				if (E.bArc || E.bDeathBurst)
 				{
@@ -1211,23 +1599,33 @@ void FPixelRun::ProcessEvents()
 						{
 							return P.Id!=E.Who && P.Center().Equals(E.End,24.);
 						});
-						const FVector Start=E.End-(E.End-Sim.Input.View).GetSafeNormal()*(Source?Kind(Source->Type).Radius+8.:69.);
-						const FVector End=E.Pos-(E.Pos-Sim.Input.View).GetSafeNormal()*(Type.Radius+8.);
+						const double StartRadius=Source?Kind(Source->Type).Radius:61.;
+						const FVector ToMid=(E.End+E.Pos)*.5-Sim.Input.View;
+						const FRotator Face=ToMid.Rotation();
+						const FVector Right=Face.Quaternion().GetAxisY();
+						const float Side=FVector::DotProduct(E.Pos-E.End,Right)>=0.?1.f:-1.f;
+						// Let the bolt leave the near shoulder and arrive at the
+						// opposite shoulder, clear of the gold centre and reticle.
+						const FVector Start=E.End-(E.End-Sim.Input.View).GetSafeNormal()*(StartRadius+8.)-
+							Right*(Side*StartRadius*.48);
+						const FVector End=E.Pos-(E.Pos-Sim.Input.View).GetSafeNormal()*(Type.Radius+8.)+
+							Right*(Side*Type.Radius*.54);
 						auto* Jump=Particles.FindByPredicate([&E,&Start](const FShiftBurst& B)
 						{
 							return B.Form==EForm::Arc && B.Recipient==E.Who && B.Pos.Equals(Start,60.);
 						});
 						if (!Jump) { Jump=&Particles.AddDefaulted_GetRef(); }
 						Jump->Form=EForm::Arc;
+						Jump->Device=E.Device;
 						Jump->Recipient=E.Who;
 						Jump->Pos=Start;
 						Jump->Velocity=End-Start;
-						const FVector ToMid=(Start+End)*.5-Sim.Input.View;
-						Jump->Rot=ToMid.Rotation();
+						Jump->Rot=Face;
+						Jump->Spin=Side;
 						Jump->Scale=FVector(FMath::Clamp(ToMid.Size()/1070.,.45,1.65));
 						Jump->T=0;
-						Jump->End=.242f;
-						Sfx(TEXT("Arc"),.42f,1.f,.11f);
+						Jump->End=.345f;
+						Sfx(TEXT("Arc"),.44f,1.f,.11f);
 					}
 					else
 					{
@@ -1241,20 +1639,32 @@ void FPixelRun::ProcessEvents()
 				}
 				if (E.bVortexTick)
 				{
-					Label(FString::FromInt(FMath::RoundToInt(E.Amount)),E.bSecondary?Surf:Ice,17);
-					if (!E.bSecondary) { Sfx(TEXT("Ebb"),.12f,.95f,.45f); }
+					Label(FString::FromInt(FMath::RoundToInt(E.Amount)),E.bSecondary?Surf:Ice,16);
+					if (!E.bSecondary) { Sfx(TEXT("Drip"),.105f,.95f,.45f); }
 					break;
 				}
-				const auto Color=E.bSecondary?(E.bEcho?Ice:Coral):E.bEbb?Foam:(bPost?Mint:((bCore||bSide)?Amber:White));
+				const auto Color=E.bBounced?Peach:(E.bPierced?Ice:(E.bSecondary?Coral:(bCore?Amber:(bSide?Mist:White))));
 				const auto Value=FString::FromInt(FMath::RoundToInt(E.Amount));
-				Label(Value,Color,E.bSecondary?17:(bCore||bPost?28:20));
-				if (!E.bSecondary || Reticle<=0)
+				Label(Value,Color,E.bSecondary?17:(bCore?30:(bSide?18:21)));
+				if ((!E.bSecondary && !E.bBounced && !E.bPierced && !bSide) || Reticle<=0)
 				{
 					CrossColor=Color;
 					Reticle=E.bSecondary?.085f:.155f;
 					HitValue=E.Amount;
 				}
 				const FVector ViewAxis=(E.Pos-Sim.Input.View).GetSafeNormal();
+				if (E.bBounced && E.Device==ETool::Gemini && !E.Pos.Equals(E.End))
+				{
+					auto& Ribbon=Particles.AddDefaulted_GetRef();
+					Ribbon.Form=EForm::Bounce;
+					Ribbon.Pos=E.End;
+					Ribbon.Velocity=E.Pos-E.End;
+					const FVector Mid=(E.Pos+E.End)*.5-Sim.Input.View;
+					Ribbon.Rot=Mid.Rotation();
+					Ribbon.Scale=FVector(FMath::Clamp(Mid.Size()/1120.,.34,1.4));
+					Ribbon.End=.205f;
+					Sfx(TEXT("Bounce"),.36f,1.f,.115f);
+				}
 				if (E.bPierced && E.Device==ETool::Falcon && E.FlightId!=INDEX_NONE && !E.Pos.Equals(E.End))
 				{
 					auto& Line=Particles.AddDefaulted_GetRef();
@@ -1262,26 +1672,27 @@ void FPixelRun::ProcessEvents()
 					Line.Pos=E.End;
 					Line.Velocity=E.Pos-E.End;
 					Line.End=.178f;
-					Sfx(TEXT("Forward"),.24f,1.16f,.11f);
+					Sfx(TEXT("Pierce"),.30f,1.12f,.11f);
 				}
-				if (E.bEbb)
+				const auto* Body=!bSide && !bCore && !E.bSecondary && !E.bPierced && !E.bBounced &&
+					E.Device!=ETool::Tide?SurvivingTarget(E):nullptr;
+				if (!bSide)
 				{
-					AddSpecial();
-				}
-				else if (bPost)
-				{
-					Beam(E.Pos-ViewAxis*Type.Radius,Sim.Input.Origin,4.9f,Mint,.305f);
-					Ring(Foot,Sim.Has(EPerk::NextDoor)?380:93,Mint,.27f);
-				}
-				else if (!bSide)
-				{
-					if (E.Device!=ETool::Gemini || bCore || E.bSecondary)
+					const bool Landed=E.Device==ETool::Gemini && E.FlightId!=INDEX_NONE &&
+						Sim.Events.ContainsByPredicate([&E](const FFeedback& Other)
+						{
+							return Other.What==EPulse::Land && Other.FlightId==E.FlightId && Other.Pos.Equals(E.Pos,1.);
+						});
+					if (!Landed && !E.bBounced)
 					{
-						AddContact(ViewAxis,E.Device==ETool::Tide && !bCore?Type.Radius:9.f,bCore);
+						AddContact(ViewAxis,E.Device==ETool::Tide && !bCore?Type.Radius:9.f,bCore,Body);
 					}
-					if (E.bEcho) { Sfx(TEXT("Ebb"),.19f,1.13f,.175f); }
-					else if (E.bSecondary) { Sfx(TEXT("Tap"),.12f,1.2f,.10f); }
-					else { Sfx(bCore?TEXT("Core"):TEXT("Hit"),bCore?.36f:.31f,Visual.FRandRange(.97f,1.05f),.067f); }
+					if (E.bSecondary) { Sfx(TEXT("Tap"),.12f,1.2f,.10f); }
+					else if (bCore || (!Landed && !E.bBounced))
+					{
+						const float Gain=bCore?.44f:(E.Device==ETool::Falcon && !E.bPierced?.42f:.40f);
+						Sfx(bCore?TEXT("Core"):TEXT("Hit"),Gain,Visual.FRandRange(.97f,1.05f),.067f);
+					}
 				}
 				else if (E.Device==ETool::Gemini && E.FlightId!=INDEX_NONE && E.Pos.Equals(E.End,.5))
 				{
@@ -1291,9 +1702,10 @@ void FPixelRun::ProcessEvents()
 					});
 					if (Land) { AddSplash(Land->Pos,Amber); }
 				}
+				if (Body) { break; } // The open contact already carries the shell fragments or coin arcs.
 				const int32 First=Particles.Num();
 				const FVector At=E.Pos-ViewAxis*((E.Device==ETool::Tide && !bCore) || bSide?Type.Radius:9.f);
-				Debris(At,E.bSecondary?1:(bCore||bPost?7:4),bPost?Mint:Type.Color,415,bCore?9:6);
+				Debris(At,E.bSecondary?1:(bCore?7:4),Type.Color,415,bCore?9:6);
 				for (int32 I=First;I<Particles.Num();++I)
 				{
 					Particles[I].Velocity-=ViewAxis*(bCore?245.:135.);
@@ -1304,15 +1716,9 @@ void FPixelRun::ProcessEvents()
 			{
 				Kill=.3f;
 				BreakApart(*this,E);
-				Sfx(TEXT("Pop"),.41f,Visual.FRandRange(.84f,1.13f),.067f);
+				Sfx(TEXT("Pop"),E.Device==ETool::Falcon?.34f:.42f,Visual.FRandRange(.88f,1.08f),.067f);
 				break;
 			}
-			case EPulse::Recall:
-				CurrentBatch=E.Who; CurrentMarks=FMath::RoundToInt(E.Amount);
-				Stamp=.9f;
-				Flash=.135f;
-				Sfx(TEXT("Stamp"),.58f,CurrentBatch>=2?1.1f:1.f);
-				break;
 			case EPulse::BoxHit:
 				if (!E.bSecondary || Reticle<=0)
 				{
@@ -1347,38 +1753,36 @@ void FPixelRun::ProcessEvents()
 			case EPulse::Land:
 				if (E.Who<0)
 				{
-					AddContact(E.End,12,false);
-					// Draw the sphere's deck intersection below the solar seal.
-					// A high airborne impact leaves no false mark on the floor.
+					// Draw only the splash that reaches the floor, including
+					// on scenery. Neighbours get their own actual hit events.
 					const double Section=double(E.Amount)*E.Amount-FMath::Square(E.Pos.Z);
-					if (Section>0.)
+					if (Section>0.) { Ring(FVector(E.Pos.X,E.Pos.Y,7),float(FMath::Sqrt(Section)),Ice,.19f); }
+					const auto* Direct=E.FlightId==INDEX_NONE?nullptr:Sim.Events.FindByPredicate([&E](const FFeedback& Hit)
 					{
-						const FVector Center(E.Pos.X,E.Pos.Y,7);
-						const double Radius=FMath::Sqrt(Section);
-						if (E.Amount>260.f)
-						{
-							auto& Shockwave=Particles.AddDefaulted_GetRef();
-							Shockwave.Form=EForm::Shock;
-							Shockwave.Pos=Center;
-							Shockwave.Velocity=E.Pos;
-							Shockwave.Scale=FVector(Radius);
-							Shockwave.End=.31f;
-						}
-						else { Ring(Center,float(Radius),Ice,.21f); }
+						return (Hit.What==EPulse::Core || Hit.What==EPulse::Hit || Hit.What==EPulse::BoxHit) &&
+							Hit.FlightId==E.FlightId && Hit.Pos.Equals(E.Pos,1.);
+					});
+					if (!Direct)
+					{
+						Debris(E.Pos,3,Copper,245,5);
+						Sfx(TEXT("Tap"),.16f,.93f,.08f);
+						break;
 					}
-					if (E.Amount>260.f) { Sfx(TEXT("TwinPost"),.24f,.82f,.18f); }
-				}
-				else { Ring(E.Pos+FVector(0,0,6),E.Amount,Red,.3f); }
-				Sfx(TEXT("Slam"),E.Who<0?.51f:.41f,E.Who<0?1.07f:.94f,.15f);
-				{
+					if (Direct->What==EPulse::BoxHit) { break; } // The crate already supplied its own cue.
+					const bool WeakHit=Direct->What==EPulse::Core;
+					const auto* Body=WeakHit?nullptr:SurvivingTarget(*Direct);
+					AddContact((E.Pos-Sim.Input.View).GetSafeNormal(),12,WeakHit,Body);
+					Sfx(TEXT("Slam"),.51f,1.07f,.15f);
+					if (Body) { break; }
 					const int First=Particles.Num();
-					Debris(E.Pos,E.Who<0?8:12,E.Who<0?Amber:Red,395,10);
-					// When the parcel breaks immediately there is no surviving
-					// body to slide. Carry the impact through its gold fragments.
-					if (E.Who<0)
-					{
-						for (int I=First;I<Particles.Num();++I) { Particles[I].Velocity+=E.End*290.f; }
-					}
+					Debris(E.Pos,8,Amber,395,10);
+					for (int I=First;I<Particles.Num();++I) { Particles[I].Velocity+=E.End*290.f; }
+				}
+				else
+				{
+					Ring(E.Pos+FVector(0,0,6),E.Amount,Red,.3f);
+					Sfx(TEXT("Slam"),.41f,.94f,.15f);
+					Debris(E.Pos,12,Red,395,10);
 				}
 				break;
 			case EPulse::Alarm:
@@ -1392,11 +1796,6 @@ void FPixelRun::ProcessEvents()
 			case EPulse::Win: Sfx(TEXT("Victory"),.51f); break;
 			case EPulse::Lose: Sfx(TEXT("Defeat"),.50f); break;
 		}
-	}
-	if (bCancelNotice && (Sim.bPending || Sim.Refill>0 || Banner<=0))
-	{
-		Banner=0;
-		bCancelNotice=false;
 	}
 	Sim.Events.Reset();
 }

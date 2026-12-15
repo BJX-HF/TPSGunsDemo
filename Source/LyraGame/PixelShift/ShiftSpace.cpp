@@ -27,6 +27,16 @@ namespace Shift
 		return true;
 	}
 
+	bool FSimulation::ViewVisible(const FVector& From,const FVector& To) const
+	{
+		float Distance=0;
+		for (const FBlock& Box:Boxes)
+		{
+			if (!Box.bCameraCut && TraceBlock(From,To,Box,0,Distance)) { return false; }
+		}
+		return true;
+	}
+
 	bool FSimulation::Visible(const FVector& A,const FVector& B) const
 	{
 		float Out=0;
@@ -171,6 +181,7 @@ namespace Shift
 		for (int32 i=0;i<Boxes.Num();++i)
 		{
 			float Distance=0;
+			if (bCamera && Boxes[i].bCameraCut) { continue; }
 			if (TraceBlock(From,End,Boxes[i],Padding,Distance) && Distance<Out.Distance)
 			{
 				Out.Distance=Distance;
@@ -283,15 +294,53 @@ namespace Shift
 		return Direction.IsNearlyZero()?Input.Ray:Direction;
 	}
 
+	// Predict the straight path at the current positions. Skip empty space analytically,
+	// then check the same visible eye-to-body contact used by the moving vortex.
+	static float VortexEntry(const FSimulation& S,const FParcel& P,const FVector& From,const FVector& Dir,float Limit,float Radius)
+	{
+		if (!P.Alive()) { return FLT_MAX; }
+		const FVector Center=P.Center();
+		const double Touch=P.VortexReach(Radius);
+		const float Entry=SphereAlong(From,Dir,Center,float(Touch));
+		if (Entry>Limit) { return FLT_MAX; }
+		constexpr float Step=VortexSpeed*MaxStepSeconds;
+		float D=FMath::Min(Limit,Step*FMath::Max(1,FMath::CeilToInt(Entry/Step)));
+		for (;;)
+		{
+			const FVector Eye=From+Dir*D;
+			if (FVector::DistSquared(Center,Eye)>Touch*Touch) { return FLT_MAX; }
+			if (S.Visible(Eye,Center)) { return D; }
+			if (D>=Limit) { return FLT_MAX; }
+			D=FMath::Min(Limit,D+Step);
+		}
+	}
+
+	static float VortexStop(const FSimulation& S,const FVector& From,const FVector& Dir,float Limit,float Radius)
+	{
+		for (const FParcel& Other:S.Mobs)
+		{
+			if (Limit<=VortexBrakeDistance) { break; }
+			const float Entry=VortexEntry(S,Other,From,Dir,Limit,Radius);
+			if (Entry<Limit) { Limit=FMath::Min(Limit,Entry+VortexBrakeDistance); }
+		}
+		return Limit;
+	}
+
 	bool FSimulation::InWave(const FParcel& P,const FVector& From,const FVector& Dir,float Reach,float SizeScale) const
 	{
-		const FVector Offset=P.Center()-From;
-		const double Along=FVector::DotProduct(Offset,Dir);
-		if (!P.Alive() || Along<0.) { return false; }
-		const FVector Nearest=From+Dir*FMath::Min(Along,double(FMath::Min(Reach,SweepRange)));
-		const double Radius=VortexBaseRadius*SizeScale+Kind(P.Type).Radius*.6;
-		return FVector::DistSquared(P.Center(),Nearest)<=Radius*Radius &&
-			Visible(From,Nearest) && Visible(Nearest,P.Center());
+		if (!P.Alive() || FVector::DotProduct(P.Center()-From,Dir)<0.) { return false; }
+		const float Radius=VortexBaseRadius*SizeScale;
+		float Limit=FMath::Min(Reach,SweepRange);
+		if (SphereAlong(From,Dir,P.Center(),float(P.VortexReach(Radius)))>Limit) { return false; }
+		if (Dir.Z<0.) { Limit=FMath::Min(Limit,FMath::Max(0.f,float(-From.Z/Dir.Z)-1.f)); }
+		const FVector End=From+Dir*Limit;
+		for (const FBlock& B:Boxes)
+		{
+			float Hit=0.f;
+			if (TraceBlock(From,End,B,0,Hit)) { Limit=FMath::Min(Limit,FMath::Max(0.f,Hit-1.f)); }
+		}
+		Limit=VortexStop(*this,From,Dir,Limit,Radius);
+		return VortexEntry(*this,P,From,Dir,Limit,Radius)<=Limit;
 	}
 
 	bool FSimulation::CanSweep(const FParcel& P) const
@@ -314,8 +363,14 @@ namespace Shift
 
 	bool FSimulation::CanReachBox(const FPick& B) const
 	{
-		return Boxes.IsValidIndex(B.Box) && Boxes[B.Box].Sealed() &&
-			(Current!=ETool::Tide || FVector::DistSquared(B.Point,Input.Origin)<=FMath::Square(SweepRange));
+		if (!Boxes.IsValidIndex(B.Box) || !Boxes[B.Box].Sealed()) { return false; }
+		if (Current!=ETool::Tide) { return true; }
+		const FVector Anchor=Input.Hero+FVector(0,0,33);
+		const FVector From=Visible(Anchor,Input.Origin)?Input.Origin:Anchor;
+		const FVector To=B.Point-From;
+		const float Distance=float(To.Size());
+		const float Radius=VortexBaseRadius*(Has(EPerk::HeavyShot)?HeavyScale:1.f);
+		return Distance<=SweepRange && VortexStop(*this,From,To.GetSafeNormal(),Distance,Radius)>=Distance;
 	}
 
 	FPick FSimulation::Aim() const
@@ -348,11 +403,11 @@ namespace Shift
 		double Lowest=DBL_MAX;
 		for (const auto& P:Mobs)
 		{
-			if (!P.Alive() || !Visible(Input.View,P.Center()) || !Visible(Input.Hero+FVector(0,0,30),P.Center())) { continue; }
+			if (!P.Alive() || !ViewVisible(Input.View,P.Center()) || !Visible(Input.Hero+FVector(0,0,30),P.Center())) { continue; }
 			const FVector To=P.Center()-Input.View;
 			const double Dot=FVector::DotProduct(To.GetSafeNormal(),Input.Ray);
 			const double R=FVector::Dist2D(P.Pos,Input.Hero);
-			const double Score=(1-Dot)*(bNearest?150:1150)+R-(P.Stamps>0?110:0);
+			const double Score=(1-Dot)*(bNearest?150:1150)+R;
 			if (Score<Lowest) { Best=&P; Lowest=Score; }
 		}
 		return Best;
@@ -369,7 +424,7 @@ namespace Shift
 		if (!P.Alive() || BetweenHeroAndCamera(P) ||
 			FVector::DotProduct(Centre-Input.View,Input.Ray)<=0. ||
 			FVector::DotProduct(P.Pos-Input.Hero,Input.Ray.GetSafeNormal2D())<-10. ||
-			!Visible(Input.View,Centre) || !Visible(Anchor,Centre) || !Visible(Anchor,Input.Origin)) { return nullptr; }
+			!ViewVisible(Input.View,Centre) || !Visible(Anchor,Centre) || !Visible(Anchor,Input.Origin)) { return nullptr; }
 
 		// Check the proposed sightline before rotating the view. A nearer parcel
 		// can hide the target even when neither segment crosses a solid crate.
@@ -380,7 +435,9 @@ namespace Shift
 		const FVector ToAim=Camera.Point-Input.Origin;
 		if (Current==ETool::Tide)
 		{
-			return InWave(P,Input.Origin,(Centre-Input.Origin).GetSafeNormal(),SweepRange) ? &P : nullptr;
+			const FVector Delta=Centre-Input.Origin;
+			const float Scale=Has(EPerk::HeavyShot)?HeavyScale:1.f;
+			return InWave(P,Input.Origin,Delta.GetSafeNormal(),float(Delta.Size()),Scale) ? &P : nullptr;
 		}
 		const FPick Line=Intersect(Input.Origin,ToAim.GetSafeNormal(),ToAim.Size()+120);
 		return Line.Mob==Index ? &P : nullptr;
@@ -397,7 +454,7 @@ namespace Shift
 			if (const FParcel* Picked=AssistTarget(Mobs[Under].Id)) { return Picked; }
 		}
 		// A slight miss after a deliberate turn must not send the view back
-		// across the room to a closer, previously stamped recipient.
+		// across the room to a closer target from the previous selection.
 		const FParcel* Best=nullptr;
 		double Cosine=FMath::Cos(FMath::DegreesToRadians(5.));
 		for (const FParcel& P:Mobs)
@@ -412,46 +469,15 @@ namespace Shift
 		return Best;
 	}
 
-	const FParcel* FSimulation::ForwardSource() const
-	{
-		// A hint is a snapshot. Only the actual impact in HitDirect can transfer stamps.
-		if (State!=EState::Fight || Current!=ETool::Falcon || !Has(EPerk::ForwardTag) ||
-			PreviousTag==INDEX_NONE || Age-PreviousTagAge>=1.5f ||
-			bPending || Refill>0 || SwitchDelay>0 || Count()<=0) { return nullptr; }
-		return Mobs.FindByPredicate([this](const FParcel& P)
-		{
-			return P.Id==PreviousTag && P.Alive() && P.Stamps>0 && P.Stamps<3;
-		});
-	}
-
-	float FSimulation::ForwardTimeLeft() const
-	{
-		return ForwardSource() ? 1.5f-(Age-PreviousTagAge) : 0.f;
-	}
-
-	static bool IsForwardPair(const FSimulation& S,const FParcel* Prior,const FParcel& P)
-	{
-		return Prior && !P.Stamps && Prior->Id!=P.Id && S.Visible(P.Center(),Prior->Center());
-	}
-
-	bool FSimulation::CanForwardTo(const FParcel& P) const
-	{
-		const FParcel* Candidate=AssistTarget(P.Id);
-		return Candidate && IsForwardPair(*this,ForwardSource(),*Candidate);
-	}
-
-	const FParcel* FSimulation::NextFocus(int32 FromId,bool bTransferOnly,
+	const FParcel* FSimulation::NextFocus(int32 FromId,
 		const TFunction<bool(const FParcel&)>& OnScreen) const
 	{
 		if (State!=EState::Fight) { return nullptr; }
-		const FParcel* Prior=ForwardSource();
-		if (bTransferOnly && !Prior) { return nullptr; }
 		const FParcel* Selected=AssistTarget(FromId);
 		const int32 AimIndex=Aim().Mob;
 		const FParcel* Under=Mobs.IsValidIndex(AimIndex) ? &Mobs[AimIndex] : nullptr;
 		const FParcel* Active=Selected ? Selected : (Under ? Under : Focus());
 		const FParcel* Best=nullptr;
-		int32 BestRank=MAX_int32;
 		double BestTurn=DBL_MAX;
 		double BestDistance=DBL_MAX;
 		const double StartYaw=Selected ? (Selected->Center()-Input.View).Rotation().Yaw : 0.;
@@ -459,20 +485,16 @@ namespace Shift
 		{
 			// A second press during the pan must not bounce back to the old reticle.
 			if (&P==Active || &P==Under || !P.Alive() || (OnScreen && !OnScreen(P)) || !AssistTarget(P.Id)) { continue; }
-			const bool bTransfer=IsForwardPair(*this,Prior,P);
-			if (bTransferOnly && !bTransfer) { continue; }
-			const int32 Rank=bTransfer ? 0 : (P.Stamps==0 ? 1 : 2);
 			const FVector To=P.Center()-Input.View;
 			// Start with a small turn. Repeated requests cycle around the chosen
 			// direction rather than oscillating between the closest two candidates.
 			const double Turn=Selected ? FRotator::ClampAxis(To.Rotation().Yaw-StartYaw) :
 				1.-FVector::DotProduct(To.GetSafeNormal(),Input.Ray);
 			const double Distance=To.SizeSquared();
-			if (!Best || Rank<BestRank || (Rank==BestRank && (Turn<BestTurn ||
-				(Turn==BestTurn && (Distance<BestDistance || (Distance==BestDistance && P.Id<Best->Id))))))
+			if (!Best || Turn<BestTurn ||
+				(Turn==BestTurn && (Distance<BestDistance || (Distance==BestDistance && P.Id<Best->Id))))
 			{
 				Best=&P;
-				BestRank=Rank;
 				BestTurn=Turn;
 				BestDistance=Distance;
 			}

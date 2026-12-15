@@ -9,7 +9,7 @@ namespace ShiftDirectTests
 	constexpr auto Flags=EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter;
 	constexpr int32 StepsPerSecond=120;
 	constexpr float TargetHP=600.f;
-	constexpr EShot Shape[]={EShot::Tag,EShot::Coin,EShot::Wave};
+	constexpr EShot Shape[]={EShot::Shot,EShot::Coin,EShot::Wave};
 
 	static void Lane(FSimulation& S,ETool ToolId)
 	{
@@ -101,7 +101,6 @@ namespace ShiftDirectTests
 			TestEqual(TEXT("only the side shot hits"),S.Stats.SecondaryHits,1);
 			TestEqual(TEXT("secondary statistic records the actual damage"),S.Stats.SecondaryDamage,Gear.Base*.35f,.01f);
 			TestEqual(TEXT("side shot damages its own target"),S.Mobs[0].HP,TargetHP-Gear.Base*.35f,.01f);
-			TestEqual(TEXT("side shot does not add marks"),S.Mobs[0].Stamps,0);
 			const FFeedback* SideHit=S.Events.FindByPredicate([&S](const FFeedback& E)
 			{
 				return E.What==EPulse::Hit && E.Who==S.Mobs[0].Id && E.bSecondary;
@@ -131,12 +130,12 @@ namespace ShiftDirectTests
 		{
 			return F.bSecondary && F.Life>0;
 		}));
-		TestEqual(TEXT("the main coin applies its usual marks"),S.TotalMarked(),1);
-		TestTrue(TEXT("a side coin does not queue a manual refill"),S.Reload() && !S.bPending && S.Refill>0);
+		const float HPBeforeReload=S.Mobs[0].HP;
+		TestTrue(TEXT("R starts refill while the side coins travel"),S.Reload() && S.Refill>0);
+		TestEqual(TEXT("refill leaves the hit target's health alone"),S.Mobs[0].HP,HPBeforeReload);
 		Advance(Empty,1,true);
 		Advance(Empty,46);
-		TestTrue(TEXT("a side coin does not queue an empty refill"),Empty.Stats.Queued==0 &&
-			!Empty.bPending && Empty.Refill>0 && Empty.Stats.Recalls==1 &&
+		TestTrue(TEXT("empty refill starts while the side coins keep traveling"),Empty.Refill>0 &&
 			Empty.Flights.ContainsByPredicate([](const FFlight& F){ return F.bSecondary && F.Life>0; }));
 		return true;
 	}
@@ -166,7 +165,6 @@ namespace ShiftDirectTests
 			for (int32 I=0;I<75 && Heavy.Stats.Damage==0;++I) { Advance(Heavy); }
 			TestEqual(TEXT("normal payload misses"),Plain.Mobs[0].HP,TargetHP,.01f);
 			TestEqual(TEXT("larger payload lands a real graze"),Heavy.Mobs[0].HP,TargetHP-HeavyDamage,.01f);
-			TestEqual(TEXT("graze preserves main payload marks"),Heavy.Mobs[0].Stamps,Tool(Device).Stamps);
 		}
 		return true;
 	}
@@ -229,7 +227,7 @@ namespace ShiftDirectTests
 			TestTrue(TEXT("guided vortex brakes within the acquired enemy's reach"),Settled &&
 				FVector::Dist2D(Settled->Pos,InRange.Mobs[0].Pos)<Settled->VortexRadius());
 			TestTrue(TEXT("steering moves the wind to either side of the crosshair"),InRange.Stats.SeekingTurns>0 &&
-				InRange.Stats.VortexHits>0 && InRange.TotalMarked()==0);
+				InRange.Stats.VortexHits>0);
 		}
 		FSimulation Far;
 		Lane(Far,ETool::Tide);
@@ -317,6 +315,112 @@ namespace ShiftDirectTests
 			Advance(S,24);
 			TestTrue(TEXT("braking preserves contact cooldown and planted position"),
 				S.Flights[0].Pos.Equals(Parked,.01) && S.Stats.VortexTicks==1);
+		}
+		return true;
+	}
+
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftOpeningDamage,"PixelShift.Direct.OpeningDamage",Flags)
+	bool FShiftOpeningDamage::RunTest(const FString&)
+	{
+		for (const bool bFront:{false,true})
+		{
+			FSimulation S;
+			Lane(S,ETool::Tide);
+			Target(S,720,0);
+			FParcel& Runner=S.Mobs[0];
+			Runner.Type=EKind::Runner;
+			Runner.HP=Kind(Runner.Type).Life;
+			Runner.Yaw=bFront?180.f:0.f;
+			S.Input.Ray=(Runner.Center()-S.Input.View).GetSafeNormal();
+			TestEqual(TEXT("a front aim resolves the weak point"),S.Aim().bCore,bFront);
+			Advance(S,1,true);
+			for (int32 I=0;I<72 && !S.Stats.VortexHits;++I) { Advance(S); }
+			TestEqual(TEXT("a clean opening weak point hit defeats the runner"),S.Stats.Kills,bFront?1:0);
+			TestEqual(TEXT("one impact before any tick"),S.Stats.VortexHits,1);
+			TestEqual(TEXT("opening credit excludes overkill"),S.Stats.VortexDamage,bFront?90.f:56.f,.01f);
+			Advance(S,32);
+			TestEqual(TEXT("a body hit needs just one subsequent tick"),S.Stats.VortexTicks,bFront?0:1);
+			TestEqual(TEXT("only the outstanding health counts as periodic damage"),S.Stats.VortexTickDamage,bFront?0.f:34.f,.01f);
+			TestEqual(TEXT("one cast defeats the runner once"),S.Stats.Kills,1);
+		}
+		FSimulation S;
+		Lane(S,ETool::Gemini);
+		S.Owned={int32(EPerk::GeminiBounce)};
+		Target(S,660,0);
+		Target(S,660,390);
+		S.Mobs[1].Type=EKind::Runner;
+		S.Mobs[1].HP=Kind(EKind::Runner).Life;
+		Advance(S,1,true);
+		Advance(S,60);
+		TestEqual(TEXT("ordinary coin body hit"),S.Mobs[0].HP,TargetHP-125.f,.01f);
+		TestEqual(TEXT("one rebound can finish a fresh runner outside splash range"),S.Stats.Kills,1);
+		TestEqual(TEXT("the rebound credits only the runner's health"),S.Stats.BounceDamage,90.f,.01f);
+		TestEqual(TEXT("neither coin contact applies slow"),S.Stats.SlowHits,0);
+		return true;
+	}
+
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftVortexScreen,"PixelShift.Direct.VortexScreen",Flags)
+	bool FShiftVortexScreen::RunTest(const FString&)
+	{
+		FSimulation Screen;
+		Lane(Screen,ETool::Tide);
+		Target(Screen,660,105);
+		Target(Screen,980,0);
+		FSimulation Clear=Screen;
+		Clear.Mobs[0].Pos.Y=340;
+		FSimulation Shielded=Screen;
+		Shielded.Boxes.Add({FVector(650,55,96),FVector(350,10,96),-1.f});
+		FSimulation Close=Screen;
+		Close.Mobs[1].Pos.X=740;
+		for (FSimulation* S:{&Screen,&Clear,&Shielded,&Close})
+		{
+			const bool bFront=S==&Screen || S==&Close;
+			const bool bRear=S!=&Screen;
+			TestEqual(TEXT("camera ray passes the front target"),S->Aim().Mob,1);
+			TestEqual(TEXT("the visible front contact initiates braking"),S->CanSweep(S->Mobs[0]),bFront);
+			TestEqual(TEXT("the rear target must be within the stopped wind"),S->CanSweep(S->Mobs[1]),bRear);
+			TestEqual(TEXT("assist and the prediction agree on the rear target"),S->AssistTarget(S->Mobs[1].Id)!=nullptr,bRear);
+			Advance(*S,1,true);
+			Advance(*S,88);
+			TestEqual(TEXT("front contact agrees with its hint"),S->Mobs[0].HP<TargetHP,bFront);
+			TestEqual(TEXT("rear contact agrees with its hint"),S->Mobs[1].HP<TargetHP,bRear);
+		}
+
+		FSimulation Side;
+		Lane(Side,ETool::Tide);
+		Target(Side,660,105);
+		Target(Side,980,-245);
+		TestFalse(TEXT("the main wind stops before a wide target"),Side.CanSweep(Side.Mobs[1]));
+		Side.Owned={int32(EPerk::SplitShot)};
+		TestTrue(TEXT("a side wind has its own clear path"),Side.CanSweep(Side.Mobs[1]));
+		Advance(Side,1,true);
+		Advance(Side,88);
+		TestTrue(TEXT("the side wind still hits while the main one stops"),Side.Mobs[0].HP<TargetHP &&
+			Side.Mobs[1].HP<TargetHP && Side.Stats.SecondaryHits>0);
+
+		FSimulation Heavy;
+		Lane(Heavy,ETool::Tide);
+		Target(Heavy,1330,0);
+		const int32 Id=Heavy.Mobs[0].Id;
+		TestTrue(TEXT("ordinary assistance respects the outer rim"),!Heavy.AssistTarget(Id) && !Heavy.CanSweep(Heavy.Mobs[0]));
+		Heavy.Owned={int32(EPerk::HeavyShot)};
+		TestTrue(TEXT("assist includes a larger rim"),Heavy.AssistTarget(Id) && Heavy.CanSweep(Heavy.Mobs[0]));
+		Advance(Heavy,1,true);
+		Advance(Heavy,88);
+		TestEqual(TEXT("the enlarged rim deals a real first hit"),Heavy.Mobs[0].HP,TargetHP-70.f,.01f);
+
+		for (const bool bBlocked:{true,false})
+		{
+			FSimulation Crate;
+			Lane(Crate,ETool::Tide);
+			Target(Crate,660,bBlocked?105.:340.);
+			Crate.Boxes.Add({FVector(990,0,96),FVector(40,95,96),200.f});
+			const FPick Hit=Crate.Aim();
+			TestEqual(TEXT("the crosshair sees the crate"),Hit.Box,0);
+			TestEqual(TEXT("a front graze stops a wind aimed at a crate"),Crate.CanReachBox(Hit),!bBlocked);
+			Advance(Crate,1,true);
+			Advance(Crate,88);
+			TestEqual(TEXT("only a real crate contact breaks its seal"),Crate.Boxes[0].Health<200.f,!bBlocked);
 		}
 		return true;
 	}
@@ -430,28 +534,24 @@ namespace ShiftDirectTests
 
 		Advance(Solo,1,true);
 		Advance(Solo,2);
-		TestTrue(TEXT("a lone impact immediately releases manual reload"),Solo.Stats.Hits[0]==1 &&
-			!Solo.InTransit() && Solo.Reload() && !Solo.bPending && Solo.Stats.Queued==0 && Solo.Stats.Recalls==1);
+		TestTrue(TEXT("the lone impact deals its damage immediately"),Solo.Stats.Hits[0]==1 &&
+			Solo.Mobs[0].HP==TargetHP-Tool(ETool::Falcon).Base);
 		TestFalse(TEXT("a lone target produces no invented second contact"),
 			Solo.Events.ContainsByPredicate([](const FFeedback& E){ return E.bPierced; }));
 
 		for (FSimulation* S:{&Pair,&Covered})
 		{
 			Advance(*S,1,true);
-			TestTrue(TEXT("R before impact still queues"),S->Reload() && S->bPending && S->Stats.Recalls==0);
-			Advance(*S,2);
-			TestTrue(TEXT("only the travel to the first target holds the queue"),
-				S->Stats.Hits[0]>0 && !S->InTransit() && S->bPending);
-			Advance(*S);
-			TestTrue(TEXT("one request settles once on the next substep"),!S->bPending &&
-				S->Stats.Queued==1 && S->Stats.Recalls==1 && S->Refill>0);
+			TestTrue(TEXT("a refill starts before impact without dealing damage"),
+				S->InTransit() && S->Reload() && S->Refill>0 && S->Stats.Damage==0.f);
+			Advance(*S,15);
+			TestTrue(TEXT("the first hit still arrives during refill"),S->Stats.Hits[0]>0 && S->Refill>0);
 		}
-		TestTrue(TEXT("the rear hit joins the very same quick refill"),
-			Pair.Stats.PierceHits==1 && Pair.Stats.Returned==2 && Pair.Stats.Quick==1 && Pair.TotalMarked()==0);
-		TestEqual(TEXT("the rear target takes one hit and one return"),
-			Pair.Mobs[1].HP,TargetHP-Tool(ETool::Falcon).Base*.65f-Pair.Refund(1,2),.01f);
+		TestTrue(TEXT("the rear impact is independent of refill"),Pair.Stats.PierceHits==1);
+		TestEqual(TEXT("the rear target takes the single pierce hit"),
+			Pair.Mobs[1].HP,TargetHP-Tool(ETool::Falcon).Base*.65f,.01f);
 		TestTrue(TEXT("a wall interrupts the corrected path to the back row"),
-			Covered.Stats.PierceHits==0 && Covered.Stats.Returned==1 && Covered.Mobs[1].HP==TargetHP);
+			Covered.Stats.PierceHits==0 && Covered.Mobs[1].HP==TargetHP);
 		return true;
 	}
 
@@ -482,37 +582,63 @@ namespace ShiftDirectTests
 		return true;
 	}
 
-	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftDirectShockwave,"PixelShift.Direct.GeminiShockwave",Flags)
-	bool FShiftDirectShockwave::RunTest(const FString&)
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftDirectBounce,"PixelShift.Direct.GeminiBounce",Flags)
+	bool FShiftDirectBounce::RunTest(const FString&)
 	{
-		FSimulation Plain;
-		Lane(Plain,ETool::Gemini);
-		Target(Plain,500,0);
-		Target(Plain,500,330);
-		FSimulation S=Plain;
-		S.Owned={int32(EPerk::GeminiShockwave)};
+		FSimulation S;
+		Lane(S,ETool::Gemini);
+		S.Owned={int32(EPerk::GeminiBounce),int32(EPerk::HeavyShot)};
+		Target(S,500,0);
+		Target(S,870,305);
+		S.Mobs[1].Yaw=(FVector(400,0,0)-S.Mobs[1].Pos).Rotation().Yaw;
+		Target(S,895,465);
 		FSimulation Covered=S;
-		Covered.Boxes.Add({FVector(440,165,96),FVector(90,16,96),-1.f});
-		for (FSimulation* Sim:{&Plain,&S,&Covered})
+		Covered.Boxes.Add({FVector(635,150,96),FVector(25,200,96),-1.f});
+		FSimulation Splash=S;
+		Splash.Mobs.SetNum(1);
+		Target(Splash,500,215);
+		const float Base=Tool(ETool::Gemini).Base*1.25f;
+		Advance(S,1,true);
+		if (!TestTrue(TEXT("one coin leaves with a bounce available"),S.Flights.Num()==1 && S.Flights[0].bBounce)) { return false; }
+		const int32 FlightId=S.Flights[0].Id;
+		for (int32 I=0;I<30 && S.Stats.Hits[1]==0;++I) { Advance(S); }
+		TestTrue(TEXT("first impact launches the same coin toward a real second target"),S.Flights.Num()==1 &&
+			S.Flights[0].Id==FlightId && S.Flights[0].bBounced && S.Flights[0].Velocity.Y>0.0 &&
+			S.Mobs[1].HP==TargetHP && S.Stats.BounceHits==0);
+		TestEqual(TEXT("main coin deals its full heavy impact"),S.Mobs[0].HP,TargetHP-Base,.01f);
+		TestTrue(TEXT("main coin starts normal push"),S.Mobs[0].PushLeft>0.f);
+		FSimulation Intercepted=S;
+		Intercepted.Boxes.Add({FVector(635,150,96),FVector(25,200,96),-1.f});
+		TestTrue(TEXT("refill starts while the coin is flying to its second contact"),S.InTransit() && S.Reload() &&
+			S.Refill>0.f && S.Mobs[1].HP==TargetHP);
+		Advance(S,90);
+		TestEqual(TEXT("the later contact deals 75 percent of heavy coin damage"),S.Mobs[1].HP,TargetHP-Base*CoinBounceScale,.01f);
+		TestEqual(TEXT("the second contact does not splash or launch a third contact"),S.Mobs[2].HP,TargetHP,.01f);
+		TestEqual(TEXT("second contact is counted once"),S.Stats.BounceHits,1);
+		TestEqual(TEXT("a bounced coin cannot hit a weak point"),S.Stats.Criticals,0);
+		TestEqual(TEXT("the bounce ledger credits actual damage"),S.Stats.BounceDamage,Base*CoinBounceScale,.01f);
+		TestEqual(TEXT("one charge pays for the initial throw and its bounce"),S.Count(),Tool(ETool::Gemini).Capacity-1);
+		const FFeedback* First=S.Events.FindByPredicate([&S](const FFeedback& E)
 		{
-			Advance(*Sim,1,true);
-			Advance(*Sim,42);
-		}
-		TestEqual(TEXT("surviving direct target takes a twelve-point aftershock"),S.Mobs[0].HP,Plain.Mobs[0].HP-12.f,.01f);
-		const FFeedback* Aftershock=S.Events.FindByPredicate([&S](const FFeedback& E)
-		{
-			return E.What==EPulse::Burst && E.Who==S.Mobs[0].Id && E.Device==ETool::Gemini;
+			return E.What==EPulse::Hit && E.Who==S.Mobs[0].Id && E.Device==ETool::Gemini;
 		});
-		TestTrue(TEXT("the direct aftershock has its own burst feedback"),Aftershock && Aftershock->Amount==12.f);
-		TestTrue(TEXT("main coin still pushes on direct impact"),S.Mobs[0].Pos.X>500.);
-		TestEqual(TEXT("splash target is outside the ordinary blast"),Plain.Mobs[1].HP,TargetHP,.01f);
-		TestEqual(TEXT("shockwave reaches the wider band"),S.Mobs[1].HP,TargetHP-48.f,.01f);
-		TestEqual(TEXT("shockwave does not carry an extra mark"),S.Mobs[1].Stamps,0);
-		TestEqual(TEXT("shockwave stops at cover"),Covered.Mobs[1].HP,TargetHP,.01f);
-		TestEqual(TEXT("one shockwave per main impact"),S.Stats.Shockwaves,1);
-		TestEqual(TEXT("direct aftershock damage is tracked separately"),S.Stats.ShockDirectDamage,12.f,.01f);
-		TestEqual(TEXT("shockwave records the expanded area's damage"),S.Stats.ShockwaveDamage,48.f,.01f);
-		TestEqual(TEXT("cover contributes no shockwave damage"),Covered.Stats.ShockwaveDamage,0.f,.01f);
+		const FFeedback* Second=S.Events.FindByPredicate([](const FFeedback& E){ return E.bBounced && E.What==EPulse::Hit; });
+		TestTrue(TEXT("bounce feedback links the two contacts of the original flight"),First && Second &&
+			Second->Who==S.Mobs[1].Id && Second->FlightId==FlightId && Second->End.Equals(First->Pos,.01));
+
+		Advance(Covered,1,true);
+		Advance(Covered,90);
+		TestTrue(TEXT("the original hit lands, with no bounce through cover"),Covered.Mobs[0].HP<TargetHP &&
+			Covered.Mobs[1].HP==TargetHP && Covered.Stats.BounceHits==0);
+		Advance(Intercepted,90);
+		TestTrue(TEXT("new cover physically intercepts a coin already en route"),Intercepted.Mobs[1].HP==TargetHP &&
+			Intercepted.Stats.BounceHits==0 && Intercepted.Flights.IsEmpty());
+		Advance(Splash,1,true);
+		for (int32 I=0;I<30 && Splash.Stats.Hits[1]==0;++I) { Advance(Splash); }
+		TestEqual(TEXT("the initial impact still splashes for 38"),Splash.Mobs[1].HP,TargetHP-38.f,.01f);
+		Advance(Splash,60);
+		TestEqual(TEXT("a target can take initial splash and the later physical hit"),
+			Splash.Mobs[1].HP,TargetHP-38.f-Base*CoinBounceScale,.01f);
 		return true;
 	}
 
@@ -538,8 +664,8 @@ namespace ShiftDirectTests
 			TestTrue(TEXT("both winds remain for the first second of their stay"),S->Flights.Num()==1);
 			TestTrue(TEXT("standing in a planted vortex takes one impact and smaller ticks"),S->Stats.VortexHits>=4 &&
 				S->Stats.VortexHits<=6 && S->Stats.VortexTicks==S->Stats.VortexHits-1 &&
-				FMath::IsNearlyEqual(S->Stats.VortexTickDamage,26.f*S->Stats.VortexTicks,.01f) &&
-				FMath::IsNearlyEqual(S->Stats.VortexDamage,40.f+S->Stats.VortexTickDamage,.01f));
+				FMath::IsNearlyEqual(S->Stats.VortexTickDamage,Tool(ETool::Tide).Base*VortexTickScale*S->Stats.VortexTicks,.01f) &&
+				FMath::IsNearlyEqual(S->Stats.VortexDamage,Tool(ETool::Tide).Base+S->Stats.VortexTickDamage,.01f));
 			Advance(*S,9);
 		}
 		TestTrue(TEXT("the ordinary vortex expires after its 1.05-second stay"),Plain.Flights.IsEmpty());
@@ -592,7 +718,7 @@ namespace ShiftDirectTests
 		Advance(S,10);
 		TestTrue(TEXT("no extra damage between periodic ticks"),S.Stats.VortexHits==1 && S.Mobs[0].SlowLeft>0.f);
 		Advance(S,22);
-		TestEqual(TEXT("subsequent periodic hit deals ordinary damage"),S.Mobs[0].HP,TargetHP-Base*1.65f-26.f,.01f);
+		TestEqual(TEXT("the periodic hit uses the tick multiplier"),S.Mobs[0].HP,TargetHP-Base*(1.65f+VortexTickScale),.01f);
 		TestEqual(TEXT("periodic damage does not repeat the initial critical"),S.Stats.Criticals,1);
 		TestTrue(TEXT("periodic hit refreshes the slow"),S.Mobs[0].SlowLeft>.25f && S.Stats.SlowHits==2);
 		S.Mobs[0].Pos.Y=550.;
@@ -638,12 +764,12 @@ namespace ShiftDirectTests
 		const float Base=Tool(ETool::Tide).Base;
 		TestEqual(TEXT("one precision rank only affects the initial core contact"),
 			Precision.Stats.VortexDamage-Plain.Stats.VortexDamage,.35f*Base,.01f);
-		TestEqual(TEXT("a rear shot gets no bonus"),Rear.Stats.VortexDamage,Base+26.f,.01f);
+		TestEqual(TEXT("a rear shot gets no bonus"),Rear.Stats.VortexDamage,Base*(1.f+VortexTickScale),.01f);
 		TestTrue(TEXT("boss impact and tick counters only include health lost"),Precision.Stats.BossCoreHits==1 &&
 			Precision.Stats.GuidedCores==0 && Precision.Stats.VortexTicks==1 &&
-			FMath::IsNearlyEqual(Precision.Stats.BossCoreDamage,80.f,.01f) &&
-			FMath::IsNearlyEqual(Precision.Stats.BossDamage,106.f,.01f) &&
-			FMath::IsNearlyEqual(Precision.Stats.VortexTickDamage,26.f,.01f));
+			FMath::IsNearlyEqual(Precision.Stats.BossCoreDamage,Base*2.f,.01f) &&
+			FMath::IsNearlyEqual(Precision.Stats.BossDamage,Base*(2.f+VortexTickScale),.01f) &&
+			FMath::IsNearlyEqual(Precision.Stats.VortexTickDamage,Base*VortexTickScale,.01f));
 		TestTrue(TEXT("the first hit and later ticks have distinct feedback"),
 			Precision.Stats.Criticals==1 && Precision.Events.ContainsByPredicate([](const FFeedback& E)
 			{
@@ -681,7 +807,63 @@ namespace ShiftDirectTests
 			const bool bCore=Sim==&Guided || Sim==&Aimed;
 			TestEqual(TEXT("one real core contact at most"),Sim->Stats.BossCoreHits,int32(bCore));
 			TestEqual(TEXT("only the assisted correction is credited to tracking"),Sim->Stats.GuidedCores,int32(Sim==&Guided));
-			TestEqual(TEXT("the following tick stays ordinary"),Sim->Stats.BossDamage,bCore?92.f:66.f,.01f);
+			const float Base=Tool(ETool::Tide).Base;
+			const float First=Base*(bCore?1.65f*VortexSeekingCoreScale:1.f);
+			TestEqual(TEXT("only front tracking contact earns the first-hit bonus"),
+				Sim->Stats.BossCoreDamage,bCore?First:0.f,.01f);
+			TestEqual(TEXT("the following tick stays ordinary"),Sim->Stats.BossDamage,First+Base*VortexTickScale,.01f);
+		}
+		return true;
+	}
+
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftVortexBossSpread,"PixelShift.Direct.VortexBossSpread",Flags)
+	bool FShiftVortexBossSpread::RunTest(const FString&)
+	{
+		// Clip the same stationary, front-facing boss with all three rays. The
+		// side payloads meet the body at close range, independently of the eye.
+		for (const int32 Distance:{500,810,980,1070,1220})
+		{
+			for (const bool bHeavy:{false,true})
+			{
+				for (const bool bTracking:{false,true})
+				{
+					FSimulation S;
+					Lane(S,ETool::Tide);
+					Target(S,Distance,0);
+					FParcel& Boss=S.Mobs[0];
+					Boss.Type=EKind::Boss;
+					Boss.HP=Boss.MaxHP=2600.f;
+					Boss.Yaw=180.f;
+					S.Input.Origin.Z=S.Input.View.Z=Boss.Center().Z;
+					if (bHeavy) { S.Owned.Add(int32(EPerk::HeavyShot)); }
+					if (bTracking) { S.Owned.Add(int32(EPerk::SeekingShot)); }
+					FSimulation Single=S;
+					S.Owned.Add(int32(EPerk::SplitShot));
+					for (FSimulation* Sim:{&Single,&S})
+					{
+						Advance(*Sim,1,true);
+						Advance(*Sim,215);
+						TestEqual(TEXT("only one main cast"),Sim->Stats.VortexShots,1);
+						TestEqual(TEXT("only the main wind may hit the weak point"),Sim->Stats.BossCoreHits,1);
+						TestEqual(TEXT("no boss slow"),Sim->Stats.SlowHits,0);
+						TestTrue(TEXT("only one charge spent and all winds have ended"),Sim->Count()==5 && Sim->Flights.IsEmpty());
+					}
+					const bool bLocked=bTracking && Distance<=1100;
+					const bool bBothSides=Distance<=810 || (bHeavy && Distance<=1070);
+					const float Base=bHeavy?70.f:56.f;
+					const float First=Base*1.65f*(bLocked?1.5f:1.f);
+					const float Solo=First+4.f*Base*.65f;
+					const float Sides=bBothSides?2.f*19.6f*(1.f+4.f*.65f):0.f;
+					TestEqual(TEXT("guided front bonus requires an actual lock"),S.Stats.BossCoreDamage,First,.01f);
+					TestEqual(TEXT("ordinary ticks follow one primary impact"),Single.Stats.BossDamage,Solo,.01f);
+					TestEqual(TEXT("the main impact is identical with or without split"),Single.Stats.BossCoreDamage,S.Stats.BossCoreDamage,.01f);
+					TestEqual(TEXT("each contacting side has an impact and four ordinary ticks"),S.Stats.SecondaryHits,bBothSides?10:0);
+					TestEqual(TEXT("only contacting sides contribute their own base and ticks"),S.Stats.SecondaryDamage,Sides,.01f);
+					TestEqual(TEXT("the total does not count a second weak point"),S.Stats.BossDamage,Solo+Sides,.01f);
+					AddInfo(FString::Printf(TEXT("VortexBoss %d cm heavy %d tracking %d solo %.2f side %.2f total %.2f"),
+						Distance,int32(bHeavy),int32(bTracking),Single.Stats.BossDamage,S.Stats.SecondaryDamage,S.Stats.BossDamage));
+				}
+			}
 		}
 		return true;
 	}
@@ -692,11 +874,14 @@ namespace ShiftDirectTests
 		FSimulation S;
 		Lane(S,ETool::Tide);
 		Target(S,600,0);
-		S.Mobs[0].HP=90.f;
+		const float Base=Tool(ETool::Tide).Base;
+		const float Tick=Base*VortexTickScale;
+		const float HP=Base+Tick*1.5f;
+		S.Mobs[0].HP=HP;
 		Advance(S,1,true);
 		for (int32 I=0;I<80 && !S.Stats.VortexHits;++I) { Advance(S); }
 		if (!TestTrue(TEXT("first contact has normal flash and animation"),S.Stats.VortexHits==1 &&
-			S.Mobs[0].HP==50.f && S.Mobs[0].Flash==.082f && S.Mobs[0].SinceHit==0.f)) { return false; }
+			FMath::IsNearlyEqual(S.Mobs[0].HP,HP-Base) && S.Mobs[0].Flash==.082f && S.Mobs[0].SinceHit==0.f)) { return false; }
 		Advance(S,29);
 		FSimulation Concurrent=S;
 		Concurrent.Mobs[0].Flash=.082f;
@@ -706,11 +891,11 @@ namespace ShiftDirectTests
 			Concurrent.Mobs[0].Flash>.07f && Concurrent.Mobs[0].SinceHit>0.f);
 		Advance(S);
 		TestTrue(TEXT("a tick is quiet and does not replay the full body recoil"),S.Stats.VortexTicks==1 &&
-			S.Mobs[0].HP==24.f && S.Mobs[0].Flash==.022f && S.Mobs[0].SinceHit>.24f);
+			FMath::IsNearlyEqual(S.Mobs[0].HP,HP-Base-Tick) && S.Mobs[0].Flash==.022f && S.Mobs[0].SinceHit>.24f);
 		Advance(S,31);
 		TestTrue(TEXT("third contact finishes the target and caps tick credit at remaining life"),
-			S.Stats.Kills==1 && S.Stats.VortexTicks==2 && S.Stats.VortexTickDamage==50.f &&
-			S.Stats.VortexDamage==90.f && S.Stats.Damage==90.f);
+			S.Stats.Kills==1 && S.Stats.VortexTicks==2 && FMath::IsNearlyEqual(S.Stats.VortexTickDamage,HP-Base,.01f) &&
+			FMath::IsNearlyEqual(S.Stats.VortexDamage,HP,.01f) && FMath::IsNearlyEqual(S.Stats.Damage,HP,.01f));
 		return true;
 	}
 

@@ -1,165 +1,522 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>139 打在了谁身上？ · 盲玩与画面返工记录</title>
-<link rel="stylesheet" href="../site.css">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>打出这一发以后 · 夜班退货</title><link rel="stylesheet" href="../site.css">
 <style>
-.compare{margin:10px 0 14px;background:var(--dark);color:#f5fbfc;border-radius:10px;overflow:hidden}
-.selectors{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;padding:16px 20px}
-.selectors fieldset{padding:0;margin:0;border:0;min-width:0}
-.selectors legend{padding:0;color:#bed3e2;letter-spacing:.03em;font-size:.8rem;line-height:1.5;margin-bottom:4px}
-.selectors fieldset div{display:flex;flex-wrap:wrap;gap:6px}
-.selectors label{cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;font-size:.91rem;line-height:1.5;font-weight:650;padding:10px 16px;min-height:44px;border:1px solid #688195;border-radius:5px}
-.selectors input{margin:0 8px 0 0;accent-color:var(--teal);width:16px;height:16px;flex-shrink:0}
-.selectors label:hover{border-color:#b8ee86}
-.selectors label:has(input:checked){color:var(--dark);border-color:var(--lime);background:var(--lime)}
-.selectors label:focus-within{outline:3px solid #ffb74b;outline-offset:2px}
-.selectors label input:focus-visible{outline:0}
-.selectors>.wide{margin-left:auto;align-self:flex-end}
-.compare figure,.panels figure{min-width:0;margin:0}
-.compare figcaption{margin:0;padding:12px 20px;color:#e2eff7}
-.compare figcaption strong{color:var(--lime);margin-right:10px}
-.compare figcaption a{color:#b0f5e2}
-.crop{display:block;position:relative;overflow:hidden;aspect-ratio:var(--ratio,2.25);background:var(--dark)}
-.crop img{position:absolute;max-width:none;width:var(--scale,218%);left:50%;top:50%;transform:translate(-50%,var(--y,-44%));height:auto;border-radius:0}
-.crop:focus-visible{outline-offset:-4px}
-@media screen{
- .compare:has(#before:checked) .after,.compare:has(#after:checked) .before,
- .compare:has(#impact:checked) .turn,.compare:has(#turn:checked) .impact{display:none}
- .compare:has(#wide:checked) .crop{--ratio:16/9;--scale:100%;--y:-50%}
+#proof{margin:1.3rem 0 1.5rem;display:grid;grid-template-columns:minmax(0,1fr) 15rem;background:#0d1f31;color:#fdfbf2}
+#proof aside{padding:1rem;display:flex;gap:6px;flex-direction:column;align-items:stretch}
+#proof button{min-height:42px;border:1px solid #54748b;border-radius:0;background:#122e46;color:#e7f5fd;text-align:left;padding:8px 12px;font:inherit;font-size:15px;cursor:pointer;letter-spacing:0}
+#proof button:hover{border-color:#f4fcff}
+#proof button[aria-pressed=true]{background:#5de9c9;color:#091f32;border-color:#5de9c9;font-weight:700}
+#proof figure{margin:0;display:flex;flex-direction:column;min-width:0}
+#proof img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#091521;margin:0}
+#proof figcaption{padding:.8rem 1.1rem;color:#fafafa;font-size:16px;min-height:6rem;line-height:1.65}
+#frames{display:flex;flex-wrap:wrap;gap:.35rem;padding:.3rem 1rem 1rem;margin-top:auto}
+#proof .phase{color:#70e6e1;font-size:14px;display:block;margin-bottom:.3rem}
+#meter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 2.2rem;margin:1.3rem 0}
+.track{display:grid;grid-template-columns:6em minmax(1rem,1fr) 6em;align-items:center;gap:.5rem;font-size:15px;font-variant-numeric:tabular-nums}
+.track i{display:block;background:#35516d;height:11px}
+.track b{display:block;height:100%;background:#52d7b7}
+.track output{text-align:right}
+@media(max-width:920px){#proof{display:flex;flex-direction:column-reverse}#proof aside{flex-direction:row;flex-wrap:wrap;padding:.65rem}#proof button{padding:6px 9px;font-size:14px}#meter{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.track{grid-template-columns:5.4em minmax(1rem,1fr) 5em;font-size:13px}#proof figcaption{font-size:15px}#proof button{font-size:13px}}
+</style></head><body><main>
+<nav><a href="../index.html">夜班退货</a><a href="index.html">实机验收</a><a href="play.html">试玩指南</a></nav>
+<h1>一发打在谁身上</h1>
+<p>先看敌人怎么受力，再看弹道有没有碰到第二只。图中保留完整的第三人称视野、敌人血条和地面预警。点画面可对照全尺寸原图。</p>
+<div id="proof"><figure><a id="full" href="img/impact/1610-52_impact.png"><img alt="观察白色弱点周围的交叉亮光、受力方向和金色数字。" id="still" src="img/impact/1610-52_impact.png" width="1600" height="900"></a><figcaption aria-live="polite"><span id="source" class="phase"></span><span id="text">观察白色弱点周围的交叉亮光、受力方向和金色数字。</span></figcaption><div id="frames" role="group" aria-label="阶段"></div></figure><aside id="topics" aria-label="画面对照"></aside></div>
+<p>本组来自 DirectK Windows 开发包。输入脚本在游戏内移动、瞄准和选牌，按事件保存画面。帧号表示以每秒 60 帧运行时相对触发时刻的间隔。不同试次与不同触发事件分别注明。</p>
+<h2 id="review">玩家复审</h2>
+<p>独立评审在 J 版实玩双曜时，发现大号弹和火焰脚印可以边退边打。第三关正常交战就能看见脚印 22。第六关主动停火，把推车蟹引上火路，余弹一直是 2，分数从 7900 升到 8000。远处比较难看清具体烫到了哪一只。这次启用辅助瞄准，首发手动，之后切换自动射击，走位和选牌由评审完成。</p>
+<p>另一组评审看图时认为赤隼普通命中最弱，双曜的亮条有时会盖住首领的眼睛。K 版让外壳一挨打就收紧，接着后仰、回弹。双曜的亮弧分到脸的两侧，火星在真正受伤的敌人脚下冒出。原先的金色重击、蓝紫电弧和击败碎块保留。图册的三段连续受击画面同时核对了敌人编号与剩余生命。</p>
+<p>四条强化路线都打出了伤害。护刃的威力是 38，目标只剩 7.12 点生命，实扣按 7.12 计。第 1661 组直到第四关才第一次拍到脚印命中。落雷和支援机各有独立数字与音效。单项声音里，普通命中和击败按赤隼的音量测量。未实听耳机输出。</p>
+<h2 id="reload">空弹和换弹</h2>
+<p>三把武器的 R 都只负责换弹。双曜在金币飞行中按 R，飞出去的金币仍能命中。<a href="../03-design/reload.html">换弹时间轴</a>可以逐毫秒核对余弹、命中和再次开火的时机。潮汐的水龙卷碰敌后迅速停下，持续伤害和首击分开显示。<a href="../03-design/kit.html#vortexLab">挪动前排看看它停在哪里</a>。</p>
+<h2 id="audio">声音有没有放出来</h2>
+<p>从 Windows 游戏进程单独读出峰值。横条从 −48 dBFS 画到 0 dBFS，越靠右表示峰值越高。零信号另列。峰值无法代表耳机听感。</p>
+<div id="meter"><div class="track"><span>底噪</span><i><b style="width:0%"></b></i><output>无信号</output></div>
+<div class="track"><span>赤隼出手</span><i><b style="width:58%"></b></i><output>-20.00 dB</output></div>
+<div class="track"><span>双曜出手</span><i><b style="width:65%"></b></i><output>-16.68 dB</output></div>
+<div class="track"><span>潮汐出手</span><i><b style="width:65%"></b></i><output>-16.87 dB</output></div>
+<div class="track"><span>普通命中</span><i><b style="width:60%"></b></i><output>-19.13 dB</output></div>
+<div class="track"><span>重击</span><i><b style="width:60%"></b></i><output>-19.31 dB</output></div>
+<div class="track"><span>连锁闪电</span><i><b style="width:60%"></b></i><output>-19.03 dB</output></div>
+<div class="track"><span>击杀爆炸</span><i><b style="width:68%"></b></i><output>-15.45 dB</output></div>
+<div class="track"><span>受伤</span><i><b style="width:66%"></b></i><output>-16.54 dB</output></div>
+<div class="track"><span>风眼停驻</span><i><b style="width:44%"></b></i><output>-26.68 dB</output></div>
+<div class="track"><span>持续伤害</span><i><b style="width:29%"></b></i><output>-34.28 dB</output></div>
+<div class="track"><span>贯穿</span><i><b style="width:49%"></b></i><output>-24.68 dB</output></div>
+<div class="track"><span>弹跳</span><i><b style="width:55%"></b></i><output>-21.75 dB</output></div>
+<div class="track"><span>击败</span><i><b style="width:50%"></b></i><output>-23.88 dB</output></div>
+<div class="track"><span>旋转护刃</span><i><b style="width:43%"></b></i><output>-27.33 dB</output></div>
+<div class="track"><span>火焰脚印</span><i><b style="width:27%"></b></i><output>-34.96 dB</output></div>
+<div class="track"><span>弱点落雷</span><i><b style="width:48%"></b></i><output>-24.73 dB</output></div>
+<div class="track"><span>支援机</span><i><b style="width:31%"></b></i><output>-33.08 dB</output></div>
+<div class="track"><span>静音</span><i><b style="width:0%"></b></i><output>无信号</output></div>
+<div class="track"><span>恢复声音</span><i><b style="width:58%"></b></i><output>-20.07 dB</output></div>
+<div class="track"><span>实战混音</span><i><b style="width:67%"></b></i><output>-15.62 dB</output></div></div>
+<p>测试 1675 在同一个游戏进程中依次播放单音、静音、恢复和战斗混音。自动测试允许后台出声。正常游玩时切到其他窗口，游戏会静音。回到游戏，按 M 可切换静音状态，恢复时会响一声。修复了静音期间跨场景后音乐没有恢复的问题。</p>
+<p><a href="../04-art/sound.html">试听原声</a>　<a href="build.html">核对打包与测试记录</a>　<a href="pressure.html">查看不同路线的挑战</a></p>
+<h2 id="method">复现与限制</h2>
+<p>玩家观察、固定步长的实机运行、规则模拟各有用途。截图可以核对遮挡与命中位置，不能凭单帧判断连续操作或听感。游戏进程有信号时，最终设备仍可能因单独的混音器、输出设备或外设静音而无声。</p>
+</main><script>
+const scenes=[
+ [
+  "赤隼",
+  [
+   [
+    "弱点命中",
+    "img/impact/1610-52_impact.png",
+    "观察白色弱点周围的交叉亮光、受力方向和金色数字。",
+    "第 1610 组"
+   ],
+   [
+    "出手",
+    "img/impact/1610-39_launch.png",
+    "分叉开局。先看主弹离手时的短闪。",
+    "第 1610 组"
+   ],
+   [
+    "弹道",
+    "img/impact/1610-41_arc.png",
+    "两侧的副弹和主弹一起散开。",
+    "第 1610 组"
+   ],
+   [
+    "击败",
+    "img/impact/1610-24_kill.png",
+    "普通击败以敌人的方块外壳散开收尾。",
+    "第 1610 组"
+   ]
+  ]
+ ],
+ [
+  "赤隼连射",
+  [
+   [
+    "接触",
+    "img/impact/1620-fx_contact_mob_00.png",
+    "准星下方是还活着的跑单仔。白字 26，剩 64 点生命，上一只的碎块也在画面里。",
+    "第 1620 组"
+   ],
+   [
+    "+1 帧",
+    "img/impact/1620-fx_contact_mob_01.png",
+    "约 17 毫秒。看准星旁边收紧的外壳。",
+    "第 1620 组"
+   ],
+   [
+    "+3 帧",
+    "img/impact/1620-fx_contact_mob_03.png",
+    "约 50 毫秒。白闪渐退，外壳朝后仰。",
+    "第 1620 组"
+   ],
+   [
+    "+5 帧",
+    "img/impact/1620-fx_contact_mob_05.png",
+    "约 83 毫秒。仍然是同一只跑单仔，剩 64 点生命。",
+    "第 1620 组"
+   ],
+   [
+    "+8 帧",
+    "img/impact/1620-fx_contact_mob_08.png",
+    "约 133 毫秒。已经再中一发，生命从 64 降到 38。",
+    "第 1620 组"
+   ],
+   [
+    "+12 帧",
+    "img/impact/1620-fx_contact_mob_12.png",
+    "约 200 毫秒。观察第二发命中后的动作。",
+    "第 1620 组"
+   ]
+  ]
+ ],
+ [
+  "双曜",
+  [
+   [
+    "出手",
+    "img/impact/1607-62_bloom.png",
+    "金币已经离手。观察旋转中的边沿与暗面。",
+    "第 1607 组"
+   ],
+   [
+    "旋转",
+    "img/impact/1607-63_spin.png",
+    "从同一次出手的下一段轨迹看币面。",
+    "第 1607 组"
+   ],
+   [
+    "击败",
+    "img/impact/1607-65_defeat.png",
+    "这一发直接击败了目标。",
+    "第 1607 组"
+   ],
+   [
+    "击退",
+    "img/impact/1621-66_push.png",
+    "另一次命中，目标还在场上。",
+    "第 1621 组"
+   ],
+   [
+    "位移结束",
+    "img/impact/1621-67_settle.png",
+    "对照地面参考线和目标脚下的位置。",
+    "第 1621 组"
+   ],
+   [
+    "开始换弹",
+    "img/impact/1601-11_refill.png",
+    "金币飞出后按 R，右下角显示换弹还剩 1.01 秒。",
+    "第 1601 组"
+   ],
+   [
+    "换弹中",
+    "img/impact/1601-14_mid.png",
+    "还剩 0.63 秒。弹药要等动作结束才补齐。",
+    "第 1601 组"
+   ]
+  ]
+ ],
+ [
+  "双曜打中投递鲸",
+  [
+   [
+    "接触",
+    "img/impact/1621-fx_contact_mob_00.png",
+    "白字 125。投递鲸闪白并压低，外侧的亮弧避开眼睛。",
+    "第 1621 组"
+   ],
+   [
+    "+2 帧",
+    "img/impact/1621-fx_contact_mob_02.png",
+    "约 33 毫秒。目标还剩 17.5 点生命，预警圈仍在脚下。",
+    "第 1621 组"
+   ],
+   [
+    "+5 帧",
+    "img/impact/1621-fx_contact_mob_05.png",
+    "约 83 毫秒。背后的紫色轮廓重新清晰。",
+    "第 1621 组"
+   ],
+   [
+    "+8 帧",
+    "img/impact/1621-fx_contact_mob_08.png",
+    "约 133 毫秒。观察身体回弹和下一发的飞行方向。",
+    "第 1621 组"
+   ],
+   [
+    "+12 帧",
+    "img/impact/1621-fx_contact_mob_12.png",
+    "约 200 毫秒。投递鲸仍剩 17.5 点生命。第二枚金币还在路上。",
+    "第 1621 组"
+   ]
+  ]
+ ],
+ [
+  "潮汐",
+  [
+   [
+    "出手",
+    "img/impact/1608-01_flight.png",
+    "水龙卷向准星方向抛出。",
+    "第 1608 组"
+   ],
+   [
+    "停驻",
+    "img/impact/1608-03_stationary.png",
+    "停驻后风眼不再向前推。",
+    "第 1608 组"
+   ],
+   [
+    "追踪开局",
+    "img/impact/1618-52_impact.png",
+    "第一下碰到弱点，按重击显示。",
+    "第 1618 组"
+   ],
+   [
+    "持续伤害",
+    "img/impact/1622-74_vortex.png",
+    "后续伤害用浅蓝数字，保留敌人轮廓。",
+    "第 1622 组"
+   ]
+  ]
+ ],
+ [
+  "闪电与弹跳",
+  [
+   [
+    "电弧",
+    "img/impact/1621-fx_chain_02.png",
+    "注意蓝紫色电弧和两端的亮点。",
+    "第 1621 组"
+   ],
+   [
+    "+5 帧",
+    "img/impact/1621-fx_chain_05.png",
+    "看电弧与敌人轮廓的相对位置。",
+    "第 1621 组"
+   ],
+   [
+    "+17 帧",
+    "img/impact/1621-fx_chain_17.png",
+    "短促的第二次亮光沿着原路径出现。",
+    "第 1621 组"
+   ],
+   [
+    "弹跳",
+    "img/impact/1621-71_bonus.png",
+    "主金币实际打到下一只敌人时产生弹跳标签。",
+    "第 1621 组"
+   ]
+  ]
+ ],
+ [
+  "击杀爆炸",
+  [
+   [
+    "爆心",
+    "img/impact/1621-87_explosion.png",
+    "观察被击败的目标位置。",
+    "第 1621 组"
+   ],
+   [
+    "+2 帧",
+    "img/impact/1621-fx_blast_02.png",
+    "橙黄色亮部出现在击败的位置。",
+    "第 1621 组"
+   ],
+   [
+    "+5 帧",
+    "img/impact/1621-fx_blast_05.png",
+    "观察扩散和遮挡。",
+    "第 1621 组"
+   ],
+   [
+    "+8 帧",
+    "img/impact/1621-fx_blast_08.png",
+    "看爆心与附近敌人的轮廓。",
+    "第 1621 组"
+   ],
+   [
+    "+12 帧",
+    "img/impact/1621-fx_blast_12.png",
+    "观察残留碎片与地面预警。",
+    "第 1621 组"
+   ],
+   [
+    "+17 帧",
+    "img/impact/1621-fx_blast_17.png",
+    "特效收尾，镜头持续跟随实战移动。",
+    "第 1621 组"
+   ],
+   [
+    "另一场",
+    "img/impact/1624-fx_blast_05.png",
+    "左侧爆心的橙黄碎片和蓝色电弧同时出现。靠近角色的黄色圆圈是敌方预警。",
+    "第 1624 组"
+   ]
+  ]
+ ],
+ [
+  "首领",
+  [
+   [
+    "接触",
+    "img/impact/1620-44_boss_hit.png",
+    "对照正面弱点、脸部和肩甲的明暗。",
+    "第 1620 组"
+   ],
+   [
+    "回弹",
+    "img/impact/1620-45_boss_rest.png",
+    "亮光退去后，轮廓重新清楚。",
+    "第 1620 组"
+   ],
+   [
+    "接触",
+    "img/impact/1621-fx_contact_boss_00.png",
+    "换到双曜。非致命普通命中时，首领还剩 2475 点生命。",
+    "第 1621 组"
+   ],
+   [
+    "+2 帧",
+    "img/impact/1621-fx_contact_boss_02.png",
+    "金色短弧分别落在两侧，中央留给眼睛和弱点。",
+    "第 1621 组"
+   ],
+   [
+    "+5 帧",
+    "img/impact/1621-fx_contact_boss_05.png",
+    "亮光开始消退，观察肩甲和脸的相对运动。",
+    "第 1621 组"
+   ],
+   [
+    "+12 帧",
+    "img/impact/1621-fx_contact_boss_12.png",
+    "200 毫秒内血量没再变，观察这一次普通命中的收尾。",
+    "第 1621 组"
+   ]
+  ]
+ ],
+ [
+  "贴箱视角",
+  [
+   [
+    "集装箱",
+    "img/impact/1620-31_cargo_cut.png",
+    "镜头与角色之间的近处箱体让出视野，准星仍对着前方。",
+    "第 1620 组"
+   ],
+   [
+    "冷藏仓库",
+    "img/impact/1620-32_cold_cut.png",
+    "注意右下角靠近镜头的箱顶，以及敌人与玩家之间仍然完整的奖励箱。",
+    "第 1620 组"
+   ],
+   [
+    "奖励箱",
+    "img/impact/1620-30_crate_cut.png",
+    "镜头避让只改变外观，玩家和弹道仍受箱体阻挡。",
+    "第 1620 组"
+   ]
+  ]
+ ],
+ [
+  "旋转护刃",
+  [
+   [
+    "接触",
+    "img/impact/1660-fx_route17_02.png",
+    "青白刃片绕身旋转，靠近目标时接触。",
+    "第 1660 组"
+   ],
+   [
+    "+5 帧",
+    "img/impact/1660-fx_route17_05.png",
+    "残血敌人被护刃击败。浮字显示威力 38，统计只计剩余生命。",
+    "第 1660 组"
+   ],
+   [
+    "+12 帧",
+    "img/impact/1660-fx_route17_12.png",
+    "对照命中后目标周围的碎片、地面和准星。",
+    "第 1660 组"
+   ],
+   [
+    "候选卡",
+    "img/impact/1660-offer_17.png",
+    "第二关结束后实际出现的三张候选。",
+    "第 1660 组"
+   ]
+  ]
+ ],
+ [
+  "火焰脚印",
+  [
+   [
+    "接触",
+    "img/impact/1661-fx_route18_02.png",
+    "移动在脚下留下短火路，地面敌人经过时受伤。",
+    "第 1661 组"
+   ],
+   [
+    "+5 帧",
+    "img/impact/1661-fx_route18_05.png",
+    "重击、落雷和脚印同时命中，三项各自显示。",
+    "第 1661 组"
+   ],
+   [
+    "+12 帧",
+    "img/impact/1661-fx_route18_12.png",
+    "对照命中后目标周围的碎片、地面和准星。",
+    "第 1661 组"
+   ],
+   [
+    "候选卡",
+    "img/impact/1661-offer_18.png",
+    "第二关结束后实际出现的三张候选。",
+    "第 1661 组"
+   ]
+  ]
+ ],
+ [
+  "弱点落雷",
+  [
+   [
+    "接触",
+    "img/impact/1662-fx_route19_02.png",
+    "主弹命中弱点，紫白闪电从上方打到敌人身上。",
+    "第 1662 组"
+   ],
+   [
+    "+5 帧",
+    "img/impact/1662-fx_route19_05.png",
+    "金色重击和紫色落雷分开。大号赤隼这次落雷威力为 16.25。",
+    "第 1662 组"
+   ],
+   [
+    "+12 帧",
+    "img/impact/1662-fx_route19_12.png",
+    "对照命中后目标周围的碎片、地面和准星。",
+    "第 1662 组"
+   ],
+   [
+    "候选卡",
+    "img/impact/1662-offer_19.png",
+    "第二关结束后实际出现的三张候选。",
+    "第 1662 组"
+   ]
+  ]
+ ],
+ [
+  "支援机",
+  [
+   [
+    "分清敌我",
+    "img/impact/1663-fx_drone_bee.png",
+    "左肩的黄壳双桨机跟着角色走。正前方有白色翅膀和血条的是扫码蜂。",
+    "第 1663 组"
+   ],
+   [
+    "接触",
+    "img/impact/1663-fx_route20_02.png",
+    "黄壳双桨机在左肩外侧跟随，短束飞向可见的敌人。",
+    "第 1663 组"
+   ],
+   [
+    "+5 帧",
+    "img/impact/1663-fx_route20_05.png",
+    "金色支援数字与主击分开显示，照准时能看清目标。",
+    "第 1663 组"
+   ],
+   [
+    "+12 帧",
+    "img/impact/1663-fx_route20_12.png",
+    "对照命中后目标周围的碎片、地面和准星。",
+    "第 1663 组"
+   ],
+   [
+    "候选卡",
+    "img/impact/1663-offer_20.png",
+    "第二关结束后实际出现的三张候选。",
+    "第 1663 组"
+   ]
+  ]
+ ]
+];
+const node=id=>document.getElementById(id);
+function choices(id,labels,current,activate){
+ const region=node(id);region.replaceChildren();
+ labels.forEach((label,i)=>{const button=document.createElement('button');button.type='button';button.textContent=label;
+ button.setAttribute('aria-pressed',String(i===current));
+ button.onclick=()=>{for(const other of region.children)other.setAttribute('aria-pressed',String(other===button));activate(i)};
+ region.append(button)})
 }
-.panels{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0}
-.panels .crop{border-radius:6px}
-.panels figcaption b{display:block;font-size:1rem;color:var(--ink)}
-.panels.pair{grid-template-columns:repeat(2,minmax(0,1fr));--scale:225%;--ratio:2.12;--y:-48%}
-.panels.fill{--scale:340%;--ratio:2.65;--y:-57%}
-.panels.boss{--scale:354%;--ratio:1.45;--y:-48%}
-.panels.boss figure:first-child{--scale:210%;--y:-47%}
-.strip{border-top:1px solid var(--rule);padding-top:15px;display:flex;flex-wrap:wrap;gap:6px 20px}
-.strip b{font-family:var(--mono);font-size:1rem}
-@media(max-width:760px){
- .panels,.panels.pair{grid-template-columns:minmax(0,1fr);gap:10px}
- .selectors{padding:13px;gap:10px}
- .selectors>.wide{margin-left:0}
- .selectors label{padding:8px 11px;font-size:.86rem}
- .compare figcaption{padding:13px}
- .compare{--scale:328%;--ratio:1.48}
+function choose(i){
+ const [name,steps]=scenes[i];
+ const jump=j=>{const [phase,img,desc,origin]=steps[j];node('full').href=img;node('still').src=img;node('still').alt=name+' · '+desc;
+ node('source').textContent=name+'　/　'+phase+'　·　'+origin;node('text').textContent=desc};
+ choices('frames',steps.map(s=>s[0]),0,jump);jump(0)
 }
-@media(max-width:530px){
- .selectors{display:grid;grid-template-columns:minmax(0,1fr)}
- .selectors fieldset div{display:grid;grid-template-columns:1fr 1fr}
- .selectors legend{font-size:.77rem}
- .selectors label{padding:5px 3px}
- .compare{--scale:368%;--ratio:1.27}
-}
-@media print{
- #compare .selectors{display:none}
- #compare figure{display:block}
- #compare,#compare figcaption,#compare figcaption strong,#compare figcaption a{background:white;color:black}
- #compare .crop{--scale:218%;--ratio:2.25;--y:-44%}
-}
-</style>
-</head>
-<body>
-<main>
-<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">验收记录</a><a href="gemini.html">双曜实测</a><a href="../03-design/reload.html">换弹时间轴</a></nav><aside class="note"><b>旧版实机记录</b>　以下保留当时的界面、用词和观察。当前版本的操作请看<a href="play.html">一分钟上手</a>。新画面见<a href="../04-art/ui-style.html">界面规范</a>。</aside>
-<header>
-<p class="eyebrow">05　/　盲玩回访　·　中间版本实机记录</p>
-<h1>139 打在了谁身上？</h1>
-<p class="lead">左边的跑单仔碎了，金色的 139 却落在右边那只的耳朵间。镜头转过去，右边的血条还是满的。把同一段操作重放两遍，就能看清这个误会是怎么发生的。</p>
-</header>
-<section class="compare" id="compare" aria-label="第 132 与 133 组同输入回放">
-<div class="selectors">
- <fieldset><legend>切换版本</legend><div>
-  <label><input type="radio" name="version" id="before" checked>调整前</label>
-  <label><input type="radio" name="version" id="after">调整后</label>
- </div></fieldset>
- <fieldset><legend>切换操作</legend><div>
-  <label><input type="radio" name="step" id="impact" checked>39 · 命中</label>
-  <label><input type="radio" name="step" id="turn">40 · 转向</label>
- </div></fieldset>
- <label class="wide"><input type="checkbox" id="wide">显示完整画面</label>
-</div>
-<div aria-live="polite" aria-atomic="true">
- <figure class="before impact">
-  <a class="crop" href="img/feedback/132-0039.png"><img width="1600" height="900" src="img/feedback/132-0039.png" alt="左边准星处爆出碎片，139 却叠在右边跑单仔的双耳间"></a>
-  <figcaption><strong>调整前 · 第 39 步</strong>数字压在右边的目标上，左边的碎片才是命中点。<a href="img/feedback/132-0039.png">原图 132–0039</a></figcaption>
- </figure>
- <figure class="after impact">
-  <a class="crop" href="img/feedback/133-0039.png"><img width="1600" height="900" src="img/feedback/133-0039.png" alt="139 出现在左边金色光圈正上方，右边两耳之间空出"></a>
-  <figcaption><strong>调整后 · 第 39 步</strong>数字回到金色光圈上方，和右边的耳朵拉开距离。<a href="img/feedback/133-0039.png">原图 133–0039</a></figcaption>
- </figure>
- <figure class="before turn">
-  <a class="crop" href="img/feedback/132-0040.png"><img width="1600" height="900" src="img/feedback/132-0040.png" alt="转向右侧后，139 位于满血跑单仔的名字上方，碎片在左侧"></a>
-  <figcaption><strong>调整前 · 第 40 步</strong>准星移到另一只身上。它的血条完整，139 却还在名字上方。<a href="img/feedback/132-0040.png">原图 132–0040</a></figcaption>
- </figure>
- <figure class="after turn">
-  <a class="crop" href="img/feedback/133-0040.png"><img width="1600" height="900" src="img/feedback/133-0040.png" alt="准星指向满血的跑单仔，139 留在左侧碎片处"></a>
-  <figcaption><strong>调整后 · 第 40 步</strong>同样转过镜头，139 留在左侧碎片上方。下一只的名字和血条都能看清。<a href="img/feedback/133-0040.png">原图 133–0040</a></figcaption>
- </figure>
-</div>
-</section>
-<p class="small">用 <kbd>Tab</kbd> 在两组选择项间跳转，按 <kbd>←</kbd> <kbd>→</kbd> 切换，按空格切换复选框。所有图片都可以点开原图，页面只放大了观察区域。</p>
-<p>在<a href="img/feedback/133-0038.png">出手前一刻</a>，两只跑单仔并排，准星对着左边。修改后，数字优先沿命中点正上方寻找空位，避开准星、名字、血条和身旁未受击的目标。上方拥挤时再往下找。第 39 步原图宽 1600 像素，数字中心的横坐标由约 927 移到约 808，靠近准星所在的 800。</p>
-<div class="actions"><a href="img/feedback/131-0039.png">看盲玩当时的第 39 步</a><a href="#reload">比较两次回邮</a><a href="#boss">看总机受击</a><a href="#method">核对复测方法</a></div>
-<h2 id="reload">两次都跳出 84 和 42，为什么要提前按 R？</h2>
-<p>第 131 组的盲玩代理在<a href="img/feedback/131-0005.png">展台</a>试过补左币、留右币。进场后，<a href="img/feedback/131-0011.png">第 11 步出现三戳和快装提示</a>，下一步就按了 <kbd>R</kbd>。后来它又试了连续发出两枚、等空仓自动回邮。两次都看到了 84 点直击和 42 点回邮，旧界面只写了装填方式，很难从静止画面判断能省多少时间。</p>
-<div class="panels pair">
- <figure>
-  <a class="crop" href="img/feedback/133-0012.png"><img loading="lazy" width="1600" height="900" src="img/feedback/133-0012.png" alt="保留一枚右币，准星下方出现薄荷绿色的快速装填 0.38 秒"></a>
-  <figcaption><b>留一枚，主动回邮 · 0.38 秒</b>第 12 步。跑单仔已满三戳，按 R 结算，右币还在。<a href="img/feedback/131-0012.png">看未标秒数的盲玩原图</a></figcaption>
- </figure>
- <figure>
-  <a class="crop" href="img/feedback/133-0016.png"><img loading="lazy" width="1600" height="900" src="img/feedback/133-0016.png" alt="余量为零，准星下方出现黄色的空仓自动装填 1.08 秒"></a>
-  <figcaption><b>打空后自动回邮 · 1.08 秒</b>第 16 步。另一个目标也收到三戳回邮，双曜已空，这次按普通速度补满。<a href="img/feedback/131-0016.png">看盲玩原图</a></figcaption>
- </figure>
-</div>
-<p class="note"><strong>这两次装填相差约 0.70 秒。</strong> 数字显示本次装填的总时长，进度条表示已走过的部分。无强化时，双曜快装耗时 0.378 秒，画面保留两位小数。等邮币落地的时间另算。两次打的是不同目标，浮字表示结算值，实际扣血受剩余生命限制。</p>
-<h3>在 1280 × 720 下再读一遍提示</h3>
-<div class="panels fill">
- <figure>
-  <a class="crop" href="img/feedback/141-11_pending.png"><img loading="lazy" width="1280" height="720" src="img/feedback/141-11_pending.png" alt="飞行中显示已排队、等待落点，无秒数"></a>
-  <figcaption><b>在途 · 等待落点</b>输入已经记下，装填尚未开始，不沿用上一轮的秒数。</figcaption>
- </figure>
- <figure>
-  <a class="crop" href="img/feedback/141-14_mid.png"><img loading="lazy" width="1280" height="720" src="img/feedback/141-14_mid.png" alt="普通补充时提示补充左币 1.08 秒"></a>
-  <figcaption><b>补左币 · 1.08 秒</b>手里还有一枚，但没有满足快装条件。主动补充仍需完整时长。</figcaption>
- </figure>
- <figure>
-  <a class="crop" href="img/feedback/141-19_auto.png"><img loading="lazy" width="1280" height="720" src="img/feedback/141-19_auto.png" alt="敌人贴近时仍能读到空仓、自动装填 1.08 秒"></a>
-  <figcaption><b>空仓 · 1.08 秒</b>余量归零。两个目标同时贴近时，准星下方仍可读到自动装填提示。</figcaption>
- </figure>
-</div>
-<p class="small">上面三张取自第 141 组不同操作节点。<a href="../03-design/reload.html">拖动换弹时间轴</a>可另看提前按键、切换取消和满仓回邮的规则。</p>
-<h2 id="boss">总机挨打时，还能看见它的脸吗？</h2>
-<p>整台总机一起亮白时，黑色脸屏、红外壳和胸口的信封几乎混成一片。把受击闪光集中到皇冠和肩臂后，玩家仍能看到亮起的位置，也能盯住胸口的标记。</p>
-<div class="panels boss">
- <figure>
-  <a class="crop" href="img/feedback/124-43_boss.png"><img loading="lazy" width="1600" height="900" src="img/feedback/124-43_boss.png" alt="总机受击后全身泛白，脸和胸口轮廓很淡"></a>
-  <figcaption><b>第 124 组 · 整机闪白</b>总机处于超载阶段，脸屏和外壳几乎同色。</figcaption>
- </figure>
- <figure>
-  <a class="crop" href="img/feedback/144-44_boss_hit.png"><img loading="lazy" width="1600" height="900" src="img/feedback/144-44_boss_hit.png" alt="皇冠和肩部亮白，黑色脸屏、红壳和胸口图案保留"></a>
-  <figcaption><b>第 144 组 · 局部受击</b>皇冠和肩臂发亮，红壳仍能衬出眼睛和胸前的信封。</figcaption>
- </figure>
- <figure>
-  <a class="crop" href="img/feedback/144-45_boss_rest.png"><img loading="lazy" width="1600" height="900" src="img/feedback/144-45_boss_rest.png" alt="闪光退去后，皇冠金边和肩部内圈重新可见"></a>
-  <figcaption><b>第 144 组 · 闪光退去</b>肩部内圈和皇冠金边恢复，身体一直保持红色。</figcaption>
- </figure>
-</div>
-<p class="small">总机照片的距离、剩余生命与战斗阶段不同，局部放大比例也不同。这组只用来检查闪光覆盖的部位。受击持续时间和强度不能从三张图推算。</p>
-<h2 id="method">同一段操作，三次走到选牌页</h2>
-<div class="strip"><span><b>9 件</b> 清场</span><span><b>900</b> 分</span><span><b>120</b> 生命</span><span><b>10</b> 护盾</span><span><b>3 次</b> 回邮</span><span><b>2 次</b> 快装</span></div>
-<p>第 131 组由独立代理看一张游戏截图、决定下一段操作。它只用双曜，关闭辅助，在第一站花了 15.74 秒游戏时间清场。第 132、133 组用同一个订单 740711 和相同的 47 条输入记录重放，含最后一条退出指令。两次都以固定每秒 200 帧推进，均用时 15.78 秒，结算结果相同。</p>
-<details>
- <summary>核对记录与适用范围</summary>
- <p>第 132 组来自初版解压包，第 133 组来自界面返工后的 Windows 独立程序。两组均以 1600 × 900 输出。步骤号代表一次操作结束时的截图，和渲染帧号无关。第 133 组在第 44 步后遇到输入文件短暂占用，恢复后沿用原记录的最后三条指令。这里使用的第 12、16、38、39、40 步均在中断之前。</p>
- <p>项目内的 <code>Tools/PixelShift/Desk131.moves</code> 保存了这组输入。<code>CheckDetails.ps1</code> 的 <code>-PlayerReplay -FixedFPS 200</code> 选项可以在其他构建重放。后续版本的画面可能不同，复核时应同时看操作步骤、实际目标和结算记录。</p>
- <p>本页保留的是美术迭代期间的历史切片。停下来读图给了代理额外判断时间，样本只覆盖首站的一条路线，不能据此推断真人反应、连续运动观感、声音体验，或所有密集场面下的数字位置。</p>
-</details>
-<footer><a href="index.html">回到验收记录</a><a href="gemini.html">双曜实测</a><a href="#">回到页首 ↑</a><span>夜班退货　/　盲玩回访</span></footer>
-</main>
-</body>
-</html>
+choices('topics',scenes.map(s=>s[0]),0,choose);choose(0)
+</script></body></html>

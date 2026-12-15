@@ -100,7 +100,7 @@ namespace Shift
 			if (bBossDown) { break; }
 			const FVector Center=P.Center();
 			// The range limits the eye's path, not the edge of the planted vortex.
-			if (!P.Alive() || FVector::DistSquared(Center,F.Pos)>FMath::Square(double(F.VortexRadius())+Kind(P.Type).Radius*.6) ||
+			if (!P.Alive() || FVector::DistSquared(Center,F.Pos)>FMath::Square(P.VortexReach(F.VortexRadius())) ||
 				!Visible(F.Pos,Center)) { continue; }
 			FVortexContact* Contact=F.VortexContacts.FindByPredicate([&P](const FVortexContact& C){return C.Id==P.Id;});
 			const bool bTick=Contact!=nullptr;
@@ -115,7 +115,7 @@ namespace Shift
 				if (!F.bStationary && F.VortexContacts.IsEmpty())
 				{
 					F.BrakeLeft=VortexBrakeTime;
-					F.TravelLeft=FMath::Min(F.TravelLeft,.5f*VortexSpeed*VortexBrakeTime);
+					F.TravelLeft=FMath::Min(F.TravelLeft,VortexBrakeDistance);
 				}
 				F.VortexContacts.Add({P.Id,Age+VortexPeriod});
 			}
@@ -123,7 +123,8 @@ namespace Shift
 				FVector::DistSquared(F.Pos,P.Core())<=FMath::Square(double(F.VortexRadius())+Kind(P.Type).Core);
 			const bool bCore=!bTick && !F.bSecondary && (P.Id==F.CoreTarget || bGuided) &&
 				FVector::DotProduct(P.Heading(),-F.LaunchAxis)>.04 && Visible(F.Pos,P.Core());
-			const float Damage=bTick?F.Damage*VortexTickScale:F.Damage;
+			const float ImpactScale=bGuided && bCore?VortexSeekingCoreScale:1.f;
+			const float Damage=F.Damage*(bTick?VortexTickScale:ImpactScale);
 			const float Dealt=HitDirect(P,ETool::Tide,bCore?P.Core():Center,bCore,Damage,&F,bTick);
 			++Stats.VortexHits;
 			Stats.VortexDamage+=Dealt;

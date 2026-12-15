@@ -8,110 +8,99 @@ namespace ShiftExpressTests
 	using namespace Shift;
 	constexpr auto Flags=EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter;
 
-	static FParcel Parcel(EKind Type,int32 Id,int32 Y,int32 Stamps=0)
+	static bool HasRedBee(const FSimulation& S)
 	{
-		FParcel P;
-		P.Id=Id;
-		P.Type=Type;
-		P.HP=Kind(Type).Life;
-		P.Pos=FVector(0,Y,0);
-		P.Stamps=Stamps;
-		P.Action(EAct::Rest,10);
-		return P;
-	}
-
-	static void Platform(FSimulation& S)
-	{
-		S.Start(740711,ETool::Falcon);
-		S.bRequest=true;
-		S.Enter(2);
-		S.Boxes.Reset();
-		S.Mobs={Parcel(EKind::Rush,1,250),Parcel(EKind::Runner,2,0)};
+		return S.Mobs.ContainsByPredicate([](const FParcel& P){ return P.Alive() && P.Type==EKind::Rush; });
 	}
 
 	static void FinishStop(FSimulation& S)
 	{
-		S.Wave=1;
+		S.Wave=WavesInRoom(S.Room)-1;
 		S.Mobs.Reset();
 		S.Tick(.02f,S.Input);
 	}
 
-	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftRushEligibility,"PixelShift.Express.Eligibility",Flags)
-	bool FShiftRushEligibility::RunTest(const FString&)
+	static int32 Target(FSimulation& S,EKind Type,double Y,float HP=1.f)
 	{
-		FSimulation S;
-		Platform(S);
-		TestTrue(TEXT("offered even before the first mark"),S.RushPairAvailable());
-		TestEqual(TEXT("base fee at the platform"),S.RushScore(),300);
-		S.State=EState::Between;
-		TestFalse(TEXT("only during a fight"),S.RushPairAvailable());
-		S.State=EState::Fight;
-		S.Mobs[1].HP=0;
-		S.Mobs[1].Stamps=1;
-		S.Mobs[0].Stamps=3;
-		TestFalse(TEXT("one live recipient cannot pair"),S.RushPairAvailable());
-		TestTrue(TEXT("post three stamps on the red parcel"),S.Reload());
-		TestFalse(TEXT("a dead neighbour cannot join the return"),S.bRushPaired);
+		FParcel& P=S.Mobs.AddDefaulted_GetRef();
+		P.Id=++S.NextId;
+		P.Type=Type;
+		P.Pos=FVector(560,Y,0);
+		P.Yaw=0.f;
+		P.HP=HP;
+		P.Action(EAct::Rest,20.f);
+		return P.Id;
+	}
 
-		Platform(S);
-		S.Owned.Add(int32(EPerk::NextDoor));
-		S.Mobs[1].Stamps=1;
-		S.Mobs.Add(Parcel(EKind::Runner,3,500,1));
-		TestTrue(TEXT("two ordinary returns"),S.Reload());
-		TestTrue(TEXT("red parcel received spread only"),S.Mobs[0].HP<Kind(EKind::Rush).Life && S.Stats.Multi==1);
-		TestTrue(TEXT("spread leaves the challenge open"),!S.bRushPaired && S.RushPairAvailable());
-		S.Mobs[0].HP=0;
-		S.Mobs[0].Stamps=S.Mobs[1].Stamps=S.Mobs[2].Stamps=1;
-		TestFalse(TEXT("no live red parcel"),S.RushPairAvailable());
-		TestTrue(TEXT("post the remaining pair"),S.Reload());
-		TestEqual(TEXT("stale red stamp does not count"),S.Stats.RushPairs,0);
+	static bool Shoot(FSimulation& S,int32 TargetId)
+	{
+		const FParcel* P=S.Mobs.FindByPredicate([TargetId](const FParcel& Enemy){ return Enemy.Id==TargetId; });
+		if (!P) { return false; }
+		const int32 Kills=S.Stats.Kills;
+		FInput Controls;
+		Controls.Hero=FVector(-60,0,92);
+		Controls.Origin=FVector(0,0,120);
+		Controls.View=FVector(-120,0,120);
+		Controls.Ray=(P->Center()-Controls.View).GetSafeNormal();
+		Controls.bFire=true;
+		S.Tick(1.f/120.f,Controls);
+		Controls.bFire=false;
+		for (int32 Step=0;Step<100;++Step) { S.Tick(1.f/120.f,Controls); }
+		return S.Stats.Kills==Kills+1;
+	}
+
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftRushRequests,"PixelShift.Express.Eligibility",Flags)
+	bool FShiftRushRequests::RunTest(const FString&)
+	{
+		for (const ETool Device:{ETool::Falcon,ETool::Gemini,ETool::Tide})
+		{
+			FSimulation S;
+			S.Start(740711,Device);
+			TestFalse(TEXT("requests are not accepted during combat"),S.CanRequest());
+			FinishStop(S);
+			for (int32 I=0;I<20 && S.State!=EState::Choice;++I) { S.Tick(.1f,S.Input); }
+			TestTrue(TEXT("every weapon can request the red bee between stops"),S.CanRequest());
+			S.bRequest=true;
+			S.Enter(1);
+			TestTrue(TEXT("the request adds one red bee to the next stop"),S.bExpress && !S.bRequest && HasRedBee(S));
+			TestEqual(TEXT("normal challenge value"),S.RushScore(),300);
+			FinishStop(S);
+			TestTrue(TEXT("finishing pays the requested challenge once"),S.Stats.RushPoints==300 &&
+				S.Stats.Rushes==1 && S.Stats.Score==300);
+			S.Enter(3);
+			TestTrue(TEXT("the next stop needs a new request"),!S.bExpress && !HasRedBee(S) && S.RushScore()==0);
+		}
 		return true;
 	}
 
-	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftRushSnapshot,"PixelShift.Express.QueuedSnapshot",Flags)
-	bool FShiftRushSnapshot::RunTest(const FString&)
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftRushFirst,"PixelShift.Express.RedBeeFirst",Flags)
+	bool FShiftRushFirst::RunTest(const FString&)
 	{
-		// The last tag either adds the second stamp or removes a marked recipient.
-		for (bool bSurvives : {false,true})
+		for (const bool bFirst:{true,false})
 		{
 			FSimulation S;
-			Platform(S);
-			S.Mobs[0].Stamps=1;
-			S.Mobs[0].HP=bSurvives?1.f:200.f;
-			S.Mobs[1].Stamps=bSurvives?0:1;
-			S.Mobs[1].HP=bSurvives?30.f:1.f;
-			FFlight& Tag=S.Flights.AddDefaulted_GetRef();
-			Tag.Id=++S.NextId;
-			Tag.Type=EShot::Tag;
-			Tag.Pos=S.Mobs[1].Center()-FVector(300,0,0);
-			Tag.Velocity=FVector(TagSpeed,0,0);
-			--S.Count();
-			TestTrue(TEXT("queued while a tag is travelling"),S.Reload() && S.bPending);
-			TestTrue(TEXT("queueing grants no credit"),!S.bRushPaired && S.Stats.RushPairs==0);
-			S.Tick(.10f,S.Input);
-			TestTrue(TEXT("exactly one resolved return"),!S.bPending && S.Stats.Recalls==1);
-			TestEqual(TEXT("only survivors at posting count"),S.Stats.MaxBatch,bSurvives?2:1);
-			TestEqual(TEXT("use the final stamp snapshot"),S.bRushPaired,bSurvives);
-			TestEqual(TEXT("count the pair at posting"),S.Stats.RushPairs,bSurvives?1:0);
-			TestEqual(TEXT("no fee for the first wave"),S.Stats.RushPoints,0);
-			if (bSurvives)
-			{
-				TestTrue(TEXT("both recipients removed by the same return"),S.Stats.Kills==2 && S.State==EState::Between);
-				TestEqual(TEXT("only parcel points so far"),S.Stats.Score,200);
-				S.Delay=0;
-				S.Tick(.02f,S.Input);
-				TestTrue(TEXT("second wave keeps credit"),S.Wave==1 && S.bRushPaired && S.RushScore()==500);
-				FinishStop(S);
-				TestTrue(TEXT("paid on clearance"),S.Stats.Score==700 && S.Stats.RushPoints==500 && S.Stats.Rushes==1);
-				S.Enter(3);
-				TestTrue(TEXT("next stop clears the flag but retains the ledger"),
-					!S.bRushPaired && S.Stats.RushPairs==1 && S.Stats.RushPoints==500);
-			}
-			else
-			{
-				TestFalse(TEXT("the last partner was lost before posting"),S.RushPairAvailable());
-				TestEqual(TEXT("only the base fee remains"),S.RushScore(),300);
-			}
+			S.Start(740711,ETool::Falcon);
+			S.bRequest=true;
+			S.Enter(2);
+			S.Boxes.Reset();
+			S.Mobs.Reset();
+			const int32 Red=Target(S,EKind::Rush,0);
+			const int32 Other=Target(S,EKind::Runner,510);
+			Target(S,EKind::Runner,-630,900.f);
+			TestTrue(TEXT("the third stop offers the first defeat before firing"),S.RushFirstAvailable() && S.RushScore()==300);
+			if (!TestTrue(TEXT("ordinary gunfire resolves the first defeat"),Shoot(S,bFirst?Red:Other))) { return false; }
+			TestTrue(TEXT("the first defeat locks the outcome"),S.bRushFirst==bFirst && !S.RushFirstAvailable());
+			TestTrue(TEXT("ordinary gunfire resolves the second defeat"),Shoot(S,bFirst?Other:Red));
+			TestTrue(TEXT("the possible bonus is held until the stop is cleared"),S.Stats.RushPoints==0 &&
+				S.Stats.Rushes==0 && S.Stats.Score==200);
+			const int32 Payment=bFirst?500:300;
+			TestEqual(TEXT("the displayed total includes the first defeat bonus only when earned"),S.RushScore(),Payment);
+			FinishStop(S);
+			TestTrue(TEXT("clearance pays the challenge once"),S.Stats.RushPoints==Payment && S.Stats.Rushes==1 &&
+				S.Stats.Score==200+Payment && S.Stats.RushFirsts==int32(bFirst));
+			S.Enter(3);
+			TestTrue(TEXT("the next stop clears the result while retaining the score"),!S.bRushFirst &&
+				!S.RushFirstAvailable() && S.Stats.RushPoints==Payment);
 		}
 		return true;
 	}
@@ -120,65 +109,25 @@ namespace ShiftExpressTests
 	bool FShiftRushDefeat::RunTest(const FString&)
 	{
 		FSimulation S;
-		Platform(S);
-		for (int32 I=0;I<2;++I)
-		{
-			S.Mobs[0].Stamps=S.Mobs[1].Stamps=1;
-			S.Count()=0;
-			TestTrue(TEXT("automatic posting qualifies"),S.Reload(true));
-			TestTrue(TEXT("a qualifying pair can count only once"),S.bRushPaired && S.Stats.RushPairs==1);
-			TestFalse(TEXT("do not offer a second pair"),S.RushPairAvailable());
-			S.Refill=0;
-		}
+		S.Start(740711,ETool::Falcon);
+		S.bRequest=true;
+		S.Enter(2);
+		S.Boxes.Reset();
+		S.Mobs.Reset();
+		const int32 Red=Target(S,EKind::Rush,0);
+		Target(S,EKind::Runner,650,900.f);
+		if (!TestTrue(TEXT("the red bee falls first"),Shoot(S,Red) && S.bRushFirst)) { return false; }
 		FFlight& Drop=S.Flights.AddDefaulted_GetRef();
 		Drop.Type=EShot::Drop;
 		Drop.Landing=S.Input.Hero;
-		Drop.Damage=S.HP;
+		Drop.Damage=S.HP*2.f;
 		Drop.Life=.001f;
 		S.Tick(.02f,S.Input);
-		TestTrue(TEXT("defeat after a pair"),S.State==EState::Defeat && S.Stats.RushPairs==1);
-		TestTrue(TEXT("no unpaid contract credited"),S.Stats.Rushes==0 && S.Stats.RushPoints==0 && S.Stats.Score==0);
+		TestTrue(TEXT("defeat awards no clearance points"),S.State==EState::Defeat && S.Stats.Rushes==0 &&
+			S.Stats.RushPoints==0 && S.Stats.Score==100);
 		S.Start(S.Seed,ETool::Falcon);
-		TestTrue(TEXT("retry clears the pair and contract"),!S.bRushPaired && !S.bExpress && S.Stats.RushPairs==0);
-		TestTrue(TEXT("retry starts without fees"),S.Stats.RushPoints==0 && S.RushScore()==0);
-		return true;
-	}
-
-	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftRushFees,"PixelShift.Express.StopFees",Flags)
-	bool FShiftRushFees::RunTest(const FString&)
-	{
-		FSimulation S;
-		S.Start(740711,ETool::Falcon);
-		S.Enter(2);
-		TestTrue(TEXT("ordinary platform has no contract"),!S.RushPairAvailable() && S.RushScore()==0);
-		FinishStop(S);
-		TestTrue(TEXT("ordinary clearance pays no fee"),S.Stats.RushPoints==0 && S.Stats.Score==0 && S.Stats.Rushes==0);
-
-		S.Start(740711,ETool::Falcon);
-		S.bRequest=true;
-		S.Enter(1);
-		TestTrue(TEXT("cold storage keeps the flat fee"),!S.RushPairAvailable() && S.RushScore()==500);
-		FinishStop(S);
-		TestEqual(TEXT("cold storage paid"),S.Stats.RushPoints,500);
-		S.bRequest=true;
-		S.Enter(2);
-		FinishStop(S);
-		TestTrue(TEXT("unpaired platform adds only 300"),S.Stats.RushPoints==800 && S.Stats.Score==800);
-		S.bRequest=true;
-		S.Enter(CampaignRooms-1);
-		TestTrue(TEXT("final gate keeps the flat fee"),!S.RushPairAvailable() && S.RushScore()==500);
-		if (!TestTrue(TEXT("boss and red parcel present"),S.Boss()!=nullptr && S.Remaining()==2)) { return false; }
-		for (FParcel& P:S.Mobs)
-		{
-			if (P.Type==EKind::Boss) { P.HP=1; P.Stamps=1; }
-		}
-		S.Reload();
-		S.Tick(.02f,S.Input);
-		S.Tick(.02f,S.Input);
-		TestTrue(TEXT("boss alone settles the final stop once"),S.State==EState::Victory && S.Stats.Kills==1 &&
-			S.Stats.Rushes==3 && S.Stats.RushPoints==1300 && S.Stats.RushPairs==0 && S.Stats.Score==3300);
-		S.Start(S.Seed,ETool::Falcon);
-		TestTrue(TEXT("retry clears paid fees"),S.Stats.RushPoints==0 && S.Stats.Rushes==0 && S.Stats.Score==0);
+		TestTrue(TEXT("retry resets the challenge and run totals"),!S.bRushFirst && !S.bExpress &&
+			S.Stats.RushFirsts==0 && S.Stats.RushPoints==0 && S.RushScore()==0);
 		return true;
 	}
 }

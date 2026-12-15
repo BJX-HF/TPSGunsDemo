@@ -12,13 +12,12 @@ namespace ShiftTests
 	using namespace Shift;
 	constexpr auto Flags=EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter;
 
-	static FParcel Dummy(EKind KindId,FVector Position,int32 Stamps=0)
+	static FParcel Dummy(EKind KindId,FVector Position)
 	{
 		FParcel P;
 		P.Type=KindId;
 		P.HP=Kind(KindId).Life;
 		P.Pos=Position;
-		P.Stamps=Stamps;
 		P.Ready=20;
 		P.Action(EAct::Rest,20);
 		return P;
@@ -47,7 +46,8 @@ namespace ShiftTests
 
 	static bool IsEffectCard(int32 Id)
 	{
-		return IsProjectileCard(Id) || Id==int32(EPerk::Arc) || Id==int32(EPerk::DeathBurst);
+		return IsProjectileCard(Id) || Id==int32(EPerk::Arc) || Id==int32(EPerk::DeathBurst) ||
+			(Id>=int32(EPerk::Orbit) && Id<=int32(EPerk::Drone));
 	}
 
 	static bool IsOrdinaryCard(int32 Id)
@@ -75,66 +75,26 @@ namespace ShiftTests
 		return S.State==EState::Fight && S.Room==0 && S.Wave==1;
 	}
 
-	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftStamps, "PixelShift.Rules.Recall", Flags)
-	bool FShiftStamps::RunTest(const FString&)
-	{
-		FSimulation S;
-		S.Start(114,ETool::Falcon,true);
-		TestFalse(TEXT("no free reload"),S.Reload());
-		S.Mobs={Dummy(EKind::Runner,FVector(500,0,0),3),Dummy(EKind::Crab,FVector(600,0,0),1)};
-		S.Mobs[0].HP=39;
-		S.Mobs[1].Act=EAct::Tell;
-		TestTrue(TEXT("full magazine can recall pending marks"),S.Reload());
-		TestEqual(TEXT("42 kills through cover"),S.Mobs[0].HP,0.f);
-		TestEqual(TEXT("14 ignores shell"),S.Mobs[1].HP,271.f);
-		TestFalse(TEXT("same transaction cannot repeat"),S.Reload());
-		TestEqual(TEXT("one score"),S.Stats.Score,100);
-		TestEqual(TEXT("batch of two"),S.Stats.MaxBatch,2);
-		S.Count()=3;
-		S.Equip(ETool::Tide);
-		TestEqual(TEXT("no refund on swap"),S.Ammo[0],3);
-		TestEqual(TEXT("recovery cancelled"),S.Refill,0.f);
-		TestEqual(TEXT("no duplicated marks"),S.TotalMarked(),0);
-		S.Mobs[1].Stamps=1;
-		S.Equip(ETool::Gemini);
-		TestFalse(TEXT("equipment transition lock"),S.Reload());
-		TestEqual(TEXT("switch preserves pending marks"),S.TotalMarked(),1);
-		return true;
-	}
 
-	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftEffects, "PixelShift.Rules.TwelveEffects", Flags)
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftEffects, "PixelShift.Rules.ImmediateCardModifiers", Flags)
 	bool FShiftEffects::RunTest(const FString&)
 	{
 		FSimulation S;
 		S.Start(1947,ETool::Falcon);
-		auto P=Dummy(EKind::Crab,FVector(-700,0,0),0);
-		P.Act=EAct::Tell;
-		TestEqual(TEXT("armor"),S.Direct(100,P,false),55.f,.01f);
-		TestEqual(TEXT("core bypass"),S.Direct(100,P,true),165.f,.01f);
-		S.Owned={0,1,2,3,4,5,6,7,8,9,10,11};
-		S.bExpress=true;
-		TestEqual(TEXT("steel, full, batch, express"),S.Refund(3,2),243.375f,.01f);
-		TestEqual(TEXT("first and close"),S.Direct(100,P,false),88.55f,.01f);
-		P.Stamps=3;
-		TestEqual(TEXT("series"),S.Direct(100,P,false),129.9375f,.01f);
+		auto Crab=Dummy(EKind::Crab,FVector(-700,0,0));
+		Crab.Act=EAct::Tell;
+		TestEqual(TEXT("armor reduces ordinary damage"),S.Direct(100,Crab,false),55.f,.01f);
+		TestEqual(TEXT("core bypasses armor"),S.Direct(100,Crab,true),165.f,.01f);
+		S.Owned={int32(EPerk::Close),int32(EPerk::Fast),int32(EPerk::Cover)};
+		TestEqual(TEXT("near hit increases damage through armor"),S.Direct(100,Crab,false),74.25f,.01f);
 		TestEqual(TEXT("speed interval"),S.Interval(),.09984f,.0001f);
 		TestEqual(TEXT("speed reload"),S.RefillTime(),.884f,.001f);
-		S.Mobs={Dummy(EKind::Runner,FVector(0),3),Dummy(EKind::Runner,FVector(100,0,0),3),
-			Dummy(EKind::Runner,FVector(0,100,0),3),Dummy(EKind::Whale,FVector(130,130,0))};
-		S.Reload();
-		TestEqual(TEXT("three simultaneous deaths, capped spread"),S.Mobs.Last().HP,157.f,.01f);
-		TestEqual(TEXT("one receipt"),S.Shield,6.f);
-		S.Refill=0; S.Mobs.Last().Stamps=1;
-		S.Reload();
-		TestEqual(TEXT("insurance cooldown"),S.Shield,6.f);
-		S.Owned.Remove(int32(EPerk::Night));
 		S.State=EState::Choice; S.Wave=1; S.Offer[0]=int32(EPerk::Night);
 		TestTrue(TEXT("life card can be picked"),S.Choose(0));
-		TestEqual(TEXT("night shift"),S.MaxHP,155.f);
-		S.Owned.Remove(int32(EPerk::Foam));
+		TestEqual(TEXT("increased maximum health"),S.MaxHP,155.f);
 		S.State=EState::Choice; S.Offer[0]=int32(EPerk::Foam);
 		TestTrue(TEXT("shield card can be picked"),S.Choose(0));
-		TestEqual(TEXT("foam immediate"),S.Shield,36.f);
+		TestEqual(TEXT("shield gained immediately"),S.Shield,30.f);
 		S.Mobs={Dummy(EKind::Bee,FVector(300,300,0))};
 		for (int32 I=0;I<2;++I)
 		{
@@ -142,7 +102,7 @@ namespace ShiftTests
 			F.Pos=S.Input.Hero; F.Damage=20;
 		}
 		Advance(S,.05f);
-		TestEqual(TEXT("damage lock and shield reduction"),S.Shield,19.6f,.02f);
+		TestEqual(TEXT("damage lock and shield reduction"),S.Shield,13.6f,.02f);
 		TestEqual(TEXT("armor takes damage before HP"),S.HP,155.f);
 		S.Shield=0;
 		S.Wave=1;
@@ -242,7 +202,8 @@ namespace ShiftTests
 		}
 		TestEqual(TEXT("all selection and reroll paths"),Fails,0);
 		TestEqual(TEXT("deals"),Deals,20736);
-		TestEqual(TEXT("all live ordinary effects offered"),Seen.Num(),14);
+		TestEqual(TEXT("all non-opening ordinary cards offered before a repeated projectile"),
+			Seen.Num(),CardCount-SpecialCount-3);
 		return true;
 	}
 
@@ -257,7 +218,8 @@ namespace ShiftTests
 			constexpr uint32 ProjectileMask=(1u<<int32(EPerk::SplitShot)) | (1u<<int32(EPerk::HeavyShot)) |
 				(1u<<int32(EPerk::SeekingShot));
 			constexpr uint32 ChoiceTypes[]={
-				ProjectileMask | (1u<<int32(EPerk::Arc)) | (1u<<int32(EPerk::DeathBurst)),
+				ProjectileMask | (1u<<int32(EPerk::Arc)) | (1u<<int32(EPerk::DeathBurst)) |
+					(1u<<int32(EPerk::Orbit)) | (1u<<int32(EPerk::Trail)) | (1u<<int32(EPerk::Thunder)) | (1u<<int32(EPerk::Drone)),
 				(1u<<int32(EPerk::Close)) | (1u<<int32(EPerk::Fast)) | (1u<<int32(EPerk::Power)) | (1u<<int32(EPerk::Precision)),
 				(1u<<int32(EPerk::Foam)) | (1u<<int32(EPerk::Night)) | (1u<<int32(EPerk::Cover)) |
 					(1u<<int32(EPerk::Barrier)) | (1u<<int32(EPerk::Repair))
@@ -368,7 +330,7 @@ namespace ShiftTests
 		FSimulation S;
 		S.Start(88,ETool::Falcon);
 		S.Mobs={Dummy(EKind::Whale,FVector(225,0,0))};
-		S.Boxes={{FVector(0,0,95),FVector(95),54}};
+		S.Boxes={{FVector(0,0,95),FVector(95),3*Tool(ETool::Falcon).Base+1}};
 		S.Input.Hero=FVector(-800,0,93);
 		S.Input.Origin=FVector(-745,0,100);
 		S.Input.View=FVector(-1050,0,100);
@@ -377,7 +339,7 @@ namespace ShiftTests
 		const FVector Corner=S.Route(S.Input.Hero,S.Mobs[0].Pos,40);
 		TestTrue(TEXT("routes around"),FMath::Abs(Corner.Y)>95);
 		Advance(S,.45f);
-		TestFalse(TEXT("removed on fourth shot"),S.Boxes[0].Active());
+		TestFalse(TEXT("repeated shots open the crate"),S.Boxes[0].Active());
 		TestEqual(TEXT("pulse hits nearby unit once"),S.Mobs[0].HP,115.f);
 		TestEqual(TEXT("seal grants shield"),S.Shield,10.f);
 		TestTrue(TEXT("new line of sight"),S.Visible(S.Input.View,S.Mobs[0].Center()));
@@ -401,8 +363,7 @@ namespace ShiftTests
 		S.Input.bFire=false;
 		S.Equip(ETool::Falcon);
 		Advance(S,.4f);
-		TestEqual(TEXT("projectile retains old identity"),S.Mobs[0].Stamps,3);
-		TestEqual(TEXT("splash no stamp"),S.Mobs[1].Stamps,0);
+		TestEqual(TEXT("projectile retains its firing weapon"),S.Stats.Hits[int32(ETool::Gemini)],1);
 		TestEqual(TEXT("splash value"),S.Mobs[1].HP,167.f,.01f);
 		TestEqual(TEXT("ordinary direct hit"),S.Mobs[0].HP,205.f-Tool(ETool::Gemini).Base,.01f);
 
@@ -418,43 +379,19 @@ namespace ShiftTests
 		Advance(S,.05f);
 		S.Input.bFire=false;
 		TestTrue(TEXT("tide launches one travelling vortex"),S.Stats.VortexShots==1 && S.Count()==5);
-		TestTrue(TEXT("normal reload starts with the vortex in flight"),S.Reload() && S.Refill>0 && !S.bPending);
+		TestTrue(TEXT("normal reload starts with the vortex in flight"),S.Reload() && S.Refill>0);
 		Advance(S,1.f);
-		TestTrue(TEXT("one vortex damages targets without marks or returns"),S.Stats.VortexHits>=2 &&
-			S.Stats.VortexDamage>0.f && S.TotalMarked()==0 && S.Stats.Recalls==0);
+		TestTrue(TEXT("one vortex deals damage to both targets"),S.Stats.VortexHits>=2 &&
+			S.Stats.VortexDamage>0.f);
 		Advance(S,.45f);
 		TestTrue(TEXT("normal reload replenishes six charges"),S.Count()==6 && S.Stats.Filled==1);
 		return true;
 	}
 
-	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftCloseView, "PixelShift.Rules.QuickAndCamera", Flags)
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftCloseView, "PixelShift.Rules.CameraSelection", Flags)
 	bool FShiftCloseView::RunTest(const FString&)
 	{
 		FSimulation S;
-		S.Start(740711,ETool::Falcon);
-		S.Boxes.Reset();
-		S.Mobs={Dummy(EKind::Runner,FVector(-730,0,0),1)};
-		S.Count()=16;
-		TestFalse(TEXT("one loose stamp is not quick"),S.CanQuickRecall());
-		S.Mobs[0].HP=14;
-		TestTrue(TEXT("finishing threshold qualifies"),S.CanQuickRecall());
-		S.Mobs[0].HP=90;
-		S.Mobs[0].Stamps=3;
-		TestTrue(TEXT("full stack qualifies"),S.CanQuickRecall());
-		S.Reload();
-		TestEqual(TEXT("earned recovery time"),S.Refill,.364f,.001f);
-		TestEqual(TEXT("direct and post values unchanged"),S.Mobs[0].HP,48.f);
-		Advance(S,.39f);
-		TestTrue(TEXT("recovered"),S.Count()==18 && !S.bQuickRefill);
-		S.Mobs[0].Stamps=1;
-		S.Count()=17;
-		S.Mobs.Add(Dummy(EKind::Whale,FVector(-70,-50,0),1));
-		TestTrue(TEXT("two recipients qualify"),S.CanQuickRecall());
-		S.Count()=0;
-		TestFalse(TEXT("empty is ordinary"),S.CanQuickRecall());
-		S.Reload(true);
-		TestEqual(TEXT("normal automatic time"),S.Refill,1.04f,.001f);
-		TestEqual(TEXT("one fast return"),S.Stats.Quick,1);
 		S.Start(740711,ETool::Falcon);
 		S.Boxes.Reset();
 		S.Input.View=FVector(-1540,40,135);
@@ -468,6 +405,19 @@ namespace ShiftTests
 		S.Boxes.Add({FVector(-1080,0,100),FVector(35,90,100),-1});
 		TestFalse(TEXT("blocked despite close distance"),S.Visible(S.Input.View,S.Mobs[0].Center()));
 		return true;
+	}
+
+	static void FireAtBoss(FSimulation& S)
+	{
+		const FVector Target=S.Boss()->Center();
+		S.Boxes.Reset();
+		S.Input.Hero=Target-FVector(420,0,0);
+		S.Input.View=Target-FVector(600,0,0);
+		S.Input.Origin=Target-FVector(340,0,0);
+		S.Input.Ray=FVector::ForwardVector;
+		S.Input.bFire=true;
+		S.Tick(.06f,S.Input);
+		S.Input.bFire=false;
 	}
 
 	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftEndings, "PixelShift.Rules.ThresholdsAndReset", Flags)
@@ -490,14 +440,12 @@ namespace ShiftTests
 		Advance(S,.1f);
 		TestEqual(TEXT("backup B"),S.Remaining(),1+BackupA+WaveList(FirstBoss,2).Num());
 		S.Mobs[0].HP=1;
-		S.Mobs[0].Stamps=1;
-		S.Reload();
-		Advance(S,.1f);
+		FireAtBoss(S);
 		TestTrue(TEXT("boss ends its room immediately despite adds"),S.State==EState::Cleared);
 		TestEqual(TEXT("no residual attacks"),S.Remaining()+S.Flights.Num(),0);
 		TestEqual(TEXT("boss only"),S.Stats.Score,2000);
 		TestEqual(TEXT("first boss award"),S.Stats.BossKills,1);
-		TestFalse(TEXT("cant shoot after closure"),S.Reload());
+		TestFalse(TEXT("cannot reload after closure"),S.Reload());
 		S.Start(313,ETool::Falcon);
 		Advance(S,50);
 		TestTrue(TEXT("passive play ends in failure"),S.State==EState::Defeat);
@@ -529,9 +477,7 @@ namespace ShiftTests
 				const int32 BossIndex=S.Mobs.IndexOfByPredicate([](const FParcel& Parcel) { return Parcel.Type==EKind::Boss; });
 				if (!TestTrue(TEXT("a boss room spawns its boss"),BossIndex!=INDEX_NONE)) { return false; }
 				S.Mobs[BossIndex].HP=1;
-				S.Mobs[BossIndex].Stamps=1;
-				TestTrue(TEXT("a valid lethal return completes the boss encounter"),S.Reload());
-				S.Tick(.02f,S.Input);
+				FireAtBoss(S);
 				if (S.State==EState::Cleared)
 				{
 					S.Delay=0;
@@ -568,7 +514,7 @@ namespace ShiftTests
 		TestTrue(TEXT("endless retains score and starts with full resources"),S.Stats.Score==Score && S.Full() && S.HP==S.MaxHP);
 		FinishWaveForDraft(S);
 		TestTrue(TEXT("endless has one wave before its next upgrade"),S.State==EState::Choice);
-		TestFalse(TEXT("endless never offers a recall contract"),S.CanRequest());
+		TestFalse(TEXT("endless has no red-bee contract"),S.CanRequest());
 		TestTrue(TEXT("endless time accumulates separately from campaign room time"),
 			S.Stats.EndlessTime>0 && S.Stats.Seconds[CampaignRooms-1]==LastRoomTime);
 		TestTrue(TEXT("endless advances without changing weapons"),S.Choose(0) && S.EndlessWave()==2 && S.Current==ETool::Falcon);
@@ -641,8 +587,7 @@ namespace ShiftTests
 				S.Wave=1;
 				FinishWaveForDraft(S);
 				TestEqual(TEXT("special page eligibility"),S.CanSpecialize(),Room<=At);
-				TestEqual(TEXT("recall contract is limited to a weapon that applies marks"),
-					S.CanRequest(),Slot!=int32(ETool::Tide));
+				TestTrue(TEXT("all three weapons can accept a red-bee contract"),S.CanRequest());
 				TestFalse(TEXT("negative slot"),S.ChooseSpecial(-1));
 				TestFalse(TEXT("outside special page"),S.ChooseSpecial(SpecialCount));
 				TestFalse(TEXT("other weapons are unavailable in a locked run"),S.ChooseSpecial((Slot+1)%SpecialCount));
@@ -650,8 +595,8 @@ namespace ShiftTests
 				if (Room==At)
 				{
 					TestTrue(TEXT("special after a regular reroll"),S.Reroll() && S.ChooseSpecial(Slot));
-					TestTrue(TEXT("chosen card persists; only launchers can keep express"),
-						S.bExpress==(Slot!=int32(ETool::Tide)) && S.Tickets==0 &&
+					TestTrue(TEXT("chosen card and contract persist"),
+						S.bExpress && S.Tickets==0 &&
 						S.Specialization()==SpecialFirst+Slot && S.Owned.Last()==SpecialFirst+Slot);
 					TestTrue(TEXT("same slot stays equipped"),S.Current==ETool(Slot));
 				}
@@ -689,8 +634,8 @@ namespace ShiftTests
 		TestTrue(TEXT("another card moves to the top of the build"),S.Choose(0) && S.Owned.Last()==int32(EPerk::Power));
 		S.Wave=1;
 		FinishWaveForDraft(S);
-		S.Offer[0]=int32(EPerk::Steel);
-		TestFalse(TEXT("retired convoluted card cannot be bought"),S.Choose(0));
+		S.Offer[0]=CardCount;
+		TestFalse(TEXT("out-of-range perks cannot be bought"),S.Choose(0));
 		S.Offer[0]=int32(EPerk::SplitShot);
 		TestFalse(TEXT("a single-rank projectile card can't be bought twice"),S.Choose(0));
 		S.Offer[0]=int32(EPerk::Arc);
@@ -700,6 +645,151 @@ namespace ShiftTests
 			S.Stats.Cards[2],int32(EPerk::Arc));
 		const FParcel Target=Dummy(EKind::Whale,FVector(0,0,0));
 		TestEqual(TEXT("one rank of direct damage scales the hit"),S.Direct(100,Target,false),115.f,.01f);
+		return true;
+	}
+
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftFirstBossDraft,"PixelShift.Perks.FirstBossDraft",Flags)
+	bool FShiftFirstBossDraft::RunTest(const FString&)
+	{
+		const auto ClearRoom=[](FSimulation& S)
+		{
+			S.Wave=WavesInRoom(S.Room)-1;
+			S.bBossDown=IsBossRoom(S.Room);
+			FinishWaveForDraft(S);
+			return S.State==EState::Choice;
+		};
+		const auto ProjectileSlot=[](const FSimulation& S)->int32
+		{
+			for (int32 I=0;I<3;++I) { if (IsProjectileCard(S.Offer[I])) { return I; } }
+			return INDEX_NONE;
+		};
+		uint32 Alternatives[3]={};
+		for (int32 Seed=1;Seed<=96;++Seed) for (int32 Opening=0;Opening<3;++Opening)
+		{
+			const int32 ToolSlot=Seed%3;
+			FSimulation S;
+			S.Start(Seed,ETool(ToolSlot));
+			if (!ChooseOpeningCard(S,Opening)) { return false; }
+			for (int32 Room=0;Room<4;++Room)
+			{
+				if (!TestTrue(TEXT("ordinary pages before the first boss still show fresh effects"),
+					ClearRoom(S) && ProjectileSlot(S)==INDEX_NONE && S.Choose(0))) { return false; }
+			}
+			// The unrerolled deck does not naturally grant a second projectile this early.
+			FSimulation Two=S;
+			Two.Owned.Add(int32(EPerk::SplitShot)+(Opening+1)%3);
+			TestTrue(TEXT("holding two keeps the ordinary unseen effect"),ClearRoom(Two) && ProjectileSlot(Two)==INDEX_NONE);
+			const int32 Before=S.Owned.Num();
+			if (!TestTrue(TEXT("clearing room five offers a projectile without granting it"),
+				S.Room==4 && ClearRoom(S) && S.Tickets==2 && S.Owned.Num()==Before && ProjectileSlot(S)!=INDEX_NONE))
+			{
+				return false;
+			}
+			const int32 Slot=ProjectileSlot(S);
+			const int32 Id=S.Offer[Slot];
+			const int32 A=S.Offer[(Slot+1)%3], B=S.Offer[(Slot+2)%3];
+			Alternatives[Opening]|=1u<<Id;
+			TestTrue(TEXT("offer is unowned and leaves a firepower and a defense choice"),!S.Owned.Contains(Id) &&
+				((IsFirepowerCard(A) && IsDefenseCard(B)) || (IsDefenseCard(A) && IsFirepowerCard(B))));
+			FSimulation Skip=S;
+			TestTrue(TEXT("skipping adds only the selected card and resumes fresh effects next room"),
+				Skip.Choose((Slot+1)%3) && Skip.Room==5 && Skip.Owned.Last()==A && !Skip.Owned.Contains(Id) &&
+				ClearRoom(Skip) && ProjectileSlot(Skip)==INDEX_NONE);
+			FSimulation Special=S;
+			TestTrue(TEXT("the player can take the current weapon special instead"),
+				Special.ChooseSpecial(ToolSlot) && Special.Specialization()==SpecialFirst+ToolSlot &&
+				!Special.Owned.Contains(Id));
+			FSimulation Retry=S;
+			for (int32 Ticket=1;Ticket>=0;--Ticket)
+			{
+				const uint32 Rejected=(1u<<Retry.Offer[0]) | (1u<<Retry.Offer[1]) | (1u<<Retry.Offer[2]);
+				if (!TestTrue(TEXT("rerolls return to normal effects and spend just one ticket"),
+					Retry.Reroll() && Retry.Tickets==Ticket && ProjectileSlot(Retry)==INDEX_NONE)) { return false; }
+				for (const int32 Card:Retry.Offer)
+				{
+					TestTrue(TEXT("reroll excludes the previous page"),IsOrdinaryCard(Card) && !(Rejected & (1u<<Card)));
+				}
+			}
+			TestTrue(TEXT("special remains available after both rerolls"),
+				!Retry.Reroll() && Retry.ChooseSpecial(ToolSlot) && !Retry.Owned.Contains(Id));
+			TestTrue(TEXT("accepting adds one new projectile and keeps the opening one"),
+				S.Choose(Slot) && S.Room==5 && S.Owned.Num()==Before+1 && S.Owned.Last()==Id &&
+				S.Has(EPerk(int32(EPerk::SplitShot)+Opening)) && S.Tickets==2);
+		}
+		for (int32 Opening=0;Opening<3;++Opening)
+		{
+			TestEqual(TEXT("each opening can see both alternatives across seeds"),
+				Alternatives[Opening],(7u^(1u<<Opening))<<int32(EPerk::SplitShot));
+		}
+		return true;
+	}
+
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftPerkDeal,"PixelShift.Perks.NaturalOffers",Flags)
+	bool FShiftPerkDeal::RunTest(const FString&)
+	{
+		struct FRoute { int32 Seed; EPerk Perk; int32 Slot; };
+		const FRoute Routes[]={{710014,EPerk::Orbit,0},{710018,EPerk::Trail,0},
+			{710001,EPerk::Thunder,0},{710005,EPerk::Drone,2}};
+		for (const FRoute& Route:Routes) for (const ETool ToolId:{ETool::Falcon,ETool::Gemini,ETool::Tide})
+		{
+			FSimulation S;
+			S.Start(Route.Seed,ToolId);
+			if (!TestTrue(TEXT("slot two still takes the larger opening projectile"),ChooseOpeningCard(S,1))) { return false; }
+			FinishWaveForDraft(S);
+			if (!TestTrue(TEXT("take the third visible card after the first room"),S.Choose(2) && S.Room==1)) { return false; }
+			FinishWaveForDraft(S);
+			S.Delay=0;
+			S.Tick(.02f,S.Input);
+			FinishWaveForDraft(S);
+			TestEqual(TEXT("a natural second-room offer with no rerolls"),S.Offer[Route.Slot],int32(Route.Perk));
+			TestFalse(TEXT("offered does not mean owned"),S.Has(Route.Perk));
+			FSimulation Rerolled=S;
+			TestTrue(TEXT("drawing a new page leaves the weapon special available"),Rerolled.Reroll() &&
+				Rerolled.CanSpecialize() && Rerolled.ChooseSpecial(int32(ToolId)) &&
+				Rerolled.Specialization()==SpecialFirst+int32(ToolId));
+			TestTrue(TEXT("the selected route is active in room three"),S.Choose(Route.Slot) && S.Room==2 &&
+				S.Has(Route.Perk) && S.Rank(Route.Perk)==1 && !Stackable(int32(Route.Perk)));
+		}
+
+		for (int32 Seed=1;Seed<=96;++Seed)
+		{
+			FSimulation S;
+			S.Start(Seed,ETool(Seed%3));
+			if (!ChooseOpeningCard(S,Seed%3)) { return false; }
+			for (int32 Room=0;Room<CampaignRooms-1;++Room)
+			{
+				S.Wave=WavesInRoom(Room)-1;
+				S.bBossDown=IsBossRoom(Room);
+				FinishWaveForDraft(S);
+				int32 Slot=0;
+				for (int32 I=0;I<3;++I)
+				{
+					const int32 Id=S.Offer[I];
+					if (Id>=int32(EPerk::Orbit))
+					{
+						TestFalse(TEXT("owned standalone effects are never dealt twice"),S.Owned.Contains(Id));
+						Slot=I;
+					}
+				}
+				if (!TestTrue(TEXT("ordinary draft remains usable"),S.Choose(Slot))) { return false; }
+				if (Room==6)
+				{
+					TestTrue(TEXT("all four effects can be selected naturally by the seventh clear"),S.Has(EPerk::Orbit) &&
+						S.Has(EPerk::Trail) && S.Has(EPerk::Thunder) && S.Has(EPerk::Drone));
+				}
+			}
+			S.bBossDown=true;
+			FinishWaveForDraft(S);
+			if (!TestTrue(TEXT("the four perks survive entry to endless"),S.StartEndless() && S.Has(EPerk::Orbit) &&
+				S.Has(EPerk::Trail) && S.Has(EPerk::Thunder) && S.Has(EPerk::Drone))) { return false; }
+			for (int32 I=0;I<12;++I)
+			{
+				FinishWaveForDraft(S);
+				TestTrue(TEXT("no endless duplicates, no weapon swap"),S.Current==ETool(Seed%3) &&
+					S.Offer[0]<int32(EPerk::Orbit) && S.Offer[1]<int32(EPerk::Orbit) && S.Offer[2]<int32(EPerk::Orbit));
+				if (!TestTrue(TEXT("a repeatable choice remains after saturation"),S.Choose(I%3))) { return false; }
+			}
+		}
 		return true;
 	}
 
@@ -721,12 +811,15 @@ namespace ShiftTests
 				if (!A.IsEmpty())
 				{
 					++Displayed;
-					TestTrue(TEXT("live hint pairs projectile effects that can work together"),IsProjectileCard(Other) &&
-						(IsProjectileCard(Id) || Id==int32(EPerk::FalconPierce) || Id==int32(EPerk::TideStorm)));
+					const bool bProjectile=IsProjectileCard(Other) &&
+						(IsProjectileCard(Id) || (Id>=SpecialFirst && Id<SpecialFirst+SpecialCount));
+					const bool bEnlarged=Other==int32(EPerk::HeavyShot) && Id>=int32(EPerk::Orbit) && Id<=int32(EPerk::Thunder);
+					const bool bFaster=Other==int32(EPerk::Fast) && Id==int32(EPerk::Drone);
+					TestTrue(TEXT("every hint corresponds to a working combination"),bProjectile || bEnlarged || bFaster);
 				}
 			}
 		}
-		TestEqual(TEXT("five direct combinations have a hint"),Displayed,5);
+		TestEqual(TEXT("ten direct combinations have a hint"),Displayed,10);
 		return true;
 	}
 
@@ -761,9 +854,9 @@ namespace ShiftTests
 		return true;
 	}
 
-	static void ExtraParcel(FSimulation& S,int32 Y,int32 X=400,int32 Stamps=0)
+	static void ExtraParcel(FSimulation& S,int32 Y,int32 X=400)
 	{
-		FParcel P=Dummy(EKind::Whale,FVector(X,Y,0),Stamps);
+		FParcel P=Dummy(EKind::Whale,FVector(X,Y,0));
 		P.Id=++S.NextId;
 		S.Mobs.Add(P);
 	}
@@ -805,179 +898,9 @@ namespace ShiftTests
 		return true;
 	}
 
-	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftForwardTag,"PixelShift.Special.ForwardTag",Flags)
-	bool FShiftForwardTag::RunTest(const FString&)
-	{
-		FSimulation S;
-		const auto Reset=[&S]()
-		{
-			Lane(S,ETool::Falcon,true);
-			S.Owned={int32(EPerk::ForwardTag),int32(EPerk::Batch)};
-			ExtraParcel(S,270); ExtraParcel(S,-270);
-		};
-		const auto Tag=[&S](int32 Index)
-		{
-			S.Input.Ray=(S.Mobs[Index].Core()-S.Input.View).GetSafeNormal();
-			Once(S); Advance(S,.18f);
-		};
-		Reset();
-		Tag(0); Tag(1); Tag(2);
-		TestTrue(TEXT("A B C fills A and B once each"),S.Stats.SpecialPosts==2 && S.Stats.SpecialStamps==4 &&
-			S.Mobs[0].Stamps==3 && S.Mobs[1].Stamps==3 && S.Mobs[2].Stamps==1);
-		TestEqual(TEXT("core hits stay eligible"),S.Stats.Criticals,3);
-		TestTrue(TEXT("batch uses all seven stamps"),S.Reload() && S.Stats.Returned==7 && S.Stats.Quick==1);
-		TestEqual(TEXT("multi-card refund"),S.Stats.StampDamage,7.f*14*1.65f,.01f);
-		Reset();
-		Tag(0); Tag(0); Tag(0); Tag(1);
-		TestTrue(TEXT("no bonus on repeats or over cap"),S.Mobs[0].Stamps==3 && !S.Stats.SpecialPosts && !S.Stats.SpecialStamps);
-		Reset();
-		Tag(0); S.Mobs[1].Stamps=1; Tag(1);
-		TestEqual(TEXT("new target must be unmarked"),S.Stats.SpecialStamps,0);
-		Reset();
-		Tag(0); S.Reload(); Advance(S,1.08f); Tag(1);
-		TestTrue(TEXT("recall clears previous address"),S.Mobs[1].Stamps==1 && S.Stats.SpecialStamps==0);
-		Reset();
-		Tag(0); Advance(S,1.42f); Tag(1);
-		TestEqual(TEXT("previous address timed out"),S.Stats.SpecialStamps,0);
-		Reset();
-		Tag(0); S.Boxes.Add({FVector(400,135,120),FVector(40,20,120),-1}); Tag(1);
-		TestTrue(TEXT("both visible from player, inter-target link blocked"),S.Mobs[1].Stamps==1 && S.Stats.SpecialStamps==0);
-		Reset();
-		Tag(0); S.Input.Ray=FVector::UpVector; Once(S); Advance(S,.48f);
-		S.Mobs[1].HP=1;
-		S.Input.Ray=(S.Mobs[1].Core()-S.Input.View).GetSafeNormal();
-		Once(S); S.Equip(ETool::Tide); Advance(S,.26f);
-		TestTrue(TEXT("miss does not replace prior hit and finishing hit still posts back"),S.Stats.Kills==1 &&
-			S.Stats.SpecialPosts==1 && S.Stats.SpecialStamps==2 && S.Events.ContainsByPredicate([&S](const FFeedback& E)
-			{
-				return E.What==EPulse::Special && E.Device==ETool::Falcon && E.Amount==2 && E.Who==S.Mobs[0].Id;
-			}));
-		return true;
-	}
 
-	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftForwardFull,"PixelShift.Special.ForwardFull",Flags)
-	bool FShiftForwardFull::RunTest(const FString&)
-	{
-		for (int32 Prior=1;Prior<=2;++Prior)
-		{
-			FSimulation S;
-			Lane(S,ETool::Falcon);
-			S.Owned={int32(EPerk::ForwardTag),int32(EPerk::Full),int32(EPerk::Steel)};
-			ExtraParcel(S,270);
-			for (int32 I=0;I<Prior;++I) { Once(S); Advance(S,.18f); }
-			const float Before=S.Mobs[0].HP;
-			S.Input.Ray=(S.Mobs[1].Core()-S.Input.View).GetSafeNormal();
-			Once(S); Advance(S,.18f);
-			TestTrue(TEXT("one transfer fills the balance without dealing damage"),S.Stats.SpecialPosts==1 &&
-				S.Stats.SpecialStamps==3-Prior && S.Mobs[0].Stamps==3 && S.Mobs[0].HP==Before && S.Mobs[1].Stamps==1);
-			int32 Notices=0;
-			for (const auto& E:S.Events)
-			{
-				if (E.What!=EPulse::Special) { continue; }
-				++Notices;
-				TestTrue(TEXT("one notice reports the real number of stamps and both endpoints"),
-					E.Device==ETool::Falcon && E.Amount==3-Prior && E.StampEnd==3 && E.Who==S.Mobs[0].Id &&
-					E.Pos.Equals(S.Mobs[0].Center()) && E.End.Equals(S.Mobs[1].Center()));
-			}
-			TestEqual(TEXT("one event for one transfer"),Notices,1);
-			TestTrue(TEXT("quick return granted for both targets"),S.Reload() && S.Stats.Returned==4 && S.Stats.Quick==1);
-			TestEqual(TEXT("three steel stamps earn the full bonus only on the prior recipient"),Before-S.Mobs[0].HP,118.f,.01f);
-			TestEqual(TEXT("the second recipient supplies one additional steel stamp"),S.Stats.StampDamage,140.f,.01f);
-		}
-		return true;
-	}
 
-	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftTwinPost,"PixelShift.Special.TwinPost",Flags)
-	bool FShiftTwinPost::RunTest(const FString&)
-	{
-		FSimulation S;
-		const auto Reset=[&S]()
-		{
-			Lane(S,ETool::Gemini,true);
-			S.Input.TwinLeft=S.Input.Origin;
-			S.Owned={int32(EPerk::TwinPost),int32(EPerk::Batch)};
-		};
-		Reset();
-		ExtraParcel(S,205,310); ExtraParcel(S,-147,310); ExtraParcel(S,147,310);
-		const int32 First=S.Mobs[2].Id;
-		Swap(S.Mobs[2],S.Mobs[3]);
-		Once(S); S.Equip(ETool::Falcon); Advance(S,.48f);
-		TestTrue(TEXT("nearest living unmarked neighbour, lower ID wins tie despite reversed array"),S.Stats.SpecialPosts==1 && S.Stats.SpecialStamps==1 &&
-			S.Mobs[3].Stamps==1 && S.Mobs[2].Stamps==0 && S.Mobs[1].Stamps==0 && S.Mobs[0].Stamps==3);
-		TestTrue(TEXT("real cast keeps its source and recipient after switching"),S.Events.ContainsByPredicate([First](const FFeedback& E)
-		{
-			return E.What==EPulse::Special && E.Device==ETool::Gemini && E.Amount==1 && E.Who==First;
-		}));
-		TestTrue(TEXT("cross-slot return collects two targets"),S.Reload() && S.Stats.Multi==1 && S.Stats.Returned==4);
-		TestEqual(TEXT("bonus stamp scales with batch"),S.Stats.StampDamage,4.f*14*1.65f,.01f);
-		Reset();
-		S.Mobs[0].HP=1;
-		ExtraParcel(S,-133,310,1); ExtraParcel(S,118,310); S.Mobs.Last().HP=1; ExtraParcel(S,192,310);
-		Once(S); Advance(S,.5f);
-		if (!TestEqual(TEXT("direct and one neighbour defeated"),S.Mobs.Num(),2)) { return false; }
-		TestTrue(TEXT("skip marked and defeated recipients"),S.Stats.SpecialStamps==1 && S.Mobs[0].Stamps==1 &&
-			S.Mobs[1].Stamps==1 && S.Mobs[1].HP==Kind(EKind::Whale).Life-38.f);
-		Reset();
-		ExtraParcel(S,175,310);
-		S.Boxes.Add({FVector(310,85,125),FVector(60,10,125),-1});
-		Once(S); Advance(S,.47f);
-		TestTrue(TEXT("neighbour behind cover receives nothing"),S.Stats.SpecialStamps==0 &&
-			S.Mobs[1].HP==Kind(EKind::Whale).Life && S.Stats.Hits[1]==1);
-		for (float Life:{-1.f,54.f})
-		{
-			Reset(); ExtraParcel(S,180,165);
-			S.Boxes.Add({FVector(205,0,100),FVector(40,75,100),Life});
-			Once(S); Advance(S,.47f);
-			TestTrue(TEXT("box and wall contacts are not direct recipients"),S.Stats.Hits[1]==0 && S.Stats.SpecialStamps==0);
-		}
-		return true;
-	}
 
-	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftTwinRange,"PixelShift.Special.TwinRange",Flags)
-	bool FShiftTwinRange::RunTest(const FString&)
-	{
-		FSimulation S;
-		const auto Reset=[&S]()
-		{
-			Lane(S,ETool::Gemini,true);
-			S.Input.TwinLeft=S.Input.Origin;
-			S.Owned={int32(EPerk::TwinPost),int32(EPerk::Steel),int32(EPerk::Batch)};
-		};
-		Reset();
-		Once(S); Advance(S,.47f);
-		TestTrue(TEXT("no self-link in a duel"),S.Mobs[0].Stamps==3 && !S.Stats.SpecialPosts && !S.Stats.SpecialStamps);
-		Reset();
-		ExtraParcel(S,435,310);
-		const auto Before=S.Mobs[1].Pos;
-		Once(S); Advance(S,.47f);
-		TestTrue(TEXT("outer ring adds a stamp without moving or damaging its recipient"),
-			S.Mobs[1].HP==Kind(EKind::Whale).Life && S.Mobs[1].Stamps==1 && S.Mobs[1].Pos.Equals(Before) &&
-			S.Mobs[1].CoinPush.IsNearlyZero() && S.Stats.SpecialPosts==1 && S.Stats.SpecialStamps==1);
-		const FFeedback* Land=S.Events.FindByPredicate([](const FFeedback& E){return E.What==EPulse::Land;});
-		const FFeedback* Post=S.Events.FindByPredicate([](const FFeedback& E){return E.What==EPulse::Special;});
-		TestTrue(TEXT("no splash outside the original landing radius"),Land && Land->Amount==260 &&
-			!S.Events.ContainsByPredicate([](const FFeedback& E){return E.What==EPulse::Burst;}));
-		TestTrue(TEXT("stamp starts at the impact, not the displaced target"),
-			Post && Land && Post->End.Equals(Land->Pos) && Post->Device==ETool::Gemini &&
-			Post->Who==S.Mobs[1].Id && Post->Amount==1 && Post->Pos.Equals(S.Mobs[1].Center()) &&
-			FVector::Dist(Post->Pos,Post->End)>260 && FVector::Dist(Post->Pos,Post->End)<=500);
-		TestTrue(TEXT("wide post triggers quick batch"),S.Reload() && S.Stats.Quick==1 && S.Stats.Returned==4);
-		TestEqual(TEXT("steel and batch include the remote stamp"),S.Stats.StampDamage,4.f*22*1.65f,.01f);
-		Reset();
-		ExtraParcel(S,295,310); ExtraParcel(S,-440,310);
-		S.Boxes.Add({FVector(310,150,125),FVector(60,10,125),-1});
-		Once(S); S.Equip(ETool::Tide); Advance(S,.47f);
-		TestTrue(TEXT("skip blocked outer target, preserve issuer across switch"),S.Mobs[1].Stamps==0 &&
-			S.Mobs[2].Stamps==1 && S.Stats.SpecialPosts==1 && S.Events.ContainsByPredicate([&S](const FFeedback& E)
-			{
-				return E.What==EPulse::Special && E.Device==ETool::Gemini && E.Who==S.Mobs[2].Id;
-			}));
-		Reset();
-		ExtraParcel(S,520,310);
-		Once(S); Advance(S,.47f);
-		TestTrue(TEXT("no delivery beyond five metres"),!S.Stats.SpecialPosts && !S.Mobs[1].Stamps);
-		return true;
-	}
 
 	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftTideStorm,"PixelShift.Special.TideStorm",Flags)
 	bool FShiftTideStorm::RunTest(const FString&)
@@ -1000,14 +923,53 @@ namespace ShiftTests
 		TestEqual(TEXT("ordinary and specialized vortex deal the same opening damage"),
 			Storm.Stats.VortexDamage,Normal.Stats.VortexDamage,.01f);
 		TestTrue(TEXT("one specialized main vortex records one stationary storm"),Storm.Stats.Storms==1 && Normal.Stats.Storms==0);
-		TestTrue(TEXT("specialized storm permits a normal reload while it persists"),Storm.Reload() && !Storm.bPending);
+		TestTrue(TEXT("specialized storm permits a normal reload while it persists"),Storm.Reload());
 		Advance(Normal,1.7f);
 		Advance(Storm,1.7f);
 		TestTrue(TEXT("damage only accrues for the storm after the normal period"),
 			Storm.Stats.StormDamage>0 && Normal.Stats.StormDamage==0 &&
 			Storm.Stats.VortexDamage>Normal.Stats.VortexDamage && Storm.Stats.StormDamage<=Storm.Stats.VortexDamage);
-		TestTrue(TEXT("the refill completes without creating any mark or echo"),Storm.Count()==6 && Storm.TotalMarked()==0 &&
-			Storm.Stats.Recalls==0 && Storm.Stats.EchoFlights==0 && Storm.Stats.SpecialStamps==0);
+		TestTrue(TEXT("the refill completes while the storm deals its own damage"),Storm.Count()==6 && Storm.Stats.Filled==1);
+		return true;
+	}
+
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftGeminiBounce,"PixelShift.Special.GeminiBounce",Flags)
+	bool FShiftGeminiBounce::RunTest(const FString&)
+	{
+		for (const bool bHeavy:{false,true})
+		{
+			FSimulation S;
+			Lane(S,ETool::Gemini);
+			S.Input.TwinLeft=S.Input.Origin;
+			S.Owned={int32(EPerk::GeminiBounce)};
+			if (bHeavy) { S.Owned.Add(int32(EPerk::HeavyShot)); }
+			ExtraParcel(S,390);
+			ExtraParcel(S,555);
+			const int32 First=S.Mobs[0].Id, Second=S.Mobs[1].Id;
+			Once(S);
+			Advance(S,.75f);
+			const float Base=Tool(ETool::Gemini).Base*(bHeavy?1.25f:1.f);
+			TestEqual(TEXT("one coin can score only one bounce"),S.Stats.BounceHits,1);
+			TestEqual(TEXT("bounce inherits the enlarged or ordinary coin damage"),S.Stats.BounceDamage,Base*CoinBounceScale,.02f);
+			TestEqual(TEXT("rebound damage reaches the second target"),S.Mobs[1].HP,Kind(EKind::Whale).Life-Base*CoinBounceScale,.02f);
+			TestEqual(TEXT("a nearby third target receives no rebound splash or chain"),S.Mobs[2].HP,Kind(EKind::Whale).Life);
+			const FFeedback* Direct=S.Events.FindByPredicate([First](const FFeedback& E)
+			{
+				return E.Who==First && (E.What==EPulse::Hit || E.What==EPulse::Core);
+			});
+			const FFeedback* Bounce=S.Events.FindByPredicate([Second](const FFeedback& E) { return E.bBounced && E.Who==Second; });
+			TestTrue(TEXT("second hit event connects its contact to the first coin impact"),
+				Direct && Bounce && Bounce->What==EPulse::Hit && Bounce->End.Equals(Direct->Pos,.05));
+		}
+		FSimulation Covered;
+		Lane(Covered,ETool::Gemini);
+		Covered.Owned={int32(EPerk::GeminiBounce)};
+		ExtraParcel(Covered,390);
+		Covered.Boxes.Add({FVector(362,190,105),FVector(105,18,105),-1});
+		Once(Covered);
+		Advance(Covered,.75f);
+		TestTrue(TEXT("wall blocks the path to the second target"),
+			Covered.Stats.Hits[1]==1 && Covered.Stats.BounceHits==0 && Covered.Mobs[1].HP==Kind(EKind::Whale).Life);
 		return true;
 	}
 
@@ -1091,27 +1053,6 @@ namespace ShiftTests
 		return true;
 	}
 
-	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftCoinReturn,"PixelShift.Gear.CoinThresholds",Flags)
-	bool FShiftCoinReturn::RunTest(const FString&)
-	{
-		const FMachine& Twin=Tool(ETool::Gemini);
-		TestTrue(TEXT("two ordinary hits remain short before recall"),2*Twin.Base<Kind(EKind::Whale).Life);
-		TestTrue(TEXT("runner can teach the three stamp return"),Twin.Base<Kind(EKind::Runner).Life);
-		FSimulation S;
-		Lane(S,ETool::Gemini);
-		S.Mobs[0].HP=Kind(EKind::Whale).Life;
-		S.Mobs.Add(Dummy(EKind::Whale,FVector(700,811,0)));
-		S.Mobs[1].Id=++S.NextId;
-		Once(S);
-		Advance(S,.41f);
-		TestEqual(TEXT("the first ordinary coin leaves three stamps"),S.Mobs[0].Stamps,3);
-		Once(S);
-		Advance(S,.68f);
-		TestTrue(TEXT("two normal hits and a single return retire the whale"),
-			S.Stats.Kills==1 && S.Stats.Hits[1]==2 && S.Stats.Criticals==0 && S.Stats.Returned==3);
-		TestTrue(TEXT("empty uses regular duration"),S.Refill>0 && !S.bQuickRefill && S.RefillSpan==Twin.Reload);
-		return true;
-	}
 
 	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftCoinPush,"PixelShift.Gear.CoinKnockback",Flags)
 	bool FShiftCoinPush::RunTest(const FString&)
@@ -1147,7 +1088,7 @@ namespace ShiftTests
 		TestTrue(TEXT("visible motion over time"),S.Mobs[0].Pos.X>400 && S.Mobs[0].Pos.X<455);
 		Advance(S,.30f);
 		TestTrue(TEXT("nearby enemy moves a shorter distance away from contact"),
-			S.Mobs[1].Pos.Y>195 && S.Mobs[1].Pos.Y<209 && S.Mobs[1].Stamps==0 && S.Mobs[1].HP==167.f);
+			S.Mobs[1].Pos.Y>195 && S.Mobs[1].Pos.Y<209 && S.Mobs[1].HP==167.f);
 		Create(S,EKind::Whale);
 		S.Boxes.Add({FVector(520,0,100),FVector(16,160,100),-1});
 		Once(S);
@@ -1166,7 +1107,7 @@ namespace ShiftTests
 		Crab.Target=Crab.Origin-FVector(620,0,0);
 		Once(S);
 		Advance(S,.52f);
-		TestTrue(TEXT("committed warning stays put"),Crab.Act==EAct::Tell && Crab.Origin.Equals(Crab.Pos) && Crab.Stamps==3);
+		TestTrue(TEXT("committed warning stays put"),Crab.Act==EAct::Tell && Crab.Origin.Equals(Crab.Pos));
 		Crab.Action(EAct::Lunge,1.4f);
 		Once(S);
 		Advance(S,.46f);
@@ -1174,7 +1115,7 @@ namespace ShiftTests
 		Lane(S,ETool::Falcon);
 		Once(S);
 		Advance(S,.5f);
-		TestTrue(TEXT("tags do not push"),FMath::IsNearlyEqual(S.Mobs[0].Pos.X,400.));
+		TestTrue(TEXT("falcon shots do not push"),FMath::IsNearlyEqual(S.Mobs[0].Pos.X,400.));
 		return true;
 	}
 
@@ -1182,7 +1123,7 @@ namespace ShiftTests
 	bool FShiftPorts::RunTest(const FString&)
 	{
 		FSimulation S;
-		const EShot Kinds[]={EShot::Tag,EShot::Coin,EShot::Wave};
+		const EShot Kinds[]={EShot::Shot,EShot::Coin,EShot::Wave};
 		const FName Names[]={TEXT("Falcon_Port"),TEXT("Gemini_SunL"),TEXT("Tide_Port")};
 		for (int32 Index=0;Index<3;++Index)
 		{
@@ -1199,14 +1140,13 @@ namespace ShiftTests
 			if (Index==int32(ETool::Tide))
 			{
 				Advance(S,1.f);
-				TestTrue(TEXT("water vortex damages without placing marks"),
-					S.Stats.VortexHits>0 && S.Stats.VortexDamage>0 && S.TotalMarked()==0);
+				TestTrue(TEXT("water vortex damage is recorded on contact"),
+					S.Stats.VortexHits>0 && S.Stats.VortexDamage>0);
 				continue;
 			}
 			Advance(S,.4f);
 			TestFalse(TEXT("no stray graphic"),S.InTransit());
 			TestEqual(TEXT("only one direct contact"),S.Stats.Hits[Index],1);
-			TestEqual(TEXT("proper stamp value"),S.Mobs[0].Stamps,Tool(ETool(Index)).Stamps);
 			if (Index==1)
 			{
 				TestTrue(TEXT("remaining position is right"),S.Port()==TEXT("Gemini_SunR"));
@@ -1214,9 +1154,7 @@ namespace ShiftTests
 				TestTrue(TEXT("second coin leaves right"),S.Flights.Num()==1 && S.Flights[0].Landing.Equals(S.Input.TwinRight.GetValue()));
 				TestEqual(TEXT("both dark"),S.Count(),0);
 				Advance(S,.5f);
-				TestTrue(TEXT("empty automatic return"),S.Refill>0 && !S.bQuickRefill && !S.Count());
-				TestEqual(TEXT("no unearned quick reload"),S.Stats.Quick,0);
-				TestEqual(TEXT("three stamp cap"),S.Stats.Returned,3);
+				TestTrue(TEXT("empty weapon reloads automatically"),S.Refill>0 && !S.Count());
 				Advance(S,1.5f);
 				TestTrue(TEXT("reload confirms both"),S.Count()==2 && S.Port()==TEXT("Gemini_SunL"));
 			}
@@ -1224,79 +1162,68 @@ namespace ShiftTests
 		return true;
 	}
 
-	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftPending,"PixelShift.Gear.QueueAndCommit",Flags)
-	bool FShiftPending::RunTest(const FString&)
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftReload, "PixelShift.Gear.ReloadOnly", Flags)
+	bool FShiftReload::RunTest(const FString&)
 	{
-		for (int i=0;i<2;++i)
+		for (const ETool ToolId:{ETool::Falcon,ETool::Gemini,ETool::Tide})
 		{
-			FSimulation S; Lane(S,ETool(i));
-			const auto& Info=Tool(S.Current);
+			FSimulation S;
+			Lane(S,ToolId);
+			TestFalse(TEXT("full magazine refuses reload"),S.Reload());
 			Once(S);
-			TestTrue(TEXT("R accepted while travelling"),S.Reload());
-			TestTrue(TEXT("queued, not refilled"),S.bPending && S.Refill==0 && !S.Stats.Returned);
-			TestFalse(TEXT("no duplicate request"),S.Reload());
+			const int32 Charges=S.Count();
+			const float EnemyHP=S.Mobs[0].HP;
+			const int32 Casts=S.Flights.Num();
+			TestTrue(TEXT("reload starts immediately with a projectile already travelling"),S.Reload() &&
+				S.RefillSpan==S.RefillTime() && S.Count()==Charges && S.Flights.Num()==Casts);
+			TestEqual(TEXT("pressing reload deals no damage"),S.Mobs[0].HP,EnemyHP);
+			TestFalse(TEXT("reload cannot restart while in progress"),S.Reload());
 			S.Input.bFire=true;
-			Advance(S,.4f);
+			Advance(S,.78f);
+			TestEqual(TEXT("reload holds continuous fire input"),S.Stats.Fired[int32(ToolId)],1);
+			TestTrue(TEXT("the original projectile deals damage on contact"),S.Mobs[0].HP<EnemyHP);
 			S.Input.bFire=false;
-			TestEqual(TEXT("queued R holds continuous input"),S.Stats.Fired[i],1);
-			TestTrue(TEXT("R included the in-flight mark"),!S.bPending && S.Stats.Recalls==1 && S.Stats.Returned==Info.Stamps);
-			TestEqual(TEXT("correct post damage"),S.Mobs[0].HP,600-Info.Base-14*Info.Stamps,.001f);
-			TestEqual(TEXT("confirmed count unchanged until finish"),S.Count(),Info.Capacity-1);
-			TestEqual(TEXT("triple qualifies after arrival"),S.bQuickRefill,i==1);
-			TestFalse(TEXT("R cannot restart an active reload"),S.Reload());
-			Advance(S,S.Refill-.040f);
-			TestEqual(TEXT("no advance credit"),S.Stats.Filled,0);
-			Advance(S,.10f);
-			TestTrue(TEXT("one confirmed reload"),S.Count()==Info.Capacity && S.Stats.Filled==1);
-			TestFalse(TEXT("nothing to recall or replace"),S.Reload());
+			Advance(S,S.Refill+.06f);
+			TestTrue(TEXT("one confirmed refill restores the magazine"),S.Full() && S.Stats.Filled==1);
 		}
-		// Finishing a partial twin refill while left mouse is held must not spawn
-		// a second right coin using the pivot captured at the start of the frame.
-		FSimulation S; Lane(S,ETool::Gemini);
+		// The same step that completes a right-side refill resolves the left port again.
+		FSimulation S;
+		Lane(S,ETool::Gemini);
 		S.Count()=1;
 		S.Reload();
 		Advance(S,S.RefillTime()-.04f);
-		TestTrue(TEXT("reload not yet committed"),S.Count()==1 && S.Refill>0);
+		TestTrue(TEXT("reload is still in progress"),S.Count()==1 && S.Refill>0);
 		S.Input.bFire=true;
 		S.Tick(.070f,S.Input);
-		TestTrue(TEXT("same-frame refill uses left"),S.Flights.Num()==1 && S.Flights[0].Landing.Equals(S.Input.TwinLeft.GetValue()));
-		TestEqual(TEXT("right is still confirmed"),S.Count(),1);
+		TestTrue(TEXT("same-frame refill fires from the left port"),S.Flights.Num()==1 &&
+			S.Flights[0].Landing.Equals(S.Input.TwinLeft.GetValue()) && S.Count()==1);
 		return true;
 	}
 
-	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftCancel,"PixelShift.Gear.CancelAndSwitch",Flags)
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftCancel,"PixelShift.Gear.ShowcaseSwitchCancelsReload",Flags)
 	bool FShiftCancel::RunTest(const FString&)
 	{
 		FSimulation S;
 		Lane(S,ETool::Gemini,true);
 		Once(S);
-		S.Reload();
+		TestTrue(TEXT("partly spent weapon starts reload"),S.Reload());
 		S.Equip(ETool::Gemini);
-		TestTrue(TEXT("same key preserves queued R"),S.bPending);
+		TestTrue(TEXT("selecting the same weapon preserves reload"),S.Refill>0);
 		S.Equip(ETool::Falcon);
-		TestTrue(TEXT("switch cancels only request"),!S.bPending && S.InTransit() && S.Stats.Cancelled==1);
-		Advance(S,.41f);
+		TestTrue(TEXT("another showcase weapon cancels the refill and leaves the projectile travelling"),
+			S.Refill==0 && S.InTransit() && S.Stats.Cancelled==1);
+		Advance(S,.45f);
 		const float AfterCoin=600.f-Tool(ETool::Gemini).Base;
-		TestTrue(TEXT("outgoing mark reaches recipient"),S.TotalMarked()==1 && S.Stats.Recalls==0 && S.Mobs[0].HP==AfterCoin);
-		TestTrue(TEXT("full alternate recalls marks"),S.Full() && S.Reload());
-		TestTrue(TEXT("no fake fill or unearned rapid return"),S.Refill==0 && S.Stats.Quick==0 && S.Stats.Filled==0);
-		TestFalse(TEXT("full alternate cannot double-post"),S.Reload());
+		TestEqual(TEXT("travelling coin still deals its original damage"),S.Mobs[0].HP,AfterCoin);
+		TestFalse(TEXT("full alternate weapon refuses reload"),S.Reload());
 		S.Equip(ETool::Gemini);
 		Advance(S,.28f);
 		TestTrue(TEXT("left remains empty"),S.Count()==1 && S.Port()==TEXT("Gemini_SunR"));
-		S.Mobs[0].Stamps=3;
-		TestTrue(TEXT("quick accepted"),S.Reload() && S.bQuickRefill);
-		Advance(S,S.Refill-.055f);
-		S.Equip(ETool::Falcon);
-		TestTrue(TEXT("partial top-up interrupted"),S.Ammo[1]==1 && !S.bQuickRefill && S.Stats.Cancelled==2 && S.Stats.Filled==0);
-		Advance(S,1.5f);
-		S.Equip(ETool::Gemini);
-		Advance(S,.4f);
-		TestTrue(TEXT("no background fill, no undo or duplication"),S.Count()==1 && S.Mobs[0].HP==AfterCoin-84.f && S.Stats.Recalls==2);
-		TestTrue(TEXT("regular refill starts over"),S.Reload() && !S.bQuickRefill && S.Refill==Tool(ETool::Gemini).Reload);
+		TestTrue(TEXT("reselected weapon can start a fresh reload"),S.Reload() && S.Refill==S.RefillTime());
 		S.Enter(2);
-		TestTrue(TEXT("zone clears transit and replenishes all"),!S.bPending && !S.Refill && S.Flights.IsEmpty() &&
-			S.Ammo[0]==Tool(ETool::Falcon).Capacity && S.Ammo[1]==Tool(ETool::Gemini).Capacity && S.Ammo[2]==6);
+		TestTrue(TEXT("room transition restores all ammunition"),S.Refill==0 && S.Flights.IsEmpty() &&
+			S.Ammo[0]==Tool(ETool::Falcon).Capacity && S.Ammo[1]==Tool(ETool::Gemini).Capacity &&
+			S.Ammo[2]==Tool(ETool::Tide).Capacity);
 		return true;
 	}
 
@@ -1310,18 +1237,17 @@ namespace ShiftTests
 			Once(S);
 			Advance(S,.58f);
 			TestEqual(TEXT("blocked"),S.Mobs[0].HP,600.f);
-			TestTrue(TEXT("wall does not charge enemy"),!S.TotalMarked() && !S.InTransit());
+			TestTrue(TEXT("wall stops the shot before any enemy damage"),S.Stats.Damage==0.f && !S.InTransit());
 			S.Boxes={{FVector(-627,0,95),FVector(14,95,95),-1}};
 			Once(S);
 			Advance(S,.48f);
 			TestEqual(TEXT("cannot peek through wall touching character"),S.Mobs[0].HP,600.f);
 			S.Boxes.Reset();
-			// No out-of-bounds release can strand a queued R.
 			S.Input.Ray=FVector::UpVector;
 			Once(S);
 			S.Reload();
 			Advance(S,3.6f);
-			TestTrue(TEXT("empty sky releases pending request"),!S.bPending && !S.InTransit() && S.Full());
+			TestTrue(TEXT("a missed shot leaves the weapon fully loaded after reload"),!S.InTransit() && S.Full());
 		}
 		FSimulation S; Lane(S,ETool::Tide);
 		S.Boxes={{FVector(-145,0,98),FVector(95,140,98),-1}};
@@ -1336,43 +1262,20 @@ namespace ShiftTests
 	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftAutomaticTime,"PixelShift.Gear.EmptyRecovery",Flags)
 	bool FShiftAutomaticTime::RunTest(const FString&)
 	{
-		for (ETool Id:{ETool::Falcon,ETool::Gemini})
+		for (const ETool Id:{ETool::Falcon,ETool::Gemini,ETool::Tide})
 		{
-			for (int32 Pos:{-366,400,1190})
-			{
-				int32 NormalRecall=-1, NormalCommit=-1;
-				for (int Mode=0; Mode<3; ++Mode)
-				{
-					FSimulation S; Lane(S,Id);
-					S.Mobs[0].Pos.X=Pos;
-					S.Mobs[0].Stamps=1;
-					S.Count()=1;
-					Once(S);
-					int32 Recall=-1,Commit=-1;
-					for (int32 Step=0;Step<380 && Commit<0;++Step)
-					{
-						if (Mode==1 || (Mode==2 && Step==0)) { S.Reload(); }
-						S.Tick(1.f/120.f,S.Input);
-						if (Recall<0 && S.Stats.Recalls>0) { Recall=Step; }
-						if (S.Stats.Filled>0) { Commit=Step; }
-					}
-					if (Mode==0) { NormalRecall=Recall; NormalCommit=Commit; }
-					TestTrue(TEXT("one confirmed fill"),Commit>=0 && Recall>=0 && S.Full() && S.Stats.Filled==1);
-					TestEqual(TEXT("last charge cannot buy an early post"),Recall,NormalRecall);
-					TestEqual(TEXT("last charge cannot accelerate fill"),Commit,NormalCommit);
-					TestEqual(TEXT("never qualifies for quick"),S.Stats.Quick,0);
-				}
-			}
+			const FMachine& Data=Tool(Id);
+			FSimulation S;
+			Lane(S,Id);
+			S.Count()=1;
+			Once(S);
+			TestEqual(TEXT("last shot consumes the final charge"),S.Count(),0);
+			Advance(S,Data.Interval+.06f);
+			TestTrue(TEXT("empty weapon starts a normal automatic reload"),S.Count()==0 &&
+				S.Refill>0 && S.RefillSpan==S.RefillTime() && S.Stats.Filled==0);
+			Advance(S,S.Refill+.05f);
+			TestTrue(TEXT("automatic reload completes exactly once"),S.Full() && S.Stats.Filled==1);
 		}
-		FSimulation Tide; Lane(Tide,ETool::Tide);
-		Tide.Count()=1;
-		Once(Tide);
-		Advance(Tide,.76f);
-		TestTrue(TEXT("empty Tide starts a normal reload while its last vortex remains"),
-			Tide.Refill>0 && !Tide.bPending && Tide.Count()==0 && !Tide.Flights.IsEmpty());
-		Advance(Tide,1.4f);
-		TestTrue(TEXT("empty Tide returns to six charges and never posts marks"),
-			Tide.Full() && Tide.Count()==6 && Tide.Stats.Filled==1 && Tide.Stats.Recalls==0);
 		return true;
 	}
 
@@ -1395,27 +1298,108 @@ namespace ShiftTests
 		return Slot==0 ? S.Stats.OpeningCard : S.Stats.Cards[Slot-1];
 	}
 
-	static constexpr TCHAR DirectTrialHeaders[]=TEXT(",opening,split_flights,heavy_flights,seeking_turns,pierce_hits,shockwaves,echo_flights,secondary_hits,seeking_hits,pierce_damage,shockwave_damage,secondary_damage,split_hits,split_damage,echo_hits,echo_damage,boss_kills,vortex_shots,vortex_hits,vortex_damage,storms,storm_damage,slow_hits,arc_hits,arc_damage,burst_hits,burst_damage,blocked_hits,shock_direct_damage,port5,port6,port7,port8,port9,port10,port11,port12,port13,port14,port15,vortex_first_hits,vortex_first_damage,vortex_ticks,vortex_tick_damage,guided_cores,boss_damage,boss_core_hits,boss_core_damage\n");
+	static constexpr TCHAR PerkEffectHeaders[]=TEXT(",orbit_hits,orbit_damage,trail_hits,trail_damage,thunder_hits,thunder_damage,drone_hits,drone_damage\n");
 
-	static FString DirectTrialFields(const FSimulation& S)
+	static FString PerkEffectFields(const FStats& Stats)
+	{
+		return FString::Printf(TEXT(",%d,%.6f,%d,%.6f,%d,%.6f,%d,%.6f\n"),
+			Stats.OrbitHits,Stats.OrbitDamage,Stats.TrailHits,Stats.TrailDamage,Stats.ThunderHits,Stats.ThunderDamage,
+			Stats.DroneHits,Stats.DroneDamage);
+	}
+
+	static constexpr TCHAR DirectTrialHeaders[]=TEXT(",opening,split_flights,heavy_flights,seeking_turns,pierce_hits,secondary_hits,seeking_hits,pierce_damage,secondary_damage,split_hits,split_damage,boss_kills,vortex_shots,vortex_hits,vortex_damage,storms,storm_damage,slow_hits,arc_hits,arc_damage,burst_hits,burst_damage,blocked_hits,port5,port6,port7,port8,port9,port10,port11,port12,port13,port14,port15,vortex_first_hits,vortex_first_damage,vortex_ticks,vortex_tick_damage,guided_cores,boss_damage,boss_core_hits,boss_core_damage,damage_taken,stalls,explosions,runner_attacks,runner_attack_hits,runner_attack_damage,bee_attacks,bee_attack_hits,bee_attack_damage,whale_attacks,whale_attack_hits,whale_attack_damage,crab_attacks,crab_attack_hits,crab_attack_damage,boss_attacks,boss_attack_hits,boss_attack_damage,rush_attacks,rush_attack_hits,rush_attack_damage,bounce_hits,bounce_damage,first_hit_time,first_kill_time,hurt1,hurt2,hurt3,taken_damage1,taken_damage2,taken_damage3,stalls1,stalls2,stalls3");
+
+	// Record only test-controller frames. Mid-room drafts and healing never reset the room totals.
+	struct FTrialRun : FSimulation
+	{
+		struct FPressure
+		{
+			int32 Hurt=0;
+			float Taken=0;
+			int32 Stalls=0;
+		};
+		FPressure EarlyRooms[3]={};
+		float FirstHitTime=-1.f;
+		float FirstKillTime=-1.f;
+		float FirstFireTime=-1.f;
+		double FirstFireDistance=-1.;
+		double FirstFireOriginDistance=-1.;
+		int32 EarlyShots=0;
+		int32 PerkOfferedRoom=0;
+		int32 PerkAcquiredRoom=0;
+
+		void AdvanceTrial(float Dt,const FInput& Controls)
+		{
+			const int32 At=Room;
+			const FPressure Before={Stats.Hurt,Stats.DamageTaken,Stats.Stalls};
+			Tick(Dt,Controls);
+			if (FirstHitTime<0.f && Stats.Damage>0.f) { FirstHitTime=Stats.Time; }
+			if (FirstKillTime<0.f && Stats.Kills>0) { FirstKillTime=Stats.Time; }
+			if (At>=0 && At<UE_ARRAY_COUNT(EarlyRooms))
+			{
+				FPressure& Sample=EarlyRooms[At];
+				Sample.Hurt+=Stats.Hurt-Before.Hurt;
+				Sample.Taken+=Stats.DamageTaken-Before.Taken;
+				Sample.Stalls+=Stats.Stalls-Before.Stalls;
+			}
+		}
+	};
+
+	static FString DirectTrialFields(const FTrialRun& S)
 	{
 		const auto& M=S.Stats;
-		FString Fields=FString::Printf(TEXT(",%d,%d,%d,%d,%d,%d,0,%d,%d,%.1f,%.1f,%.1f,%d,%.1f,0,0.0"),TrialCard(S,0),
-			M.SplitFlights,M.HeavyFlights,M.SeekingTurns,M.PierceHits,M.Shockwaves,M.SecondaryHits,M.SeekingHits,
-			M.PierceDamage,M.ShockwaveDamage,M.SecondaryDamage,M.SecondaryHits,M.SecondaryDamage);
-		Fields+=FString::Printf(TEXT(",%d,%d,%d,%.1f,%d,%.1f,%d,%d,%.1f,%d,%.1f,%d,%.1f"),
+		FString Fields=FString::Printf(TEXT(",%d,%d,%d,%d,%d,%d,%d,%.1f,%.1f,%d,%.1f"),TrialCard(S,0),
+			M.SplitFlights,M.HeavyFlights,M.SeekingTurns,M.PierceHits,M.SecondaryHits,M.SeekingHits,
+			M.PierceDamage,M.SecondaryDamage,M.SecondaryHits,M.SecondaryDamage);
+		Fields+=FString::Printf(TEXT(",%d,%d,%d,%.1f,%d,%.1f,%d,%d,%.1f,%d,%.1f,%d"),
 			M.BossKills,M.VortexShots,M.VortexHits,M.VortexDamage,M.Storms,M.StormDamage,M.SlowHits,M.ArcHits,M.ArcDamage,
-			M.BurstHits,M.BurstDamage,M.BlockedHits,M.ShockDirectDamage);
+			M.BurstHits,M.BurstDamage,M.BlockedHits);
 		for (int32 Room=4;Room<CampaignRooms;++Room) { Fields+=FString::Printf(TEXT(",%.2f"),M.Seconds[Room]); }
 		Fields+=FString::Printf(TEXT(",%d,%.1f,%d,%.1f,%d,%.1f,%d,%.1f"),
 			M.VortexHits-M.VortexTicks,M.VortexDamage-M.VortexTickDamage,M.VortexTicks,M.VortexTickDamage,
 			M.GuidedCores,M.BossDamage,M.BossCoreHits,M.BossCoreDamage);
-		return Fields+TEXT("\n");
+		Fields+=FString::Printf(TEXT(",%.1f,%d,%d"),M.DamageTaken,M.Stalls,M.Explosions);
+		for (int32 K=0;K<UE_ARRAY_COUNT(M.Attacks);++K)
+		{
+			Fields+=FString::Printf(TEXT(",%d,%d,%.1f"),M.Attacks[K],M.AttackHits[K],M.AttackDamage[K]);
+		}
+		Fields+=FString::Printf(TEXT(",%d,%.1f,%.3f,%.3f"),M.BounceHits,M.BounceDamage,S.FirstHitTime,S.FirstKillTime);
+		for (const auto& R:S.EarlyRooms) { Fields+=FString::Printf(TEXT(",%d"),R.Hurt); }
+		for (const auto& R:S.EarlyRooms) { Fields+=FString::Printf(TEXT(",%.1f"),R.Taken); }
+		for (const auto& R:S.EarlyRooms) { Fields+=FString::Printf(TEXT(",%d"),R.Stalls); }
+		return Fields+PerkEffectFields(M);
 	}
 
-	static bool DamageLedgerMatches(const FSimulation& S)
+	static bool DamageLedgerMatches(const FTrialRun& S)
 	{
 		const auto& M=S.Stats;
+		if ((M.Damage>0.f)!=(S.FirstHitTime>=0.f) || (M.Kills>0)!=(S.FirstKillTime>=0.f) ||
+			S.FirstHitTime>M.Time || S.FirstKillTime>M.Time ||
+			(M.Kills>0 && (S.FirstHitTime<0.f || S.FirstKillTime<S.FirstHitTime))) { return false; }
+		FTrialRun::FPressure Sum;
+		for (int32 I=0;I<UE_ARRAY_COUNT(S.EarlyRooms);++I)
+		{
+			const auto& R=S.EarlyRooms[I];
+			if (R.Hurt<0 || R.Taken<0 || R.Stalls<0 || (R.Hurt>0)!=(R.Taken>0) ||
+				(I>S.Room && (R.Hurt || R.Stalls))) { return false; }
+			Sum.Hurt+=R.Hurt;
+			Sum.Taken+=R.Taken;
+			Sum.Stalls+=R.Stalls;
+		}
+		if (Sum.Hurt>M.Hurt || Sum.Taken>M.DamageTaken+.05f || Sum.Stalls>M.Stalls) { return false; }
+		if (S.Room<UE_ARRAY_COUNT(S.EarlyRooms) && (Sum.Hurt!=M.Hurt || Sum.Stalls!=M.Stalls ||
+			!FMath::IsNearlyEqual(Sum.Taken,M.DamageTaken,.05f))) { return false; }
+		int32 Hits=0;
+		float Received=0;
+		for (int32 K=0;K<UE_ARRAY_COUNT(M.Attacks);++K)
+		{
+			if (M.AttackHits[K]>M.Attacks[K] || (M.AttackDamage[K]>0)!=(M.AttackHits[K]>0)) { return false; }
+			Hits+=M.AttackHits[K];
+			Received+=M.AttackDamage[K];
+		}
+		if (Hits!=M.Hurt || !FMath::IsNearlyEqual(Received,M.DamageTaken,.05f) ||
+			M.Explosions>M.Kills || (M.BurstHits && !M.Explosions) ||
+			(S.Current!=ETool::Tide && M.SlowHits>0)) { return false; }
 		if (M.VortexShots!=M.Fired[int32(ETool::Tide)] || M.VortexTicks>M.VortexHits ||
 			M.VortexTickDamage>M.VortexDamage || M.VortexDamage>M.Damage+1.f ||
 			M.GuidedCores>M.Criticals || M.GuidedCores>M.VortexHits-M.VortexTicks ||
@@ -1435,13 +1419,52 @@ namespace ShiftTests
 		return FMath::IsNearlyEqual(M.BossDamage,Cleared,1.f);
 	}
 
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftTrialPressure,"PixelShift.Pressure.EarlyRoomLedger",Flags)
+	bool FShiftTrialPressure::RunTest(const FString&)
+	{
+		FTrialRun S;
+		S.Start(6632,ETool::Tide);
+		const auto Land=[&S](float Damage)
+		{
+			FFlight& F=S.Flights.AddDefaulted_GetRef();
+			F.Type=EShot::Drop;
+			F.Sender=EKind::Whale;
+			F.Landing=S.Input.Hero;
+			F.Life=.001f;
+			F.Damage=Damage;
+			++S.Stats.Attacks[int32(F.Sender)];
+			S.AdvanceTrial(.02f,S.Input);
+		};
+		S.Shield=10.f;
+		Land(15.f);
+		Land(15.f);
+		TestTrue(TEXT("shield and life count once, damage lock does not count"),S.Shield==0.f && S.HP==115.f &&
+			S.EarlyRooms[0].Hurt==1 && S.EarlyRooms[0].Taken==15.f);
+		if (!TestTrue(TEXT("draft without leaving the room"),ChooseOpeningCard(S,2))) { return false; }
+		S.Protection=0.f;
+		Land(12.f);
+		TestTrue(TEXT("wave two accumulates inside room one"),S.EarlyRooms[0].Hurt==2 && S.EarlyRooms[0].Taken==27.f);
+		S.Enter(1);
+		S.HP=7.f;
+		S.Protection=0.f;
+		Land(25.f);
+		TestTrue(TEXT("lethal hit capped at remaining health, unvisited room zero"),
+			S.State==EState::Defeat && S.EarlyRooms[1].Hurt==1 && S.EarlyRooms[1].Taken==7.f &&
+			S.EarlyRooms[2].Hurt==0 && S.EarlyRooms[2].Taken==0.f && DamageLedgerMatches(S));
+		const FString RoomAndPerkFields=FString(TEXT(",2,1,0,27.0,7.0,0.0,0,0,0"))+PerkEffectFields(S.Stats);
+		TestTrue(TEXT("CSV keeps the nine room deltas before the effect fields"),DirectTrialFields(S).EndsWith(RoomAndPerkFields));
+		return true;
+	}
+
 	// Comparative trials exercise real combat and the live draw logic, but use a simplified
 	// point controller. Never interpret these values as human win rates or enjoyment data.
+	enum class EVortexTrial : uint8 { None, Baseline, Edge };
+
 	struct FTrial
 	{
 		const TCHAR* Name;
 		ETool Initial;
-		bool bManual;
+		bool bTapFire;
 		float Speed;
 		float Error;
 		bool bExpress=false;
@@ -1450,17 +1473,64 @@ namespace ShiftTests
 		bool bSingleCoin=false;
 		bool bSpecial=false;
 		bool bRetarget=false;
-		bool bOpportunity=false;
+		bool bWeakpoints=false;
 		ETrialChoice FirstChoice=ETrialChoice::Firepower;
 		int32 OpeningSlot=0;
 		int32 SpecialAt=0;
-		bool bOneStamp=false;
+		bool bKeepDistance=false;
 		int32 Dispatch=0;
+		EVortexTrial VortexTrial=EVortexTrial::None;
+		int32 TargetPerk=INDEX_NONE;
 	};
 
-	static FSimulation Trial(int32 Seed,const FTrial& Profile)
+	static FTrial TideTrialProfile()
 	{
-		FSimulation S;
+		return {TEXT("tide"),ETool::Tide,false,263,39};
+	}
+
+	static int32 TrialSeed(int32 Index,bool bValidation)
+	{
+		return bValidation ? 510109+293*Index : 16237+101*Index;
+	}
+
+	static int32 SharedTrialSeed(int32 Index)
+	{
+		return Index<12 ? TrialSeed(Index,false) : TrialSeed(Index-12,true);
+	}
+
+	static void ChooseTrialCard(FTrialRun& Run,const FTrial& Profile,ETrialChoice Preference)
+	{
+		const int32 Room=Run.Room+1;
+		if (Profile.TargetPerk!=INDEX_NONE)
+		{
+			for (int32 Slot=0;Slot<UE_ARRAY_COUNT(Run.Offer);++Slot)
+			{
+				if (Run.Offer[Slot]!=Profile.TargetPerk) { continue; }
+				if (!Run.PerkOfferedRoom) { Run.PerkOfferedRoom=Room; }
+				if (Room>=2 && !Run.PerkAcquiredRoom && Run.Choose(Slot))
+				{
+					Run.PerkAcquiredRoom=Room;
+					return;
+				}
+				break;
+			}
+		}
+		const int32 Slot=TrialOfferSlot(Run,Preference);
+		const int32 Chosen=Run.Offer[Slot];
+		if (Run.Choose(Slot) && Chosen==Profile.TargetPerk && !Run.PerkAcquiredRoom) { Run.PerkAcquiredRoom=Room; }
+	}
+
+	static bool InsideMainVortexEdge(const FSimulation& S,const FInput& Controls,const FParcel& Target)
+	{
+		const FVector Axis=(Target.Center()-Controls.Origin).GetSafeNormal();
+		const float Scale=S.Has(EPerk::HeavyShot)?HeavyScale:1.f;
+		return S.Visible(Controls.Hero+FVector(0,0,33),Controls.Origin) &&
+			S.InWave(Target,Controls.Origin,Axis,SweepRange,Scale);
+	}
+
+	static FTrialRun Trial(int32 Seed,const FTrial& Profile)
+	{
+		FTrialRun S;
 		S.Start(Seed,Profile.Initial);
 		FInput C=S.Input;
 		float T=0;
@@ -1483,7 +1553,7 @@ namespace ShiftTests
 						ETrialChoice::Firepower : ETrialChoice::Effect;
 					const ETrialChoice Preference=S.Room==0?Profile.FirstChoice:(S.Room%3==1?Next:ETrialChoice::Defense);
 					if (S.Room==Profile.SpecialAt && Profile.bSpecial) { S.ChooseSpecial(int32(Profile.Initial)); }
-					else { S.Choose(TrialOfferSlot(S,Preference)); }
+					else { ChooseTrialCard(S,Profile,Preference); }
 				}
 				C=S.Input;
 				TargetDelay=.38f;
@@ -1526,51 +1596,29 @@ namespace ShiftTests
 					}
 				}
 			}
-			// Optional express task. Test both ending the threat immediately and
-			// carrying its first mark to another parcel, without altering the wave.
-			const bool bSeekRed=Profile.Dispatch>=2 && S.RushPairAvailable();
-			const bool bTryPair=bSeekRed && Profile.Dispatch==3;
-			if (bSeekRed)
+			if (Profile.bRetarget)
 			{
-				const auto* Rush=S.Mobs.FindByPredicate([](const FParcel& P){return P.Type==EKind::Rush && P.Alive();});
-				if (!bTryPair || !Rush->Stamps) { Focus=Rush; }
-				else
+				double BestDistance=DBL_MAX;
+				for (const FParcel& Other:S.Mobs)
 				{
-					double Shortest=DBL_MAX;
-					for (const FParcel& P:S.Mobs)
-					{
-						if (!P.Alive() || P.Type==EKind::Rush || P.Stamps) { continue; }
-						const double D=FVector::DistSquared2D(C.Hero,P.Pos)+(S.Visible(C.Hero,P.Center())?0.:1.e8);
-						if (D<Shortest) { Focus=&P; Shortest=D; }
-					}
+					if (!Other.Alive() || !S.Visible(C.Hero,Other.Center())) { continue; }
+					const double Distance=FVector::DistSquared2D(C.Hero,Other.Pos);
+					if (Distance<BestDistance) { BestDistance=Distance; Focus=&Other; }
 				}
 			}
-			// Run the same retargeting policy on both sides of the comparison.
-			// Only split after a confirmed tag and only for an affordable pair.
-			if (Profile.bRetarget && S.Room>Profile.SpecialAt &&
-				((!Profile.bOpportunity && !Profile.bOneStamp) || S.Room<5) &&
-				!S.InTransit() && S.Refill<=0 && S.TotalMarked()==1)
+			bool bAimAtRedCore=false;
+			if (Profile.Dispatch>=2 && S.RushFirstAvailable())
 			{
-				const FParcel* Prior=S.Mobs.FindByPredicate([](const FParcel& P){ return P.Alive() && P.Stamps>0; });
-				if (Prior && Prior->Stamps<3 && Prior->HP>S.Refund(Prior->Stamps,1))
+				if (const auto* Red=S.Mobs.FindByPredicate([](const FParcel& P){return P.Type==EKind::Rush && P.Alive();}))
 				{
-					double Shortest=DBL_MAX;
-					for (const auto& P:S.Mobs)
-					{
-						const double D=FVector::DistSquared2D(P.Pos,C.Hero);
-						if (Profile.bOpportunity && Prior->Stamps<2 && FVector::DistSquared2D(P.Pos,Prior->Pos)>500.*500.) { continue; }
-						if (Profile.bOneStamp && (Prior->Stamps!=1 || FVector::DistSquared2D(P.Pos,Prior->Pos)>500.*500. ||
-							FVector::DotProduct((P.Pos-C.Hero).GetSafeNormal2D(),(Prior->Pos-C.Hero).GetSafeNormal2D())<.75)) { continue; }
-						if (P.Alive() && !P.Stamps && D<Shortest && S.Visible(C.View,P.Center()) &&
-							S.Visible(C.Hero,P.Center()) && S.Visible(Prior->Center(),P.Center()))
-						{
-							Focus=&P;
-							Shortest=D;
-						}
-					}
+					Focus=Red;
+					bAimAtRedCore=Profile.Dispatch==3;
 				}
 			}
 			C.bFire=false;
+			bool bEarlyShot=false;
+			double TargetDistance=-1.;
+			FVector TargetCenter=FVector::ZeroVector;
 			if (Focus)
 			{
 				if (Last!=Focus->Id) { TargetDelay=.23f; Last=Focus->Id; }
@@ -1578,7 +1626,8 @@ namespace ShiftTests
 				const FVector Across(-Direction.Y,Direction.X,0);
 				const float D=FVector::Dist2D(Focus->Pos,C.Hero);
 				const bool bNear=S.Current==ETool::Tide;
-				float Want=D>(bNear?690:1220)?.88f:(D<430?-.57f:0);
+				const float DesiredDistance=Profile.bKeepDistance?970.f:(bNear?690.f:1220.f);
+				float Want=D>DesiredDistance?.88f:(D<(Profile.bKeepDistance?750.f:430.f)?-.57f:0);
 				if (!S.Visible(C.Hero,Focus->Center())) { Want=.82f; }
 				if (FMath::Fmod(T,2.6f)<Dt) { Side*=-1; }
 				const FVector Step=(Direction*Want+Across*Side*.79f).GetClampedToMaxSize(1.f)*Profile.Speed*Dt;
@@ -1593,29 +1642,225 @@ namespace ShiftTests
 				if (!S.Visible(C.Hero,C.View)) { C.View=C.Hero+FVector(0,0,68); }
 				C.Origin=C.Hero+Direction*78+Across*19+FVector(0,0,36);
 				const FVector ErrorVector=Across*FMath::Sin(4.21f*T+Phase)+FVector(0,0,FMath::Sin(3.62f*T-Phase));
-				const FVector TargetPoint=Profile.bBossFirst && Focus->Type==EKind::Boss ? Focus->Core() : Focus->Center();
+				const bool bAimAtCore=Profile.bWeakpoints || bAimAtRedCore || (Profile.bBossFirst && Focus->Type==EKind::Boss);
+				const FVector TargetPoint=bAimAtCore ? Focus->Core() : Focus->Center();
 				const FVector Goal=TargetPoint+ErrorVector*(Profile.Error*(.55f+D*.00035f));
 				C.Ray=(Goal-C.View).GetSafeNormal();
 				TargetDelay-=Dt;
-				C.bFire=TargetDelay<=0 && (!bNear || D<1100);
+				const bool bFireWindow=!Profile.bTapFire || FMath::Fmod(T,.22f)<.10f;
+				const bool bInsideOriginalGate=!bNear || D<1100;
+				if (TargetDelay<=0 && bFireWindow)
+				{
+					bEarlyShot=bNear && !bInsideOriginalGate && Profile.VortexTrial==EVortexTrial::Edge &&
+						InsideMainVortexEdge(S,C,*Focus);
+					C.bFire=bInsideOriginalGate || bEarlyShot;
+					if (C.bFire && Profile.VortexTrial!=EVortexTrial::None)
+					{
+						TargetDistance=D;
+						TargetCenter=Focus->Center();
+					}
+				}
 				if (Profile.bSingleCoin && S.Current==ETool::Gemini && S.Count()==1)
 				{
-					// Commit before seeing the impact. Missing or ending the target
-					// outright still costs a normal refill, just as it does in play.
+					// This route reloads after each coin to exercise a slower cadence.
 					S.Reload();
 				}
-				else if (Profile.bManual)
+			}
+			const int32 Before=S.Stats.VortexShots;
+			S.AdvanceTrial(Dt,C);
+			if (Profile.VortexTrial!=EVortexTrial::None && S.Stats.VortexShots>Before)
+			{
+				if (bEarlyShot) { S.EarlyShots+=S.Stats.VortexShots-Before; }
+				if (S.FirstFireTime<0.f)
 				{
-					int32 Stamps=0;
-					const int32 Targets=S.TotalMarked(&Stamps);
-					const bool Finish=Focus->Stamps>0 && Focus->HP<=S.Refund(Focus->Stamps,Targets);
-					if (Targets>=2 || (!bTryPair && (Finish || (Stamps>=3 && S.Has(EPerk::Full))))) { S.Reload(); }
+					const FFeedback* Fire=S.Events.FindByPredicate([](const FFeedback& Event)
+					{
+						return Event.What==EPulse::Fire && Event.Device==ETool::Tide;
+					});
+					S.FirstFireTime=S.Stats.Time;
+					S.FirstFireDistance=TargetDistance;
+					S.FirstFireOriginDistance=FVector::Distance(Fire?Fire->Pos:C.Origin,TargetCenter);
 				}
 			}
-			S.Tick(Dt,C);
 			S.Events.Reset();
 		}
 		return S;
+	}
+
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftVortexEdge,"PixelShift.Balance.VortexEdge",Flags)
+	bool FShiftVortexEdge::RunTest(const FString&)
+	{
+		FString Table=TEXT("strategy,seed,opening,opening_taken,won,zone,seconds,hp,hurt,damage,first_hit_time,first_kill_time,port1,port2,port3,port4,port5,hurt1,hurt2,hurt3,taken_damage1,taken_damage2,taken_damage3,stalls,vortex_shots,vortex_hits,vortex_first_hits,main_vortex_hits,hits_per_main_vortex,boss_kills,boss_damage,boss_core_hits,boss_core_damage,guided_cores,first_fire_time,first_fire_d,first_fire_origin_distance,early_shots");
+		Table+=PerkEffectHeaders;
+		int32 Rows=0, EarlierFirstFires=0, EarlierFirstHits=0;
+		const auto WriteTrial=[&](const FTrial& Profile,const FTrialRun& Sim)
+		{
+			const auto& M=Sim.Stats;
+			const int32 MainHits=M.Hits[int32(ETool::Tide)];
+			const double HitsPerMainVortex=M.VortexShots>0 ? double(MainHits)/M.VortexShots : 0.;
+			const bool bWon=Sim.State==EState::Victory;
+			Table+=FString::Printf(TEXT("%s,%d,%d,%d,%d,%d,%.3f,%.6f,%d,%.1f,%.3f,%.3f"),Profile.Name,Sim.Seed,
+				int32(EPerk::SplitShot)+Profile.OpeningSlot,M.OpeningCard,bWon,Sim.Room+1,M.Time,Sim.HP,M.Hurt,M.Damage,
+				Sim.FirstHitTime,Sim.FirstKillTime);
+			for (int32 Room=0;Room<5;++Room) { Table+=FString::Printf(TEXT(",%.2f"),M.Seconds[Room]); }
+			for (const auto& Room:Sim.EarlyRooms) { Table+=FString::Printf(TEXT(",%d"),Room.Hurt); }
+			for (const auto& Room:Sim.EarlyRooms) { Table+=FString::Printf(TEXT(",%.1f"),Room.Taken); }
+			Table+=FString::Printf(TEXT(",%d,%d,%d,%d,%d,%.6f,%d,%.1f,%d,%.1f,%d,%.3f,%.3f,%.3f,%d"),
+				M.Stalls,M.VortexShots,M.VortexHits,M.VortexHits-M.VortexTicks,MainHits,HitsPerMainVortex,M.BossKills,
+				M.BossDamage,M.BossCoreHits,M.BossCoreDamage,M.GuidedCores,Sim.FirstFireTime,Sim.FirstFireDistance,
+				Sim.FirstFireOriginDistance,Sim.EarlyShots);
+			Table+=PerkEffectFields(M);
+			++Rows;
+		};
+
+		for (int32 Slot=0;Slot<3;++Slot)
+		{
+			FTrial Baseline=TideTrialProfile();
+			Baseline.Name=TEXT("distance_gate");
+			Baseline.OpeningSlot=Slot;
+			Baseline.VortexTrial=EVortexTrial::Baseline;
+			FTrial Edge=Baseline;
+			Edge.Name=TEXT("vortex_edge");
+			Edge.VortexTrial=EVortexTrial::Edge;
+			int32 EarlyShots=0;
+			for (int32 Index=0;Index<48;++Index)
+			{
+				const int32 Seed=SharedTrialSeed(Index);
+				const FTrialRun A=Trial(Seed,Baseline);
+				const FTrialRun B=Trial(Seed,Edge);
+				const int32 Opening=int32(EPerk::SplitShot)+Slot;
+				TestTrue(TEXT("each pair shares a seed and the requested enhancement"),A.Seed==Seed && B.Seed==Seed &&
+					(A.Stats.OpeningCard==INDEX_NONE || A.Stats.OpeningCard==Opening) &&
+					(B.Stats.OpeningCard==INDEX_NONE || B.Stats.OpeningCard==Opening) &&
+					A.Current==ETool::Tide && B.Current==ETool::Tide);
+				TestTrue(TEXT("baseline obeys the original first-shot distance gate"),
+					A.EarlyShots==0 && (A.FirstFireTime<0.f || A.FirstFireDistance<1100.));
+				TestTrue(TEXT("the wider gate preserves or advances the first shot"),
+					A.FirstFireTime<0.f || (B.FirstFireTime>=0.f && B.FirstFireTime<=A.FirstFireTime));
+				for (const FTrialRun* Run:{&A,&B})
+				{
+					const bool bFired=Run->Stats.VortexShots>0;
+					TestTrue(TEXT("first fire telemetry reflects actual main vortex launches"),
+						bFired==(Run->FirstFireTime>=0.f) && bFired==(Run->FirstFireDistance>=0.) &&
+						bFired==(Run->FirstFireOriginDistance>=0.) && Run->FirstFireTime<=Run->Stats.Time &&
+						(Run->FirstHitTime<0.f || Run->FirstFireTime<=Run->FirstHitTime) &&
+						Run->EarlyShots<=Run->Stats.VortexShots);
+					TestTrue(TEXT("paired run preserves the damage and pressure ledger"),DamageLedgerMatches(*Run));
+				}
+				EarlyShots+=B.EarlyShots;
+				const bool bEarlierFirstFire=B.FirstFireTime>=0.f && (A.FirstFireTime<0.f || B.FirstFireTime<A.FirstFireTime);
+				TestTrue(TEXT("an advanced first shot uses the extension beyond the old gate"),
+					!bEarlierFirstFire || (B.FirstFireDistance>=1100. && B.EarlyShots>0));
+				EarlierFirstFires+=bEarlierFirstFire;
+				EarlierFirstHits+=B.FirstHitTime>=0.f && (A.FirstHitTime<0.f || B.FirstHitTime<A.FirstHitTime);
+				WriteTrial(Baseline,A);
+				WriteTrial(Edge,B);
+			}
+			TestTrue(FString::Printf(TEXT("opening %d has actual shots outside the baseline gate"),Slot+1),EarlyShots>0);
+		}
+		TestEqual(TEXT("48 seeds x three openings x two firing policies"),Rows,288);
+		TestTrue(TEXT("the wider gate permits an earlier shot on matched runs"),EarlierFirstFires>0);
+		TestTrue(TEXT("at least one matched run turns its earlier firing opportunity into earlier damage"),EarlierFirstHits>0);
+		AddInfo(FString::Printf(TEXT("VortexEdge earlier initial shots %d/144, earlier initial hits %d/144"),
+			EarlierFirstFires,EarlierFirstHits));
+		const FString Directory=FPaths::ProjectSavedDir()/TEXT("PixelShift");
+		IFileManager::Get().MakeDirectory(*Directory,true);
+		TestTrue(TEXT("matched vortex edge trials saved"),FFileHelper::SaveStringToFile(Table,*(Directory/TEXT("VortexEdge.csv")),
+			FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM));
+		return true;
+	}
+
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftPerkRoutes,"PixelShift.Balance.PerkRoutes",Flags)
+	bool FShiftPerkRoutes::RunTest(const FString&)
+	{
+		struct FRoute
+		{
+			const TCHAR* Name;
+			int32 Target;
+		};
+		static constexpr FRoute Routes[]={
+			{TEXT("baseline"),INDEX_NONE},
+			{TEXT("orbit"),int32(EPerk::Orbit)},
+			{TEXT("trail"),int32(EPerk::Trail)},
+			{TEXT("thunder"),int32(EPerk::Thunder)},
+			{TEXT("drone"),int32(EPerk::Drone)}
+		};
+		FString Table=TEXT("strategy,seed,weapon,opening,opening_taken,first_card,target_perk,first_offered_room,acquired_room,acquired,target_hits,target_damage,won,lost,timed_out,zone,failed_room,seconds,hp,kills,boss_kills,damage,slow_hits");
+		Table+=PerkEffectHeaders;
+		int32 Rows=0;
+		int32 Acquisitions[UE_ARRAY_COUNT(Routes)]={};
+		for (int32 Index=0;Index<48;++Index)
+		{
+			const int32 Seed=SharedTrialSeed(Index);
+			for (const ETool ToolId:{ETool::Falcon,ETool::Gemini,ETool::Tide})
+			{
+				FTrial Profile={Routes[0].Name,ToolId,false,263,39};
+				Profile.FirstChoice=ETrialChoice::Firepower;
+				Profile.OpeningSlot=Index%3;
+				const int32 Opening=int32(EPerk::SplitShot)+Profile.OpeningSlot;
+				const FTrialRun Baseline=Trial(Seed,Profile);
+				for (int32 RouteIndex=0;RouteIndex<UE_ARRAY_COUNT(Routes);++RouteIndex)
+				{
+					const FRoute& Route=Routes[RouteIndex];
+					Profile.Name=Route.Name;
+					Profile.TargetPerk=Route.Target;
+					const FTrialRun Sim=RouteIndex==0 ? Baseline : Trial(Seed,Profile);
+					const auto& M=Sim.Stats;
+					const int32 Hits[]={0,M.OrbitHits,M.TrailHits,M.ThunderHits,M.DroneHits};
+					const float Damage[]={0.f,M.OrbitDamage,M.TrailDamage,M.ThunderDamage,M.DroneDamage};
+					const bool bAcquired=Sim.PerkAcquiredRoom>0;
+					const bool bWon=Sim.State==EState::Victory;
+					const bool bLost=Sim.State==EState::Defeat;
+					const FString Context=FString::Printf(TEXT("%s seed %d weapon %d"),Route.Name,Seed,int32(ToolId));
+
+					TestTrue(Context+TEXT(" uses its paired seed, weapon and opening"),
+						Sim.Seed==Seed && Sim.Current==ToolId && TrialCard(Sim,0)==TrialCard(Baseline,0) &&
+						(M.OpeningCard==INDEX_NONE || M.OpeningCard==Opening) &&
+						TrialCard(Sim,1)==TrialCard(Baseline,1) && M.Seconds[0]==Baseline.Stats.Seconds[0]);
+					TestTrue(Context+TEXT(" reads acquisition from a naturally offered card"),
+						(Route.Target==INDEX_NONE || bAcquired==Sim.Has(EPerk(Route.Target))) &&
+						(Sim.PerkOfferedRoom<2 || bAcquired) &&
+						(!bAcquired || (Sim.PerkAcquiredRoom>=2 && Sim.PerkAcquiredRoom<=CampaignRooms &&
+							Sim.PerkOfferedRoom>0 && Sim.PerkOfferedRoom<=Sim.PerkAcquiredRoom &&
+							M.Cards[Sim.PerkAcquiredRoom-1]==Route.Target)));
+					TestTrue(Context+TEXT(" follows the baseline policy until the requested perk is acquired"),
+						bAcquired || (Sim.State==Baseline.State && Sim.Room==Baseline.Room &&
+							M.Time==Baseline.Stats.Time && M.Damage==Baseline.Stats.Damage && Sim.HP==Baseline.HP));
+
+					float PerkDamage=0.f;
+					bool bValidEffects=true;
+					for (int32 Effect=1;Effect<UE_ARRAY_COUNT(Routes);++Effect)
+					{
+						const bool bOwned=Sim.Has(EPerk(Routes[Effect].Target));
+						bValidEffects&=Hits[Effect]>=0 && FMath::IsFinite(Damage[Effect]) && Damage[Effect]>=0.f &&
+							(Hits[Effect]>0)==(Damage[Effect]>0.f) && (bOwned || Hits[Effect]==0);
+						PerkDamage+=Damage[Effect];
+					}
+					TestTrue(Context+TEXT(" records only damage actually dealt by owned perks"),
+						bValidEffects && PerkDamage<=M.Damage+1.f);
+					TestTrue(Context+TEXT(" records kills once and slows only with Tide"),
+						M.BossKills>=0 && M.BossKills<=M.Kills && M.BossKills<=3 &&
+						(!bWon || M.BossKills==3) && (ToolId==ETool::Tide || M.SlowHits==0) &&
+						M.Score==100*M.Kills+1900*M.BossKills+M.RushPoints && DamageLedgerMatches(Sim));
+
+					Table+=FString::Printf(TEXT("%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.6f,%d,%d,%d,%d,%d,%.3f,%.6f,%d,%d,%.6f,%d"),
+						Route.Name,Seed,int32(ToolId),Opening,M.OpeningCard,TrialCard(Sim,1),Route.Target,
+						Sim.PerkOfferedRoom,Sim.PerkAcquiredRoom,bAcquired,Hits[RouteIndex],Damage[RouteIndex],
+						bWon,bLost,!Sim.WonOrLost(),Sim.Room+1,bLost?Sim.Room+1:0,M.Time,Sim.HP,M.Kills,M.BossKills,M.Damage,M.SlowHits);
+					Table+=PerkEffectFields(M);
+					Acquisitions[RouteIndex]+=bAcquired;
+					++Rows;
+				}
+			}
+		}
+		TestEqual(TEXT("48 seeds x three weapons x five choices"),Rows,720);
+		AddInfo(FString::Printf(TEXT("PerkRoutes acquired orbit=%d trail=%d thunder=%d drone=%d across 144 runs per route"),
+			Acquisitions[1],Acquisitions[2],Acquisitions[3],Acquisitions[4]));
+		const FString Directory=FPaths::ProjectSavedDir()/TEXT("PixelShift");
+		IFileManager::Get().MakeDirectory(*Directory,true);
+		TestTrue(TEXT("matched perk routes saved"),FFileHelper::SaveStringToFile(Table,*(Directory/TEXT("PerkRoutes.csv")),
+			FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM));
+		return true;
 	}
 
 	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftTrials, "PixelShift.Balance.Strategies", Flags)
@@ -1623,32 +1868,33 @@ namespace ShiftTests
 	{
 		if (FParse::Param(FCommandLine::Get(),TEXT("PixelDispatchTrials")))
 		{
-			FString Results=TEXT("strategy,seed,won,zone,seconds,port1,port2,port3,port4,hp,hurt,score,paired,clears,paid,multi,returns,quick,first_card,second_card,third_card");
+			FString Results=TEXT("strategy,seed,won,zone,seconds,port1,port2,port3,port4,hp,hurt,score,red_killed_first,clears,paid,first_card,second_card,third_card");
 			Results+=DirectTrialHeaders;
-			const TCHAR* Names[]={TEXT("plain"),TEXT("express"),TEXT("red_first"),TEXT("pair_first")};
+			Results+=PerkEffectHeaders;
+			const TCHAR* Names[]={TEXT("plain"),TEXT("express"),TEXT("red_first"),TEXT("red_weakpoint")};
 			for (int32 I=0;I<48;++I)
 			{
 				const int32 Seed=I<12?16237+101*I:510109+293*(I-12);
 				float Entry=0;
 				for (int32 Path=0;Path<4;++Path)
 				{
-					FTrial Profile={Names[Path],ETool::Falcon,true,263,39};
+					FTrial Profile={Names[Path],ETool::Falcon,false,263,39};
 					Profile.Dispatch=Path;
 					Profile.OpeningSlot=I%3;
-					const FSimulation Sim=Trial(Seed,Profile);
+					const auto Sim=Trial(Seed,Profile);
 					const auto& M=Sim.Stats;
 					const bool bWin=Sim.State==EState::Victory;
 					if (!Path) { Entry=M.Seconds[0]+M.Seconds[1]; }
 					TestEqual(TEXT("identical start before dispatch"),M.Seconds[0]+M.Seconds[1],Entry);
 					TestTrue(TEXT("finished in play"),Sim.WonOrLost());
 					TestTrue(TEXT("dispatch damage ledger"),DamageLedgerMatches(Sim));
-					TestTrue(TEXT("one possible paired order"),M.RushPairs>=0 && M.RushPairs<=int32(Path!=0));
+					TestTrue(TEXT("at most one red-bee priority bonus"),M.RushFirsts>=0 && M.RushFirsts<=int32(Path!=0));
 					TestEqual(TEXT("single express fee only with clear"),M.Rushes,int32(Path!=0 && Sim.Room>2));
-					TestEqual(TEXT("earned fee matches live order"),M.RushPoints,M.Rushes*(300+200*M.RushPairs));
+					TestEqual(TEXT("only a cleared contract pays its priority fee"),M.RushPoints,M.Rushes*(300+200*M.RushFirsts));
 					TestEqual(TEXT("no hidden points"),M.Score,100*M.Kills+M.RushPoints+1900*M.BossKills);
-					Results+=FString::Printf(TEXT("%s,%d,%d,%d,%.3f,%.2f,%.2f,%.2f,%.2f,%.1f,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d"),
+					Results+=FString::Printf(TEXT("%s,%d,%d,%d,%.3f,%.2f,%.2f,%.2f,%.2f,%.6f,%d,%d,%d,%d,%d,%d,%d,%d"),
 						Profile.Name,Seed,bWin,Sim.Room+1,M.Time,M.Seconds[0],M.Seconds[1],M.Seconds[2],M.Seconds[3],
-						Sim.HP,M.Hurt,M.Score,M.RushPairs,M.Rushes,M.RushPoints,M.Multi,M.Recalls,M.Quick,
+						Sim.HP,M.Hurt,M.Score,M.RushFirsts,M.Rushes,M.RushPoints,
 						TrialCard(Sim,1),TrialCard(Sim,2),TrialCard(Sim,3));
 					Results+=DirectTrialFields(Sim);
 				}
@@ -1663,17 +1909,17 @@ namespace ShiftTests
 		{
 			// Both routes start with an identical projectile pick. Special trades the first
 			// room-clear pick, and Lineup exercises all three openings and trades the second.
-			FString Results=TEXT("strategy,seed,won,lost,zone,seconds,hp,taken,kills,score,early,batch,coverage,stamps,damage,port1,port2,port3,port4,quick,falcon,gemini,tide,coin_hits,criticals,requested_special,first_card,second_card,third_card,special_stamps,special_bursts,special_damage,returns,returned,special_posts");
+			FString Results=TEXT("strategy,seed,won,lost,zone,seconds,hp,taken,kills,score,damage,port1,port2,port3,port4,falcon,gemini,tide,coin_hits,criticals,requested_special,first_card,second_card,third_card");
 			Results+=DirectTrialHeaders;
+			Results+=PerkEffectHeaders;
 			int32 Pairs=0;
 			for (int32 Group=0;Group<(bLineup?4:5);++Group)
 			{
-				const TCHAR* Names[]={bLineup?TEXT("one_stamp"):TEXT("recall"),TEXT("retarget"),TEXT("gemini"),TEXT("tide"),TEXT("opportunity")};
+				const TCHAR* Names[]={bLineup?TEXT("falcon_weakpoints"):TEXT("falcon"),TEXT("retarget"),TEXT("gemini"),TEXT("tide"),TEXT("falcon_weakpoints")};
 				const ETool Initial=Group==2?ETool::Gemini:(Group==3?ETool::Tide:ETool::Falcon);
-				FTrial Profile={Names[Group],Initial,true,263,39};
-				Profile.bOneStamp=bLineup && Group==0;
-				Profile.bRetarget=Group==1 || Group==4 || Profile.bOneStamp;
-				Profile.bOpportunity=Group==4;
+				FTrial Profile={Names[Group],Initial,false,263,39};
+				Profile.bRetarget=Group==1;
+				Profile.bWeakpoints=Group==4 || (bLineup && Group==0);
 				Profile.SpecialAt=bLineup?1:0;
 				int32 BaseWins=0,SpecialWins=0,Triggered=0;
 				for (int32 I=0;I<(bLineup?288:48);++I)
@@ -1689,7 +1935,7 @@ namespace ShiftTests
 					++Pairs;
 					BaseWins+=Base.State==EState::Victory;
 					SpecialWins+=Special.State==EState::Victory;
-					Triggered+=Special.Stats.PierceHits+Special.Stats.Shockwaves+Special.Stats.Storms;
+					Triggered+=Special.Stats.PierceHits+Special.Stats.BounceHits+Special.Stats.Storms;
 					TestEqual(TEXT("paired opening is identical"),Base.Stats.Seconds[0],Special.Stats.Seconds[0]);
 					TestEqual(TEXT("both runs take the same first-wave upgrade"),TrialCard(Base,0),TrialCard(Special,0));
 					if (TrialCard(Base,0)!=INDEX_NONE)
@@ -1698,7 +1944,7 @@ namespace ShiftTests
 							int32(EPerk::SplitShot)+Profile.OpeningSlot);
 					}
 					TestTrue(TEXT("baseline has no weapon specialization"),Base.Specialization()==INDEX_NONE &&
-						Base.Stats.PierceHits==0 && Base.Stats.Shockwaves==0 && Base.Stats.Storms==0);
+						Base.Stats.PierceHits==0 && Base.Stats.BounceHits==0 && Base.Stats.Storms==0);
 					if (bLineup)
 					{
 						TestEqual(TEXT("same second station before spending the second pick"),Base.Stats.Seconds[1],Special.Stats.Seconds[1]);
@@ -1713,7 +1959,7 @@ namespace ShiftTests
 							IsOrdinaryCard(TrialCard(Base,StationSlot)) && TrialCard(Special,StationSlot)==Id &&
 							Special.Specialization()==Id);
 					}
-					auto Record=[&](const FSimulation& Sim,int32 Requested)
+					auto Record=[&](const FTrialRun& Sim,int32 Requested)
 					{
 						const auto& M=Sim.Stats;
 						const bool bWin=Sim.State==EState::Victory, bLost=Sim.State==EState::Defeat;
@@ -1721,22 +1967,19 @@ namespace ShiftTests
 						TestTrue(TEXT("special trial damage ledger"),DamageLedgerMatches(Sim));
 						TestTrue(TEXT("at most one special action per primary shot, on its own weapon"),
 							M.PierceHits<=(Sim.Has(EPerk::FalconPierce)?M.Fired[0]:0) &&
-							M.Shockwaves<=(Sim.Has(EPerk::GeminiShockwave)?M.Fired[1]:0) &&
+							M.BounceHits<=(Sim.Has(EPerk::GeminiBounce)?M.Fired[1]:0) &&
 							M.Storms<=(Sim.Has(EPerk::TideStorm)?M.VortexShots:0));
-						TestTrue(TEXT("live cards do not emit historical specialization counters"),
-							M.SpecialPosts==0 && M.SpecialStamps==0 && M.SpecialBursts==0 && M.SpecialDamage==0);
 						TestTrue(TEXT("direct effects only record damage when they connect"),
-							(M.PierceHits>0 || M.PierceDamage==0) && (M.Shockwaves>0 || M.ShockwaveDamage==0) &&
+							(M.PierceHits>0 || M.PierceDamage==0) && (M.BounceHits>0 || M.BounceDamage==0) &&
 							(M.SecondaryHits>0 || M.SecondaryDamage==0) && (M.Storms>0 || M.StormDamage==0) &&
 							M.StormDamage<=M.VortexDamage && M.PierceDamage<=M.Damage &&
-							M.ShockwaveDamage<=M.Damage && M.SecondaryDamage<=M.Damage);
+							M.BounceDamage<=M.Damage && M.SecondaryDamage<=M.Damage);
 						TestTrue(TEXT("live secondary hits are attributed to split shots"),
 							Sim.Has(EPerk::SplitShot) || (M.SecondaryHits==0 && M.SecondaryDamage==0));
-						Results+=FString::Printf(TEXT("%s,%d,%d,%d,%d,%.3f,%.1f,%d,%d,%d,%d,%d,%d,%.1f,%.1f,%.2f,%.2f,%.2f,%.2f,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.1f,%d,%d,%d"),
-							Profile.Name,Sim.Seed,bWin,bLost,Sim.Room+1,M.Time,Sim.HP,M.Hurt,M.Kills,M.Score,M.Early,M.Multi,M.MaxBatch,M.StampDamage,
-							M.Damage,M.Seconds[0],M.Seconds[1],M.Seconds[2],M.Seconds[3],M.Quick,M.Fired[0],M.Fired[1],M.Fired[2],M.Hits[1],M.Criticals,
-							Requested,TrialCard(Sim,1),TrialCard(Sim,2),TrialCard(Sim,3),M.SpecialStamps,M.SpecialBursts,M.SpecialDamage,
-							M.Recalls,M.Returned,M.SpecialPosts);
+						Results+=FString::Printf(TEXT("%s,%d,%d,%d,%d,%.3f,%.6f,%d,%d,%d,%.1f,%.2f,%.2f,%.2f,%.2f,%d,%d,%d,%d,%d,%d,%d,%d,%d"),
+							Profile.Name,Sim.Seed,bWin,bLost,Sim.Room+1,M.Time,Sim.HP,M.Hurt,M.Kills,M.Score,M.Damage,
+							M.Seconds[0],M.Seconds[1],M.Seconds[2],M.Seconds[3],M.Fired[0],M.Fired[1],M.Fired[2],M.Hits[1],M.Criticals,
+							Requested,TrialCard(Sim,1),TrialCard(Sim,2),TrialCard(Sim,3));
 						Results+=DirectTrialFields(Sim);
 					};
 					Record(Base,INDEX_NONE);
@@ -1752,27 +1995,35 @@ namespace ShiftTests
 			TestTrue(TEXT("special trials saved"),FFileHelper::SaveStringToFile(Results,*File,FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM));
 			return true;
 		}
-		const FTrial Trials[]={
-			{TEXT("wait"),ETool::Falcon,false,263,39},
-			{TEXT("recall"),ETool::Falcon,true,263,39},
-			{TEXT("falcon_pairs"),ETool::Falcon,true,263,39,false,false,false,false,false,true},
-			{TEXT("gemini"),ETool::Gemini,true,263,39},
-			{TEXT("tide"),ETool::Tide,false,263,39},
-			{TEXT("express"),ETool::Falcon,true,263,39,true},
-			{TEXT("steady"),ETool::Falcon,true,390,16},
-			{TEXT("learning"),ETool::Falcon,true,145,56},
-			{TEXT("gemini_boss_first"),ETool::Gemini,true,263,39,false,true},
-			{TEXT("tide_boss_first"),ETool::Tide,false,263,39,false,true},
+		FTrial Trials[]={
+			{TEXT("tap_fire"),ETool::Falcon,true,263,39},
+			{TEXT("falcon"),ETool::Falcon,false,263,39},
+			{TEXT("falcon_retarget"),ETool::Falcon,false,263,39},
+			{TEXT("gemini"),ETool::Gemini,false,263,39},
+			TideTrialProfile(),
+			{TEXT("express"),ETool::Falcon,false,263,39},
+			{TEXT("steady"),ETool::Falcon,false,390,16},
+			{TEXT("learning"),ETool::Falcon,false,145,56},
+			{TEXT("gemini_boss_first"),ETool::Gemini,false,263,39},
+			{TEXT("tide_boss_first"),ETool::Tide,false,263,39},
 			{TEXT("tide_fast"),ETool::Tide,false,390,39},
-			{TEXT("gemini_fast"),ETool::Gemini,true,390,39},
-			{TEXT("tide_clusters"),ETool::Tide,false,263,39,false,false,true},
-			{TEXT("gemini_wait"),ETool::Gemini,false,263,39},
-			{TEXT("gemini_queue"),ETool::Gemini,false,263,39,false,false,false,true}
+			{TEXT("gemini_fast"),ETool::Gemini,false,390,39},
+			{TEXT("tide_clusters"),ETool::Tide,false,263,39},
+			{TEXT("gemini_distance"),ETool::Gemini,false,263,39},
+			{TEXT("gemini_single_coin"),ETool::Gemini,false,263,39}
 		};
+		Trials[2].bRetarget=true;
+		Trials[5].bExpress=true;
+		Trials[8].bBossFirst=true;
+		Trials[9].bBossFirst=true;
+		Trials[12].bClusters=true;
+		Trials[13].bKeepDistance=true;
+		Trials[14].bSingleCoin=true;
 		const bool bExtra=FParse::Param(FCommandLine::Get(),TEXT("PixelValidation"));
 		const int32 SampleCount=bExtra?36:12;
-		FString Table=TEXT("strategy,seed,won,lost,zone,seconds,hp,taken,kills,score,early,batch,coverage,stamps,damage,port1,port2,port3,port4,quick,falcon,gemini,tide,coin_hits,criticals,first_card,second_card,third_card");
+		FString Table=TEXT("strategy,seed,won,lost,zone,seconds,hp,taken,kills,score,damage,port1,port2,port3,port4,falcon,gemini,tide,coin_hits,criticals,first_card,second_card,third_card");
 		Table+=DirectTrialHeaders;
+		Table+=PerkEffectHeaders;
 		int32 OpeningEffects[3]={};
 		for (FTrial Profile:Trials)
 		{
@@ -1782,13 +2033,13 @@ namespace ShiftTests
 			for (int32 I=0;I<SampleCount;++I)
 			{
 				Profile.OpeningSlot=I%3;
-				const auto Sim=Trial(bExtra?510109+293*I:16237+101*I,Profile);
+				const auto Sim=Trial(TrialSeed(I,bExtra),Profile);
 				const bool bWin=Sim.State==EState::Victory, bLost=Sim.State==EState::Defeat;
 				const auto& M=Sim.Stats;
 				Cleared+=bWin; Lost+=bLost; Seconds+=M.Time;
-				Table+=FString::Printf(TEXT("%s,%d,%d,%d,%d,%.3f,%.1f,%d,%d,%d,%d,%d,%d,%.1f,%.1f,%.2f,%.2f,%.2f,%.2f,%d,%d,%d,%d,%d,%d,%d,%d,%d"),
-					Profile.Name,Sim.Seed,bWin,bLost,Sim.Room+1,M.Time,Sim.HP,M.Hurt,M.Kills,M.Score,M.Early,M.Multi,M.MaxBatch,M.StampDamage,
-					M.Damage,M.Seconds[0],M.Seconds[1],M.Seconds[2],M.Seconds[3],M.Quick,M.Fired[0],M.Fired[1],M.Fired[2],M.Hits[1],M.Criticals,
+				Table+=FString::Printf(TEXT("%s,%d,%d,%d,%d,%.3f,%.6f,%d,%d,%d,%.1f,%.2f,%.2f,%.2f,%.2f,%d,%d,%d,%d,%d,%d,%d,%d"),
+					Profile.Name,Sim.Seed,bWin,bLost,Sim.Room+1,M.Time,Sim.HP,M.Hurt,M.Kills,M.Score,M.Damage,
+					M.Seconds[0],M.Seconds[1],M.Seconds[2],M.Seconds[3],M.Fired[0],M.Fired[1],M.Fired[2],M.Hits[1],M.Criticals,
 					TrialCard(Sim,1),TrialCard(Sim,2),TrialCard(Sim,3));
 				Table+=DirectTrialFields(Sim);
 				const int32 Effects[]={M.SplitFlights,M.HeavyFlights,M.SeekingTurns};

@@ -2,10 +2,12 @@
 
 Run from the project's root with Blender 4.2 in background mode, opening
 SourceArt/PixelShift/Cast.blend before passing --python Tools/PixelShift/audit_cast.py.
-Does not import vox.py (it opens a fresh authoring file), render or save files.
+Append -- fbx to export a mesh-only copy with display offsets removed.
+Does not import vox.py (it opens a fresh authoring file) or modify the .blend.
 """
 from collections import defaultdict
 import json
+import sys
 from math import cos, hypot, radians, sin
 from pathlib import Path
 
@@ -119,6 +121,28 @@ def verify_coin_slot(name, pivot, blocks, body):
     print(f"REASSEMBLY {name} max_radius={radius:.3f} free_radius>={clearance:.3f}")
 
 
+def verify_shot(part, blocks):
+    """All colour extends behind the flight point; light reads from both ends."""
+    assert part["pivot"] == [0,0,0] and len(blocks) == 15
+    assert max(b.hi[0] for b in blocks) == 0
+    assert min(b.lo[0] for b in blocks) == -16
+    assert round(max(b.hi[1] for b in blocks), 2) == 4.6
+    assert max(b.hi[2] for b in blocks) == 3
+    for axis in (1,2):
+        for block in blocks:
+            assert any(other.rgb == block.rgb and
+                       all(other.lo[k] == (-block.hi[k] if k == axis else block.lo[k]) and
+                           other.hi[k] == (-block.lo[k] if k == axis else block.hi[k])
+                           for k in range(3)) for other in blocks), block.label
+    core, = [b for b in blocks if b.lo[1] < 0 < b.hi[1] and b.lo[2] < 0 < b.hi[2]]
+    assert core.hi[0] == 0 and core.lo[0] <= -12
+    assert core.hi[1] >= 1.5 and core.hi[2] >= 1.1
+    assert core.rgb == "F8FFFF" and max(row[1] for row in part["blocks"] if row[0] == core.rgb) >= 210
+    tips = [b for b in blocks if b.lo[0] == -16]
+    assert len(tips) == 2 and all(b.rgb == "D92440" for b in tips)
+    print("MATCH Shot +X leading point, white core open fore and aft, two red tips")
+
+
 def verify_tail_lights(parts):
     """The fixed rear counter must not inherit the moving front halo's pivot."""
     assert parts["Falcon_Signal"]["pivot"] == [-23.07, 0, 9.4]
@@ -178,12 +202,33 @@ def verify_part(part, obj):
         yield Block(label, item, pivot)
 
 
+def export_fbx():
+    """An optional exchange copy. The game importer reads the JSON directly."""
+    if "--" not in sys.argv or "fbx" not in sys.argv[sys.argv.index("--")+1:]:
+        return
+    path = Path(bpy.data.filepath).with_suffix(".fbx")
+    placed = {o:o.location.copy() for o in bpy.context.scene.objects if o.type == "MESH"}
+    try:
+        for obj in placed:
+            x,y,z = obj["shift_pivot"]
+            obj.location = (x,-y,z)
+        bpy.context.view_layer.update()
+        result = bpy.ops.export_scene.fbx(filepath=str(path), object_types={"MESH"},
+                    bake_anim=False, use_custom_props=False, colors_type="SRGB",
+                    axis_forward="-Y", axis_up="Z", apply_unit_scale=True)
+        assert result == {"FINISHED"} and path.stat().st_size > 0
+    finally:
+        for obj,loc in placed.items():
+            obj.location = loc
+        bpy.context.view_layer.update()
+
+
 def run():
     assert Path(bpy.data.filepath).resolve() == ROOT / "Cast.blend"
     manifest = json.loads((ROOT / "Cast.json").read_bytes())
     objects = {o.name: o for o in bpy.context.scene.objects if o.type == "MESH"}
     parts = {m["name"]: m for m in manifest["meshes"]}
-    assert manifest["version"] == 1 and len(manifest["meshes"]) == len(parts) == 62
+    assert manifest["version"] == 1 and len(manifest["meshes"]) == len(parts) == 61
     assert set(objects) == set(parts)
     assert not bpy.data.libraries and abs(bpy.context.scene.unit_settings.scale_length-.01) < 1.e-6
     assert len({o.data.materials[0].name for o in objects.values()}) == 1
@@ -193,7 +238,8 @@ def run():
         assert parts[root]["pivot"] == [0, 0, 0]
         assert tuple(objects[name]["shift_display"]) == tuple(objects[root]["shift_display"])
         groups[root].extend(verify_part(part, objects[name]))
-    assert len(groups) == 12
+    assert groups.keys() == {"Runner", "Bee", "Rush", "Whale", "Crab", "Boss",
+                             "Falcon", "Gemini", "Tide", "Shot", "Coin"}
     count = sum(len(g) for g in groups.values())
     print(f"MATCH meshes={len(objects)} groups={len(groups)} blocks={count} "
           f"vertices={count*8} outward_quads={count*6}")
@@ -209,6 +255,7 @@ def run():
         if name in PLATES:
             for side in (-1,1):
                 on_plate(name, pieces, side)
+    verify_shot(parts["Shot"],groups["Shot"])
     verify_tail_lights(parts)
     for name in ("Gemini_SunL", "Gemini_SunR"):
         coin, copy = parts["Coin"]["blocks"], parts[name]["blocks"]
@@ -228,3 +275,4 @@ def run():
 
 if __name__ == "__main__":
     run()
+    export_fbx()

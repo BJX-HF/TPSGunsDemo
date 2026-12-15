@@ -5,7 +5,7 @@ Start via mascot_art.py.
 from vox import panel
 
 
-def make_kit(part,b,rect,turn,disc,stamp,post):
+def make_kit(part,b,rect,turn,disc,pixels,post):
     sides=(-1,1)
     ink,jet,iron,edge,steel='0B1022','172339','263452','435577','8598AE'
     pearl,bone,snow='D4E2E6','A7BAD1','FFF9DF'
@@ -64,7 +64,7 @@ def make_kit(part,b,rect,turn,disc,stamp,post):
             disc(x+1.06*s,y,z,.16,3.12,rust,g=.06)
             # The same dark, double-width fold must survive a bright sky,
             # oblique viewing and the moving coin's tiny screen footprint.
-            stamp(x+1.23*s,y,z,(
+            pixels(x+1.23*s,y,z,(
                 'WWWWWWWWW',
                 'HHWWWWWHH',
                 'WHHWWWHHW',
@@ -145,7 +145,7 @@ def make_kit(part,b,rect,turn,disc,stamp,post):
             p(63.6,74,12.1,66,77.4,15.4,s*4.85,1.64,red)
             p(69.9,77.2,15.4,72.9,76.85,16.25,s*4.85,1.42,coral)
             p(64,76.55,5.36,62,73.5,8,s*4.85,1.54,pearl)
-        # Upper fin slides above the white lower frame when a return is posted.
+        # Upper fin moves with the six lights during reload.
         part('Falcon_Crest',(21,0,14))
         p(-5,38,13.5,.5,33.5,19.56,0,9.9,red)
         p(-4,38,14.26,-1,31.1,17.86,0,12.95,coral)
@@ -164,11 +164,10 @@ def make_kit(part,b,rect,turn,disc,stamp,post):
         # Two raised split planes make the silhouette legible from behind.
         p(2,17,19.1,5,13,22.4,0,6.6,ink)
         p(3.5,17,19.5,6.4,13.5,22.13,0,7.3,edge)
-        # Folded paper wings move with the crest. Seen from behind they
-        # echo the narrow coral / ice stamp as the tag leaves the slot.
+        # Two white feathers flank the cyan light on the back of the crest.
         p(4.03,14.98,20.72,5.12,11.91,24.83,0,7.75,jet)
         rect(4.18,0,22.65,1.49,9.35,5.41,ink,.93)
-        stamp(3.29,0,22.7,('WW.....WW','WWW...WWW','.WWW.WWW.',
+        pixels(3.29,0,22.7,('WW.....WW','WWW...WWW','.WWW.WWW.',
                              '...WIW...','....I....'),
             {'W':(snow,.14),'I':(cyan,.36)},.86,.41)
         for s in sides:
@@ -189,19 +188,24 @@ def make_kit(part,b,rect,turn,disc,stamp,post):
         b(75.51,0,10.5,.49,7.94,1.72,cyan,.3)
         b(75.83,0,10.5,.2,5.68,.54,ice,.43)
         b(75.82,0,11.09,.29,5.47,.39,sky_blue,.07)
-        # The streak is flat in flight and reads as a forward-pointing arrow above.
-        part('Tag')
-        b(-4,0,0,8,7.44,1.28,cyan,.59)
-        b(-4.8,0,.07,7.1,5.6,1.32,glow,.54)
+        # The leading face sits at the flight position. The white core runs
+        # through to the rear so a shoulder view sees light between the fins.
+        part('Shot')
+        b(-6,0,0,12,3.2,2.4,glow,.86)
         for s in sides:
-            b(-8.4,s*3,0,3.58,1.36,1.04,ice,.4)
-            with turn((-3.91,s*1.6,0),rz=-s*33):
-                b(-3.91,s*1.6,0,4.22,1.32,1.6,sky_blue,.14)
+            b(-5.5,s*2.1,0,8,1,2.4,'1BC9FF',.36)
+            b(-5.5,0,s*1.7,8,3.2,1,'1BC9FF',.36)
+            b(-5,0,s*2.6,4,1.6,.8,'1354A4',.08)
+            # The two short red tips trail behind a stepped blue leading edge.
+            b(-6,s*3.1,0,6,1,2.4,'1354A4',.08)
+            b(-8,s*4.1,0,4,1,1.8,cyan,.32)
+            b(-10.5,s*3.1,0,3,1,1.8,coral,.25)
+            b(-13,s*4.1,0,6,1,1.2,red,.25)
 
     sky_blue='4796FD'
 
     def binary():
-        # Silhouette II — a pair of sun-shaped luminous seals, heavy pearl crown.
+        # Silhouette II — two gold coins, heavy pearl crown.
         part('Gemini')
         handle(gold,sun,rust)
         p(-18,-12,3.2,-17,8,13.3,0,7.7,jet)
@@ -245,8 +249,7 @@ def make_kit(part,b,rect,turn,disc,stamp,post):
                 stripe(35.3+i*3.5,s*13.47,7.5,5.19,3.12,1.4,rust)
             stripe(45.67,s*13.58,7.5,5.19,3.12,1.43,pearl)
             jewel(31.72,s*11.5,9.89)
-            # Two concentric open frames. Each receives exactly the same
-            # golden stamp as the one that spins in the flight animation.
+            # Each open frame holds a copy of the spinning coin.
             disc(54.33,s*6.39,10,6.16,6.27,iron,steps=3)
             disc(56.71,s*6.39,10,3.22,6.15,ink,steps=3)
             # A vacant socket is a dark recess. The sun and paper pattern
@@ -354,11 +357,6 @@ def make_kit(part,b,rect,turn,disc,stamp,post):
         for k in range(4):
             with turn((71.15,0,10.71),rx=k*90):
                 b(71.62,0,20.61,1.2,2.84,1.76,foam,.47)
-        part('Wavelet')
-        annulus(0,0,0,9.91,1.03,.89,16,aqua,.52)
-        for i in range(16):
-            with turn((0,0,0),rx=i*22.5):
-                b(-.36,0,9.91,1.77,1.33,1.07,foam,.76)
         # The open gaps let the player see the core move through the strobing halo.
         part('Tide_Halo',(43.24,0,10.71))
         for k in range(12):

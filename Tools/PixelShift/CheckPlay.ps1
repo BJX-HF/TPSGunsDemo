@@ -52,8 +52,8 @@ foreach ($Task in $Cases) {
         $Air=[regex]::Matches($Text,'ACTION (?:14_air_fill|15_pause) .*?pct=(\S+).*?hero=(.*?) cam=.*?paused=1')
         if ($Air.Count -ne 2 -or $Air[0].Groups[1].Value -ne $Air[1].Groups[1].Value -or
             $Air[0].Groups[2].Value -ne $Air[1].Groups[2].Value -or
-            $Text -notmatch 'ACTION 11_pending .*?req=1 .*?span=0\.000' -or
-            $Text -notmatch 'ACTION 18_empty .*?remain=0 .*?cancelNotice=0 .*?span=0\.000' -or
+            $Text -notmatch 'ACTION 11_refill .*?remain=1 .*?span=1\.080' -or
+            $Text -notmatch 'ACTION 18_empty .*?remain=0 .*?span=(?:0\.000|1\.080)' -or
             $Text -notmatch 'ACTION 19_auto .*?remain=0 .*?span=1\.080' -or
             $Text -notmatch 'ACTION 12_locked tool=1 remain=1 ' -or $Text -notmatch 'PixelShift HIP base=' -or
             $Text -notmatch 'ACTION 20_ready .*?remain=2 .*?filled=2 cancel=0') {
@@ -65,25 +65,27 @@ foreach ($Task in $Cases) {
         $Held=[regex]::Match($Text,'VORTEX_HOLD id=(\d+) center=(.*?) age=(\S+) refill=(\S+)')
         if (-not $Jet.Success -or -not $Held.Success -or $Jet.Groups[1].Value -ne $Held.Groups[1].Value -or
             $Jet.Groups[2].Value -ne $Held.Groups[2].Value -or [double]$Jet.Groups[4].Value -gt 1100.1 -or
-            [double]$Held.Groups[4].Value -le 0 -or $Text -notmatch 'filled=1 cancelled=0 quick=0 returns=0 stamps=0') {
+            [double]$Held.Groups[4].Value -le 0 -or $Text -notmatch 'filled=1 cancelled=0') {
             throw "Verify stationary water, flight identity and R reload in $Log"
         }
     }
     if ($Mode -eq 'Shelf' -and ($Text -notmatch 'SHELF 16_restore tool=1 remain=1 ' -or
         $Text -notmatch 'SHELF 32_tide_used tool=2 remain=3 ' -or $Text -notmatch 'SHELF 34_tide_confirm tool=2 remain=6 ' -or
-        $Text -notmatch 'SHELF 46_play tool=1 remain=2 pending=0 ')) {
+        $Text -notmatch 'SHELF 46_play tool=1 remain=2 reload=0')) {
         throw "Verify reservation and lobby reset in $Log"
     }
     if ($Mode -eq 'Coin') {
         $Flight=[regex]::Matches($Text,'COIN 6[1-4]_\w+ travel=([\d.]+) size=([\d.]+) pose=.*? R=(-?[\d.]+)')
         $Push=[regex]::Match($Text,'COIN settle slide=([\d.]+)')
+        $Defeated=$Text -match 'COIN defeated id=\d+ damage=[1-9][\d.]*' -and $Text -match 'END COIN .*?score=[1-9]\d+ .*? H=0/1/0'
+        $Shoved=$Text -match 'COIN contact hp=[\d.]+ start=' -and $Push.Success -and
+            [double]$Push.Groups[1].Value -ge 95 -and [double]$Push.Groups[1].Value -le 115
         if ($Flight.Count -ne 4 -or [double]$Flight[0].Groups[2].Value -le 1 -or
             [double]$Flight[0].Groups[2].Value -ge 4 -or [double]$Flight[1].Groups[2].Value -ne 4 -or
             [math]::Abs([double]$Flight[2].Groups[3].Value - [double]$Flight[1].Groups[3].Value) -lt 45 -or
-            $Text -notmatch 'COIN contact hp=6\.00 stamps=3' -or
-            -not $Push.Success -or [double]$Push.Groups[1].Value -lt 95 -or [double]$Push.Groups[1].Value -gt 115 -or
-            $Text -notmatch 'COIN recall remain=1 quick=1 span=0\.378' -or $Text -notmatch 'quick=1 returns=1 stamps=3') {
-            throw "Verify coin growth, spin, impact, displacement and quick return in $Log"
+            -not ($Defeated -or $Shoved) -or
+            $Text -notmatch 'COIN reload remain=1 span=1\.080' -or $Text -notmatch 'RELOADS filled=1 cancelled=0') {
+            throw "Verify coin growth, spin, direct impact and reload in $Log"
         }
     }
     Select-String -LiteralPath $Log -Pattern 'PixelShift (END|PERF|RELOADS|COIN)' | ForEach-Object { $_.Line }

@@ -12,11 +12,6 @@
 #mark .eyebrow{color:var(--fast);margin:0;letter-spacing:.06em}
 #mark p{margin:0}
 .lead{margin:1.5rem 0}
-.story{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:8px}
-.story figure{margin:0}
-.story .wide{grid-column:1/-1}
-.story img{width:100%;display:block;border-radius:4px}
-.story figcaption{margin:.62rem 0 1.5rem}
 .palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 10px;margin:22px 0}
 .paint{padding:14px 14px 10px;font-size:.9rem;background:#fff;border-bottom:3px solid var(--swatch)}
 .paint::before{content:"";display:block;height:45px;background:var(--swatch);margin-bottom:9px;box-shadow:0 0 0 1px #10274222 inset}
@@ -27,18 +22,18 @@
 .pane p{font-size:.89rem;margin:0;color:#bad2e3}
 .pane article{display:flex;gap:16px;align-items:center;padding:12px;background:var(--poster)}
 .pane article svg{width:62px;flex:none}
-.pane .stamp{display:flex;align-items:center;justify-content:center;background:var(--shade);width:78px;height:78px;flex:0 0 78px;clip-path:polygon(7% 0,93% 0,93% 7%,100% 7%,100% 93%,93% 93%,93% 100%,7% 100%,7% 93%,0 93%,0 7%,7% 7%)}
-.pane .stamp svg{width:59px}
+.pane .icon{display:flex;align-items:center;justify-content:center;background:var(--shade);width:78px;height:78px;flex:0 0 78px;clip-path:polygon(7% 0,93% 0,93% 7%,100% 7%,100% 93%,93% 93%,93% 100%,7% 100%,7% 93%,0 93%,0 7%,7% 7%)}
+.pane .icon svg{width:59px}
 .proofsheet{display:block;color:#184044;cursor:pointer;padding:.4rem 0;margin:.55rem 0;font-weight:700}
 .proofsheet input{margin-right:8px;accent-color:#006963}
-#book:has(#mono:checked) .pane,#book:has(#mono:checked) .story{filter:grayscale(1)}
+#book:has(#mono:checked) .pane{filter:grayscale(1)}
 .spec dt{font-weight:bold;margin-top:1rem;color:#0c3e49}
 .spec dd{margin:.25rem 0 0;max-width:58em}
 li code{overflow-wrap:anywhere}
 td{font-variant-numeric:tabular-nums}
 @media(max-width:1000px){.pane{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:720px){.palette{grid-template-columns:repeat(2,minmax(0,1fr))}.story,.pane{grid-template-columns:1fr}.pane{padding:10px}.pane article{padding:10px}.pane p{font-size:.91rem}#mark{display:block}#mark svg{margin-bottom:.5rem}h2{font-size:1.48rem}}
-@media print{.proofsheet{display:none}.pane,.story,.palette{display:grid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.pane{grid-template-columns:repeat(2,minmax(0,1fr))}.pane article{break-inside:avoid}#mark{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media(max-width:720px){.palette{grid-template-columns:repeat(2,minmax(0,1fr))}.pane{grid-template-columns:1fr}.pane{padding:10px}.pane article{padding:10px}.pane p{font-size:.91rem}#mark{display:block}#mark svg{margin-bottom:.5rem}h2{font-size:1.48rem}}
+@media print{.proofsheet{display:none}.pane,.palette{display:grid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.pane{grid-template-columns:repeat(2,minmax(0,1fr))}.pane article{break-inside:avoid}#mark{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 #mark{padding:clamp(18px,2.4vw,30px) clamp(22px,4vw,45px)}
 #mark svg{width:clamp(72px,11vw,120px)}
@@ -48,61 +43,18 @@ td{font-variant-numeric:tabular-nums}
 .proofline{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap}
 .proofline .proofsheet{font-size:.95rem;margin:0;padding:0;flex-shrink:0}
 .proofline p{margin:0}
-.proof{border:0;padding:0;margin:1.3rem 0 0;min-width:0}
-.proof legend{font-size:1.07rem;font-weight:bold;padding:0 0 .55em;color:var(--post)}
-.proof input{margin:0 .35rem 0 0;accent-color:#006963;vertical-align:middle}
-.proof label{display:inline-block;padding:.3rem .72rem;margin:0 .8rem .4rem 0;border:1px solid #aabbbf;cursor:pointer;font-weight:650;font-size:.89rem;background:var(--white)}
-.proof input:checked+label{background:var(--poster);color:var(--letter);border-color:var(--poster);box-shadow:0 -3px 0 var(--sun) inset}
-.proof figure{display:none;margin:6px 0 0}
-.proof .today:checked~.now,.proof .before:checked~.old{display:block}
-.proof figure img{aspect-ratio:16 / 9;object-fit:contain;background:var(--post)}
-.proof figcaption b,.story figcaption b{color:var(--ink)}
-.proof figure a,.story figure a{display:block}
-.proof.wide legend{font-size:1.22rem}
-#book:has(#mono:checked) .proof img{filter:grayscale(1)}
-.proofs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
-.proofs>.wide{grid-column:1/-1}
-.examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
-.examples h4{border-top:3px solid var(--rule);padding-top:.72rem}
-.examples h4:first-child{margin-top:1rem}
-.bench{background:var(--post);color:var(--letter);padding:clamp(13px,2.1vw,24px);margin:1.2rem 0}
-.bench p{margin:0 0 .85rem;display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
-.bench select{background:var(--stock);color:var(--post);padding:.4rem .9rem;line-height:1.25;font-weight:bold}
-.bench .switch{margin-left:auto;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
-.bench input{accent-color:#006963}
-.examples3{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.samplefoot{display:grid;grid-template-columns:1fr auto;gap:3px 5px;align-items:center;padding:9px 13px 11px;background:var(--stock);color:var(--post);border-top:9px solid var(--tone)}
-.samplefoot b{font-size:.94rem;grid-column:1/-1;border-bottom:2px dashed #d7c69f;padding-bottom:4px}
-.samplefoot output{display:block;line-height:1.52;font-weight:normal;font-size:.91rem;color:#3e5068}
-.samplefoot .match{color:var(--dye);font-weight:bold}
-.samplefoot .match::before{content:"✦ ";font-family:"Segoe UI Symbol",sans-serif}
-.samplefoot span{color:var(--dye);min-width:2.8rem;text-align:center;font-weight:bold}
-.samplefoot span::before{content:"›";font-size:1.5rem;line-height:1}
-.samplefoot:hover span,.bench:has(#hot:checked) span{background:var(--post);color:var(--letter)}
-.samplefoot:hover span::before,.bench:has(#hot:checked) span::before{content:"选择";font-size:.84rem}
-#book:has(#mono:checked) .examples3{filter:grayscale(1)}
 .letterplate{margin:1.3rem 0}
 .letterplate svg{display:block;width:min(100%,580px)}
 .letterplate figcaption{max-width:60em}
 #book:has(#mono:checked) .letterplate svg{filter:grayscale(1)}
-.traceplot{max-width:760px;margin:1rem 0}
-.traceplot>div{overflow-x:auto}
-.traceplot svg{min-width:550px;width:100%;display:block;font-family:var(--mono)}
-.traceplot figcaption{line-height:1.65}
-#book:has(#mono:checked) .traceplot svg{filter:grayscale(1)}
-@media(max-width:950px){.examples3{grid-template-columns:1fr}.bench .switch{margin-left:0}}
-@media(max-width:720px){.proofs,.examples{grid-template-columns:1fr}.proof label{padding:.25rem .64rem;margin-right:.4rem}.proofs legend{font-size:1.1rem}}
-@media print{.proofs,.examples{display:block}.proof input,.proof label{display:none}.proof figure.old{display:none!important}.proof figure.now{display:block!important}.proof figure img{max-width:75%}.proof{break-inside:avoid}}
-
-#book :is(.story,.proof) img{border-radius:0}
 #book .pane article>div{min-width:0}
 #book .pane article{align-items:flex-start}
 #book .pane article svg{margin-top:5px}
-#book .pane .stamp svg{margin-top:0}
+#book .pane .icon svg{margin-top:0}
 #book .pane h3{margin-bottom:.23em}
 #book .pane p{font-size:.92rem;line-height:1.7}
 #book .pane p b{color:var(--letter);font-weight:650}
-#book:has(#mono:checked) :is(.trial,.palette,.live img,.test-mark,.reference img){filter:grayscale(1)}
+#book:has(#mono:checked) :is(.trial,.palette,.demo-key){filter:grayscale(1)}
 .trial{background:var(--post);color:var(--letter);padding:clamp(14px,2.2vw,24px) clamp(14px,3vw,30px);margin:1.2em 0 0;border-bottom:5px solid var(--cyan)}
 .trial .line{display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .trial .choose,.trial .trial-keys{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -115,38 +67,21 @@ td{font-variant-numeric:tabular-nums}
 .trial button:disabled{color:#b3c0d5;background:#283752;cursor:default}
 .trial .trial-keys button{padding:.58em 1em}
 .trial #demo-fire:enabled{color:var(--post);background:var(--stock)}
-.trial #demo-return:enabled{color:var(--post);background:var(--cyan)}
-.trial #demo-return[data-fast=yes]:enabled{background:var(--fast)}
-.trial .trial-stage{background:var(--poster);padding:16px 19px;margin:15px 0;display:grid;grid-template-columns:1fr minmax(84px,135px) 1fr;gap:14px 26px;align-items:center}
+.trial #demo-reload:enabled{color:var(--post);background:var(--cyan)}
+.trial .trial-stage{background:var(--poster);padding:16px 19px;margin:15px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px 26px;align-items:center}
 .trial .trial-stage small{display:block;color:#c4d5e3;line-height:1.5}
 .trial .trial-stage .read{display:flex;justify-content:space-between;align-items:baseline;gap:12px;line-height:1.5}
 .trial #demo-hp{font:bold 1.09rem/1.45 var(--mono);color:var(--sun)}
 .trial .meter{display:block;height:8px;background:#394f6f;margin-top:10px}
-.trial #demo-hp-bar{height:100%;display:block;width:100%;background:var(--sun)}
-.trial .marks{align-self:center;text-align:center}
-.trial .marks svg{display:block;width:min(100%,124px);margin:0 auto .23em}
-.trial .marks .lit,.trial .marks .full,.trial .marks .on .empty{display:none}
-.trial .marks .on .lit,.trial .marks.all .full{display:block}
-.trial .marks .on .lit{fill:var(--cyan)}
-.trial .marks.all .on .lit{fill:var(--fast)}
+.trial .meter i{height:100%;display:block;width:100%;background:var(--sun)}
 .trial .numbers{line-height:1.5}
 .trial .numbers b{display:block;font-size:1.11rem}
-.trial .numbers .burst{display:inline-block;width:15px;height:15px;margin:0 .48em 0 0;vertical-align:-1px}
-.trial .numbers #demo-damage[data-kind=burst]{color:var(--fast)}
 .trial #demo-line{font-size:1rem;line-height:1.65;color:var(--letter);margin:.95em 0 0;max-width:none}
-.trial .action{font-family:var(--mono);letter-spacing:.02em}
-#archive{background:#f8f7f1;border:1px solid #b8c6cb;border-radius:0;border-top:6px solid #455d75;margin-top:1em}
-#archive>summary{color:var(--poster)}
-#archive h2{font-size:1.34rem}
-#archive .proofs figure{margin:8px 0}
-#archive .story figure{margin:0}
-#live{margin:1.2em 0}
-#book:has(#mono:checked) #live img{filter:grayscale(1)}
 .demo-key{display:inline-flex;align-items:center;gap:.4em;background:var(--post);color:var(--letter);padding:1px 8px;margin-right:.28em;vertical-align:middle}
 .demo-key svg{width:15px;height:15px}
 @media(max-width:790px){.trial .trial-stage{grid-template-columns:minmax(90px,1fr) minmax(82px,115px);gap:10px 15px;padding:12px}.trial .numbers{grid-column:1/-1;border-top:1px solid #536984;padding-top:10px}.trial .trial-stage .read{align-items:flex-start;flex-direction:column;gap:3px}.trial .trial-keys button,.trial button{padding:.5em .69em}.trial .choose,.trial .trial-keys{gap:8px}.trial #demo-line{min-height:4.8em}.trial .line{gap:12px}.trial .trial-keys{display:grid;grid-template-columns:1fr 1fr}.trial #demo-reset{grid-column:1/-1}}
-@media(max-width:425px){.trial .trial-stage{grid-template-columns:minmax(82px,1fr) minmax(78px,95px);gap:8px 12px}.trial .trial-stage .read b,.trial #demo-hp{font-size:.96rem}.trial .trial-keys button,.trial button{font-size:.92rem;padding:.5em .58em}.trial .line p{font-size:.92rem}#archive{padding:12px}.pane .stamp{width:60px;height:60px;flex-basis:60px}.pane .stamp svg{width:50px}.pane article{gap:10px}.pane article svg{width:53px}}
-@media print{#archive,.trial .trial-keys{display:none!important}.trial{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media(max-width:425px){.trial .trial-stage{grid-template-columns:minmax(82px,1fr) minmax(78px,95px);gap:8px 12px}.trial .trial-stage .read b,.trial #demo-hp{font-size:.96rem}.trial .trial-keys button,.trial button{font-size:.92rem;padding:.5em .58em}.trial .line p{font-size:.92rem}.pane .icon{width:60px;height:60px;flex-basis:60px}.pane .icon svg{width:50px}.pane article{gap:10px}.pane article svg{width:53px}}
+@media print{.trial .trial-keys{display:none!important}.trial{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .effect-set{--tone:var(--cyan);background:var(--post);padding:clamp(12px,2%,24px);margin:.9rem 0;color:var(--letter)}
 #book:has(#mono:checked) .effect-set{filter:grayscale(1)}
 .effect-set .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -170,12 +105,10 @@ td{font-variant-numeric:tabular-nums}
 .effect-set .duet button:enabled:hover,.effect-set .duet button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .effect-set [role=status]{display:block;margin:12px 0 0;color:var(--letter);font-size:.98rem;min-height:3.3em;line-height:1.6}
 .effect-set [role=status] b{color:var(--fast)}
-#legacy-round{margin-block:1em;border-radius:0;border-top:5px solid #455d75}
-#legacy-round summary{font-weight:bold;color:#253d5c}
 @media(max-width:1070px){.effect-set .effect-title svg{width:51px;padding:6px 8px}.effect-set .effect-title b{font-size:1.26rem}.effect-set .choices{gap:12px}}
 @media(max-width:850px){.effect-set .choices{grid-template-columns:1fr}.effect-set .effect-title{padding:7px 13px}.effect-set .effect-text{margin:8px 7px}.effect-set .effect-title b{font-size:1.48rem}}
 @media(max-width:425px){.effect-set .effect-title{padding:6px 9px}.effect-set .effect-title b{font-size:1.23rem}.effect-set .effect-title small{font-size:.79rem}.effect-set .effect-text{font-size:.9rem}.effect-set .effect-title svg{width:51px;padding:5px 6px}.effect-set .duet b{flex-basis:100%}}
-@media print{#legacy-round,.effect-set .duet{display:none}.effect-set{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{.effect-set .duet{display:none}.effect-set{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .shot-preview{margin:14px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;background:var(--poster);padding:9px 13px}
 .shot-preview>svg{display:block;width:min(100%,400px);min-width:0;flex:1.45 1 288px}
 .shot-preview #preview-change{margin:0;flex:1 1 232px;line-height:1.5}
@@ -203,17 +136,30 @@ td{font-variant-numeric:tabular-nums}
 #path-demo .payload{transform:scale(1)}
 #path-demo.has-heavy .payload{transform:scale(1.6)}
 #path-demo .minor{transform:scale(.62)}
-#book .pane .stamp.inset{background:var(--poster);box-shadow:inset 0 0 0 3px var(--shade)}
+#book .pane .icon.inset{background:var(--poster);box-shadow:inset 0 0 0 3px var(--shade)}
 #book .pane .entry{font-size:.79rem;font-weight:600;color:#bad2e3;letter-spacing:.035em;line-height:1.3;margin:0 0 5px}
 #book .pane .entry strong{color:var(--sun)}
 #book .pane .entry+div h3,#book .pane h3{font-size:1.14rem}
 #book .pane .entry+div p,#book .pane p{font-size:.9rem}
 #book .pane article{gap:12px}
-#book .pane .stamp{flex:0 0 68px;width:68px;height:68px}
-#book .pane .stamp svg{width:51px}
-.trial #demo-vortex svg{width:48px}
+#book .pane .icon{flex:0 0 68px;width:68px;height:68px}
+#book .pane .icon svg{width:51px}
+.trial .refill{--bar:var(--cyan)}
+.trial .refill[data-mode="auto"]{--bar:var(--sun)}
+.trial .refill[data-mode] .read :is(b,span){color:var(--bar)}
+.trial #demo-progress{background:var(--bar)}
+.trial #demo-time{white-space:nowrap}
+@media(max-width:425px){.trial #demo-time{font-size:.84rem}}
 .trial [hidden]{display:none!important}
-.trial #demo-count{font-variant-numeric:tabular-nums}
+.trial #demo-weapon,.trial .trial-stage{font-variant-numeric:tabular-nums}
+.trial button:enabled{cursor:pointer}
+.hit-guide dt{display:flex;gap:6px;align-items:center}
+.hit-guide dd{margin:5px 0 17px}
+.hit-guide .demo-key{font:700 1.05rem/2 var(--mono);min-width:78px;justify-content:center}
+.hit-guide .critical{font-size:1.2rem;color:var(--sun)}
+.hit-guide .tick{color:var(--cyan);font-size:.92rem}
+@media(max-width:570px){.trial .trial-stage{grid-template-columns:minmax(0,1fr)}.trial .trial-stage .read{align-items:baseline;flex-direction:row;flex-wrap:wrap}.trial .trial-keys{display:flex}.trial .trial-keys button{flex:1 0 110px}}
+@media(max-width:360px){.trial .line .choose button{padding:.4em .6em}}
 #book .effect-set .duet button:enabled{cursor:pointer}
 #book .effect-set .duet button,#book .trial button{min-height:44px}
 #book .effect-set .duet button:focus-visible,#book .trial button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
@@ -221,28 +167,72 @@ td{font-variant-numeric:tabular-nums}
 #book .effect-set .effect-text{display:block}
 #book .shot-preview figcaption{color:var(--letter)}
 #book .shot-preview .trail{stroke-width:2.7}
+.inventory{background:var(--poster);color:var(--letter);padding:16px 20px;margin:1em 0;break-inside:avoid}
+#book:has(#mono:checked) .inventory{filter:grayscale(1)}
+.inventory .slots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}
+.inventory .slots button{display:flex;gap:6px;align-items:center;justify-content:flex-start;min-height:44px;padding:4px;font:inherit;font-size:.91rem;line-height:1.45;text-align:left;color:var(--letter);border:0;background:var(--post);border-radius:0;cursor:pointer}
+.inventory .slots button:is(:hover,[aria-pressed=true]){background:var(--stock);color:var(--post)}
+.inventory .slots button:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.inventory svg{background:var(--poster);width:26px;flex:none;padding:3px;box-sizing:content-box}
+.inventory .readout{display:flex;align-items:center;gap:16px;min-height:88px;background:var(--post);padding:10px 16px}
+.inventory .readout svg{width:64px;padding:8px}
+.inventory .readout b,.inventory .readout span{display:block}
+.inventory .readout b{color:var(--fast);font-size:1.18rem}
+.inventory .readout span{font-size:.95rem}
+@media(max-width:1100px){.inventory .slots{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:800px){.inventory .slots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){.inventory .slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:510px){.inventory{padding:10px}.inventory .slots{grid-template-columns:repeat(2,minmax(0,1fr))}.inventory .readout{padding:10px;gap:8px;min-height:130px}.inventory .readout svg{width:42px;padding:4px}}
 @media(max-width:830px){#loadout b{flex-basis:100%}#loadout button{padding:5px 9px;gap:5px}}
 @media(max-width:510px){#loadout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#loadout b{grid-column:1/-1}#loadout button{padding:9px 0;justify-content:center;font-size:.9rem}#loadout button svg{width:22px;height:21px}}
 @media(max-width:380px){#loadout button{flex-direction:column;gap:2px}#loadout button svg{width:26px;height:23px}}
 @media print{#book .effect-set #loadout{display:block}#book #loadout button[aria-pressed=false]{display:none}}
+.j-shots{margin:1.6rem 0;padding:clamp(14px,2vw,24px);background:#0d2236;border-top:3px solid #64f6c8;color:#fff4d6;font-variant-numeric:tabular-nums}
+.j-shots h2,.j-shots h3{font-size:clamp(1.13rem,2vw,1.36rem);margin:0;padding:0;border:0;color:inherit}
+.j-shots h2::before{display:none}
+.j-shots .j-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0}
+.j-shots figure{margin:0;min-width:0}
+.j-shots figure a{display:block;cursor:zoom-in;outline:1px solid #48637d}
+.j-shots figure a:hover,.j-shots figure a:focus-visible{outline:3px solid #ffcb47;outline-offset:2px}
+.j-shots img{display:block;width:100%;height:auto;border-radius:0}
+.j-shots figcaption{margin:12px 0 0;color:#e2edf6;font-size:.94rem;line-height:1.7}
+.j-shots figcaption b{display:block;color:#91f6db;margin-bottom:3px;font-size:1rem}
+.j-shots .j-origin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;max-width:none;margin:0;padding-top:12px;border-top:1px solid #39526c;color:#bcd3e5;font-size:.85rem;line-height:1.65}
+.j-shots .j-origin a{color:#91f6db}.j-shots .j-origin a:hover{color:#ffdc87}
+@media(max-width:820px){.j-shots .j-pair{grid-template-columns:1fr;gap:22px}}
+@media print{.j-shots{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#book:has(#mono:checked) .j-shots img{filter:grayscale(1)}
 </style></head><body><main id="book">
-
-<nav><a href="../index.html">夜班退货</a><a href="index.html">美术与声音</a><a href="#first-shots">首波三选一</a><a href="#combos">搭配预览</a><a href="#album">强化图鉴</a><a href="#screens">换弹演示</a><a href="#logic">引爆与换弹</a><a href="#transit">提前按 R</a><a href="#assist">操作</a><a href="#rush">挑战</a><a href="#system">版式与色彩</a><a href="#checks">复核</a><a href="#history">历史档案</a></nav>
+<nav><a href="../index.html">夜班退货</a><a href="index.html">美术与声音</a><a href="#first-shots">首波三选一</a><a href="#combos">搭配预览</a><a href="#album">强化图鉴</a><a href="#screens">换弹演示</a><a href="#logic">命中反馈</a><a href="#assist">操作</a><a href="#rush">挑战</a><a href="#system">版式与色彩</a><a href="#checks">复核</a></nav>
 <header id="mark"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="夜班退货的带翼信封" viewBox="0 0 25 14" shape-rendering="crispEdges"><path fill="#081025" d="M5 0h1v1h-1zM19 0h1v1h-1zM3 1h2v1h-2zM6 1h2v1h-2zM17 1h2v1h-2zM20 1h2v1h-2zM1 2h2v1h-2zM8 2h9v1h-9zM22 2h2v1h-2zM0 3h1v1h-1zM6 3h2v1h-2zM17 3h2v1h-2zM24 3h1v1h-1zM0 4h1v1h-1zM4 4h2v1h-2zM19 4h2v1h-2zM24 4h1v1h-1zM1 5h4v1h-4zM6 5h13v1h-13zM20 5h4v1h-4zM2 6h1v1h-1zM5 6h1v1h-1zM19 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM19 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM5 8h1v1h-1zM19 8h1v1h-1zM24 8h1v1h-1zM1 9h2v1h-2zM5 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM19 10h1v1h-1zM21 10h2v1h-2zM4 11h1v1h-1zM6 11h13v1h-13zM20 11h1v1h-1zM5 12h1v1h-1zM19 12h1v1h-1zM6 13h13v1h-13z"/><path fill="#fffbe9" d="M5 1h1v1h-1zM19 1h1v1h-1zM3 2h5v1h-5zM17 2h5v1h-5zM1 3h5v1h-5zM8 3h9v1h-9zM19 3h5v1h-5zM1 4h3v1h-3zM21 4h3v1h-3zM6 6h3v1h-3zM16 6h3v1h-3zM2 7h2v1h-2zM6 7h3v1h-3zM16 7h3v1h-3zM21 7h2v1h-2zM1 8h3v1h-3zM6 8h4v1h-4zM15 8h4v1h-4zM21 8h3v1h-3zM6 9h5v1h-5zM14 9h5v1h-5zM6 10h6v1h-6zM13 10h6v1h-6z"/><path fill="#64f6c8" d="M6 4h13v1h-13zM5 5h1v1h-1zM19 5h1v1h-1zM4 6h1v1h-1zM20 6h1v1h-1zM4 7h1v1h-1zM9 7h7v1h-7zM20 7h1v1h-1zM4 8h1v1h-1zM10 8h5v1h-5zM20 8h1v1h-1zM4 9h1v1h-1zM11 9h3v1h-3zM20 9h1v1h-1zM4 10h1v1h-1zM12 10h1v1h-1zM20 10h1v1h-1zM5 11h1v1h-1zM19 11h1v1h-1zM9 12h7v1h-7z"/><path fill="#109cb2" d="M3 6h1v1h-1zM9 6h7v1h-7zM21 6h1v1h-1zM3 9h1v1h-1zM21 9h2v1h-2zM6 12h3v1h-3zM16 12h3v1h-3z"/><path fill="#0c586e" d="M22 6h1v1h-1z"/></svg>
 <div><p class="eyebrow">07 号港　·　夜班退货</p><h1>界面风格规范</h1><p>三把武器，从第一波到无尽。</p></div></header>
-<p class="lead">先让玩家看清眼前的敌人，再告诉他下一步能做什么。赤隼和双曜看标记决定什么时候引爆，潮汐看水龙卷停在哪里。大厅、选卡和结算沿用港口的票纸、齿边和像素印记，战斗画面只保留眼下有用的数字和动作。</p>
-<div class="proofline"><label class="proofsheet"><input id="mono" type="checkbox">灰度查看截图与图案</label><p class="small">去掉颜色后，仍应能分辨弹道、武器和按键。此开关只影响本页。</p></div>
+<p class="lead">从大厅选一把武器，打完 15 关后可继续无尽。三把武器都用左键射击，命中立刻生效，按 <kbd>R</kbd> 只换弹。看敌人的受力动作和伤害数字判断这次打中了哪里。</p>
+<div class="proofline"><label class="proofsheet"><input id="mono" type="checkbox">灰度查看图案</label><p class="small">去掉颜色后，仍应能分辨弹道、武器和按键。此开关只影响本页。</p></div>
 <div id="live">
 <!--LIVE-CAPTURES-->
+<section class="j-shots" aria-labelledby="live-shots-title">
+<h2 id="live-shots-title">同一局双曜，首波和第五关怎么选？</h2>
+<div class="j-pair">
+<figure>
+<a href="../05-qa/img/k-ui-opening.png" aria-label="查看首波三选一原图"><img src="../05-qa/img/k-ui-opening.png" width="1600" height="900" decoding="async" alt="仓库前院首波结束，三张卡从左到右为分叉弹、大号弹、追踪弹"></a>
+<figcaption><b>首波 · 先拿分叉弹</b>左上角写着「第 1 波已清空」。这局选了左边的分叉弹。下一次开火，主币左右会各多一枚小金币。</figcaption>
+</figure>
+<figure>
+<a href="../05-qa/img/k-ui-boss.png" aria-label="查看第五关通关后的强化选项原图"><img src="../05-qa/img/k-ui-boss.png" width="1600" height="900" decoding="async" alt="第五关退货闸口已通过，本局武器仍为双曜，可选追踪弹、火力提升或伤害减免"></a>
+<figcaption><b>第五关末 · 再看追踪弹下方的提示</b>此时只有分叉弹这一种弹道，首次通用页给出了追踪弹。选它后，两侧的小弹也能追踪。按 Tab 重抽就回到常规牌池。</figcaption>
+</figure>
+</div>
+<p class="j-origin"><span>DirectK 开发包脚本实机截图（1621），未试听。点击图片查看 1600 × 900 原图。</span><a href="../03-design/perks.html#firstBoss">练习第五关选牌 →</a></p>
+</section>
 </div>
 <h2 id="first-shots">打完第一波，选一种射击效果</h2>
 <p>切换下方的预览武器，比较同一种强化怎样改变下一次射击。实战从大厅选定一把武器，用到这局结束。第一关清完第一波，点一张卡或按 <kbd>1</kbd>、<kbd>2</kbd>、<kbd>3</kbd>，就在原地开始第二波。生命、弹药和箱子保留。</p>
 <section class="effect-set" id="picker" aria-label="首波三选一，后续强化搭配预览">
-<div id="loadout" class="duet" role="group" aria-label="切换示例武器"><b>预览武器</b><button type="button" style="--tone:var(--coral)" aria-pressed="true"><svg role="img" aria-label="赤隼的标签" data-sprite="Tag" viewBox="0 0 17 15" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#081025" d="M8 1h3v1h-3zM6 2h2v1h-2zM11 2h2v1h-2zM2 3h5v1h-5zM13 3h2v1h-2zM5 4h1v1h-1zM15 4h1v1h-1zM3 5h2v1h-2zM15 5h1v1h-1zM2 6h1v1h-1zM15 6h1v1h-1zM15 7h1v1h-1zM2 8h1v1h-1zM15 8h1v1h-1zM3 9h2v1h-2zM15 9h1v1h-1zM5 10h1v1h-1zM15 10h1v1h-1zM2 11h4v1h-4zM14 11h1v1h-1zM6 12h2v1h-2zM12 12h2v1h-2zM8 13h4v1h-4z"/><path fill="#fffbe9" d="M8 2h2v1h-2zM7 3h2v1h-2zM6 4h2v1h-2zM10 4h1v1h-1zM5 5h2v1h-2zM10 5h2v1h-2zM3 6h10v1h-10zM4 7h9v1h-9zM10 8h2v1h-2zM10 9h1v1h-1z"/><path fill="#ff7652" d="M10 2h1v1h-1zM9 3h3v1h-3zM1 4h4v1h-4zM8 4h2v1h-2zM11 4h3v1h-3zM7 5h3v1h-3zM12 5h2v1h-2zM13 6h1v1h-1zM1 7h3v1h-3zM13 7h1v1h-1zM5 8h5v1h-5zM12 8h2v1h-2zM6 9h4v1h-4zM11 9h3v1h-3zM1 10h3v1h-3zM7 10h6v1h-6z"/><path fill="#c42e3c" d="M12 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM3 8h2v1h-2zM14 8h1v1h-1zM5 9h1v1h-1zM14 9h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM13 10h2v1h-2zM6 11h7v1h-7z"/><path fill="#691f30" d="M13 11h1v1h-1zM8 12h4v1h-4z"/></svg><span>赤隼</span></button><button type="button" style="--tone:var(--sun)" aria-pressed="false"><svg role="img" aria-label="双曜的两枚金币" data-sprite="DoubleSun" viewBox="0 0 17 15" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#ffcb47" d="M11 1h3v1h-3zM10 2h1v1h-1zM14 2h1v1h-1zM3 3h3v1h-3zM10 3h4v1h-4zM15 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM15 4h1v1h-1zM2 5h4v1h-4zM7 5h2v1h-2zM15 5h1v1h-1zM0 6h1v1h-1zM7 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM11 8h3v1h-3zM0 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM1 10h1v1h-1zM3 10h3v1h-3zM1 11h1v1h-1z"/><path fill="#fffbe9" d="M11 2h3v1h-3zM9 3h1v1h-1zM3 4h3v1h-3zM9 4h6v1h-6zM1 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM1 6h6v1h-6zM9 6h3v1h-3zM13 6h2v1h-2zM1 7h1v1h-1zM4 7h1v1h-1zM9 7h6v1h-6zM1 8h3v1h-3zM5 8h2v1h-2zM10 8h1v1h-1zM1 9h6v1h-6zM2 10h1v1h-1z"/><path fill="#e2741a" d="M14 3h1v1h-1zM16 4h1v1h-1zM6 5h1v1h-1zM16 5h1v1h-1zM8 6h1v1h-1zM16 6h1v1h-1zM8 7h1v1h-1zM16 7h1v1h-1zM8 8h1v1h-1zM14 8h2v1h-2zM8 9h1v1h-1zM10 9h5v1h-5zM6 10h2v1h-2zM2 11h5v1h-5z"/><path fill="#79441f" d="M10 5h2v1h-2zM13 5h2v1h-2zM12 6h1v1h-1zM2 7h2v1h-2zM5 7h2v1h-2zM4 8h1v1h-1zM15 9h1v1h-1zM10 10h5v1h-5zM7 11h1v1h-1zM2 12h5v1h-5z"/></svg><span>双曜</span></button><button type="button" style="--tone:var(--fast)" aria-pressed="false"><svg role="img" aria-label="潮汐的水龙卷" data-sprite="Vortex" viewBox="0 0 17 15" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#64f6c8" d="M5 0h7v1h-7zM2 1h3v1h-3zM12 1h3v1h-3zM1 2h1v1h-1zM5 2h1v1h-1zM9 2h4v1h-4zM15 2h1v1h-1zM0 3h2v1h-2zM3 3h2v1h-2zM9 3h2v1h-2zM13 3h1v1h-1zM1 4h4v1h-4zM10 4h4v1h-4zM4 5h7v1h-7zM10 6h2v1h-2zM2 7h1v1h-1zM9 7h3v1h-3zM3 8h3v1h-3zM7 8h4v1h-4zM14 8h1v1h-1zM8 9h4v1h-4zM14 9h1v1h-1zM3 10h4v1h-4zM11 10h1v1h-1zM3 11h1v1h-1zM7 11h2v1h-2zM6 12h2v1h-2zM5 13h2v1h-2zM5 14h1v1h-1z"/><path fill="#fffbe9" d="M5 1h7v1h-7zM2 2h3v1h-3zM13 2h2v1h-2zM5 4h3v1h-3zM4 7h3v1h-3zM13 9h1v1h-1zM8 10h3v1h-3zM4 11h2v1h-2zM7 13h1v1h-1z"/><path fill="#0790a6" d="M6 2h3v1h-3zM16 3h1v1h-1zM0 4h1v1h-1zM14 4h3v1h-3zM1 5h3v1h-3zM11 5h3v1h-3zM4 6h6v1h-6zM12 7h2v1h-2zM2 8h1v1h-1zM11 8h3v1h-3zM5 9h3v1h-3zM12 10h2v1h-2zM9 11h3v1h-3zM4 12h2v1h-2zM8 13h2v1h-2zM6 14h2v1h-2z"/><path fill="#a9f8d6" d="M2 3h1v1h-1zM14 3h2v1h-2zM8 4h2v1h-2zM3 7h1v1h-1zM7 7h2v1h-2zM6 8h1v1h-1zM12 9h1v1h-1zM7 10h1v1h-1zM6 11h1v1h-1zM8 12h2v1h-2z"/><path fill="#075268" d="M14 5h2v1h-2zM4 9h1v1h-1z"/></svg><span>潮汐</span></button></div>
+<div id="loadout" class="duet" role="group" aria-label="切换示例武器"><b>预览武器</b><button type="button" style="--tone:var(--coral)" aria-pressed="true"><svg role="img" aria-label="赤隼的连射弹" data-sprite="Falcon" viewBox="0 0 17 15" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#081025" d="M7 2h6v1h-6zM6 3h1v1h-1zM13 3h2v1h-2zM5 4h1v1h-1zM15 4h1v1h-1zM5 5h1v1h-1zM16 5h1v1h-1zM5 6h1v1h-1zM16 6h1v1h-1zM5 7h1v1h-1zM16 7h1v1h-1zM5 8h1v1h-1zM16 8h1v1h-1zM5 9h1v1h-1zM16 9h1v1h-1zM6 10h1v1h-1zM14 10h1v1h-1zM6 11h1v1h-1zM13 11h1v1h-1zM7 12h6v1h-6z"/><path fill="#ff7652" d="M2 3h3v1h-3zM12 3h1v1h-1zM4 4h1v1h-1zM11 4h4v1h-4zM7 5h4v1h-4zM13 5h2v1h-2zM2 6h3v1h-3zM7 6h4v1h-4zM14 6h1v1h-1zM3 8h2v1h-2zM6 8h5v1h-5zM14 8h1v1h-1zM8 9h4v1h-4zM13 9h2v1h-2zM2 10h2v1h-2z"/><path fill="#fffbe9" d="M7 3h5v1h-5zM6 4h2v1h-2zM6 5h1v1h-1zM11 5h2v1h-2zM6 6h1v1h-1zM11 6h3v1h-3zM1 7h4v1h-4zM6 7h9v1h-9zM12 8h2v1h-2zM12 9h1v1h-1z"/><path fill="#ffb097" d="M8 4h3v1h-3zM11 8h1v1h-1z"/><path fill="#c42e3c" d="M15 5h1v1h-1zM15 6h1v1h-1zM15 7h1v1h-1zM15 8h1v1h-1zM6 9h2v1h-2zM15 9h1v1h-1zM7 10h7v1h-7z"/><path fill="#6a2431" d="M7 11h6v1h-6z"/></svg><span>赤隼</span></button><button type="button" style="--tone:var(--sun)" aria-pressed="false"><svg role="img" aria-label="双曜的两枚金币" data-sprite="DoubleSun" viewBox="0 0 17 15" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#ffcb47" d="M11 1h3v1h-3zM10 2h1v1h-1zM14 2h1v1h-1zM3 3h3v1h-3zM10 3h4v1h-4zM15 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM15 4h1v1h-1zM2 5h4v1h-4zM7 5h2v1h-2zM15 5h1v1h-1zM0 6h1v1h-1zM7 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM11 8h3v1h-3zM0 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM1 10h1v1h-1zM3 10h3v1h-3zM1 11h1v1h-1z"/><path fill="#fffbe9" d="M11 2h3v1h-3zM9 3h1v1h-1zM3 4h3v1h-3zM9 4h6v1h-6zM1 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM1 6h6v1h-6zM9 6h3v1h-3zM13 6h2v1h-2zM1 7h1v1h-1zM4 7h1v1h-1zM9 7h6v1h-6zM1 8h3v1h-3zM5 8h2v1h-2zM10 8h1v1h-1zM1 9h6v1h-6zM2 10h1v1h-1z"/><path fill="#e2741a" d="M14 3h1v1h-1zM16 4h1v1h-1zM6 5h1v1h-1zM16 5h1v1h-1zM8 6h1v1h-1zM16 6h1v1h-1zM8 7h1v1h-1zM16 7h1v1h-1zM8 8h1v1h-1zM14 8h2v1h-2zM8 9h1v1h-1zM10 9h5v1h-5zM6 10h2v1h-2zM2 11h5v1h-5z"/><path fill="#79441f" d="M10 5h2v1h-2zM13 5h2v1h-2zM12 6h1v1h-1zM2 7h2v1h-2zM5 7h2v1h-2zM4 8h1v1h-1zM15 9h1v1h-1zM10 10h5v1h-5zM7 11h1v1h-1zM2 12h5v1h-5z"/></svg><span>双曜</span></button><button type="button" style="--tone:var(--fast)" aria-pressed="false"><svg role="img" aria-label="潮汐的水龙卷" data-sprite="Vortex" viewBox="0 0 17 15" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#64f6c8" d="M5 0h7v1h-7zM2 1h3v1h-3zM12 1h3v1h-3zM1 2h1v1h-1zM5 2h1v1h-1zM9 2h4v1h-4zM15 2h1v1h-1zM0 3h2v1h-2zM3 3h2v1h-2zM9 3h2v1h-2zM13 3h1v1h-1zM1 4h4v1h-4zM10 4h4v1h-4zM4 5h7v1h-7zM10 6h2v1h-2zM2 7h1v1h-1zM9 7h3v1h-3zM3 8h3v1h-3zM7 8h4v1h-4zM14 8h1v1h-1zM8 9h4v1h-4zM14 9h1v1h-1zM3 10h4v1h-4zM11 10h1v1h-1zM3 11h1v1h-1zM7 11h2v1h-2zM6 12h2v1h-2zM5 13h2v1h-2zM5 14h1v1h-1z"/><path fill="#fffbe9" d="M5 1h7v1h-7zM2 2h3v1h-3zM13 2h2v1h-2zM5 4h3v1h-3zM4 7h3v1h-3zM13 9h1v1h-1zM8 10h3v1h-3zM4 11h2v1h-2zM7 13h1v1h-1z"/><path fill="#0790a6" d="M6 2h3v1h-3zM16 3h1v1h-1zM0 4h1v1h-1zM14 4h3v1h-3zM1 5h3v1h-3zM11 5h3v1h-3zM4 6h6v1h-6zM12 7h2v1h-2zM2 8h1v1h-1zM11 8h3v1h-3zM5 9h3v1h-3zM12 10h2v1h-2zM9 11h3v1h-3zM4 12h2v1h-2zM8 13h2v1h-2zM6 14h2v1h-2z"/><path fill="#a9f8d6" d="M2 3h1v1h-1zM14 3h2v1h-2zM8 4h2v1h-2zM3 7h1v1h-1zM7 7h2v1h-2zM6 8h1v1h-1zM12 9h1v1h-1zM7 10h1v1h-1zM6 11h1v1h-1zM8 12h2v1h-2z"/><path fill="#075268" d="M14 5h2v1h-2zM4 9h1v1h-1z"/></svg><span>潮汐</span></button></div>
 <div class="choices" role="group" aria-label="第一波结束后，三选一">
-<button class="effect" data-card="15" type="button" aria-pressed="true" style="--tone:var(--coral);--dye:#984011"><span class="effect-title"><small>1　射击强化</small><b>分叉弹</b><svg role="img" aria-label="分叉弹的像素图标" data-sprite="SplitShot" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#ff7652" d="M7 0h3v1h-3zM6 1h1v1h-1zM10 1h1v1h-1zM5 2h1v1h-1zM10 2h1v1h-1zM5 3h1v1h-1zM9 3h2v1h-2zM5 4h1v1h-1zM7 4h3v1h-3zM1 5h3v1h-3zM6 5h2v1h-2zM13 5h3v1h-3zM0 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM0 7h1v1h-1zM2 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM9 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM4 10h1v1h-1zM8 10h2v1h-2zM12 10h1v1h-1zM4 11h1v1h-1zM8 11h2v1h-2zM12 11h1v1h-1zM5 12h1v1h-1zM7 12h3v1h-3zM11 12h1v1h-1zM8 13h1v1h-1zM8 14h1v1h-1zM8 15h1v1h-1z"/><path fill="#fffbe9" d="M7 1h3v1h-3zM6 2h3v1h-3zM6 3h2v1h-2zM1 6h2v1h-2zM13 6h2v1h-2zM1 7h1v1h-1zM7 7h1v1h-1zM13 7h1v1h-1zM7 8h1v1h-1zM7 9h1v1h-1z"/><path fill="#ffb195" d="M9 2h1v1h-1zM8 3h1v1h-1zM6 4h1v1h-1zM3 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM15 6h1v1h-1zM3 7h1v1h-1zM8 7h1v1h-1zM15 7h1v1h-1zM8 8h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM3 10h1v1h-1zM7 10h1v1h-1zM13 10h1v1h-1zM7 11h1v1h-1z"/><path fill="#965049" d="M11 2h1v1h-1zM11 3h1v1h-1zM10 4h2v1h-2zM8 5h2v1h-2zM4 6h1v1h-1zM16 6h1v1h-1zM4 7h1v1h-1zM16 7h1v1h-1zM2 8h2v1h-2zM14 8h2v1h-2zM3 11h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM12 12h1v1h-1zM5 13h2v1h-2zM10 13h2v1h-2zM8 16h1v1h-1z"/><path fill="#5c3e47" d="M10 5h1v1h-1zM4 8h1v1h-1zM12 8h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1z"/></svg></span><span class="effect-text"><span class="condition">开火时，左右各多一发</span><b>侧弹各有35%基础伤害</b></span><span class="effect-foot">首波已选 · 适合成群的敌人</span></button>
-<button class="effect" data-card="16" type="button" aria-pressed="false" style="--tone:var(--sun);--dye:#984011"><span class="effect-title"><small>2　射击强化</small><b>大号弹</b><svg role="img" aria-label="大号弹的像素图标" data-sprite="HeavyShot" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M13 0h4v1h-4zM16 1h1v1h-1zM16 2h1v1h-1zM6 3h4v1h-4zM16 3h1v1h-1zM4 4h4v1h-4zM4 5h3v1h-3zM4 6h2v1h-2zM4 7h1v1h-1zM0 13h1v1h-1zM0 14h1v1h-1zM0 15h1v1h-1zM0 16h4v1h-4z"/><path fill="#ffcb47" d="M13 1h1v1h-1zM6 2h5v1h-5zM14 2h1v1h-1zM4 3h1v1h-1zM11 3h2v1h-2zM14 3h1v1h-1zM3 4h1v1h-1zM11 4h3v1h-3zM3 5h1v1h-1zM9 5h4v1h-4zM2 6h1v1h-1zM8 6h6v1h-6zM2 7h1v1h-1zM7 7h7v1h-7zM2 8h1v1h-1zM5 8h8v1h-8zM2 9h11v1h-11zM3 10h8v1h-8zM4 11h5v1h-5zM2 13h1v1h-1zM2 14h1v1h-1zM3 15h1v1h-1z"/><path fill="#ffe08f" d="M14 1h2v1h-2zM15 2h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM8 4h3v1h-3zM7 5h2v1h-2zM3 6h1v1h-1zM6 6h2v1h-2zM3 7h1v1h-1zM5 7h2v1h-2zM3 8h2v1h-2zM1 14h1v1h-1zM1 15h2v1h-2z"/><path fill="#968043" d="M13 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM13 8h2v1h-2zM13 9h2v1h-2zM2 10h1v1h-1zM11 10h3v1h-3zM3 11h1v1h-1zM9 11h4v1h-4zM3 12h10v1h-10zM4 13h8v1h-8z"/><path fill="#5c5744" d="M14 10h1v1h-1zM13 11h1v1h-1zM13 12h1v1h-1zM12 13h1v1h-1zM6 14h5v1h-5z"/></svg></span><span class="effect-text"><span class="condition">子弹变大60%</span><b>主弹伤害提高25%</b></span><span class="effect-foot">适合高生命目标</span></button>
-<button class="effect" data-card="17" type="button" aria-pressed="false" style="--tone:var(--fast);--dye:#984011"><span class="effect-title"><small>3　射击强化</small><b>追踪弹</b><svg role="img" aria-label="追踪弹的像素图标" data-sprite="SeekingShot" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M10 0h3v1h-3zM14 0h3v1h-3zM10 1h1v1h-1zM16 1h1v1h-1zM10 2h1v1h-1zM16 2h1v1h-1zM10 4h1v1h-1zM16 4h1v1h-1zM10 5h1v1h-1zM16 5h1v1h-1zM5 6h3v1h-3zM10 6h3v1h-3zM14 6h3v1h-3zM5 7h2v1h-2z"/><path fill="#64f6c8" d="M13 2h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM13 4h1v1h-1zM5 5h4v1h-4zM4 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM8 7h1v1h-1zM3 8h1v1h-1zM6 8h2v1h-2zM4 9h3v1h-3zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM1 15h3v1h-3z"/><path fill="#a9f8d6" d="M13 3h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM4 8h2v1h-2zM6 10h1v1h-1zM6 11h1v1h-1zM6 12h1v1h-1zM5 13h1v1h-1zM4 14h1v1h-1z"/><path fill="#3f988b" d="M9 7h1v1h-1zM8 8h2v1h-2zM7 9h2v1h-2zM7 10h1v1h-1zM7 11h1v1h-1zM7 12h1v1h-1zM6 14h1v1h-1zM4 15h2v1h-2zM0 16h3v1h-3z"/></svg></span><span class="effect-text"><span class="condition">弹体转向准星附近的敌人</span><b>不能穿墙</b></span><span class="effect-foot">适合移动的敌人</span></button>
+<button class="effect" data-card="5" type="button" aria-pressed="true" style="--tone:var(--coral);--dye:#984011"><span class="effect-title"><small>1　射击强化</small><b>分叉弹</b><svg role="img" aria-label="分叉弹的像素图标" data-sprite="SplitShot" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#ff7652" d="M7 0h3v1h-3zM6 1h1v1h-1zM10 1h1v1h-1zM5 2h1v1h-1zM10 2h1v1h-1zM5 3h1v1h-1zM9 3h2v1h-2zM5 4h1v1h-1zM7 4h3v1h-3zM1 5h3v1h-3zM6 5h2v1h-2zM13 5h3v1h-3zM0 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM0 7h1v1h-1zM2 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM9 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM4 10h1v1h-1zM8 10h2v1h-2zM12 10h1v1h-1zM4 11h1v1h-1zM8 11h2v1h-2zM12 11h1v1h-1zM5 12h1v1h-1zM7 12h3v1h-3zM11 12h1v1h-1zM8 13h1v1h-1zM8 14h1v1h-1zM8 15h1v1h-1z"/><path fill="#fffbe9" d="M7 1h3v1h-3zM6 2h3v1h-3zM6 3h2v1h-2zM1 6h2v1h-2zM13 6h2v1h-2zM1 7h1v1h-1zM7 7h1v1h-1zM13 7h1v1h-1zM7 8h1v1h-1zM7 9h1v1h-1z"/><path fill="#ffb195" d="M9 2h1v1h-1zM8 3h1v1h-1zM6 4h1v1h-1zM3 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM15 6h1v1h-1zM3 7h1v1h-1zM8 7h1v1h-1zM15 7h1v1h-1zM8 8h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM3 10h1v1h-1zM7 10h1v1h-1zM13 10h1v1h-1zM7 11h1v1h-1z"/><path fill="#965049" d="M11 2h1v1h-1zM11 3h1v1h-1zM10 4h2v1h-2zM8 5h2v1h-2zM4 6h1v1h-1zM16 6h1v1h-1zM4 7h1v1h-1zM16 7h1v1h-1zM2 8h2v1h-2zM14 8h2v1h-2zM3 11h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM12 12h1v1h-1zM5 13h2v1h-2zM10 13h2v1h-2zM8 16h1v1h-1z"/><path fill="#5c3e47" d="M10 5h1v1h-1zM4 8h1v1h-1zM12 8h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1z"/></svg></span><span class="effect-text"><span class="condition">开火时，左右各多一发</span><b>侧弹各有35%基础伤害</b></span><span class="effect-foot">首波已选 · 适合成群的敌人</span></button>
+<button class="effect" data-card="6" type="button" aria-pressed="false" style="--tone:var(--sun);--dye:#984011"><span class="effect-title"><small>2　射击强化</small><b>大号弹</b><svg role="img" aria-label="大号弹的像素图标" data-sprite="HeavyShot" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M13 0h4v1h-4zM16 1h1v1h-1zM16 2h1v1h-1zM6 3h4v1h-4zM16 3h1v1h-1zM4 4h4v1h-4zM4 5h3v1h-3zM4 6h2v1h-2zM4 7h1v1h-1zM0 13h1v1h-1zM0 14h1v1h-1zM0 15h1v1h-1zM0 16h4v1h-4z"/><path fill="#ffcb47" d="M13 1h1v1h-1zM6 2h5v1h-5zM14 2h1v1h-1zM4 3h1v1h-1zM11 3h2v1h-2zM14 3h1v1h-1zM3 4h1v1h-1zM11 4h3v1h-3zM3 5h1v1h-1zM9 5h4v1h-4zM2 6h1v1h-1zM8 6h6v1h-6zM2 7h1v1h-1zM7 7h7v1h-7zM2 8h1v1h-1zM5 8h8v1h-8zM2 9h11v1h-11zM3 10h8v1h-8zM4 11h5v1h-5zM2 13h1v1h-1zM2 14h1v1h-1zM3 15h1v1h-1z"/><path fill="#ffe08f" d="M14 1h2v1h-2zM15 2h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM8 4h3v1h-3zM7 5h2v1h-2zM3 6h1v1h-1zM6 6h2v1h-2zM3 7h1v1h-1zM5 7h2v1h-2zM3 8h2v1h-2zM1 14h1v1h-1zM1 15h2v1h-2z"/><path fill="#968043" d="M13 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM13 8h2v1h-2zM13 9h2v1h-2zM2 10h1v1h-1zM11 10h3v1h-3zM3 11h1v1h-1zM9 11h4v1h-4zM3 12h10v1h-10zM4 13h8v1h-8z"/><path fill="#5c5744" d="M14 10h1v1h-1zM13 11h1v1h-1zM13 12h1v1h-1zM12 13h1v1h-1zM6 14h5v1h-5z"/></svg></span><span class="effect-text"><span class="condition">子弹变大60%</span><b>主弹伤害提高25%</b></span><span class="effect-foot">适合高生命目标</span></button>
+<button class="effect" data-card="7" type="button" aria-pressed="false" style="--tone:var(--fast);--dye:#984011"><span class="effect-title"><small>3　射击强化</small><b>追踪弹</b><svg role="img" aria-label="追踪弹的像素图标" data-sprite="SeekingShot" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M10 0h3v1h-3zM14 0h3v1h-3zM10 1h1v1h-1zM16 1h1v1h-1zM10 2h1v1h-1zM16 2h1v1h-1zM10 4h1v1h-1zM16 4h1v1h-1zM10 5h1v1h-1zM16 5h1v1h-1zM5 6h3v1h-3zM10 6h3v1h-3zM14 6h3v1h-3zM5 7h2v1h-2z"/><path fill="#64f6c8" d="M13 2h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM13 4h1v1h-1zM5 5h4v1h-4zM4 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM8 7h1v1h-1zM3 8h1v1h-1zM6 8h2v1h-2zM4 9h3v1h-3zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM1 15h3v1h-3z"/><path fill="#a9f8d6" d="M13 3h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM4 8h2v1h-2zM6 10h1v1h-1zM6 11h1v1h-1zM6 12h1v1h-1zM5 13h1v1h-1zM4 14h1v1h-1z"/><path fill="#3f988b" d="M9 7h1v1h-1zM8 8h2v1h-2zM7 9h2v1h-2zM7 10h1v1h-1zM7 11h1v1h-1zM7 12h1v1h-1zM6 14h1v1h-1zM4 15h2v1h-2zM0 16h3v1h-3z"/></svg></span><span class="effect-text"><span class="condition">弹体转向准星附近的敌人</span><b>不能穿墙</b></span><span class="effect-foot">适合移动的敌人</span></button>
 </div>
 <div id="combos" class="duet" role="group" aria-label="后续过关时再选一张"><b>后续过关时再选</b><button type="button" aria-pressed="true">只看首波</button><button type="button" aria-pressed="false" disabled>分叉弹</button><button type="button" aria-pressed="false">大号弹</button><button type="button" aria-pressed="false">追踪弹</button></div>
 <figure class="shot-preview">
@@ -278,7 +268,7 @@ td{font-variant-numeric:tabular-nums}
 </g>
 </g>
 </svg>
-<figcaption role="status" id="preview-change" aria-live="polite" aria-atomic="true"><b>赤隼 · 第 2 波 · 分叉弹</b><span>三路齐发。只有中间的主弹会给敌人加标记。</span><small>虚线表示瞄准方向，实线表示飞行路线。图中距离与大小仅供辨认。</small></figcaption>
+<figcaption role="status" id="preview-change" aria-live="polite" aria-atomic="true"><b>赤隼 · 第 2 波 · 分叉弹</b><span>三路齐发，两侧的子弹各造成 35% 基础伤害。</span><small>虚线表示瞄准方向，实线表示飞行路线。图中距离与大小仅供辨认。</small></figcaption>
 </figure>
 </section>
 <script>
@@ -292,16 +282,16 @@ td{font-variant-numeric:tabular-nums}
  const weapons=['赤隼','双曜','潮汐'];
  const faces=[
   [['开火时，左右各多一发','侧弹各有35%基础伤害','适合成群的敌人'],['子弹变大60%','主弹伤害提高25%','适合高生命目标'],['弹体转向准星附近的敌人','不能穿墙','适合移动的敌人']],
-  [['两侧各多一个小水龙卷','每个造成35%基础伤害','封住更宽的路口'],['水龙卷半径增大60%','主水龙卷伤害提高25%','让更多敌人减速'],['飞行中追向附近敌人','命中正面弱点可增伤','追上移动的敌人']]
+  [['两侧各多一个小水龙卷','每个造成35%基础伤害','封住更宽的路口'],['水龙卷半径增大60%','主水龙卷伤害提高25%','让更多敌人减速'],['追向附近敌人','主风正面弱点额外+50%','追上移动的敌人']]
  ];
  const notes=[
-  ['三路齐发。只有中间的主弹会给敌人加标记。','主弹更大，命中伤害提高 25%。','主弹转向准星附近的敌人，掩体仍能挡住它。'],
-  ['主金币两侧各多一枚小金币。只有主金币会击退敌人并留下标记。','金币更大，主金币命中伤害提高 25%。','飞行中的金币会转弯，仍要留出无遮挡的路线。'],
-  ['三股水龙卷分开封路，每股都能减速。','水龙卷半径从 1.45 米扩大到 2.32 米，主水龙卷的伤害提高 25%。','水龙卷飞行中追向附近敌人，命中正面弱点可增伤。']
+  ['三路齐发，两侧的子弹各造成 35% 基础伤害。','主弹更大，命中伤害提高 25%。','主弹转向准星附近的敌人，掩体仍能挡住它。'],
+  ['主金币两侧各多一枚小金币，主金币命中时击退敌人。','金币更大，主金币命中伤害提高 25%。','飞行中的金币会转弯，仍要留出无遮挡的路线。'],
+  ['三股水龙卷分开封路，每股都能减速普通敌人。','水龙卷半径从 1.45 米扩大到 2.32 米，主水龙卷的伤害提高 25%。','主水龙卷首击打中已锁定敌人的正面弱点时，伤害额外提高 50%。']
  ];
  const pair=[
   {'01':'两侧也会变大。伤害提高 25% 只算中间那发。','02':'两侧也能在飞行中转弯，掩体仍能挡住它们。','12':'更大的主弹也能转向准星附近的敌人。'},
-  {'01':'三股水龙卷都会变宽，只有主水龙卷额外增伤 25%。','02':'三股水龙卷各自转弯，停下后留在原地。','12':'更宽的水龙卷能在飞行时转向，遇墙就停。'}
+  {'01':'三股水龙卷都会变宽，只有主水龙卷额外增伤 25%。','02':'三股水龙卷都能转弯。只有主水龙卷首击打中已锁定敌人的正面弱点，才额外增伤 50%。','12':'更宽的水龙卷能在飞行时转向。主水龙卷首击打中已锁定敌人的正面弱点，额外增伤 50%。'}
  ];
  let tool=0,which=0,later=-1;
  function update(){
@@ -334,34 +324,40 @@ td{font-variant-numeric:tabular-nums}
 })();
 </script>
 <p class="small">分叉弹一次只消耗一发弹药。专属效果只作用于主弹或主水龙卷。首波三张卡每种只能拿一次，后续过关可再抽到未选的两种。示意图允许提前比较搭配。</p>
+<p><b>潮汐搭配追踪弹。</b> 没有其他强化时，主水龙卷首击打中正面弱点可造成 92.4 点伤害。若打中的是水龙卷已经锁定的敌人，这次弱点伤害额外提高 50%，达到 138.6 点，浮字显示 139。两侧的小水龙卷和后续持续伤害都不享受这项加成。</p>
 <h2 id="album">专属和通用，共用一次选择</h2>
 <p>主线第 1 至 14 关结束时，每次可选一项。按 <kbd>V</kbd> 查看本局武器的专属卡，点击卡片或按 <kbd>1</kbd> 选取。想回去选通用卡，按 <kbd>V</kbd> 或 <kbd>Esc</kbd>，原来的三张都会保留。第 15 关结束后直接结算。选择继续无尽，每清完一波再选一项。</p>
 <h3>三把武器，三张专属卡</h3>
 <p>为了方便对比，这里把三张放在一起。游戏中只居中显示本局的那一张，选定后，下一次选卡时入口会改为已选强化的名称。</p>
 <div class="effect-set"><div class="choices">
-<article class="effect" data-card="18" style="--tone:var(--coral);--dye:#9d3027"><span class="effect-title"><small>赤隼专属</small><b>贯穿弹</b><svg role="img" aria-label="贯穿弹的像素图标" data-sprite="FalconPierce" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#ff7652" d="M2 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM12 0h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM6 3h1v1h-1zM12 3h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM2 6h3v1h-3zM8 6h3v1h-3zM15 6h1v1h-1zM16 7h1v1h-1zM0 9h14v1h-14zM6 10h1v1h-1zM12 10h1v1h-1zM2 11h5v1h-5zM8 11h5v1h-5zM3 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1z"/><path fill="#ffb195" d="M2 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM10 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM5 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1z"/><path fill="#fffbe9" d="M3 2h1v1h-1zM5 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM15 7h1v1h-1zM0 8h17v1h-17zM15 9h1v1h-1z"/><path fill="#1e2b46" d="M3 3h3v1h-3zM9 3h3v1h-3zM2 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM3 5h3v1h-3zM9 5h3v1h-3z"/><path fill="#965049" d="M6 6h1v1h-1zM12 6h1v1h-1zM2 7h5v1h-5zM8 7h5v1h-5zM16 9h1v1h-1zM2 10h4v1h-4zM8 10h4v1h-4zM15 10h1v1h-1zM14 11h1v1h-1zM2 12h1v1h-1zM4 12h2v1h-2zM8 12h1v1h-1zM10 12h2v1h-2zM3 13h3v1h-3zM9 13h3v1h-3zM3 14h1v1h-1zM5 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1z"/></svg></span><span class="effect-text"><span class="condition">主弹能多穿过1个敌人</span><b>第二次命中造成65%伤害</b></span><span class="effect-foot">瞄向排成一线的敌人</span></article>
-<article class="effect" data-card="19" style="--tone:var(--sun);--dye:#984011"><span class="effect-title"><small>双曜专属</small><b>冲击波</b><svg role="img" aria-label="冲击波的像素图标" data-sprite="GeminiShockwave" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#ffcb47" d="M7 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM5 2h1v1h-1zM7 2h3v1h-3zM4 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM15 6h1v1h-1zM2 7h1v1h-1zM5 7h6v1h-6zM14 7h1v1h-1zM2 8h1v1h-1zM14 8h1v1h-1zM2 9h1v1h-1zM14 9h1v1h-1zM3 10h1v1h-1zM13 10h1v1h-1zM1 11h1v1h-1zM4 11h2v1h-2zM11 11h2v1h-2zM15 11h1v1h-1zM2 12h1v1h-1zM8 12h1v1h-1zM14 12h1v1h-1zM3 13h1v1h-1zM8 13h1v1h-1zM13 13h1v1h-1zM4 14h2v1h-2zM12 14h1v1h-1z"/><path fill="#ffe08f" d="M8 0h1v1h-1zM9 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM5 4h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM14 6h1v1h-1zM1 8h1v1h-1zM15 8h1v1h-1zM0 10h1v1h-1zM4 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM12 10h1v1h-1zM16 10h1v1h-1zM1 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM15 12h1v1h-1z"/><path fill="#fffbe9" d="M7 1h2v1h-2zM5 3h7v1h-7zM8 4h1v1h-1zM6 5h2v1h-2zM9 5h2v1h-2zM6 6h5v1h-5zM1 7h1v1h-1zM15 7h1v1h-1zM8 10h1v1h-1zM0 11h1v1h-1zM6 11h5v1h-5zM16 11h1v1h-1z"/><path fill="#968043" d="M11 2h1v1h-1zM12 3h1v1h-1zM12 4h1v1h-1zM12 5h1v1h-1zM12 6h1v1h-1zM11 7h1v1h-1zM6 8h4v1h-4zM3 9h1v1h-1zM13 9h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM6 14h6v1h-6z"/><path fill="#5c5744" d="M6 4h2v1h-2zM9 4h2v1h-2zM8 5h1v1h-1zM10 8h1v1h-1zM7 15h3v1h-3z"/></svg></span><span class="effect-text"><span class="condition">主目标+12伤害并被击退</span><b>4.2米内旁敌受48伤害</b></span><span class="effect-foot">瞄向敌人密集处</span></article>
-<article class="effect" data-card="20" style="--tone:var(--fast);--dye:#076455"><span class="effect-title"><small>潮汐专属</small><b>持久风暴</b><svg role="img" aria-label="持久风暴的像素图标" data-sprite="TideStorm" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#64f6c8" d="M3 0h5v1h-5zM1 1h1v1h-1zM8 1h1v1h-1zM11 1h4v1h-4zM1 2h5v1h-5zM7 2h1v1h-1zM11 2h3v1h-3zM4 3h2v1h-2zM1 4h1v1h-1zM6 4h1v1h-1zM3 5h2v1h-2zM7 5h1v1h-1zM5 6h1v1h-1zM1 7h3v1h-3zM7 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM4 8h2v1h-2zM12 8h3v1h-3zM2 9h1v1h-1zM4 9h1v1h-1zM11 9h5v1h-5zM3 10h2v1h-2zM3 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM11 12h1v1h-1zM2 13h2v1h-2zM10 13h1v1h-1zM12 13h1v1h-1zM1 14h1v1h-1zM11 14h1v1h-1zM1 15h1v1h-1z"/><path fill="#fffbe9" d="M10 0h7v1h-7zM3 1h4v1h-4zM10 1h1v1h-1zM16 1h1v1h-1zM10 2h1v1h-1zM16 2h1v1h-1zM11 3h1v1h-1zM15 3h1v1h-1zM3 4h3v1h-3zM12 4h1v1h-1zM14 4h1v1h-1zM13 5h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM11 7h1v1h-1zM15 7h1v1h-1zM2 8h2v1h-2zM10 8h1v1h-1zM16 8h1v1h-1zM10 9h1v1h-1zM16 9h1v1h-1zM10 10h7v1h-7zM3 12h1v1h-1zM11 13h1v1h-1z"/><path fill="#a9f8d6" d="M2 1h1v1h-1zM7 1h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM7 4h1v1h-1zM13 4h1v1h-1zM5 5h2v1h-2zM6 6h2v1h-2zM4 7h2v1h-2zM3 9h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM4 11h2v1h-2zM4 12h1v1h-1zM2 14h1v1h-1z"/><path fill="#3f988b" d="M15 1h1v1h-1zM14 2h2v1h-2zM2 3h2v1h-2zM7 3h2v1h-2zM12 3h3v1h-3zM1 5h2v1h-2zM3 6h2v1h-2zM6 7h1v1h-1zM6 8h1v1h-1zM1 9h1v1h-1zM6 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM6 11h1v1h-1zM4 13h1v1h-1zM3 14h1v1h-1zM2 15h1v1h-1zM0 16h2v1h-2z"/><path fill="#2f6369" d="M2 6h1v1h-1z"/></svg></span><span class="effect-text"><span class="condition">主水龙卷多停留0.6秒</span><b>从1.05秒延长到1.65秒</b></span><span class="effect-foot">守住狭窄的通道</span></article>
+<article class="effect" data-card="8" style="--tone:var(--coral);--dye:#9d3027"><span class="effect-title"><small>赤隼专属</small><b>贯穿弹</b><svg role="img" aria-label="贯穿弹的像素图标" data-sprite="FalconPierce" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#ff7652" d="M2 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM12 0h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM6 3h1v1h-1zM12 3h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM2 6h3v1h-3zM8 6h3v1h-3zM15 6h1v1h-1zM16 7h1v1h-1zM0 9h14v1h-14zM6 10h1v1h-1zM12 10h1v1h-1zM2 11h5v1h-5zM8 11h5v1h-5zM3 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1z"/><path fill="#ffb195" d="M2 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM12 1h1v1h-1zM4 2h1v1h-1zM10 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM5 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1z"/><path fill="#fffbe9" d="M3 2h1v1h-1zM5 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM15 7h1v1h-1zM0 8h17v1h-17zM15 9h1v1h-1z"/><path fill="#1e2b46" d="M3 3h3v1h-3zM9 3h3v1h-3zM2 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM3 5h3v1h-3zM9 5h3v1h-3z"/><path fill="#965049" d="M6 6h1v1h-1zM12 6h1v1h-1zM2 7h5v1h-5zM8 7h5v1h-5zM16 9h1v1h-1zM2 10h4v1h-4zM8 10h4v1h-4zM15 10h1v1h-1zM14 11h1v1h-1zM2 12h1v1h-1zM4 12h2v1h-2zM8 12h1v1h-1zM10 12h2v1h-2zM3 13h3v1h-3zM9 13h3v1h-3zM3 14h1v1h-1zM5 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1z"/></svg></span><span class="effect-text"><span class="condition">主弹能多穿过1个敌人</span><b>第二次命中造成65%伤害</b></span><span class="effect-foot">瞄向排成一线的敌人</span></article>
+<article class="effect" data-card="9" style="--tone:var(--sun);--dye:#984011"><span class="effect-title"><small>双曜专属</small><b>弹跳金币</b><svg role="img" aria-label="弹跳金币的像素图标" data-sprite="GeminiBounce" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#ffcb47" d="M12 0h3v1h-3zM11 1h1v1h-1zM15 1h1v1h-1zM10 2h1v1h-1zM12 2h3v1h-3zM4 3h2v1h-2zM10 3h1v1h-1zM15 3h1v1h-1zM5 4h2v1h-2zM10 4h1v1h-1zM12 4h2v1h-2zM15 4h1v1h-1zM6 5h2v1h-2zM10 5h1v1h-1zM15 5h1v1h-1zM7 6h2v1h-2zM11 6h1v1h-1zM4 7h6v1h-6zM9 8h1v1h-1zM8 9h1v1h-1zM2 10h3v1h-3zM7 10h1v1h-1zM1 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM0 12h1v1h-1zM2 12h3v1h-3zM6 12h1v1h-1zM0 13h1v1h-1zM5 13h1v1h-1zM0 14h1v1h-1zM2 14h2v1h-2zM5 14h1v1h-1zM0 15h1v1h-1zM5 15h1v1h-1zM1 16h1v1h-1z"/><path fill="#fffbe9" d="M12 1h3v1h-3zM11 2h1v1h-1zM11 3h4v1h-4zM11 4h1v1h-1zM12 5h2v1h-2zM2 11h3v1h-3zM1 12h1v1h-1zM1 13h4v1h-4zM1 14h1v1h-1zM2 15h2v1h-2z"/><path fill="#957841" d="M15 2h2v1h-2zM16 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM12 6h4v1h-4zM5 12h1v1h-1zM6 13h1v1h-1zM6 14h1v1h-1zM6 15h1v1h-1zM2 16h4v1h-4z"/><path fill="#5a513e" d="M14 4h1v1h-1zM12 7h3v1h-3zM4 14h1v1h-1z"/><path fill="#ffe190" d="M11 5h1v1h-1zM14 5h1v1h-1zM9 9h1v1h-1zM8 10h1v1h-1zM8 11h1v1h-1zM7 12h1v1h-1zM1 15h1v1h-1zM4 15h1v1h-1z"/></svg></span><span class="effect-text"><span class="condition">主币命中，弹向6米内另一敌</span><b>弹跳一次，造成75%伤害</b></span><span class="effect-foot">找两个互相看得见的敌人</span></article>
+<article class="effect" data-card="10" style="--tone:var(--fast);--dye:#076455"><span class="effect-title"><small>潮汐专属</small><b>持久风暴</b><svg role="img" aria-label="持久风暴的像素图标" data-sprite="TideStorm" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#64f6c8" d="M3 0h5v1h-5zM1 1h1v1h-1zM8 1h1v1h-1zM11 1h4v1h-4zM1 2h5v1h-5zM7 2h1v1h-1zM11 2h3v1h-3zM4 3h2v1h-2zM1 4h1v1h-1zM6 4h1v1h-1zM3 5h2v1h-2zM7 5h1v1h-1zM5 6h1v1h-1zM1 7h3v1h-3zM7 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM4 8h2v1h-2zM12 8h3v1h-3zM2 9h1v1h-1zM4 9h1v1h-1zM11 9h5v1h-5zM3 10h2v1h-2zM3 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM11 12h1v1h-1zM2 13h2v1h-2zM10 13h1v1h-1zM12 13h1v1h-1zM1 14h1v1h-1zM11 14h1v1h-1zM1 15h1v1h-1z"/><path fill="#fffbe9" d="M10 0h7v1h-7zM3 1h4v1h-4zM10 1h1v1h-1zM16 1h1v1h-1zM10 2h1v1h-1zM16 2h1v1h-1zM11 3h1v1h-1zM15 3h1v1h-1zM3 4h3v1h-3zM12 4h1v1h-1zM14 4h1v1h-1zM13 5h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM11 7h1v1h-1zM15 7h1v1h-1zM2 8h2v1h-2zM10 8h1v1h-1zM16 8h1v1h-1zM10 9h1v1h-1zM16 9h1v1h-1zM10 10h7v1h-7zM3 12h1v1h-1zM11 13h1v1h-1z"/><path fill="#a9f8d6" d="M2 1h1v1h-1zM7 1h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM7 4h1v1h-1zM13 4h1v1h-1zM5 5h2v1h-2zM6 6h2v1h-2zM4 7h2v1h-2zM3 9h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM4 11h2v1h-2zM4 12h1v1h-1zM2 14h1v1h-1z"/><path fill="#3f988b" d="M15 1h1v1h-1zM14 2h2v1h-2zM2 3h2v1h-2zM7 3h2v1h-2zM12 3h3v1h-3zM1 5h2v1h-2zM3 6h2v1h-2zM6 7h1v1h-1zM6 8h1v1h-1zM1 9h1v1h-1zM6 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM6 11h1v1h-1zM4 13h1v1h-1zM3 14h1v1h-1zM2 15h1v1h-1zM0 16h2v1h-2z"/><path fill="#2f6369" d="M2 6h1v1h-1z"/></svg></span><span class="effect-text"><span class="condition">主水龙卷多停留0.6秒</span><b>从1.05秒延长到1.65秒</b></span><span class="effect-foot">守住狭窄的通道</span></article>
 </div></div>
 <dl class="spec">
 <dt>赤隼 · 贯穿弹</dt><dd>让两个敌人排成一线。主弹打中前排，还可以继续打身后一人。第二次命中有 65% 伤害，掩体会挡住后排。</dd>
-<dt>双曜 · 冲击波</dt><dd>主金币命中后，若目标还活着，会再受到 12 点伤害。周围敌人的受击范围从 2.6 米扩大到 4.2 米，伤害从 38 点提高到 48 点。直接命中的目标和周围敌人各算一次。</dd>
-<dt>潮汐 · 持久风暴</dt><dd>主水龙卷多停留 0.6 秒。留在路口的水龙卷能减慢后续敌人的脚步。右下角显示还停在场上的总数，包含分叉产生的小水龙卷。</dd>
+<dt>双曜 · 弹跳金币</dt><dd>主金币直击后，弹向 6 米内另一名可见敌人。第二次命中造成 75% 直击伤害，掩体会挡住金币。基础直击 125 点，弹跳后 93.75 点，浮字显示 94。首个落点还会对 2.6 米内的其他可见敌人造成 38 点溅射伤害。</dd>
+<dt>潮汐 · 持久风暴</dt><dd>主水龙卷多停留 0.6 秒。留在路口的水龙卷能减慢普通敌人的脚步。右下角显示还停在场上的总数，包含分叉产生的小水龙卷。</dd>
 </dl>
-<h3>另外 11 项通用强化</h3>
-<p>连同首波的 3 种射击效果，通用池共 14 项。每次优先从弹道与联动、火力、生存三组各取一张，先展示没见过的选项。<kbd>Tab</kbd> 可重抽通用卡，新的三张与刚才那页都不同。开局有 1 次，击败首领再加 1 次。</p>
+<h3>另外 15 项通用强化</h3>
+<p>首波的 3 种射击效果也在通用池中。全套共 21 张卡，包含 18 张通用卡和 3 张武器专属卡。每局只能拿本局武器的专属，同局最多持有 19 种强化。<kbd>Tab</kbd> 可重抽通用卡，新的三张与刚才那页都不同。开局有 1 次，击败首领再加 1 次。</p>
+<p>关末优先从弹道与联动、火力、生存三组各选一项，先展示没见过的卡。第一关结束时，弹道与联动组从三种弹道、连锁闪电、击杀爆炸中选取。第二关结束起，旋转护刃、火焰脚印、弱点落雷和支援机也会出现，每项只能选一次。</p>
 <div class="pane">
-<article data-card="21"><span class="stamp inset" style="--shade:var(--cyan)"><svg role="img" aria-label="连锁闪电的像素图标" data-sprite="Arc" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#71dbff" d="M2 0h3v1h-3zM14 0h1v1h-1zM1 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM2 2h2v1h-2zM10 2h2v1h-2zM1 3h1v1h-1zM9 3h1v1h-1zM2 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM5 5h1v1h-1zM11 5h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM6 7h1v1h-1zM10 7h3v1h-3zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM13 10h3v1h-3zM6 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM13 12h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM2 15h2v1h-2zM1 16h1v1h-1z"/><path fill="#fffbe9" d="M11 0h1v1h-1zM3 1h2v1h-2zM1 2h1v1h-1zM4 2h1v1h-1zM9 4h1v1h-1zM8 5h1v1h-1zM8 6h6v1h-6zM7 7h2v1h-2zM10 9h1v1h-1zM9 10h1v1h-1zM7 11h1v1h-1zM14 11h2v1h-2zM6 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM5 13h1v1h-1zM4 14h1v1h-1z"/><path fill="#b0e9f5" d="M12 0h2v1h-2zM2 1h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM2 3h3v1h-3zM10 3h2v1h-2zM10 4h1v1h-1zM9 5h2v1h-2zM9 7h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM9 9h1v1h-1zM8 10h1v1h-1zM8 11h1v1h-1zM13 11h1v1h-1zM7 12h1v1h-1zM6 13h1v1h-1zM12 13h3v1h-3z"/><path fill="#4789aa" d="M5 1h1v1h-1zM14 1h1v1h-1zM5 2h1v1h-1zM13 2h1v1h-1zM5 3h1v1h-1zM12 3h1v1h-1zM3 4h2v1h-2zM12 4h1v1h-1zM4 5h1v1h-1zM14 6h1v1h-1zM13 7h1v1h-1zM7 8h2v1h-2zM7 9h1v1h-1zM16 11h1v1h-1zM16 12h1v1h-1zM15 13h1v1h-1zM13 14h2v1h-2zM2 16h1v1h-1z"/></svg></span><div><p class="entry">联动强化　<strong>可升级</strong></p><h3>连锁闪电</h3><p>主弹命中，电击6米内另一敌<br><b>每级50%基础伤害</b></p></div></article>
-<article data-card="22"><span class="stamp inset" style="--shade:var(--cyan)"><svg role="img" aria-label="击杀爆炸的像素图标" data-sprite="DeathBurst" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M7 0h1v1h-1zM3 1h1v1h-1zM7 2h1v1h-1zM6 3h3v1h-3zM5 4h6v1h-6zM4 5h8v1h-8zM3 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM3 8h1v1h-1zM11 8h1v1h-1zM4 9h2v1h-2zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM5 10h6v1h-6zM6 11h4v1h-4z"/><path fill="#ffcb47" d="M6 1h1v1h-1zM8 1h1v1h-1zM13 1h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM13 2h1v1h-1zM2 3h4v1h-4zM9 3h3v1h-3zM3 4h1v1h-1zM1 5h3v1h-3zM14 5h2v1h-2zM1 6h2v1h-2zM4 6h2v1h-2zM11 6h2v1h-2zM15 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM12 7h3v1h-3zM2 8h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM2 12h2v1h-2zM7 12h4v1h-4zM14 12h2v1h-2zM1 13h1v1h-1zM3 13h1v1h-1zM7 13h1v1h-1zM12 13h1v1h-1zM10 14h1v1h-1zM9 15h1v1h-1z"/><path fill="#ffe08f" d="M7 1h1v1h-1zM3 2h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM12 5h2v1h-2zM13 6h2v1h-2zM2 7h1v1h-1zM5 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM4 10h1v1h-1zM12 10h2v1h-2zM5 11h1v1h-1zM10 11h1v1h-1zM6 12h1v1h-1zM9 14h1v1h-1z"/><path fill="#968043" d="M13 3h1v1h-1zM12 4h1v1h-1zM0 6h1v1h-1zM16 6h1v1h-1zM15 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM2 10h1v1h-1zM15 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM4 12h2v1h-2zM11 12h2v1h-2zM2 13h1v1h-1zM5 13h2v1h-2zM8 13h3v1h-3zM15 13h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM10 15h1v1h-1zM9 16h1v1h-1z"/><path fill="#12213e" d="M6 6h5v1h-5zM5 7h2v1h-2zM8 7h1v1h-1zM10 7h2v1h-2zM6 8h5v1h-5zM6 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1z"/></svg></span><div><p class="entry">联动强化　<strong>可升级</strong></p><h3>击杀爆炸</h3><p>击败敌人，周围3米爆炸<br><b>每级60伤害，爆炸不连锁</b></p></div></article>
-<article data-card="23"><span class="stamp inset" style="--shade:var(--fast)"><svg role="img" aria-label="屏障的像素图标" data-sprite="Barrier" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#71dbff" d="M7 0h3v1h-3zM5 1h2v1h-2zM10 1h2v1h-2zM2 2h3v1h-3zM12 2h3v1h-3zM1 3h1v1h-1zM5 3h2v1h-2zM10 3h2v1h-2zM1 4h1v1h-1zM4 4h1v1h-1zM12 4h1v1h-1zM1 5h1v1h-1zM4 5h1v1h-1zM7 5h1v1h-1zM12 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM12 6h1v1h-1zM2 7h2v1h-2zM7 7h1v1h-1zM13 7h2v1h-2zM2 8h1v1h-1zM7 8h1v1h-1zM14 8h1v1h-1zM3 9h2v1h-2zM7 9h1v1h-1zM12 9h2v1h-2zM3 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM6 12h1v1h-1zM10 12h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM8 15h1v1h-1z"/><path fill="#fffbe9" d="M7 1h3v1h-3zM5 2h7v1h-7zM3 3h2v1h-2zM12 3h2v1h-2zM3 4h1v1h-1zM13 4h1v1h-1zM3 5h1v1h-1zM8 5h2v1h-2zM13 5h1v1h-1zM3 6h1v1h-1zM8 6h2v1h-2zM13 6h1v1h-1zM8 7h1v1h-1zM3 8h1v1h-1zM8 8h1v1h-1zM13 8h1v1h-1zM8 9h1v1h-1zM8 10h2v1h-2zM4 11h1v1h-1zM12 11h1v1h-1zM5 12h1v1h-1zM11 12h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM8 14h1v1h-1z"/><path fill="#b0e9f5" d="M2 3h1v1h-1zM14 3h1v1h-1zM2 4h1v1h-1zM14 4h1v1h-1zM2 5h1v1h-1zM14 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM14 6h1v1h-1zM4 10h1v1h-1zM7 10h1v1h-1zM12 10h1v1h-1z"/><path fill="#4789aa" d="M7 3h3v1h-3zM15 3h1v1h-1zM5 4h1v1h-1zM11 4h1v1h-1zM15 4h1v1h-1zM15 5h1v1h-1zM15 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM4 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM2 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM13 10h1v1h-1zM3 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM12 12h1v1h-1zM5 13h1v1h-1zM11 13h1v1h-1zM6 14h1v1h-1zM7 15h1v1h-1zM8 16h1v1h-1z"/></svg></span><div><p class="entry">生存强化</p><h3>屏障</h3><p>每关挡住第一次受伤<br><b>进入下一关时恢复</b></p></div></article>
-<article data-card="24"><span class="stamp inset" style="--shade:var(--sun)"><svg role="img" aria-label="火力提升的像素图标" data-sprite="Power" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M8 0h1v1h-1zM8 1h1v1h-1zM7 2h3v1h-3zM7 3h4v1h-4zM6 4h6v1h-6zM5 5h8v1h-8zM4 6h10v1h-10zM7 7h3v1h-3zM7 8h3v1h-3zM8 9h1v1h-1zM8 10h1v1h-1zM8 11h1v1h-1zM2 13h1v1h-1zM14 13h1v1h-1z"/><path fill="#ff7652" d="M7 1h1v1h-1zM9 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM5 3h1v1h-1zM11 3h1v1h-1zM4 4h1v1h-1zM12 4h1v1h-1zM3 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM5 7h2v1h-2zM10 7h4v1h-4zM15 7h1v1h-1zM0 8h5v1h-5zM10 8h7v1h-7zM6 9h2v1h-2zM10 9h1v1h-1zM6 10h2v1h-2zM10 10h1v1h-1zM6 11h2v1h-2zM10 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM6 12h3v1h-3zM10 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM1 13h1v1h-1zM6 13h4v1h-4zM13 13h1v1h-1zM2 14h1v1h-1zM7 14h2v1h-2zM14 14h1v1h-1zM8 15h2v1h-2zM8 16h1v1h-1z"/><path fill="#ffb195" d="M6 3h1v1h-1zM5 4h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM2 7h3v1h-3zM14 7h1v1h-1zM9 9h1v1h-1zM9 10h1v1h-1zM9 11h1v1h-1zM2 12h1v1h-1zM9 12h1v1h-1zM14 12h1v1h-1z"/><path fill="#965049" d="M5 8h2v1h-2zM5 9h1v1h-1zM11 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM5 12h1v1h-1zM11 12h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM10 13h2v1h-2zM15 13h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM5 14h2v1h-2zM9 14h3v1h-3zM13 14h1v1h-1zM15 14h1v1h-1zM2 15h1v1h-1zM6 15h2v1h-2zM10 15h1v1h-1zM14 15h1v1h-1z"/></svg></span><div><p class="entry">射击强化　<strong>可升级</strong></p><h3>火力提升</h3><p>每级直击伤害+15%<br><b>按基础伤害计算</b></p></div></article>
-<article data-card="25"><span class="stamp inset" style="--shade:var(--sun)"><svg role="img" aria-label="弱点增伤的像素图标" data-sprite="Precision" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M7 0h3v1h-3zM7 1h3v1h-3zM8 2h2v1h-2zM0 7h2v1h-2zM7 7h3v1h-3zM15 7h2v1h-2zM0 8h2v1h-2zM8 8h1v1h-1zM15 8h2v1h-2zM0 9h2v1h-2zM7 9h3v1h-3zM15 9h2v1h-2zM8 14h2v1h-2zM7 15h3v1h-3zM7 16h3v1h-3z"/><path fill="#ff7652" d="M4 1h3v1h-3zM10 1h3v1h-3zM3 2h1v1h-1zM7 2h1v1h-1zM11 2h1v1h-1zM2 3h1v1h-1zM7 3h1v1h-1zM12 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM7 5h3v1h-3zM1 6h2v1h-2zM6 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM3 7h2v1h-2zM6 7h1v1h-1zM10 7h1v1h-1zM12 7h2v1h-2zM2 8h2v1h-2zM6 8h1v1h-1zM10 8h1v1h-1zM13 8h2v1h-2zM2 9h3v1h-3zM6 9h1v1h-1zM10 9h1v1h-1zM12 9h3v1h-3zM7 10h4v1h-4zM14 10h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM3 13h1v1h-1zM7 13h3v1h-3zM12 13h1v1h-1zM7 14h1v1h-1zM11 14h1v1h-1zM4 15h1v1h-1zM13 15h1v1h-1z"/><path fill="#ffb195" d="M4 2h2v1h-2zM12 2h1v1h-1zM3 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM14 4h1v1h-1zM2 5h1v1h-1zM14 5h1v1h-1zM7 6h3v1h-3zM2 7h1v1h-1zM14 7h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1z"/><path fill="#965049" d="M13 2h1v1h-1zM4 3h1v1h-1zM8 3h2v1h-2zM14 3h1v1h-1zM15 4h1v1h-1zM15 5h1v1h-1zM15 6h1v1h-1zM4 8h1v1h-1zM12 8h1v1h-1zM1 10h2v1h-2zM6 10h1v1h-1zM15 10h1v1h-1zM1 11h2v1h-2zM7 11h3v1h-3zM14 11h2v1h-2zM1 12h1v1h-1zM3 12h1v1h-1zM14 12h2v1h-2zM2 13h1v1h-1zM4 13h1v1h-1zM13 13h2v1h-2zM3 14h3v1h-3zM12 14h3v1h-3zM5 15h2v1h-2zM10 15h3v1h-3z"/></svg></span><div><p class="entry">射击强化　<strong>可升级</strong></p><h3>弱点增伤</h3><p>命中弱点时额外增伤<br><b>每级增加35%基础伤害</b></p></div></article>
-<article data-card="26"><span class="stamp inset" style="--shade:var(--fast)"><svg role="img" aria-label="过关修补的像素图标" data-sprite="Repair" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#64f6c8" d="M6 0h5v1h-5zM5 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM1 4h4v1h-4zM11 4h5v1h-5zM0 5h1v1h-1zM16 5h1v1h-1zM0 6h1v1h-1zM16 6h1v1h-1zM1 7h3v1h-3zM9 7h1v1h-1zM12 7h4v1h-4zM5 8h1v1h-1zM9 8h2v1h-2zM5 9h1v1h-1zM9 9h1v1h-1zM2 10h1v1h-1zM6 10h4v1h-4zM13 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM2 12h2v1h-2zM3 13h2v1h-2zM14 13h2v1h-2zM3 14h1v1h-1zM5 14h9v1h-9zM6 15h1v1h-1zM11 15h2v1h-2z"/><path fill="#a9f8d6" d="M6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM15 5h1v1h-1zM1 6h1v1h-1zM15 6h1v1h-1zM4 7h2v1h-2zM10 7h2v1h-2zM8 8h1v1h-1zM6 9h1v1h-1zM2 11h1v1h-1zM2 13h1v1h-1zM4 14h1v1h-1zM14 14h1v1h-1zM5 15h1v1h-1zM7 15h4v1h-4z"/><path fill="#fffbe9" d="M7 1h3v1h-3zM7 2h3v1h-3zM7 3h3v1h-3zM6 4h5v1h-5zM2 5h13v1h-13zM2 6h13v1h-13zM6 7h3v1h-3zM6 8h2v1h-2zM7 9h2v1h-2zM14 9h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1z"/><path fill="#3f988b" d="M11 1h1v1h-1zM11 2h1v1h-1zM11 3h1v1h-1zM3 8h2v1h-2zM11 8h2v1h-2zM10 9h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM3 11h1v1h-1zM6 11h4v1h-4zM15 14h1v1h-1zM13 15h1v1h-1zM7 16h4v1h-4z"/><path fill="#2f6369" d="M11 16h1v1h-1z"/></svg></span><div><p class="entry">生存强化　<strong>可升级</strong></p><h3>过关修补</h3><p>过关时额外恢复生命<br><b>每级恢复6点</b></p></div></article>
-<article data-card="5"><span class="stamp" style="--shade:var(--sun)"><svg role="img" aria-label="近距增伤的像素图标" data-sprite="CloseMail" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#1e2b46" d="M2 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM11 5h1v1h-1zM15 5h1v1h-1zM0 6h2v1h-2zM6 6h1v1h-1zM10 6h1v1h-1zM15 6h2v1h-2zM0 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM16 8h1v1h-1zM0 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM16 9h1v1h-1zM0 10h2v1h-2zM6 10h1v1h-1zM10 10h1v1h-1zM15 10h2v1h-2zM1 11h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM15 11h1v1h-1zM1 12h1v1h-1zM4 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM2 14h1v1h-1zM14 14h1v1h-1z"/><path fill="#fffbe9" d="M8 2h1v1h-1zM2 3h1v1h-1zM7 3h3v1h-3zM14 3h1v1h-1zM2 4h1v1h-1zM8 4h1v1h-1zM14 4h1v1h-1zM2 5h1v1h-1zM14 5h1v1h-1zM3 6h1v1h-1zM13 6h1v1h-1zM3 7h2v1h-2zM12 7h2v1h-2zM3 8h2v1h-2zM12 8h2v1h-2zM8 12h1v1h-1zM7 13h3v1h-3zM8 14h1v1h-1z"/><path fill="#ff7652" d="M3 4h1v1h-1zM13 4h1v1h-1zM4 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM6 7h1v1h-1zM10 7h1v1h-1zM15 7h1v1h-1zM1 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM15 8h1v1h-1zM1 9h4v1h-4zM12 9h4v1h-4zM2 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM14 11h1v1h-1z"/><path fill="#ffb195" d="M3 5h1v1h-1zM13 5h1v1h-1zM4 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1z"/><path fill="#c22e39" d="M5 9h2v1h-2zM10 9h2v1h-2zM3 10h2v1h-2zM12 10h2v1h-2zM3 11h2v1h-2zM12 11h2v1h-2zM2 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM14 13h1v1h-1z"/><path fill="#732c3f" d="M5 10h1v1h-1zM11 10h1v1h-1zM3 12h1v1h-1zM13 12h1v1h-1z"/></svg></span><div><p class="entry">射击强化</p><h3>近距增伤</h3><p>直击9米内的敌人<br><b>伤害提高35%</b></p></div></article>
-<article data-card="7"><span class="stamp" style="--shade:var(--sun)"><svg role="img" aria-label="快速连射的像素图标" data-sprite="Stopwatch" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#1e2b46" d="M7 0h5v1h-5zM7 1h1v1h-1zM11 1h1v1h-1zM3 2h3v1h-3zM8 2h3v1h-3zM13 2h2v1h-2zM3 3h1v1h-1zM6 3h7v1h-7zM15 3h1v1h-1zM4 4h2v1h-2zM13 4h2v1h-2zM3 5h1v1h-1zM8 5h1v1h-1zM14 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM15 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM15 7h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM8 8h3v1h-3zM13 8h1v1h-1zM15 8h1v1h-1zM2 9h1v1h-1zM9 9h2v1h-2zM15 9h1v1h-1zM2 10h1v1h-1zM14 10h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM15 11h1v1h-1zM4 12h1v1h-1zM15 12h1v1h-1zM5 13h2v1h-2zM13 13h1v1h-1zM7 14h6v1h-6z"/><path fill="#fffbe9" d="M8 1h2v1h-2zM4 3h1v1h-1zM13 3h1v1h-1zM6 4h5v1h-5zM4 5h4v1h-4zM9 5h3v1h-3zM3 6h5v1h-5zM9 6h4v1h-4zM3 7h5v1h-5zM9 7h4v1h-4zM3 8h1v1h-1zM5 8h3v1h-3zM11 8h2v1h-2zM3 9h6v1h-6zM11 9h2v1h-2zM3 10h9v1h-9zM4 11h4v1h-4zM9 11h2v1h-2zM1 15h9v1h-9z"/><path fill="#ff7652" d="M10 1h1v1h-1zM5 3h1v1h-1zM14 3h1v1h-1zM11 4h2v1h-2zM12 5h2v1h-2zM13 6h2v1h-2zM13 7h2v1h-2zM14 8h1v1h-1zM13 9h2v1h-2zM12 10h2v1h-2zM11 11h3v1h-3zM5 12h9v1h-9z"/><path fill="#c22e39" d="M14 11h1v1h-1zM14 12h1v1h-1zM7 13h6v1h-6zM3 16h6v1h-6z"/></svg></span><div><p class="entry">射击强化</p><h3>快速连射</h3><p>射击间隔缩短22%<br><b>换弹时间缩短15%</b></p></div></article>
-<article data-card="8"><span class="stamp" style="--shade:var(--fast)"><svg role="img" aria-label="过关护盾的像素图标" data-sprite="Bubble" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M14 0h1v1h-1zM13 1h3v1h-3zM12 2h5v1h-5zM2 3h7v1h-7zM13 3h3v1h-3zM2 4h2v1h-2zM14 4h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM2 7h1v1h-1zM5 7h5v1h-5zM2 8h1v1h-1z"/><path fill="#1e2b46" d="M2 2h10v1h-10zM1 3h1v1h-1zM1 4h1v1h-1zM6 4h3v1h-3zM13 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM4 6h3v1h-3zM8 6h3v1h-3zM13 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM4 8h3v1h-3zM8 8h3v1h-3zM13 8h1v1h-1zM2 9h1v1h-1zM6 9h1v1h-1zM8 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM6 10h3v1h-3zM11 10h1v1h-1zM4 11h1v1h-1zM10 11h1v1h-1zM5 12h1v1h-1zM9 12h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM7 14h1v1h-1z"/><path fill="#ffcb47" d="M9 3h4v1h-4zM9 4h2v1h-2zM9 5h2v1h-2zM4 9h2v1h-2zM7 9h1v1h-1zM4 10h2v1h-2zM5 11h3v1h-3zM6 12h1v1h-1z"/><path fill="#ffe08f" d="M4 4h2v1h-2zM3 5h3v1h-3zM3 6h1v1h-1zM3 7h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM3 9h1v1h-1z"/><path fill="#d46928" d="M11 4h2v1h-2zM11 5h2v1h-2zM11 6h2v1h-2zM11 7h2v1h-2zM11 8h2v1h-2zM9 9h3v1h-3zM9 10h2v1h-2zM8 11h2v1h-2zM7 12h2v1h-2zM7 13h1v1h-1z"/></svg></span><div><p class="entry">生存强化</p><h3>过关护盾</h3><p>立即获得30点护盾<br><b>每过一关再得15点</b></p></div></article>
-<article data-card="10"><span class="stamp" style="--shade:var(--fast)"><svg role="img" aria-label="生命提升的像素图标" data-sprite="Moon" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#1e2b46" d="M12 0h3v1h-3zM12 1h1v1h-1zM14 1h1v1h-1zM3 2h4v1h-4zM10 2h3v1h-3zM14 2h3v1h-3zM2 3h1v1h-1zM7 3h1v1h-1zM9 3h2v1h-2zM16 3h1v1h-1zM1 4h1v1h-1zM8 4h1v1h-1zM10 4h3v1h-3zM14 4h3v1h-3zM0 5h1v1h-1zM12 5h1v1h-1zM14 5h2v1h-2zM0 6h1v1h-1zM12 6h3v1h-3zM16 6h1v1h-1zM0 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM16 8h1v1h-1zM1 9h1v1h-1zM15 9h1v1h-1zM2 10h1v1h-1zM14 10h1v1h-1zM3 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM12 12h1v1h-1zM5 13h1v1h-1zM11 13h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM8 16h1v1h-1z"/><path fill="#fffbe9" d="M13 1h1v1h-1zM13 2h1v1h-1zM3 3h3v1h-3zM11 3h5v1h-5zM2 4h3v1h-3zM1 5h2v1h-2zM1 6h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1z"/><path fill="#ffb195" d="M6 3h1v1h-1zM13 4h1v1h-1zM3 5h2v1h-2zM2 6h4v1h-4zM2 7h3v1h-3zM2 9h1v1h-1z"/><path fill="#ff7652" d="M5 4h3v1h-3zM9 4h1v1h-1zM5 5h7v1h-7zM13 5h1v1h-1zM6 6h6v1h-6zM5 7h8v1h-8zM2 8h10v1h-10zM3 9h9v1h-9zM3 10h8v1h-8zM4 11h5v1h-5zM5 12h4v1h-4zM6 13h3v1h-3zM7 14h1v1h-1z"/><path fill="#c22e39" d="M15 6h1v1h-1zM13 7h3v1h-3zM12 8h4v1h-4zM12 9h3v1h-3zM11 10h3v1h-3zM9 11h4v1h-4zM9 12h3v1h-3zM9 13h2v1h-2zM8 14h2v1h-2zM8 15h1v1h-1z"/></svg></span><div><p class="entry">生存强化　<strong>可升级</strong></p><h3>生命提升</h3><p>生命上限增加35点<br><b>同时恢复35点生命</b></p></div></article>
-<article data-card="11"><span class="stamp" style="--shade:var(--fast)"><svg role="img" aria-label="伤害减免的像素图标" data-sprite="Umbrella" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#1e2b46" d="M2 0h13v1h-13zM1 1h1v1h-1zM15 1h1v1h-1zM1 2h1v1h-1zM15 2h1v1h-1zM1 3h1v1h-1zM15 3h1v1h-1zM1 4h1v1h-1zM3 4h11v1h-11zM15 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM2 7h2v1h-2zM13 7h2v1h-2zM3 8h1v1h-1zM13 8h1v1h-1zM3 9h1v1h-1zM13 9h1v1h-1zM3 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM12 11h1v1h-1zM5 12h1v1h-1zM11 12h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM8 15h1v1h-1z"/><path fill="#fffbe9" d="M2 1h12v1h-12zM2 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM4 5h5v1h-5zM4 6h2v1h-2zM4 7h1v1h-1zM4 8h1v1h-1zM4 9h1v1h-1z"/><path fill="#ffcb47" d="M14 1h1v1h-1zM9 2h5v1h-5zM5 3h9v1h-9zM9 5h4v1h-4zM9 6h3v1h-3zM7 7h5v1h-5zM7 8h4v1h-4zM6 9h4v1h-4zM5 10h5v1h-5zM5 11h4v1h-4zM6 12h3v1h-3zM7 13h1v1h-1z"/><path fill="#ffe08f" d="M3 2h6v1h-6zM3 3h2v1h-2zM2 5h1v1h-1zM2 6h1v1h-1zM6 6h3v1h-3zM5 7h2v1h-2zM5 8h2v1h-2zM5 9h1v1h-1zM4 10h1v1h-1z"/><path fill="#d46928" d="M14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM12 7h1v1h-1zM11 8h2v1h-2zM10 9h3v1h-3zM10 10h3v1h-3zM9 11h3v1h-3zM9 12h2v1h-2zM8 13h2v1h-2zM8 14h1v1h-1z"/></svg></span><div><p class="entry">生存强化</p><h3>伤害减免</h3><p>受到的伤害减少18%<br><b>对护盾和生命都有效</b></p></div></article>
+<article data-card="17"><span class="icon inset" style="--shade:var(--cyan)"><svg role="img" aria-label="旋转护刃的像素图标" data-sprite="Orbit" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#58ffdf" d="M4 0h3v1h-3zM3 1h1v1h-1zM9 1h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1zM15 4h1v1h-1zM7 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM5 7h1v1h-1zM11 7h1v1h-1zM16 7h1v1h-1zM1 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM5 9h1v1h-1zM11 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM9 11h1v1h-1zM1 12h1v1h-1zM9 12h1v1h-1zM9 13h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM7 15h1v1h-1zM13 15h1v1h-1zM10 16h3v1h-3z"/><path fill="#a3fde3" d="M7 0h2v1h-2zM8 1h1v1h-1zM9 2h1v1h-1zM9 3h1v1h-1zM14 4h1v1h-1zM8 5h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM3 7h1v1h-1zM15 7h1v1h-1zM2 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM8 11h1v1h-1zM2 12h1v1h-1zM7 13h1v1h-1zM7 14h1v1h-1zM8 15h1v1h-1zM8 16h2v1h-2z"/><path fill="#fffbe9" d="M4 1h4v1h-4zM7 2h2v1h-2zM8 3h1v1h-1zM8 4h1v1h-1zM15 5h1v1h-1zM15 6h1v1h-1zM4 7h1v1h-1zM13 7h2v1h-2zM3 8h2v1h-2zM8 8h1v1h-1zM12 8h2v1h-2zM2 9h2v1h-2zM12 9h1v1h-1zM1 10h1v1h-1zM1 11h1v1h-1zM8 12h1v1h-1zM8 13h1v1h-1zM8 14h2v1h-2zM9 15h4v1h-4z"/><path fill="#399d98" d="M4 2h2v1h-2zM10 2h1v1h-1zM10 3h1v1h-1zM9 4h1v1h-1zM9 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM2 7h1v1h-1zM12 7h1v1h-1zM5 8h1v1h-1zM11 8h1v1h-1zM4 9h1v1h-1zM14 9h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM7 11h1v1h-1zM7 12h1v1h-1zM6 13h1v1h-1zM6 14h1v1h-1zM11 14h2v1h-2z"/><path fill="#1e2b46" d="M7 6h3v1h-3zM6 7h1v1h-1zM10 7h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM7 10h3v1h-3z"/><path fill="#ffcb47" d="M7 7h3v1h-3zM7 8h1v1h-1zM9 8h1v1h-1zM7 9h3v1h-3z"/></svg></span><div><p class="entry">联动强化</p><h3>旋转护刃</h3><p>两片护刃绕身旋转<br><b>碰到敌人造成38伤害</b></p></div></article>
+<article data-card="18"><span class="icon inset" style="--shade:var(--cyan)"><svg role="img" aria-label="火焰脚印的像素图标" data-sprite="Trail" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#ffcb47" d="M11 0h1v1h-1zM2 2h1v1h-1zM10 8h1v1h-1zM9 9h2v1h-2zM4 10h1v1h-1zM8 10h1v1h-1zM3 11h3v1h-3zM7 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM11 12h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM8 13h3v1h-3zM4 14h1v1h-1z"/><path fill="#ff7840" d="M7 1h1v1h-1zM7 2h1v1h-1zM7 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM5 5h2v1h-2zM10 5h1v1h-1zM14 5h1v1h-1zM4 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM3 7h1v1h-1zM9 7h4v1h-4zM15 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM8 8h2v1h-2zM11 8h1v1h-1zM15 8h1v1h-1zM1 9h1v1h-1zM3 9h3v1h-3zM8 9h1v1h-1zM15 9h1v1h-1zM1 10h1v1h-1zM5 10h3v1h-3zM14 10h1v1h-1zM0 11h1v1h-1zM6 11h1v1h-1zM13 11h2v1h-2zM0 12h1v1h-1zM6 12h1v1h-1zM13 12h1v1h-1zM1 13h1v1h-1zM6 13h2v1h-2zM11 13h1v1h-1zM2 14h2v1h-2zM5 14h2v1h-2zM10 14h3v1h-3z"/><path fill="#ffb28c" d="M11 1h1v1h-1zM8 2h1v1h-1zM2 3h1v1h-1zM8 3h2v1h-2zM7 4h1v1h-1zM9 4h1v1h-1zM7 5h1v1h-1zM13 5h1v1h-1zM5 6h2v1h-2zM9 6h1v1h-1zM14 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM8 7h1v1h-1zM13 7h2v1h-2zM4 8h1v1h-1zM7 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM2 9h1v1h-1zM6 9h2v1h-2zM11 9h1v1h-1zM14 9h1v1h-1zM2 10h2v1h-2zM11 10h1v1h-1zM13 10h1v1h-1zM1 11h1v1h-1zM12 11h1v1h-1zM1 12h1v1h-1zM12 12h1v1h-1z"/><path fill="#fffbe9" d="M8 4h1v1h-1zM8 5h2v1h-2zM7 6h2v1h-2zM5 7h1v1h-1zM7 7h1v1h-1zM5 8h2v1h-2zM13 8h1v1h-1zM12 9h2v1h-2zM9 10h2v1h-2zM12 10h1v1h-1zM2 11h1v1h-1zM8 11h4v1h-4zM3 12h2v1h-2zM8 12h3v1h-3zM3 13h2v1h-2z"/><path fill="#96513f" d="M14 12h1v1h-1zM12 13h2v1h-2zM1 14h1v1h-1zM7 14h3v1h-3zM3 15h3v1h-3z"/><path fill="#5c3e42" d="M8 15h5v1h-5z"/></svg></span><div><p class="entry">联动强化</p><h3>火焰脚印</h3><p>移动留下1.5秒火路<br><b>敌人踩上每0.35秒受22伤害</b></p></div></article>
+<article data-card="19"><span class="icon inset" style="--shade:var(--cyan)"><svg role="img" aria-label="弱点落雷的像素图标" data-sprite="Thunder" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#d3b4ff" d="M7 0h1v1h-1zM10 0h1v1h-1zM8 1h1v1h-1zM8 2h1v1h-1zM9 3h1v1h-1zM5 4h1v1h-1zM13 4h1v1h-1zM5 5h1v1h-1zM8 5h2v1h-2zM2 6h1v1h-1zM6 6h1v1h-1zM14 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM13 7h1v1h-1zM8 8h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM0 11h4v1h-4zM5 11h1v1h-1zM11 11h1v1h-1zM13 11h4v1h-4zM6 12h1v1h-1zM10 12h1v1h-1zM3 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM2 14h1v1h-1zM14 14h1v1h-1zM1 15h1v1h-1zM8 15h1v1h-1zM15 15h1v1h-1zM8 16h1v1h-1z"/><path fill="#e6d3f5" d="M8 0h1v1h-1zM9 1h1v1h-1zM9 2h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM15 6h1v1h-1zM2 7h1v1h-1zM14 7h1v1h-1zM8 9h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM6 11h1v1h-1zM10 11h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM4 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM3 14h1v1h-1zM13 14h1v1h-1zM2 15h1v1h-1zM14 15h1v1h-1z"/><path fill="#fffbe9" d="M9 0h1v1h-1zM10 1h1v1h-1zM10 2h2v1h-2zM11 3h2v1h-2zM7 4h6v1h-6zM6 5h2v1h-2zM8 6h1v1h-1zM8 7h1v1h-1zM8 10h1v1h-1zM7 11h3v1h-3zM8 12h1v1h-1z"/><path fill="#7e73aa" d="M11 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1zM14 4h1v1h-1zM10 5h4v1h-4zM9 6h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM8 14h1v1h-1z"/><path fill="#4f507a" d="M14 5h1v1h-1z"/></svg></span><div><p class="entry">联动强化</p><h3>弱点落雷</h3><p>主弹命中弱点立刻落雷<br><b>周围敌人受50%主弹伤害</b></p></div></article>
+<article data-card="20"><span class="icon inset" style="--shade:var(--cyan)"><svg role="img" aria-label="支援机的像素图标" data-sprite="Drone" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M7 1h3v1h-3zM2 4h2v1h-2zM13 4h2v1h-2zM8 10h1v1h-1z"/><path fill="#ffe08f" d="M3 2h1v1h-1zM7 2h3v1h-3zM13 2h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM7 5h3v1h-3zM6 7h1v1h-1zM10 7h1v1h-1z"/><path fill="#ffcb47" d="M6 2h1v1h-1zM10 2h1v1h-1zM1 3h4v1h-4zM6 3h5v1h-5zM12 3h4v1h-4zM0 4h1v1h-1zM5 4h7v1h-7zM16 4h1v1h-1zM5 5h2v1h-2zM10 5h2v1h-2zM3 6h2v1h-2zM6 6h5v1h-5zM12 6h2v1h-2zM4 7h2v1h-2zM11 7h2v1h-2zM4 8h1v1h-1zM12 8h1v1h-1zM4 9h1v1h-1zM12 9h1v1h-1zM4 10h1v1h-1zM12 10h1v1h-1z"/><path fill="#968043" d="M0 5h1v1h-1zM16 5h1v1h-1zM1 6h2v1h-2zM5 6h1v1h-1zM11 6h1v1h-1zM14 6h2v1h-2zM5 8h1v1h-1zM11 8h1v1h-1zM5 9h1v1h-1zM11 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM4 11h2v1h-2zM11 11h2v1h-2zM5 12h2v1h-2zM10 12h2v1h-2zM6 13h5v1h-5z"/><path fill="#12213e" d="M1 5h1v1h-1zM4 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM7 7h3v1h-3zM6 8h5v1h-5zM6 9h1v1h-1zM10 9h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM6 11h1v1h-1zM10 11h1v1h-1zM7 12h3v1h-3z"/><path fill="#71dbff" d="M2 5h2v1h-2zM13 5h2v1h-2zM7 9h3v1h-3zM7 10h1v1h-1zM9 10h1v1h-1zM7 11h3v1h-3zM6 14h1v1h-1zM10 14h1v1h-1zM6 15h1v1h-1zM10 15h1v1h-1z"/><path fill="#5c5744" d="M3 7h1v1h-1zM13 7h1v1h-1zM5 13h1v1h-1zM11 13h1v1h-1z"/></svg></span><div><p class="entry">联动强化</p><h3>支援机</h3><p>自动攻击12米内的敌人<br><b>每0.8秒攻击一次，伤害24</b></p></div></article>
+<article data-card="11"><span class="icon inset" style="--shade:var(--cyan)"><svg role="img" aria-label="连锁闪电的像素图标" data-sprite="Arc" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#71dbff" d="M2 0h3v1h-3zM14 0h1v1h-1zM1 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM2 2h2v1h-2zM10 2h2v1h-2zM1 3h1v1h-1zM9 3h1v1h-1zM2 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM5 5h1v1h-1zM11 5h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM6 7h1v1h-1zM10 7h3v1h-3zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM13 10h3v1h-3zM6 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM13 12h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM2 15h2v1h-2zM1 16h1v1h-1z"/><path fill="#fffbe9" d="M11 0h1v1h-1zM3 1h2v1h-2zM1 2h1v1h-1zM4 2h1v1h-1zM9 4h1v1h-1zM8 5h1v1h-1zM8 6h6v1h-6zM7 7h2v1h-2zM10 9h1v1h-1zM9 10h1v1h-1zM7 11h1v1h-1zM14 11h2v1h-2zM6 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM5 13h1v1h-1zM4 14h1v1h-1z"/><path fill="#b0e9f5" d="M12 0h2v1h-2zM2 1h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM2 3h3v1h-3zM10 3h2v1h-2zM10 4h1v1h-1zM9 5h2v1h-2zM9 7h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM9 9h1v1h-1zM8 10h1v1h-1zM8 11h1v1h-1zM13 11h1v1h-1zM7 12h1v1h-1zM6 13h1v1h-1zM12 13h3v1h-3z"/><path fill="#4789aa" d="M5 1h1v1h-1zM14 1h1v1h-1zM5 2h1v1h-1zM13 2h1v1h-1zM5 3h1v1h-1zM12 3h1v1h-1zM3 4h2v1h-2zM12 4h1v1h-1zM4 5h1v1h-1zM14 6h1v1h-1zM13 7h1v1h-1zM7 8h2v1h-2zM7 9h1v1h-1zM16 11h1v1h-1zM16 12h1v1h-1zM15 13h1v1h-1zM13 14h2v1h-2zM2 16h1v1h-1z"/></svg></span><div><p class="entry">联动强化　<strong>可升级</strong></p><h3>连锁闪电</h3><p>主弹命中，电击6米内另一敌<br><b>每级50%基础伤害</b></p></div></article>
+<article data-card="12"><span class="icon inset" style="--shade:var(--cyan)"><svg role="img" aria-label="击杀爆炸的像素图标" data-sprite="DeathBurst" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M7 0h1v1h-1zM3 1h1v1h-1zM7 2h1v1h-1zM6 3h3v1h-3zM5 4h6v1h-6zM4 5h8v1h-8zM3 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM3 8h1v1h-1zM11 8h1v1h-1zM4 9h2v1h-2zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM5 10h6v1h-6zM6 11h4v1h-4z"/><path fill="#ffcb47" d="M6 1h1v1h-1zM8 1h1v1h-1zM13 1h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM13 2h1v1h-1zM2 3h4v1h-4zM9 3h3v1h-3zM3 4h1v1h-1zM1 5h3v1h-3zM14 5h2v1h-2zM1 6h2v1h-2zM4 6h2v1h-2zM11 6h2v1h-2zM15 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM12 7h3v1h-3zM2 8h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM2 12h2v1h-2zM7 12h4v1h-4zM14 12h2v1h-2zM1 13h1v1h-1zM3 13h1v1h-1zM7 13h1v1h-1zM12 13h1v1h-1zM10 14h1v1h-1zM9 15h1v1h-1z"/><path fill="#ffe08f" d="M7 1h1v1h-1zM3 2h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM12 5h2v1h-2zM13 6h2v1h-2zM2 7h1v1h-1zM5 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM4 10h1v1h-1zM12 10h2v1h-2zM5 11h1v1h-1zM10 11h1v1h-1zM6 12h1v1h-1zM9 14h1v1h-1z"/><path fill="#968043" d="M13 3h1v1h-1zM12 4h1v1h-1zM0 6h1v1h-1zM16 6h1v1h-1zM15 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM2 10h1v1h-1zM15 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM4 12h2v1h-2zM11 12h2v1h-2zM2 13h1v1h-1zM5 13h2v1h-2zM8 13h3v1h-3zM15 13h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM10 15h1v1h-1zM9 16h1v1h-1z"/><path fill="#12213e" d="M6 6h5v1h-5zM5 7h2v1h-2zM8 7h1v1h-1zM10 7h2v1h-2zM6 8h5v1h-5zM6 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1z"/></svg></span><div><p class="entry">联动强化　<strong>可升级</strong></p><h3>击杀爆炸</h3><p>击败敌人，周围3米爆炸<br><b>每级60伤害，爆炸不连锁</b></p></div></article>
+<article data-card="13"><span class="icon inset" style="--shade:var(--fast)"><svg role="img" aria-label="屏障的像素图标" data-sprite="Barrier" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#71dbff" d="M7 0h3v1h-3zM5 1h2v1h-2zM10 1h2v1h-2zM2 2h3v1h-3zM12 2h3v1h-3zM1 3h1v1h-1zM5 3h2v1h-2zM10 3h2v1h-2zM1 4h1v1h-1zM4 4h1v1h-1zM12 4h1v1h-1zM1 5h1v1h-1zM4 5h1v1h-1zM7 5h1v1h-1zM12 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM12 6h1v1h-1zM2 7h2v1h-2zM7 7h1v1h-1zM13 7h2v1h-2zM2 8h1v1h-1zM7 8h1v1h-1zM14 8h1v1h-1zM3 9h2v1h-2zM7 9h1v1h-1zM12 9h2v1h-2zM3 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM6 12h1v1h-1zM10 12h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM8 15h1v1h-1z"/><path fill="#fffbe9" d="M7 1h3v1h-3zM5 2h7v1h-7zM3 3h2v1h-2zM12 3h2v1h-2zM3 4h1v1h-1zM13 4h1v1h-1zM3 5h1v1h-1zM8 5h2v1h-2zM13 5h1v1h-1zM3 6h1v1h-1zM8 6h2v1h-2zM13 6h1v1h-1zM8 7h1v1h-1zM3 8h1v1h-1zM8 8h1v1h-1zM13 8h1v1h-1zM8 9h1v1h-1zM8 10h2v1h-2zM4 11h1v1h-1zM12 11h1v1h-1zM5 12h1v1h-1zM11 12h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM8 14h1v1h-1z"/><path fill="#b0e9f5" d="M2 3h1v1h-1zM14 3h1v1h-1zM2 4h1v1h-1zM14 4h1v1h-1zM2 5h1v1h-1zM14 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM14 6h1v1h-1zM4 10h1v1h-1zM7 10h1v1h-1zM12 10h1v1h-1z"/><path fill="#4789aa" d="M7 3h3v1h-3zM15 3h1v1h-1zM5 4h1v1h-1zM11 4h1v1h-1zM15 4h1v1h-1zM15 5h1v1h-1zM15 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM4 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM2 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM13 10h1v1h-1zM3 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM12 12h1v1h-1zM5 13h1v1h-1zM11 13h1v1h-1zM6 14h1v1h-1zM7 15h1v1h-1zM8 16h1v1h-1z"/></svg></span><div><p class="entry">生存强化</p><h3>屏障</h3><p>每关挡住第一次受伤<br><b>进入下一关时恢复</b></p></div></article>
+<article data-card="14"><span class="icon inset" style="--shade:var(--sun)"><svg role="img" aria-label="火力提升的像素图标" data-sprite="Power" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M8 0h1v1h-1zM8 1h1v1h-1zM7 2h3v1h-3zM7 3h4v1h-4zM6 4h6v1h-6zM5 5h8v1h-8zM4 6h10v1h-10zM7 7h3v1h-3zM7 8h3v1h-3zM8 9h1v1h-1zM8 10h1v1h-1zM8 11h1v1h-1zM2 13h1v1h-1zM14 13h1v1h-1z"/><path fill="#ff7652" d="M7 1h1v1h-1zM9 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM5 3h1v1h-1zM11 3h1v1h-1zM4 4h1v1h-1zM12 4h1v1h-1zM3 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM5 7h2v1h-2zM10 7h4v1h-4zM15 7h1v1h-1zM0 8h5v1h-5zM10 8h7v1h-7zM6 9h2v1h-2zM10 9h1v1h-1zM6 10h2v1h-2zM10 10h1v1h-1zM6 11h2v1h-2zM10 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM6 12h3v1h-3zM10 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM1 13h1v1h-1zM6 13h4v1h-4zM13 13h1v1h-1zM2 14h1v1h-1zM7 14h2v1h-2zM14 14h1v1h-1zM8 15h2v1h-2zM8 16h1v1h-1z"/><path fill="#ffb195" d="M6 3h1v1h-1zM5 4h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM2 7h3v1h-3zM14 7h1v1h-1zM9 9h1v1h-1zM9 10h1v1h-1zM9 11h1v1h-1zM2 12h1v1h-1zM9 12h1v1h-1zM14 12h1v1h-1z"/><path fill="#965049" d="M5 8h2v1h-2zM5 9h1v1h-1zM11 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM5 12h1v1h-1zM11 12h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM10 13h2v1h-2zM15 13h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM5 14h2v1h-2zM9 14h3v1h-3zM13 14h1v1h-1zM15 14h1v1h-1zM2 15h1v1h-1zM6 15h2v1h-2zM10 15h1v1h-1zM14 15h1v1h-1z"/></svg></span><div><p class="entry">射击强化　<strong>可升级</strong></p><h3>火力提升</h3><p>每级直击伤害+15%<br><b>按基础伤害计算</b></p></div></article>
+<article data-card="15"><span class="icon inset" style="--shade:var(--sun)"><svg role="img" aria-label="弱点增伤的像素图标" data-sprite="Precision" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M7 0h3v1h-3zM7 1h3v1h-3zM8 2h2v1h-2zM0 7h2v1h-2zM7 7h3v1h-3zM15 7h2v1h-2zM0 8h2v1h-2zM8 8h1v1h-1zM15 8h2v1h-2zM0 9h2v1h-2zM7 9h3v1h-3zM15 9h2v1h-2zM8 14h2v1h-2zM7 15h3v1h-3zM7 16h3v1h-3z"/><path fill="#ff7652" d="M4 1h3v1h-3zM10 1h3v1h-3zM3 2h1v1h-1zM7 2h1v1h-1zM11 2h1v1h-1zM2 3h1v1h-1zM7 3h1v1h-1zM12 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM7 5h3v1h-3zM1 6h2v1h-2zM6 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM3 7h2v1h-2zM6 7h1v1h-1zM10 7h1v1h-1zM12 7h2v1h-2zM2 8h2v1h-2zM6 8h1v1h-1zM10 8h1v1h-1zM13 8h2v1h-2zM2 9h3v1h-3zM6 9h1v1h-1zM10 9h1v1h-1zM12 9h3v1h-3zM7 10h4v1h-4zM14 10h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM3 13h1v1h-1zM7 13h3v1h-3zM12 13h1v1h-1zM7 14h1v1h-1zM11 14h1v1h-1zM4 15h1v1h-1zM13 15h1v1h-1z"/><path fill="#ffb195" d="M4 2h2v1h-2zM12 2h1v1h-1zM3 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM14 4h1v1h-1zM2 5h1v1h-1zM14 5h1v1h-1zM7 6h3v1h-3zM2 7h1v1h-1zM14 7h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1z"/><path fill="#965049" d="M13 2h1v1h-1zM4 3h1v1h-1zM8 3h2v1h-2zM14 3h1v1h-1zM15 4h1v1h-1zM15 5h1v1h-1zM15 6h1v1h-1zM4 8h1v1h-1zM12 8h1v1h-1zM1 10h2v1h-2zM6 10h1v1h-1zM15 10h1v1h-1zM1 11h2v1h-2zM7 11h3v1h-3zM14 11h2v1h-2zM1 12h1v1h-1zM3 12h1v1h-1zM14 12h2v1h-2zM2 13h1v1h-1zM4 13h1v1h-1zM13 13h2v1h-2zM3 14h3v1h-3zM12 14h3v1h-3zM5 15h2v1h-2zM10 15h3v1h-3z"/></svg></span><div><p class="entry">射击强化　<strong>可升级</strong></p><h3>弱点增伤</h3><p>命中弱点时额外增伤<br><b>每级增加35%基础伤害</b></p></div></article>
+<article data-card="16"><span class="icon inset" style="--shade:var(--fast)"><svg role="img" aria-label="过关修补的像素图标" data-sprite="Repair" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#64f6c8" d="M6 0h5v1h-5zM5 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM1 4h4v1h-4zM11 4h5v1h-5zM0 5h1v1h-1zM16 5h1v1h-1zM0 6h1v1h-1zM16 6h1v1h-1zM1 7h3v1h-3zM9 7h1v1h-1zM12 7h4v1h-4zM5 8h1v1h-1zM9 8h2v1h-2zM5 9h1v1h-1zM9 9h1v1h-1zM2 10h1v1h-1zM6 10h4v1h-4zM13 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM2 12h2v1h-2zM3 13h2v1h-2zM14 13h2v1h-2zM3 14h1v1h-1zM5 14h9v1h-9zM6 15h1v1h-1zM11 15h2v1h-2z"/><path fill="#a9f8d6" d="M6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM15 5h1v1h-1zM1 6h1v1h-1zM15 6h1v1h-1zM4 7h2v1h-2zM10 7h2v1h-2zM8 8h1v1h-1zM6 9h1v1h-1zM2 11h1v1h-1zM2 13h1v1h-1zM4 14h1v1h-1zM14 14h1v1h-1zM5 15h1v1h-1zM7 15h4v1h-4z"/><path fill="#fffbe9" d="M7 1h3v1h-3zM7 2h3v1h-3zM7 3h3v1h-3zM6 4h5v1h-5zM2 5h13v1h-13zM2 6h13v1h-13zM6 7h3v1h-3zM6 8h2v1h-2zM7 9h2v1h-2zM14 9h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1z"/><path fill="#3f988b" d="M11 1h1v1h-1zM11 2h1v1h-1zM11 3h1v1h-1zM3 8h2v1h-2zM11 8h2v1h-2zM10 9h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM3 11h1v1h-1zM6 11h4v1h-4zM15 14h1v1h-1zM13 15h1v1h-1zM7 16h4v1h-4z"/><path fill="#2f6369" d="M11 16h1v1h-1z"/></svg></span><div><p class="entry">生存强化　<strong>可升级</strong></p><h3>过关修补</h3><p>过关时额外恢复生命<br><b>每级恢复6点</b></p></div></article>
+<article data-card="0"><span class="icon" style="--shade:var(--sun)"><svg role="img" aria-label="近距增伤的像素图标" data-sprite="CloseMail" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#1e2b46" d="M2 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM11 5h1v1h-1zM15 5h1v1h-1zM0 6h2v1h-2zM6 6h1v1h-1zM10 6h1v1h-1zM15 6h2v1h-2zM0 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM16 8h1v1h-1zM0 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM16 9h1v1h-1zM0 10h2v1h-2zM6 10h1v1h-1zM10 10h1v1h-1zM15 10h2v1h-2zM1 11h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM15 11h1v1h-1zM1 12h1v1h-1zM4 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM2 14h1v1h-1zM14 14h1v1h-1z"/><path fill="#fffbe9" d="M8 2h1v1h-1zM2 3h1v1h-1zM7 3h3v1h-3zM14 3h1v1h-1zM2 4h1v1h-1zM8 4h1v1h-1zM14 4h1v1h-1zM2 5h1v1h-1zM14 5h1v1h-1zM3 6h1v1h-1zM13 6h1v1h-1zM3 7h2v1h-2zM12 7h2v1h-2zM3 8h2v1h-2zM12 8h2v1h-2zM8 12h1v1h-1zM7 13h3v1h-3zM8 14h1v1h-1z"/><path fill="#ff7652" d="M3 4h1v1h-1zM13 4h1v1h-1zM4 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM6 7h1v1h-1zM10 7h1v1h-1zM15 7h1v1h-1zM1 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM15 8h1v1h-1zM1 9h4v1h-4zM12 9h4v1h-4zM2 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM14 11h1v1h-1z"/><path fill="#ffb195" d="M3 5h1v1h-1zM13 5h1v1h-1zM4 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1z"/><path fill="#c22e39" d="M5 9h2v1h-2zM10 9h2v1h-2zM3 10h2v1h-2zM12 10h2v1h-2zM3 11h2v1h-2zM12 11h2v1h-2zM2 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM14 13h1v1h-1z"/><path fill="#732c3f" d="M5 10h1v1h-1zM11 10h1v1h-1zM3 12h1v1h-1zM13 12h1v1h-1z"/></svg></span><div><p class="entry">射击强化</p><h3>近距增伤</h3><p>直击9米内的敌人<br><b>伤害提高35%</b></p></div></article>
+<article data-card="1"><span class="icon" style="--shade:var(--sun)"><svg role="img" aria-label="快速连射的像素图标" data-sprite="Stopwatch" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#1e2b46" d="M7 0h5v1h-5zM7 1h1v1h-1zM11 1h1v1h-1zM3 2h3v1h-3zM8 2h3v1h-3zM13 2h2v1h-2zM3 3h1v1h-1zM6 3h7v1h-7zM15 3h1v1h-1zM4 4h2v1h-2zM13 4h2v1h-2zM3 5h1v1h-1zM8 5h1v1h-1zM14 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM15 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM15 7h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM8 8h3v1h-3zM13 8h1v1h-1zM15 8h1v1h-1zM2 9h1v1h-1zM9 9h2v1h-2zM15 9h1v1h-1zM2 10h1v1h-1zM14 10h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM15 11h1v1h-1zM4 12h1v1h-1zM15 12h1v1h-1zM5 13h2v1h-2zM13 13h1v1h-1zM7 14h6v1h-6z"/><path fill="#fffbe9" d="M8 1h2v1h-2zM4 3h1v1h-1zM13 3h1v1h-1zM6 4h5v1h-5zM4 5h4v1h-4zM9 5h3v1h-3zM3 6h5v1h-5zM9 6h4v1h-4zM3 7h5v1h-5zM9 7h4v1h-4zM3 8h1v1h-1zM5 8h3v1h-3zM11 8h2v1h-2zM3 9h6v1h-6zM11 9h2v1h-2zM3 10h9v1h-9zM4 11h4v1h-4zM9 11h2v1h-2zM1 15h9v1h-9z"/><path fill="#ff7652" d="M10 1h1v1h-1zM5 3h1v1h-1zM14 3h1v1h-1zM11 4h2v1h-2zM12 5h2v1h-2zM13 6h2v1h-2zM13 7h2v1h-2zM14 8h1v1h-1zM13 9h2v1h-2zM12 10h2v1h-2zM11 11h3v1h-3zM5 12h9v1h-9z"/><path fill="#c22e39" d="M14 11h1v1h-1zM14 12h1v1h-1zM7 13h6v1h-6zM3 16h6v1h-6z"/></svg></span><div><p class="entry">射击强化</p><h3>快速连射</h3><p>射击间隔缩短22%<br><b>换弹时间缩短15%</b></p></div></article>
+<article data-card="2"><span class="icon" style="--shade:var(--fast)"><svg role="img" aria-label="过关护盾的像素图标" data-sprite="Bubble" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M14 0h1v1h-1zM13 1h3v1h-3zM12 2h5v1h-5zM2 3h7v1h-7zM13 3h3v1h-3zM2 4h2v1h-2zM14 4h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM2 7h1v1h-1zM5 7h5v1h-5zM2 8h1v1h-1z"/><path fill="#1e2b46" d="M2 2h10v1h-10zM1 3h1v1h-1zM1 4h1v1h-1zM6 4h3v1h-3zM13 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM4 6h3v1h-3zM8 6h3v1h-3zM13 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM4 8h3v1h-3zM8 8h3v1h-3zM13 8h1v1h-1zM2 9h1v1h-1zM6 9h1v1h-1zM8 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM6 10h3v1h-3zM11 10h1v1h-1zM4 11h1v1h-1zM10 11h1v1h-1zM5 12h1v1h-1zM9 12h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM7 14h1v1h-1z"/><path fill="#ffcb47" d="M9 3h4v1h-4zM9 4h2v1h-2zM9 5h2v1h-2zM4 9h2v1h-2zM7 9h1v1h-1zM4 10h2v1h-2zM5 11h3v1h-3zM6 12h1v1h-1z"/><path fill="#ffe08f" d="M4 4h2v1h-2zM3 5h3v1h-3zM3 6h1v1h-1zM3 7h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM3 9h1v1h-1z"/><path fill="#d46928" d="M11 4h2v1h-2zM11 5h2v1h-2zM11 6h2v1h-2zM11 7h2v1h-2zM11 8h2v1h-2zM9 9h3v1h-3zM9 10h2v1h-2zM8 11h2v1h-2zM7 12h2v1h-2zM7 13h1v1h-1z"/></svg></span><div><p class="entry">生存强化</p><h3>过关护盾</h3><p>立即获得30点护盾<br><b>每过一关再得15点</b></p></div></article>
+<article data-card="3"><span class="icon" style="--shade:var(--fast)"><svg role="img" aria-label="生命提升的像素图标" data-sprite="Moon" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#1e2b46" d="M12 0h3v1h-3zM12 1h1v1h-1zM14 1h1v1h-1zM3 2h4v1h-4zM10 2h3v1h-3zM14 2h3v1h-3zM2 3h1v1h-1zM7 3h1v1h-1zM9 3h2v1h-2zM16 3h1v1h-1zM1 4h1v1h-1zM8 4h1v1h-1zM10 4h3v1h-3zM14 4h3v1h-3zM0 5h1v1h-1zM12 5h1v1h-1zM14 5h2v1h-2zM0 6h1v1h-1zM12 6h3v1h-3zM16 6h1v1h-1zM0 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM16 8h1v1h-1zM1 9h1v1h-1zM15 9h1v1h-1zM2 10h1v1h-1zM14 10h1v1h-1zM3 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM12 12h1v1h-1zM5 13h1v1h-1zM11 13h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM8 16h1v1h-1z"/><path fill="#fffbe9" d="M13 1h1v1h-1zM13 2h1v1h-1zM3 3h3v1h-3zM11 3h5v1h-5zM2 4h3v1h-3zM1 5h2v1h-2zM1 6h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1z"/><path fill="#ffb195" d="M6 3h1v1h-1zM13 4h1v1h-1zM3 5h2v1h-2zM2 6h4v1h-4zM2 7h3v1h-3zM2 9h1v1h-1z"/><path fill="#ff7652" d="M5 4h3v1h-3zM9 4h1v1h-1zM5 5h7v1h-7zM13 5h1v1h-1zM6 6h6v1h-6zM5 7h8v1h-8zM2 8h10v1h-10zM3 9h9v1h-9zM3 10h8v1h-8zM4 11h5v1h-5zM5 12h4v1h-4zM6 13h3v1h-3zM7 14h1v1h-1z"/><path fill="#c22e39" d="M15 6h1v1h-1zM13 7h3v1h-3zM12 8h4v1h-4zM12 9h3v1h-3zM11 10h3v1h-3zM9 11h4v1h-4zM9 12h3v1h-3zM9 13h2v1h-2zM8 14h2v1h-2zM8 15h1v1h-1z"/></svg></span><div><p class="entry">生存强化　<strong>可升级</strong></p><h3>生命提升</h3><p>生命上限增加35点<br><b>同时恢复35点生命</b></p></div></article>
+<article data-card="4"><span class="icon" style="--shade:var(--fast)"><svg role="img" aria-label="伤害减免的像素图标" data-sprite="Umbrella" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#1e2b46" d="M2 0h13v1h-13zM1 1h1v1h-1zM15 1h1v1h-1zM1 2h1v1h-1zM15 2h1v1h-1zM1 3h1v1h-1zM15 3h1v1h-1zM1 4h1v1h-1zM3 4h11v1h-11zM15 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM2 7h2v1h-2zM13 7h2v1h-2zM3 8h1v1h-1zM13 8h1v1h-1zM3 9h1v1h-1zM13 9h1v1h-1zM3 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM12 11h1v1h-1zM5 12h1v1h-1zM11 12h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM8 15h1v1h-1z"/><path fill="#fffbe9" d="M2 1h12v1h-12zM2 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM4 5h5v1h-5zM4 6h2v1h-2zM4 7h1v1h-1zM4 8h1v1h-1zM4 9h1v1h-1z"/><path fill="#ffcb47" d="M14 1h1v1h-1zM9 2h5v1h-5zM5 3h9v1h-9zM9 5h4v1h-4zM9 6h3v1h-3zM7 7h5v1h-5zM7 8h4v1h-4zM6 9h4v1h-4zM5 10h5v1h-5zM5 11h4v1h-4zM6 12h3v1h-3zM7 13h1v1h-1z"/><path fill="#ffe08f" d="M3 2h6v1h-6zM3 3h2v1h-2zM2 5h1v1h-1zM2 6h1v1h-1zM6 6h3v1h-3zM5 7h2v1h-2zM5 8h2v1h-2zM5 9h1v1h-1zM4 10h1v1h-1z"/><path fill="#d46928" d="M14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM12 7h1v1h-1zM11 8h2v1h-2zM10 9h3v1h-3zM10 10h3v1h-3zM9 11h3v1h-3zM9 12h2v1h-2zM8 13h2v1h-2zM8 14h1v1h-1z"/></svg></span><div><p class="entry">生存强化</p><h3>伤害减免</h3><p>受到的伤害减少18%<br><b>对护盾和生命都有效</b></p></div></article>
 </div>
 <p>标有“可升级”的 6 项可重复选取。卡面底部会写本次从几级升到几级。再选一次“生命提升”，当前生命和上限都再加 35 点。升级后原图标移到列表最前面，角标更新，强化种类数保持不变。</p>
 <h3>搭配提示怎样出现？</h3>
@@ -371,134 +367,200 @@ td{font-variant-numeric:tabular-nums}
 <tr><td>分叉弹</td><td>追踪弹</td><td>两侧的小弹也能追踪</td></tr>
 <tr><td>大号弹</td><td>追踪弹</td><td>大号弹也能转弯追踪</td></tr>
 <tr><td>贯穿弹</td><td>大号弹</td><td>大号主弹也能贯穿</td></tr>
+<tr><td>弹跳金币</td><td>大号弹</td><td>更大的金币也能弹向下一只</td></tr>
 <tr><td>持久风暴</td><td>大号弹</td><td>水龙卷更大，也停得更久</td></tr>
+<tr><td>旋转护刃</td><td>大号弹</td><td>两片护刃也会变大</td></tr>
+<tr><td>火焰脚印</td><td>大号弹</td><td>火路也会变宽</td></tr>
+<tr><td>弱点落雷</td><td>大号弹</td><td>大号主弹的落雷更强</td></tr>
+<tr><td>支援机</td><td>快速连射</td><td>支援机也会打得更快</td></tr>
 </tbody></table></div>
 <h3>从 17 × 17 的图案，到能看清等级的清单</h3>
-<p>分叉弹画三条分开的轨迹，大号弹在两角加放大箭头，追踪弹让尾迹弯向准星。持久风暴把水龙卷和沙漏并排，屏障在盾心留出数字“1”的形状。强化分类印在亮色票头，独立深底用来衬托浅色图标。战斗、暂停与结算都把名字放在图标旁。过关页将已有强化缩为一行图案，给候选卡留足空间。</p>
-<p>战斗时左下保留最近两项，更多强化用“P 共几项”提醒查看。按 <kbd>P</kbd> 暂停，或等结算后，把鼠标停在任一强化上，原本显示操作或战绩的位置会改为该强化的名称、等级和两行效果。最多显示 15 个不同图标，分 5 列、3 行。升级到两位数时加宽角标，达到 100 级后角标写“99+”，悬停读完整等级。</p>
-<h2 id="screens">同样按 R，为什么结果不同？</h2>
-<p>赤隼和双曜在命中后留下标记，换弹能引爆它们。潮汐让水龙卷留在原地，按 <kbd>R</kbd> 只换弹。已经飞出的水龙卷仍会继续移动，停下的水龙卷也会继续伤害敌人。</p>
-<details open><summary>试一次普通命中，再按 R</summary>
-<p>用赤隼打两发后引爆。点“重试”，这次打三发，比较换弹时间。选潮汐时，等水龙卷停住就按 <kbd>R</kbd>，然后逐次点“前进 0.25 秒”，观察换弹中敌人的生命怎样变化。</p>
+<p>分叉弹画三条分开的轨迹，大号弹在两角加放大箭头，追踪弹让尾迹弯向准星。持久风暴把水龙卷和沙漏并排，屏障在盾心留出数字“1”的形状。强化分类印在亮色票头，独立深底用来衬托浅色图标。战斗、暂停与结算都把名字放在图标旁。过关页将已有强化缩为一行图案，鼠标停在图标上时，标题区就会显示当前等级和两行效果，候选卡留在原位。</p>
+<p>战斗时左下保留最近两项，按 <kbd>P</kbd> 暂停或等到结算即可查看全部。把鼠标停在任一项上，操作说明或战绩会暂时换成名称、等级和两行效果。前 15 项用 5 列，拿到第 16 项后改为 7 列，最多 3 行。角标在两位数时加宽，达到 100 级后显示“99+”，悬停可读完整等级。</p>
+<h3>无尽模式的 19 项清单</h3>
+<p>以双曜为例，下面列出同时持有的 18 项通用强化和 1 项专属。悬停、点按或用键盘切换焦点，可对照每张卡的图案和效果。窄屏会自动换行。</p>
+<div class="inventory" id="inventory" hidden>
+<div class="readout" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="slots" role="group" aria-label="双曜无尽模式的强化清单"></div>
+</div>
+<script>
+(()=>{
+ const inventory=document.querySelector('#inventory');
+ const output=inventory.querySelector('.readout'),slots=inventory.querySelector('.slots');
+ const items=[20,19,18,17,16,15,14,13,12,11,9,7,6,5,4,3,2,1,0];
+ for(const id of items){
+   const card=document.querySelector('[data-card="'+id+'"]');
+   const copy=card.querySelector('.effect-text,p:not(.entry)');
+   const title=card.querySelector('.effect-title b,h3').textContent;
+   const first=copy.querySelector('.condition')?.textContent || copy.firstChild.textContent;
+   const second=copy.querySelector('b').textContent;
+   const icon=card.querySelector('svg').cloneNode(true);
+   icon.setAttribute('aria-hidden','true');
+   const item=document.createElement('button');
+   item.type='button';
+   item.setAttribute('aria-pressed','false');
+   item.append(icon,title);
+   const show=()=>{
+     slots.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+     item.setAttribute('aria-pressed','true');
+     const details=document.createElement('div');
+     for(const [tag,words] of [['b',title],['span',first],['span',second]]){
+       const line=document.createElement(tag);
+       line.textContent=words;
+       details.append(line);
+     }
+     output.replaceChildren(icon.cloneNode(true),details);
+   };
+   for(const event of ['pointerenter','focus','click'])item.addEventListener(event,show);
+   slots.append(item);
+ }
+ slots.firstElementChild.click();
+ inventory.hidden=false;
+})();
+</script>
+<h2 id="screens">先看命中，再看换弹</h2>
+<p>选一把武器试射。按 <kbd>R</kbd> 只补弹药。选潮汐时，命中后立即换弹，再推进时间，看看水龙卷和换弹条如何各自变化。</p>
 <figure class="trial" id="practice" aria-label="三把武器的命中、换弹和持续伤害示例">
 <div class="line"><div class="choose" role="group" aria-label="选择示例武器">
 <button type="button" data-tool="0" style="--tint:var(--coral)" aria-pressed="true">赤隼</button>
 <button type="button" data-tool="1" style="--tint:var(--sun)" aria-pressed="false">双曜</button>
 <button type="button" data-tool="2" style="--tint:var(--fast)" aria-pressed="false">潮汐</button>
 </div><p id="demo-weapon">赤隼　弹药 18 / 18</p></div>
-<div class="trial-stage"><div><div class="read"><b>跑单仔</b><span id="demo-hp">90 / 90</span></div>
-<span class="meter" aria-hidden="true"><i id="demo-hp-bar"></i></span></div>
-<div class="marks" id="demo-marks"><div id="demo-vortex" hidden><svg role="img" aria-label="潮汐的水龙卷" data-sprite="Vortex" viewBox="0 0 17 15" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#64f6c8" d="M5 0h7v1h-7zM2 1h3v1h-3zM12 1h3v1h-3zM1 2h1v1h-1zM5 2h1v1h-1zM9 2h4v1h-4zM15 2h1v1h-1zM0 3h2v1h-2zM3 3h2v1h-2zM9 3h2v1h-2zM13 3h1v1h-1zM1 4h4v1h-4zM10 4h4v1h-4zM4 5h7v1h-7zM10 6h2v1h-2zM2 7h1v1h-1zM9 7h3v1h-3zM3 8h3v1h-3zM7 8h4v1h-4zM14 8h1v1h-1zM8 9h4v1h-4zM14 9h1v1h-1zM3 10h4v1h-4zM11 10h1v1h-1zM3 11h1v1h-1zM7 11h2v1h-2zM6 12h2v1h-2zM5 13h2v1h-2zM5 14h1v1h-1z"/><path fill="#fffbe9" d="M5 1h7v1h-7zM2 2h3v1h-3zM13 2h2v1h-2zM5 4h3v1h-3zM4 7h3v1h-3zM13 9h1v1h-1zM8 10h3v1h-3zM4 11h2v1h-2zM7 13h1v1h-1z"/><path fill="#0790a6" d="M6 2h3v1h-3zM16 3h1v1h-1zM0 4h1v1h-1zM14 4h3v1h-3zM1 5h3v1h-3zM11 5h3v1h-3zM4 6h6v1h-6zM12 7h2v1h-2zM2 8h1v1h-1zM11 8h3v1h-3zM5 9h3v1h-3zM12 10h2v1h-2zM9 11h3v1h-3zM4 12h2v1h-2zM8 13h2v1h-2zM6 14h2v1h-2z"/><path fill="#a9f8d6" d="M2 3h1v1h-1zM14 3h2v1h-2zM8 4h2v1h-2zM3 7h1v1h-1zM7 7h2v1h-2zM6 8h1v1h-1zM12 9h1v1h-1zM7 10h1v1h-1zM6 11h1v1h-1zM8 12h2v1h-2z"/><path fill="#075268" d="M14 5h2v1h-2zM4 9h1v1h-1z"/></svg></div><svg id="demo-diamonds" role="img" aria-label="三个空格" viewBox="0 0 62 24" shape-rendering="crispEdges">
-<rect width="62" height="24" fill="#081025"/><g class="cell" transform="translate(4 3)"><path class="empty" fill="#496685" fill-rule="evenodd" d="M2 0H13V2H15V11H13V13H2V11H0V2H2ZM2 2V11H13V2Z"/><path class="lit" d="M6 0H9V2H11V4H13V5H15V8H13V9H11V11H9V13H6V11H4V9H2V8H0V5H2V4H4V2H6Z"/></g><g class="cell" transform="translate(23 3)"><path class="empty" fill="#496685" fill-rule="evenodd" d="M2 0H13V2H15V11H13V13H2V11H0V2H2ZM2 2V11H13V2Z"/><path class="lit" d="M6 0H9V2H11V4H13V5H15V8H13V9H11V11H9V13H6V11H4V9H2V8H0V5H2V4H4V2H6Z"/></g><g class="cell" transform="translate(42 3)"><path class="empty" fill="#496685" fill-rule="evenodd" d="M2 0H13V2H15V11H13V13H2V11H0V2H2ZM2 2V11H13V2Z"/><path class="lit" d="M6 0H9V2H11V4H13V5H15V8H13V9H11V11H9V13H6V11H4V9H2V8H0V5H2V4H4V2H6Z"/></g><path class="full" fill="#64f6c8" d="M4 17h53v2H4zM12 20h37v1H12z"/></svg>
-<small id="demo-count">暂无标记</small></div>
-<div class="numbers"><b id="demo-damage">还没射击</b><small id="demo-time">先给敌人加标记</small></div></div>
-<div class="trial-keys"><button type="button" id="demo-fire">左键　射击</button><button type="button" id="demo-return" disabled>R　引爆并换弹</button><button type="button" id="demo-tick" hidden>前进 0.25 秒</button><button type="button" id="demo-reset">重试</button></div>
-<p id="demo-line" role="status" aria-live="polite">每次命中造成 17 点伤害，加 1 层标记。</p>
+<div class="trial-stage">
+<div><div class="read"><b>练习目标</b><span id="demo-hp">300 / 300</span></div><span class="meter" aria-hidden="true"><i id="demo-hp-bar"></i></span></div>
+<div class="numbers"><b id="demo-damage">准备就绪</b><small id="demo-count">累计伤害 0</small></div>
+<div class="refill" id="demo-refill"><div class="read"><b id="demo-reload-label">弹药已满</b><span id="demo-time">总长 1.04 秒</span></div><span class="meter" aria-hidden="true"><i id="demo-progress"></i></span></div>
+</div>
+<div class="trial-keys">
+<button type="button" id="demo-fire">左键　射击</button>
+<button type="button" id="demo-reload" disabled>R　换弹</button>
+<button type="button" id="demo-tick" disabled>前进 0.25 秒</button>
+<button type="button" id="demo-reset">重试</button>
+</div>
+<p id="demo-line" role="status" aria-live="polite"></p>
 </figure>
-<p class="small">这是无强化示意。假设同一个跑单仔有 90 点生命，所有攻击都命中身体，忽略移动和飞行时间。赤隼、双曜在满层时停住，实战仍能继续射击。潮汐的示例假设水龙卷停住时恰好第一次碰到敌人，敌人随后一直留在范围内。为了看清最后一次命中，演示到敌人倒下就结束。</p>
-<noscript><p>赤隼打两发后引爆，敌人还剩 28 点生命。打三发后引爆，足以击败该敌人并快速换弹。</p></noscript>
+<p class="small">本页用 300 点生命的静止练习目标，按无强化的身体命中演示。每次点击射击都直接跳到命中时刻，忽略弹道与射击间隔。为看清单发伤害，潮汐一次只演示一股水龙卷，假设它刚好停在目标身上。实际游戏允许多股同时停驻。练习按实际扣除的生命计数，保留一位小数。战斗中的浮字按单次伤害四舍五入。</p>
 <script>
 (()=>{
  const find=id=>document.getElementById('demo-'+id);
  const group=document.querySelectorAll('#practice [data-tool]');
- const data=[
-  {name:'赤隼',clip:18,hit:17,amount:1,normal:'1.04',quick:'0.36'},
-  {name:'双曜',clip:2,hit:84,amount:3,normal:'1.08',quick:'0.38'},
-  {name:'潮汐',clip:6,hit:40,tick:26,amount:0,normal:'1.35'}
+ const tools=[
+   {name:'赤隼',capacity:18,hit:26,reload:1040},
+   {name:'双曜',capacity:2,hit:125,reload:1080},
+   {name:'潮汐',capacity:6,hit:56,tick:36.4,reload:1350}
  ];
- let active=0,spent=0,ended=false,ticks=0,reloadTick=0;
- function read(){
-   const tide=active===2,d=data[active],stacks=Math.min(3,spent*d.amount);
-   const hits=tide&&spent?1+ticks:spent;
-   const before=Math.max(0,90-(tide?spent*d.hit+ticks*d.tick:hits*d.hit)),listed=stacks*14;
-   const after=ended?Math.max(0,before-listed):before;
-   const fast=spent>0&&(stacks===3||listed>=before);
-   const marks=ended?0:stacks;
-   const count=tide?(spent?'停驻 '+(ticks*.25).toFixed(2)+' 秒':'未发射'):marks+' 层标记';
-   group.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));
-   find('weapon').textContent=d.name+'　弹药 '+(d.clip-spent)+' / '+d.clip;
-   find('hp').textContent=after+' / 90';
-   find('hp-bar').style.width=after*100/90+'%';
-   find('marks').classList.toggle('all',marks===3);
-   find('marks').querySelectorAll('.cell').forEach((el,i)=>el.classList.toggle('on',i<marks));
-   find('diamonds').style.display=tide?'none':'block';
-   find('vortex').hidden=!tide;
-   find('diamonds').setAttribute('aria-label',count);
-   find('tick').hidden=!tide;
-   find('fire').textContent=tide?'左键　发射水龙卷':'左键　射击';
-   if(tide){
-     const remaining=ended?(1.35-(ticks-reloadTick)*.25).toFixed(2):'';
-     find('count').textContent=count;
-     find('fire').disabled=!!spent;
-     find('return').disabled=!spent||ended||after<=0;
-     find('return').dataset.fast='no';
-     find('return').textContent='R　换弹';
-     find('tick').disabled=!spent||after<=0;
-     find('damage').dataset.kind='hit';
-     find('damage').textContent=spent?'首击 '+d.hit+(ticks?' ＋ 持续 '+(90-after-d.hit):''):'还没射击';
-     find('time').textContent=ended?'换弹还需 '+remaining+' 秒':'普通换弹 '+d.normal+' 秒';
-     find('line').textContent=!spent?'让水龙卷停在敌人脚下，先造成 40 点伤害。':after<=0?'第三次命中击败了跑单仔，最后一次实际扣掉 24 点生命。':ended?'换弹中，水龙卷仍会每隔 0.25 秒造成 26 点伤害。':'水龙卷让普通敌人减速，每 0.25 秒造成 26 点伤害。按 R 只换弹。';
-     return;
-   }
-   find('count').textContent=marks?count:ended?'标记已清空':'暂无标记';
-   find('fire').disabled=ended||marks===3;
-   find('return').disabled=ended||!marks;
-   find('return').dataset.fast=fast?'yes':'no';
-   find('return').textContent=fast&&!ended?'R　引爆＋快速换弹':'R　引爆并换弹';
-   find('damage').dataset.kind=ended?'burst':'hit';
-   if(ended){
-     find('damage').innerHTML='<svg role="img" class="burst" aria-label="引爆伤害的四角星" viewBox="0 0 15 15" shape-rendering="crispEdges"><path fill="#64f6c8" d="M6 0H9V3H12V6H15V9H12V12H9V15H6V12H3V9H0V6H3V3H6Z"/></svg>'+listed+' 点引爆伤害';
-     find('time').textContent=(fast?'快速换弹　'+d.quick:'普通换弹　'+d.normal)+' 秒';
-     find('line').textContent='已引爆 '+stacks+' 层。'+(after?'敌人还剩 '+after+' 点生命。':'敌人只剩 '+before+' 点生命，本次实际扣掉 '+before+' 点，已击败。')+'按“重试”比较其他时机。';
-   }else{
-     find('damage').textContent=spent?d.hit+' × '+spent+' 次命中':'还没射击';
-     find('time').textContent=spent?'现在引爆可追加 '+listed+' 点伤害':'先给敌人加标记';
-     find('line').textContent=!spent?'每次命中造成 '+d.hit+' 点伤害，加 '+d.amount+' 层标记。':fast?'现在按 R 可以快速换弹。':'按 R 可以立即引爆。也可以继续射击，叠到 3 层。';
-   }
+ const max=300;
+ let tool,ammo,hp,wind,loading,damage;
+ const points=value=>Number(value.toFixed(1));
+ function refresh(message){
+   find('weapon').textContent=tool.name+'　弹药 '+ammo+' / '+tool.capacity;
+   find('hp').textContent=hp+' / '+max;
+   find('hp-bar').style.width=(hp/max*100)+'%';
+   find('damage').textContent=damage;
+   find('count').textContent='累计伤害 '+points(max-hp)+(wind?'　停驻中':'');
+   find('reload-label').textContent=loading?(ammo?'换弹中':'自动换弹'):(ammo===tool.capacity?'弹药已满':'可换弹');
+   if(loading) find('refill').dataset.mode=ammo?'manual':'auto';
+   else delete find('refill').dataset.mode;
+   find('time').textContent=(loading?'剩 ':'总长 ')+((loading||tool.reload)/1000).toFixed(2)+' 秒';
+   find('progress').style.width=100*(loading?1-loading/tool.reload:ammo/tool.capacity)+'%';
+   find('reload').disabled=!!loading || ammo===tool.capacity;
+   find('fire').disabled=!hp || !!loading || !!wind;
+   find('tick').disabled=!wind && !loading;
+   find('line').textContent=message;
  }
- function reset(i){active=i;spent=0;ended=false;ticks=0;reloadTick=0;read()}
+ function reset(i){
+   tool=tools[i];ammo=tool.capacity;hp=max;wind=0;loading=0;damage='准备就绪';
+   group.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
+   refresh(tool.name+'每次普通命中造成 '+tool.hit+' 点伤害。'+(i===2?'停驻后每 0.25 秒再造成 '+tool.tick+' 点伤害。':''));
+ }
+ function hit(amount,kind){
+   const applied=Math.min(hp,amount);
+   hp=points(hp-applied);
+   damage=kind+' −'+applied;
+   if(!hp) wind=0;
+   return damage+(hp?'。':'，目标已击败。');
+ }
  group.forEach((b,i)=>b.addEventListener('click',()=>reset(i)));
- find('fire').addEventListener('click',()=>{spent++;read()});
- find('tick').addEventListener('click',()=>{ticks++;read()});
- find('return').addEventListener('click',()=>{ended=true;reloadTick=ticks;read()});
- find('reset').addEventListener('click',()=>reset(active));
- read();
+ find('fire').addEventListener('click',()=>{
+   ammo--;
+   if(tool===tools[2]) wind=1050;
+   let message=hit(tool.hit,'直击');
+   if(!ammo){loading=tool.reload;message+='弹药已用完，自动换弹。'}
+   refresh(message);
+ });
+ find('reload').addEventListener('click',()=>{
+   loading=tool.reload;
+   refresh('开始换弹，目标生命不变。'+(wind?'水龙卷仍在停驻。':''));
+ });
+ find('tick').addEventListener('click',()=>{
+   let message='';
+   if(wind){
+     const before=wind;
+     wind=Math.max(0,wind-250);
+     if(before>=250) message=hit(tool.tick,'持续伤害');
+     if(!wind) message+='水龙卷已消散。';
+   }
+   if(loading){
+     loading=Math.max(0,loading-250);
+     if(!loading){ammo=tool.capacity;message+='换弹完成，弹药已满。'}
+     else message+='换弹还需 '+(loading/1000).toFixed(2)+' 秒。';
+   }
+   refresh(message);
+ });
+ find('reset').addEventListener('click',()=>reset(tools.indexOf(tool)));
+ reset(0);
 })();
 </script>
-</details>
-<div class="table-wrap"><table><thead><tr><th scope="col">武器</th><th scope="col">第一波先看哪里</th><th scope="col">右下角与换弹</th></tr></thead><tbody>
-<tr><td>赤隼</td><td>瞄准白色弱点可以打出更高伤害。需要练习标记时，可先打身体。</td><td>每发加 1 层。普通命中三次后，敌人头顶亮满三个菱形。按 <kbd>R</kbd> 引爆。</td></tr>
-<tr><td>双曜</td><td>金币会旋转着飞出去，命中后击退敌人。右下角的左槽先空，右槽还有一枚。</td><td>普通命中后，仍在场的敌人直接满 3 层。此时按 <kbd>R</kbd>，剩下的一枚保留，左槽补满。</td></tr>
-<tr><td>潮汐</td><td>把水龙卷打到敌人前进的路上。到达准星所指的位置、碰墙或飞满 11 米时停住。普通敌人减速 40%，每 0.25 秒受到一次持续伤害。只有首次正面撞上白色弱点才算弱点命中。</td><td>基础停留 1.05 秒，半径 1.45 米。右下把“停驻中”与剩余弹药分开。按 R 后无需等水龙卷消失，弹药耗尽会自动换弹。</td></tr>
+<h3 id="transit">射出后可以立即换弹</h3>
+<p>弹药有空位就能按 <kbd>R</kbd>，已射出的子弹、金币和水龙卷继续运动。战斗中，主动换弹显示蓝色“换弹中”，打空弹药显示金色“自动换弹”。右下角进度条越接近满格，旁边的剩余秒数越小。换弹完成时，倒计时收起，弹药补满。</p>
+<p>大厅标出每把武器的换弹总长。试用台换弹时显示剩余时间，完成后恢复显示总长。换弹中途暂停游戏，暂停页同时保留剩余时间和本次总长。下表列出基础值，“快速连射”可使换弹时间缩短 15%。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">武器</th><th scope="col">容量与换弹</th><th scope="col">画面信息</th></tr></thead><tbody>
+<tr><td>赤隼</td><td>18 发，1.04 秒</td><td>按住左键连续射击。每 3 发共用一格，格内刻线表示单发。打中白色弱点时，伤害数字放大。</td></tr>
+<tr><td>双曜</td><td>2 发，1.08 秒</td><td>左侧的金币先飞出，右边还有一枚时可以提前补满。直击造成 125 点伤害并击退敌人。落点的普通溅射显示灰白色 38。</td></tr>
+<tr><td>潮汐</td><td>6 发，1.35 秒</td><td>水龙卷首击 56 点，之后每 0.25 秒造成 36.4 点伤害。命中后迅速刹停，最多再走 60 厘米。到达瞄准点、碰墙或飞满 11 米也会停下。只有潮汐能减速普通敌人，首领免疫减速。停驻数量与换弹进度并列显示。</td></tr>
 </tbody></table></div>
-<p>开场先交代目标。赤隼、双曜首次留下标记后，教学改为“按 R 换弹，打中过的敌人会再受一次伤害”。潮汐则先提示把水龙卷打到敌人前进的路上，再提示减速与持续伤害。换弹中暂时收起操作提示。</p>
-<h2 id="logic">标记、伤害和换弹怎样分辨？</h2>
-<dl class="spec">
-<dt>头顶的格子只数标记</dt><dd>空格是灰蓝边框，叠加一层就点亮一个实心菱形。三层时整排变为薄荷绿，并在下方加双线。没有标记时隐藏三格。底栏合计仍活着的敌人和标记层数。两个敌人共三层，可能分别是一层和两层。</dd>
-<dt><span class="demo-key test-mark"><svg role="img" class="burst" aria-label="引爆伤害的四角星" viewBox="0 0 15 15" shape-rendering="crispEdges"><path fill="#64f6c8" d="M6 0H9V3H12V6H15V9H12V12H9V15H6V12H3V9H0V6H3V3H6Z"/></svg> 42</span>星形旁边的数字表示引爆伤害</dt><dd>基础伤害为每层 14 点，三层显示 42。敌人只剩 6 点生命时，实际扣掉 6 点。白色的 17×3 是三次普通命中。底栏的带翼信封只在引爆成功后出现。</dd>
-<dt>快速换弹看三个条件</dt><dd>赤隼或双曜还有弹药、也有空位时，满足下列任一条件，按 <kbd>R</kbd> 就能快速换弹。</dd>
+<h2 id="logic">让目标的动作先被看见</h2>
+<p>主弹打中时，普通敌人的外壳先收紧，再后仰、回弹。赤隼打出一小簇火星和外壳碎片，双曜的两道金色短弧向外张开。刚挨过直击的敌人随后受到溅射，仍会做完这次动作。水龙卷的持续伤害和火焰脚印不会反复触发后仰。</p>
+<section class="j-shots" id="hit-shots" aria-labelledby="hit-shots-title">
+<h3 id="hit-shots-title">双曜同样打出 125 点，目标怎么动？</h3>
+<div class="j-pair">
+<figure>
+<a href="../05-qa/img/k-ui-contact-whale.png" aria-label="查看双曜击中投递鲸原图"><img src="../05-qa/img/k-ui-contact-whale.png" width="1600" height="900" loading="lazy" decoding="async" alt="第二关冷藏仓库，投递鲸挨打时外壳闪白，头顶浮出白字 125，玩家脚下有黄色虚线圈"></a>
+<figcaption><b>冷藏仓库 · 看投递鲸的外壳</b>主币打中身体，投递鲸受压闪白。白字 125 在名字上方。留意自己脚下的黄色虚线圈，趁投递鲸后仰时跑出落点。</figcaption>
+</figure>
+<figure>
+<a href="../05-qa/img/k-ui-contact-boss.png" aria-label="查看双曜击中首领原图"><img src="../05-qa/img/k-ui-contact-boss.png" width="1600" height="900" loading="lazy" decoding="async" alt="第五关退货闸口，首领双肩内侧可见两道金色短弧，头顶显示 125，生命剩 2475 / 2600"></a>
+<figcaption><b>退货闸口 · 看首领的肩臂</b>首领留在原位，肩臂随受力摆动。两道金色短弧分列脸的两侧。对照顶部生命条，这一击正好扣掉 125 点，剩下 2475 / 2600。</figcaption>
+</figure>
+</div>
+<p class="j-origin"><span>DirectK 开发包脚本实机截图（1621），未试听。点击图片查看 1600 × 900 原图。</span><a href="../05-qa/play.html#play-shots">回到大厅选双曜 →</a></p>
+</section>
+<p>撞击声应和目标受压同步，需另行试听。数字要避开脸、白色弱点和准星。打开页面顶部的灰度开关，可以只看轮廓辨认下方的游戏内图案。</p>
+<dl class="spec hit-guide">
+<dt><span class="demo-key">26</span>普通命中</dt><dd>主弹直击时，白字在深底上放大 25%，保持 0.05 秒，到 0.16 秒时回到原大小，底色随之变淡。连续击中同一目标的相同伤害可合并为“26×2”。</dd>
+<dt><span class="demo-key critical" style="color:#ffc635"><svg role="img" aria-label="弱点重击" data-sprite="Critical" viewBox="0 0 9 9" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#ffc635" d="M4 0h1v1h-1zM3 1h3v1h-3zM3 2h3v1h-3zM2 3h5v1h-5zM0 4h9v1h-9zM2 5h5v1h-5zM3 6h3v1h-3zM3 7h3v1h-3zM4 8h1v1h-1z"/></svg> 43</span>弱点重击</dt><dd>金色大字配四角星。赤隼命中正面弱点，基础 26 点变为 42.9 点，显示 43。</dd>
+<dt><span class="demo-key " style="color:#aaf0ff"><svg role="img" aria-label="贯穿" data-sprite="Pierce" viewBox="0 0 9 9" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#aaf0ff" d="M2 0h1v1h-1zM2 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM5 2h2v1h-2zM2 3h1v1h-1zM6 3h2v1h-2zM0 4h9v1h-9zM2 5h1v1h-1zM6 5h2v1h-2zM2 6h1v1h-1zM5 6h2v1h-2zM2 7h1v1h-1zM5 7h1v1h-1zM2 8h1v1h-1z"/></svg> 17</span>赤隼贯穿</dt><dd>浅蓝直箭头穿过竖线，跟随后方被实际打中的敌人。</dd>
+<dt><span class="demo-key " style="color:#ffa774"><svg role="img" aria-label="弹跳" data-sprite="Bounce" viewBox="0 0 9 9" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#ffa774" d="M4 0h5v1h-5zM5 1h4v1h-4zM0 2h1v1h-1zM6 2h3v1h-3zM0 3h2v1h-2zM5 3h2v1h-2zM8 3h1v1h-1zM1 4h2v1h-2zM4 4h2v1h-2zM8 4h1v1h-1zM2 5h3v1h-3zM3 6h1v1h-1zM1 7h5v1h-5zM1 8h5v1h-5z"/></svg> 弹跳 94</span>双曜弹跳</dt><dd>桃橙色折线箭头只在第二次实际命中时出现，弹跳不会再判定弱点。</dd>
+<dt><span class="demo-key " style="color:#64ddff"><svg role="img" aria-label="连锁闪电" data-sprite="Lightning" viewBox="0 0 9 9" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#64ddff" d="M4 0h4v1h-4zM3 1h4v1h-4zM2 2h4v1h-4zM1 3h4v1h-4zM1 4h7v1h-7zM4 5h3v1h-3zM3 6h3v1h-3zM2 7h3v1h-3zM2 8h2v1h-2z"/></svg> 闪电 63</span>连锁闪电</dt><dd>青蓝色闪电指明电弧落点。双曜一级连锁闪电造成 62.5 点伤害，浮字显示 63。</dd>
+<dt><span class="demo-key " style="color:#ff7353"><svg role="img" aria-label="击杀爆炸" data-sprite="Blast" viewBox="0 0 9 9" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#ff7353" d="M1 0h1v1h-1zM7 0h1v1h-1zM1 1h2v1h-2zM4 1h1v1h-1zM6 1h2v1h-2zM2 2h5v1h-5zM1 3h2v1h-2zM6 3h2v1h-2zM0 4h3v1h-3zM6 4h3v1h-3zM1 5h2v1h-2zM6 5h2v1h-2zM2 6h5v1h-5zM1 7h2v1h-2zM4 7h1v1h-1zM6 7h2v1h-2zM1 8h1v1h-1zM7 8h1v1h-1z"/></svg> 爆炸 60</span>击杀爆炸</dt><dd>被波及的敌人显示放射形图案和各自的伤害。爆心只播一次爆炸，周围没有敌人时不报额外数字。</dd>
+<dt><span class="demo-key" style="color:#c9d2e1">溅射 38</span>普通范围伤害</dt><dd>灰白小字，不放大。溅射与弹跳、闪电分别显示，避免与弱点重击混淆。</dd>
+<dt><span class="demo-key" style="color:#58ffdf"><svg role="img" aria-label="护刃" data-sprite="OrbitHit" viewBox="0 0 9 9" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#58ffdf" d="M2 0h3v1h-3zM2 1h4v1h-4zM4 2h2v1h-2zM8 2h1v1h-1zM4 3h1v1h-1zM7 3h2v1h-2zM2 4h2v1h-2zM5 4h2v1h-2zM0 5h2v1h-2zM4 5h1v1h-1zM0 6h1v1h-1zM3 6h2v1h-2zM3 7h4v1h-4zM4 8h3v1h-3z"/></svg> 护刃 38</span>旋转护刃</dt><dd>每片护刃都有金色轴心，浮字保留薄荷青的四叶轮廓。两片护刃轮流经过，同一敌人每 0.45 秒最多受伤一次。</dd>
+<dt><span class="demo-key" style="color:#ffa774"><svg role="img" aria-label="脚印" data-sprite="TrailHit" viewBox="0 0 9 9" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#ffa774" d="M4 0h1v1h-1zM4 1h2v1h-2zM1 2h1v1h-1zM3 2h3v1h-3zM1 3h2v1h-2zM4 3h2v1h-2zM7 3h1v1h-1zM1 4h7v1h-7zM0 5h3v1h-3zM4 5h4v1h-4zM0 6h2v1h-2zM5 6h4v1h-4zM1 7h2v1h-2zM5 7h3v1h-3zM2 8h5v1h-5z"/></svg> 脚印 22</span>火焰脚印</dt><dd>橙色火簇沿脚步出现，每处保留 1.5 秒。重复踩到同一块地面，火焰重合也只显示一次实际伤害。火路够不到高处的敌人。</dd>
+<dt><span class="demo-key" style="color:#d3b4ff"><svg role="img" aria-label="落雷" data-sprite="ThunderHit" viewBox="0 0 9 9" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#d3b4ff" d="M3 0h2v1h-2zM4 1h2v1h-2zM2 2h5v1h-5zM3 3h2v1h-2zM1 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM4 5h1v1h-1zM0 6h2v1h-2zM3 6h3v1h-3zM7 6h2v1h-2zM4 7h1v1h-1zM2 8h1v1h-1zM6 8h1v1h-1z"/></svg> 落雷 13</span>弱点落雷</dt><dd>紫白闪电竖直落在菱形亮点上，和连锁闪电的斜折线分开。主弹击中弱点时，落雷能打到仍存活的原目标和 2.45 米内无遮挡的邻敌。以赤隼为例，主弹原有 26 点伤害，落雷额外造成 13 点。</dd>
+<dt><span class="demo-key" style="color:#ffe886"><svg role="img" aria-label="支援" data-sprite="DroneHit" viewBox="0 0 9 9" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#ffe886" d="M4 1h1v1h-1zM0 2h3v1h-3zM6 2h3v1h-3zM1 3h7v1h-7zM2 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h3v1h-3zM2 8h1v1h-1zM6 8h1v1h-1z"/></svg> 支援 24</span>支援机</dt><dd>黄色双桨和青色镜头勾出支援机，浮字保留双桨和机身。它攻击 12 米内距离自己最近、玩家和支援机都能看见的敌人。搭配快速连射时，攻击间隔从 0.8 秒缩短至 0.624 秒。</dd>
+<dt><span class="demo-key tick">36</span>持续伤害</dt><dd>水龙卷每次后续伤害 36.4 点，浮字显示 36。使用较淡的小字，省去数字放大，目标实际减速时才显示“减速”。</dd>
 </dl>
-<ol><li>任意一个敌人已有 3 层标记。</li><li>这次引爆足以击败一个带标记的敌人。</li><li>至少两个敌人身上有标记，可以一起引爆。</li></ol>
-<p>赤隼和双曜普通换弹也能引爆标记。弹药用完会自动引爆并换弹，按普通时长计算。换弹进度条标出整次所需时间，结束后才更新可用弹药。</p><div class="table-wrap"><table><thead><tr><th scope="col">武器</th><th scope="col">弹药上限</th><th scope="col">普通换弹</th><th scope="col">快速换弹的界面读数</th></tr></thead><tbody>
-<tr><td>赤隼</td><td>18 发</td><td>1.04 秒</td><td>0.36 秒</td></tr>
-<tr><td>双曜</td><td>2 发</td><td>1.08 秒</td><td>0.38 秒</td></tr>
-<tr><td>潮汐</td><td>6 发</td><td>1.35 秒</td><td>只有普通换弹</td></tr>
-</tbody></table></div><p class="small">表中为基础数值。赤隼、双曜的快速换弹用时为普通换弹的 35%，界面保留两位小数。“快速连射”还能缩短三把武器的换弹时间。</p>
-<h3 id="transit">子弹还在飞，能先按 R 吗？</h3>
-<p>可以。赤隼和双曜的主弹落下后才知道会留下几层标记。提前按一次 <kbd>R</kbd>，等主弹飞完，按当时还在场的敌人决定是否引爆和快速换弹。两侧的小弹只补伤害，不加标记，也不拖延换弹。</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">眼前的情况</th><th scope="col">界面写什么</th><th scope="col">下一步</th></tr></thead><tbody>
-<tr><td>刚开火，还没标记敌人</td><td>敌人头顶没有标记。第一关教学栏有按键说明。</td><td>还有弹药就可以提前按 <kbd>R</kbd>。</td></tr>
-<tr><td>已有标记，还在连射</td><td>蓝线亮起表示主弹仍在飞。底部写“可提前按 R”。连射间隙满足条件时，改写“可快速换弹”。</td><td>松开左键。主弹全部落下后，看剩余敌人是否满足快速换弹条件。</td></tr>
-<tr><td>已按 R</td><td>底部把按键换成三个点，换弹条的位置提示“已按 R，等待命中结果”。</td><td>等到子弹飞完，不用再按一次。若弹药已空，显示自动换弹。</td></tr>
-<tr><td>仍有带标记的敌人</td><td>伤害数字旁出现星形。底栏写明引爆了几个敌人、多少层标记。</td><td>双曜的进度条在弹药栏上方，赤隼优先放在准星下方。新一发射出后，收起上一次结果。</td></tr>
-<tr><td>最后一发先击败了所有带标记的敌人</td><td>按 R 时还有标记，等子弹飞完后只显示“目标已被击败”和“只换弹”。</td><td>正常换弹，没有引爆伤害。自动换弹或原本就无标记时不显示这条说明。</td></tr>
-</tbody></table></div>
+<p>同一目标同时受到多种伤害时，先显示弱点或直击，再按贯穿或弹跳、落雷、闪电、击杀爆炸、溅射、护刃、支援、脚印和水龙卷持续伤害的顺序排列。多行浮字先找目标上方和两侧的空位，空间不足时先收起说明，保留图形和数字。</p>
+<h3>最后一击先让玩家看见碎块</h3>
+<p>清空第一关首波后，等 0.15 秒才在屏幕上方显示“第 1 波已清空”。其他波间提示、本关通过、主线通关和无尽单波通过都等 0.19 秒。挑战得分单列在短横幅下方，留出准星附近的击败动作和伤害数字。第 15 关仍在通关后 0.80 秒打开战绩页。</p>
+<p>护刃、脚印、落雷和支援即使单独命中也优先写出来源。这四种伤害不会继续触发连锁闪电、弱点落雷或击杀爆炸。落雷短暂放大数字，另外三种保持小字，方便看清主弹的命中。</p>
 <h2 id="assist">每个界面都要告诉玩家下一步按什么</h2><div class="table-wrap"><table><thead><tr><th scope="col">界面</th><th scope="col">操作与结果</th><th scope="col">布局要点</th></tr></thead><tbody>
-<tr><td>大厅</td><td>点击武器，或按 <kbd>1</kbd>、<kbd>2</kbd>、<kbd>3</kbd> 开始。<kbd>Enter</kbd> 固定选赤隼，<kbd>V</kbd> 进入试用台。移动鼠标瞄准，实战只用腰射。</td><td>每行武器先写攻击特点，下一行常驻 <kbd>R</kbd> 的作用。赤隼与双曜写“换弹并引爆标记”，潮汐写“只换弹，不引爆”。直接按数字键开局的玩家也能同时看到三种结果。</td></tr>
-<tr><td>试用台</td><td>数字键换武器。左键或空格试射，<kbd>R</kbd> 换弹。<kbd>A</kbd>、<kbd>D</kbd> 旋转，<kbd>W</kbd>、<kbd>S</kbd> 翻转，滚轮缩放，右键重置视角。<kbd>Enter</kbd> 用这把武器满弹开局，<kbd>V</kbd> 或 <kbd>Esc</kbd> 返回大厅。</td><td>武器名旁固定显示实战中 <kbd>R</kbd> 的作用与换弹时间。潮汐的水龙卷在换弹期间仍会持续造成伤害，这些伤害来自水龙卷本身。双曜的左右空位跟着模型转动，已按 R 时只提示等待金币落下。底部把试用台的右键操作和实战腰射分开说明。</td></tr>
+<tr><td>大厅</td><td>点击武器，或按 <kbd>1</kbd>、<kbd>2</kbd>、<kbd>3</kbd> 开始。<kbd>Enter</kbd> 固定选赤隼，<kbd>V</kbd> 进入试用台。</td><td>统一在射击下方说明 <kbd>R</kbd> 换弹。每把武器旁列出特点、容量和换弹总长。</td></tr>
+<tr><td>试用台</td><td>数字键换武器。左键或空格试射。<kbd>A</kbd>、<kbd>D</kbd> 旋转，<kbd>W</kbd>、<kbd>S</kbd> 翻转，滚轮缩放，右键重置视角。</td><td><kbd>Enter</kbd> 用当前武器满弹开局，<kbd>V</kbd> 或 <kbd>Esc</kbd> 返回大厅。双曜的两个空位随模型朝向排列。实战只用腰射。</td></tr>
 <tr><td>战斗</td><td><kbd>WASD</kbd> 移动，空格跳跃，移动鼠标瞄准，左键腰射，<kbd>P</kbd> 暂停。整局使用同一把武器。</td><td>左上看进度与剩余敌人，右上看用时、分数和暂停。左下放生命、护盾、屏障和最近强化。右下放武器、弹药与停驻数量。</td></tr>
 <tr><td>辅助操作</td><td>在大厅或战斗中，按 <kbd>F1</kbd> 切换辅助瞄准，按 <kbd>J</kbd> 切换自动射击。两项可独立开启，也能一起用。开启辅助瞄准后，战斗中按 <kbd>Tab</kbd> 换目标。<kbd>M</kbd> 开关声音。</td><td>大厅底部并排显示两个开关和 <kbd>Tab</kbd> 的使用条件，试用台顶部注明这些是战斗按键。战斗中选中目标用四个蓝色折角框住名字，没有可切换的敌人时提示“无其他目标”。手动瞄准优先。</td></tr>
-<tr><td>危险与恢复</td><td>地面出现黄圈就向外撤。站在危险范围里时，底部的小图把重叠范围一起画出。打破黄箱能恢复最多 10 点护盾，护盾上限 60。</td><td>白色小人是自己，上方尖角朝镜头前方，红条表示剩余时间。朝圈外移动。恢复护盾只报实际增量，“可挡一次”表示屏障尚未消耗。</td></tr>
+<tr><td>声音</td><td>按 <kbd>M</kbd> 切换声音。大厅、试用台、选卡、暂停和结算显示“声音 开”或“已静音”。</td><td>战斗时仅在静音状态显示“M 已静音”。再次按 <kbd>M</kbd> 恢复，状态提示随即收起。</td></tr>
+<tr><td>危险与恢复</td><td>地面出现黄圈就向外撤。站在危险范围里时，底部的小图把重叠范围一起画出，提示框会避让圈沿。打破黄箱能恢复最多 10 点护盾，护盾上限 60。</td><td>白色小人表示自己，上方尖角表示镜头朝向，红条表示最先落下的威胁还剩多久。走出危险区时也要留意场上的掩体。恢复护盾只报实际增量，“可挡一次”表示屏障尚未消耗。</td></tr>
 <tr><td>首波选卡</td><td>点击卡片或按数字键，开始第 2 波。</td><td>只列三种射击变化和按键。重抽、武器专属、可选挑战在过关后才出现。</td></tr>
 <tr><td>过关选卡</td><td>选一张进入下一关，或按 <kbd>V</kbd> 查看专属。<kbd>Tab</kbd> 仅用于重抽通用强化。</td><td>清场时先恢复生命，选卡页再显示实际变化。普通关基础恢复 24 点，第 5、10 关各 40 点。下一关补满弹药。</td></tr>
 <tr><td>首领战</td><td>第 5、10、15 关各有三阶段，击败首领就能结束该关。</td><td>首领血量降至 70% 时出现增援，50% 时进入狂暴，35% 时再次增援。血条上有对应的三条刻线。左上显示“阶段”，皇冠与血条常驻正上方。</td></tr>
@@ -507,10 +569,10 @@ td{font-variant-numeric:tabular-nums}
 <tr><td>无尽模式</td><td>每波结束先恢复 12 点基础生命，再选强化进入下一波。敌人逐步增强。</td><td>左上把“关数 / 15”换成“无尽”和波号，直接显示剩余敌人。选卡时只给出下一波和场景名。</td></tr>
 <tr><td>失败或无尽结束</td><td><kbd>Enter</kbd> 沿用本局编号和武器，从第一关重新选强化。结算时 <kbd>N</kbd> 新开一局，<kbd>H</kbd> 返回大厅。在菜单按 <kbd>Q</kbd> 退出。</td><td>标题下方写被哪一种敌人击败，下面保留整局强化清单，可悬停复查效果。</td></tr>
 </tbody></table></div><h3 id="rush">可选挑战只影响下一关</h3>
-<p>只有赤隼与双曜在主线过关选卡时可以按 <kbd>G</kbd> 开启挑战，再按一次取消。挑战关第一波多一只红蜂，该关引爆伤害提高 25%。通常过关加 500 分。第 3 关的奖励拆为过关 300 分和额外目标 200 分。潮汐与无尽一律隐藏这项操作。</p>
-<p>第三关先让红蜂和另一名敌人都带标记，再按 <kbd>R</kbd> 同时引爆。左上角从黄色“+200”变成绿色“达成”。如果错过则变成灰蓝色“错过”，后面不能补做。奖励在过关时加入得分。生命恢复和挑战得分都发生在选择下一项强化之前。</p>
+<p>三把武器都能在主线过关选卡时按 <kbd>G</kbd> 开启挑战，再按一次取消。下一关第一波多一只红蜂。过关加 300 分。第 3 关如果最先击败红蜂，再加 200 分。无尽模式隐藏这项操作。</p>
+<p>第 3 关挑战中，左上角显示当前过关奖励。仍可争取额外奖励时，红蜂保留名称，任务行显示“+200”。最先击败红蜂后显示“达成”，先击败其他敌人则显示“错过”。分数在过关时结算。</p>
 <h2 id="system">让像素画保留主题，操作说明使用日常中文</h2>
-<p>动作写在按键旁边。赤隼和双曜使用“射击、标记、引爆、换弹”，潮汐使用“发射水龙卷、停驻、减速、换弹”。港口、带翼信封、齿边卡片和层叠题字负责表现《夜班退货》的场景。正文统一使用“武器、弹药、敌人、首领、生命、护盾、关卡、强化、挑战、击败”。数字后面写清层数、秒数、百分比或分数。</p>
+<p>动作紧跟按键，正文使用“射击、命中、换弹、击败”。港口题字、带翼信封和齿边票纸负责表现《夜班退货》的主题。武器与强化的图案和说明要能让玩家辨认下一发会发生什么。</p>
 <h3>题字与正文</h3><figure class="letterplate"><svg role="img" aria-label="大厅题字夜班退货，左两字信纸白，右两字向日葵黄" viewBox="0 0 580 170" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="580" height="170" fill="#12213e"/><path fill="#081025" d="M88 27h23v12h-23zM94 33h23v11h-23zM36 38h120v12h-120zM36 44h120v12h-120zM64 50h23v12h-23zM98 50h23v12h-23zM58 56h23v11h-23zM92 56h23v11h-23zM51 61h23v12h-23zM91 61h57v12h-57zM45 67h24v12h-24zM85 67h63v12h-63zM39 73h29v11h-29zM79 73h23v11h-23zM130 73h17v11h-17zM33 78h35v12h-35zM73 78h23v12h-23zM96 78h17v12h-17zM124 78h23v12h-23zM32 84h17v12h-17zM49 84h18v12h-18zM66 84h23v12h-23zM95 84h23v12h-23zM123 84h18v12h-18zM49 90h18v11h-18zM72 90h23v11h-23zM100 90h18v11h-18zM118 90h23v11h-23zM48 95h18v12h-18zM77 95h23v12h-23zM111 95h23v12h-23zM48 101h18v12h-18zM82 101h23v12h-23zM105 101h23v12h-23zM47 107h18v12h-18zM87 107h35v12h-35zM47 113h18v11h-18zM93 113h23v11h-23zM46 118h18v12h-18zM80 118h41v12h-41zM46 124h18v12h-18zM69 124h29v12h-29zM103 124h29v12h-29zM45 130h18v11h-18zM62 130h23v11h-23zM114 130h34v11h-34zM45 135h18v12h-18zM62 135h18v12h-18zM125 135h23v12h-23zM227 27h17v12h-17zM170 33h46v11h-46zM227 33h17v11h-17zM244 33h46v11h-46zM169 38h46v12h-46zM226 38h17v12h-17zM243 38h46v12h-46zM180 44h24v12h-24zM209 44h12v12h-12zM226 44h17v12h-17zM255 44h23v12h-23zM179 50h24v12h-24zM208 50h17v12h-17zM225 50h17v12h-17zM254 50h23v12h-23zM179 56h24v11h-24zM208 56h17v11h-17zM225 56h17v11h-17zM254 56h23v11h-23zM178 61h24v12h-24zM213 61h11v12h-11zM224 61h17v12h-17zM253 61h23v12h-23zM167 67h46v12h-46zM224 67h17v12h-17zM241 67h46v12h-46zM166 73h46v11h-46zM223 73h17v11h-17zM240 73h46v11h-46zM177 78h24v12h-24zM223 78h17v12h-17zM252 78h23v12h-23zM176 84h24v12h-24zM222 84h17v12h-17zM251 84h23v12h-23zM176 90h24v11h-24zM222 90h17v11h-17zM251 90h23v11h-23zM175 95h24v12h-24zM215 95h23v12h-23zM250 95h23v12h-23zM175 101h24v12h-24zM198 101h18v12h-18zM215 101h18v12h-18zM250 101h23v12h-23zM174 107h41v12h-41zM214 107h18v12h-18zM249 107h23v12h-23zM163 113h40v11h-40zM209 113h23v11h-23zM249 113h23v11h-23zM162 118h29v12h-29zM202 118h23v12h-23zM248 118h23v12h-23zM162 124h17v12h-17zM196 124h23v12h-23zM225 124h57v12h-57zM190 130h23v11h-23zM224 130h57v11h-57zM190 135h17v12h-17zM309 27h17v12h-17zM343 27h74v12h-74zM309 33h23v11h-23zM343 33h74v11h-74zM313 38h24v12h-24zM342 38h17v12h-17zM399 38h17v12h-17zM319 44h18v12h-18zM342 44h17v12h-17zM399 44h17v12h-17zM341 50h74v12h-74zM341 56h17v11h-17zM398 56h17v11h-17zM340 61h17v12h-17zM397 61h17v12h-17zM300 67h35v12h-35zM340 67h74v12h-74zM299 73h35v11h-35zM339 73h74v11h-74zM316 78h18v12h-18zM339 78h17v12h-17zM356 78h23v12h-23zM396 78h17v12h-17zM315 84h18v12h-18zM338 84h17v12h-17zM361 84h23v12h-23zM389 84h23v12h-23zM315 90h18v11h-18zM338 90h17v11h-17zM366 90h41v11h-41zM314 95h18v12h-18zM337 95h17v12h-17zM371 95h29v12h-29zM314 101h18v12h-18zM337 101h17v12h-17zM354 101h23v12h-23zM383 101h28v12h-28zM313 107h18v12h-18zM336 107h40v12h-40zM387 107h29v12h-29zM313 113h18v11h-18zM336 113h29v11h-29zM399 113h17v11h-17zM306 118h29v12h-29zM301 124h46v12h-46zM294 130h23v11h-23zM323 130h91v11h-91zM294 135h17v12h-17zM334 135h80v12h-80zM465 27h17v12h-17zM487 27h23v12h-23zM527 27h18v12h-18zM459 33h23v11h-23zM487 33h23v11h-23zM516 33h29v11h-29zM452 38h23v12h-23zM486 38h52v12h-52zM446 44h29v12h-29zM486 44h35v12h-35zM538 44h17v12h-17zM434 50h23v12h-23zM457 50h17v12h-17zM485 50h23v12h-23zM537 50h17v12h-17zM434 56h17v11h-17zM457 56h17v11h-17zM485 56h69v11h-69zM456 61h17v12h-17zM490 61h57v12h-57zM449 73h86v11h-86zM449 78h86v12h-86zM448 84h18v12h-18zM517 84h17v12h-17zM448 90h18v11h-18zM482 90h18v11h-18zM517 90h17v11h-17zM447 95h18v12h-18zM481 95h18v12h-18zM516 95h17v12h-17zM447 101h18v12h-18zM481 101h18v12h-18zM516 101h17v12h-17zM446 107h18v12h-18zM475 107h23v12h-23zM515 107h17v12h-17zM446 113h18v11h-18zM469 113h29v11h-29zM503 113h12v11h-12zM515 113h17v11h-17zM462 118h29v12h-29zM496 118h29v12h-29zM451 124h29v12h-29zM502 124h35v12h-35zM433 130h40v11h-40zM513 130h28v11h-28zM433 135h23v12h-23zM524 135h17v12h-17z"/><path fill="#1d8b9c" d="M88 26h17v6h-17zM94 32h17v5h-17zM36 37h114v6h-114zM36 43h114v6h-114zM64 49h17v6h-17zM98 49h17v6h-17zM58 55h17v5h-17zM92 55h17v5h-17zM51 60h17v6h-17zM91 60h51v6h-51zM45 66h18v6h-18zM85 66h57v6h-57zM39 72h23v5h-23zM79 72h17v5h-17zM130 72h11v5h-11zM33 77h29v6h-29zM73 77h17v6h-17zM96 77h11v6h-11zM124 77h17v6h-17zM32 83h11v6h-11zM49 83h12v6h-12zM66 83h17v6h-17zM95 83h17v6h-17zM123 83h12v6h-12zM49 89h12v5h-12zM72 89h17v5h-17zM100 89h12v5h-12zM118 89h17v5h-17zM48 94h12v6h-12zM77 94h17v6h-17zM111 94h17v6h-17zM48 100h12v6h-12zM82 100h17v6h-17zM105 100h17v6h-17zM47 106h12v6h-12zM87 106h29v6h-29zM47 112h12v5h-12zM93 112h17v5h-17zM46 117h12v6h-12zM80 117h35v6h-35zM46 123h12v6h-12zM69 123h23v6h-23zM103 123h23v6h-23zM45 129h12v5h-12zM62 129h17v5h-17zM114 129h28v5h-28zM45 134h12v6h-12zM62 134h12v6h-12zM125 134h17v6h-17zM227 26h11v6h-11zM170 32h40v5h-40zM227 32h11v5h-11zM244 32h40v5h-40zM169 37h40v6h-40zM226 37h11v6h-11zM243 37h40v6h-40zM180 43h18v6h-18zM209 43h6v6h-6zM226 43h11v6h-11zM255 43h17v6h-17zM179 49h18v6h-18zM208 49h11v6h-11zM225 49h11v6h-11zM254 49h17v6h-17zM179 55h18v5h-18zM208 55h11v5h-11zM225 55h11v5h-11zM254 55h17v5h-17zM178 60h18v6h-18zM213 60h5v6h-5zM224 60h11v6h-11zM253 60h17v6h-17zM167 66h40v6h-40zM224 66h11v6h-11zM241 66h40v6h-40zM166 72h40v5h-40zM223 72h11v5h-11zM240 72h40v5h-40zM177 77h18v6h-18zM223 77h11v6h-11zM252 77h17v6h-17zM176 83h18v6h-18zM222 83h11v6h-11zM251 83h17v6h-17zM176 89h18v5h-18zM222 89h11v5h-11zM251 89h17v5h-17zM175 94h18v6h-18zM215 94h17v6h-17zM250 94h17v6h-17zM175 100h18v6h-18zM198 100h12v6h-12zM215 100h12v6h-12zM250 100h17v6h-17zM174 106h35v6h-35zM214 106h12v6h-12zM249 106h17v6h-17zM163 112h34v5h-34zM209 112h17v5h-17zM249 112h17v5h-17zM162 117h23v6h-23zM202 117h17v6h-17zM248 117h17v6h-17zM162 123h11v6h-11zM196 123h17v6h-17zM225 123h51v6h-51zM190 129h17v5h-17zM224 129h51v5h-51zM190 134h11v6h-11z"/><path fill="#c63c2d" d="M309 26h11v6h-11zM343 26h68v6h-68zM309 32h17v5h-17zM343 32h68v5h-68zM313 37h18v6h-18zM342 37h11v6h-11zM399 37h11v6h-11zM319 43h12v6h-12zM342 43h11v6h-11zM399 43h11v6h-11zM341 49h68v6h-68zM341 55h11v5h-11zM398 55h11v5h-11zM340 60h11v6h-11zM397 60h11v6h-11zM300 66h29v6h-29zM340 66h68v6h-68zM299 72h29v5h-29zM339 72h68v5h-68zM316 77h12v6h-12zM339 77h11v6h-11zM356 77h17v6h-17zM396 77h11v6h-11zM315 83h12v6h-12zM338 83h11v6h-11zM361 83h17v6h-17zM389 83h17v6h-17zM315 89h12v5h-12zM338 89h11v5h-11zM366 89h35v5h-35zM314 94h12v6h-12zM337 94h11v6h-11zM371 94h23v6h-23zM314 100h12v6h-12zM337 100h11v6h-11zM354 100h17v6h-17zM383 100h22v6h-22zM313 106h12v6h-12zM336 106h34v6h-34zM387 106h23v6h-23zM313 112h12v5h-12zM336 112h23v5h-23zM399 112h11v5h-11zM306 117h23v6h-23zM301 123h40v6h-40zM294 129h17v5h-17zM323 129h85v5h-85zM294 134h11v6h-11zM334 134h74v6h-74zM465 26h11v6h-11zM487 26h17v6h-17zM527 26h12v6h-12zM459 32h17v5h-17zM487 32h17v5h-17zM516 32h23v5h-23zM452 37h17v6h-17zM486 37h46v6h-46zM446 43h23v6h-23zM486 43h29v6h-29zM538 43h11v6h-11zM434 49h17v6h-17zM457 49h11v6h-11zM485 49h17v6h-17zM537 49h11v6h-11zM434 55h11v5h-11zM457 55h11v5h-11zM485 55h63v5h-63zM456 60h11v6h-11zM490 60h51v6h-51zM449 72h80v5h-80zM449 77h80v6h-80zM448 83h12v6h-12zM517 83h11v6h-11zM448 89h12v5h-12zM482 89h12v5h-12zM517 89h11v5h-11zM447 94h12v6h-12zM481 94h12v6h-12zM516 94h11v6h-11zM447 100h12v6h-12zM481 100h12v6h-12zM516 100h11v6h-11zM446 106h12v6h-12zM475 106h17v6h-17zM515 106h11v6h-11zM446 112h12v5h-12zM469 112h23v5h-23zM503 112h6v5h-6zM515 112h11v5h-11zM462 117h23v6h-23zM496 117h23v6h-23zM451 123h23v6h-23zM502 123h29v6h-29zM433 129h34v5h-34zM513 129h22v5h-22zM433 134h17v6h-17zM524 134h11v6h-11z"/><path fill="#fffcef" d="M88 20h17v6h-17zM94 26h17v5h-17zM36 31h114v6h-114zM227 20h11v6h-11zM170 26h40v5h-40zM227 26h11v5h-11zM244 26h40v5h-40zM169 31h40v6h-40zM226 31h11v6h-11zM243 31h40v6h-40z"/><path fill="#fffbe9" d="M36 37h114v6h-114zM64 43h17v6h-17zM98 43h17v6h-17zM58 49h17v5h-17zM92 49h17v5h-17zM51 54h17v6h-17zM91 54h51v6h-51zM45 60h18v6h-18zM85 60h57v6h-57zM39 66h23v5h-23zM79 66h17v5h-17zM130 66h11v5h-11zM33 71h29v6h-29zM73 71h17v6h-17zM96 71h11v6h-11zM124 71h17v6h-17zM32 77h11v6h-11zM49 77h12v6h-12zM66 77h17v6h-17zM95 77h17v6h-17zM123 77h12v6h-12zM49 83h12v5h-12zM72 83h17v5h-17zM100 83h12v5h-12zM118 83h17v5h-17zM48 88h12v6h-12zM77 88h17v6h-17zM111 88h17v6h-17zM48 94h12v6h-12zM82 94h17v6h-17zM105 94h17v6h-17zM47 100h12v6h-12zM87 100h29v6h-29zM47 106h12v5h-12zM93 106h17v5h-17zM46 111h12v6h-12zM80 111h35v6h-35zM46 117h12v6h-12zM69 117h23v6h-23zM103 117h23v6h-23zM45 123h12v5h-12zM62 123h17v5h-17zM114 123h28v5h-28zM45 128h12v6h-12zM62 128h12v6h-12zM125 128h17v6h-17zM180 37h18v6h-18zM209 37h6v6h-6zM226 37h11v6h-11zM255 37h17v6h-17zM179 43h18v6h-18zM208 43h11v6h-11zM225 43h11v6h-11zM254 43h17v6h-17zM179 49h18v5h-18zM208 49h11v5h-11zM225 49h11v5h-11zM254 49h17v5h-17zM178 54h18v6h-18zM213 54h5v6h-5zM224 54h11v6h-11zM253 54h17v6h-17zM167 60h40v6h-40zM224 60h11v6h-11zM241 60h40v6h-40zM166 66h40v5h-40zM223 66h11v5h-11zM240 66h40v5h-40zM177 71h18v6h-18zM223 71h11v6h-11zM252 71h17v6h-17zM176 77h18v6h-18zM222 77h11v6h-11zM251 77h17v6h-17zM176 83h18v5h-18zM222 83h11v5h-11zM251 83h17v5h-17zM175 88h18v6h-18zM215 88h17v6h-17zM250 88h17v6h-17zM175 94h18v6h-18zM198 94h12v6h-12zM215 94h12v6h-12zM250 94h17v6h-17zM174 100h35v6h-35zM214 100h12v6h-12zM249 100h17v6h-17zM163 106h34v5h-34zM209 106h17v5h-17zM249 106h17v5h-17zM162 111h23v6h-23zM202 111h17v6h-17zM248 111h17v6h-17zM162 117h11v6h-11zM196 117h17v6h-17zM225 117h51v6h-51zM190 123h17v5h-17zM224 123h51v5h-51zM190 128h11v6h-11z"/><path fill="#ffda7e" d="M309 20h11v6h-11zM343 20h68v6h-68zM309 26h17v5h-17zM343 26h68v5h-68zM313 31h18v6h-18zM342 31h11v6h-11zM399 31h11v6h-11zM465 20h11v6h-11zM487 20h17v6h-17zM527 20h12v6h-12zM459 26h17v5h-17zM487 26h17v5h-17zM516 26h23v5h-23zM452 31h17v6h-17zM486 31h46v6h-46z"/><path fill="#ffcb47" d="M319 37h12v6h-12zM342 37h11v6h-11zM399 37h11v6h-11zM341 43h68v6h-68zM341 49h11v5h-11zM398 49h11v5h-11zM340 54h11v6h-11zM397 54h11v6h-11zM300 60h29v6h-29zM340 60h68v6h-68zM299 66h29v5h-29zM339 66h68v5h-68zM316 71h12v6h-12zM339 71h11v6h-11zM356 71h17v6h-17zM396 71h11v6h-11zM315 77h12v6h-12zM338 77h11v6h-11zM361 77h17v6h-17zM389 77h17v6h-17zM315 83h12v5h-12zM338 83h11v5h-11zM366 83h35v5h-35zM314 88h12v6h-12zM337 88h11v6h-11zM371 88h23v6h-23zM314 94h12v6h-12zM337 94h11v6h-11zM354 94h17v6h-17zM383 94h22v6h-22zM313 100h12v6h-12zM336 100h34v6h-34zM387 100h23v6h-23zM313 106h12v5h-12zM336 106h23v5h-23zM399 106h11v5h-11zM306 111h23v6h-23zM301 117h40v6h-40zM294 123h17v5h-17zM323 123h85v5h-85zM294 128h11v6h-11zM334 128h74v6h-74zM446 37h23v6h-23zM486 37h29v6h-29zM538 37h11v6h-11zM434 43h17v6h-17zM457 43h11v6h-11zM485 43h17v6h-17zM537 43h11v6h-11zM434 49h11v5h-11zM457 49h11v5h-11zM485 49h63v5h-63zM456 54h11v6h-11zM490 54h51v6h-51zM449 66h80v5h-80zM449 71h80v6h-80zM448 77h12v6h-12zM517 77h11v6h-11zM448 83h12v5h-12zM482 83h12v5h-12zM517 83h11v5h-11zM447 88h12v6h-12zM481 88h12v6h-12zM516 88h11v6h-11zM447 94h12v6h-12zM481 94h12v6h-12zM516 94h11v6h-11zM446 100h12v6h-12zM475 100h17v6h-17zM515 100h11v6h-11zM446 106h12v5h-12zM469 106h23v5h-23zM503 106h6v5h-6zM515 106h11v5h-11zM462 111h23v6h-23zM496 111h23v6h-23zM451 117h23v6h-23zM502 117h29v6h-29zM433 123h34v5h-34zM513 123h22v5h-22zM433 128h17v6h-17zM524 128h11v6h-11z"/></svg><figcaption>依照游戏的四份 20 × 20 字稿绘制。自下而上每两行向右错开一像素，顶端最多偏 9 像素。白字下压湖绿，黄字下压朱红，从远处仍能读成“夜班”和“退货”两组。</figcaption></figure>
 
 <p>倾斜和立体投影只用在标题。中文正文保持直立，先写条件再写结果，重点短语加一像素描边效果。战斗时，短底色贴着文字和数字，避免遮住目标、准星和地面预警。</p><h3>颜色分工</h3><div class="palette"><div class="paint" style="--swatch:#081025"><b>午夜蓝</b><span>#081025</span>战斗底片、文字描边</div>
@@ -519,8 +581,8 @@ td{font-variant-numeric:tabular-nums}
 <div class="paint" style="--swatch:#1E2B46"><b>印墨蓝</b><span>#1E2B46</span>浅色面板上的文字</div>
 <div class="paint" style="--swatch:#FF7652"><b>珊瑚橘</b><span>#FF7652</span>赤隼与连射轨迹</div>
 <div class="paint" style="--swatch:#FFCB47"><b>向日葵黄</b><span>#FFCB47</span>双曜、金币、挑战、无尽</div>
-<div class="paint" style="--swatch:#64F6C8"><b>薄荷绿</b><span>#64F6C8</span>潮汐、满层标记、快速换弹</div>
-<div class="paint" style="--swatch:#71DBFF"><b>湖蓝</b><span>#71DBFF</span>护盾、未满层的标记</div>
+<div class="paint" style="--swatch:#64F6C8"><b>薄荷绿</b><span>#64F6C8</span>潮汐、生命、通关</div>
+<div class="paint" style="--swatch:#71DBFF"><b>湖蓝</b><span>#71DBFF</span>护盾、辅助瞄准与减速</div>
 <div class="paint" style="--swatch:#FF5E4D"><b>警报红</b><span>#FF5E4D</span>受击、低生命、危险</div>
 <div class="paint" style="--swatch:#BE9BFF"><b>首领紫</b><span>#BE9BFF</span>第 5、10、15 关首领战</div>
 <div class="paint" style="--swatch:#BAD2E3"><b>雾蓝</b><span>#BAD2E3</span>次要帮助、状态说明</div>
@@ -529,271 +591,30 @@ td{font-variant-numeric:tabular-nums}
 <h3>画面尺寸、字宽与安全区</h3><p>按 1600 × 900 设计。取屏幕宽度除以 1600、高度除以 900 两个比例中较小的一个作为缩放倍数。1280 × 720 时缩放至 0.8 倍。控件大小和点击区域共用一套坐标，边角提示跟随屏幕边缘，菜单从中心向外排布。</p><div class="table-wrap"><table><thead><tr><th scope="col">元素</th><th scope="col">设计尺寸</th><th scope="col">保留空间的原因</th></tr></thead><tbody>
 <tr><td>标题与正文</td><td>标题 46–54，强化名 36，条件与收益 20–22，普通提示 17–20。</td><td>重要文字用亮字配深底或深字配浅纸。说明尽量只用一行，中文标点也算字宽。</td></tr>
 <tr><td>武器与强化</td><td>大厅每行 568 × 76，间隔 13。强化卡 406 × 315，间隔 24。</td><td>卡片悬停上移 6，点击区域不动。条件、收益各留 342 宽，搭配提示留 248 宽，右边仍能显示“选择”。</td></tr>
-<tr><td>标记与准星</td><td>每格 15 × 13，格距 4。准星预留 84 × 84。</td><td>普通命中、弱点、额外攻击和引爆的数字依次排成一列。同一武器、敌人、伤害类型与数值一致，间隔小于 0.24 秒才合并。</td></tr>
+<tr><td>命中与准星</td><td>准星预留 84 × 84，特殊伤害图案为 9 × 9 点阵，按两倍绘制。</td><td>同一目标的数字按来源固定顺序排列，短说明预留 38 宽。合并数字前核对来源、目标和数值，避免把不同强化混成一行。</td></tr>
 <tr><td>密集目标</td><td>名牌侧移 112。阶梯线从生命条末端连向敌人头顶，末端方点 6 × 6。</td><td>先试头顶中央，再试靠近名牌的一侧。遇到其他敌人、面部或固定界面，缩成短指引并收起方点。数字始终跟随对应敌人的名牌。</td></tr>
-<tr><td>伤害数字</td><td>侧面名牌上方 62 或下方 46，移动步长 4，行距 40。</td><td>保留眼睛、弱点和目标选择框。侧面无空间时改放脚下。敌人被击败后，数字不应越过邻近的活敌人。</td></tr>
-<tr><td>换弹进度</td><td>准星下方 66，必要时右移 226。底栏预留 506 × 84，首次教学时加宽到 550。</td><td>双曜直接放在弹药栏上方。其他武器在右侧仍被挡时使用相同位置。引爆动画刚开始，敌人可能已经消失，要继续避开动画起点。</td></tr>
-<tr><td>强化清单</td><td>战斗图标 31 × 31，选卡页 37 × 37，悬停放大至 80 × 80。清单单项 137 × 33。</td><td>图标和名称共用悬停范围。放大图与两行说明占用已有面板，避免遮住下一项强化和底部按钮。</td></tr>
+<tr><td>伤害数字</td><td>从侧面名牌上方 64 或下方 46 开始寻找空位，每次移动 4。小字底片高 26，大字高 34，行间和整列四周各留 6。</td><td>避开眼睛、弱点、名牌、阶梯线和目标选择框。侧面无空间时再检查脚下。敌人被击败后，数字不应越过邻近的活敌人。</td></tr>
+<tr><td>地面预警</td><td>冲锋路线按 8 段投影，圆周按 20 段投影。受击时在准星下方额外留出 220 × 108。</td><td>浮字避开遇箱截断的冲锋路线、投递落点边缘和落地后向外扩大的圆圈，让玩家看清脚下与受击方向。</td></tr>
+<tr><td>脚下危险提示</td><td>提示框居中，默认距底边 165。优先尝试上移 52 或 104，再试下移 86。</td><td>外圈和收缩的内圈都参与避让。多圈重叠时，在可用位置中选择遮挡最少的一处，保留原有小图和倒计时。</td></tr>
+<tr><td>换弹进度</td><td>右下角弹药栏上方，185 × 36。潮汐在左侧另留 124 × 36。</td><td>左侧状态文字位置固定，右侧剩余时间保留两位小数。只要还在换弹，最低显示 0.01 秒。</td></tr>
+<tr><td>黄箱与距离提示</td><td>提示框 214 × 38，默认在准星下方 66。空间不足时先向右、再向左尝试平移 226。</td><td>优先避让目标、伤害数字、准星与危险预警。三个位置都被占用时收起提示。</td></tr>
+<tr><td>清波与过关</td><td>横幅 324 × 66，中心距顶边 82。挑战得分条 264 × 38，中心距顶边 143。</td><td>从最后一击开始为上方提示预留位置，避免出现时推开伤害数字。波间只显示一行“下一波即将出现”。</td></tr>
+<tr><td>强化清单</td><td>战斗图标 31 × 31。选卡页图标 37 × 37，悬停放大至 63 × 63。暂停和结算每项 137 × 33，超过 15 项后改为 114 × 33，放大图保持 80 × 80。</td><td>选卡页超过 15 项时把提示移到总数下方，19 项仍能排成一行。暂停和结算的图标和名称共用悬停范围，放大图与两行说明避开底部按钮。</td></tr>
 <tr><td>右上角</td><td>暂停与计分区 298 × 51，辅助状态另起一行。</td><td>同时开启辅助瞄准、自动射击和静音时，按键、目标切换提示与分数不应挤在一起。</td></tr>
 </tbody></table></div>
 <h2 id="checks">复核画面时看什么？</h2>
 <ol>
-<li>在 1280 × 720 与 1600 × 900 下，先看没射击、刚打中、标记满三层、提前按 R、完成换弹五个时刻。确认按键只在可操作时出现，弹药数字和真实槽位一致。</li>
+<li>每版请独立资深玩家先看出手、普通命中、重击、击败和连锁，指出最弱的一项。记录证据来自实玩或看图，未实听不作听感结论。修改后用相同情境复测。</li>
+<li>在 1280 × 720 与 1600 × 900 下，用双曜打一枚金币后主动换弹，再打空触发自动换弹。比较两帧，进度条应变长，秒数应变小。中途暂停和继续，再拿“快速连射”复测。对照弹药和实际槽位，确认换弹不影响已经射出的攻击。</li>
+<li>对着亮色墙面快速换目标，确认普通直击白字短时放大，弱点金字仍更醒目。分别看首波、挑战关、最终首领与无尽的最后一击，先见碎块和数字，再见上方提示。检查挑战得分和横幅都没有盖住准星。</li>
 <li>对照两名敌人站在一起和站在黄箱后面的画面。折线应指向原目标。伤害数字、敌人名牌、右上角的暂停和地面的危险提示不能相互遮挡。</li>
+<li>用双曜同时触发弹跳、闪电、击杀爆炸和溅射。检查两名目标各自的数字，确保“弹跳”与专属卡名称一致。再贴近推车蟹受击，检查准星下方的红圈、伤害方向和敌人名牌能否同时看清。</li>
 <li>首波选择后原地开始第二波。整关过后，用 V 往返通用和专属页，三张通用卡保持原样。专属页只能点击居中卡或按 1，2 和 3 不应误选。再看重抽次数、挑战得分、过关生命恢复。</li>
 <li>潮汐开火后立即换弹，确认停驻数量仍随场上水龙卷变化，减速与伤害继续生效。检查 11 米距离提示、屏障首次抵挡、黄箱与危险图同时出现的画面。</li>
-<li>把强化清单填到 15 项，升级一张卡。检查最近两项、总数、悬停正文、角标和已选专属。核对第 5、10、15 关的首领血条、通关进入无尽和无尽失败页的首个按钮。</li>
-<li>开启灰度。只看形状和文字，也要能判断有几层标记、是否能引爆、哪项强化被选中、哪条警告需要躲开。</li>
+<li>在首领战中同时踩进多个落圈，检查提示框是否避开黄线。再抬头让圈沿离开画面，确认小图仍反映脚下的重叠范围。低头移动时，检查左肩的支援机能否与左下强化图标分开辨认。</li>
+<li>把强化清单从 15 项加到 16 项，再在无尽模式集齐 19 项并升级一张卡。分别在选卡、暂停和结算页检查最早取得的一项、最近两项、总数、悬停正文、角标和已选专属。核对第 5、10、15 关的首领血条、通关进入无尽和无尽失败页的首个按钮。</li>
+<li>切换 <kbd>M</kbd> 检查所有菜单和战斗。打开辅助瞄准、自动射击与静音，确认右上角状态没有挤压计时和分数。切换灰度，再辨认九种特殊伤害图案，尤其是竖直的落雷和斜向的连锁闪电。</li>
 </ol>
-<p>本页的交互示例用于解释规则。实机读数以游戏状态为准。静态检查可发现缺字、越界风险和失效链接，实际可读性还要看<a href="../05-qa/index.html">实机验收</a>。</p><p>实现入口包括<a href="../../../Source/LyraGame/PixelShift/ShiftHUD.cpp">界面绘制</a>、<a href="../../../Source/LyraGame/PixelShift/ShiftHUDStamps.h">点阵字与图案</a>、<a href="../../../Source/LyraGame/PixelShift/PixelRun.cpp">按钮热区与键盘输入</a>、<a href="../../../Source/LyraGame/PixelShift/ShiftSignals.cpp">命中事件</a>和<a href="../../../Source/LyraGame/PixelShift/ShiftRules.cpp">强化数据与组合提示</a>。改动条目时需同时检查强化选择、已有强化列表、暂停和结算四处。</p>
-
-<h2 id="history">历史档案</h2><p>下面保留旧版强化、早期画面与设计评审，方便复查图标、数字和按钮为什么移动。旧截图中的名称、按键提示和部分判断规则仅代表拍摄当时的版本。当前玩法请看<a href="#first-shots">首波三选一</a>和<a href="#logic">引爆与换弹</a>。</p>
-<details><summary>已移出的引爆强化和潮汐旧专属</summary><p>以下三张卡保留作旧版资料。当前潮汐使用水龙卷，专属效果延长停留时间。</p>
-<div class="pane">
-<article><span class="stamp" style="--shade:var(--cyan)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="引爆增伤" viewBox="0 0 17 17" shape-rendering="crispEdges"><path fill="#1e2b46" d="M12 0h3v1h-3zM7 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h3v1h-3zM14 2h3v1h-3zM1 3h1v1h-1zM3 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM16 3h1v1h-1zM2 4h1v1h-1zM4 4h2v1h-2zM9 4h4v1h-4zM14 4h3v1h-3zM2 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM3 6h1v1h-1zM10 6h1v1h-1zM12 6h3v1h-3zM2 7h2v1h-2zM10 7h2v1h-2zM1 8h1v1h-1zM11 8h3v1h-3zM0 9h1v1h-1zM14 9h1v1h-1zM1 10h2v1h-2zM13 10h1v1h-1zM3 11h1v1h-1zM10 11h2v1h-2zM13 11h1v1h-1zM2 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM4 13h2v1h-2zM9 13h1v1h-1zM13 13h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM7 16h1v1h-1z"/><path fill="#fffbe9" d="M13 1h1v1h-1zM7 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM7 3h1v1h-1zM11 3h5v1h-5zM3 4h1v1h-1zM6 5h1v1h-1zM4 6h3v1h-3zM4 7h4v1h-4zM3 8h5v1h-5zM1 9h7v1h-7zM6 10h1v1h-1zM5 11h1v1h-1z"/><path fill="#ffe08f" d="M6 4h2v1h-2zM13 4h1v1h-1zM4 5h2v1h-2zM7 5h1v1h-1zM7 6h2v1h-2zM2 8h1v1h-1zM8 8h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM4 11h1v1h-1z"/><path fill="#ffcb47" d="M8 4h1v1h-1zM3 5h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM9 6h1v1h-1zM8 7h2v1h-2zM9 8h1v1h-1zM8 9h3v1h-3zM4 10h1v1h-1zM7 10h2v1h-2zM6 11h2v1h-2zM3 12h2v1h-2zM7 12h1v1h-1zM7 13h1v1h-1z"/><path fill="#d46928" d="M9 5h1v1h-1zM10 8h1v1h-1zM11 9h2v1h-2zM9 10h3v1h-3zM8 11h2v1h-2zM12 11h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM13 12h1v1h-1zM2 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM7 14h1v1h-1zM7 15h1v1h-1z"/><path fill="#7c4b36" d="M13 9h1v1h-1zM12 10h1v1h-1zM3 13h1v1h-1zM6 14h1v1h-1z"/></svg></span><div><h3>引爆增伤</h3><p>引爆时，每层标记的伤害<br><b>从14点提高到22点</b></p></div></article>
-<article><span class="stamp" style="--shade:var(--cyan)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="范围爆炸" viewBox="0 0 17 17" shape-rendering="crispEdges"><path fill="#1e2b46" d="M6 0h5v1h-5zM4 1h2v1h-2zM11 1h2v1h-2zM3 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM5 3h7v1h-7zM14 3h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM0 7h1v1h-1zM3 7h3v1h-3zM11 7h3v1h-3zM16 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM0 9h1v1h-1zM3 9h3v1h-3zM11 9h3v1h-3zM16 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM1 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM2 13h1v1h-1zM5 13h7v1h-7zM14 13h1v1h-1zM3 14h1v1h-1zM13 14h1v1h-1zM4 15h2v1h-2zM11 15h2v1h-2zM6 16h5v1h-5z"/><path fill="#fffbe9" d="M6 1h5v1h-5zM4 2h6v1h-6zM3 3h2v1h-2zM2 4h2v1h-2zM8 4h1v1h-1zM2 5h1v1h-1zM1 6h2v1h-2zM1 7h2v1h-2zM8 7h2v1h-2zM1 8h2v1h-2zM4 8h1v1h-1zM6 8h3v1h-3zM1 9h2v1h-2zM7 9h2v1h-2zM1 10h1v1h-1z"/><path fill="#ffcb47" d="M10 2h3v1h-3zM12 3h2v1h-2zM13 4h2v1h-2zM14 5h1v1h-1zM10 7h1v1h-1zM9 8h3v1h-3zM6 9h1v1h-1zM9 9h1v1h-1zM2 10h1v1h-1zM7 10h2v1h-2zM2 11h1v1h-1zM2 12h2v1h-2zM3 13h2v1h-2zM4 14h2v1h-2z"/><path fill="#ffe08f" d="M8 5h1v1h-1zM7 6h3v1h-3zM6 7h2v1h-2zM5 8h1v1h-1z"/><path fill="#d46928" d="M14 6h2v1h-2zM14 7h2v1h-2zM12 8h1v1h-1zM14 8h2v1h-2zM10 9h1v1h-1zM14 9h2v1h-2zM9 10h1v1h-1zM14 10h2v1h-2zM8 11h1v1h-1zM14 11h1v1h-1zM8 12h1v1h-1zM13 12h2v1h-2zM12 13h2v1h-2zM6 14h7v1h-7zM6 15h5v1h-5z"/></svg></span><div><h3>范围爆炸</h3><p>引爆波及3.8米内的其他敌人<br><b>每次24点伤害，每人最多2次</b></p></div></article>
-</div>
-<div class="effect-set"><div class="choices">
-<article class="effect" style="--tone:var(--fast);--dye:#076455"><span class="effect-title"><small>潮汐专属</small><b>双重光环</b><svg role="img" aria-label="双重光环" data-sprite="TideEcho" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#64f6c8" d="M5 0h7v1h-7zM3 1h2v1h-2zM12 1h2v1h-2zM3 2h1v1h-1zM14 2h1v1h-1zM2 3h1v1h-1zM14 3h1v1h-1zM2 4h1v1h-1zM14 4h1v1h-1zM3 5h2v1h-2zM12 5h2v1h-2zM7 6h4v1h-4zM2 9h1v1h-1zM13 9h2v1h-2zM4 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM16 11h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM2 14h2v1h-2zM13 14h2v1h-2zM4 15h9v1h-9z"/><path fill="#a9f8d6" d="M5 1h7v1h-7zM2 2h1v1h-1zM13 2h1v1h-1zM15 3h1v1h-1zM1 4h1v1h-1zM5 8h7v1h-7zM3 10h1v1h-1zM13 10h1v1h-1zM1 11h2v1h-2zM14 11h1v1h-1zM1 12h1v1h-1zM14 13h1v1h-1z"/><path fill="#fffbe9" d="M1 3h1v1h-1zM3 9h10v1h-10zM1 10h2v1h-2zM14 10h1v1h-1zM0 11h1v1h-1zM15 11h1v1h-1zM0 12h1v1h-1zM15 12h1v1h-1zM2 13h1v1h-1zM4 14h9v1h-9z"/><path fill="#3f988b" d="M15 4h1v1h-1zM2 5h1v1h-1zM14 5h1v1h-1zM4 6h3v1h-3zM11 6h2v1h-2zM2 12h1v1h-1zM6 16h5v1h-5z"/><path fill="#2f6369" d="M6 7h5v1h-5z"/></svg></span><span class="effect-text">潮汐开火后紧接着再发1道光环<b>第二道光环造成50%伤害</b></span><span class="effect-foot">仅对潮汐生效</span></article>
-</div></div></details>
-<details id="legacy-round"><summary>旧版强化和搭配预览 · 当前对局不会出现</summary><p>以下 3 项武器专属和 5 项通用强化已移出本版选项。旧版示意保留了当时的可选范围，方便查阅早期录像。返回<a href="#first-shots">新版三选一</a>。</p>
-<h3>三项武器专属强化</h3><div class="pane"><article><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="赤隼 · 补满标记" viewBox="0 0 17 15" shape-rendering="crispEdges"><path fill="#081025" d="M8 1h3v1h-3zM6 2h2v1h-2zM11 2h2v1h-2zM2 3h5v1h-5zM13 3h2v1h-2zM5 4h1v1h-1zM15 4h1v1h-1zM3 5h2v1h-2zM15 5h1v1h-1zM2 6h1v1h-1zM15 6h1v1h-1zM15 7h1v1h-1zM2 8h1v1h-1zM15 8h1v1h-1zM3 9h2v1h-2zM15 9h1v1h-1zM5 10h1v1h-1zM15 10h1v1h-1zM2 11h4v1h-4zM14 11h1v1h-1zM6 12h2v1h-2zM12 12h2v1h-2zM8 13h4v1h-4z"/><path fill="#fffbe9" d="M8 2h2v1h-2zM7 3h2v1h-2zM6 4h2v1h-2zM10 4h1v1h-1zM5 5h2v1h-2zM10 5h2v1h-2zM3 6h10v1h-10zM4 7h9v1h-9zM10 8h2v1h-2zM10 9h1v1h-1z"/><path fill="#ff7652" d="M10 2h1v1h-1zM9 3h3v1h-3zM1 4h4v1h-4zM8 4h2v1h-2zM11 4h3v1h-3zM7 5h3v1h-3zM12 5h2v1h-2zM13 6h1v1h-1zM1 7h3v1h-3zM13 7h1v1h-1zM5 8h5v1h-5zM12 8h2v1h-2zM6 9h4v1h-4zM11 9h3v1h-3zM1 10h3v1h-3zM7 10h6v1h-6z"/><path fill="#c42e3c" d="M12 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM3 8h2v1h-2zM14 8h1v1h-1zM5 9h1v1h-1zM14 9h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM13 10h2v1h-2zM6 11h7v1h-7z"/><path fill="#691f30" d="M13 11h1v1h-1zM8 12h4v1h-4z"/></svg><div><h3>赤隼 · 补满标记</h3><p>1.5秒内改打无标记的敌人<br><b>前一个敌人的标记补满3层</b></p></div></article>
-<article><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="双曜 · 双重标记" viewBox="0 0 17 15" shape-rendering="crispEdges"><path fill="#ffcb47" d="M11 1h3v1h-3zM10 2h1v1h-1zM14 2h1v1h-1zM3 3h3v1h-3zM10 3h4v1h-4zM15 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM15 4h1v1h-1zM2 5h4v1h-4zM7 5h2v1h-2zM15 5h1v1h-1zM0 6h1v1h-1zM7 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM11 8h3v1h-3zM0 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM1 10h1v1h-1zM3 10h3v1h-3zM1 11h1v1h-1z"/><path fill="#fffbe9" d="M11 2h3v1h-3zM9 3h1v1h-1zM3 4h3v1h-3zM9 4h6v1h-6zM1 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM1 6h6v1h-6zM9 6h3v1h-3zM13 6h2v1h-2zM1 7h1v1h-1zM4 7h1v1h-1zM9 7h6v1h-6zM1 8h3v1h-3zM5 8h2v1h-2zM10 8h1v1h-1zM1 9h6v1h-6zM2 10h1v1h-1z"/><path fill="#e2741a" d="M14 3h1v1h-1zM16 4h1v1h-1zM6 5h1v1h-1zM16 5h1v1h-1zM8 6h1v1h-1zM16 6h1v1h-1zM8 7h1v1h-1zM16 7h1v1h-1zM8 8h1v1h-1zM14 8h2v1h-2zM8 9h1v1h-1zM10 9h5v1h-5zM6 10h2v1h-2zM2 11h5v1h-5z"/><path fill="#79441f" d="M10 5h2v1h-2zM13 5h2v1h-2zM12 6h1v1h-1zM2 7h2v1h-2zM5 7h2v1h-2zM4 8h1v1h-1zM15 9h1v1h-1zM10 10h5v1h-5zM7 11h1v1h-1zM2 12h5v1h-5z"/></svg><div><h3>双曜 · 双重标记</h3><p>命中敌人后，5米内最近的<br><b>无标记敌人也加1层标记</b></p></div></article>
-<article><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="潮汐 · 单体追击" viewBox="0 0 17 15" shape-rendering="crispEdges"><path fill="#64f6c8" d="M8 0h3v1h-3zM6 1h2v1h-2zM11 1h2v1h-2zM4 2h2v1h-2zM13 2h1v1h-1zM3 3h1v1h-1zM6 3h2v1h-2zM11 3h1v1h-1zM14 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM1 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM1 6h1v1h-1zM13 6h1v1h-1zM0 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM13 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM12 9h1v1h-1zM2 10h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM3 11h1v1h-1zM7 11h3v1h-3zM4 12h2v1h-2z"/><path fill="#fffbe9" d="M8 1h3v1h-3zM6 2h2v1h-2zM10 2h3v1h-3zM4 3h2v1h-2zM12 3h2v1h-2zM3 4h1v1h-1zM13 4h2v1h-2zM2 5h1v1h-1zM14 5h1v1h-1zM2 6h1v1h-1zM14 6h1v1h-1zM1 7h2v1h-2zM14 7h1v1h-1zM2 8h1v1h-1zM14 8h1v1h-1zM2 9h2v1h-2zM13 9h2v1h-2zM3 10h2v1h-2zM12 10h2v1h-2zM4 11h3v1h-3zM10 11h2v1h-2zM6 12h4v1h-4z"/><path fill="#0790a6" d="M8 2h2v1h-2zM3 5h1v1h-1zM3 6h1v1h-1zM15 6h1v1h-1zM15 7h1v1h-1zM3 8h1v1h-1zM15 8h1v1h-1zM15 9h1v1h-1zM14 10h1v1h-1zM12 11h2v1h-2zM10 12h3v1h-3zM6 13h5v1h-5z"/><path fill="#075268" d="M3 7h1v1h-1zM11 13h1v1h-1zM7 14h3v1h-3z"/></svg><div><h3>潮汐 · 单体追击</h3><p>只打中1个敌人，结束时加1层<br><b>已有3层则改为追加18点伤害</b></p></div></article></div>
-<dl class="spec">
-<dt>赤隼 · 补满标记</dt><dd>给第一个敌人留一两层标记，松开左键，转向另一个没有标记的敌人。在上次命中后的 1.5 秒内打中它。两个敌人之间无遮挡，且第一个还活着，就能补满第一个的标记。左下会写“上个敌人 +1 层”或“上个敌人 +2 层”。</dd>
-<dt>双曜 · 双重标记</dt><dd>命中时，在落点 5 米内寻找最近的无标记敌人。不能隔墙，距离从 2.6 米起只增加标记。左下的“附近敌人 +1 层”用来确认额外标记，不代表附近敌人也受到伤害。</dd>
-<dt>潮汐 · 单体追击</dt><dd>这一圈只打中一个敌人，且它还活着，先计入本次命中的标记，再判断是否已有三层。未满时补一层，已经满层时追加 18 点伤害。一次打中多个敌人不会触发这个效果。</dd>
-</dl><p>已有的专属强化保留在左下角。切换到对应武器时，整条提示会变成这把武器的颜色。专属强化新加的一层会短暂抬高并提亮，只标出实际新增的格子。</p>
-<h3>不再发放的五项通用强化</h3><div class="pane"><article><span class="stamp" style="--shade:var(--cyan)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="满层爆发" viewBox="0 0 17 17" shape-rendering="crispEdges"><path fill="#1e2b46" d="M8 0h1v1h-1zM3 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM13 1h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM3 3h1v1h-1zM5 3h2v1h-2zM10 3h2v1h-2zM13 3h1v1h-1zM2 4h3v1h-3zM12 4h3v1h-3zM1 5h1v1h-1zM15 5h1v1h-1zM2 6h3v1h-3zM12 6h3v1h-3zM4 7h3v1h-3zM10 7h3v1h-3zM3 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM8 10h1v1h-1zM1 11h2v1h-2zM4 11h4v1h-4zM9 11h4v1h-4zM14 11h2v1h-2zM0 12h2v1h-2zM5 12h2v1h-2zM10 12h2v1h-2zM15 12h2v1h-2zM0 13h1v1h-1zM16 13h1v1h-1zM0 14h2v1h-2zM5 14h2v1h-2zM10 14h2v1h-2zM15 14h2v1h-2zM1 15h2v1h-2zM4 15h4v1h-4zM9 15h4v1h-4zM14 15h2v1h-2z"/><path fill="#fffbe9" d="M8 1h1v1h-1zM3 2h1v1h-1zM13 2h1v1h-1zM8 3h1v1h-1zM7 4h2v1h-2zM2 5h1v1h-1zM4 5h4v1h-4zM8 6h2v1h-2zM4 8h1v1h-1zM12 8h1v1h-1zM3 12h1v1h-1zM8 12h1v1h-1zM13 12h1v1h-1zM2 13h2v1h-2zM7 13h2v1h-2zM12 13h2v1h-2zM1 16h15v1h-15z"/><path fill="#ffe08f" d="M8 2h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM5 4h2v1h-2zM9 4h1v1h-1zM3 5h1v1h-1zM8 5h1v1h-1zM7 6h1v1h-1zM8 7h1v1h-1zM2 14h1v1h-1zM7 14h1v1h-1zM12 14h1v1h-1z"/><path fill="#ffcb47" d="M10 4h2v1h-2zM9 5h5v1h-5zM5 6h2v1h-2zM10 6h1v1h-1zM7 7h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM4 13h3v1h-3zM9 13h3v1h-3zM14 13h2v1h-2zM3 14h1v1h-1zM8 14h1v1h-1zM13 14h1v1h-1z"/><path fill="#d46928" d="M14 5h1v1h-1zM11 6h1v1h-1zM9 7h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1zM4 14h1v1h-1zM9 14h1v1h-1zM14 14h1v1h-1zM3 15h1v1h-1zM8 15h1v1h-1zM13 15h1v1h-1z"/></svg></span><div><h3>满层爆发</h3><p>引爆有3层标记的敌人<br><b>额外造成52点伤害</b></p></div></article>
-<article><span class="stamp" style="--shade:var(--cyan)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="群体引爆" viewBox="0 0 17 17" shape-rendering="crispEdges"><path fill="#1e2b46" d="M7 0h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM4 3h2v1h-2zM9 3h2v1h-2zM2 4h2v1h-2zM11 4h2v1h-2zM4 5h2v1h-2zM9 5h2v1h-2zM4 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h2v1h-2zM11 7h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM2 9h2v1h-2zM5 9h1v1h-1zM10 9h2v1h-2zM13 9h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM1 11h2v1h-2zM6 11h2v1h-2zM9 11h2v1h-2zM14 11h2v1h-2zM0 12h1v1h-1zM7 12h3v1h-3zM16 12h1v1h-1zM1 13h2v1h-2zM6 13h5v1h-5zM14 13h2v1h-2zM3 14h1v1h-1zM5 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM4 16h1v1h-1zM12 16h1v1h-1z"/><path fill="#fffbe9" d="M7 1h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM6 4h2v1h-2zM4 9h1v1h-1zM12 9h1v1h-1zM1 12h3v1h-3zM10 12h2v1h-2z"/><path fill="#ffe08f" d="M7 2h1v1h-1zM7 3h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM6 5h1v1h-1zM4 10h1v1h-1zM12 10h1v1h-1zM4 11h1v1h-1zM12 11h1v1h-1zM4 12h2v1h-2zM12 12h2v1h-2z"/><path fill="#ffcb47" d="M9 4h2v1h-2zM7 5h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1zM3 8h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM6 12h1v1h-1zM14 12h1v1h-1zM3 13h2v1h-2zM11 13h2v1h-2z"/><path fill="#d46928" d="M8 5h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM10 7h1v1h-1zM12 8h1v1h-1zM15 12h1v1h-1zM5 13h1v1h-1zM13 13h1v1h-1zM4 14h1v1h-1zM12 14h1v1h-1zM4 15h1v1h-1zM12 15h1v1h-1z"/></svg></span><div><h3>群体引爆</h3><p>同时引爆至少2个敌人<br><b>引爆伤害提高65%</b></p></div></article>
-<article><span class="stamp" style="--shade:var(--sun)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="首击增伤" viewBox="0 0 17 17" shape-rendering="crispEdges"><path fill="#1e2b46" d="M4 0h4v1h-4zM9 0h4v1h-4zM2 1h2v1h-2zM7 1h1v1h-1zM9 1h1v1h-1zM13 1h2v1h-2zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM15 2h1v1h-1zM1 3h1v1h-1zM4 3h2v1h-2zM11 3h2v1h-2zM15 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM7 4h3v1h-3zM13 4h1v1h-1zM16 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM0 6h4v1h-4zM5 6h1v1h-1zM9 6h1v1h-1zM13 6h4v1h-4zM5 7h3v1h-3zM9 7h1v1h-1zM0 8h4v1h-4zM7 8h1v1h-1zM9 8h1v1h-1zM13 8h4v1h-4zM0 9h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM6 11h5v1h-5zM13 11h1v1h-1zM16 11h1v1h-1zM1 12h1v1h-1zM4 12h2v1h-2zM11 12h2v1h-2zM15 12h1v1h-1zM1 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM2 14h2v1h-2zM7 14h1v1h-1zM9 14h1v1h-1zM13 14h2v1h-2zM4 15h4v1h-4zM9 15h4v1h-4z"/><path fill="#fffbe9" d="M8 0h1v1h-1zM4 1h1v1h-1zM8 1h1v1h-1zM2 2h1v1h-1zM8 2h1v1h-1zM1 4h1v1h-1zM1 5h1v1h-1zM7 5h2v1h-2zM6 6h3v1h-3zM0 7h4v1h-4zM8 7h1v1h-1zM13 7h4v1h-4zM8 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM7 10h2v1h-2zM8 13h1v1h-1zM8 14h1v1h-1zM8 15h1v1h-1z"/><path fill="#ff7652" d="M5 1h2v1h-2zM10 1h2v1h-2zM5 2h2v1h-2zM2 3h2v1h-2zM2 4h1v1h-1zM2 5h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM1 11h2v1h-2zM2 12h1v1h-1zM2 13h1v1h-1z"/><path fill="#c22e39" d="M12 1h1v1h-1zM10 2h4v1h-4zM13 3h2v1h-2zM14 4h2v1h-2zM14 5h2v1h-2zM14 9h2v1h-2zM14 10h2v1h-2zM14 11h1v1h-1zM3 12h1v1h-1zM13 12h1v1h-1zM3 13h4v1h-4z"/><path fill="#ffb195" d="M3 2h2v1h-2zM8 9h1v1h-1zM9 10h1v1h-1z"/><path fill="#732c3f" d="M14 2h1v1h-1zM15 11h1v1h-1zM14 12h1v1h-1zM10 13h4v1h-4zM4 14h3v1h-3zM10 14h3v1h-3z"/></svg></span><div><h3>首击增伤</h3><p>直接命中没有标记的敌人<br><b>额外造成26点伤害</b></p></div></article>
-<article><span class="stamp" style="--shade:var(--sun)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="满层追击" viewBox="0 0 17 17" shape-rendering="crispEdges"><path fill="#1e2b46" d="M2 0h5v1h-5zM9 0h5v1h-5zM2 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM14 1h1v1h-1zM2 2h2v1h-2zM8 2h3v1h-3zM15 2h1v1h-1zM3 3h2v1h-2zM9 3h3v1h-3zM16 3h1v1h-1zM4 4h2v1h-2zM9 4h1v1h-1zM11 4h2v1h-2zM16 4h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM15 5h1v1h-1zM3 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM12 8h1v1h-1zM1 9h4v1h-4zM8 9h4v1h-4zM0 11h3v1h-3zM4 11h4v1h-4zM9 11h4v1h-4zM14 11h3v1h-3zM0 12h2v1h-2zM5 12h2v1h-2zM10 12h2v1h-2zM15 12h2v1h-2zM0 13h1v1h-1zM16 13h1v1h-1zM0 14h2v1h-2zM5 14h2v1h-2zM10 14h2v1h-2zM15 14h2v1h-2zM0 15h3v1h-3zM4 15h4v1h-4zM9 15h4v1h-4zM14 15h3v1h-3z"/><path fill="#fffbe9" d="M3 1h3v1h-3zM10 1h3v1h-3zM4 2h1v1h-1zM11 2h1v1h-1zM5 3h1v1h-1zM12 3h1v1h-1zM3 12h1v1h-1zM8 12h1v1h-1zM13 12h1v1h-1zM2 13h2v1h-2zM7 13h2v1h-2zM12 13h2v1h-2zM1 16h15v1h-15z"/><path fill="#ff7652" d="M6 1h1v1h-1zM13 1h1v1h-1zM6 2h2v1h-2zM13 2h2v1h-2zM7 3h1v1h-1zM14 3h1v1h-1zM7 4h1v1h-1zM14 4h1v1h-1zM5 5h2v1h-2zM12 5h2v1h-2zM4 6h2v1h-2zM11 6h2v1h-2zM3 7h2v1h-2zM10 7h2v1h-2zM3 11h1v1h-1zM8 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM4 13h3v1h-3zM9 13h3v1h-3zM14 13h2v1h-2zM3 14h1v1h-1zM8 14h1v1h-1zM13 14h1v1h-1z"/><path fill="#ffb195" d="M5 2h1v1h-1zM12 2h1v1h-1zM6 3h1v1h-1zM13 3h1v1h-1zM6 4h1v1h-1zM13 4h1v1h-1zM2 14h1v1h-1zM7 14h1v1h-1zM12 14h1v1h-1z"/><path fill="#c22e39" d="M8 3h1v1h-1zM15 3h1v1h-1zM8 4h1v1h-1zM15 4h1v1h-1zM7 5h1v1h-1zM14 5h1v1h-1zM6 6h1v1h-1zM13 6h1v1h-1zM5 7h1v1h-1zM12 7h1v1h-1zM2 8h3v1h-3zM9 8h3v1h-3zM4 14h1v1h-1zM9 14h1v1h-1zM14 14h1v1h-1zM3 15h1v1h-1zM8 15h1v1h-1zM13 15h1v1h-1z"/></svg></span><div><h3>满层追击</h3><p>直接命中有3层标记的敌人<br><b>这次伤害提高75%</b></p></div></article>
-<article><span class="stamp" style="--shade:var(--fast)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="引爆回盾" viewBox="0 0 17 17" shape-rendering="crispEdges"><path fill="#1e2b46" d="M5 0h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM2 3h2v1h-2zM7 3h2v1h-2zM1 4h1v1h-1zM9 4h1v1h-1zM0 5h1v1h-1zM5 5h11v1h-11zM1 6h1v1h-1zM4 6h1v1h-1zM15 6h1v1h-1zM2 7h3v1h-3zM15 7h1v1h-1zM4 8h1v1h-1zM15 8h1v1h-1zM4 9h1v1h-1zM15 9h1v1h-1zM5 10h1v1h-1zM15 10h1v1h-1zM6 11h1v1h-1zM14 11h1v1h-1zM7 12h1v1h-1zM13 12h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM10 15h1v1h-1z"/><path fill="#fffbe9" d="M5 1h1v1h-1zM5 3h1v1h-1zM2 4h5v1h-5zM1 5h1v1h-1zM3 5h2v1h-2zM5 6h5v1h-5zM5 7h3v1h-3zM5 8h1v1h-1zM5 9h1v1h-1zM2 12h1v1h-1zM1 13h3v1h-3zM2 14h1v1h-1z"/><path fill="#ffe08f" d="M5 2h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM2 5h1v1h-1zM3 6h1v1h-1zM6 8h1v1h-1zM6 9h1v1h-1zM6 10h1v1h-1z"/><path fill="#ffcb47" d="M7 4h2v1h-2zM2 6h1v1h-1zM10 6h4v1h-4zM8 7h5v1h-5zM7 8h6v1h-6zM7 9h5v1h-5zM7 10h5v1h-5zM7 11h4v1h-4zM8 12h3v1h-3zM9 13h1v1h-1z"/><path fill="#d46928" d="M14 6h1v1h-1zM13 7h2v1h-2zM13 8h2v1h-2zM12 9h3v1h-3zM12 10h3v1h-3zM11 11h3v1h-3zM11 12h2v1h-2zM10 13h2v1h-2zM10 14h1v1h-1z"/></svg></span><div><h3>引爆回盾</h3><p>引爆标记时获得6点护盾<br><b>每2.5秒最多触发一次</b></p></div></article></div>
-<h3>选好一项后，其他强化会怎样配合？</h3>
-<p>从下面选择已拥有的通用强化，例如“满层爆发”。看三个专属选项底部哪些提示发生了变化。星形表示两项能力可以搭配，选齐不会凭空多出一项奖励。</p>
-<section class="bench" id="legacy-combos" aria-label="旧版强化搭配预览"><p><label for="have">已选的通用强化</label>
-<select id="have"><option value="">尚未选择</option><option value="Steel" data-t0="补满后引爆，每层22点伤害" data-t1="额外标记也能炸出22点伤害" data-t2="多加的1层也能炸出22点">引爆增伤</option><option value="NextDoor" data-t0="相距3.8米内能互相波及" data-t1="引爆波及3.8米内其他敌人">范围爆炸</option><option value="Full" data-t0="补满后引爆，伤害+52" data-t1="满3层时引爆，伤害+52" data-t2="补满后引爆，伤害+52">满层爆发</option><option value="Batch" data-t0="换目标后一起引爆，增伤65%" data-t1="同时引爆两人，伤害+65%">群体引爆</option><option value="First" data-t0="改打无标记敌人，伤害+26" data-t1="已被标记，首击不加26点">首击增伤</option><option value="Close" data-t2="9米内直接命中，伤害+55%">近距增伤</option><option value="Series" data-t0="回头打满3层的敌人伤害更高" data-t1="满3层再打，伤害+75%" data-t2="满3层继续打，伤害+75%">满层追击</option><option value="Fast" data-t2="连续打同一个敌人，追击更快">快速连射</option><option value="Foam" >过关护盾</option><option value="Receipt" data-t0="补满后引爆可得6点护盾" data-t1="引爆附近敌人的标记可得护盾" data-t2="光环结束后引爆可得6点护盾">引爆回盾</option><option value="Night" >生命提升</option><option value="Cover" >伤害减免</option></select><label class="switch"><input id="hot" type="checkbox">查看鼠标悬停时的按钮</label></p>
-<div class="examples3"><div class="samplefoot" style="--tone:var(--coral);--dye:#9d3027"><b>赤隼 · 补满标记</b><output for="have" data-default="两名敌人之间不能有遮挡">两名敌人之间不能有遮挡</output><span aria-hidden="true"></span></div><div class="samplefoot" style="--tone:var(--sun);--dye:#984011"><b>双曜 · 双重标记</b><output for="have" data-default="不能隔墙，2.6 米起只加标记">不能隔墙，2.6 米起只加标记</output><span aria-hidden="true"></span></div><div class="samplefoot" style="--tone:var(--fast);--dye:#076455"><b>潮汐 · 单体追击</b><output for="have" data-default="本次命中也算一层">本次命中也算一层</output><span aria-hidden="true"></span></div></div></section><script>
-const have=document.getElementById('have');
-function showPair(){
- const row=have.selectedOptions[0];
- document.querySelectorAll('#legacy-combos output').forEach((label,i)=>{
-  const tip=row.getAttribute('data-t'+i);
-  label.classList.toggle('match',Boolean(tip));
-  label.textContent=tip||label.dataset.default;
- });
-}
-have.addEventListener('change',showPair);
-showPair();
-</script>
-<p class="small">两种选择顺序都能触发提示。已有两项通用强化且同时匹配时，卡片只写优先级最高的一条。没有匹配时，专属卡底部会提醒距离、遮挡或标记的计算顺序。</p>
-<div class="examples">
-<div><h4>补满标记 ＋ 满层爆发</h4><p>赤隼换目标后，把前一个敌人补到三层。引爆时，该敌人额外受到 52 点伤害。</p></div>
-<div><h4>双重标记 ＋ 群体引爆</h4><p>双曜打中一个敌人，再给附近敌人加一层。两者都活着时一起引爆，伤害提高 65%。</p></div>
-<div><h4>单体追击 ＋ 满层追击</h4><p>潮汐叠满三层后继续攻击，下一次直接命中伤害提高 75%。提前引爆会清空标记。</p></div>
-</div>
-<details><summary>展开全部 20 条搭配提示</summary><div class="table-wrap"><table><thead><tr><th scope="col">武器专属</th><th scope="col">已有通用强化</th><th scope="col">卡片下方的文字</th></tr></thead><tbody>
-<tr><td>赤隼 · 补满标记</td><td>满层爆发</td><td>补满后引爆，伤害+52</td></tr>
-<tr><td>赤隼 · 补满标记</td><td>群体引爆</td><td>换目标后一起引爆，增伤65%</td></tr>
-<tr><td>赤隼 · 补满标记</td><td>引爆增伤</td><td>补满后引爆，每层22点伤害</td></tr>
-<tr><td>赤隼 · 补满标记</td><td>首击增伤</td><td>改打无标记敌人，伤害+26</td></tr>
-<tr><td>赤隼 · 补满标记</td><td>满层追击</td><td>回头打满3层的敌人伤害更高</td></tr>
-<tr><td>赤隼 · 补满标记</td><td>范围爆炸</td><td>相距3.8米内能互相波及</td></tr>
-<tr><td>赤隼 · 补满标记</td><td>引爆回盾</td><td>补满后引爆可得6点护盾</td></tr>
-<tr><td>双曜 · 双重标记</td><td>群体引爆</td><td>同时引爆两人，伤害+65%</td></tr>
-<tr><td>双曜 · 双重标记</td><td>范围爆炸</td><td>引爆波及3.8米内其他敌人</td></tr>
-<tr><td>双曜 · 双重标记</td><td>引爆增伤</td><td>额外标记也能炸出22点伤害</td></tr>
-<tr><td>双曜 · 双重标记</td><td>首击增伤</td><td>已被标记，首击不加26点</td></tr>
-<tr><td>双曜 · 双重标记</td><td>满层爆发</td><td>满3层时引爆，伤害+52</td></tr>
-<tr><td>双曜 · 双重标记</td><td>满层追击</td><td>满3层再打，伤害+75%</td></tr>
-<tr><td>双曜 · 双重标记</td><td>引爆回盾</td><td>引爆附近敌人的标记可得护盾</td></tr>
-<tr><td>潮汐 · 单体追击</td><td>满层追击</td><td>满3层继续打，伤害+75%</td></tr>
-<tr><td>潮汐 · 单体追击</td><td>满层爆发</td><td>补满后引爆，伤害+52</td></tr>
-<tr><td>潮汐 · 单体追击</td><td>引爆增伤</td><td>多加的1层也能炸出22点</td></tr>
-<tr><td>潮汐 · 单体追击</td><td>近距增伤</td><td>9米内直接命中，伤害+55%</td></tr>
-<tr><td>潮汐 · 单体追击</td><td>快速连射</td><td>连续打同一个敌人，追击更快</td></tr>
-<tr><td>潮汐 · 单体追击</td><td>引爆回盾</td><td>光环结束后引爆可得6点护盾</td></tr>
-</tbody></table></div></details>
-<p class="note"><b>实际例子</b>　潮汐带“单体追击”，只打中一个 90 点生命的跑单仔。三圈后，它还剩 24 点生命，按 <kbd>R</kbd> 可引爆三层并快速换弹。多发一圈，最后一次追击先击败它。若没有其他标记，便只能普通换弹。<a href="../05-qa/ebb.html">查看三次操作的实机对照</a>。</p>
-</details>
-<details id="archive"><summary>展开旧版实机图和逐轮评审</summary><p class="small">旧版图组可切换前后版本。点图查看完整画幅。潮汐的六张对照图与实机验收页共用，更新后文字可能与旧版说明不同。</p><div class="proofs">
-<fieldset class="proof wide"><legend>01　登港选装备</legend>
-<input class="today" id="n-lobby" type="radio" name="pair-lobby" checked><label for="n-lobby">改版前</label>
-<input class="before" id="o-lobby" type="radio" name="pair-lobby"><label for="o-lobby">重绘前</label>
-<figure class="now"><a href="img/ui-style/lobby.png" aria-label="打开原图，01　登港选装备，改版前"><img src="img/ui-style/lobby.png" loading="lazy" decoding="async" alt="01　登港选装备，改版前"></a><figcaption><b>看左侧票根。</b> 四字题签和右侧故障件共用阶梯轮廓。数字键对应三张票，<kbd>Enter</kbd> 固定选赤隼，<kbd>V</kbd> 进入展台。</figcaption></figure>
-<figure class="old"><a href="img/ui-style/early-lobby.png" aria-label="打开原图，01　登港选装备，重绘前"><img src="img/ui-style/early-lobby.png" loading="lazy" decoding="async" alt="01　登港选装备，重绘前"></a><figcaption>早期菜单沿用正文字形，条码占了标题旁的位置。快捷键写成“快速登港”，没有说清会用哪件装备。</figcaption></figure>
-</fieldset>
-<fieldset class="proof"><legend>02　双曜只剩一枚邮币</legend>
-<input class="today" id="n-shelf" type="radio" name="pair-shelf" checked><label for="n-shelf">改版前</label>
-<input class="before" id="o-shelf" type="radio" name="pair-shelf"><label for="o-shelf">重绘前</label>
-<figure class="now"><a href="img/ui-style/shelf.png" aria-label="打开原图，02　双曜只剩一枚邮币，改版前"><img src="img/ui-style/shelf.png" loading="lazy" decoding="async" alt="02　双曜只剩一枚邮币，改版前"></a><figcaption><b>从角色手里看。</b> 持握左槽对应画面右侧的空孔。下排注明视角，避免把正面的镜像当作投错了币。</figcaption></figure>
-<figure class="old"><a href="img/ui-style/early-shelf.png" aria-label="打开原图，02　双曜只剩一枚邮币，重绘前"><img src="img/ui-style/early-shelf.png" loading="lazy" decoding="async" alt="02　双曜只剩一枚邮币，重绘前"></a><figcaption>早期展台能读到总余量，但正看双槽时，左与右需要自己反推。</figcaption></figure>
-</fieldset>
-<fieldset class="proof"><legend>03　清场选通用强化</legend>
-<input class="today" id="n-common" type="radio" name="pair-common" checked><label for="n-common">改版前</label>
-<input class="before" id="o-common" type="radio" name="pair-common"><label for="o-common">重绘前</label>
-<figure class="now"><a href="img/ui-style/common.png" aria-label="打开原图，03　清场选通用强化，改版前"><img src="img/ui-style/common.png" loading="lazy" decoding="async" alt="03　清场选通用强化，改版前"></a><figcaption><b>从条件读到结果。</b> 每张邮票都有自己的插图。右上角标明下一站，下方分开列出专属、重抽和加急。</figcaption></figure>
-<figure class="old"><a href="img/ui-style/early-common.png" aria-label="打开原图，03　清场选通用强化，重绘前"><img src="img/ui-style/early-common.png" loading="lazy" decoding="async" alt="03　清场选通用强化，重绘前"></a><figcaption>早期卡面用色条和英文区分类别。同类强化共用一个小标志。</figcaption></figure>
-</fieldset>
-<fieldset class="proof"><legend>04　看懂专属效果</legend>
-<input class="today" id="n-personal" type="radio" name="pair-personal" checked><label for="n-personal">改版前</label>
-<input class="before" id="o-personal" type="radio" name="pair-personal"><label for="o-personal">初次重绘</label>
-<figure class="now"><a href="img/ui-style/personal.png" aria-label="打开原图，04　看懂专属效果，改版前"><img src="img/ui-style/personal.png" loading="lazy" decoding="async" alt="04　看懂专属效果，改版前"></a><figcaption><b>看右上角的动作。</b> 光签回头补满，单币分一戳给邻件，潮汐向内收圈。双曜专属只画一枚邮币，装备标记仍用两枚。</figcaption></figure>
-<figure class="old"><a href="img/ui-style/first-personal.png" aria-label="打开原图，04　看懂专属效果，初次重绘"><img src="img/ui-style/first-personal.png" loading="lazy" decoding="async" alt="04　看懂专属效果，初次重绘"></a><figcaption>初次重绘把装备图放大，机制却留在底边。双曜的两枚竖币和折信缩到小尺寸时难分辨。</figcaption></figure>
-</fieldset>
-<fieldset class="proof"><legend>05　近距离读三戳</legend>
-<input class="today" id="n-near" type="radio" name="pair-near" checked><label for="n-near">改版前</label>
-<input class="before" id="o-near" type="radio" name="pair-near"><label for="o-near">初次重绘</label>
-<figure class="now"><a href="img/ui-style/near.png" aria-label="打开原图，05　近距离读三戳，改版前"><img src="img/ui-style/near.png" loading="lazy" decoding="async" alt="05　近距离读三戳，改版前"></a><figcaption><b>留下眼睛和白芯。</b> 快装键优先贴在戳孔旁，两边都挤时只在底栏提示。右下角仍按实际余量亮格。</figcaption></figure>
-<figure class="old"><a href="img/ui-style/first-near.png" aria-label="打开原图，05　近距离读三戳，初次重绘"><img src="img/ui-style/first-near.png" loading="lazy" decoding="async" alt="05　近距离读三戳，初次重绘"></a><figcaption>初次重绘把快装放在准星下方。跑单仔贴近后，按键正好压住脸屏。</figcaption></figure>
-</fieldset>
-<fieldset class="proof wide"><legend>06　总机过载</legend>
-<input class="today" id="n-boss" type="radio" name="pair-boss" checked><label for="n-boss">第六轮</label>
-<input class="before" id="o-boss" type="radio" name="pair-boss"><label for="o-boss">调整前</label>
-<figure class="now"><a href="img/ui-style/boss.png" aria-label="打开原图，06　总机过载，第六轮"><img src="img/ui-style/boss.png" loading="lazy" decoding="async" alt="06　总机过载，第六轮"></a><figcaption><b>给脸屏留出位置。</b> 同一件的直击与追击上下成组，优先往皇冠上方排。遮到眼睛或白芯时整组让开。数字加短底，以免与皇冠闪光混在一起。此图保留当时的底栏提示。</figcaption></figure>
-<figure class="old"><a href="img/ui-style/first-boss.png" aria-label="打开原图，06　总机过载，调整前"><img src="img/ui-style/first-boss.png" loading="lazy" decoding="async" alt="06　总机过载，调整前"></a><figcaption>调整前，白色乘数叠在眼睛上，潮汐的追击又占住了牙齿。角色和数字都难看清。</figcaption></figure>
-</fieldset>
-</div>
-<dl class="spec">
-<dt>登港页给出开始动作</dt><dd>左半侧留给手绘题字和三张带切口的登港票，右半侧交给夜港与故障件。按 <kbd>1</kbd>、<kbd>2</kbd>、<kbd>3</kbd> 或点击对应票根直接开局。<kbd>Enter</kbd> 固定携带赤隼。想先试放，按 <kbd>V</kbd> 去展台。</dd>
-<dt>展台跟随装备状态说话</dt><dd>中间空间用于旋转、翻转和试放，侧面刻度止于展示区边缘。右上标可用余量，底部随状态替换动作说明。双曜先投左币，第二枚留在右槽。只缺左币时，补充期间仍显示右槽有币。转动时按两个槽在屏幕上的实际位置更新方向提示。槽位重叠时建议用 <kbd>A</kbd>、<kbd>D</kbd> 查看。展台切换保留余量，携带登港时全部补满。</dd>
-<dt>战斗中把决定留在准星附近</dt><dd>左上看站点、批次及剩余，左下看生命、盾值与已领邮票。右上读计时和得分，右下核对当前装备、余量与另两件库存。中央优先显示危险方向、目标和回邮时机。数字与名牌重叠时，先在同一列上下找空位。命中点或数字起点被未破坏的箱体挡住时，隐藏那条数字。按故障件当下的姿势投影脸屏与白芯。数字、快装键和名牌共用这份轮廓。</dd>
-<dt>谁的名字，谁的数字</dt><dd>名牌上方如果恰好飞来另一件，就在较空的一侧贴签，用短折线指回本体。名牌移到侧面后，伤害数字跟着移。先找名牌正上方，再找正下方，最后才在本件脚下显示。数字按普通直击、核心、溅射、追击、回邮的顺序尝试整列排放。目标已经碎裂时，先在碎片附近找位置，避免数字越过仍在场的邻件。浅色数字带窄暗底，亮窗和白鞋前也留对比。</dd>
-<dt>画面挤满时</dt><dd>总机、回邮、主动选中的目标与当前戳孔优先。先找完整空位，再尝试借用邻件肩部，仍避开眼睛、白芯、准星和固定界面。多行实在放不下时允许拆列。名牌两侧都被占时，优先保留选中目标的蓝色折角。底部回执仍可核对总件数与戳数。</dd>
-<dt>清场一刻已经回血</dt><dd>战斗中的生命大字按整数向上取整。过站票据按实际生命值列出恢复前后读数。若有小数，保留两位。原本就满时显示“生命已满”。只缺 1 点时，选票页会写“生命 119 恢复到 120 / 120　已满”。这样能看出恢复发生在清场那一刻。</dd>
-<dt>选卡页只签收一枚</dt><dd>首屏给出三张通用强化，<kbd>V</kbd> 来回查看专属页，<kbd>Esc</kbd> 可退回通用。每班最多一张专属，只作用于对应装备，仍可自由切换。<kbd>Tab</kbd> 只重抽通用页，每班一次。<kbd>G</kbd> 单独切换下一站加急，不消耗选卡机会。点击邮票或按 <kbd>1</kbd>、<kbd>2</kbd>、<kbd>3</kbd> 签收并前往下一站。</dd>
-<dt>暂停与结算共用回执</dt><dd>暂停页的主键为 <kbd>P</kbd>，结算页为 <kbd>Enter</kbd>。同单重试复用订单号和初始装备，重新选择强化。失败原因用深红墨字，继续与重试用浅色按键，避免把可继续的按钮当成警报。</dd>
-</dl>
-<div class="story"><figure class=""><a href="img/ui-style/half.png" aria-label="打开原图，双曜半补，右币保留"><img src="img/ui-style/half.png" loading="lazy" decoding="async" alt="双曜半补，右币保留"></a><figcaption><b>左槽正在补充。</b> 画面右边的新币还在成形。右上仍是 01 / 02，说明已经有一枚可以计入余量。</figcaption></figure><figure class=""><a href="img/ui-style/combination.png" aria-label="打开原图，已领赤隼专属，查看第三站的通用强化"><img src="img/ui-style/combination.png" loading="lazy" decoding="async" alt="已领赤隼专属，查看第三站的通用强化"></a><figcaption><b>同样补满三戳，有两种打法。</b> 左边的“连号快件”提醒转回来继续打。右边的“满格特快”适合直接回邮。中间“夜班津贴”没有相关搭配，保留通用说明。</figcaption></figure><figure class=""><a href="img/ui-style/pause.png" aria-label="打开原图，双曜装填期间暂停"><img src="img/ui-style/pause.png" loading="lazy" decoding="async" alt="双曜装填期间暂停"></a><figcaption><b>暂停看完整规则。</b> 在途、满仓与切换中断各有说明，战斗画面只显示当下用得到的那一条。</figcaption></figure><figure class=""><a href="img/ui-style/receipt.png" aria-label="打开原图，订单 740711 退货成功"><img src="img/ui-style/receipt.png" loading="lazy" decoding="async" alt="订单 740711 退货成功"></a><figcaption><b>通关看回执。</b> 本例退回 41 件，回邮 31 次，其中提前回邮 15 次。最后的三张强化与本班选择相符。</figcaption></figure></div>
-<h2 id="history-logic">如何读一枚戳</h2>
-<p>目标上方的细条表示生命。下方只在有戳时出现三个折信孔，填满后加双线。总机沿用同一组符号，固定在屏幕上方，近身仍能读数。</p>
-<div class="table-wrap"><table><thead><tr><th>玩家此刻看到</th><th>画面应该如何响应</th><th>如何核对</th></tr></thead><tbody>
-<tr><td>装备刚出手</td><td>对应余量退出。赤隼每格分三张，潮汐每格分五道。双曜独立标左、右。</td><td>未命中不增加目标戳数。双曜首枚离开时只灭左槽。</td></tr>
-<tr><td>击中并盖戳</td><td>已盖的孔显示实心折信，空孔只留边。三孔全满时出现双线，底栏汇总全部存活目标。</td><td>单件已经满戳和多件共计三戳可以从图形区别。</td></tr>
-<tr><td>还有投递物在途</td><td>底栏列出“已落”的件数与戳数。右边“在途”下亮蓝线，<kbd>R</kbd> 可提前排队。双曜第一枚邮币飞出去时也会显示，即使还是 0 件 0 戳。</td><td>只计当前活着且带戳的目标。下一次落点可能增加一戳，也可能让整件退场。落定前，准星旁和底部都不预告快速装填。</td></tr>
-<tr><td>按住左键或开启 J 连投</td><td>赤隼与潮汐的快速连投沿用同一块深底。右侧“在途时可排队”是操作提示，蓝线指出当前确有投递物飞行。潮汐连投时保持这句提示，只有蓝线亮灭。赤隼连投间隙若满足快装，原处用小字提示“当前　可快装”。</td><td>两次投递之间可能只隔几帧。连投期间不点亮整块薄荷色底片，准星旁也不反复跳出 <kbd>R</kbd>。结束连投后按落定结果恢复常规提示。</td></tr>
-<tr><td>专属补戳</td><td>只在受益者头顶短暂提亮新增的孔，已回邮的空位不保留提示。左下角专属名称旁会短暂显示这次补了几枚，转身后仍可确认。</td><td>赤隼的“前件”可能一次补两戳。双曜只提示“邻件 +1 戳”。潮汐满戳追加伤害时，两侧短箭头指向数字，不再加孔。</td></tr>
-<tr><td>当前可快装</td><td>优先把 <kbd>R</kbd> 快装贴在瞄准目标或最近可见戳孔的侧边。目标拥挤、只剩总机、准星指向黄封箱或超出范围时，可直接读底栏的“快速装填”。</td><td>投递已落定，当前装备还有余量且未满仓。任一件满三戳、回邮足以击败一件、同时回邮至少两件，满足任一即可。</td></tr>
-<tr><td>请求仍在排队</td><td>手动按下 <kbd>R</kbd> 受理后才显示“已排队”。自动等待与切换期间不显示可按的 <kbd>R</kbd>。中央的“等待落点”优先放在准星下方。被故障件挡住时，先向右移，仍受遮挡则靠近余量栏。暂时收起快装键与装填时长。满仓只回邮，空仓走自动装填。</td><td>在途切换取消排队。飞行物已经发出，仍按原装备结算。</td></tr>
-<tr><td>排队后带戳件退场</td><td>底部用白字写“带戳件已退场”，灰蓝字写“仅补充”。装填条仍显示总时长。没有折信、绿色回执或回邮数字。</td><td>只在手动排队时原本有带戳件，等到落定却一件也没留下的普通装填期间出现。自动补充、原来就无戳或中途切走都不出现。</td></tr>
-<tr><td>回邮与装填</td><td>回邮数字旁加折信，底部列出已回邮件数与戳数。装填进度条给出本次总时长，充满后才点亮余量。下一次实际出手时，收起上一笔回执。</td><td>双曜标准装填 1.08 秒，基础快装显示 0.38 秒。强化可改变所需时间。</td></tr>
-<tr><td>多次相同命中</td><td>同一装备连续命中同一目标，数值、来源与显示样式相同，间隔小于 0.24 秒才合并。数字与倍率一起淡出。</td><td>潮汐连中五次显示 10×5，对应三戳封顶。停手后倍率不应倒退。</td></tr>
-<tr><td>护盾回复</td><td>左下角短暂标出实际回复量，与箱子附近的伤害数字分开放置。</td><td>按 60 点上限计算，接近满盾时不应固定报 +10。</td></tr>
-</tbody></table></div>
-<p>时间推演见<a href="../03-design/reload.html">换弹与回邮时间轴</a>。若数字、判定或按键有变化，先核对模拟状态再修正显示。</p>
-<div class="story"><figure class=""><a href="img/ui-style/bonus.png" aria-label="打开原图，双曜补戳后已经转过身，左下角仍有一枚折信"><img src="img/ui-style/bonus.png" loading="lazy" decoding="async" alt="双曜补戳后已经转过身，左下角仍有一枚折信"></a><figcaption><b>双曜把一戳分给了邻件。</b> 早期实机图中，玩家已转向另一只扫码蜂。左下角“一币两投”旁亮起一枚小信封，底栏合计两件四戳。后续信封旁还会写“邻件 +1 戳”。</figcaption></figure><figure class=""><a href="img/ui-style/echo.png" aria-label="打开原图，潮汐直击与追加伤害分开计数"><img src="img/ui-style/echo.png" loading="lazy" decoding="async" alt="潮汐直击与追加伤害分开计数"></a><figcaption><b>潮汐的第二圈。</b> 白色 10×2 记录两次直击。折信已经填满，青色箭头夹住追加的 18 点，左下角没有多出一枚戳。</figcaption></figure></div><h3 id="history-transit">三戳亮着，为什么只能排队？</h3>
-<p>看第三圈飞出去的那一刻。跑单仔头顶已经有三枚折信，蓝线却还亮着。三枚折信说明它现在带三戳，蓝线说明还有一圈没收完。此时按 <kbd>R</kbd>，这次回邮要等光环收完才结算。</p>
-<p>下图来自同一张订单的三次试玩，都签收了“退潮汇流”。右下还有 27 道时松手，可以收回三戳。再放一圈，余量变成 26 道，结果就变了。<a href="../05-qa/ebb.html">切换三次试玩并放大底栏</a>。</p>
-<div class="story">
-<figure><a href="../05-qa/img/ebb/0-91_outgoing.png"><img src="../05-qa/img/ebb/0-91_outgoing.png" loading="lazy" alt="右下余二十七道，第三圈尚在途，底栏为一件三戳"></a><figcaption><b>先松手，第三圈还在路上。</b> 前两圈已经盖满三戳。蓝色 <kbd>R</kbd> 仍然可按，底栏只列出已经落下的戳。</figcaption></figure>
-<figure><a href="../05-qa/img/ebb/0-92_ready.png"><img src="../05-qa/img/ebb/0-92_ready.png" loading="lazy" alt="第三圈落定，一件三戳，底栏亮起薄荷色的快速装填"></a><figcaption><b>再等一刻，第三圈落定。</b> 跑单仔仍在。件数、戳数和余量都没变，<kbd>R</kbd> 变成薄荷色，右侧出现“快速装填”。</figcaption></figure>
-<figure><a href="../05-qa/img/ebb/1-93_request.png"><img src="../05-qa/img/ebb/1-93_request.png" loading="lazy" alt="第三圈在途时按过 R，已排队，等待落点"></a><figcaption><b>第二次，第三圈在途时按。</b> 余量仍是 27 道。按键位置变成三个点，旁边显示“已排队”。此时还未回邮，无须再按一次。</figcaption></figure>
-<figure><a href="../05-qa/img/ebb/1-95_confirm.png"><img src="../05-qa/img/ebb/1-95_confirm.png" loading="lazy" alt="三圈后收到一件三戳的回执，开始快装"></a><figcaption><b>三圈后，一件三戳。</b> 直击 10×3 加追击 18×2，跑单仔剩 24 点生命。折信旁的 42 是三戳面值，实际扣掉剩下的 24 点。底栏收到带翅膀的信封。</figcaption></figure>
-<figure><a href="../05-qa/img/ebb/2-93_request.png"><img src="../05-qa/img/ebb/2-93_request.png" loading="lazy" alt="第四圈在途时按 R，余二十六道，仍显示已排队"></a><figcaption><b>第三次，第四圈在途时按。</b> 余量已经降到 26 道。跑单仔眼下还在，底栏仍是一件三戳、已排队。</figcaption></figure>
-<figure><a href="../05-qa/img/ebb/2-95_confirm.png"><img src="../05-qa/img/ebb/2-95_confirm.png" loading="lazy" alt="第四圈先清掉唯一的带戳件，普通装填 1.30 秒"></a><figcaption><b>四圈后，只补充。</b> 直击 10×4 加追击 18×3，最后一次追击先清掉唯一的带戳件。普通装填 1.30 秒，没有折信和回邮伤害。</figcaption></figure>
-</div>
-<p class="small">装填条显示总时长，排队等待另算。这里快装的规则时长为 1.30 × 0.35 = 0.455 秒，实机界面以两位小数显示 0.45 秒。</p>
-<h3 id="history-assist">转寄副签怎样用</h3>
-<p>赤隼给第一件留一两枚戳就松手。在最后一次命中后的 1.5 秒内，改打另一件无戳的故障件。两件之间没有遮挡，第一件还存活，就会补满三戳。</p>
-<div class="table-wrap"><table><thead><tr><th>时机</th><th>看哪里</th><th>下一步</th></tr></thead><tbody>
-<tr><td>选目标</td><td>战斗中开启 <kbd>F1</kbd>，右上显示“Tab 换件”。主动选择的目标名牌有四个湖蓝色折角。若选中总机，折角在总机血条的名字两侧。</td><td>按 <kbd>Tab</kbd> 换到另一件可见且可命中的目标。没有候选时，右上短暂写“无可换件”。选卡页仍用 <kbd>Tab</kbd> 重抽。</td></tr>
-<tr><td>上一件有戳</td><td>左下“转寄副签”旁出现短条，橘线标出剩余时间。没有可转寄的目标就不出现。</td><td>按住左键时，先松手。开启辅助可按 <kbd>Tab</kbd>，未开时自己瞄准无戳件。</td></tr>
-<tr><td>正在转向</td><td>条件仍满足时，先显示“换件中”，再显示“命中此件转寄”。</td><td>用 <kbd>J</kbd> 持续出手时，镜头转向会短暂停火。主动按下左键仍会出手。朝目标手动转动视角时，辅助会暂时让出控制。</td></tr>
-<tr><td>确认触发</td><td>左下显示“前件 +1 戳”或“前件 +2 戳”。原来那一件头顶写“转寄 +1 戳”或“转寄 +2 戳”。若正有攻击预警或红签任务，头顶优先保留警报与名称。</td><td>看第一件是否补满，再决定按 <kbd>R</kbd> 回邮还是继续连号。提示按当前画面判断，最终按真实命中那一刻结算。</td></tr>
-</tbody></table></div><h4>从一枚戳到两件四戳</h4>
-<p>这四幅画面来自第七轮同一次 1280 × 720 试玩。先看左下角，再看两只跑单仔头顶。切换目标时，地面预警仍保留在准星下方。</p>
-<div class="story">
-<figure><a href="img/ui-style/forward-window.png"><img src="img/ui-style/forward-window.png" loading="lazy" alt="第一次命中跑单仔，左下出现可转寄和 Tab 换件"></a><figcaption><b>一、留一戳。</b> 准星上方只亮第一枚折信。左下出现“可转寄　Tab 换件”与橘色倒计时，底栏仍是普通装填。</figcaption></figure>
-<figure><a href="img/ui-style/forward-shift.png"><img src="img/ui-style/forward-shift.png" loading="lazy" alt="左下显示换件中，右侧跑单仔的名字出现四个蓝色折角"></a><figcaption><b>二、选右侧的跑单仔。</b> 按下 <kbd>Tab</kbd> 后，右边的名字先出现四个折角。此时镜头还没转过去，左下显示“换件中”。</figcaption></figure>
-<figure><a href="img/ui-style/forward-reward.png"><img src="img/ui-style/forward-reward.png" loading="lazy" alt="新目标得一戳，左侧旧目标补两戳，底栏两件四戳"></a><figcaption><b>三、命中新目标。</b> 左边原来的跑单仔补了两戳，当时头顶与左下都写“转寄 +2 戳”。后续左下写“前件 +2 戳”。新目标得一戳，合计两件四戳，已经能快装。</figcaption></figure>
-<figure><a href="img/ui-style/forward-quick.png"><img src="img/ui-style/forward-quick.png" loading="lazy" alt="回邮后两边分别显示带折信的 42 和 14，快装需 0.36 秒"></a><figcaption><b>四、一起回邮。</b> 这次每戳 14 点。左边三戳结算 42 点，中间一戳结算 14 点。两笔金额都有折信标记，快装条写 0.36 秒。</figcaption></figure>
-</div>
-<h3 id="history-rush">第三站加急只多一项任务</h3>
-<p>第二站选卡时，按 <kbd>G</kbd> 可接第三站加急。第一批多一只红签蜂，全站回邮提高 25%。想拿满 500 分，给红签蜂和另一件仍在场的故障件各留至少一戳，再按一次 <kbd>R</kbd> 同批回邮。加分在清场时结算。</p>
-<div class="table-wrap"><table><thead><tr><th>左上状态</th><th>玩家能读到什么</th><th>清场时加分</th></tr></thead><tbody>
-<tr><td>黄色 +200</td><td>还可完成。红签蜂在可见时保留名称，找另一件带戳者一起回邮。</td><td>当前 300 分，仍可再争取 200 分</td></tr>
-<tr><td>薄荷色“达成”</td><td>满足同批回邮，任务票上的清场奖励变为 500 分。</td><td>500 分</td></tr>
-<tr><td>灰蓝色“错过”</td><td>已没有可配对的目标，后面的普通批次也无法补做。</td><td>300 分</td></tr>
-</tbody></table></div>
-<p>其余站点加急仍按清场 500 分结算。未接加急不显示任务票。结算回执的加急总分只计入已经清场的站点。</p><h4>同一张订单，两种结算</h4>
-<p>先用订单 710001 看怎样接加急。再看订单 016338 的两次试跑，两局都拿了连号快件、防震填料和跨区联单，均退回 44 件、完成两次加急清场。第三站是否同批回邮，让回执相差 200 分。</p>
-<div class="story">
-<figure><a href="img/ui-style/request.png"><img src="img/ui-style/request.png" loading="lazy" alt="已接下一站加急，G 可取消"></a><figcaption><b>710001，第二站清场。</b> 签收前按 <kbd>G</kbd>。黄色按钮把同批回邮和额外 200 分放在一起，再按一次仍可取消。左上角能看到生命从 90 恢复到 114。</figcaption></figure>
-<figure><a href="img/ui-style/offer.png"><img src="img/ui-style/offer.png" loading="lazy" alt="第三站开局，红签蜂上方显示专名。左上角列出清场三百分和可争取的两百分"></a><figcaption><b>016338，00:39，机会还在。</b> 准星上方能看到“红签蜂”名牌。保底 300 分和可争取的 200 分分两行显示，当前得分 2700。</figcaption></figure>
-<figure><a href="img/ui-style/paired.png"><img src="img/ui-style/paired.png" loading="lazy" alt="达成同批回邮，底部出现两件两戳回执"></a><figcaption><b>00:43，同时回邮两件。</b> “达成”与清场 500 分同时出现，右上仍是 2700 分。底部显示两件两戳。</figcaption></figure>
-<figure><a href="img/ui-style/missed.png"><img src="img/ui-style/missed.png" loading="lazy" alt="红签蜂退件，未达成同批回邮，仍可争取三百分"></a><figcaption><b>另一局 00:44，错过配对。</b> 红签蜂直接退件。左上角任务条变灰，清场 300 分和回邮加成仍保留。</figcaption></figure>
-<figure><a href="img/ui-style/paid.png"><img src="img/ui-style/paid.png" loading="lazy" alt="达成时加急清场两次共一千分"></a><figcaption><b>配对成功的回执。</b> 两站各得 500 分，共 1000 分加急奖励，计入 7300 分总额。</figcaption></figure>
-<figure><a href="img/ui-style/short.png"><img src="img/ui-style/short.png" loading="lazy" alt="错过时加急清场两次共八百分"></a><figcaption><b>错过配对的回执。</b> 两站分别得到 500 分和 300 分，共 800 分加急奖励，计入 7100 分总额。</figcaption></figure>
-</div>
-<h2 id="history-checks">复核记录与使用边界</h2>
-<p>取自 UE 5.9 的 Windows 实机包。登港、通用卡、展台的旧版来自早期试玩。专属、近景与总机保留第一次重绘或再次调整前的原帧。可先看对照，再点图检查实际像素。</p>
-<h3>从第五次命中到按下 R</h3>
-<div class="story">
-<figure><a href="img/ui-style/sweep.png"><img src="img/ui-style/sweep.png" loading="lazy" alt="潮汐连续命中五次，顶部显示十点乘五，三戳已满"></a><figcaption><b>连续命中。</b> 画面中的 10×5 是这一串直击，头顶三枚折信是当前可回邮的戳。直击与戳数分别计数。</figcaption></figure>
-<figure><a href="img/ui-style/posted.png"><img src="img/ui-style/posted.png" loading="lazy" alt="近处回邮后的四十二点伤害与底栏回执"></a><figcaption><b>近处回邮。</b> 第 275 段第 62 帧，薄荷色 42 左边是一枚折信，底栏记录一件三戳。装填条让到右侧，准星左下方的信封完整可见。</figcaption></figure>
-</div>
-<details><summary>展开八段连续画面的逐帧检查记录</summary>
-<p>第四轮和第六轮各检查 718 帧，共 1436 帧，分辨率均为 1600 × 900。按出手、命中、回邮、补满的事件顺序计算各帧应有的余量及底栏状态，再读实机帧对应位置的颜色。右下余量、双曜首投只空左槽、底栏快装三项均符合当时规则。表中快装帧沿用当时的旧判定，当轮修订版还要等投递物落定。区间含首尾，帧号从零开始。</p>
-<div class="table-wrap"><table><thead><tr><th>第四轮 / 第六轮</th><th>情境</th><th>单轮帧数</th><th>底栏快装帧</th><th>目标旁的 R 键</th></tr></thead><tbody>
-<tr><td>220 / 270</td><td>双曜</td><td>90</td><td>30–43</td><td>右侧</td></tr>
-<tr><td>221 / 271</td><td>赤隼</td><td>91</td><td>31–44</td><td>右侧</td></tr>
-<tr><td>222 / 272</td><td>潮汐</td><td>105</td><td>31–58</td><td>右侧</td></tr>
-<tr><td>223 / 273</td><td>双曜贴近</td><td>83</td><td>23–36</td><td>左侧</td></tr>
-<tr><td>224 / 274</td><td>赤隼贴近</td><td>91</td><td>31–44</td><td>左侧</td></tr>
-<tr><td>225 / 275</td><td>潮汐贴近</td><td>106</td><td>30–59</td><td>30–52 在左，53–59 仅底栏</td></tr>
-<tr><td>226 / 276</td><td>打开黄封箱</td><td>76</td><td>无</td><td>无</td></tr>
-<tr><td>227 / 277</td><td>向空处试放</td><td>76</td><td>无</td><td>无</td></tr>
-</tbody></table></div>
-<p>另对照第 222 段的 55、56、59 帧以及第 225 段的 54、55、60 帧。停止出手后，直击仍为 10×5，回邮伤害另起一行。第 226 段的第 29 帧，箱体处显示 90 点，护盾栏显示实际补回 10 点。</p>
-<p>第六轮复测中，第 274 段赤隼的第 45–65 帧、第 275 段潮汐的第 60–86 帧，近距离装填条连续 21 和 27 帧都在右边。逐帧确认进度条位置后，对照原帧检查信封轮廓。</p>
-<p>第八轮复测 321、324、325 三段，共 288 帧。三段直击数字在首次击中至回邮前一帧之间，最大相邻帧纵向变化分别为 2.0、1.9、2.4 像素。回邮后装填进度条分别连续 21、21、27 帧留在右边。</p></details>
-<details><summary>展开第九轮的在途与快装读数</summary>
-<p>第九轮从四段 1600 × 900 连续画面中逐帧核对 378 帧。按出手和落点记录核对 61 帧在途状态，再对照蓝线、可用的 <kbd>R</kbd> 键、整块快装底色和右下余量，未见误报。帧号从零开始，区间含首尾。</p>
-<div class="table-wrap"><table><thead><tr><th>序号</th><th>情境</th><th>总帧数</th><th>在途帧数</th><th>整块快装提示</th></tr></thead><tbody>
-<tr><td>350</td><td>双曜</td><td>90</td><td>17</td><td>30–43</td></tr>
-<tr><td>351</td><td>赤隼</td><td>91</td><td>9</td><td>31–44</td></tr>
-<tr><td>354</td><td>赤隼贴近</td><td>91</td><td>5</td><td>31–44</td></tr>
-<tr><td>355</td><td>潮汐贴近</td><td>106</td><td>30</td><td>46–59</td></tr>
-</tbody></table></div>
-<p>第 350 段的第 19 帧，一枚邮币已出手，尚无命中，底栏为“已落 0 件 / 0 戳”。第 355 段的第 33 帧恰好落在两圈之间，底栏只闪过一帧“当前　可快装”。为免玩家追着这行字看，潮汐连投时改为保留“在途时可排队”，用下方蓝线标明此刻是否在途。</p>
-<p>另用 1280 × 720 的第 356–359 组复查。四次第 29 步均余 13 张，已经落下两件五戳。第 30 步仍余 13 张，最后一张先落到红签蜂，回邮时变成两件六戳。两笔回邮面值各 53，快装显示 0.36 秒。</p>
-</details>
-<h3>连击数字在名牌上方停稳了吗</h3>
-<figure class="traceplot"><div tabindex="0" role="region" aria-label="赤隼直击数字逐帧位置，窄屏可横向滚动"><svg role="img" aria-label="赤隼连击的数字位置。调整前出现五次超过 50 像素的跳动，调整后最大逐帧位移两像素。" viewBox="0 0 710 238" xmlns="http://www.w3.org/2000/svg">
-<rect width="710" height="238" fill="#12213e"/>
-<g fill="#bad2e3" font-size="17"><path d="M66 66H654" stroke="#405771"/><text x="50" y="71" text-anchor="end">270</text><path d="M66 126H654" stroke="#405771"/><text x="50" y="131" text-anchor="end">330</text><path d="M66 186H654" stroke="#405771"/><text x="50" y="191" text-anchor="end">390</text><path d="M66 59v136" stroke="#405771"/><text x="66" y="218" text-anchor="middle">16</text><path d="M213 59v136" stroke="#405771"/><text x="213" y="218" text-anchor="middle">23</text><path d="M360 59v136" stroke="#405771"/><text x="360" y="218" text-anchor="middle">30</text><path d="M507 59v136" stroke="#405771"/><text x="507" y="218" text-anchor="middle">37</text><path d="M654 59v136" stroke="#405771"/><text x="654" y="218" text-anchor="middle">44</text>
-<text x="20" y="32">距屏幕上沿 / 像素</text><text x="686" y="218">帧</text>
-<path d="M250 27h45" stroke="#ffcb47" stroke-width="4" stroke-dasharray="8 4"/><text x="305" y="33" fill="#fffbe9">调整前</text>
-<path d="M430 27h45" stroke="#64f6c8" stroke-width="4"/><text x="485" y="33" fill="#fffbe9">名牌上方优先</text></g>
-<polyline points="66,181.1 87,178.0 108,70.0 129,72.0 150,70.5 171,69.5 192,71.6 213,70.6 234,177.7 255,175.2 276,72.2 297,71.2 318,69.8 339,72.8 360,69.8 381,177.3 402,174.8 423,68.8 444,70.8 465,70.3 486,72.3 507,70.4 528,69.4 549,68.4 570,70.4 591,69.4 612,68.4 633,71.4 654,71.4" stroke="#ffcb47" fill="none" stroke-width="4" stroke-dasharray="8 4"/>
-<polyline points="66,72.1 87,72.0 108,70.0 129,69.0 150,70.5 171,70.5 192,70.6 213,69.6 234,69.7 255,70.2 276,69.2 297,70.2 318,70.8 339,70.8 360,68.8 381,68.3 402,68.8 423,68.8 444,68.8 465,69.3 486,69.3 507,68.4 528,68.4 549,68.4 570,68.4 591,68.4 612,69.4 633,69.4 654,69.4" stroke="#64f6c8" fill="none" stroke-width="3"/>
-</svg></div><figcaption>两次按同一脚本使用赤隼，均在第 16、24、31 帧命中。取准星上方白色伤害字像素的平均纵坐标。第 16 到 44 帧之间，最大相邻帧变化从 108 像素降到 2 像素。旧版有五次跳过 50 像素。回邮后名牌消失，数字重新排布，不计入这段比较。</figcaption></figure><h3>目标靠在一起时，数字和名牌属于谁</h3><p>这两组对照保留当时的实机画面，分别观察头顶名牌和伤害数字。第八轮及更早的底栏会在还有投递物在途时提示快装。该轮的底栏规则见<a href="#history-logic">回邮与装填</a>。</p><div class="proofs"><fieldset class="proof"><legend>跑单仔与红签蜂交错</legend>
-<input class="today" id="n-side-late" type="radio" name="pair-side-late" checked><label for="n-side-late">第八轮</label>
-<input class="before" id="o-side-late" type="radio" name="pair-side-late"><label for="o-side-late">第七轮</label>
-<figure class="now"><a href="img/ui-style/side-late.png" aria-label="打开原图，跑单仔与红签蜂交错，第八轮"><img src="img/ui-style/side-late.png" loading="lazy" decoding="async" alt="跑单仔与红签蜂交错，第八轮"></a><figcaption>第 333 组同一步。名牌与细条一起移到左边，短折线指回跑单仔。蜂和准星之间仍留出空隙。</figcaption></figure>
-<figure class="old"><a href="img/ui-style/side-early.png" aria-label="打开原图，跑单仔与红签蜂交错，第七轮"><img src="img/ui-style/side-early.png" loading="lazy" decoding="async" alt="跑单仔与红签蜂交错，第七轮"></a><figcaption>第 292 组第 29 步。跑单仔贴着准星，红签蜂正好在它头顶。名牌被推到蜂上方，容易认错。</figcaption></figure>
-</fieldset><fieldset class="proof"><legend>总机转过身</legend>
-<input class="today" id="n-stack-late" type="radio" name="pair-stack-late" checked><label for="n-stack-late">第八轮</label>
-<input class="before" id="o-stack-late" type="radio" name="pair-stack-late"><label for="o-stack-late">第六轮</label>
-<figure class="now"><a href="img/ui-style/stack-late.png" aria-label="打开原图，总机转过身，第八轮"><img src="img/ui-style/stack-late.png" loading="lazy" decoding="async" alt="总机转过身，第八轮"></a><figcaption>第 312 组。10×17 在上，18×16 在下。两行齐在皇冠旁，中心相距约 40 像素，脸屏与白芯都能看清。</figcaption></figure>
-<figure class="old"><a href="img/ui-style/stack-early.png" aria-label="打开原图，总机转过身，第六轮"><img src="img/ui-style/stack-early.png" loading="lazy" decoding="async" alt="总机转过身，第六轮"></a><figcaption>第 262 组。10×17 停在眼睛旁边，18×16 飘到皇冠上。两行相差约 147 像素，追击跑到了直击的上方。</figcaption></figure>
-</fieldset></div><p class="small">两张总机图均为 1600 × 900。分别取直击和追击字形实色像素的平均纵坐标来估计行距。第 262 组为 373.4 与 226.2，第 312 组为 184.4 与 224.2。</p><h3>实机复看</h3>
-<p>第五轮逐张检查了赤隼、双曜、潮汐三组过载画面。28×9、139 与 42、10×27 与 18×26 都已让开总机眼睛与白芯。转身后仍能从左下角读到专属补戳。第六轮再给总机上方留一行位置，第 262 组两种伤害已在皇冠上方相邻显示。第 266、267 组还分别核对了达成与错过后的加急回执。</p>
-<p>第七轮在 1600 × 900 与 1280 × 720 分别核对清场前后的生命值。第 294 组还用小画幅复看<a href="#history-assist">转寄副签</a>。换件时四角移向另一件，镜头到位后出现“命中此件转寄”。右上三项按键提示同时出现时，文字距深色底片左右边缘至少留 22 像素。</p>
-<details><summary>展开 1280 × 720 清场画面</summary>
-<figure><a href="img/ui-style/health.png"><img src="img/ui-style/health.png" loading="lazy" alt="短缺一点生命，过站时从一百一十九恢复到一百二十，三张通用强化尚未签收"></a><figcaption>第一站刚清场，恢复一行已经写出 119 到 120。左边的“夜班津贴”尚未选中，票面提到的 35 点尚未生效。</figcaption></figure>
-</details>
-<p>1280 × 720 另看过登港、双曜出手、暂停与回邮提示。25 组点阵已核对行列与字符。用引擎随附字体估算 115 组固定和动态文字的宽度，在 0.8、1、1.2、1.6 倍下未发现越界。标称字宽估算无法覆盖不同屏幕的全部渲染结果。</p>
-<p class="small">连续画面由脚本操作采集，静帧由设计者复看。这里记录显示状态与可读性。真人首玩、长时间运行的帧率、所有屏幕比例需要分别测试。</p>
-<h3>后续修改的复核顺序</h3>
-
-
-<ol>
-<li>截取单件一戳、三戳、两件合计三戳，以及排队、空仓、满仓和切换中断。灰度下用孔形与双线读满戳，用文字区分快装和自动装填。</li>
-<li>先开专属再返回通用，核对原来的三张没有变。确认专属后再过一站，检查入口提示、已领列表与结算页。切换专属和普通装备各一次。</li>
-<li>在 720p、900p、1080p 与超宽屏检查标题、最长卡片说明、装填时间、总机血条与多次回邮数字。保留每组原帧，并记录输入与分辨率。</li>
-</ol>
-</details>
+<p>本页的交互示例用于解释规则。实机读数以游戏状态为准。静态检查可发现缺字、越界风险和失效链接，实际可读性还要看<a href="../05-qa/index.html">实机验收</a>。</p><p>实现入口包括<a href="../../../Source/LyraGame/PixelShift/ShiftHUD.cpp">界面绘制</a>、<a href="../../../Source/LyraGame/PixelShift/ShiftHUDIcons.h">点阵字与图案</a>、<a href="../../../Source/LyraGame/PixelShift/PixelRun.cpp">按钮热区与键盘输入</a>、<a href="../../../Source/LyraGame/PixelShift/ShiftSignals.cpp">命中事件</a>、<a href="../../../Source/LyraGame/PixelShift/ShiftRules.cpp">强化数据与组合提示</a>和<a href="../../../Source/LyraGame/PixelShift/ShiftPerks.cpp">护刃、脚印、落雷和支援机的命中判定</a>。改动条目时需同时检查强化选择、已有强化列表、暂停和结算四处。</p>
 <footer><a href="index.html">美术与声音</a><a href="../05-qa/index.html">测试档案</a><a href="#">返回页首 ↑</a><span>夜班退货 · UI · 2026.12</span></footer>
 </main></body></html>

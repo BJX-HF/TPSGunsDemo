@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一把武器，下一局能换个打法吗？ · 雨中冒险 2、霓虹深渊、土豆兄弟与夜班退货</title>
+<link rel="stylesheet" href="../site.css">
+<style>
+.gap-head{background:var(--dark);color:#fff;padding:clamp(21px,4.7vw,55px);border-radius:8px}
+.gap-head .lead{color:#d5e7ea;max-width:40em}
+.gap-head .eyebrow,.gap-head strong{color:var(--lime)}
+.gap-head p:last-child,.tile p:last-child{margin-bottom:0}
+.gap-head h1{font-size:clamp(1.9rem,4.9vw,3.15rem)}
+.readout,.steps,.figures{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.6em 0}
+.readout>div,.steps>div{padding:16px 19px;background:var(--white);border-top:3px solid var(--teal)}
+.readout>div:last-child,.steps>div:nth-child(2){border-color:var(--orange)}
+.readout b{display:block;color:var(--teal);font:700 1.7rem/1.6 var(--mono)}
+.readout small{display:block}
+.steps{counter-reset:act}
+.steps>div{counter-increment:act;position:relative;padding-top:3.3em}
+.steps>div:before{content:"0" counter(act);font:700 1.2rem var(--mono);position:absolute;top:17px;left:19px;color:var(--teal)}
+.steps h3,.steps p{margin:0 0 .35em}
+.steps p{font-size:.95rem}
+.route{margin:1.15em 0;break-inside:avoid}
+.route .tag{margin-right:.65em;vertical-align:middle}
+.route h3{margin:.3em 0 .55em}
+.route ul{margin:.7em 0 .25em}
+.route li strong{color:var(--teal)}
+.route li:first-letter{font-weight:700}
+.route .brief{font-size:1.07rem;color:var(--dark)}
+.route hr{margin:15px 0}
+#weapons{margin:1.3em 0;display:flex;gap:9px;flex-wrap:wrap}
+#weapons[hidden]{display:none!important}
+#weapons button{padding:8px 16px}
+#weapons button[aria-pressed=true]{background:var(--dark);color:white}
+#compare{background:#e0eee9;border:1px solid #a6c8bf;padding:clamp(16px,3vw,32px);margin-top:1em;border-radius:8px}
+#compare h3{margin-top:0}
+#comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}
+#comparison article{background:var(--white);padding:17px;border-radius:6px}
+.new-perks{grid-template-columns:repeat(auto-fit,minmax(min(365px,100%),1fr))}
+.new-perks article{border-top:3px solid var(--orange)}
+.new-perks .tag{background:#faebdf;border-color:#dca781;color:#804118}
+#comparison details{padding:10px 12px;font-size:.91rem}
+#pairReview .fields{display:flex;flex-wrap:wrap;gap:12px 24px}
+#pairReview select{display:block;margin-top:4px}
+#pairRows{margin-bottom:0;padding-left:1.3em;font-variant-numeric:tabular-nums}
+#comparison summary{color:var(--teal)}
+#comparison p{font-size:.92rem;margin-bottom:0}
+#comparison h4{margin-top:0}
+#inputLabel{display:block;font-weight:bold}
+#sourceFile{width:min(32rem,100%)}
+#status{margin:.85em 0;color:var(--dark);font-weight:600}
+caption{font-size:.9rem;text-align:left;font-weight:600;margin-bottom:9px;color:var(--grey)}
+#evidence table td:nth-child(n+3),#evidence table th:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+#evidence .compare td:first-child{font-weight:bold}
+#evidence table th{vertical-align:bottom}
+code{font: .88em var(--mono);overflow-wrap:anywhere}
+@media(max-width:760px){
+.readout,.steps{grid-template-columns:1fr;gap:9px}
+.readout b{font-size:1.43rem}
+.steps>div{padding:16px 16px 15px 52px}
+.steps>div:before{left:14px}
+#evidence table{display:table;table-layout:fixed}
+#evidence table th,#evidence table td{min-width:0;word-break:normal;padding:8px 4px;font-size:.82rem}
+#evidence table th:nth-child(2){width:19%}
+#evidence table th:first-child{width:22%}
+#weapons button{padding:7px 13px}
+}
+@media print{
+.gap-head,.gap-head .lead,.gap-head .eyebrow,.gap-head strong{background:white;color:var(--ink)}
+.gap-head{padding:0}
+#weapons,#inputLabel,#sourceFile,#reset{display:none}
+#routes [data-tool][hidden]{display:list-item!important}
+#compare{background:white}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="文档导航">
+<a href="../index.html">PIXEL SHIFT</a><a href="index.html">乐趣分析</a><a href="#source">雨中冒险 2</a><a href="#neon">霓虹深渊</a><a href="#brotato">土豆兄弟</a><a href="#evidence">战役数据</a><a href="#draft">第五关选牌</a><a href="#feel">先改什么</a><a href="#routes">流派与搭配</a><a href="#ideas">四张新卡</a><a href="#repeat">复测对照</a>
+</nav>
+<header class="gap-head">
+<p class="eyebrow">夜班退货　/　雨中冒险 2　/　霓虹深渊　/　土豆兄弟　·　DirectJ　·　2026-12-15</p>
+<h1>同一把武器，下一局能换个打法吗？</h1>
+<p class="lead">一只推车蟹从箱边冲出来，身后还有两只跑单仔。拿着贯穿弹，你会横移把它们排成一线。带着连锁闪电，你可以先打血厚的那只，让电弧收掉旁边的残血目标。<strong>下一发愿意瞄向哪里，是检查强化有没有改变打法的好问题。</strong></p>
+<p>DirectJ 有 15 关、21 张强化。大厅选定一把，整局腰射，R 只换弹。本版只调整第一次首领战后的选牌机会。下文用 2,304 局战役模拟和另一组 720 局选牌试验，检查第二种弹道提早出现后，哪种打法更容易成形。</p>
+</header>
+
+<section id="source">
+<h2>01　《雨中冒险 2》让路线与装备互相影响</h2>
+<p class="lead">同一张地图上，玩家会反复改变主意。要不要绕路，何时开始首领战，刚拿到的道具能不能让我把危险变成机会？战斗、路线与成长相互影响。</p>
+<div class="steps">
+<div><h3>多找一件？</h3><p>远处有箱子，身边已经有足够的钱。继续找装备会花时间，敌人也会成长。上局缺伤害的人可能愿意多绕一圈。</p></div>
+<div><h3>现在开战？</h3><p>开启传送器后，首领与小怪一起来。离开范围能躲开一轮攻击，单人离开后充能也会暂停。平时好走的路，在此刻可能很贵。</p></div>
+<div><h3>先打哪只？</h3><p>有闪电后，挤在一起的小怪能帮你把伤害送出去。再拿一件，更多目标进入范围。玩家可以直接看见自己改变了战斗局面。</p></div>
+</div>
+<p class="small">以上为玩法情境推演。系列开发者 Paul Morse 在<a href="https://www.gamedeveloper.com/design/risk-of-rain-interview">《Risk of Rain Returns》访谈</a>谈过搜集物品与尽早开战的取舍。二代的具体机制分别见社区资料<a href="https://riskofrain2.wiki.gg/wiki/Difficulty">动态难度</a>、<a href="https://riskofrain2.wiki.gg/wiki/Teleporter">传送器事件</a>和<a href="https://riskofrain2.wiki.gg/wiki/Ukulele">连锁闪电道具</a>。下文的改法与验证标准是本项目的设计建议。</p>
+<div class="grid">
+<article>
+<h3>熟悉的地方，新一局有新问题</h3>
+<p>手工场地配合随机的阶段、敌人和物品。上一局知道哪里能躲，这一局还要重新判断值不值得绕过去。能逃离，也能继续挑战。<a href="https://store.steampowered.com/app/632360/Risk_of_Rain_2/">游戏官方介绍</a></p>
+<p><strong>本作有 15 关、4 套场地和可选无尽。</strong>第 3 关先检查推车蟹与投递鲸一起出现时能否找出安全路径，第 6、9 关再看敌群变密后，原先可靠的走法还剩多少余地。</p>
+</article>
+<article>
+<h3>一张立刻有用，第二张改变覆盖</h3>
+<p>以尤克里里为例，命中有机会电到附近敌人。重复拿取会增加可波及目标数和距离，屏幕上可以看见群体效果扩大。<a href="https://riskofrain2.wiki.gg/wiki/Ukulele">道具规则</a>与<a href="https://riskofrain2.wiki.gg/wiki/Item_Stacking">叠加方式</a></p>
+<p><strong>本作的连锁闪电每级多打半份基础伤害，仍只电一只。</strong>先让第一道电弧看得清，再比较重复拿闪电与改拿击杀爆炸时，玩家会不会改变第一只目标。</p>
+</article>
+<article>
+<h3>一次命中能引出意外结果</h3>
+<p>多个物品能在同一次攻击里相继生效。不同攻击会影响触发概率、强度或持续时间。即使出手频率相近，也要看实际能带出几次道具效果。<a href="https://riskofrain2.wiki.gg/wiki/Ukulele">电击与触发</a>、<a href="https://riskofrain2.wiki.gg/wiki/Proc_Coefficient">触发系数</a></p>
+<p><strong>本作已经可以一击带出闪电，再由击败触发爆炸。</strong>让玩家先看清电弧与爆心。每张卡用一句话说明效果，复杂限制放进实现和测试。</p>
+</article>
+<article>
+<h3>移动也能成为一次成长</h3>
+<p>例如山羊蹄直接提高移动速度。使用同一套攻击动作时，进出危险区和赶往下个目标的时间都变了。<a href="https://riskofrain2.wiki.gg/wiki/Paul%27s_Goat_Hoof">山羊蹄规则</a></p>
+<p><a href="https://riskofrain2.wiki.gg/wiki/Focus">Focus Crystal</a> 对 13 米内的敌人增伤。拿到它再守传送器，靠近圈内敌人就有了回报。<strong>本作试同一处落圈预警。</strong>带着近距增伤时，横移后试着切进 9 米内。带着贯穿时，沿外圈挪到前后两敌排成一线的位置。看玩家会不会为这一步改瞄另一只。</p>
+</article>
+<article>
+<h3>运气之外，给玩家修正方向的机会</h3>
+<p>不适配的道具可以拆成相应稀有度的废料，打印时优先消耗废料。玩家知道想要什么，才有理由调整已有选择。<a href="https://riskofrain2.wiki.gg/wiki/Scrapper">拆解与打印规则</a></p>
+<p><strong>本作已有重抽和一次本武器专属。</strong>第五关末有机会选第二种弹道。玩家如果已经习惯大号弹的宽度，这时就可以决定，要不要接上分叉或追踪，还是把这次机会留给火力与生存。</p>
+</article>
+<article>
+<h3>操作起点决定同一件道具的价值</h3>
+<p>不同幸存者有不同战斗风格和可替换技能。同样的拾取物，适合的出手节奏会变。<a href="https://store.steampowered.com/app/632360/Risk_of_Rain_2/">官方角色与重玩说明</a></p>
+<p><strong>本作开局锁定赤隼、双曜或潮汐。</strong>三把分别擅长连射、金币击退和定点持续伤害。每张新卡都要问一次，三把武器各自会怎么利用它？</p>
+</article>
+</div>
+<h2 id="neon">《霓虹深渊》让新效果在同一场战斗里相遇</h2>
+<p class="lead">上一发刚学会分叉，下一张牌又改变了轨迹。玩家有机会在出手前猜一次，开火后马上核对。这里最值得借鉴的是多件道具同时工作时，能不能一眼认出新拿的那件。</p>
+<div class="grid">
+<article><h3>单件就能看到作用</h3><p><a href="https://www.team17.com/games/neon-abyss">发行商 Team17 的道具说明</a>写明，道具装备后各自的被动效果就能起作用，多件之间还能配合。</p><p><strong>夜班退货</strong>　首波选分叉弹，下一发左右各多一股。之后拿追踪弹，观察两侧的弹体如何转向。用同一个转角分别试空旷和有箱体的路线，看玩家能否预判哪一股会被挡。</p></article>
+<article><h3>新的帮手出现时，谁做了什么</h3><p><a href="https://store.steampowered.com/app/788100/Neon_Abyss/">官方商店的宠物与进化说明</a>介绍了随机孵化和存活期间的成长。帮手可以提供火力或辅助。很多效果同屏时，新加入的一种尤其需要独立的动作。</p><p><strong>夜班退货</strong>　让双曜的金币从首个目标身边折向另一只，第二只真的受击才出现撞击声。闪电走折线，爆炸从倒下处向外散开，让人能分清三种结果。</p></article>
+<article><h3>再来一局多一个问题</h3><p><a href="https://www.team17.com/games/neon-abyss">Team17 的地牢介绍</a>提到新物品、房间、首领和规则会进入后续冒险。<a href="https://store.steampowered.com/app/788100/Neon_Abyss/">商店说明</a>还列出了能带回战利品的小游戏。</p><p><strong>夜班退货</strong>　先复用相同关卡和局号。上局试过大号主风，下一局就能比较早拿持久风暴和先拿防护，哪一种更有把握穿过第三关的货运月台。</p></article>
+</div>
+<p><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2172481759">《霓虹深渊》社区道具表</a>列出了两个很适合放在一起想的例子。爆米花（Popcorn）让子弹在碰撞或飞出一段距离时爆炸，神性（Divinity）允许飞行并提高移动速度。<strong>由此推演</strong>，面对平台边的敌群，可以拉开距离瞄第一只，让爆炸波及身后目标。能飞以后，也可以从上方换角度，直接瞄向密集处。回到本作，拿到击杀爆炸就先找群中的残血目标，拿到分叉再比较靠近集中命中与后退扩大覆盖的区别。</p>
+<h2 id="brotato">《土豆兄弟》把射程变成走位选择</h2>
+<p class="lead"><a href="https://store.steampowered.com/app/1942280/Brotato/">官方介绍</a>说明，默认自动开火，也可以手动瞄准。玩家要在一波敌人中活下来，收集材料，在两波之间购买道具。即使让游戏负责开火，玩家仍能靠接近哪一群、绕开哪一群来选择交战对象。</p>
+<div class="grid">
+<article><h3>贴身时留好出口</h3><p>社区资料中的<a href="https://brotato.wiki.spellsandguns.com/Brawler">斗士（Brawler）</a>擅长徒手快速攻击，闪避提高，射程与远程伤害受限。推演一条走法，先靠近外侧落单敌人，再沿敌群边缘切过去。冲进中间能碰到更多目标，也更难脱身。</p><p><strong>本作试双曜。</strong>贴近一对敌人，瞄准能把下一枚金币弹到同伴身上的那只。第一击打退目标之后，确认自己还有地方横移。</p></article>
+<article><h3>拉开距离也要选方向</h3><p><a href="https://brotato.wiki.spellsandguns.com/Ranger">游侠（Ranger）</a>射程更长，远程伤害成长更高，生命上限的提升幅度较小。由此可以预期，绕着开阔地向后退、先清逼近退路的敌人，比贴着敌群内侧跑更有吸引力。</p><p><strong>本作试赤隼与潮汐。</strong>赤隼可以隔着空地对准投递鲸正面。潮汐风眼最多飞 11 米，外沿还能碰得更远，前排却可能提前截住它。沿箱侧挪出一条通道，再决定先打哪只。</p></article>
+</div>
+<p class="callout"><strong>试玩同一处转角时问三件事</strong>　拿到强化后，准星先移向了谁？你为什么换到箱子的另一边？如果再退两步，刚才那一发还值得打吗？记录第一次实际改变的动作，再听玩家解释。以上走法是根据公开规则做的推演。</p>
+<p class="small">继续阅读　<a href="../01-research/rooms/neon.html">霓虹深渊与画面拥挤</a>　·　<a href="../01-research/3d/risk-of-rain-2.html">单作调查与搜箱取舍</a>　·　<a href="../01-research/horde/brotato.html">土豆兄弟与波间商店</a>　·　<a href="3d/risk.html">主动承担风险的条件</a>　·　<a href="../03-design/direct-perks.html">战役与当前强化规则</a></p>
+</section>
+<section id="evidence">
+<h2>02　战役模拟里，哪一次变化最值得复玩</h2>
+<p class="lead">同样的 2,304 局里，DirectI 和 DirectJ 都有 1,765 局打过第五关。到第十五关，J 版多了 191 局，最后多通关 186 局。两版的武器伤害和敌人都相同，变化发生在第一次打完首领后翻开的三张牌里。这些结果来自固定策略模拟，不能当作真人通关率。</p>
+<p class="callout"><strong>第五关末，先看自己已有几种弹道。</strong>如果只有一种，首次打开常规页时，效果位会随机给出另外两种里的一个。例如，大号弹开局可以遇见分叉弹或追踪弹。火力、生存各保留一张，仍只选一张。也可按 V 改选尚未领取的本武器专属。跳过不补发，按 Tab 重抽走普通牌池，已有两种以上弹道也按常规出牌。</p>
+<div class="readout">
+<div><b>350 / 2,304</b><small>在第三关止步。这是推车蟹和投递鲸首次同场的关卡。</small></div>
+<div><b>312 / 312</b><small>第一关末拿闪电的局里，至少有一次电击实际打到旁敌。</small></div>
+<div><b>426 / 456</b><small>第一关末拿爆炸的局里，至少有一次波及旁敌。出现爆心与造成伤害要分开记。</small></div>
+</div>
+<h3>四个版本同一批局号，差距从哪一关开始</h3>
+<table class="compare" id="history">
+<caption>各策略每版 288 对。版本列分别显示常规通关数 / 专属通关数。末列是 I 版换到 J 版后，两条路线合计的败转胜 / 胜转败。</caption>
+<thead><tr><th scope="col">策略</th><th scope="col">G 版</th><th scope="col">H 版</th><th scope="col">I 版</th><th scope="col">J 版</th><th scope="col">翻胜 / 翻败</th></tr></thead>
+<tbody>
+<tr><td>赤隼 · 弱点</td><td>103 / 134</td><td>103 / 134</td><td>95 / 114</td><td>121 / 134</td><td>100 / 54</td></tr>
+<tr><td>赤隼 · 转火</td><td>90 / 119</td><td>90 / 119</td><td>68 / 92</td><td>102 / 129</td><td>111 / 40</td></tr>
+<tr><td>双曜</td><td>56 / 74</td><td>56 / 74</td><td>40 / 70</td><td>64 / 85</td><td>73 / 34</td></tr>
+<tr><td>潮汐</td><td>19 / 24</td><td>34 / 47</td><td>13 / 33</td><td>34 / 42</td><td>48 / 18</td></tr>
+</tbody></table>
+<p>G、H、I、J 四版通关数依次是 619、657、525、711。I 到 J 有 332 局败转胜，146 局胜转败。第一关至第五关的单关用时逐项一致，没打过第五关的 539 局连整行数据都相同。进入第十关从 1,174 局增加到 1,257 局，进入第十五关从 795 局增加到 986 局。</p>
+<h3 id="draft">拿不同的牌，结果也会变吗</h3>
+<table class="compare" id="draftResults">
+<caption>每组 768 局。第一列依次为第一、第五关末的选牌偏好。两版进入第六关的局数相同。箭头从 DirectI 指向 DirectJ。</caption>
+<thead><tr><th scope="col">首关 / 第五关</th><th scope="col">进第 6 关</th><th scope="col">进第 10 关</th><th scope="col">进第 15 关</th><th scope="col">通关</th><th scope="col">翻胜 / 翻败</th></tr></thead>
+<tbody>
+<tr><td>效果 / 火力</td><td>524</td><td>325 → 325</td><td>235 → 235</td><td>173 → 173</td><td>0 / 0</td></tr>
+<tr><td>火力 / 效果</td><td>611</td><td>392 → 429</td><td>267 → 337</td><td>190 → 257</td><td>148 / 81</td></tr>
+<tr><td>生存 / 效果</td><td>630</td><td>457 → 503</td><td>293 → 414</td><td>162 → 281</td><td>184 / 65</td></tr>
+</tbody></table>
+<p><strong>第五关末优先拿火力的一组，768 行逐列相同。</strong>另两组此时优先拿效果牌，分别多通关 67 局和 119 局。这说明选牌偏好会影响本次调整的结果。战役表只记到第三次关末选牌，第五关的偏好来自模拟脚本，无法用这张表逐局确认拿到的是分叉、大号还是追踪。</p>
+<p>按首波开局再拆开看，分叉从 155 胜到 231 胜，大号从 227 胜到 271 胜，追踪从 143 胜到 209 胜。每种开局各 768 局。值得复玩的问题是，提早组合两种弹道以后，玩家会不会更愿意靠近敌群，或沿箱子换角度让侧弹通过。</p>
+<details>
+<summary>为什么是第五关，旧版发生过什么</summary>
+<p>首波三种弹道都算见过，普通候选优先发没见过的牌。I 版加入四张效果牌后，第二种弹道有时得等得更久。H 到 I，第二关末有 600 局从闪电或爆炸换成新卡，通关从 174 局降到 108 局。另有 1,704 局在第二关末仍选相同的牌，通关也从 483 局降到 417 局。后续候选与存活时间也会变化，无法把差额都归给某张卡。</p>
+<p>J 版把一次弹道组合机会放在第一次打完首领后，同时保留首关末的闪电或爆炸、第二关末起的四张效果牌。手动对照时，先记录首次翻开的三张牌及自己放弃的那张，再决定是否重抽。<a href="#delay">看看四张效果牌的出现时间怎样变化</a>。</p>
+</details>
+<h3>先定位最早的困难</h3>
+<table class="compare">
+<caption>常规路线，每种策略 288 局。首击与首杀为从模拟开始计的中位秒数。最后一列是每分钟实扣生命或护盾的次数。</caption>
+<thead><tr><th scope="col">策略</th><th scope="col">首击</th><th scope="col">首杀</th><th scope="col">进第 6 关</th><th scope="col">通关</th><th scope="col">受击 / 分</th></tr></thead>
+<tbody>
+<tr><td>赤隼 · 弱点</td><td>0.300</td><td>0.667</td><td>238</td><td>121</td><td>8.68</td></tr>
+<tr><td>赤隼 · 转火</td><td>0.300</td><td>0.667</td><td>243</td><td>102</td><td>8.90</td></tr>
+<tr><td>双曜</td><td>0.600</td><td>0.600</td><td>228</td><td>64</td><td>9.01</td></tr>
+<tr><td>潮汐</td><td>1.500</td><td>1.733</td><td>180</td><td>34</td><td>8.63</td></tr>
+</tbody></table>
+<p>按表中顺序，四种常规策略在第三关分别损失 30、33、42、72 局。即使都用赤隼，瞄弱点和频繁转火的结果也不同。首击时间包含寻找目标、移动和飞行，不能当成输入延迟。</p>
+<p><strong>潮汐优先复查第五关。</strong>常规路线里，216 局通过第三关，201 局抵达第五关，其中 180 局击败了首领。按首波选项拆开，分叉、大号与追踪分别通过 68 / 72、54 / 61 和 58 / 68 局。下次实玩观察增援会不会让追踪风在接触首领前停下，再试横移到没有前排挡路的位置。</p>
+<h3>有了专属，哪几局从失败变成了胜利</h3>
+<table class="compare">
+<caption>第二关末把一次常规选择换成专属，其他策略保持一致。最后一列只统计专属实际贡献过伤害的局数。</caption>
+<thead><tr><th scope="col">策略</th><th scope="col">通关局数<br>常规 → 专属</th><th scope="col">败转胜</th><th scope="col">胜转败</th><th scope="col">有伤害 / 实得</th></tr></thead>
+<tbody>
+<tr><td>赤隼 · 弱点</td><td>121 → 134</td><td>62</td><td>49</td><td>281 / 288</td></tr>
+<tr><td>赤隼 · 转火</td><td>102 → 129</td><td>70</td><td>43</td><td>282 / 288</td></tr>
+<tr><td>双曜</td><td>64 → 85</td><td>58</td><td>37</td><td>286 / 288</td></tr>
+<tr><td>潮汐</td><td>34 → 42</td><td>32</td><td>24</td><td>266 / 288</td></tr>
+</tbody></table>
+<p>赤隼瞄弱点的路线多赢了 13 局，其中 62 局由败转胜，另有 49 局由胜转败。只看净增会遗漏相反结果。双曜有 286 局真正发生弹跳命中。潮汐有 288 局让主风延长停留，其中 266 局在延长期间打出过伤害。下一次值得看的是敌人离开风区的方向和时刻。</p>
+<h3>同一张专属，换个开局还值得拿吗</h3>
+<p>下面每个开局各有 96 对同局号记录，箭头左边是第二关末照常选牌的通关局数，右边是用这次机会选专属的通关局数。后续候选也会随已持有的牌而变。</p>
+<div class="grid">
+<article><h3>赤隼 · 先找直线</h3><p>瞄弱点时，分叉 38 → 37，大号 52 → 58，追踪 31 → 39。转火时依次为 29 → 45、37 → 50、36 → 34。</p><p>大号配贯穿在瞄弱点组胜场最多。试着横移到正面核心与第二只敌人重合的位置，再与立刻转火最近目标比较。</p></article>
+<article><h3>双曜 · 留意第二个落点</h3><p>分叉 25 → 31，大号 18 → 32，追踪 21 → 22。大号有 25 对败转胜、11 对胜转败，追踪则有 15 对败转胜、14 对胜转败。</p><p>弹跳命中过，仍可能输掉战役。先查当时放弃了哪一张常规牌，再查单个首领身边有没有第二个可见目标。凭这两组不能认定追踪妨碍弹跳。</p></article>
+<article><h3>潮汐 · 看敌人会停在哪</h3><p>分叉 13 → 13，大号 9 → 15，追踪 12 → 14。分叉有 10 对败转胜、10 对胜转败。持久风暴只延长主风，贴身时要分清侧风与主风的贡献。</p><p>可在<a href="#repeat">同局查询</a>复核 710371。第一关末拿近距增伤，第二关末把火焰脚印换成持久风暴。J 版大号开局的常规路线通关，专属路线止步第九关。I 版同局号的大号开局恰好相反，常规止步第十关，专属通关。</p></article>
+</div>
+<h3>看得见爆心，有没有炸到旁敌</h3>
+<table class="compare">
+<caption>仅取常规路线，按第一关末选择分组。波及次数按整局受影响的目标计，中位数包含零次。伤害占比按组内总量计算。</caption>
+<thead><tr><th scope="col">策略</th><th scope="col">强化</th><th scope="col">波及过 / 局数</th><th scope="col">次数中位数</th><th scope="col">伤害占比</th></tr></thead>
+<tbody>
+<tr><td>赤隼 · 弱点</td><td>闪电</td><td>39 / 39</td><td>137</td><td>8.51%</td></tr>
+<tr><td>赤隼 · 弱点</td><td>爆炸</td><td>51 / 57</td><td>25</td><td>3.62%</td></tr>
+<tr><td>赤隼 · 转火</td><td>闪电</td><td>39 / 39</td><td>145</td><td>8.58%</td></tr>
+<tr><td>赤隼 · 转火</td><td>爆炸</td><td>56 / 57</td><td>12</td><td>3.68%</td></tr>
+<tr><td>双曜</td><td>闪电</td><td>39 / 39</td><td>42</td><td>11.13%</td></tr>
+<tr><td>双曜</td><td>爆炸</td><td>52 / 57</td><td>4</td><td>3.38%</td></tr>
+<tr><td>潮汐</td><td>闪电</td><td>39 / 39</td><td>13</td><td>5.95%</td></tr>
+<tr><td>潮汐</td><td>爆炸</td><td>53 / 57</td><td>6</td><td>3.59%</td></tr>
+</tbody></table>
+<p>常规路线里，局号 712221 的双曜以分叉开局，潮汐以大号开局，第一关末都选了击杀爆炸。两局各产生 22 个爆心，都没有波及旁敌，最后都止步第三关。复玩时先看最近的敌人离爆心有多远、有没有障碍，再问能否听到一次清楚的爆音。</p>
+<details>
+<summary>数据来源、配对方法和证据边界</summary>
+<p>原表 <code>Saved/PixelShift/DirectJ/Lineup.csv</code>。控制器来自 <code>ShiftTests.cpp</code>。四种策略依次为 <code>falcon_weakpoints</code>、<code>retarget</code>、<code>gemini</code>、<code>tide</code>。赤隼前者瞄弱点，后者优先转向最近的可见敌人。每种复用 96 个局号，从 710001 起每次加 37。每个局号分别测试三种首波选项与两条关末路线。按策略、局号与首波选项配对，共 1,152 对。合并两条路线计算本节开头的三个总数，下文的“常规”只取每对的常规一行。所有行都来自仿真。</p>
+<p>跨版本时，取 <code>DirectG</code>、<code>DirectH</code>、<code>DirectI</code> 与 <code>DirectJ</code> 各自的 <code>Lineup.csv</code>。在策略、局号、首波选项外加上 <code>requested_special</code> 一一匹配。每版保留 2,304 行。I 与 J 的 108 列格式相同，核对 <code>port1</code> 到 <code>port5</code>、前三次关末选牌和首击首杀时间，再比较到达关卡与 <code>won</code>。G 和 H 没有四张新卡的八列，不补零。</p>
+<p>按脚本分组时，算出 <code>(seed − 710001) / 37</code> 的整数结果，再除以 3 取余数。余数 0、1、2 分别表示首关末偏好效果、火力、生存。第五关末这三组分别偏好火力、效果、效果。这个分组只适用于战役表，另一张优先选牌试验表有自己的策略。</p>
+<p>模拟每秒推进 30 次。四组的移动速度参数都是 263，瞄准误差参数都是 39。转向新目标时等待 0.23 秒，潮汐另有限制，角色与目标的平面距离小于 11 米才开火。这个开火条件会拉长首击时间，实战中风的外沿可以碰到更远的敌人。首关末按局号顺序轮流偏好效果、火力与生存，并非每局都优先拿闪电或爆炸。</p>
+<p><code>opening</code> 的 5、6、7 分别是分叉、大号、追踪。<code>first_card</code> 为第一关末的选择，11 是连锁闪电，12 是击杀爆炸。<code>requested_special</code> 为 −1 表示常规，8、9、10 分别计划拿贯穿弹、弹跳金币、持久风暴。实际取得以 <code>second_card</code> 为准，本批专属路线都拿到了目标牌。专属实际打出伤害要求对应的 <code>pierce_damage</code>、<code>bounce_damage</code> 或 <code>storm_damage</code> 大于零。持久风暴只计算超出原停留时间后的伤害。每对先看常规再看专属，<code>won</code> 从 0 到 1 记败转胜，从 1 到 0 记胜转败。</p>
+<p>进入第六关要求 <code>zone ≥ 6</code>。第五关通过数取进入第六关的局数，分母取 <code>zone ≥ 5</code> 的局数。每分钟受击按 <code>60 × Σtaken / Σseconds</code> 计算。首击、首杀未发生时记 −1，不纳入中位数。前三关的受击次数、实扣和卡位为单关增量，未到达的关卡不算入平均值。<code>explosions</code> 是爆心数，至少波及一次分别要求 <code>arc_hits</code> 或 <code>burst_hits</code> 大于零。电击与爆炸伤害占比各取组内 <code>arc_damage</code> 或 <code>burst_damage</code> 总和除以 <code>damage</code> 总和。</p>
+<p>两条路线的第一、二关相同。合计展示的是模拟行数，许多行共享相同开局，无法推算真人通关率或单卡的独立收益。首波选择、后续牌序和存活时间都会影响结果。详见<a href="../05-qa/pressure.html">敌群与压力记录</a>。</p>
+</details>
+</section>
+
+<section id="feel">
+<h2>03　先看第一次受力，再看连续战斗</h2>
+<p><strong>每版先请独立资深玩家指出最弱的一环。</strong>早期独立看图认为第一下偏轻。DirectG 实玩局号 200775 时，潮汐普通命中容易被水花和小数字盖住。DirectI 实玩局号 710018 时，赤隼快速转火也容易漏看普通命中。两场都使用了辅助瞄准，首发手动，随后自动开火、手动走位。上述评审均未实听。</p>
+<p>在 I 版的第三关，试玩者先侧移射击远处目标，火路留在身后。只剩一只推车蟹时，试玩者关掉自动射击，靠近再后退。画面出现“脚印 22”，余弹仍为 16，得分从 3,400 变成 3,500。它说明这一次停火也能靠脚印击败敌人。该场在第四关退出，没到第五关选牌。</p>
+<p class="small">历史实玩见 <code>Saved/PixelShift/DirectG/play.html</code> 与 <code>Saved/PixelShift/DirectI/play.html</code>。本页的 J 版比较来自规则和模拟。下列是复测方法，画面和听感需另验。另见<a href="../05-qa/feedback.html">开发包逐帧与声音记录</a>。</p>
+<h3>实战背景　玩家为什么要离开当前位置</h3>
+<ol>
+<li><strong>先看路线。</strong>四套场地都测集装箱转角、奖励箱完好、奖励箱刚被打碎和两个大型敌人同时转弯。用推车蟹自身宽度检查能否通过。保留可用掩体，避开窄口放奖励箱。按路径记录在哪停、停多久、有没有绕到另一边。蓄力、原地攻击、被击退和潮汐短暂减速单列。</li>
+<li><strong>再看出手。</strong>同一出生点分别试站定、一直往一个方向横移、看见提示后主动变向。跑单仔从侧面逼走位，扫码蜂覆盖惯常退路，推车蟹给清晰的冲撞预告并在出手前锁定方向。目标是让一直绕一圈有代价，看到预警及时变向仍能避开。</li>
+<li><strong>最后看真实代价。</strong>每种敌人分别记录到达攻击距离的次数、发起攻击次数、实际扣血或扣盾次数、实扣量。护盾挡下、保护时间内命中、打空分别看。群体或多段攻击要先校准计数单位，不能直接把受击次数除以出手次数叫作命中概率。</li>
+</ol>
+<h3>逐项检查　攻击、命中和击败要能分别听出来</h3>
+<div class="grid">
+<article><h3>赤隼　短、准、连得上</h3><p>开火有短促亮点和清楚的起音。命中处喷出少量逆向方块，目标受压、后仰再回弹，撞击声对齐接触。连射时保住第一击、弱点和击败重音，普通连续声适当压低。敌人的攻击预告保持连贯。</p></article>
+<article><h3>双曜　看得出金币砸中谁</h3><p>飞行沿旋转边缘留一截弯亮边，正面碰撞声与主目标退开同拍。弹跳后再击中才播第二下。落点溅射压低贴地，击杀爆炸向外散开。贴脸时也要能辨识目标、掩体边和旁敌。</p></article>
+<article><h3>潮汐　掷出有冲劲，碰到就收住</h3><p>风头紧、尾迹短。命中后让风眼迅速减速停驻，接触点朝两侧甩开水块。首击有明显停顿感与破水重音，后续伤害留轻响和小水点。只保留潮汐对普通怪物的原有减速。首领免疫减速。R 只换弹。</p></article>
+<article><h3>闪电　必须看见两端</h3><p>从第一只身上拉一条短促折线到真实落点，第二只独立受击，电声与它的动作同步。没有第二只可达敌人时保持安静。用上下错开的受击轮廓与方向帮助辨色困难的玩家。</p></article>
+<article><h3>爆炸　一次击败一个爆心</h3><p>爆心亮起时低音同时发出，碎块向外散开。周围没人也让玩家看到炸开。实际被波及的敌人各自受击。三只一起受伤仍只需要一个爆心和一次爆音。隔墙目标不出现命中反馈。</p></article>
+<article><h3>声音　从打包版单独验收</h3><p>先确认普通启动命令、音频输出设备、主音量与声音资源。把单次开火、空打、普通命中、弱点、受伤、爆炸、电击分开录。再测连续战斗中是否被循环声盖住。游戏内发出播放事件和最终输出能听到要分别留证。</p></article>
+</div>
+<p class="callout warn"><strong>新增效果的建议检查</strong>　让未读设计的试玩者看一次静音片段，再听一次无画面的片段，最后正常游玩。分别辨认谁被打、哪张卡发动、危险来自哪里。特别保留没有触发的对照，避免把双曜的落点溅射认成击杀爆炸，或把潮汐持续伤害认成又一次重击。以上均为待验证项。</p>
+</section>
+<section id="routes">
+<h2>04　五种用现有强化就能尝试的打法</h2>
+<p class="lead">优先试电击与击败的组合，再练三把武器各自的专属。首领独处时回到弱点与走位，增援出现后再找能同时影响多只敌人的机会。</p>
+<p>选择武器筛选建议。首波固定分叉、大号、追踪三选一。第五关末若仍只持有一种弹道，先看首张常规页上出现的第二种弹道，再决定要不要重抽或改拿专属。以下顺序供试玩对照。</p>
+<div id="weapons" role="group" aria-label="按武器查看方案" hidden>
+<button type="button" data-choice="all" aria-pressed="true">全部</button>
+<button type="button" data-choice="falcon" aria-pressed="false">赤隼</button>
+<button type="button" data-choice="gemini" aria-pressed="false">双曜</button>
+<button type="button" data-choice="tide" aria-pressed="false">潮汐</button>
+</div>
+<article class="card route">
+<h3><span class="tag">现有组合</span>电击清群</h3>
+<p class="brief"><strong>找一个紧挨着残血敌人的目标，看看电弧能不能收掉残血的那只。</strong></p>
+<p>首波分叉或追踪。关末看见连锁闪电、击杀爆炸时先拿其一，再找另一张。主弹命中时，会电击 6 米内最近的另一只可见敌人。旁敌被电击击败后，3 米内的其他可见目标也可能受到爆炸伤害。爆炸造成的击败到此为止。</p>
+<ul>
+<li data-tool="falcon"><strong>赤隼</strong>　贯穿弹沿直线多打一只。瞄前排时，同时看谁挡在后排旁边。</li>
+<li data-tool="gemini"><strong>双曜</strong>　分别观察主币的落点溅射和电弧指向的目标。金币弹跳后的第二次直击不再放电。</li>
+<li data-tool="tide"><strong>潮汐</strong>　把风留在敌群必经处。主风遇到新目标时的首击可以放电，后续伤害不会重复放电。</li>
+</ul>
+<hr><p class="small">对照一只、两只相邻、两只隔墙三种布置。没有合适旁敌时，直击仍应清楚。</p>
+</article>
+<article class="card route">
+<h3><span class="tag">本局专属</span>一发多打一个目标</h3>
+<p class="brief"><strong>横移一步，让同一发碰到第二只。</strong></p>
+<p>先试大号弹，关末按 V 看本武器专属。常规与专属只能选一张，已经有了理想的火力牌时，可以等下一次关末再选专属。</p>
+<ul>
+<li data-tool="falcon"><strong>赤隼</strong>　贯穿弹让主弹多打身后一只，第二次命中按 65% 伤害计算。先找直线，再看追踪能否帮助修正角度。</li>
+<li data-tool="gemini"><strong>双曜</strong>　弹跳金币让主币直击后弹向 6 米内另一只可见敌人，最多一次，按 75% 直击伤害计算。转角的箱体会截住金币。</li>
+<li data-tool="tide"><strong>潮汐</strong>　持久风暴让主风停留从 1.05 秒延长到 1.65 秒。两只前后进入同一路口，第二只来得晚也有机会受到伤害。</li>
+</ul>
+<hr><p class="small">区分穿到后排、折向侧面和多留一段时间。每一种都得找出第二次真实受击的对象。</p>
+</article>
+<article class="card route">
+<h3><span class="tag">现有组合</span>正面弱点</h3>
+<p class="brief"><strong>把一段安全的横移换成一次准确重击。</strong></p>
+<p>从追踪弹或大号弹开局，优先考虑弱点增伤。首领出现前，先在普通敌人身上看清正面核心、受力幅度和重击声。每级弱点增伤多 35% 基础伤害。</p>
+<ul>
+<li data-tool="falcon"><strong>赤隼</strong>　短点射调整准星，再用连射跟住正面。目标转身时复核普通命中与弱点重击是否能分开。</li>
+<li data-tool="gemini"><strong>双曜</strong>　先把第一枚金币瞄在正面核心，再根据击退位置调整第二枚。弹跳后的碰撞与第一次溅射都不按弱点算。</li>
+<li data-tool="tide"><strong>潮汐</strong>　主风第一次接触正面弱点可以重击。追踪只在飞行中修正方向，停驻后不再追人，后续水点不重播重击。</li>
+</ul>
+<hr><p class="small">分别从正面和背面打同一目标。若看见白色核心却无法辨别命中位置，先检查遮挡和反馈。</p>
+</article>
+<article class="card route">
+<h3><span class="tag">现有组合</span>分叉追踪</h3>
+<p class="brief"><strong>多看一眼两侧，留住正面的准星。</strong></p>
+<p>首波在分叉弹和追踪弹中取一张。到第五关末还只有这种弹道时，效果位会给出另一种弹道，可能是想找的那张，也可能是大号弹。分叉左右各多一发，侧弹能追踪前方可见目标。大号弹会让侧弹也变大。</p>
+<ul>
+<li data-tool="falcon"><strong>赤隼</strong>　先瞄正面，再看侧弹能否碰到偏离中心的扫码蜂。侧弹不会继承贯穿。</li>
+<li data-tool="gemini"><strong>双曜</strong>　主币负责直击与击退，两枚小金币补两侧。只有主币能弹跳，小金币不重复击退。</li>
+<li data-tool="tide"><strong>潮汐</strong>　每股侧风独立决定刹停位置。侧风的半径是同等尺寸主风的 62%，持久风暴只延长主风。</li>
+</ul>
+<hr><p class="small">对照有墙与无墙的同一队形，关注侧弹实际碰到的目标。转向次数多并不能保证打到更多敌人。</p>
+</article>
+<article class="card route">
+<h3><span class="tag">现有组合</span>近身换位</h3>
+<p class="brief"><strong>先离开预警，再从敌人侧面走近。</strong></p>
+<p>近距增伤让 9 米以内的直击提高 35%。过关护盾先给 30 点，屏障能挡住每关第一次受伤。近身前先确认还剩多少保护。</p>
+<ul>
+<li data-tool="falcon"><strong>赤隼</strong>　横移躲过冲撞后，切向推车蟹正面或等待它进入休息动作。</li>
+<li data-tool="gemini"><strong>双曜</strong>　用一枚金币把近处目标推开，第二枚再找弱点。位移可能把目标推离近距范围。</li>
+<li data-tool="tide"><strong>潮汐</strong>　在路口放风再侧移。风眼第一次触敌后最多再走 60 厘米。只有潮汐能减速普通敌人，首领照常行动。</li>
+</ul>
+<hr><p class="small">真实记录首次靠近时刻、受击和退路。固定外圈也能处理所有威胁时，要先看近身收益值不值得。</p>
+</article>
+<details>
+<summary>选牌机会与持有上限</summary>
+<p>DirectJ 共 21 种强化。18 种常规牌，加上三把武器各一张专属。一局只用本武器专属，最多拥有 19 种不同的强化。生命提升、连锁闪电、击杀爆炸、火力提升、弱点增伤和过关修补六种可重复升级。关末常规页按效果、火力和生存提供候选，按 Tab 重抽。初始有一次重抽机会，每次通过首领关再得一次。首波不提供重抽或专属。</p>
+<p>先看新卡能不能单独带来变化，再查它与分叉、追踪和专属一起工作时会怎样。第一关末有闪电或爆炸可选，统计时分开记录自然出现、重抽出现与实际选中。无尽时再查拿遍全部种类后还有没有有效选择。</p>
+</details>
+</section>
+<section id="ideas">
+<h2>05　四张效果牌，什么时候见到，拿到以后打中了谁</h2>
+<p class="lead">旋转护刃、火焰脚印、弱点落雷和支援机从第二关末开始进入常规候选，每张只能拿一次。J 版保留原有伤害规则。第五关末先出现第二种弹道时，部分效果牌会稍后才见到。下面的局数均来自模拟。</p>
+<h3 id="delay">原先第五关末第一次见到的牌，后来去哪了</h3>
+<div class="table-wrap">
+<table class="compare" id="delayTable">
+<caption>独立的优先选牌试验。只取 I 版在第五关末第一次出现目标牌的 91 局，按同局号、武器、首波与目标牌追到 J 版。</caption>
+<thead><tr><th scope="col">优先选取</th><th scope="col">I 版第五关</th><th scope="col">J 版第六关</th><th scope="col">J 版第七关</th><th scope="col">J 版未见</th></tr></thead>
+<tbody>
+<tr><td>旋转护刃</td><td>39</td><td>20</td><td>14</td><td>5</td></tr>
+<tr><td>火焰脚印</td><td>15</td><td>12</td><td>2</td><td>1</td></tr>
+<tr><td>弱点落雷</td><td>9</td><td>5</td><td>2</td><td>2</td></tr>
+<tr><td>支援机</td><td>28</td><td>25</td><td>0</td><td>3</td></tr>
+</tbody></table>
+</div>
+<p>91 局中，62 局推迟到第六关末，18 局推迟到第七关末，11 局直到结束也没见到。“未见”包括提前阵亡。把四条优先路线的 576 局都算上，拿到目标牌的记录从 I 版的 453 局降到 J 版的 440 局。早拿第二种弹道，可能要多等一两关才拿到想要的护刃或支援机。</p>
+<h3>战役里，四张效果牌合计占伤害的 4.34%</h3>
+<div class="table-wrap">
+<table class="compare" id="newLedger">
+<caption>DirectJ 的 2,304 局，合计常规与专属路线。命中按每个实际受伤目标计数。伤害为实扣总量，四舍五入到整数。</caption>
+<thead><tr><th scope="col">强化</th><th scope="col">命中局数</th><th scope="col">命中次数</th><th scope="col">伤害</th><th scope="col">占比</th></tr></thead>
+<tbody>
+<tr><td>旋转护刃</td><td>512</td><td>5,541</td><td>194,892</td><td>0.28%</td></tr>
+<tr><td>火焰脚印</td><td>449</td><td>7,211</td><td>151,077</td><td>0.22%</td></tr>
+<tr><td>弱点落雷</td><td>524</td><td>92,524</td><td>1,661,480</td><td>2.42%</td></tr>
+<tr><td>支援机</td><td>561</td><td>42,099</td><td>978,190</td><td>1.42%</td></tr>
+</tbody></table>
+</div>
+<p>至少有一张新卡打出伤害的记录从 I 版的 1,313 局变为 J 版的 1,179 局，四张合计占比从 6.05% 变为 4.34%。同一局能有多种效果，四行局数不能直接相加。单看 J 版常规路线，落雷在赤隼瞄弱点组占总伤害 4.45%，在潮汐组占 1.19%。支援机在这两组分别占 1.78% 与 2.91%。</p>
+<h3>如果一看到它就拿，结果会变吗</h3>
+<div class="table-wrap">
+<table class="compare" id="perkPriority">
+<caption>DirectJ 的 720 局选牌试验。每条路线 144 局。箭头从同版常规策略指向优先策略。通关比较包含没拿到目标卡的局。命中次数中位数和伤害占比只统计实际拿到卡的局。</caption>
+<thead><tr><th scope="col">优先选取</th><th scope="col">通关</th><th scope="col">翻胜 / 翻败</th><th scope="col">命中 / 拿到</th><th scope="col">次数中位数</th><th scope="col">伤害占比</th></tr></thead>
+<tbody>
+<tr><td>旋转护刃</td><td>43 → 36</td><td>9 / 16</td><td>102 / 109</td><td>10</td><td>1.07%</td></tr>
+<tr><td>火焰脚印</td><td>43 → 31</td><td>7 / 19</td><td>107 / 112</td><td>13</td><td>0.97%</td></tr>
+<tr><td>弱点落雷</td><td>43 → 44</td><td>18 / 17</td><td>110 / 111</td><td>65</td><td>9.68%</td></tr>
+<tr><td>支援机</td><td>43 → 43</td><td>13 / 13</td><td>108 / 108</td><td>139</td><td>8.51%</td></tr>
+</tbody></table>
+</div>
+<p>常规策略从 I 版 23 胜升到 J 版 43 胜。只在 J 版内比较，落雷比常规多赢 1 局，支援机打平，护刃少赢 7 局，脚印少赢 12 局。支援机尽管在所有实际拿到的局里都打出过伤害，仍有 13 局由胜转败。优先选牌会放弃另一张牌，后续候选也会变化。</p>
+<p class="callout"><strong>实玩先试哪一步</strong>　先用赤隼看弱点落雷能否让人主动找正面，再用潮汐看支援机能否让准星留在后排。护刃和脚印需要另外试贴身与绕箱走位。以下列出规则、模拟与建议动作。这些动作仍待独立实玩验证。</p>
+<div class="grid new-perks">
+<article><h3><span class="tag">17</span> 旋转护刃</h3>
+<p><strong>两片刃绕身旋转，碰到才伤人。</strong>每 1.2 秒一圈，每次伤害 38。同一敌人两次受伤至少间隔 0.45 秒。大号弹让刃的半径增大 60%。隔着箱子打不到，也不抵挡伤害。</p>
+<p>优先护刃时，双曜从 13 胜变为 7 胜。双曜局号 17045 第三关末拿到，第四关止步，护刃一次也没打中。可试着在换弹时从跑单仔身边擦过，看看能否辨认是哪一片刃先碰到它。</p></article>
+<article><h3><span class="tag">18</span> 火焰脚印</h3>
+<p><strong>每走 0.85 米留下一处火，持续 1.5 秒。</strong>地面敌人踩上即受 22 伤害，之后每 0.35 秒一次，重合处共享间隔。飞行敌人不受影响。大号弹让火路变宽。</p>
+<p>赤隼从 24 胜降到 22 胜，双曜从 13 胜降到 4 胜。先用赤隼绕箱引敌踩火，再转身打贯穿。与沿外圈跑同一段时间对照，记录追兵走进火路的次数，也看地面预警能否读清。</p></article>
+<article><h3><span class="tag">19</span> 弱点落雷</h3>
+<p><strong>主弹打中正面弱点，雷击立即落在命中点。</strong>仍存活的原目标和 2.45 米内无遮挡的旁敌受到主弹基础伤害的 50%。大号主弹增伤计入，弱点倍率不再乘一次。侧弹、持续命中和第二击不触发。</p>
+<p>赤隼从 24 胜到 26 胜，双曜从 13 胜到 12 胜，潮汐仍为 6 胜。先对准首领正面，再让增援靠近。比较一次雷击打到的目标数，检查能否分清竖直落雷与横向连锁。</p></article>
+<article><h3><span class="tag">20</span> 支援机</h3>
+<p><strong>自动打离机体最近的可见敌人。</strong>射程 12 米，每 0.8 秒打 24，快速连射可缩短至 0.624 秒。角色和机体都要看得见目标。即使没开火或只剩首领，它也能出手，不消耗弹药。</p>
+<p>三把武器的通关数各自与同版常规组相同。潮汐实际拿到卡的 29 局里，支援机占总伤害 11.92%。可让机体处理近处追兵，自己把风投向后排，再靠墙观察支援机换位后能否继续射击。</p></article>
+</div>
+<p>四种新效果可以直接击败敌人，但不会接着触发击杀爆炸、闪电或其他追加效果。只有潮汐水龙卷能减速普通敌人，首领免疫。实玩时先看直接命中的受压和回弹，再分辨护刃碰撞、脚印持续伤害、落雷与机体出手的声音。</p>
+<details>
+<summary>用自然出牌试新卡，或按原表复算</summary>
+<p>要在第三关开始试一张指定卡，可以在大厅选任意一把武器，首波按 2 拿大号弹，第一关末按 3，不重抽也不切到专属页。第二关末，局号 710014 按 1 拿旋转护刃，710018 按 1 拿火焰脚印，710001 按 1 拿弱点落雷，710005 按 3 拿支援机。这组按键来自 <code>ShiftTests.cpp</code> 的出牌测试。下方战役表查询另按 96 个固定局号和模拟策略选牌。</p>
+<p>复测第五关末时，沿用上面四个局号和按键，第三、四关末都按 1。按模拟发牌规则，710014、710018、710001 在第五关末第三个位置应出现追踪弹，710005 同一位置应出现分叉弹。这是规则推算，实玩时先核对牌面，再决定要不要拿。</p>
+<p>战役表 <code>Lineup.csv</code> 的最后八列记录这四种效果。编号 17 至 20 对应 <code>orbit</code>、<code>trail</code>、<code>thunder</code>、<code>drone</code>。各自的 <code>_hits</code> 大于零就记作有命中的一局。<code>_damage</code> 只计实际扣除的敌人生命。每项占比用组内该项伤害总和除以 <code>damage</code> 总和。战役表只记录前三次关末选择，不能凭零命中判断全局是否拿过这张牌。</p>
+<p>另读 <code>Saved/PixelShift/DirectJ/PerkRoutes.csv</code>，对照同名的 I 版原表。48 个局号 × 3 把武器 × 5 种策略。按 <code>seed</code>、<code>weapon</code> 和 <code>opening</code> 配对，核对 <code>opening_taken</code> 和 <code>first_card</code> 相同。四条路线各复用同一组 144 局 <code>baseline</code>。常规策略也可能选到新卡，优先策略则在目标牌自然出现时选它。按每对的 <code>won</code> 统计翻胜与翻败。</p>
+<p>比较出现时间时，两版额外按 <code>strategy</code> 配对，取 I 版 <code>first_offered_room = 5</code> 的记录，按 J 版首次出现关卡分组，0 代表未出现。计算实际命中时，在 <code>acquired = 1</code> 的子集中，计 <code>target_hits &gt; 0</code> 的局数，取含零的命中次数中位数。伤害占比为 <code>Σtarget_damage / Σdamage</code>。此处的分母只含拿到该卡的局，与上方整批战役的占比不同。</p>
+</details>
+</section>
+<section id="repeat">
+<h2>06　每轮都用同一套问题复测</h2>
+<p class="lead">保留相同局号和操作习惯，先比较哪一关逼人换位，再谈新的打法是否值得重复体验。胜负相近时，更要看两局里实际做的选择是否变了。</p>
+<div id="compare">
+<h3>导入战役表，与 DirectJ 逐项对照</h3>
+<p>选择本地 <code>Lineup.csv</code>。支持 DirectJ、DirectI 共用的 108 列原表，须包含四种策略、96 个指定局号、三种开局与两条选卡路线。文件只在当前页面读取。不同版本若改变了敌人、选牌或控制方式，比较只说明两批记录的差异。</p>
+<label id="inputLabel" for="sourceFile">读取战役模拟表</label>
+<input type="file" id="sourceFile" accept=".csv,text/csv">
+<button type="button" id="reset" hidden>清除结果</button>
+<p id="status" role="status">选择文件后将核对 1,152 对记录。未选文件时可直接阅读上方各表。</p>
+<details id="pairReview" hidden>
+<summary>查一组同局号记录，比较三种开局</summary>
+<p>下面只显示刚读入的文件。每行显示第一关末选牌和第二关末的换牌选择。这里的箭头从常规路线指向专属路线。默认选中上文举例的潮汐 710371。</p>
+<div class="fields">
+<label>策略<select id="pairProfile"><option value="0">赤隼 · 弱点</option><option value="1">赤隼 · 转火</option><option value="2">双曜</option><option value="3" selected>潮汐</option></select></label>
+<label>局号<select id="pairSeed"></select></label>
+</div>
+<p class="small" id="pairPreference"></p>
+<ul id="pairRows" aria-live="polite"></ul>
+</details>
+<div id="comparison"></div>
+<noscript><p>启用 JavaScript 后可在本地读取 CSV，并在上一节按武器筛选。其余内容均可直接阅读。</p></noscript>
+</div>
+<h3>对照时保留这四次观察</h3>
+<ol>
+<li><strong>只改敌人与路线。</strong>第 1 至 2 关分别站定、单向绕圈、主动变向。记录首次被迫离开掩体的时刻和直接原因。第 3、6、9 关补测推车蟹走位。第 5、10、15 关看新增压力有没有挡住首领的重要预警。别把预警缩短到主动反应也来不及。</li>
+<li><strong>只改反馈。</strong>四种场景依次录下单独敌人、两只相邻、击败后仍有旁敌、隔墙无旁敌。三武器都测。按画面、声音、实际受击三项核对，每轮另留静音片段。若只改表现，固定输入时规则结果应一致。潮汐停驻位置会影响伤害，需单列。</li>
+<li><strong>一次试一张新卡。</strong>同局号、同武器、同首波、同一关末机会，分别拿原来那张和新卡，统计胜转败、败转胜、换位距离和近身时间。同步做一次不指定卡的自然试玩，查看玩家能否在第二次触发前说出刚才发生了什么。</li>
+<li><strong>再混在一起。</strong>选择同屏效果最多的组合，检查普通关、三次首领和进入无尽后的第 1、8、32 波。核对准星、敌人正面、地面预警是否仍有空隙，混音能否听见受伤提醒，敌群上限附近有没有长时卡位。比较不同路线的出现、选取和成形机会。</li>
+</ol>
+<p class="callout"><strong>下一轮最值得问的一句</strong>　“刚才那张牌让你下一次怎么打？”听到“我把风放在它们绕箱子的那一边”“我专门找两只站一起的”就有具体行为可以复核。若回答只有“数字大了一点”，回去看这张牌有没有改变玩家行动的理由。</p>
+</section>
+<footer><a href="index.html">更多乐趣拆解</a><a href="../05-qa/pressure.html">战役统计</a><a href="../03-design/direct-perks.html">强化与武器</a><span>夜班退货　/　DirectJ 基线与后续对照</span></footer>
+</main>
+<script>
+"use strict";
+const q = selector => document.querySelector(selector);
+const weaponButtons = document.querySelectorAll("#weapons button");
+q("#weapons").hidden = false;
+for (const button of weaponButtons) {
+  button.addEventListener("click", () => {
+    const chosen = button.dataset.choice;
+    for (const b of weaponButtons) b.setAttribute("aria-pressed", String(button === b));
+    for (const item of document.querySelectorAll("#routes [data-tool]")) {
+      item.hidden = chosen !== "all" && item.dataset.tool !== chosen;
+    }
+  });
+}
+const baseline = [
+  {"id":"falcon_weakpoints","name":"赤隼 · 弱点","special":8,"third":288,"sixth":238,"tenth":185,"last":148,"wins":121,"per":8.68,"firstHit":0.3,"firstKill":0.667,"damage3":85,"arc":[39,39,137,8.51],"burst":[51,57,25,3.62],"specialWins":134,"actual":288,"damageAny":281,"winsGain":62,"winsLoss":49,"powers":[[89,923,0.33],[80,1134,0.24],[93,29763,4.45],[93,7584,1.78]]},
+  {"id":"retarget","name":"赤隼 · 转火","special":8,"third":288,"sixth":243,"tenth":185,"last":152,"wins":102,"per":8.9,"firstHit":0.3,"firstKill":0.667,"damage3":87.8,"arc":[39,39,145,8.58],"burst":[56,57,12,3.68],"specialWins":129,"actual":288,"damageAny":282,"winsGain":70,"winsLoss":43,"powers":[[94,1063,0.37],[76,1314,0.28],[89,28701,4.28],[92,6962,1.62]]},
+  {"id":"gemini","name":"双曜","special":9,"third":288,"sixth":228,"tenth":145,"last":104,"wins":64,"per":9.01,"firstHit":0.6,"firstKill":0.6,"damage3":96.05,"arc":[39,39,42,11.13],"burst":[52,57,4,3.38],"specialWins":85,"actual":288,"damageAny":286,"winsGain":58,"winsLoss":37,"powers":[[76,962,0.41],[70,1308,0.34],[75,3201,2.49],[75,6847,1.98]]},
+  {"id":"tide","name":"潮汐","special":10,"third":288,"sixth":180,"tenth":91,"last":60,"wins":34,"per":8.63,"firstHit":1.5,"firstKill":1.733,"damage3":91.1,"arc":[39,39,13,5.95],"burst":[53,57,6,3.59],"specialWins":42,"actual":288,"damageAny":266,"winsGain":32,"winsLoss":24,"powers":[[73,983,0.61],[58,1028,0.38],[59,2327,1.19],[65,7233,2.91]]}
+];
+// The simulator exports a single flat table of ASCII strategy names and numeric fields.
+const columns = "strategy,seed,won,lost,zone,seconds,hp,taken,kills,score,damage,port1,port2,port3,port4,falcon,gemini,tide,coin_hits,criticals,requested_special,first_card,second_card,third_card,opening,split_flights,heavy_flights,seeking_turns,pierce_hits,secondary_hits,seeking_hits,pierce_damage,secondary_damage,split_hits,split_damage,boss_kills,vortex_shots,vortex_hits,vortex_damage,storms,storm_damage,slow_hits,arc_hits,arc_damage,burst_hits,burst_damage,blocked_hits,port5,port6,port7,port8,port9,port10,port11,port12,port13,port14,port15,vortex_first_hits,vortex_first_damage,vortex_ticks,vortex_tick_damage,guided_cores,boss_damage,boss_core_hits,boss_core_damage,damage_taken,stalls,explosions,runner_attacks,runner_attack_hits,runner_attack_damage,bee_attacks,bee_attack_hits,bee_attack_damage,whale_attacks,whale_attack_hits,whale_attack_damage,crab_attacks,crab_attack_hits,crab_attack_damage,boss_attacks,boss_attack_hits,boss_attack_damage,rush_attacks,rush_attack_hits,rush_attack_damage,bounce_hits,bounce_damage,first_hit_time,first_kill_time,hurt1,hurt2,hurt3,taken_damage1,taken_damage2,taken_damage3,stalls1,stalls2,stalls3,orbit_hits,orbit_damage,trail_hits,trail_damage,thunder_hits,thunder_damage,drone_hits,drone_damage".split(",");
+const perks=["orbit","trail","thunder","drone"];
+const specialDamage = {8:"pierce_damage",9:"bounce_damage",10:"storm_damage"};
+const enemies = ["runner","bee","whale","crab","boss","rush"];
+function readLineup(text) {
+  const lines = text.replace(/^\uFEFF/,"").trim().split(/\r?\n/);
+  const fields = lines.shift().split(",").map(k=>k.trim());
+  if (fields.length!==columns.length || !columns.every(k=>fields.includes(k))) {
+    throw new Error("需要 DirectJ 格式的 108 列战役表，请选择原始 Lineup.csv。");
+  }
+  const groups = baseline.map(()=>new Map());
+  const isCount = v=>Number.isSafeInteger(v)&&v>=0;
+  const ordinary = v=>Number.isInteger(v)&&v>=0&&v<=20&&!(v>=8&&v<=10);
+  const flags = v=>v===0||v===1;
+  for (const [lineNo,line] of lines.entries()) {
+    if (!line.trim()) continue;
+    const fail = reason=>{throw new Error("第 "+(lineNo+2)+" 行"+reason+"。")};
+    const values=line.split(",").map(x=>x.trim());
+    if (values.length!==fields.length) fail("列数不符");
+    const r = {};
+    fields.forEach((key,i)=>{
+      const v=values[i];
+      if (key==="strategy") { r[key]=v; return; }
+      if (!/^-?\d+(?:\.\d+)?$/.test(v) || !Number.isFinite(+v)) fail("含空值或无效数值");
+      r[key]=Number(v);
+    });
+    const index=baseline.findIndex(b=>b.id===r.strategy);
+    if (index<0) fail("策略不属于战役表");
+    const b=baseline[index],seedIndex=(r.seed-710001)/37;
+    if (!isCount(seedIndex)||seedIndex>95||![-1,5,6,7].includes(r.opening)||
+        (r.opening===-1&&r.zone!==1)||![-1,b.special].includes(r.requested_special)) {
+      fail("局号、开局或计划专属与策略不匹配");
+    }
+    if (!flags(r.won)||!flags(r.lost)||r.won+r.lost!==1||!isCount(r.zone)||
+        r.zone<1||r.zone>15||(r.won&&r.zone!==15)||r.seconds<=0) fail("对局尚未结算或关卡异常");
+    const wantsSpecial=r.requested_special!==-1;
+    if ((r.zone>=2?(!ordinary(r.first_card)||r.first_card>=17):r.first_card!==-1)||
+        (r.zone>=3?(wantsSpecial?r.second_card!==b.special:!ordinary(r.second_card)):r.second_card!==-1)||
+        (r.zone>=4?!ordinary(r.third_card):r.third_card!==-1)) fail("关末牌与实际到达关卡不一致");
+    if (![r.taken,r.kills,r.arc_hits,r.burst_hits,r.explosions,r.pierce_hits,r.bounce_hits,r.storms,
+          r.hurt1,r.hurt2,r.hurt3,r.stalls1,r.stalls2,r.stalls3,r.slow_hits,r.stalls].every(isCount)||
+        ![r.damage,r.damage_taken,r.arc_damage,r.burst_damage,r.bounce_damage,r.pierce_damage,
+          r.storm_damage,r.taken_damage1,r.taken_damage2,r.taken_damage3].every(x=>x>=0)||
+        (b.special!==10&&r.slow_hits)||(r.burst_hits&&!r.explosions)||r.explosions>r.kills) fail("伤害或次数异常");
+    if (r.second_card>=17&&r.second_card===r.third_card) fail("同一张新卡不能选两次");
+    // Only the first three room-end picks are exported. Later picks cannot be inferred from a zero.
+    const caps=[38,22,[16.25,78.125,35][b.special-8],24];
+    let addedDamage=0;
+    for (const [i,k] of perks.entries()) {
+      const hits=r[k+"_hits"],damage=r[k+"_damage"];
+      if (!isCount(hits)||damage<0||(hits>0)!==(damage>0)||damage>caps[i]*hits+.01) {
+        fail(cardNames[17+i]+"的命中次数或伤害异常");
+      }
+      if (hits&&r.zone<=4&&r.second_card!==17+i&&r.third_card!==17+i) {
+        fail(cardNames[17+i]+"在获得前造成伤害");
+      }
+      addedDamage+=damage;
+    }
+    if (addedDamage>r.damage+.051) fail("四张新卡的实扣超过本局总伤害");
+    if (r.first_hit_time>r.seconds||r.first_kill_time>r.seconds||
+        (r.damage>0?r.first_hit_time<0:r.first_hit_time!==-1)||
+        (r.kills>0?r.first_hit_time<0||r.first_kill_time<r.first_hit_time:r.first_kill_time!==-1)) {
+      fail("首击或首杀时间与战斗记录不一致");
+    }
+    for (const [id,key] of [[8,"pierce_hits"],[9,"bounce_hits"],[10,"storms"]]) {
+      if ((r.second_card!==id&&r[key]!==0)||(!r[key]&&r[specialDamage[id]]!==0)) fail("专属命中与选牌不一致");
+    }
+    for (const [i,weapon] of ["falcon","gemini","tide"].entries()) {
+      if (!isCount(r[weapon])||(i+8!==b.special&&r[weapon]!==0)) fail("开局武器与实际出手不一致");
+    }
+    if (r.boss_kills!==Math.floor((r.zone-1)/5)+r.won||r.vortex_shots!==r.tide||
+        r.vortex_first_hits+r.vortex_ticks!==r.vortex_hits||
+        Math.abs(r.vortex_first_damage+r.vortex_tick_damage-r.vortex_damage)>.16||
+        ["arc","burst","pierce","bounce","storm"].some(k=>r[k+"_damage"]>r.damage+.1)) {
+      fail("首领、风区或强化伤害合计异常");
+    }
+    let hurt=0,received=0;
+    for (const kind of enemies) {
+      const shots=r[kind+"_attacks"],hits=r[kind+"_attack_hits"],damage=r[kind+"_attack_damage"];
+      if (!isCount(shots)||!isCount(hits)||hits>shots||damage<0||(hits>0)!==(damage>0)) fail("敌人攻击计数异常");
+      hurt+=hits;
+      received+=damage;
+    }
+    // Each of six enemy subtotals and the grand total is rounded to 0.1.
+    if (hurt!==r.taken||Math.abs(received-r.damage_taken)>.36) fail("各敌人实扣和整局受击合计不符");
+    for (let z=1;z<=3;z++) {
+      if (z>r.zone&&(r["hurt"+z]||r["taken_damage"+z]||r["stalls"+z])) fail("未到达关卡出现受击或卡位");
+    }
+    if (r.hurt1+r.hurt2+r.hurt3>r.taken||r.stalls1+r.stalls2+r.stalls3>r.stalls||
+        r.taken_damage1+r.taken_damage2+r.taken_damage3>r.damage_taken+.21) fail("前三关增量超过整局合计");
+    const group=groups[index];
+    if (!group.has(r.seed)) group.set(r.seed,[[],[]]);
+    group.get(r.seed)[Number(wantsSpecial)].push(r);
+  }
+  return groups.map((seeds,i)=>{
+    const fail=()=>{throw new Error(baseline[i].name+"需覆盖 96 个指定局号，每个局号含三种开局的常规与专属记录。请检查缺行、重复行和配对。")};
+    if (seeds.size!==96) fail();
+    const pairs=[];
+    for (const [regular,special] of seeds.values()) {
+      for (const rows of [regular,special]) {
+        rows.sort((a,b)=>a.opening-b.opening);
+        if (rows.length!==3||(!rows.every(r=>r.opening===-1)&&!rows.every((r,i)=>r.opening===i+5))) fail();
+      }
+      regular.forEach((r,j)=>{
+        const s=special[j];
+        if (!["opening","first_card","port1","port2","hurt1","hurt2","taken_damage1","taken_damage2",
+              "stalls1","stalls2","first_hit_time","first_kill_time"].every(k=>r[k]===s[k])||
+            (r.second_card===-1)!==(s.second_card===-1)) fail();
+        pairs.push([r,s]);
+      });
+    }
+    return pairs;
+  });
+}
+function summarize(pairs) {
+  const rows=pairs.map(pair=>pair[0]);
+  const actual=pairs.map(pair=>pair[1]).filter(s=>s.second_card===s.requested_special);
+  const sum=(arr,key)=>arr.reduce((n,r)=>n+r[key],0);
+  function median(arr,key) {
+    const v=arr.map(r=>r[key]).filter(x=>x>=0).sort((a,b)=>a-b);
+    return v.length ? (v[(v.length-1)>>1]+v[v.length>>1])/2 : null;
+  }
+  function effect(id,prefix) {
+    const selected=rows.filter(r=>r.first_card===id);
+    const damage=sum(selected,"damage");
+    return [selected.filter(r=>r[prefix+"_hits"]>0).length,selected.length,median(selected,prefix+"_hits"),
+      damage?100*sum(selected,prefix+"_damage")/damage:null];
+  }
+  const third=rows.filter(r=>r.zone>=3);
+  const totalDamage=sum(rows,"damage");
+  const powers=perks.map(k=>[
+    rows.filter(r=>r[k+"_hits"]>0).length,sum(rows,k+"_hits"),
+    totalDamage?100*sum(rows,k+"_damage")/totalDamage:null
+  ]);
+  return {
+    powers, third:third.length, sixth:rows.filter(r=>r.zone>=6).length, wins:sum(rows,"won"),
+    tenth:rows.filter(r=>r.zone>=10).length,last:rows.filter(r=>r.zone>=15).length,
+    per:60*sum(rows,"taken")/sum(rows,"seconds"), firstHit:median(rows,"first_hit_time"),
+    firstKill:median(rows,"first_kill_time"), damage3:median(third,"taken_damage3"),
+    arc:effect(11,"arc"), burst:effect(12,"burst"), specialWins:pairs.filter(([,s])=>s.won).length,
+    actual:actual.length, damageAny:actual.filter(s=>s[specialDamage[s.requested_special]]>0).length,
+    winsGain:pairs.filter(([r,s])=>!r.won&&s.won).length,winsLoss:pairs.filter(([r,s])=>r.won&&!s.won).length
+  };
+}
+let loadedPairs = null;
+const cardNames=["近距增伤","快速连射","过关护盾","生命提升","伤害减免","分叉弹","大号弹","追踪弹","贯穿弹","弹跳金币","持久风暴","连锁闪电","击杀爆炸","屏障","火力提升","弱点增伤","过关修补","旋转护刃","火焰脚印","弱点落雷","支援机"];
+const pairSeed=q("#pairSeed"),pairProfile=q("#pairProfile");
+for (let i=0;i<96;i++) {
+  const entry=document.createElement("option");
+  entry.value=entry.textContent=String(710001+37*i);
+  pairSeed.appendChild(entry);
+}
+pairSeed.value="710371";
+function showPairs() {
+  const list=q("#pairRows");
+  list.replaceChildren();
+  if (!loadedPairs) return;
+  const ending=r=>r.won?"通关":"止步第 "+r.zone+" 关";
+  const selected=loadedPairs[Number(pairProfile.value)].filter(([r])=>r.seed===Number(pairSeed.value));
+  const group=((Number(pairSeed.value)-710001)/37)%3;
+  const preference=group===0?"火力":"效果";
+  const cleared=selected.flat().filter(r=>r.zone>=6).length;
+  q("#pairPreference").textContent="这六局中有 "+cleared+" 局打过第五关。按 I、J 版战役脚本，第五关末优先选"+preference+"。原表未记录当时选中的具体牌。";
+  for (const [r,s] of selected) {
+    const item=document.createElement("li");
+    const opening=cardNames[r.opening]??"未到首波选牌";
+    const first=r.first_card===-1?"":"，首关末拿"+cardNames[r.first_card];
+    const exchange=r.second_card===-1?"未到第二关末选牌":cardNames[r.second_card]+"换成"+cardNames[s.second_card];
+    const count=r.second_card>=17 ? "常规路线中"+cardNames[r.second_card]+"命中 "+r[perks[r.second_card-17]+"_hits"]+" 次。" : "";
+    item.textContent=opening+first+"。"+exchange+"，"+ending(r)+" → "+ending(s)+"。"+count;
+    list.appendChild(item);
+  }
+}
+function clearResults() {
+  loadedPairs=null;
+  q("#pairReview").hidden=true;
+  q("#pairRows").replaceChildren();
+  q("#pairPreference").textContent="";
+  q("#comparison").replaceChildren();
+}
+pairSeed.addEventListener("change",showPairs);
+pairProfile.addEventListener("change",showPairs);
+function render(groups) {
+  function add(parent,tag,text) {
+    const node=document.createElement(tag);
+    node.textContent=text;
+    parent.appendChild(node);
+    return node;
+  }
+  const missing=groups.flat().filter(([r])=>r.opening===-1).length;
+  q("#status").textContent="已核对 2,304 局、1,152 对。下方四组汇总中，箭头左侧为 DirectJ，右侧为所选记录。"+
+    (missing?"其中有 "+missing+" 对在首波选卡前结束。":"");
+  loadedPairs=groups;
+  q("#pairReview").hidden=false;
+  showPairs();
+  const area=q("#comparison");
+  area.replaceChildren();
+  const number=(v,precision=0,suffix="")=>v===null?"无数据":v.toFixed(precision)+suffix;
+  for (const [i,pairs] of groups.entries()) {
+    const b=baseline[i], next=summarize(pairs), art=add(area,"article","");
+    add(art,"h4",b.name+" · "+pairs.length+" 对");
+    const change=(parent,key,label,precision=0)=>add(parent,"p",label+"　"+number(b[key],precision)+" → "+number(next[key],precision));
+    change(art,"wins","常规通关");
+    change(art,"specialWins","专属路线通关");
+    change(art,"winsGain","败转胜");
+    change(art,"winsLoss","胜转败");
+    add(art,"p","专属造成伤害 / 实得　"+b.damageAny+" / "+b.actual+" → "+next.damageAny+" / "+next.actual);
+    const early=add(art,"details","");
+    add(early,"summary","常规路线与前期压力");
+    change(early,"firstHit","首击中位秒数",3);
+    change(early,"firstKill","首杀中位秒数",3);
+    change(early,"third","进入第 3 关");
+    change(early,"damage3","第 3 关实扣中位数",2);
+    change(early,"sixth","进入第 6 关");
+    change(early,"per","每分钟受击",2);
+    for (const [key,label] of [["arc","闪电"],["burst","爆炸"]]) {
+      const a=b[key], z=next[key], block=add(art,"details","");
+      add(block,"summary",label+" · 常规首关末选取");
+      add(block,"p","波及过 / 选取　"+a[0]+" / "+a[1]+" → "+z[0]+" / "+z[1]);
+      add(block,"p","波及次数中位数　"+a[2]+" → "+(z[2]??"无数据"));
+      add(block,"p","伤害占比　"+number(a[3],2,"%")+" → "+number(z[3],2,"%"));
+    }
+    const bosses=add(art,"details","");
+    add(bosses,"summary","常规路线 · 首领战到达局数");
+    change(bosses,"tenth","进入第 10 关");
+    change(bosses,"last","进入第 15 关");
+    for (const [j,values] of next.powers.entries()) {
+      const ref=b.powers[j], block=add(art,"details","");
+      add(block,"summary",cardNames[17+j]+" · 常规全组");
+      add(block,"p","命中局数　"+ref[0]+" → "+values[0]);
+      add(block,"p","目标受击次数　"+ref[1]+" → "+values[1]);
+      add(block,"p","伤害占比　"+number(ref[2],2,"%")+" → "+number(values[2],2,"%"));
+    }
+  }
+}
+let generation = 0;
+q("#sourceFile").addEventListener("change",async event=>{
+  const file = event.target.files[0];
+  if (!file) return;
+  const current = ++generation;
+  clearResults();
+  q("#reset").hidden = false;
+  q("#status").textContent = "正在检查本地数据…";
+  try {
+    if (file.size>16000000) throw new Error("文件过大，请选择单轮原始 Lineup.csv。");
+    const source = await file.text();
+    if (current!==generation) return;
+    render(readLineup(source));
+  } catch (error) {
+    if (current===generation) q("#status").textContent = "未生成对照。"+error.message;
+  }
+});
+q("#reset").addEventListener("click",()=>{
+  generation++;
+  q("#sourceFile").value = "";
+  clearResults();
+  pairProfile.value="3";
+  pairSeed.value="710371";
+  q("#pairReview").open=false;
+  q("#reset").hidden = true;
+  q("#status").textContent = "结果已清除。可以选择另一份 Lineup.csv。";
+  q("#sourceFile").focus();
+});
+</script>
+</body>
+</html>

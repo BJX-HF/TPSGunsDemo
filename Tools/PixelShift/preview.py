@@ -1,7 +1,7 @@
 """Edit verified UE film takes into a short preview with an event-synchronized mix.
 
 Usage after CaptureGemini.ps1: python -B Tools/PixelShift/preview.py --start 268
-Takes in order: Shelf ArtGemini ArtFalcon ArtTide ArtBox Perk18 Perk19 Perk20.
+Takes in order: Shelf ArtGemini ArtFalcon ArtTide ArtBox Perk8 Perk9 Perk10.
 The input frames are the game's original sequential PNGs. No interpolation,
 speed change, HUD clean-up, overlays, or substituted sound effects.
 """
@@ -22,7 +22,7 @@ DOCS = ROOT / 'Docs/PixelShift/05-qa'
 SOUND = ROOT / 'SourceArt/PixelShift/Sound'
 FPS, RATE = 60, 44100
 SAMPLES = RATE // FPS
-NAMES = 'Shelf ArtGemini ArtFalcon ArtTide ArtBox Perk18 Perk19 Perk20'.split()
+NAMES = 'Shelf ArtGemini ArtFalcon ArtTide ArtBox Perk8 Perk9 Perk10'.split()
 # Absolute frames for the showcase. For active deliveries the game records
 # IN/OUT points as the uninterrupted route crosses the selected time windows.
 CUTS = [
@@ -31,15 +31,14 @@ CUTS = [
     ('ArtFalcon', None, 0, None),
     ('ArtTide', None, 0, None),
     ('ArtBox', None, 0, None),
-    ('Perk18', 'Choice', 0, None),
-    ('Perk18', 'Personal', 0, None),
-    ('Perk19', 'Opening', 0, None),
-    ('Perk20', 'Platform', 0, None),
-    ('Perk20', 'Machine', 0, None),
-    ('Perk20', 'Final', 0, None),
-    ('Perk20', 'Finish', 0, None),
-    ('Perk20', 'Win', 0, None),
-    ('Perk20', 'Endless', 0, None)
+    ('Perk8', 'Choice', 0, None),
+    ('Perk8', 'Personal', 0, None),
+    ('Perk9', 'Opening', 0, None),
+    ('Perk10', 'Platform', 0, None),
+    ('Perk10', 'Machine', 0, None),
+    ('Perk10', 'Final', 0, None),
+    ('Perk10', 'Win', 0, None),
+    ('Perk10', 'Endless', 0, None)
 ]
 
 
@@ -83,7 +82,7 @@ def inspect(set_id, folder, mode):
 
 
 def render(folder, first):
-    files, edit, parts, all_names = [], [], [], set()
+    files, edit, all_names = [], [], set()
     takes = {}
     for mode, section, offset, length in CUTS:
         index = first + NAMES.index(mode)
@@ -94,33 +93,43 @@ def render(folder, first):
         start = base + offset
         end = start + length if length is not None else stop
         assert base <= start < end <= stop
-        data = np.zeros(((end-start)*SAMPLES, 2))
-        names = []
-        for f, name, gain, pitch in cues:
-            if not start <= f < end:
-                continue
-            names.append(name)
-            assert .25 <= pitch <= 4 and 0 <= gain <= 2
-            gain *= 1 / math.sqrt(2)
-            a = load_cue(name)
-            at = (f-start)*SAMPLES
-            x = np.arange(min(len(data)-at, math.ceil(len(a)/pitch))) * pitch
-            for c in range(2):
-                sample = np.interp(x, np.arange(len(a)), a[:, c % a.shape[1]], right=0)
-                data[at:at+len(x), c] += sample * gain
-        envelope(data, .005, .035)
+        names = [name for f, name, _, _ in cues if start <= f < end]
         edit.append(dict(run=index, section=section or mode, start=start, end=end, timeline=len(files),
                          events=len(names), sounds=sorted(set(names))))
         files.extend(frames[start:end])
-        parts.append(data)
         all_names.update(names)
-    assert {'Launch', 'Stamp', 'Puff', 'Staple', 'Crush', 'Ebb', 'Gather', 'Victory'} <= all_names, all_names
-    mix = np.concatenate(parts, axis=0)
+    assert {'Launch', 'Hit', 'Puff', 'Staple', 'Crush', 'Drip', 'Gather', 'Victory'} <= all_names, all_names
+    # Keep sound tails across contiguous gameplay and result screens. Fade only
+    # at genuine edits, never merely because the HUD enters a different state.
+    mix = np.zeros((len(files)*SAMPLES, 2))
+    for i, item in enumerate(edit):
+        here = item['timeline']*SAMPLES
+        stop = here + (item['end']-item['start'])*SAMPLES
+        playing = takes[NAMES[item['run']-first]][2]
+        last = i
+        while last+1 < len(edit) and edit[last]['section'] in ('Final','Win') and (
+            edit[last+1]['run'] == item['run'] and edit[last]['end'] == edit[last+1]['start']
+        ):
+            last += 1
+        bound = (edit[last]['timeline']+edit[last]['end']-edit[last]['start'])*SAMPLES
+        for f, name, gain, pitch in playing:
+            if not item['start'] <= f < item['end']:
+                continue
+            assert .25 <= pitch <= 4 and 0 <= gain <= 2
+            a = load_cue(name)
+            at = here + (f-item['start'])*SAMPLES
+            x = np.arange(min(bound-at, math.ceil(len(a)/pitch))) * pitch
+            for c in range(2):
+                sample = np.interp(x, np.arange(len(a)), a[:, c % a.shape[1]], right=0)
+                mix[at:at+len(x), c] += sample * (gain/math.sqrt(2))
+        joined = i and edit[i-1]['section'] in ('Final','Win') and edit[i-1]['run'] == item['run'] and edit[i-1]['end'] == item['start']
+        envelope(mix[here:stop], 0 if joined else .005, 0 if i < last else .035)
     timeline = {item['section']: item['timeline']*SAMPLES for item in edit}
     for track, start, end, gain in [('Shift', 0, timeline['Machine'], .30),
                                     ('Overtime', timeline['Machine'], timeline['Win'], .28),
                                     ('Shift', timeline['Endless'], len(mix), .30)]:
-        bed = load_cue(track)[:end-start].copy()
+        track_pcm = load_cue(track)
+        bed = np.tile(track_pcm, (math.ceil((end-start)/len(track_pcm)), 1))[:end-start].copy()
         envelope(bed, .23, .38)
         mix[start:end] += bed * gain
     envelope(mix, .05, .19)

@@ -29,7 +29,7 @@
 <p>试着把一场战斗里敌人实际损失的生命除以战斗秒数，再把结果填到下方。初始的每秒 150 点是示例，滑块会改变全部 15 关的估计用时。</p>
 <label for="v">每秒有效伤害　<output for="v" id="ov">150 点 / 秒</output></label>
 <div class="actions"><input type="range" id="v" min="50" max="350" value="150" step="1"><button data-baseline="100" type="button">100</button><button data-baseline="150" type="button">150</button><button data-baseline="200" type="button">200</button><button data-baseline="250" type="button">250</button></div>
-<div class="actions"><label><input type="checkbox" id="rush"> 每关都接挑战</label><label><input type="checkbox" id="pair" disabled> 第 3 关同时引爆成功</label><label><input type="checkbox" id="skip"> 首领关只打总机</label><button type="button" id="reset">重置</button></div>
+<div class="actions"><label><input type="checkbox" id="rush"> 从第 2 关起每关接挑战</label><label><input type="checkbox" id="firstRed" disabled> 第 3 关先击败红蜂</label><label><input type="checkbox" id="skip"> 首领关只打总机</label><button type="button" id="reset">重置</button></div>
 <div id="totals" aria-live="polite">
 <div class="duo"><div>战斗估时<output id="dur">5.7 分钟</output></div><div>预计得分<output id="budgetScore">通关 30,200 分</output></div></div>
 <div id="pressure"></div><div class="small" id="ledger"></div>
@@ -37,7 +37,7 @@
 <div id="split" aria-label="各关战斗估时"></div>
 <noscript><p>下方表格可直接查询生命总量。按每秒有效伤害 150 点算，打完所有敌人约需 5.7 分钟。</p></noscript>
 </section>
-<p class="small">每关估时等于计入的生命总量除以给定平均伤害。平均伤害包含移动、换弹和未命中对效率的影响。未单独推算选牌、暂停或读取时间，不能当作实机时长。接挑战从第 2 关开始，潮汐无法接。挑战增伤已包含在你填入的平均伤害中。</p>
+<p class="small">每关估时等于计入的生命总量除以给定平均伤害。平均伤害包含移动、换弹和未命中对效率的影响。未单独推算选牌、暂停或读取时间，不能当作实机时长。三把武器都能从第 2 关起接挑战。勾选「首领关只打总机」时，首领关不计算援军和红蜂的击败分，但仍能拿到过关奖励。</p>
 <h2 id="pace">敌人的生命和攻击如何增长？</h2>
 <p>前三关保持基础数值，主要增加新敌人。第 4 关起，每关普通敌人生命比上一关多出基础值的 2.5%，攻击多出基础值的 1.8%。三台总机分别有 2,600、3,900 和 5,600 点生命。</p>
 <div class="table-wrap"><table><caption>普通敌人数包含首领援军。生命合计包含首领，不计可选红蜂。无尽只列出几个节点。</caption><thead><tr><th>战斗</th><th>场地</th><th>普通敌人</th><th>普通生命倍率</th><th>攻击倍率</th><th>生命合计</th></tr></thead><tbody>
@@ -65,21 +65,33 @@
 <p>无尽每波只打一批。第一波 10 只，第 7 波就到 16 只。之后只看数量会低估难度。第 20 波依然 16 只，普通生命倍率已达 3.0，攻击倍率为 1.92。<a href="level.html#campaign">查其他波次</a>。</p>
 <details><summary>复核算式</summary><p>主线令 k 为关号减三，负值取零。普通敌人生命倍率为 1 + 0.025 × k，攻击倍率为 1 + 0.018 × k。使用实际基础生命乘倍率后逐个取整，才计算总量。</p><p>无尽波次 n 从 1 开始。生命倍率为 1.30 + 0.055 × n + 0.0015 × n²，攻击倍率为 1.22 + 0.035 × n。第 20 波生命倍率为 3.00。阵容取 <code>ShiftRules.cpp</code> 中的 WaveList，普通敌人数由跑单仔、扫码蜂、投递鲸、推车蟹四项相加。</p></details>
 <h2 id="special">一次攻击值多少？</h2>
-<p>按打中普通目标身体、没有额外挑战和通用强化计算。只比较一发或一次换弹里的效果。战斗中有护甲、过量伤害、走位和提前击败目标等差异。</p>
+<p>以下例子从无通用强化的身体命中开始计算。单次伤害按理论值列出，实际扣血最多为目标剩余生命。</p>
 <dl class="list">
-<dt>赤隼</dt><dd>打中跑单仔三次是 51 点，再引爆三格增加 42 点，合计 93 点。足够击败早期生命为 90 点的目标。带贯穿弹时，后面那一只每次还会受 11.05 点基础伤害。</dd>
-<dt>双曜</dt><dd>一枚金币直击 84 点。带冲击波后，主目标若存活再受 12 点，附近其他敌人受 48 点。若旁边有两只都在 4.2 米内且无遮挡，这次最多按 84 + 12 + 48 × 2 = 192 点算，不计后续引爆。</dd>
-<dt>潮汐</dt><dd>假设一只敌人先受 40 点，再吃到四次 26 点，合计 144 点。持久风暴把停驻从 1.05 秒增加到 1.65 秒。只要又多打两次，便能再增加 52 点。实际次数受目标何时进入、何时离开影响。</dd>
+<dt>赤隼</dt><dd>一发 26 点。前三关满血跑单仔有 90 点生命，三发打身体剩 12 点，第四发击败。换成两发身体加一发正面弱点，合计 94.9 点。拿到贯穿弹，后排每次再受 16.9 点基础伤害。</dd>
+<dt>双曜</dt><dd>主币直击 125 点，足以击败前三关满血的扫码蜂。落点 2.6 米内若有两只其他敌人，且中间都无遮挡，各受 38 点。拿到弹跳金币后，主币还能弹一次，第二击为 125 × 75% = 93.75 点。两次直击加两次溅射的理论合计为 294.75 点。</dd>
+<dt>潮汐</dt><dd>主水龙卷首次命中 56 点，之后每 0.25 秒再打 36.4 点。若一只敌人留在风里，后续打中四次，合计 201.6 点。持久风暴把停驻从 1.05 秒延长到 1.65 秒。若因此多打两次，再加 72.8 点。敌人离开风区就不再受伤。</dd>
 </dl>
 <p>弱点直击按 1.65 倍计算。火力提升和弱点增伤分别按基础值每级再加 15% 与 35%。同时持有一级火力提升和一级弱点增伤时，弱点命中倍率为 1 + 0.65 + 0.15 + 0.35 = 2.15。近距增伤在此之后再乘 1.35。<a href="perks.html#common">查看卡片</a>。</p>
+<h3 id="guided">追踪主风为什么有时能一击击败扫码蜂？</h3>
+<p>前三关的扫码蜂有 115 点生命。潮汐主风打身体是 56 点，普通正面弱点为 56 × 1.65 = 92.4 点。拿到追踪弹，主风第一次接触它锁定的敌人，且风区碰到对方无遮挡的正面弱点时，首击再乘 1.5，达到 <b>138.6 点</b>。这里已经足够击败扫码蜂。</p>
+<p>大号主风满足相同条件，基础首击为 70 × 1.65 × 1.5 = 173.25 点。分叉小风、背面、其他目标和停稳后才走进来的敌人都没有这项加成。后续每次伤害仍为普通 36.4 点、大号 45.5 点。<a href="kit.html#guided">看追踪和刹停条件</a>。</p>
+<h3>四种额外攻击如何计算？</h3>
+<dl class="list">
+<dt>旋转护刃</dt><dd>两片相隔半圈，绕身一圈用时 1.2 秒，中心距角色 1.48 米。单片接触半径从 0.39 米增至大号的 0.624 米。命中还计入敌人身体半径。每只敌人每 0.45 秒最多受一次 38 点伤害。</dd>
+<dt>火焰脚印</dt><dd>沿地面每走 0.85 米留下一片火，保留 1.5 秒，场上最多 18 片。单片半径从 0.86 米增至大号的 1.376 米。另计敌人一半的身体半径。同一敌人每 0.35 秒最多扣 22 点，火片重叠也按一次算。</dd>
+<dt>弱点落雷</dt><dd>取主弹发射时伤害的一半。赤隼、双曜、潮汐分别为 13、62.5、28 点。大号弹分别提高到 16.25、78.125、35 点。落雷范围为命中点周围 2.45 米。弱点、追踪和近距等命中加成只改变直击，雷击单独算。</dd>
+<dt>支援机</dt><dd>每次 24 点。选支援机 12 米内、玩家和支援机都能看见的最近一只。快速连射让间隔从 0.8 秒变为 0.8 × 0.78 = 0.624 秒。</dd>
+</dl>
+<p>这四种攻击打倒敌人时照常计分，不能再触发击杀爆炸。<a href="perks.html#routes">拖动距离，比较搭配前后</a>。</p>
+<details><summary>为什么一次弹跳显示 94，记录里却只加了 90？</summary><p>弹跳命中前三关的满血跑单仔，理论伤害为 93.75 点，画面四舍五入显示 94。它只有 90 点生命，所以实际扣除 90 点。同理，潮汐先打中身体扣 56 点，下一次持续伤害只需再扣 34 点。比较输出时要用实际扣血。</p></details>
 <h2 id="score">分数与恢复</h2>
 <ul>
 <li>普通敌人、红蜂和援军各 100 分。每位首领 2,000 分。主线完整击败 242 只普通敌人和三位首领共 30,200 分。每次只打首领跳过援军，共 27,400 分。两例都未接挑战。</li>
-<li>赤隼和双曜最多能接 14 次挑战。每次多一只红蜂，另外还有过关奖励。只有第 3 关未达成同时引爆时，奖励会从 500 变成 300。<a href="level.html#pair">看具体条件</a>。</li>
+<li>从第 2 关到第 15 关，每次接挑战都多一只红蜂。过关另加 300 分。第 3 关先击败红蜂，再加 200 分。全部接下、每只都打倒并拿满挑战分时，共得 30,200 + 1,400 + 4,200 + 200 = 36,000 分。<a href="level.html#express">看挑战条件</a>。</li>
 <li>开局 120 点生命，护盾上限 60。普通关恢复 24 生命，第 5 和第 10 关恢复 40，第 15 关直接结算。进入无尽时补满生命。无尽每波清完恢复 12 点。</li>
 <li>「过关修补」每级额外恢复 6 点生命。「过关护盾」拿到时加 30 点，以后过关再加 15 点。黄箱单次最多补 10 点护盾。所有恢复受各自上限限制。</li>
 </ul>
-<p class="note">本页是规则估算。<a href="../05-qa/index.html">实机验收</a>会区分输入脚本、规则模拟和试玩记录。<a href="balance-4.html">四关版本的旧预算</a>保留原先的计算方式，方便查设计演进。</p>
+<p class="note">估时只按敌人实际失去的生命计算，不计多余伤害和关间停顿。计算全清时，假定两组援军都在总机倒下前被击败。对照<a href="../05-qa/pressure.html">逐关压力记录</a>时，先看样本到达了哪些关。真人试玩和自动模拟要分开读。</p>
 <script>
 (()=>{
 'use strict';
@@ -102,14 +114,14 @@ const life=(i,h)=>Math.floor(Math.fround(h*scale(i)[0])+.5);
 const mobLife=(i,row)=>sum(row.map((x,j)=>x*life(i,roster[j][1])));
 const num=n=>n.toLocaleString('zh-CN');
 const $=k=>document.getElementById(k);
-function estimate(rate,rush,paired,skip){
+function estimate(rate,rush,redFirst,skip){
  const costs=rooms.map(([name,arena,waves,boss],i)=>{
   const bonus=rush&&i>0;
   const enemies=skip&&boss?[0,0,0,0]:total(waves);
   const red=bonus&&(!boss||!skip)?1:0;
   const hp=mobLife(i,enemies)+boss+(red?life(i,200):0);
   const kills=sum(enemies)+red;
-  const award=bonus?(i===2&&!paired?300:500):0;
+  const award=bonus?(i===2&&redFirst?500:300):0;
   const score=kills*100+(boss?2000:0)+award;
   const seconds=hp/rate;
   return {name,kills,hp,seconds,award,score,boss};
@@ -125,10 +137,10 @@ function pressure(i){
 }
 function budget(){
  const rush=$('rush').checked,skip=$('skip').checked;
- $('pair').disabled=!rush;
- if(!rush)$('pair').checked=false;
- const paired=$('pair').checked,rate=+$('v').value;
- const q=estimate(rate,rush,paired,skip);
+ $('firstRed').disabled=!rush;
+ if(!rush)$('firstRed').checked=false;
+ const redFirst=$('firstRed').checked,rate=+$('v').value;
+ const q=estimate(rate,rush,redFirst,skip);
  $('ov').textContent=rate+' 点 / 秒';
  $('dur').textContent=(q.seconds/60).toFixed(1)+' 分钟';
  $('budgetScore').textContent='通关 '+num(q.score)+' 分';
@@ -147,8 +159,8 @@ function budget(){
   row.append(label,bar,time);$('split').append(row);
  });
 }
-$('reset').onclick=()=>{$('rush').checked=$('skip').checked=$('pair').checked=false;$('v').value=150;budget()};
-for(const k of ['v','rush','skip','pair']) $(k).addEventListener('input',budget);
+$('reset').onclick=()=>{$('rush').checked=$('skip').checked=$('firstRed').checked=false;$('v').value=150;budget()};
+for(const k of ['v','rush','skip','firstRed']) $(k).addEventListener('input',budget);
 for(const b of document.querySelectorAll('[data-baseline]')){
  b.onclick=()=>{$('v').value=b.dataset.baseline;budget()};
 }

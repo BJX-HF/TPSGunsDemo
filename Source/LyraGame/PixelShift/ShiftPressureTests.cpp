@@ -95,7 +95,7 @@ namespace ShiftPressureTests
 			Duel(S,EKind::Runner,FVector(500,0,0),FVector(0,0,92));
 			S.Owned={int32(EPerk::DeathBurst)};
 			S.Mobs[0].HP=1;
-			S.Mobs[0].Stamps=1;
+			S.Mobs[0].Action(EAct::Rest,10.f);
 			const int32 Id=S.Mobs[0].Id;
 			const FVector Center=S.Mobs[0].Center();
 			for (int32 I=0;I<Nearby;++I)
@@ -103,9 +103,15 @@ namespace ShiftPressureTests
 				FParcel& P=S.Mobs.AddDefaulted_GetRef();
 				P.Id=++S.NextId;
 				P.Pos=FVector(500,150*(I?1:-1),0);
+				P.Action(EAct::Rest,10.f);
 			}
-			S.Count()--;
-			if (!TestTrue(TEXT("post triggers the kill"),S.Reload())) { return false; }
+			FInput Controls=S.Input;
+			Controls.Origin=FVector(60,0,Center.Z);
+			Controls.View=FVector(-90,0,Center.Z);
+			Controls.Ray=FVector::ForwardVector;
+			Controls.bFire=true;
+			S.Tick(.05f,Controls);
+			if (!TestTrue(TEXT("one fired shot triggers the kill"),S.Stats.Fired[0]==1 && S.Stats.Kills==1)) { return false; }
 			int32 Centers=0,Victims=0;
 			for (const FFeedback& E:S.Events)
 			{

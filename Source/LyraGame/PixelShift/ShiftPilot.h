@@ -51,7 +51,21 @@ struct FShiftPilot
 	FVector FrozenHero=FVector::ZeroVector;
 	int32 EndlessGoal=0;
 	bool bPauseShot=false;
-	int32 ArcAge=INDEX_NONE, BlastAge=INDEX_NONE, ExplosionCount=0, AttackEvents=0;
+	int32 ArcAge=INDEX_NONE, BlastAge=INDEX_NONE;
+	int32 VisibleArcAge=INDEX_NONE, VisibleBlastAge=INDEX_NONE, OverlapAge=INDEX_NONE;
+	int32 PreferredRoute=INDEX_NONE;
+	int32 RouteAges[4]={INDEX_NONE,INDEX_NONE,INDEX_NONE,INDEX_NONE};
+	int32 SteerAge=INDEX_NONE;
+	struct FReactionSample
+	{
+		int32 Who=INDEX_NONE;
+		int32 Frame=INDEX_NONE;
+	};
+	FReactionSample ReactionSamples[2];
+	int32 TrackingId=INDEX_NONE;
+	FVector TrackingStart=FVector::ZeroVector;
+	double TrackingDistance=0.;
+	bool bCoinDefeat=false;
 	int32 FilmIndex=0;
 	FName FilmSection=NAME_None;
 	int32 Frames=0,Slow=0;

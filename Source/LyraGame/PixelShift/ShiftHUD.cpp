@@ -1,6 +1,6 @@
 #include "PixelRun.h"
 #include "PixelShiftPlayer.h"
-#include "ShiftHUDStamps.h"
+#include "ShiftHUDIcons.h"
 #include "ShiftThreatMap.h"
 
 #include "CanvasItem.h"
@@ -15,8 +15,8 @@ namespace ShiftHUD
 {
 	using C=FColor;
 	using ShiftLetterpress::FSprite;
-	// Paper for printed menus, dark ink for the in-world HUD. Teal belongs to
-	// the return route. Orange, sunflower and mint follow the three payloads.
+	// Paper for printed menus, dark ink for the in-world HUD. Orange,
+	// sunflower and mint follow the three payloads.
 	const C Navy(8,16,37),Ink(18,33,62),Lighter(35,57,88),Line(73,102,133),Text(255,251,233),
 		Dust(186,210,227),Mint(100,246,200),Blue(113,219,255),Gold(255,203,71),Red(255,94,77),
 		Paper(255,244,214),Fold(218,200,162),Print(30,43,70),SoftPrint(62,80,104),
@@ -32,6 +32,11 @@ namespace ShiftHUD
 		return C(uint8(A.R+(B.R-A.R)*K),uint8(A.G+(B.G-A.G)*K),uint8(A.B+(B.B-A.B)*K),A.A);
 	}
 	FString Clock(float Seconds) { return FString::Printf(TEXT("%02d:%02d"),int32(Seconds)/60,int32(Seconds)%60); }
+	FString ReloadCountdown(float Remaining)
+	{
+		// A positive remainder still blocks the next shot, even below half a hundredth.
+		return FString::Printf(TEXT("剩 %.2f 秒"),FMath::Max(.01f,Remaining));
+	}
 	FString Number(int32 X) { return FString::FromInt(X); }
 	FString Points(int32 Hundredths)
 	{
@@ -43,10 +48,10 @@ namespace ShiftHUD
 	int32 Family(int32 Id)
 	{
 		const auto Perk=EPerk(Id);
-		if (Perk==EPerk::Arc || Perk==EPerk::DeathBurst) { return 0; }
-		if (Perk==EPerk::Barrier || Perk==EPerk::Repair) { return 2; }
-		if (Perk==EPerk::Power || Perk==EPerk::Precision || ShotCard(Id)>=0) { return 1; }
-		return FMath::Clamp(Id/4,0,2);
+		if (Perk==EPerk::Arc || Perk==EPerk::DeathBurst || Perk==EPerk::Orbit ||
+			Perk==EPerk::Trail || Perk==EPerk::Thunder || Perk==EPerk::Drone) { return 0; }
+		if (Perk==EPerk::Barrier || Perk==EPerk::Repair || Perk==EPerk::Foam || Perk==EPerk::Night || Perk==EPerk::Cover) { return 2; }
+		return 1;
 	}
 	C ToneFor(int32 Id)
 	{
@@ -59,6 +64,10 @@ namespace ShiftHUD
 		{
 			case EPerk::DeathBurst: return Gold;
 			case EPerk::Barrier: return Blue;
+			case EPerk::Orbit: return C(88,255,223);
+			case EPerk::Trail: return C(255,120,64);
+			case EPerk::Thunder: return C(211,180,255);
+			case EPerk::Drone: return Gold;
 			case EPerk::Power:
 			case EPerk::Precision: return Coral;
 			default: return ToneFor(Id);
@@ -66,28 +75,22 @@ namespace ShiftHUD
 	}
 	const FSprite& Cargo(int32 I)
 	{
-		static const FSprite* const Signs[]={&ShiftLetterpress::Tag,&ShiftLetterpress::DoubleSun,&ShiftLetterpress::Vortex};
+		static const FSprite* const Signs[]={&ShiftLetterpress::Falcon,&ShiftLetterpress::DoubleSun,&ShiftLetterpress::Vortex};
 		return *Signs[FMath::Clamp(I,0,2)];
 	}
 	const FSprite& Artwork(int32 Id)
 	{
-		if (Id>=int32(EPerk::SplitShot) && Id<CardCount)
-		{
-			static const FSprite* const Direct[]={
-				&ShiftLetterpress::SplitShot,&ShiftLetterpress::HeavyShot,&ShiftLetterpress::SeekingShot,
-				&ShiftLetterpress::FalconPierce,&ShiftLetterpress::GeminiShockwave,&ShiftLetterpress::TideStorm,
-				&ShiftLetterpress::Arc,&ShiftLetterpress::DeathBurst,&ShiftLetterpress::Barrier,
-				&ShiftLetterpress::Power,&ShiftLetterpress::Precision,&ShiftLetterpress::Repair
-			};
-			static_assert(UE_ARRAY_COUNT(Direct)==CardCount-int32(EPerk::SplitShot));
-			return *Direct[Id-int32(EPerk::SplitShot)];
-		}
 		static const FSprite* const Prints[]={
-			&ShiftLetterpress::Stamp,&ShiftLetterpress::Neighbor,&ShiftLetterpress::Three,&ShiftLetterpress::Bundle,
-			&ShiftLetterpress::Present,&ShiftLetterpress::CloseMail,&ShiftLetterpress::Series,&ShiftLetterpress::Stopwatch,
-			&ShiftLetterpress::Bubble,&ShiftLetterpress::Guard,&ShiftLetterpress::Moon,&ShiftLetterpress::Umbrella
+			&ShiftLetterpress::CloseMail,&ShiftLetterpress::Stopwatch,&ShiftLetterpress::Bubble,
+			&ShiftLetterpress::Moon,&ShiftLetterpress::Umbrella,
+			&ShiftLetterpress::SplitShot,&ShiftLetterpress::HeavyShot,&ShiftLetterpress::SeekingShot,
+			&ShiftLetterpress::FalconPierce,&ShiftLetterpress::GeminiBounce,&ShiftLetterpress::TideStorm,
+			&ShiftLetterpress::Arc,&ShiftLetterpress::DeathBurst,&ShiftLetterpress::Barrier,
+			&ShiftLetterpress::Power,&ShiftLetterpress::Precision,&ShiftLetterpress::Repair,
+			&ShiftLetterpress::Orbit,&ShiftLetterpress::Trail,&ShiftLetterpress::Thunder,&ShiftLetterpress::Drone
 		};
-		return Id>=0 && Id<int32(UE_ARRAY_COUNT(Prints)) ? *Prints[Id] : ShiftLetterpress::WingedMail;
+		static_assert(UE_ARRAY_COUNT(Prints)==CardCount);
+		return Id>=0 && Id<CardCount?*Prints[Id]:ShiftLetterpress::WingedMail;
 	}
 
 	struct FPress
@@ -184,12 +187,13 @@ namespace ShiftHUD
 				const char* Pixels=Art.Data+Art.Columns*Row;
 				for (int32 I=0;I<Art.Columns;)
 				{
-					const char Mark=Pixels[I];
+					const char Pixel=Pixels[I];
 					int32 End=I+1;
-					while (End<Art.Columns && Pixels[End]==Mark) { ++End; }
-					if (Mark!='.')
+					while (End<Art.Columns && Pixels[End]==Pixel) { ++End; }
+					if (Pixel!='.')
 					{
-						const C Fill=Mark=='w'?Text:Mark=='a'?Tone:Mark=='b'?Shade:Mark=='c'?Deep:Mark=='h'?FlashColor:Mark=='n'?Ink:Dark;
+						const C Fill=Pixel=='w'?Text:Pixel=='a'?Tone:Pixel=='b'?Shade:Pixel=='c'?Deep:Pixel=='h'?FlashColor:
+							Pixel=='n'?Ink:Pixel=='g'?Gold:Pixel=='e'?Blue:Dark;
 						Rect(L+I*Scale,T+Row*Scale,(End-I)*Scale,Scale,Fill);
 					}
 					I=End;
@@ -247,11 +251,11 @@ namespace ShiftHUD
 			};
 			for (int32 Slot=Count-1;Slot>=0;--Slot)
 			{
-				const int32 Mark=FMath::Abs(Value%10);
+				const int32 Digit=FMath::Abs(Value%10);
 				Value/=10;
 				for(int32 Row=0;Row<7;++Row)
 				{
-					const int32 Bits=Figures[Mark][Row];
+					const int32 Bits=Figures[Digit][Row];
 					for(int32 Col=0;Col<5;)
 					{
 						if (!(Bits&(16>>Col))) { ++Col; continue; }
@@ -284,9 +288,10 @@ namespace ShiftHUD
 				FString::Printf(TEXT("第 %d / %d 关"),S.Room+1,CampaignRooms);
 		}
 
-		static const TCHAR* ReloadAction(ETool Weapon)
+		void SoundStatus(float L,float V)
 		{
-			return Weapon==ETool::Tide ? TEXT("只换弹，不引爆") : TEXT("换弹并引爆标记");
+			Key(TEXT("M"),L,V-15,34,Navy,R.bMuted?Gold:Paper);
+			Type(R.bMuted?TEXT("已静音"):TEXT("声音 开"),L+43,V,17,R.bMuted?Gold:Text);
 		}
 
 		void Shelf()
@@ -301,7 +306,7 @@ namespace ShiftHUD
 			const TCHAR* Instructions[]={
 				TEXT("按住左键连续射击。每打出 3 发，顶部熄灭一格。"),
 				TEXT("两枚金币依次飞出，命中时击退敌人。"),
-				TEXT("水龙卷最多飞 11 米，停下后持续造成伤害，换弹时也会继续。")
+				TEXT("水龙卷最远 11 米。命中后迅速停下，减速普通敌人并持续造成伤害。")
 			};
 			const TCHAR* Loading=P.Current==ETool::Gemini && P.Count()==1?TEXT("补一枚金币"):TEXT("换弹中");
 
@@ -314,14 +319,16 @@ namespace ShiftHUD
 			Bold(TEXT("试用武器"),L+74,T+17,20,Navy,true);
 			Type(TEXT("射击慢放    换弹原速"),L+166,T+17,18,Dust);
 			Rect(L+360,T+6,2,22,Line);
-			Type(TEXT("战斗中    F1  辅助瞄准      J  自动射击      Tab  辅瞄时换目标"),L+384,T+17,17,Dust);
+			Type(TEXT("实战    F1 辅瞄    J 自动射击    Tab 辅瞄换目标"),L+381,T+17,17,Dust);
+			SoundStatus(L+783,T+17);
 			Bold(Data.Name,L,T+90,54,Text);
 			Emblem(Current,L+145,T+57,4);
 			Bold(Payloads[Current],L+231,T+91,27,Focus);
 			Type(TEXT("实战"),L+389,T+93,18,Dust);
 			Key(TEXT("R"),L+443,T+78,36,Navy,Focus);
-			Bold(ReloadAction(P.Current),L+493,T+92,20,Text);
-			Type(FString::Printf(TEXT("%.2f 秒"),Data.Reload),L+665,T+93,19,Dust);
+			Bold(TEXT("换弹"),L+493,T+92,20,Text);
+			Type(P.Refill>0?ReloadCountdown(P.Refill):FString::Printf(TEXT("总长 %.2f 秒"),Data.Reload),
+				L+557,T+93,19,P.Refill>0?Focus:Dust);
 
 			Cut(X+346,Y-393,221,54,Hot==8?Text:Ink);
 			Key(TEXT("V"),X+365,Y-382,34,Hot==8?Text:Focus,Hot==8?Ink:Lighter);
@@ -371,24 +378,20 @@ namespace ShiftHUD
 					Rect(Edge-(Side>0?4:0),Top-(Sgn>0?18:0),4,22,Focus);
 				}
 			}
-			const TCHAR* Status=P.SwitchDelay>0?TEXT("切换中"):P.bPending?TEXT("等待命中结果"):
+			const TCHAR* Status=P.SwitchDelay>0?TEXT("切换中"):
 				P.Refill>0?Loading:(P.Wait>0 || P.InTransit())?TEXT("射击中"):
 				(P.LastFilled<.55f?TEXT("换弹完成"):P.Count()>0?TEXT("可以射击"):TEXT("自动换弹"));
 			Cut(L,Y+155,138,37,Lighter,4);
-			Type(Status,L+69,Y+173,18,P.bPending?Blue:Focus,true);
+			Type(Status,L+69,Y+173,18,Focus,true);
 			if (P.Refill>0)
 			{
 				Rect(L,Y+189,138,4,Line);
 				Rect(L,Y+189,138*P.Progress(),4,Focus);
 			}
-			const TCHAR* Note=P.bPending?(P.bPendingAuto?TEXT("弹药用完，稍后自动换弹。"):TEXT("已按 R，子弹飞完后换弹。")):Instructions[Current];
+			const TCHAR* Note=Instructions[Current];
 			if (Twin)
 			{
-				if (P.bPending)
-				{
-					Note=P.bPendingAuto?TEXT("两枚都已飞出，稍后自动补满。"):TEXT("已按 R，金币落下后补满。");
-				}
-				else if (P.Refill>0)
+				if (P.Refill>0)
 				{
 					Note=P.Count()==1?TEXT("只补空位，保留剩下的金币。"):TEXT("两枚一起补满。");
 				}
@@ -401,7 +404,7 @@ namespace ShiftHUD
 					const float Cell=X+414+I*104;
 					Cut(Cell-47,Y+152,94,44,Ink,4);
 					if (bReady) { PrintSprite(ShiftLetterpress::SingleSun,Cell-20,Y+154,2.7f,Gold,C(226,116,26)); }
-					else { Type(P.bPending?TEXT("等待中"):P.Refill>0?TEXT("换弹中"):TEXT("空位"),Cell,Y+173,17,P.bPending?Blue:Dust,true); }
+					else { Type(P.Refill>0?TEXT("换弹中"):TEXT("空位"),Cell,Y+173,17,Dust,true); }
 				}
 			}
 			Type(Note,L+160,Y+173,18,Text,false,false,false);
@@ -458,7 +461,10 @@ namespace ShiftHUD
 			Bold(TEXT("射击"),L+70,Y-166,22,Text);
 			Rect(L+145,Y-178,2,24,Line);
 			Type(TEXT("移动鼠标瞄准，实战只用腰射"),L+168,Y-166,20,Mint);
-			Type(TEXT("打中白色弱点可增伤。赤隼和双曜命中后会留下标记。"),L,Y-117,18,Text,false,false,false);
+			Key(TEXT("R"),L,Y-132,56,Text,Ink);
+			Bold(TEXT("换弹"),L+70,Y-117,22,Text);
+			Rect(L+145,Y-129,2,24,Line);
+			Type(TEXT("弹药用完自动换弹。打中白色弱点可增伤。"),L+168,Y-117,18,Text,false,false,false);
 			Bold(TEXT("选一把武器开始"),L,Y-60,23,Text);
 			Type(TEXT("本局只用这一把    15 关后可继续无尽"),L+235,Y-58,17,Dust,false,false,false);
 
@@ -480,11 +486,8 @@ namespace ShiftHUD
 				Emblem(i,L+86,T+13,3.25f);
 				Bold(ToolInfo.Name,L+157,T+37,27,Main);
 				Type(FString::Printf(TEXT("%d 发"),ToolInfo.Capacity),L+250,T+38,18,On?SoftPrint:Accent,true);
-				// Number keys start a run without hovering. Keep each weapon's
-				// reload result visible alongside its own firing behaviour.
-				Type(ToolInfo.Blurb,L+295,T+20,FCString::Strlen(ToolInfo.Blurb)>13?15:17,On?Print:Dust,false,false,false);
-				Key(TEXT("R"),L+295,T+37,31,On?Text:Navy,On?Print:Accent);
-				Bold(ReloadAction(ETool(i)),L+338,T+51,17,On?Print:Accent);
+				Type(ToolInfo.Blurb,L+295,T+22,FCString::Strlen(ToolInfo.Blurb)>13?15:17,On?Print:Dust,false,false,false);
+				Type(FString::Printf(TEXT("换弹总长   %.2f 秒"),ToolInfo.Reload),L+295,T+53,17,On?SoftPrint:Accent);
 				if (On) { Arrow(L+527+Bob,T+38,3,Print); Arrow(L+541+Bob,T+38,3,Print); }
 				else { Arrow(L+534,T+38,3,Accent); }
 			}
@@ -494,10 +497,9 @@ namespace ShiftHUD
 			Cut(L+178,B-26,156,50,Hover==8?Mint:Lighter);
 			Key(TEXT("V"),L+190,B-16,37,Hover==8?Mint:Navy,Hover==8?Navy:Mint);
 			Bold(TEXT("试用武器"),L+240,B,18,Hover==8?Navy:Text);
-			Key(TEXT("M"),L+362,B-16,35);
-			Type(R.bMuted?TEXT("静音"):TEXT("声音"),L+406,B,17,R.bMuted?Gold:Text);
-			Key(TEXT("Q"),L+465,B-16,35);
-			Type(TEXT("退出"),L+511,B,17,Text);
+			SoundStatus(L+349,B);
+			Key(TEXT("Q"),L+472,B-16,35);
+			Type(TEXT("退出"),L+515,B,17,Text);
 			const float Keys=Y+370;
 			Key(TEXT("F1"),L,Keys-14,44,Navy,R.bAssist?Mint:Paper);
 			Type(R.bAssist?TEXT("辅助瞄准  开"):TEXT("辅助瞄准  关"),L+54,Keys,17,R.bAssist?Mint:Text);
@@ -511,7 +513,6 @@ namespace ShiftHUD
 		{
 			Type(R.bAssist?TEXT("F1   辅助瞄准  开"):TEXT("F1   辅助瞄准  关"),L,T,17,R.bAssist?Mint:Dust);
 			Type(R.bAuto?TEXT("J   自动射击  开"):TEXT("J   自动射击  关"),L+188,T,17,R.bAuto?Mint:Dust);
-			if (R.bMuted) { Type(TEXT("已静音"),L+395,T,17,Gold); }
 		}
 
 
@@ -528,7 +529,7 @@ namespace ShiftHUD
 				{
 					case EPerk::SplitShot: return {TEXT("两侧各多一个小水龙卷"),TEXT("每个造成35%基础伤害")};
 					case EPerk::HeavyShot: return {TEXT("水龙卷半径增大60%"),TEXT("主水龙卷伤害提高25%")};
-					case EPerk::SeekingShot: return {TEXT("飞行中追向附近敌人"),TEXT("命中正面弱点可增伤")};
+					case EPerk::SeekingShot: return {TEXT("追向附近敌人"),TEXT("主风正面弱点额外+50%")};
 					case EPerk::TideStorm: return {TEXT("主水龙卷多停留0.6秒"),TEXT("从1.05秒延长到1.65秒")};
 					default: break;
 				}
@@ -562,17 +563,40 @@ namespace ShiftHUD
 			}
 		}
 
-		// The strip never reaches the route at the right. It is only a summary;
-		// the pause sheet shows each effect and its actual card text on hover.
-		void ChoiceStrip(float L,float V)
+		// Reuse the heading while a collected item is under the pointer.
+		// The offer and its hit regions stay put while comparing two effects.
+		bool ChoiceStrip(float L,float V)
 		{
-			const int32 Shown=FMath::Min(S.Owned.Num(),15);
-			Type(FString::Printf(TEXT("已有 %d 项"),S.Owned.Num()),L,V,18,Dust);
-			for (int32 K=0;K<Shown;++K) { AwardIcon(AwardAt(K),L+120+K*43,V-19,37); }
-			if (Shown<S.Owned.Num())
+			const int32 Shown=S.Owned.Num();
+			// The route starts at L+897. At full inventory the final icon
+			// ends at L+877, with the hint folded under the count.
+			static_assert(CardCount-SpecialCount+1<=19);
+			const bool Dense=Shown>15;
+			const float Pitch=Dense?40.f:43.f;
+			const auto Pointer=R.Mouse();
+			int32 Hovered=INDEX_NONE;
+			Type(FString::Printf(TEXT("已有 %d 项"),Shown),L,Dense?V-11:V,18,Dust);
+			for (int32 K=0;K<Shown;++K)
 			{
-				Type(FString::Printf(TEXT("+%d"),S.Owned.Num()-Shown),L+120+Shown*43,V,17,Dust);
+				const float A=L+120+K*Pitch;
+				const bool On=Pointer.X>=A && Pointer.X<A+37 && Pointer.Y>=V-19 && Pointer.Y<V+18;
+				if (On) { Hovered=K; }
+				AwardIcon(AwardAt(K),A,V-19,37,On);
 			}
+			if (Shown==0) { return false; }
+			Type(TEXT("悬停查看"),Dense?L:L+128+Shown*Pitch,Dense?V+11:V,16,Dust);
+			if (Hovered==INDEX_NONE) { return false; }
+			const auto Item=AwardAt(Hovered);
+			const auto Lines=LinesFor(Item.Id);
+			const C Tone=ToneFor(Item.Id);
+			Cut(L,V-118,836,83,Ink,6);
+			AwardIcon(Item,L+12,V-108,63,true);
+			Bold(Card(Item.Id).Title,L+93,V-94,23,Tone);
+			Type(FString::Printf(TEXT("已获得    %d 级"),Item.Copies),L+93,V-60,17,Dust);
+			Rect(L+289,V-104,2,55,Line);
+			Type(Lines.First,L+313,V-94,19,Text);
+			Bold(Lines.Second,L+313,V-60,20,Tone);
+			return true;
 		}
 
 		// All menu coordinates below are the same design units as Mouse().
@@ -583,16 +607,28 @@ namespace ShiftHUD
 			if (S.Owned.IsEmpty()) { return false; }
 			const auto Mouse=R.Mouse();
 			int32 Hovered=INDEX_NONE;
-			Type(FString::Printf(TEXT("强化  %d 项"),S.Owned.Num()),L+61,T+376,18,Text);
-			Type(TEXT("悬停看效果"),L+61,T+412,16,Dust);
-			const int32 Count=FMath::Min(15,S.Owned.Num());
+			// Keep the full-size icons and three rows in endless mode. Move
+			// the hint next to the run number to free two more columns.
+			const int32 Count=S.Owned.Num();
+			const bool Dense=Count>15;
+			const int32 Columns=Dense?7:5;
+			const float Start=Dense?61.f:187.f,Pitch=Dense?119.f:142.f,Width=Pitch-5.f;
+			if (Dense)
+			{
+				Type(FString::Printf(TEXT("强化  %d 项     悬停看效果"),Count),L+448,T+51,17,SoftPrint);
+			}
+			else
+			{
+				Type(FString::Printf(TEXT("强化  %d 项"),Count),L+61,T+376,18,Text);
+				Type(TEXT("悬停看效果"),L+61,T+412,16,Dust);
+			}
 			for (int32 K=0;K<Count;++K)
 			{
 				const auto Award=AwardAt(K);
-				const float A=L+187+K%5*142;
-				const float B=T+348+(K/5)*37;
-				const bool On=Mouse.X>=A && Mouse.X<A+137 && Mouse.Y>=B && Mouse.Y<B+33;
-				if (On) { Hovered=K; Cut(A,B,137,33,Paper,3); }
+				const float A=L+Start+K%Columns*Pitch;
+				const float B=T+348+(K/Columns)*37;
+				const bool On=Mouse.X>=A && Mouse.X<A+Width && Mouse.Y>=B && Mouse.Y<B+33;
+				if (On) { Hovered=K; Cut(A,B,Width,33,Paper,3); }
 				AwardIcon(Award,A+2,B+1,31,On);
 				Type(Card(Award.Id).Title,A+39,B+16,16,On?Navy:ToneFor(Award.Id));
 			}
@@ -671,13 +707,13 @@ namespace ShiftHUD
 			Bold(Lines.Second,A+32,B+232,Lines.Second.Len()>15?20:22,Dye);
 			Perforate(A+33,B+264,344,Trim,12);
 			const TCHAR* Combo=S.ComboHint(Id);
-			const bool Paired=Combo && *Combo;
+			const bool HasCombo=Combo && *Combo;
 			const int32 Rank=S.Rank(EPerk(Id));
 			if (Rank>0)
 			{
 				Bold(FString::Printf(TEXT("升级    %d 级   到   %d 级"),Rank,Rank+1),A+33,B+286,17,Dye);
 			}
-			else if (Paired)
+			else if (HasCombo)
 			{
 				Spark(A+37,B+286,3,Dye);
 				Bold(Combo,A+54,B+286,17,Dye);
@@ -732,11 +768,14 @@ namespace ShiftHUD
 				Bold(Tide?TEXT("给水龙卷选一种效果"):TEXT("选一种射击效果"),L-3,Y-239,48,Text);
 				for (int32 I=0;I<3;++I) { Ticket(L+I*430,Y-162,S.Offer[I],I,Hover==I); }
 				Type(TEXT("点击卡片或按 1、2、3，开始第 2 波"),X,Y+237,22,Text,true);
+				SoundStatus(X+520,Y+237);
 				return;
 			}
 			Type(FString::Printf(TEXT("%s   %s已通过       %s"),*StageLabel(),Zone(S.Room),*ClearHealth()),L,Y-363,21,Mint);
-			Bold(Special?FString::Printf(TEXT("%s专属强化"),Tool(S.Current).Name):FString(TEXT("选 1 项强化")),L-3,Y-297,48,Text);
-			ChoiceStrip(L,Y-218);
+			if (!ChoiceStrip(L,Y-218))
+			{
+				Bold(Special?FString::Printf(TEXT("%s专属强化"),Tool(S.Current).Name):FString(TEXT("选 1 项强化")),L-3,Y-297,48,Text);
+			}
 			const float Next=X+252;
 			Type(S.IsEndless()?TEXT("下一波"):TEXT("下一关"),Next,Y-356,19,Dust);
 			if (S.IsEndless())
@@ -791,24 +830,17 @@ namespace ShiftHUD
 			{
 				Cut(X+87,B,536,84,S.bRequest?Gold:Hover==4?Lighter:Ink,7);
 				Key(TEXT("G"),X+108,B+26,42,S.bRequest?Text:Gold,S.bRequest?Navy:Lighter);
-				if (S.Room==1)
-				{
-					Bold(S.bRequest?TEXT("已开启   同时引爆红蜂和其他敌人   再按取消"):
-						TEXT("下关挑战   同时引爆红蜂和其他敌人"),X+167,B+24,20,S.bRequest?Navy:Gold);
-					Type(TEXT("多1只红蜂   引爆伤害+25%   过关+300分   达成再加200分"),X+167,B+56,17,S.bRequest?Print:Text);
-				}
-				else
-				{
-					Bold(S.bRequest?TEXT("已开启下关挑战   再按取消"):TEXT("开启下关挑战"),X+167,B+24,20,S.bRequest?Navy:Gold);
-					Type(TEXT("多 1 只红蜂    引爆伤害 +25%    过关 +500 分"),X+167,B+56,17,S.bRequest?Print:Text);
-				}
+				Bold(S.bRequest?TEXT("已开启下关挑战   再按取消"):TEXT("开启下关挑战"),X+167,B+24,20,S.bRequest?Navy:Gold);
+				Type(S.Room==1?TEXT("多 1 只红蜂   过关 +300 分   最先击败红蜂再加 200 分"):
+					TEXT("多 1 只红蜂   过关 +300 分"),X+167,B+56,17,S.bRequest?Print:Text);
 			}
 			else
 			{
-				Type(Tide?TEXT("水龙卷停下后能减速，适合封住路口。"):TEXT("打破黄箱可以恢复护盾。"),X+349,B+41,18,Dust,true);
+				Type(Tide?TEXT("水龙卷能减速普通敌人，适合封住路口。"):TEXT("打破黄箱可以恢复护盾。"),X+349,B+41,18,Dust,true);
 			}
 			Type(FString::Printf(TEXT("%s，立即进入%s"),Special?TEXT("点击专属卡或按 1"):TEXT("点击强化或按 1、2、3 选择"),
 				S.IsEndless()?TEXT("下一波"):TEXT("下一关")),X,Y+346,20,Dust,true);
+			SoundStatus(X+520,Y+346);
 		}
 
 		void Recap()
@@ -851,11 +883,15 @@ namespace ShiftHUD
 			{
 				Type(TEXT("WASD  移动    空格  跳跃    左键  射击    打破黄箱恢复护盾"),L+60,T+230,18,Text);
 				Key(TEXT("R"),L+60,T+250,36,Navy,Mint);
-				Bold(Tide?TEXT("换弹"):TEXT("换弹并引爆"),L+109,T+265,20,Mint);
-				Type(Tide?TEXT("水龙卷飞到准星所指的位置或碰墙后停下，最多飞 11 米。"):
-					TEXT("命中敌人后再换弹，亮一格就能引爆。"),L+235,T+265,18,Text);
-				Type(Tide?TEXT("让敌人走进水龙卷，持续减速和受伤。弹药用完自动换弹。"):
-					TEXT("还剩弹药时，单个敌人满三格、同时引爆多个敌人，或引爆能击败敌人，就能快速换弹。"),L+60,T+306,17,Dust);
+				Bold(TEXT("换弹"),L+109,T+265,20,Mint);
+				const FString ReloadInfo=S.Refill>0?
+					FString::Printf(TEXT("%s    总长 %.2f 秒"),*ReloadCountdown(S.Refill),S.RefillSpan):
+					FString::Printf(TEXT("总长 %.2f 秒"),S.RefillTime());
+				Type(ReloadInfo+TEXT("    弹药用完自动换弹"),L+182,T+265,18,Text);
+				const TCHAR* Advice=Tide?TEXT("水龙卷最远飞 11 米，命中后迅速停下并持续造成伤害。普通敌人会减速。"):
+					S.Current==ETool::Gemini?TEXT("金币命中时击退敌人，波及周围目标。打出一枚就能按 R 补满。"):
+					TEXT("按住左键连射，瞄准敌人正面的白色弱点可以造成更高伤害。");
+				Type(Advice,L+60,T+306,17,Dust);
 			}
 			else if (!Inspect)
 			{
@@ -891,12 +927,9 @@ namespace ShiftHUD
 				Key(Keys[i],A+(Wide?29:39),Y+194,Wide?68:40,On?Text:Color,On?Print:Ink);
 				Bold(Actions[i],A+(Wide?115:95),Y+209,21,On?Navy:Text);
 			}
-			if (Paused)
-			{
-				Controls(L+61,T+601);
-				Type(TEXT("M  声音     Q  退出游戏"),L+660,T+601,17,Dust);
-			}
-			else { Type(TEXT("M   声音                   Q   退出游戏"),X,T+607,17,Dust,true); }
+			if (Paused) { Controls(L+61,T+601); }
+			SoundStatus(Paused?L+575:X-148,T+601);
+			Type(TEXT("Q  退出游戏"),Paused?L+771:X+52,T+601,17,Dust);
 		}
 
 		// Only committed charges light up. Lower notches resolve the three
@@ -929,7 +962,7 @@ namespace ShiftHUD
 			}
 		}
 
-		bool PairOrder() const { return S.Current!=ETool::Tide && S.Room==2 && S.bExpress; }
+		bool RushBonus() const { return S.Room==2 && S.bExpress; }
 
 		const FParcel* Assisted=nullptr;
 		void SelectionCorners(float A,float B,float Half)
@@ -947,18 +980,17 @@ namespace ShiftHUD
 			}
 		}
 
-		void PairTicket(float A,float B)
+		void RushTicket(float A,float B)
 		{
 			// Separate the amount already secured for clearing this room
-			// from the optional 200. A missed pairing can never become available
-			// again when the ordinary second wave arrives.
-			const bool Done=S.bRushPaired;
-			const bool Open=!Done && S.RushPairAvailable();
+			// from the bonus for defeating the red bee first.
+			const bool Done=S.bRushFirst;
+			const bool Open=!Done && S.RushFirstAvailable();
 			const C Tone=Done?Mint:Open?Gold:Dust;
 			Cut(A,B,262,30,Gold,4);
-			Type(FString::Printf(TEXT("引爆伤害 +25%%    过关 +%d 分"),S.RushScore()),A+131,B+14,17,Navy,true);
+			Type(FString::Printf(TEXT("挑战   过关 +%d 分"),S.RushScore()),A+131,B+14,17,Navy,true);
 			Cut(A,B+33,262,37,Alpha(Navy,235),4);
-			Type(TEXT("同时引爆红蜂和其他敌人"),A+11,B+51,16,Tone);
+			Type(TEXT("最先击败红蜂"),A+11,B+51,16,Tone);
 			Cut(A+197,B+37,60,29,Tone,4);
 			Bold(Done?TEXT("达成"):Open?TEXT("+200"):TEXT("错过"),A+227,B+51,17,Navy,true);
 		}
@@ -988,11 +1020,11 @@ namespace ShiftHUD
 			const FString Wave=Endless?FString::Printf(TEXT("剩 %d 个敌人"),S.Remaining()):
 				FString::Printf(TEXT("%s %d/%d   剩 %d 个"),BossRoom?TEXT("阶段"):TEXT("波次"),S.Wave+1,WavesInRoom(S.Room),S.Remaining());
 			Type(Wave,L+94,T+58,17,Accent);
-			if (PairOrder()) { PairTicket(L,T+89); }
-			else if (S.bExpress && S.Current!=ETool::Tide)
+			if (RushBonus()) { RushTicket(L,T+89); }
+			else if (S.bExpress)
 			{
 				Cut(L,T+89,219,29,Gold,4);
-				Type(TEXT("挑战   引爆伤害 +25%"),L+17,T+103,17,Navy);
+				Type(FString::Printf(TEXT("挑战   过关 +%d 分"),S.RushScore()),L+17,T+103,17,Navy);
 			}
 			Cut(W-342,T,298,51,Slate,6);
 			Type(Clock(S.Stats.Time),W-332,T+25,18,Dust);
@@ -1007,9 +1039,10 @@ namespace ShiftHUD
 				FString Mode=R.bAssist?TEXT("F1 辅瞄"):TEXT("");
 				if (Cycling) { Mode+=Missed?TEXT("  无其他目标"):TEXT("  Tab 换目标"); }
 				if (R.bAuto) { Mode+=Mode.IsEmpty()?TEXT("J 自动"):TEXT("  J 自动"); }
-				if (R.bMuted) { Mode+=Mode.IsEmpty()?TEXT("静音"):TEXT("  静音"); }
-				Cut(W-315,T+54,271,32,Missed?Gold:Slate,4);
-				Type(Mode,W-179,T+69,16,Missed?Navy:Gold,true);
+				if (R.bMuted) { Mode+=Mode.IsEmpty()?TEXT("M 已静音"):TEXT("  M 已静音"); }
+				const float Width=R.bAssist && R.bAuto && R.bMuted?320.f:R.bAssist?259.f:R.bAuto && R.bMuted?181.f:108.f;
+				Cut(W-44-Width,T+54,Width,32,Missed?Gold:Slate,4);
+				Type(Mode,W-44-Width*.5f,T+69,16,Missed?Navy:Gold,true);
 			}
 
 			// Keep health and shield in the same corner and on independent tracks.
@@ -1030,10 +1063,10 @@ namespace ShiftHUD
 			{
 				const float Fade=FMath::Clamp(R.ShieldTime/.15f,0.f,1.f);
 				const int32 Gain=FMath::RoundToInt(R.ShieldGain*100.f);
-				const FString ReceiptValue=Points(Gain);
+				const FString GainText=Points(Gain);
 				const float Top=B-42-5*(1-Fade);
 				Cut(L+188,Top,126,32,Alpha(Blue,int32(241*Fade)),4);
-				Type(FString(TEXT("护盾 +"))+ReceiptValue,L+251,Top+15,18,Alpha(Navy,int32(255*Fade)),true);
+				Type(FString(TEXT("护盾 +"))+GainText,L+251,Top+15,18,Alpha(Navy,int32(255*Fade)),true);
 			}
 			Rect(L+17,B+52,280,11,Lighter);
 			Rect(L+17,B+52,280*S.HP/S.MaxHP,11,Vital);
@@ -1061,10 +1094,19 @@ namespace ShiftHUD
 				}
 				if (Active>0)
 				{
-					Cut(A+127,B-39,188,33,Slate,4);
-					Emblem(2,A+134,B-36,1.8f);
-					Type(FString::Printf(TEXT("停驻中   %d 个"),Active),A+176,B-24,17,Mint);
+					Cut(A,B-43,124,36,Slate,4);
+					Emblem(2,A+7,B-38,1.7f);
+					Type(FString::Printf(TEXT("停驻 %d 个"),Active),A+39,B-26,16,Mint);
 				}
+			}
+			if (S.Playing() && S.Refill>0)
+			{
+				const C Tint=S.Count()>0?Blue:Gold;
+				Cut(A+130,B-43,185,36,Slate,4);
+				Type(S.Count()>0?TEXT("换弹中"):TEXT("自动换弹"),A+141,B-29,17,Tint);
+				Type(ReloadCountdown(S.Refill),A+263,B-29,17,Tint,true);
+				Rect(A+134,B-13,177,5,Line);
+				Rect(A+134,B-13,177*S.Progress(),5,Tint);
 			}
 			if (S.bBarrierReady)
 			{
@@ -1095,11 +1137,6 @@ namespace ShiftHUD
 				PrintSprite(ShiftLetterpress::Crown,X-246,T+11,2,Gold,Post);
 				Type(S.BossFlags&2?TEXT("首领   狂暴"):TEXT("首领"),X-133,T+23,20,Text,true);
 				if (Boss==Assisted) { SelectionCorners(X-133,T+23,74); }
-				if (S.Current!=ETool::Tide && Boss->Stamps) { StampsAt(X+4,T+15,*Boss); }
-				if (const auto* Extra=BonusFor(*Boss); Extra && Extra->Device==ETool::Falcon)
-				{
-					Type(FString::Printf(TEXT("+%d 层"),Extra->StampEnd-Extra->StampFirst),X+71,T+23,16,Mint,true);
-				}
 				Type(FString::Printf(TEXT("%d  /  %d"),FMath::CeilToInt(Boss->HP),FMath::CeilToInt(Boss->MaxHP)),X+174,T+23,Boss->MaxHP>=10000?16:18,Dust,true);
 				Rect(X-238,T+46,476,11,Lighter);
 				Rect(X-238,T+46,476*Boss->Ratio(),11,Red);
@@ -1124,75 +1161,6 @@ namespace ShiftHUD
 		}
 
 
-
-		void Inward(float A,float B,float Radius,float Scale,C Color)
-		{
-			for (int Side:{-1,1})
-			{
-				for (int N=-2;N<=2;++N)
-				{
-					Rect(A+Side*(Radius+FMath::Abs(N)*Scale)-Scale,B+(N-.5f)*Scale,Scale*2,Scale,Color);
-				}
-			}
-		}
-
-		void MarkCell(float L,float T,C Color,float Scale=1,bool Lit=true)
-		{
-			// A solid diamond is a layer, a hollow frame is an empty slot.
-			// Keep the same silhouette on the start screen and the perk diagrams.
-			Cut(L,T,15*Scale,13*Scale,Lit?Navy:Line,2*Scale);
-			if (!Lit)
-			{
-				Rect(L+2*Scale,T+2*Scale,11*Scale,9*Scale,Navy);
-				return;
-			}
-			Rect(L+6*Scale,T,3*Scale,13*Scale,Color);
-			Rect(L+4*Scale,T+2*Scale,7*Scale,9*Scale,Color);
-			Rect(L+2*Scale,T+4*Scale,11*Scale,5*Scale,Color);
-			Rect(L,T+5*Scale,15*Scale,3*Scale,Color);
-		}
-
-		const FShiftBurst* BonusFor(const FParcel& P) const
-		{
-			if (!P.Stamps) { return nullptr; }
-			return R.Particles.FindByPredicate([&P](const FShiftBurst& Mark)
-			{
-				return Mark.Form==FShiftBurst::EForm::ExtraStamp && Mark.Recipient==P.Id &&
-					Mark.T<Mark.End && Mark.StampEnd<=P.Stamps && Mark.StampEnd>Mark.StampFirst;
-			});
-		}
-
-		void StampsAt(float A,float B,const FParcel& P)
-		{
-			const auto* Extra=BonusFor(P);
-			const bool Full=P.Stamps==3;
-			// Snap the whole row once. A one-unit pad can round to zero at 720p.
-			B=FMath::RoundToFloat(B*U)/U;
-			Cut(A-31,B-3,62,Full?24:19,Navy,3);
-			for (int I=0;I<3;++I)
-			{
-				const float L=A-27+I*19;
-				if (Extra && I>=Extra->StampFirst && I<Extra->StampEnd)
-				{
-					// Follow the actual half-open interval delivered by gameplay.
-					// An ebb hit or an already-returned row adds no imaginary seal.
-					const float F=Extra->T/Extra->End;
-					const float Lift=FMath::RoundToFloat(4*FMath::Max(0.f,1-2*F));
-					const C Color=Tools[int32(Extra->Device)];
-					Cut(L-2,B-Lift-2,19,16,Color,3);
-					MarkCell(L,B-Lift,Mix(Text,Full?Mint:Blue,F*F));
-				}
-				else if (I<P.Stamps) { MarkCell(L,B,Full?Mint:Blue); }
-				else { MarkCell(L,B,Line,1,false); }
-			}
-			if (Full)
-			{
-				Rect(A-27,B+15,53,2,Mint);
-				Rect(A-19,B+18,37,1.25f,Mint);
-			}
-		}
-
-
 		void DirectionCue(const FParcel& P,bool bDanger)
 		{
 			// Direction is relative to the player. A contact between camera and
@@ -1203,7 +1171,7 @@ namespace ShiftHUD
 			const float A=X+DX*(X-68),B=Y+DY*(Y-205);
 			// Nearly coincident directions share one cue. Attacks are submitted first.
 			if (!Book(A,B,14,bDanger?26:13)) { return; }
-			const C Color=bDanger?Red:(P.Stamps && S.Current!=ETool::Tide?Blue:Gold);
+			const C Color=bDanger?Red:Gold;
 			for (int Pass=0;Pass<2;++Pass)
 			{
 				for (int Side:{-1,1})
@@ -1217,7 +1185,6 @@ namespace ShiftHUD
 
 		FVector2f FocusSlot=FVector2f::ZeroVector;
 		int32 FocusId=INDEX_NONE;
-		float FocusDistance=MAX_flt;
 
 		struct FSilhouette
 		{
@@ -1237,11 +1204,11 @@ namespace ShiftHUD
 
 		void ProjectParcels()
 		{
-			// Yellow crates can be hit, but never hold marks. Keep their
-			// projected silhouette clear so the R prompt belongs to an enemy.
+			// Reserve only crates the camera actually draws. Gameplay collision
+			// remains unchanged when a near crate is hidden by the camera.
 			for (const auto& Block:S.Boxes)
 			{
-				if (!Block.Sealed()) { continue; }
+				if (!Block.Sealed() || Block.bCameraCut) { continue; }
 				FBox2f Bounds(ForceInit);
 				for (int Mask=0;Mask<8;++Mask)
 				{
@@ -1256,7 +1223,7 @@ namespace ShiftHUD
 			}
 			for (const auto& P:S.Mobs)
 			{
-				if (S.BetweenHeroAndCamera(P) || !S.Visible(S.Input.View,P.Center())) { continue; }
+				if (S.BetweenHeroAndCamera(P) || !S.ViewVisible(S.Input.View,P.Center())) { continue; }
 				const FVector Top=Canvas->Project(P.Crown()), Bottom=Canvas->Project(P.Base());
 				if (Top.Z<=0 || Bottom.Z<=0) { continue; }
 				const auto& Shape=Kind(P.Type);
@@ -1282,7 +1249,7 @@ namespace ShiftHUD
 			const float Half=bName?63:43;
 			// The slow label reaches V+27. Use the same bounds for obstacle
 			// checks, vertical spacing and the space reserved for hit numbers.
-			const float Below=bSlowed?28.f:24.f;
+			const float Below=bSlowed?28.f:6.f;
 			const float HalfHeight=(40.f+Below)*.5f;
 			const float CenterOffset=HalfHeight-40.f;
 			const auto* Obstacle=OtherParcel(Id,FBox2f(FVector2f(A-43,B-40),FVector2f(A+43,B+Below)));
@@ -1301,23 +1268,26 @@ namespace ShiftHUD
 			const int Away=Obstacle && A>=Obstacle->Body.GetCenter().X?1:-1;
 			// If the neighbour rules out the normal column, try the nearest
 			// side, then the other one, then lift over the top edge of a crate.
+			// The first four steps of SideLeader extend below the health bar.
+			const float SideBelow=FMath::Max(14.f,Below);
+			const float SideHeight=(40.f+SideBelow)*.5f;
 			for (bool Lift:{false,true})
 			{
 				for (int Side:{Away,-Away})
 				{
 					const float L=A+Side*112;
 					float V=B;
-					FBox2f Label(FVector2f(L-63,B-40),FVector2f(L+63,B+Below));
+					FBox2f Label(FVector2f(L-63,B-40),FVector2f(L+63,B+SideBelow));
 					if (Lift)
 					{
 						for (const auto& Box:VisibleCrates)
 						{
-							if (Box.Intersect(Label)) { V=FMath::Min(V,Box.Min.Y-Below-4.f); }
+							if (Box.Intersect(Label)) { V=FMath::Min(V,Box.Min.Y-SideBelow-4.f); }
 						}
 						if (V==B || V<B-104) { continue; }
-						Label=FBox2f(FVector2f(L-63,V-40),FVector2f(L+63,V+Below));
+						Label=FBox2f(FVector2f(L-63,V-40),FVector2f(L+63,V+SideBelow));
 					}
-					if (OtherParcel(Id,Label) || OverCrate(Label) || !Book(L,V+CenterOffset,63,HalfHeight)) { continue; }
+					if (OtherParcel(Id,Label) || OverCrate(Label) || !Book(L,V+SideHeight-40,63,SideHeight)) { continue; }
 					Slot=FVector2f(L,V);
 					return true;
 				}
@@ -1389,13 +1359,12 @@ namespace ShiftHUD
 						DirectionCue(P,bAttacking);
 						continue;
 					}
-					// The fixed boss bar keeps the three stamp slots visible when up close.
+					// The fixed boss bar already carries the name and health.
 					if (P.Type==EKind::Boss) { continue; }
-					const bool bMarkedRush=P.Type==EKind::Rush && PairOrder() && !S.bRushPaired && S.RushPairAvailable();
-					const auto* Extra=BonusFor(P);
+					const bool bRushTarget=P.Type==EKind::Rush && RushBonus() && !S.bRushFirst && S.RushFirstAvailable();
 					const bool Slowed=P.SlowLeft>0 && S.Current==ETool::Tide;
-					const bool bName=bChosen || bMarkedRush || bAttacking || Aim.Mob==Id || Extra!=nullptr || (FirstFight() && P.Stamps);
-					if (!bName && !Slowed && !P.Stamps && P.SinceHit>=3.5f) { continue; }
+					const bool bName=bChosen || bRushTarget || bAttacking || Aim.Mob==Id;
+					if (!bName && !Slowed && P.SinceHit>=2.f) { continue; }
 
 					FVector2f Slot;
 					if (TargetSlot(P.Id,Center,B,bName,Slowed,Slot))
@@ -1409,16 +1378,10 @@ namespace ShiftHUD
 						if (bName)
 						{
 							const TCHAR* State=P.Type==EKind::Crab && P.Act==EAct::Rest ? TEXT("破绽") : Kind(P.Type).Name;
-							// A warning or an unfinished rush order keeps the name.
-							const bool bForwarded=Extra && Extra->Device==ETool::Falcon && !bAttacking && !bMarkedRush;
-							const float Half=bForwarded?50.f:FCString::Strlen(State)*8.5f+(bAttacking?16:9);
+							const float Half=FCString::Strlen(State)*8.5f+(bAttacking?16:9);
 							Cut(A-Half,V-36,Half*2,27,Alpha(Navy,223),4);
 							if (bChosen) { SelectionCorners(A,V-23,Half+2); }
-							if (bForwarded)
-							{
-								Type(FString::Printf(TEXT("标记 +%d 层"),Extra->StampEnd-Extra->StampFirst),A,V-24,17,Mint,true);
-							}
-							else { Type(bAttacking?FString(TEXT("!  "))+State:State,A,V-24,17,bAttacking || bMarkedRush?Gold:Text,true); }
+							Type(bAttacking?FString(TEXT("!  "))+State:State,A,V-24,17,bAttacking || bRushTarget?Gold:Text,true);
 						}
 						Rect(A-39,V-6,78,10,Alpha(Navy,218));
 						Rect(A-36,V-3,72*P.Ratio(),4,P.Type==EKind::Rush?Red:Gold);
@@ -1427,12 +1390,7 @@ namespace ShiftHUD
 							Cut(A-25,V+5,50,22,Navy,3);
 							Type(TEXT("减速"),A,V+15,15,Blue,true);
 						}
-						if (S.Current!=ETool::Tide && P.Stamps)
-						{
-							StampsAt(A,V+3,P);
-							const float D=Aim.Mob==Id?0:FMath::Square(A-X)+FMath::Square(V-Y);
-							if (D<FocusDistance) { FocusSlot=FVector2f(A,V); FocusId=P.Id; FocusDistance=D; }
-						}
+						if (Aim.Mob==Id) { FocusSlot=Slot; FocusId=P.Id; }
 					}
 					else
 					{
@@ -1483,12 +1441,48 @@ namespace ShiftHUD
 			return Screen;
 		}
 
+		struct FDamageStyle
+		{
+			const TCHAR* Caption;
+			const FSprite* Symbol;
+			int32 Priority;
+		};
+
+		// Keep the caption, silhouette and ordering together. All four
+		// distinct perks arrive as Burst, as does ordinary coin splash.
+		static FDamageStyle DamageStyle(const FShiftLabel& N)
+		{
+			switch (N.PerkSource)
+			{
+				case EPerkSource::Thunder: return {TEXT("落雷"),&ShiftLetterpress::ThunderHit,3};
+				case EPerkSource::Orbit: return {TEXT("护刃"),&ShiftLetterpress::OrbitHit,7};
+				case EPerkSource::Drone: return {TEXT("支援"),&ShiftLetterpress::DroneHit,8};
+				case EPerkSource::Trail: return {TEXT("脚印"),&ShiftLetterpress::TrailHit,9};
+				default: break;
+			}
+			if (N.bVortexTick) { return {nullptr,nullptr,10}; }
+			if (N.bBounced) { return {TEXT("弹跳"),&ShiftLetterpress::Bounce,2}; }
+			if (N.bPierced) { return {TEXT("贯穿"),&ShiftLetterpress::Pierce,2}; }
+			if (N.bArc) { return {TEXT("闪电"),&ShiftLetterpress::Lightning,4}; }
+			if (N.bDeathBurst) { return {TEXT("爆炸"),&ShiftLetterpress::Blast,5}; }
+			if (N.Cause==EPulse::Burst) { return {TEXT("溅射"),nullptr,6}; }
+			if (N.Cause==EPulse::Core) { return {nullptr,&ShiftLetterpress::Critical,0}; }
+			return {nullptr,nullptr,1};
+		}
+
 		struct FFigure
 		{
 			const FShiftLabel* Note;
 			FString Copy;
 			float Half;
-			int32 Priority;
+			FDamageStyle Style;
+			bool bDirect;
+
+			float Prefix(bool Explain) const
+			{
+				return (Style.Symbol?24.f:0.f)+(Explain && Style.Caption?38.f:0.f);
+			}
+			float HalfHeight(bool BossHit) const { return BossHit || Note->Size>20?17.f:13.f; }
 		};
 		struct FColumn
 		{
@@ -1498,47 +1492,125 @@ namespace ShiftHUD
 			bool bImportant=false;
 		};
 
-		void PrintFigure(const FFigure& Row,float L,float T,bool BossHit)
+		void PrintFigure(const FFigure& Row,float L,float T,bool BossHit,bool Explain)
 		{
 			const auto& N=*Row.Note;
 			const float Q=FMath::Clamp(N.T/N.Duration,0.f,1.f);
-			const int32 Opacity=FMath::RoundToInt(255*FMath::Min(1.f,(1-Q)*4));
-			const float Size=N.Size*(1+.16f*FMath::Max(0.f,1-Q*5));
-			if (N.bEbb)
+			const int32 Opacity=FMath::RoundToInt((N.bVortexTick?190:255)*FMath::Min(1.f,(1-Q)*6));
+			const bool Quiet=N.Cause==EPulse::Burst && !N.bArc && !N.bDeathBurst && N.PerkSource!=EPerkSource::Thunder;
+			// Give plain white hits a short hold on bright scenery. Critical hits
+			// remain larger and secondary effects keep their quieter timing.
+			const float Pop=Row.bDirect?.25f*FMath::Clamp((.16f-N.T)/.11f,0.f,1.f):.16f*FMath::Max(0.f,1-Q*5);
+			const float Size=N.bVortexTick || Quiet?N.Size:N.Size*(1+Pop);
+			const float Half=Row.Half;
+			const float Height=Row.HalfHeight(BossHit);
+			const float Prefix=Row.Prefix(Explain);
+			const float Left=L-Half-Prefix;
+			const C Tone=Alpha(N.Ink,Opacity);
+			// Keep the source and number on the same backing even over bright scenery.
+			const float Backing=Explain || BossHit?.94f:.84f+(Row.bDirect?.4f*Pop:0.f);
+			Cut(Left,T-Height,Half*2+Prefix,Height*2,Alpha(Navy,int32(Opacity*Backing)),3);
+			if (Row.Style.Symbol)
 			{
-				Cut(L-Row.Half,T-16,Row.Half*2,32,Alpha(Navy,Opacity),4);
-				Inward(L,T,Row.Half-10,2,Alpha(N.Ink,Opacity));
+				PrintSprite(*Row.Style.Symbol,Left+4,T-9,2,Tone,Tone);
 			}
-			else
-			{
-				// White shoes, lit windows and the boss flash can all reach paper
-				// white. Keep the backing close to the ink on ordinary impacts.
-				const float Half=Row.Half-(BossHit?0:3);
-				const float Height=BossHit || N.Size>20?17:13;
-				Cut(L-Half,T-Height,Half*2,Height*2,Alpha(Navy,int32(Opacity*(BossHit?.86f:.72f))),3);
-				if (N.bReturn)
-				{
-					const float Left=L-Row.Half-17;
-					Cut(Left-2,T-9,19,17,Alpha(Navy,Opacity),3);
-					Spark(Left+7.5f,T,3,Alpha(N.Ink,Opacity));
-				}
-			}
-			Type(Row.Copy,L,T,Size,Alpha(N.Ink,Opacity),true,true);
+			if (Explain && Row.Style.Caption) { Type(Row.Style.Caption,L-Half-17,T,16,Tone,true); }
+			Type(Row.Copy,L,T,Size,Tone,true,true);
 		}
 
-		bool PlaceColumn(const FColumn& Column,int32 First,int32 Count,bool BossHit)
+		// Project once for both the warning panel and damage columns. The
+		// floor outlines must not push enemy nameplates off their targets.
+		TArray<FBox2f,TInlineAllocator<64>> FloorSignals;
+		void ReserveFloorSignals()
 		{
-			float Left=0,Right=0;
+			// Match the floor geometry in RenderSignals. Use small projected
+			// sections so a diagonal charge does not claim a whole screen corner.
+			auto Section=[&](const auto&... Points)
+			{
+				FBox2f Bounds(ForceInit);
+				for (const FVector& At:{Points...})
+				{
+					if (At.Z>0) { Bounds+=FVector2f(At.X/U,At.Y/U); }
+				}
+				if (Bounds.bIsValid && Bounds.Max.X>0 && Bounds.Min.X<W && Bounds.Max.Y>0 && Bounds.Min.Y<H)
+				{
+					FloorSignals.Add(Bounds.ExpandBy(6.f));
+				}
+			};
+			auto Circle=[&](const FVector& Center,float Radius)
+			{
+				// Keep the rim clear without hiding labels in the open centre.
+				FVector Prev=Canvas->Project(Center+FVector(Radius,0,0));
+				constexpr int32 Segments=20;
+				for (int32 I=1;I<=Segments;++I)
+				{
+					const float Angle=I*(2.f*PI/Segments);
+					const FVector Next=Canvas->Project(Center+FVector(FMath::Cos(Angle),FMath::Sin(Angle),0)*Radius);
+					Section(Prev,Next);
+					Prev=Next;
+				}
+			};
+			for (const auto& P:S.Mobs)
+			{
+				if (P.Act!=EAct::Tell) { continue; }
+				if (P.Type==EKind::Whale || (P.Type==EKind::Boss && P.Shots%2))
+				{
+					Circle(FVector(P.Target.X,P.Target.Y,5),DangerRadius);
+					continue;
+				}
+				if (P.Type!=EKind::Crab && P.Type!=EKind::Runner) { continue; }
+				const FVector Forward=P.Heading();
+				FVector End=P.Target;
+				for (const auto& Box:S.Boxes)
+				{
+					float Distance=0;
+					if (FSimulation::TraceBlock(P.Pos,End,Box,Kind(P.Type).Radius*.83f,Distance))
+					{
+						End=P.Pos+Forward*Distance;
+					}
+				}
+				const FVector Side=FVector::CrossProduct(FVector::UpVector,Forward)*(P.Type==EKind::Crab?133:95);
+				const FVector Start=P.Pos+FVector(0,0,5);
+				FVector Left=Canvas->Project(Start-Side),Right=Canvas->Project(Start+Side);
+				for (int32 I=1;I<=8;++I)
+				{
+					const FVector At=Start+(End-P.Pos)*(I/8.);
+					const FVector NextLeft=Canvas->Project(At-Side),NextRight=Canvas->Project(At+Side);
+					Section(Left,Right,NextLeft,NextRight);
+					Left=NextLeft;
+					Right=NextRight;
+				}
+			}
+			for (const auto& F:S.Flights)
+			{
+				if (F.Type!=EShot::Drop || F.Delay>0 || F.Life<=0) { continue; }
+				Circle(F.Landing,DangerRadius);
+				Circle(F.Landing+FVector(0,0,2),FMath::Max(7.f,258.f*(1.f-F.Progress())));
+			}
+			// After landing, the warning becomes an expanding impact ring.
+			// Trail has already advanced the particle clock for this frame.
+			for (const auto& B:R.Particles)
+			{
+				if (B.Form!=FShiftBurst::EForm::Ring || B.End<=0) { continue; }
+				Circle(B.Pos,float(B.Scale.X*100.)*(1.f-FMath::Square(1.f-B.T/B.End)));
+			}
+		}
+
+		bool PlaceColumn(const FColumn& Column,int32 First,int32 Count,bool BossHit,bool Explain)
+		{
+			constexpr float Gap=6.f,Pad=6.f;
+			float Left=Pad,Right=Pad,Height=-Gap;
 			for (int32 I=First;I<First+Count;++I)
 			{
 				const FFigure& Row=Column.Rows[I];
-				Left=FMath::Max(Left,Row.Half+(Row.Note->bReturn?19:0));
-				Right=FMath::Max(Right,Row.Half);
+				Left=FMath::Max(Left,Pad+Row.Half+Row.Prefix(Explain));
+				Right=FMath::Max(Right,Pad+Row.Half);
+				Height+=2.f*Row.HalfHeight(BossHit)+Gap;
 			}
 			const auto& Lead=*Column.Rows[First].Note;
 			const float A=FMath::Clamp(Column.Anchor.X,12+Left,W-12-Right),B=Column.Anchor.Y;
 			const float Rise=FMath::Sqrt(FMath::Clamp(Lead.T/Lead.Duration,0.f,1.f))*42;
-			const float Span=40.f*(Count-1);
+			const float Head=Column.Rows[First].HalfHeight(BossHit),Tail=Column.Rows[First+Count-1].HalfHeight(BossHit);
 			const auto* Owner=VisibleParcels.FindByPredicate([&Column](const FSilhouette& Item){ return Item.Id==Column.Id; });
 			const bool SideCaption=Owner && Owner->SideSlot.IsSet();
 			bool AllowShoulder=false;
@@ -1549,10 +1621,10 @@ namespace ShiftHUD
 				for (float T=Start;T>=31 && T<=H-31 && FMath::Abs(T-Origin)<=Limit;T+=Step)
 				{
 					// Search upwards from the bottom line, downwards from the top.
-					// Reserve all rows at once so a new echo cannot swap the order.
-					const float Top=Step<0?T-Span:T;
-					const FBox2f Area(FVector2f(L-Left,Top-20),FVector2f(L+Right,Top+Span+20));
-					if (Area.Min.Y<11 || Area.Max.Y>H-11) { break; }
+					// Reserve all rows at once so new hits cannot swap the order.
+					const float Top=Step<0?T+Tail-Height:T-Head;
+					const FBox2f Area(FVector2f(L-Left,Top-Pad),FVector2f(L+Right,Top+Height+Pad));
+					if (Area.Min.Y<12 || Area.Max.Y>H-12) { break; }
 					if (VisibleParcels.ContainsByPredicate([&Area](const FSilhouette& Item)
 						{ return Item.Face.bIsValid && Area.Intersect(Item.Face); })) { continue; }
 					if ((Column.Id!=INDEX_NONE && OverCrate(Area)) || (!AllowShoulder && OtherParcel(Column.Id,Area))) { continue; }
@@ -1563,8 +1635,15 @@ namespace ShiftHUD
 						const FBox2f Way(FVector2f(L-8,FMath::Min(B,T)),FVector2f(L+8,FMath::Max(B,T)));
 						if (OtherParcel(Column.Id,Way)) { break; }
 					}
-					if (!Book(L+(Right-Left)*.5f,Top+Span*.5f,(Left+Right)*.5f,19+Span*.5f)) { continue; }
-					for (int32 I=0;I<Count;++I) { PrintFigure(Column.Rows[First+I],L,Top+40*I,BossHit); }
+					if (!Book(L+(Right-Left)*.5f,Top+Height*.5f,(Left+Right)*.5f,Pad+Height*.5f)) { continue; }
+					float Cursor=Top;
+					for (int32 I=First;I<First+Count;++I)
+					{
+						const auto& Row=Column.Rows[I];
+						const float Half=Row.HalfHeight(BossHit);
+						PrintFigure(Row,L,Cursor+Half,BossHit,Explain);
+						Cursor+=2.f*Half+Gap;
+					}
 					return true;
 				}
 				return false;
@@ -1578,7 +1657,7 @@ namespace ShiftHUD
 				const float Foot=Owner->Body.Max.Y+22;
 				auto BesideOrBelow=[&]()
 				{
-					if (Try(Tag.X,Tag.Y-62,-4.f,40.f)) { return true; }
+					if (Try(Tag.X,Tag.Y-64,-4.f,40.f)) { return true; }
 					if (Try(Tag.X,Tag.Y+46,4.f,40.f)) { return true; }
 					return Try(Owner->Body.GetCenter().X,Foot,4.f,56.f);
 				};
@@ -1586,8 +1665,8 @@ namespace ShiftHUD
 				AllowShoulder=Column.bImportant;
 				return AllowShoulder && BesideOrBelow();
 			}
-			const float Start=FMath::Max(31.f,B-42-Rise);
-			const float Above=FocusSlot.Y-62;
+			const float Start=FMath::Max(35.f,B-42-Rise);
+			const float Above=FocusSlot.Y-64;
 			const float Limit=BossHit?252.f:210.f;
 			if (FocusId!=INDEX_NONE && Column.Id==FocusId && FMath::Abs(A-FocusSlot.X)<Right+45 &&
 				Above<Start && Try(A,Above,-4.f,Limit)) { return true; }
@@ -1599,7 +1678,16 @@ namespace ShiftHUD
 				const bool GoLeft=FMath::Abs(L-A)<FMath::Abs(Rhs-A);
 				if (Try(GoLeft?L:Rhs,Start,-4.f,Limit) || Try(GoLeft?Rhs:L,Start,-4.f,Limit)) { return true; }
 			}
-			const float Below=FMath::Min(H-31.f,B+(Owner?78:66)-Rise);
+			// Keep multi-source rows together above the fight before trying
+			// the ground directly in front of the player.
+			if (Count>1)
+			{
+				for (float Offset:{-68.f,68.f,-118.f,118.f,-170.f,170.f})
+				{
+					if (Try(A+Offset,Start,-4.f,Limit)) { return true; }
+				}
+			}
+			const float Below=FMath::Min(H-35.f,B+(Owner?78:66)-Rise);
 			if (B<=H-54 && Try(A,Below,4.f,148.f)) { return true; }
 			// At the top edge or in a crowd, move the entire stack at once.
 			for (float Offset:{68.f,118.f,170.f})
@@ -1607,7 +1695,7 @@ namespace ShiftHUD
 				for (int Side:{-1,1})
 				{
 					const float L=A+Side*Offset;
-					if (Try(L,Start,-4.f,Limit) || Try(L,Below,4.f,148.f)) { return true; }
+					if ((Count==1 && Try(L,Start,-4.f,Limit)) || Try(L,Below,4.f,148.f)) { return true; }
 				}
 			}
 			// Only critical feedback may touch a neighbour's shoulder. Its eyes,
@@ -1632,7 +1720,7 @@ namespace ShiftHUD
 			{
 				const auto& N=R.Numbers[I];
 				const FVector At=Canvas->Project(N.Point);
-				if (At.Z<=0 || !S.Visible(S.Input.View,N.Point) || !S.Visible(S.Input.View,N.Point-FVector(0,0,25))) { continue; }
+				if (At.Z<=0 || !S.ViewVisible(S.Input.View,N.Point) || !S.ViewVisible(S.Input.View,N.Point-FVector(0,0,25))) { continue; }
 				const float A=At.X/U, B=At.Y/U;
 				if (A<0 || A>W || B<0 || B>H) { continue; }
 				// The event stream owns each multiplier. Group only visible events
@@ -1644,27 +1732,40 @@ namespace ShiftHUD
 					Group->Id=N.ParcelId;
 					Group->Anchor=FVector2f(A,B);
 				}
-				Group->bImportant|=N.bReturn || (Boss && Boss->Id==N.ParcelId) ||
+				const FDamageStyle Style=DamageStyle(N);
+				const bool Strong=Style.Symbol && (N.PerkSource==EPerkSource::None || N.PerkSource==EPerkSource::Thunder);
+				Group->bImportant|=Strong || (Boss && Boss->Id==N.ParcelId) ||
 					(Assisted && Assisted->Id==N.ParcelId) || (FocusId!=INDEX_NONE && FocusId==N.ParcelId);
 				FString Copy=N.Hits>1?FString::Printf(TEXT("%s×%d"),*N.Copy,N.Hits):N.Copy;
-				const float Half=6+N.Size*.39f*Copy.Len()+(N.bEbb?14:0);
-				const int32 Priority=N.bReturn?4:N.bEbb?3:N.Cause==EPulse::Burst?2:N.Cause==EPulse::Core?1:0;
+				const bool bDirect=N.Cause==EPulse::Hit && !N.bVortexTick && !Style.Symbol && N.Size>20;
+				const float Half=(bDirect?8.f:6.f)+N.Size*.39f*Copy.Len();
+				// Source order is stable even when an arc lands before a bouncing coin.
 				int32 Slot=0;
-				while (Slot<Group->Rows.Num() && Group->Rows[Slot].Priority<=Priority) { ++Slot; }
-				Group->Rows.Insert(FFigure{&N,MoveTemp(Copy),Half,Priority},Slot);
+				while (Slot<Group->Rows.Num() && Group->Rows[Slot].Style.Priority<=Style.Priority) { ++Slot; }
+				Group->Rows.Insert(FFigure{&N,MoveTemp(Copy),Half,Style,bDirect},Slot);
 			}
+			if (Columns.IsEmpty()) { return; }
+			Occupied.Append(FloorSignals);
+			if (R.Ouch>0) { Book(X,Y+90,110,54,true); }
 			for (int Pass=0;Pass<2;++Pass)
 			{
 				for (const auto& Column:Columns)
 				{
 					if (Pass!=(Column.bImportant?0:1)) { continue; }
 					const bool BossHit=Boss && Boss->Id==Column.Id;
+					const bool Explain=Column.Rows[0].Note->PerkSource!=EPerkSource::None ||
+						(Column.Rows.Num()>1 && Column.Rows.ContainsByPredicate([](const FFigure& Row){ return Row.Style.Caption!=nullptr; }));
 					// A long chain can outgrow one free region. Exhaust smaller groups
 					// before skipping a row. Never cover a face or the fixed HUD.
 					for (int32 First=0;First<Column.Rows.Num();)
 					{
 						int32 Count=Column.Rows.Num()-First;
-						while (Count>0 && !PlaceColumn(Column,First,Count,BossHit)) { --Count; }
+						while (Count>0)
+						{
+							if (PlaceColumn(Column,First,Count,BossHit,Explain)) { break; }
+							if (Explain && PlaceColumn(Column,First,Count,BossHit,false)) { break; }
+							--Count;
+						}
 						First+=FMath::Max(1,Count);
 					}
 				}
@@ -1674,10 +1775,30 @@ namespace ShiftHUD
 		void FloorWarning()
 		{
 			const FThreatMap Map(S.Input,S.Flights);
+			if (Map.First!=INDEX_NONE || !R.Numbers.IsEmpty()) { ReserveFloorSignals(); }
 			if (Map.First==INDEX_NONE) { return; }
 			// Fixed world scale, up is the direction of the camera. The whole
 			// union matters when two drops overlap. Only the time bar shrinks.
-			const float B=H-165,L=X-99;
+			const float L=X-99;
+			float B=H-165,BestOverlap=TNumericLimits<float>::Max();
+			// Prefer the normal position, then lift off a visible rim. If all
+			// slots cross rings, expose as much of their boundary as possible.
+			for (float Offset:{0.f,-52.f,-104.f,86.f})
+			{
+				const float V=H-165+Offset;
+				const FBox2f Area(FVector2f(X-154,V-44),FVector2f(X+154,V+44));
+				if (Occupied.ContainsByPredicate([&Area](const FBox2f& Other){ return Area.Intersect(Other); }) ||
+					OtherParcel(INDEX_NONE,Area)) { continue; }
+				float Overlap=0.f;
+				for (const auto& Edge:FloorSignals)
+				{
+					if (!Area.Intersect(Edge)) { continue; }
+					Overlap+=(FMath::Min(Area.Max.X,Edge.Max.X)-FMath::Max(Area.Min.X,Edge.Min.X))*
+						(FMath::Min(Area.Max.Y,Edge.Max.Y)-FMath::Max(Area.Min.Y,Edge.Min.Y));
+				}
+				if (Overlap<BestOverlap) { BestOverlap=Overlap; B=V; }
+				if (Overlap==0.f) { break; }
+			}
 			Book(X,B,154,44,true);
 			Cut(X-147,B-42,294,84,Alpha(Navy,243),6);
 			Rect(L-38,B-38,76,76,Ink);
@@ -1735,169 +1856,25 @@ namespace ShiftHUD
 			Rect(X-45,B+13,170*Map.Remaining,6,Red);
 		}
 
-		void Receipt(bool InFlight,bool Continuous,bool Quick)
-		{
-			if (S.Current==ETool::Tide)
-			{
-				if (S.Refill<=0 && !S.bPending && S.Count()>0 && FirstFight())
-				{
-					Cut(X-235,H-104,470,54,Alpha(Navy,228),6);
-					Key(TEXT("WASD"),X-216,H-93,64);
-					Type(TEXT("移动"),X-144,H-79,17,Text);
-					Key(TEXT("左键"),X-82,H-93,52);
-					Type(TEXT("发射水龙卷"),X-19,H-79,17,Text);
-					Key(TEXT("R"),X+118,H-93,36,Navy,Mint);
-					Type(TEXT("换弹"),X+164,H-79,17,Text);
-				}
-				return;
-			}
-			const bool Ready=S.Playing() && !S.bPending && S.Count()>0 && S.Refill<=0 && S.SwitchDelay<=0;
-			const bool Unsettled=InFlight || Continuous || S.bPending;
-			int32 Stamps=0;
-			const int32 N=S.TotalMarked(&Stamps);
-			// Keep a live return receipt until another cast retires it.
-			if ((N>0 && Ready) || (Unsettled && (N>0 || (S.bPending && !S.bPendingAuto))))
-			{
-				// Count only live stamped parcels. An outgoing delivery can hit
-				// another parcel, miss or remove the last one before R settles.
-				Cut(X-209,H-109,418,62,Alpha(Navy,240),6);
-				if (Ready) { Key(TEXT("R"),X-191,H-94,42,Navy,Quick && !Continuous?Mint:Blue); }
-				else { for (int I=-1;I<=1;++I) { Rect(X-173+I*10,H-82,6,6,Dust); } }
-				const FString Marked=N>0?FString::Printf(TEXT("%d 个敌人  共%d层标记"),N,Stamps):FString(TEXT("暂无标记"));
-				Type(Marked,X-34,H-79,N>=10?17:19,Text,true);
-				if (Unsettled)
-				{
-					Perforate(X+67,H-95,36,Line,8,true);
-					if (S.bPending)
-					{
-						Type(S.bPendingAuto?TEXT("自动换弹"):TEXT("已按 R"),X+136,H-79,18,Dust,true);
-					}
-					else if (!Ready)
-					{
-						Type(TEXT("弹药用完"),X+136,H-79,18,Dust,true);
-					}
-					else
-					{
-						// A volley can leave a single clear frame before the next
-						// one. Keep its text steady. The line still tracks transit.
-						const bool ShowQuick=Quick;
-						const TCHAR* Prompt=ShowQuick?TEXT("可快速换弹"):TEXT("可提前按 R");
-						Type(Prompt,X+136,H-79,18,Dust,true);
-						Rect(X+91,H-66,90,3,InFlight?Blue:Line);
-					}
-				}
-				else if (Quick)
-				{
-					Cut(X+68,H-104,136,52,Mint,5);
-					Bold(TEXT("引爆＋快速换弹"),X+136,H-79,17,Navy,true);
-				}
-				else
-				{
-					Perforate(X+67,H-95,36,Line,8,true);
-					Type(S.Full()?TEXT("只引爆"):TEXT("引爆并换弹"),X+134,H-79,19,Dust,true);
-				}
-			}
-			else if (S.bLostBatch && S.Refill>0)
-			{
-				// No letter, chime or mint ink. The original request was
-				// accepted but the final delivery removed its recipients.
-				Cut(X-177,H-108,354,59,Alpha(Navy,228),6);
-				Type(TEXT("目标已被击败"),X-66,H-80,20,Text,true);
-				Perforate(X+25,H-95,34,Line,8,true);
-				Type(TEXT("只换弹"),X+96,H-80,20,Dust,true);
-			}
-			else if (R.Stamp>0)
-			{
-				const float Fade=FMath::Min(1.f,R.Stamp*5.f);
-				Cut(X-177,H-108,354,59,Alpha(Navy,228*Fade),6);
-				if (Fade>.45f) { PrintSprite(ShiftLetterpress::WingedMail,X-160,H-95,2.4f,Mint,C(14,165,182)); }
-				Type(FString::Printf(TEXT("已引爆   %d 个敌人   共 %d 层"),R.CurrentBatch,R.CurrentMarks),
-					X+34,H-80,20,Alpha(Mint,255*Fade),true);
-			}
-			else if (Ready && FirstFight())
-			{
-				Cut(X-201,H-104,402,54,Alpha(Navy,225),6);
-				Key(TEXT("WASD"),X-184,H-93,64);
-				Type(TEXT("移动"),X-110,H-79,17,Text);
-				Key(TEXT("左键"),X-53,H-93,52);
-				Type(TEXT("射击"),X+8,H-79,17,Text);
-				Key(TEXT("R"),X+54,H-93,36,Navy,Mint);
-				Type(TEXT("换弹并引爆"),X+101,H-79,17,Text);
-			}
-		}
-
-		bool CoversParcel(float A,float B,float HalfW,float HalfH) const
-		{
-			const FBox2f Area(FVector2f(A-HalfW,B-HalfH),FVector2f(A+HalfW,B+HalfH));
-			if (OtherParcel(INDEX_NONE,Area)) { return true; }
-			// Returned parcels can leave the simulation on the very frame that
-			// their envelope takes off. Keep that visible origin clear throughout
-			// the quick refill, even after the short return effect has faded.
-			if (S.bQuickRefill && S.bPostedInRefill)
-			{
-				// Labels in one batch are created on the same frame. Their age
-				// can differ from simulation time on a slow frame.
-				float Latest=MAX_flt;
-				for (const auto& N:R.Numbers) { if (N.bReturn) { Latest=FMath::Min(Latest,N.T); } }
-				for (const auto& N:R.Numbers)
-				{
-					if (!N.bReturn || N.T>Latest) { continue; }
-					const FVector Source=N.Point-FVector(0,0,25);
-					const FVector At=Canvas->Project(Source);
-					if (At.Z>0 && FMath::Abs(At.X/U-A)<HalfW+32 && FMath::Abs(At.Y/U-B)<HalfH+28 &&
-						S.Visible(S.Input.View,Source)) { return true; }
-				}
-			}
-			return false;
-		}
-
-		void QuickCue()
-		{
-			// Stick to one visible row. The bottom receipt remains authoritative
-			// if both sides are crowded, the boss is close or the row is offscreen.
-			if (FocusDistance==MAX_flt || VisibleParcels.ContainsByPredicate([this](const FSilhouette& V)
-				{ return V.Id==FocusId && V.SideSlot.IsSet(); })) { return; }
-			for (int Side:{1,-1})
-			{
-				const float A=FocusSlot.X+Side*128,B=FocusSlot.Y-1;
-				const FBox2f Prompt(FVector2f(A-61,B-22),FVector2f(A+61,B+22));
-				if (OverCrate(Prompt) || CoversParcel(A,B,61,22) || !Book(A,B,61,22)) { continue; }
-				Cut(A-58,B-19,116,38,Alpha(Navy,237),5);
-				Cut(A-53,B-15,31,29,Mint,3);
-				Type(TEXT("R"),A-38,B-1,18,Navy,true);
-				Bold(TEXT("引爆"),A-12,B-1,18,Mint);
-				Spark(A+39,B,3,Mint);
-				break;
-			}
-		}
-
-		void RefillNotice(float A,float B)
-		{
-			const bool Filling=S.Refill>0 && !S.bPending;
-			const C Accent=S.bQuickRefill?Mint:(S.Count()==0?Gold:Blue);
-			const TCHAR* Caption=TEXT("弹药用完，自动换弹");
-			if (S.bPending)
-			{
-				Caption=S.bPendingAuto?TEXT("攻击结束后自动换弹"):TEXT("已按 R，等待命中结果");
-			}
-			else if (S.bQuickRefill) { Caption=TEXT("快速换弹"); }
-			else if (S.Count()>0) { Caption=TEXT("普通换弹"); }
-			else if (Filling) { Caption=TEXT("自动换弹"); }
-			const float Half=Filling && S.Count()>0?86.f:111.f;
-			Cut(A-Half,B-20,Half*2,39,Alpha(Navy,237),5);
-			if (Filling)
-			{
-				Type(FString::Printf(TEXT("%s  %.2f 秒"),Caption,S.RefillSpan),A,B-3,18,Accent,true);
-				Rect(A-Half+4,B+14,Half*2-8,5,Line);
-				Rect(A-Half+4,B+14,(Half*2-8)*S.Progress(),5,Accent);
-			}
-			else { Type(Caption,A,B-2,18,Accent,true); }
-		}
-
-
 		bool FirstFight() const
 		{
-			return S.State==EState::Fight && S.Room==0 && S.Wave==0 && !S.Stats.Early && S.Age<18.f;
+			return S.State==EState::Fight && S.Room==0 && S.Wave==0 && S.Age<8.f &&
+				S.Refill<=0 && S.Count()>0 && S.Stats.Filled==0;
+		}
+
+		void OpeningControls()
+		{
+			if (!FirstFight()) { return; }
+			const float B=H-79;
+			if (OtherParcel(INDEX_NONE,FBox2f(FVector2f(X-207,B-27),FVector2f(X+207,B+27))) ||
+				!Book(X,B,207,27)) { return; }
+			Cut(X-207,B-27,414,54,Alpha(Navy,227),6);
+			Key(TEXT("WASD"),X-190,B-15,64);
+			Type(TEXT("移动"),X-115,B,17,Text);
+			Key(TEXT("左键"),X-51,B-15,52);
+			Type(TEXT("射击"),X+12,B,17,Text);
+			Key(TEXT("R"),X+82,B-15,36,Navy,Mint);
+			Type(TEXT("换弹"),X+129,B,17,Text);
 		}
 
 		const TCHAR* FightHint() const
@@ -1905,16 +1882,11 @@ namespace ShiftHUD
 			if (S.State!=EState::Fight) { return nullptr; }
 			if (S.Room==0)
 			{
-				if (!FirstFight() || S.bPending || S.Refill>0 || !S.Count()) { return nullptr; }
+				if (!FirstFight()) { return nullptr; }
 				if (S.Current==ETool::Tide)
 				{
-					if (S.Age>=8.f) { return nullptr; }
-					return S.Stats.Fired[int32(ETool::Tide)]?TEXT("水龙卷停下后会减速并持续伤害敌人"):
+					return S.Stats.Fired[int32(ETool::Tide)]?TEXT("水龙卷命中后停下，普通敌人会减速"):
 						TEXT("把水龙卷打在敌人前进的路上");
-				}
-				if (S.TotalMarked()>0)
-				{
-					return S.Full()?TEXT("按 R 引爆，追加伤害"):TEXT("按 R 换弹，打中过的敌人会再受一次伤害");
 				}
 				return S.Age<6.f?TEXT("击败两波敌人，瞄准脸上的白色弱点"):nullptr;
 			}
@@ -1925,6 +1897,12 @@ namespace ShiftHUD
 			return nullptr;
 		}
 
+		// Keep the impact and debris clear of wave notices. Reserve this space
+		// from the first frame so existing damage labels never jump on reveal.
+		static constexpr float NoticeY=82.f;
+		static constexpr float RewardY=NoticeY+61.f;
+		bool ClearNotice() const { return S.State==EState::Cleared || S.State==EState::Victory; }
+
 		void World()
 		{
 			ProjectParcels();
@@ -1932,7 +1910,6 @@ namespace ShiftHUD
 			const auto Aim=S.Aim();
 			const bool BoxHint=S.CanReachBox(Aim);
 			const bool Tide=S.Current==ETool::Tide;
-			const bool bRefillNotice=S.Playing() && S.SwitchDelay<=0 && (S.Refill>0 || S.bPending || S.Count()==0);
 			const bool bReach=Aim.Mob>=0;
 			const FParcel* Watched=Tide && S.Mobs.IsValidIndex(Aim.Mob)?&S.Mobs[Aim.Mob]:nullptr;
 			if (Tide && !Watched && R.bAssist && !BoxHint)
@@ -1944,44 +1921,19 @@ namespace ShiftHUD
 			const bool bCannotHit=Watched && !S.CanSweep(*Watched);
 			const double Range=SweepRange+VortexBaseRadius*(S.Has(EPerk::HeavyShot)?HeavyScale:1.f);
 			const bool bTooFar=bCannotHit && FVector::Distance(Watched->Center(),S.Input.Origin)>Range+Kind(Watched->Type).Radius*.6;
-			const bool InFlight=S.Playing() && S.InTransit();
-			// Input covers both manual and automatic casts. A held rapid volley
-			// can have sub-frame gaps. Do not flash the large green prompt in
-			// each gap. A released input and a clear route restore it immediately.
-			const bool Continuous=S.State==EState::Fight && S.Input.bFire && S.Interval()<=.16f &&
-				S.Wait>0 && S.Count()>0 && S.SwitchDelay<=0 && S.Refill<=0 && !S.bPending;
-			const bool Quick=!Tide && !InFlight && S.CanQuickRecall();
-			const bool bFast=Quick && !Continuous && !BoxHint && !bTooFar && !bRefillNotice;
-			if (PairOrder()) { Book(190,115,155,89,true); }
+			if (RushBonus()) { Book(190,115,155,89,true); }
 			else { Book(190,96,155,68,true); }
-			Book(W-195,84,165,56,true);
+			Book(W-204,84,168,56,true);
 			Book(198,H-140,170,119,true);
 			Book(W-197,H-105,170,82,true);
-			Book(X,H-81,FirstFight()?275:253,42,true);
 			Book(X,Y,42,42,true);
-			float PromptX=X,PromptY=Y+66;
-			if (BoxHint || bCannotHit || bRefillNotice)
-			{
-				if (bRefillNotice && S.Current==ETool::Gemini)
-				{
-					// Do not slide the bar across either coin as it leaves the hand.
-					PromptX=W-201;
-					PromptY=H-203;
-				}
-				else if (CoversParcel(X,PromptY,114,26))
-				{
-					PromptX=X+226;
-					if (CoversParcel(PromptX,PromptY,114,26)) { PromptX=W-201; PromptY=H-203; }
-				}
-				Book(PromptX,PromptY,114,26,true);
-			}
 			if (S.Boss()) { Book(X,72,270,44,true); }
-			if (S.State==EState::Cleared)
+			if (ClearNotice())
 			{
-				Book(X,Y-46,232,56,true);
-				if (PairOrder()) { Book(X,Y+32,145,23,true); }
+				Book(X,NoticeY,170,39,true);
+				if (S.bExpress) { Book(X,RewardY,140,23,true); }
 			}
-			else if (S.State==EState::Between) { Book(X,H*.33f,110,23,true); }
+			else if (S.State==EState::Between) { Book(X,NoticeY,110,23,true); }
 			else if (R.Banner>0 || FightHint()) { Book(X,146,235,22,true); }
 			if (R.Ouch>0)
 			{
@@ -2008,8 +1960,8 @@ namespace ShiftHUD
 			if (R.Flash>0) { Rect(0,0,W,H,Alpha(Blue,R.Flash*132)); }
 			FloorWarning();
 			Targets(Aim);
-			if (bFast) { QuickCue(); }
 			HitNumbers();
+			OpeningControls();
 
 			const C AimColor=bReach && !bCannotHit?Gold:Text;
 			const float Gap=(Tide?13.f:8.f)+8.f*FMath::Max(0.f,1-S.LastFire/.14f);
@@ -2033,14 +1985,20 @@ namespace ShiftHUD
 					Rect(X+Side*(31-10*T)-2,Y-6,4,12,Alpha(Mint,255*(1-T)));
 				}
 			}
-			if (bRefillNotice) { RefillNotice(PromptX,PromptY); }
-			else if (bCannotHit || BoxHint)
+			if (bCannotHit || BoxHint)
 			{
-				const float Half=bTooFar?106.f:107.f;
-				Cut(PromptX-Half,PromptY-19,Half*2,38,Alpha(Navy,232),5);
-				Type(bTooFar?TEXT("向前走  ·  最远 11 米"):(bCannotHit?TEXT("绕开掩体，再瞄准"):TEXT("打破黄箱，护盾 +10")),PromptX,PromptY-1,17,Gold,true);
+				// Drop secondary tips before covering a face, danger cue or hit.
+				const float B=Y+66;
+				for (float A:{X,X+226,X-226})
+				{
+					const FBox2f Area(FVector2f(A-114,B-26),FVector2f(A+114,B+26));
+					if (OtherParcel(INDEX_NONE,Area) || OverCrate(Area) || !Book(A,B,114,26)) { continue; }
+					Cut(A-107,B-19,214,38,Alpha(Navy,232),5);
+					const TCHAR* BoxText=S.Shield>=60?TEXT("黄箱   护盾已满"):TEXT("打破黄箱，补充护盾");
+					Type(bTooFar?TEXT("向前走  ·  最远 11 米"):(bCannotHit?TEXT("绕开掩体，再瞄准"):BoxText),A,B-1,17,Gold,true);
+					break;
+				}
 			}
-			Receipt(InFlight,Continuous,Quick);
 		}
 
 		void BannerLine(const FString& Value,float V,C Tone)
@@ -2053,20 +2011,24 @@ namespace ShiftHUD
 
 		void Notices()
 		{
-			if (S.State==EState::Cleared)
+			if (ClearNotice())
 			{
-				Cut(X-223,Y-95,446,97,Alpha(Navy,232),8);
-				PrintSprite(ShiftLetterpress::WingedMail,X-180,Y-76,4,Mint,C(23,148,172));
-				Bold(S.FirstWaveDraft()?TEXT("第 1 波已清空"):S.IsEndless()?TEXT("本波通过"):TEXT("本关通过"),X+53,Y-49,41,Mint,true);
-				if (PairOrder())
+				// The first wave opens its draft after only 0.45 seconds.
+				if (R.Elapsed<(S.FirstWaveDraft()?.15f:.19f)) { return; }
+				const TCHAR* Title=S.State==EState::Victory?TEXT("主线通关！"):
+					S.FirstWaveDraft()?TEXT("第 1 波已清空"):S.IsEndless()?TEXT("本波通过"):TEXT("本关通过");
+				Cut(X-162,NoticeY-33,324,66,Alpha(Navy,232),6);
+				PrintSprite(ShiftLetterpress::WingedMail,X-137,NoticeY-21,3,Mint,C(23,148,172));
+				Bold(Title,X+41,NoticeY,30,Mint,true);
+				if (S.bExpress)
 				{
-					Cut(X-136,Y+11,272,41,Gold,5);
-					Bold(FString::Printf(TEXT("挑战得分   +%d 分"),S.RushScore()),X,Y+31,20,Navy,true);
+					Cut(X-132,RewardY-19,264,38,Gold,5);
+					Bold(FString::Printf(TEXT("挑战得分   +%d 分"),S.RushScore()),X,RewardY,20,Navy,true);
 				}
 			}
 			else if (S.State==EState::Between)
 			{
-				Type(TEXT("下一波即将出现"),X,H*.33f,27,Mint,true,true);
+				if (R.Elapsed>=.19f) { BannerLine(TEXT("下一波即将出现"),NoticeY,Mint); }
 			}
 			else if (R.Banner>0)
 			{
@@ -2083,8 +2045,7 @@ namespace ShiftHUD
 			else if (S.State==EState::Lobby) { Lobby(); }
 			else if (!R.bPause && S.State==EState::Victory && R.Elapsed<.80f)
 			{
-				World(); Bars();
-				Type(TEXT("主线通关！"),X,H*.32f,38,Mint,true,true);
+				World(); Bars(); Notices();
 			}
 			else if (R.bPause || S.WonOrLost()) { Recap(); }
 			else if (S.State==EState::Choice) { Cards(); }

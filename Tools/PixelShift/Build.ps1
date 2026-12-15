@@ -55,13 +55,19 @@ try {
         $ShiftPassed=@($Result.tests | Where-Object { $_.fullTestPath -like 'PixelShift.*' -and $_.state -eq 'Success' }).Count
         $OriginalPassed=@($Result.tests | Where-Object { $_.fullTestPath -like 'Lyra.Recoil.*' -and $_.state -eq 'Success' }).Count
         $DirectPassed=@($Result.tests | Where-Object { $_.fullTestPath -like 'PixelShift.Direct.*' -and $_.state -eq 'Success' }).Count
-        if ($Result.failed -ne 0 -or $Result.succeededWithWarnings -ne 0 -or $ShiftPassed -lt 65 -or $OriginalPassed -lt 94 -or $DirectPassed -lt 18) {
+        if ($Result.failed -ne 0 -or $Result.succeededWithWarnings -ne 0 -or $ShiftPassed -lt 78 -or $OriginalPassed -lt 94 -or $DirectPassed -lt 22) {
             throw "Incomplete automation run. PixelShift=$ShiftPassed, Lyra.Recoil=$OriginalPassed"
         }
         foreach ($Name in 'Gear.RunWeaponLock','Rules.CampaignAndEndless','Rules.EndlessScaling',
                 'Direct.VortexPrecision','Direct.VortexCover','Direct.VortexIndependentTicks','Direct.VortexCoreAndSlow',
-                'Direct.GuidedVortex','Direct.TideStorm','Special.VortexCadence','Special.VortexReloadWindow',
-                'Direct.VortexArrival','Direct.VortexRim','Direct.VortexGuidedCore','Direct.VortexFeedback') {
+                'Direct.GuidedVortex','Direct.TideStorm','Gear.VortexCadence','Gear.VortexReloadWindow',
+                'Gear.ReloadOnly','Gear.ImmediateReload','Express.RedBeeFirst','Direct.GeminiBounce',
+                'Direct.FalconPierce','Pressure.EarlyRoomLedger','Automation.CargoSight',
+                'Direct.VortexArrival','Direct.VortexRim','Direct.VortexGuidedCore','Direct.VortexFeedback',
+                'Direct.VortexBrake','Pressure.AttackWindows','Pressure.CrabPursuit','Pressure.ExplosionOrigin',
+                'Direct.OpeningDamage','Direct.VortexScreen','Automation.ImpactMotion','Balance.VortexEdge',
+                'Direct.VortexBossSpread','Balance.PerkRoutes','Perks.NaturalOffers','Perks.Orbit',
+                'Perks.Trail','Perks.Drone','Perks.Thunder','Perks.FirstBossDraft') {
             if (@($Result.tests | Where-Object { $_.fullTestPath -eq "PixelShift.$Name" -and $_.state -eq 'Success' }).Count -ne 1) {
                 throw "Missing campaign test PixelShift.$Name"
             }
@@ -69,7 +75,16 @@ try {
         $Rows=@(Import-Csv -LiteralPath "$Out\Trials.csv")
         if ($Rows.Count -ne 180 -or 'port15' -notin $Rows[0].PSObject.Properties.Name -or
             'vortex_damage' -notin $Rows[0].PSObject.Properties.Name) { throw 'Expected 180 campaign trials with vortex data' }
+        foreach ($Field in 'damage_taken','stalls','explosions','crab_attacks','boss_attack_hits','rush_attack_damage',
+                'hurt1','taken_damage2','stalls3','bounce_hits','bounce_damage','first_hit_time','first_kill_time',
+                'orbit_hits','orbit_damage','trail_hits','trail_damage','thunder_hits','thunder_damage','drone_hits','drone_damage') {
+            if ($Field -notin $Rows[0].PSObject.Properties.Name) { throw "Missing pressure column $Field" }
+        }
         Write-Output "PixelShift=$ShiftPassed, Lyra.Recoil=$OriginalPassed"
+        $EdgeTrials=@(Import-Csv -LiteralPath "$Out\VortexEdge.csv")
+        if ($EdgeTrials.Count -ne 288) { throw 'Expected 288 paired vortex range trials' }
+        $Routes=@(Import-Csv -LiteralPath "$Out\PerkRoutes.csv")
+        if ($Routes.Count -ne 720) { throw 'Expected 720 matched perk route trials' }
     }
     if ($Step -in 'Validation','All') {
         & $Editor $Project -NoP4 -nullrhi -NoAsyncLoadingThread -unattended -nopause -nosound -nosplash -culture=en -PixelValidation "-ExecCmds=Automation RunTests PixelShift.Balance.Strategies" "-TestExit=Automation Test Queue Empty" "-ReportExportPath=$Out\AutomationValidation" "-abslog=$Out\Validation.log"
@@ -91,8 +106,8 @@ try {
         }
         foreach ($Pair in ($Rows | Group-Object strategy,seed)) {
             if ($Pair.Count -ne 2 -or $Pair.Group[0].requested_special -ne '-1' -or
-                [int]$Pair.Group[1].requested_special -notin 18,19,20 -or $Pair.Group[0].port1 -ne $Pair.Group[1].port1 -or
-                [int]$Pair.Group[0].opening -notin 15,16,17 -or $Pair.Group[0].opening -ne $Pair.Group[1].opening) {
+                [int]$Pair.Group[1].requested_special -notin 8,9,10 -or $Pair.Group[0].port1 -ne $Pair.Group[1].port1 -or
+                [int]$Pair.Group[0].opening -notin 5,6,7 -or $Pair.Group[0].opening -ne $Pair.Group[1].opening) {
                 throw "Mismatched pair $($Pair.Name)."
             }
         }
@@ -109,8 +124,8 @@ try {
         }
         foreach ($Pair in ($Rows | Group-Object strategy,seed,opening)) {
             if ($Pair.Count -ne 2 -or $Pair.Group[0].requested_special -ne '-1' -or
-                [int]$Pair.Group[1].requested_special -notin 18,19,20 -or $Pair.Group[0].port1 -ne $Pair.Group[1].port1 -or
-                $Pair.Group[0].first_card -ne $Pair.Group[1].first_card -or [int]$Pair.Group[0].opening -notin 15,16,17 -or
+                [int]$Pair.Group[1].requested_special -notin 8,9,10 -or $Pair.Group[0].port1 -ne $Pair.Group[1].port1 -or
+                $Pair.Group[0].first_card -ne $Pair.Group[1].first_card -or [int]$Pair.Group[0].opening -notin 5,6,7 -or
                 $Pair.Group[0].port2 -ne $Pair.Group[1].port2) { throw "Mismatched loadout $($Pair.Name)." }
         }
         Write-Output "Lineup comparisons passed: $($Rows.Count) simulation rows"

@@ -50,6 +50,7 @@ namespace ShiftSightTests
 		FParcel Front;
 		Front.Id=2;
 		Front.Type=EKind::Whale;
+		Front.MaxHP=Front.HP=Kind(Front.Type).Life;
 		Front.Pos=Ground+FVector(590,0,0);
 		Front.Action(EAct::Rest,3);
 		Runner.Pos=Ground+FVector(-152,54,0);
@@ -57,6 +58,23 @@ namespace ShiftSightTests
 		S.Input.Ray=(Front.Center()-S.Input.View).GetSafeNormal();
 		TestEqual(TEXT("camera pick reaches the visible parcel"),S.Aim().Mob,1);
 		TestTrue(TEXT("forward contact remains available"),S.CanSweep(S.Mobs[1]));
+		FSimulation Shot=S;
+		FInput Controls=Shot.Input;
+		Controls.bFire=true;
+		Shot.Tick(1.f/120.f,Controls);
+		Controls.bFire=false;
+		for (int32 I=0;I<84 && Shot.Stats.VortexHits==0;++I) { Shot.Tick(1.f/120.f,Controls); }
+		TestTrue(TEXT("the forward vortex hits only the visible target"),Shot.Stats.VortexHits==1 && Shot.Mobs.Num()==2 &&
+			Shot.Mobs[0].HP==Runner.HP && Shot.Mobs[1].HP<Front.HP);
+		FSimulation Fragile=S;
+		Fragile.Mobs[1].HP=1;
+		Controls.bFire=true;
+		Fragile.Tick(1.f/120.f,Controls);
+		Controls.bFire=false;
+		for (int32 I=0;I<84 && !Fragile.Stats.Kills;++I) { Fragile.Tick(1.f/120.f,Controls); }
+		TestTrue(TEXT("a defeated target leaves the obscuring runner unharmed"),
+			Fragile.Stats.Kills==1 && Fragile.Mobs.Num()==1 && Fragile.Mobs[0].Id==Runner.Id &&
+			Fragile.Mobs[0].HP==Runner.HP);
 
 		// No immunity or deletion for an attacking parcel which crosses the lens.
 		Runner.Origin=Ground+FVector(120,0,0);
