@@ -139,8 +139,15 @@ def check_draft(page):
         return cards.evaluate_all('buttons=>buttons.map(b=>Number(b.dataset.id))')
 
     library=page.locator('article[id^="card-"]')
-    assert library.count()==28
-    assert set(library.evaluate_all('a=>a.map(el=>el.id)'))=={f'card-{k}' for k in range(28)}
+    assert library.count()==31
+    assert set(library.evaluate_all('a=>a.map(el=>el.id)'))=={f'card-{k}' for k in range(31)}
+    rows=page.locator('#buffTable tbody tr')
+    assert rows.count()==31 and page.locator('#buffTable [data-cap="1"]').count()==6
+    assert rows.evaluate_all('nodes=>nodes.map(n=>Number(n.dataset.id))')==list(range(31))
+    assert page.locator('#qualityOdds tbody tr').evaluate_all(
+        'rows=>rows.map(row=>Array.from(row.cells).map(c=>c.textContent))'
+    )==[['青铜','60%','+1'],['白银','30%','+2'],['黄金','10%','+3']]
+    # The hands-on draft exercises below retain the original 28-card rules.
     assert not page.locator('#draftSpecial').count()
     builds=[19,10,20]
     openings=[5,6,7]
@@ -540,14 +547,15 @@ def check_reload(page):
 
 def check_ui_style(page):
     cards=page.locator('[data-card]').evaluate_all('nodes=>nodes.map(n=>Number(n.dataset.card))')
-    assert sorted(cards)==list(range(28)),cards
+    assert sorted(cards)==list(range(31)),cards
     inventory=page.locator('#inventory .slots button')
-    assert inventory.count()==28
+    assert inventory.count()==31
     names=inventory.all_inner_texts()
-    assert len(set(names))==28 and {'贯穿弹','弹跳弹'}.issubset(names)
+    assert len(set(names))==31 and {'贯穿弹','弹跳弹','召唤火力','召唤攻速','召唤跳弹'}.issubset(names)
     assert (set(SUPPORT.values()) | {'自动炮台'}).issubset(names)
     for card,sprite in ((8,'Pierce'),(9,'Bounce'),(20,'Turret'),(21,'Leech'),(22,'Frenzy'),
-                        (23,'Magazine'),(24,'Haste'),(25,'Thorns'),(26,'ShieldOrb'),(27,'Frost')):
+                        (23,'Magazine'),(24,'Haste'),(25,'Thorns'),(26,'ShieldOrb'),(27,'Frost'),
+                        (28,'SummonPower'),(29,'SummonHaste'),(30,'SummonBounce')):
         assert page.locator(f'[data-card="{card}"] [data-sprite="{sprite}"]').count()==1
     assert page.locator('#inventory .slots [data-sprite="Turret"]').count()==1
     guide=page.locator('#logic ~ dl.hit-guide')

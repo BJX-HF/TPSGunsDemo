@@ -25,7 +25,7 @@ try {
         Assert-PixelShiftStep 'LyraEditor'
     }
     if ($Step -in 'Art','All') {
-        foreach ($Asset in 'port_art','mascot_art','signal_art','crew_art') {
+        foreach ($Asset in 'port_art','mascot_art','signal_art','crew_art','boss_fx_art') {
             & 'D:\Blender\blender.exe' --background --factory-startup --python-exit-code 1 --python (Join-Path $PSScriptRoot "$Asset.py")
             Assert-PixelShiftStep $Asset
         }
@@ -35,6 +35,8 @@ try {
         Assert-PixelShiftStep 'Effect motifs, mesh, export and framing'
         & 'D:\Blender\blender.exe' --background (Join-Path $Root 'SourceArt\PixelShift\Crew.blend') --python-exit-code 1 --python (Join-Path $PSScriptRoot 'audit_crew.py')
         Assert-PixelShiftStep 'Enemy and ally models, pivots and export'
+        & 'D:\Blender\blender.exe' --background --factory-startup --disable-autoexec (Join-Path $Root 'SourceArt\PixelShift\BossFX.blend') --python-exit-code 1 --python (Join-Path $PSScriptRoot 'audit_boss_fx.py')
+        Assert-PixelShiftStep 'Boss attack models, pivots and export'
         python -X utf8 -B (Join-Path $PSScriptRoot 'audit_act.py')
         Assert-PixelShiftStep 'Campaign layouts and scenery'
         python (Join-Path $PSScriptRoot 'sound.py')

@@ -12,6 +12,7 @@ namespace Shift
 	// Shared by the boss tells, the live hazard and the ground projection.
 	constexpr float LowHeight=40.f, LowHalfWidth=50.f, LowJumpZ=160.f;
 	constexpr float LowSweepRange=2400.f, LowSweepHalfAngle=55.f;
+	constexpr float PressFollowupDelay=.24f;
 	constexpr float ShockRingRange=3240.f, ShockRingSpeed=900.f, RingGapHalfAngle=30.f;
 	constexpr float ShotSpeed=16500.f;
 	constexpr float CoinSpeed=3400.f;
@@ -66,9 +67,20 @@ namespace Shift
 	constexpr int32 MaxDrones=5, MaxArcs=5, MaxTurrets=10;
 	constexpr int32 MaxLeech=3, MaxFrenzy=3, MaxMagazine=4, MaxHaste=5;
 	constexpr int32 MaxThorns=3, MaxShieldOrb=3, MaxFrost=3;
+	constexpr int32 MaxSummonPower=5, MaxSummonHaste=5, MaxSummonBounce=3;
 	enum class EKind : uint8 { Runner, Bee, Whale, Crab, Boss, Rush, Skater, Fork, Ram };
 	constexpr int32 KindCount=int32(EKind::Ram)+1;
 	enum class EBossForm : uint8 { Sorter, Press, Overlord };
+	enum class EBossMove : uint8
+	{
+		None, SorterFan, SorterRow, PressFan, PressLine, PressSweep, OverlordFan, OverlordCross, OverlordRing
+	};
+	struct FBossRay
+	{
+		float Yaw;
+		bool bFollowup=false;
+	};
+	using FBossRays=TArray<FBossRay,TInlineAllocator<20>>;
 	enum class EFormation : uint8 { Standard, Column, Pincer, Escort };
 	EFormation FormationFor(int32 Seed,int32 Room,int32 Wave);
 	enum class ESupply : uint8 { None, Health, Shield, Blast, Pulse };
@@ -80,9 +92,9 @@ namespace Shift
 	{
 		Fire, Miss, Guard, Hurt, Hit, Core, Burst, Kill, BoxHit, Open, Reload, Switch,
 		Wave, Telegraph, Dash, Bee, Land, Alarm, Clear, Lose, Win, Pick, Sort, Start, Explosion, Thunder,
-		SupplyDrop, SupplyLand, Intercept, Freeze, OrbDrop, OrbPickup, WeaponDrop, Leech
+		SupplyDrop, SupplyLand, Intercept, Freeze, OrbDrop, OrbPickup, WeaponDrop, Leech, BossContact
 	};
-	enum class ELink : uint8 { None, Fork, Splash, Intercept };
+	enum class ELink : uint8 { None, Fork, Splash, Intercept, SummonBounce };
 	enum class EPerkSource : uint8 { None, Orbit, Trail, Thunder, Drone, Turret, Thorns };
 	enum class EPerk : uint8
 	{
@@ -90,10 +102,11 @@ namespace Shift
 		SplitShot, HeavyShot, SeekingShot,
 		Pierce, Bounce,
 		Arc, DeathBurst, Barrier, Power, Precision, Repair, Orbit, Trail, Thunder, Drone, Turret,
-		Leech, Frenzy, Magazine, Haste, Thorns, ShieldOrb, Frost
+		Leech, Frenzy, Magazine, Haste, Thorns, ShieldOrb, Frost,
+		SummonPower, SummonHaste, SummonBounce
 	};
-	constexpr int32 CardCount=int32(EPerk::Frost)+1;
-	static_assert(int32(EPerk::Orbit)==16 && int32(EPerk::Leech)==21 && CardCount==28);
+	constexpr int32 CardCount=int32(EPerk::SummonBounce)+1;
+	static_assert(int32(EPerk::Orbit)==16 && int32(EPerk::Leech)==21 && int32(EPerk::Frost)==27 && CardCount==31);
 	int32 OpeningId(int32 Seed,int32 Slot);
 	constexpr int32 RankLimit(int32 Id)
 	{
@@ -116,6 +129,9 @@ namespace Shift
 		case EPerk::Thorns: return MaxThorns;
 		case EPerk::ShieldOrb: return MaxShieldOrb;
 		case EPerk::Frost: return MaxFrost;
+		case EPerk::SummonPower: return MaxSummonPower;
+		case EPerk::SummonHaste: return MaxSummonHaste;
+		case EPerk::SummonBounce: return MaxSummonBounce;
 		case EPerk::Night:
 		case EPerk::DeathBurst:
 		case EPerk::Power:
@@ -254,6 +270,10 @@ namespace Shift
 		bool Alive() const { return HP>0; }
 		bool IsCharger() const { return Type==EKind::Runner || Type==EKind::Crab || Type==EKind::Skater || Type==EKind::Ram; }
 		bool IsDropAttack() const;
+		EBossMove BossMove() const;
+		FBossRays BossRays(bool bRage) const;
+		FVector BoltAxis(float YawOffset) const;
+		FVector DropAxis() const;
 		bool IsLowSweep() const { return Type==EKind::Boss && BossForm==EBossForm::Press && Shots%3==2; }
 		bool IsShockRing() const { return Type==EKind::Boss && BossForm==EBossForm::Overlord && Shots%4==3; }
 		int32 PatternIndex() const { return BossForm==EBossForm::Overlord?Shots-Shots/4:Shots; }
@@ -346,6 +366,8 @@ namespace Shift
 		int32 PierceLeft=0, BounceLeft=0;
 		int32 SplitSlot=INDEX_NONE;
 		int32 Contacts=0;
+		EBossMove BossMove=EBossMove::None;
+		bool bFollowup=false;
 		bool PlayerCast() const { return Type==EShot::Shot || Type==EShot::Coin || Type==EShot::Wave; }
 		bool Crossed(int32 Key) const
 		{
@@ -381,6 +403,8 @@ namespace Shift
 		ESupply Supply=ESupply::None;
 		float Heal=0, ShieldGain=0;
 		ELink Link=ELink::None;
+		EBossMove BossMove=EBossMove::None;
+		bool bFollowup=false;
 	};
 
 	struct FFirePatch
@@ -404,6 +428,7 @@ namespace Shift
 		TOptional<FVector> TwinLeft;
 		TOptional<FVector> TwinRight;
 		bool bFire=false;
+		bool bDodging=false;
 	};
 
 	struct FShotRadii
@@ -497,6 +522,17 @@ namespace Shift
 		FStats() { for (int32& Pick:Cards) { Pick=INDEX_NONE; } }
 	};
 
+#if !UE_BUILD_SHIPPING
+	struct FGMState
+	{
+		bool bActive=false, bFrozen=false, bInfinite=false;
+		float GrantedShield=0;
+		double Damage=0., Seconds=0.;
+		double DPS() const { return Seconds>0.?Damage/Seconds:0.; }
+		void ResetMeter() { Damage=Seconds=0.; }
+	};
+#endif
+
 	/** No actors, rendering, frame-rate-dependent RNG or UI state in this type. */
 	struct FSimulation
 	{
@@ -512,6 +548,7 @@ namespace Shift
 		int32 Rerolls=0;
 		int32 Ammo[3]={18,2,6};
 		int32 Offer[3]={INDEX_NONE,INDEX_NONE,INDEX_NONE};
+		int32 OfferRanks[3]={1,1,1};
 		uint32 SeenMask=0;
 		TArray<int32> Owned;
 		int32 ExtraRanks[CardCount]={};
@@ -562,8 +599,34 @@ namespace Shift
 		int32 DroneCount() const { return FMath::Min(MaxDrones,Rank(EPerk::Drone)); }
 		int32 ArcCount() const { return FMath::Min(MaxArcs,Rank(EPerk::Arc)); }
 		int32 TurretCount() const { return FMath::Min(MaxTurrets,Rank(EPerk::Turret)); }
+		float SummonScale() const { return 1.f+.25f*Rank(EPerk::SummonPower); }
+		float SummonSpeed() const { return 1.f+.20f*Rank(EPerk::SummonHaste); }
 		FVector DronePoint(int32 Slot=0) const;
 
+#if !UE_BUILD_SHIPPING
+		FGMState GM;
+		void StartGM(int32 InSeed,ETool Initial);
+		bool GMRank(int32 Id,int32 Delta);
+		bool GMEquip(ETool Device);
+		bool GMSpawn(EKind Type,EBossForm Form=EBossForm::Sorter);
+		void GMClear();
+		bool GMRevive();
+#endif
+		float AppliedDamage(const FParcel& Target,float Amount) const
+		{
+#if !UE_BUILD_SHIPPING
+			if (GM.bActive && GM.bInfinite) { return Amount; }
+#endif
+			return FMath::Min(Target.HP,Amount);
+		}
+		bool InGM() const
+		{
+#if !UE_BUILD_SHIPPING
+			return GM.bActive;
+#else
+			return false;
+#endif
+		}
 		void Start(int32 InSeed, ETool Initial,bool bPreview=false);
 		bool IsEndless() const { return Room>=CampaignRooms; }
 		int32 EndlessWave() const { return IsEndless()?Room-CampaignRooms+1:0; }
@@ -592,6 +655,7 @@ namespace Shift
 		bool CanReroll() const;
 		bool Reroll();
 		bool Choose(int32 Which);
+		int32 OfferGain(int32 Slot) const;
 		int32 DraftWeight(EPerk Perk) const;
 		const TCHAR* ComboHint(int32 Candidate) const;
 		bool Has(EPerk P) const { return Owned.Contains(int32(P)); }
@@ -624,6 +688,8 @@ namespace Shift
 		bool Visible(const FVector& From, const FVector& To) const;
 		const FParcel* Boss() const;
 		float LowReach(const FParcel& P,float WorldYaw) const;
+		void BossRayEnds(const FParcel& P,TArray<FVector>& Out) const;
+		float BoltReach(const FVector& From,const FVector& UnitAxis) const;
 		static bool TraceBlock(const FVector& From,const FVector& To,const FBlock& B,float Expand,float& Distance);
 		static bool Passable(const FVector& P,float Radius,const TArray<FBlock>& Walls);
 		FVector Route(const FVector& From,const FVector& To,float Radius) const;
@@ -685,7 +751,9 @@ namespace Shift
 		friend int32 OpeningId(int32 Seed,int32 Slot);
 		void BeginDraft();
 		void OfferCards();
-		void ApplyCard(int32 Id);
+		void RollRanks();
+		void GrantRanks(int32 Id,int32 Gain);
+		void ApplyCard(int32 Id,int32 Gain);
 		void SpawnWave();
 		bool HoldingFirstBatch() const { return !bShowroom && Room==0 && Wave==0 && Stats.OpeningCard==INDEX_NONE; }
 		void NextBatch();
@@ -693,6 +761,7 @@ namespace Shift
 		bool FindFront(const FVector& Ground,const FVector& Inward,double Sign,FVector (&Out)[3]) const;
 		bool EntryClear(EKind Type,const FVector& P,float Distance) const;
 		bool AddMob(EKind Type,FVector Requested,bool bExact=false);
+		void InitMob(EKind Type,FVector Position,FRandomStream& Random);
 		void CheckBoss();
 		void SpawnBolt(const FParcel& P,float Angle);
 		void SpawnDrop(const FParcel& P,const FVector& Landing);

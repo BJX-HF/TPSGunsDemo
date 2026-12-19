@@ -948,23 +948,33 @@ namespace ShiftInk
 		}
 	}
 
+	#include "ShiftBossArt.h"
+
 	void DrawLowBands(FPixelRun& Run)
 	{
-		using Phase=FShiftLowBand::EPhase;
 		Run.LowBands.Reset();
-		for (const FParcel& P:Run.Sim.Mobs) { LowBandsFor(Run.Sim,P,Run.LowBands); }
-		for (const auto& Band:Run.LowBands)
+		for (const FParcel& P:Run.Sim.Mobs)
 		{
-			const FVector Delta=Band.B-Band.A;
-			const FVector At=(Band.A+Band.B)*.5;
-			const bool Active=Band.Phase==Phase::Live;
-			const auto Face=Delta.Rotation();
-			Run.Mark(TEXT("Chip"),At,FVector(Delta.Size(),Band.Width,3.),Active?Red:Band.Phase==Phase::Lead?Honey:Amber,Face);
-			if (Active)
+			const int32 First=Run.LowBands.Num();
+			LowBandsFor(Run.Sim,P,Run.LowBands);
+			for (int32 I=First;I<Run.LowBands.Num();++I)
 			{
-				Run.Mark(TEXT("Chip"),At+FVector(0,0,LowHeight-4.),FVector(Delta.Size(),16.,13.),Honey,Face);
+				BossArt::Band(Run,P,Run.LowBands[I],P.Progress());
 			}
 		}
+	}
+
+	static FShiftBurst BossImpact(const FFeedback& Hit)
+	{
+		FShiftBurst B;
+		B.Form=FShiftBurst::EForm::BossImpact;
+		B.BossMove=Hit.BossMove;
+		B.Pos=Hit.Pos;
+		B.Velocity=Hit.End;
+		B.bSecondary=Hit.bFollowup;
+		B.End=Hit.What==EPulse::Land?.21f:
+			(Hit.BossMove==EBossMove::PressSweep || Hit.BossMove==EBossMove::OverlordRing)?.14f:.13f;
+		return B;
 	}
 
 	bool FloorWarning(const FPixelRun& Run,const FVector& At)
@@ -1300,6 +1310,62 @@ namespace ShiftInk
 }
 
 #if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftBossFXMapping,"PixelShift.Feedback.BossFXMapping",
+	EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+
+bool FShiftBossFXMapping::RunTest(const FString&)
+{
+	using namespace ShiftInk;
+	TSet<FName> Heads, Tells, Contacts;
+	for (const auto Move:{EBossMove::SorterFan,EBossMove::PressFan,EBossMove::OverlordFan,
+		EBossMove::SorterRow,EBossMove::PressLine,EBossMove::OverlordCross,EBossMove::PressSweep,EBossMove::OverlordRing})
+	{
+		const bool Drop=BossArt::IsDrop(Move);
+		const bool Low=Move==EBossMove::PressSweep || Move==EBossMove::OverlordRing;
+		for (bool Held:{false,true})
+		{
+			if (Held && Move!=EBossMove::PressFan) { continue; }
+			const FVector At(76,121,40), Axis(0,1,0);
+			FFeedback Hit{Drop?EPulse::Land:EPulse::BossContact,At,Axis,41,0,EKind::Boss,ETool::Tide};
+			Hit.BossMove=Move;
+			Hit.bFollowup=Held;
+			const FShiftBurst B=BossImpact(Hit);
+			TestTrue(TEXT("Contact preserves the flight identity, point, axis and release"),
+				B.Form==EForm::BossImpact && B.Pos==At && B.Velocity==Axis && B.BossMove==Move &&
+				B.bSecondary==Held && B.End==(Drop?.21f:Low?.14f:.13f));
+			if (Low) { continue; }
+			if (Drop)
+			{
+				const auto Art=BossArt::DropLook(Move);
+				Heads.Add(Art.Body); Tells.Add(Art.Aim); Contacts.Add(Art.Break);
+			}
+			else
+			{
+				const auto Art=BossArt::ShotLook(Move,Held);
+				Heads.Add(Art.Body); Tells.Add(Art.Sight); Contacts.Add(Art.Break);
+			}
+		}
+	}
+	TestTrue(TEXT("Seven distinct heads, tells and contacts including the second press salvo"),
+		Heads.Num()==7 && Tells.Num()==7 && Contacts.Num()==7);
+	FParcel P;
+	P.Type=EKind::Boss;
+	P.BossForm=EBossForm::Overlord;
+	P.Origin=FVector(-200,150,0);
+	for (const int32 Shot:{3,7})
+	{
+		P.Shots=Shot;
+		P.Yaw=178.f;
+		for (const float ShiftAngle:{-30.f,0.f,30.f,47.f})
+		{
+			const FVector Point=P.Origin+FRotator(0,P.GapYaw()+ShiftAngle,0).Vector()*810.;
+			TestEqual(TEXT("Only the true opening gets end caps, never a cover cut"),
+				BossArt::GapEdge(P,Point),FMath::Abs(ShiftAngle)==30.f);
+		}
+	}
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftGeminiFootprint,"PixelShift.Feedback.GeminiFootprint",
 	EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 
@@ -1704,6 +1770,7 @@ void FPixelRun::Trail(float Dt)
 		else if (B.Form==EForm::PulseZone || B.Form==EForm::BlastZone) { Cost+=B.Path.Num()+12; }
 		else if (B.Form==EForm::CoinSplash) { Cost+=48; }
 		else if (B.Form==EForm::Dispel) { Cost+=1; }
+		else if (B.Form==EForm::BossImpact) { Cost+=1; }
 		else if (B.Form==EForm::Arc) { Cost+=14; }
 		else if (B.Form==EForm::Thunder) { Cost+=7; }
 		else if (B.Form==EForm::Spread) { Cost+=3; }
@@ -1733,6 +1800,7 @@ void FPixelRun::Trail(float Dt)
 		{
 			case EForm::Launch: Launch(*this,B,T); break;
 			case EForm::Contact: Contact(*this,B,T,Compact); break;
+			case EForm::BossImpact: BossArt::Impact(*this,B.BossMove,B.Pos,B.Velocity,T,Compact,B.bSecondary); break;
 			case EForm::Wake: Wake(*this,B,T,Compact); break;
 			case EForm::Pierce: Pierce(*this,B,T); break;
 			case EForm::Bounce: Bounce(*this,B,T,Compact); break;
@@ -1805,7 +1873,7 @@ void FPixelRun::Trail(float Dt)
 		for (auto& B:Particles)
 		{
 			if (B.Form==EForm::Fragment) { continue; }
-			const bool Immediate=B.Form==EForm::Launch || B.Form==EForm::Hurt || B.Form==EForm::Block ||
+			const bool Immediate=B.Form==EForm::Launch || B.Form==EForm::Hurt || B.Form==EForm::Block || B.Form==EForm::BossImpact ||
 				(B.Form==EForm::Ring && B.Ink==Red);
 			const bool Strike=B.Form==EForm::Arc || B.Form==EForm::Blast || B.Form==EForm::Bounce ||
 				B.Form==EForm::PulseZone || B.Form==EForm::BlastZone ||
@@ -1846,9 +1914,15 @@ void FPixelRun::RenderSignals()
 	const FName Disc(TEXT("Radius"));
 	// Reserve visible warnings before drawing friendly shots or debris.
 	DrawLowBands(*this);
+	TArray<FVector> Rays;
 	for (const auto& P:Sim.Mobs)
 	{
-		if (P.Act==EAct::Arrive)
+		if (P.Type==EKind::Boss && P.Alive() && (P.Act==EAct::Tell || P.Act==EAct::Cast))
+		{
+			Sim.BossRayEnds(P,Rays);
+			BossArt::Tell(*this,P,Rays);
+		}
+		else if (P.Act==EAct::Arrive)
 		{
 			const float Scale=Kind(P.Type).Radius*.0135f;
 			Mark(Dots,P.Pos+FVector(0,0,4),FVector(Scale,Scale,1.4),Amber,FRotator(0,P.Age*165,0));
@@ -1925,7 +1999,13 @@ void FPixelRun::RenderSignals()
 	for (bool Friendly:{false,true})
 	for (const auto& F:Sim.Flights)
 	{
-		if (F.Delay>0.f || F.PlayerCast()!=Friendly) { continue; }
+		if (F.PlayerCast()!=Friendly || F.Life<=0.f) { continue; }
+		if (F.BossMove!=EBossMove::None)
+		{
+			BossArt::Flight(*this,F,Dense);
+			continue;
+		}
+		if (F.Delay>0.f) { continue; }
 		if (!F.bStationary && !F.bBounced) { SampleWake(Particles,F); }
 		if (F.Type==EShot::Drop)
 		{
@@ -2381,11 +2461,11 @@ void FPixelRun::ProcessEvents()
 							break;
 						case EPerkSource::Drone:
 							Duration=.115f;
-							if (E.Link!=ELink::Fork) { Sfx(TEXT("Bot"),.21f,1.03f+.024f*E.EffectId,.135f); }
+							if (E.Link==ELink::None) { Sfx(TEXT("Bot"),.21f,1.03f+.024f*E.EffectId,.135f); }
 							break;
 						case EPerkSource::Turret:
 							Duration=.135f;
-							if (E.Link==ELink::Fork) { break; }
+							if (E.Link!=ELink::None) { break; }
 							Sfx(TEXT("Bot"),.24f,.70f,.095f);
 							Sfx(TEXT("Tap"),.14f,1.15f,.12f);
 							break;
@@ -2403,7 +2483,7 @@ void FPixelRun::ProcessEvents()
 					})) { break; }
 					auto& Impact=Particles.AddDefaulted_GetRef();
 					Impact.Form=EForm::PerkHit;
-					Impact.bSecondary=E.Link==ELink::Fork;
+					Impact.bSecondary=E.Link==ELink::Fork || E.Link==ELink::SummonBounce;
 					Impact.PerkSource=E.PerkSource;
 					Impact.Recipient=E.Who;
 					Impact.Emitter=E.EffectId;
@@ -2659,9 +2739,20 @@ void FPixelRun::ProcessEvents()
 				if (E.Source==EKind::Boss) { Sfx(TEXT("Dash"),.58f,.78f,0.f); }
 				else { Sfx(TEXT("Dash"),.4f*E.Amount,1,.23f); }
 				break;
-			case EPulse::Bee: Sfx(TEXT("Beep"),.32f,1,.15f); break;
+			case EPulse::Bee:
+				if (E.bFollowup) { Sfx(TEXT("Tap"),.39f,.82f,.12f); }
+				else { Sfx(TEXT("Beep"),.32f,1,.15f); }
+				break;
+			case EPulse::BossContact:
+				Particles.Add(BossImpact(E));
+				break;
 			case EPulse::Land:
-				if (E.Who<0)
+				if (E.BossMove!=EBossMove::None)
+				{
+					Particles.Add(BossImpact(E));
+					Sfx(TEXT("Slam"),.41f,.94f,.15f);
+				}
+				else if (E.Who<0)
 				{
 					const double Radius=CoinSection(E);
 					if (Radius>0.)

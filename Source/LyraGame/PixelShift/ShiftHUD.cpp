@@ -1,6 +1,7 @@
 #include "PixelRun.h"
 #include "PixelShiftPlayer.h"
 #include "ShiftHUDIcons.h"
+#include "ShiftGMPanel.h"
 #include "ShiftAnkaNotice.h"
 #include "ShiftStorySprites.h"
 #include "ShiftThreatMap.h"
@@ -159,8 +160,11 @@ namespace ShiftHUD
 			case EPerk::Thorns:
 			case EPerk::ShieldOrb: return Mint;
 			case EPerk::Leech:
+			case EPerk::SummonPower:
 			case EPerk::Frenzy: return Coral;
+			case EPerk::SummonBounce:
 			case EPerk::Frost: return Blue;
+			case EPerk::SummonHaste:
 			case EPerk::Magazine:
 			case EPerk::Haste:
 			case EPerk::DeathBurst: return Gold;
@@ -190,7 +194,8 @@ namespace ShiftHUD
 			&ShiftLetterpress::Orbit,&ShiftLetterpress::Trail,&ShiftLetterpress::Thunder,&ShiftLetterpress::Drone,
 			&ShiftLetterpress::Turret,&ShiftLetterpress::Leech,&ShiftLetterpress::Frenzy,
 			&ShiftLetterpress::Magazine,&ShiftLetterpress::Haste,&ShiftLetterpress::Thorns,
-			&ShiftLetterpress::ShieldOrb,&ShiftLetterpress::Frost
+			&ShiftLetterpress::ShieldOrb,&ShiftLetterpress::Frost,
+			&ShiftLetterpress::SummonPower,&ShiftLetterpress::SummonHaste,&ShiftLetterpress::SummonBounce
 		};
 		static_assert(UE_ARRAY_COUNT(Prints)==CardCount);
 		return Id>=0 && Id<CardCount?*Prints[Id]:ShiftLetterpress::WingedMail;
@@ -729,18 +734,26 @@ namespace ShiftHUD
 		}
 		// Drafts show the exact change from this loadout. Inventory views
 		// deliberately report the current state without adding another rank.
-		static FLines CardLines(const FSimulation& Run,int32 Id,bool Offer)
+		static FLines CardLines(const FSimulation& Run,int32 Id,bool Offer,int32 OfferedGain=1)
 		{
 			const auto& Data=Card(Id);
 			const auto Perk=EPerk(Id);
 			const int32 Rank=Run.Rank(Perk);
-			const int32 NextRank=FMath::Min(Rank+1,RankLimit(Id));
+			const int32 Gain=Offer?FMath::Clamp(OfferedGain,0,RankLimit(Id)-Rank):0;
+			const int32 NextRank=Rank+Gain;
 			auto Change=[Offer](int32 Before,int32 After)
 			{
 				return Offer?FString::Printf(TEXT("%d → %d"),Before,After):Number(Before);
 			};
 			switch (Perk)
 			{
+				case EPerk::SummonPower:
+					return {TEXT("支援机和炮台生效"),TEXT("召唤伤害  +")+Change(25*Rank,25*NextRank)+TEXT("%")};
+				case EPerk::SummonHaste:
+					return {TEXT("支援机和炮台生效"),TEXT("召唤攻速  +")+Change(20*Rank,20*NextRank)+TEXT("%")};
+				case EPerk::SummonBounce:
+					return {TEXT("支援机和炮台，6 米内弹跳"),
+						TEXT("每跳保留 50%    最多 ")+Change(Rank,NextRank)+TEXT(" 次")};
 				case EPerk::Leech:
 				{
 					auto Portion=[](int32 Level){ return FString::Printf(TEXT("%.1f%%"),Level*.5f); };
@@ -753,7 +766,7 @@ namespace ShiftHUD
 				case EPerk::Magazine:
 				{
 					const int32 Capacity=Run.Capacity();
-					return {Offer?TEXT("弹容加基础值的 50%，立刻补入"):TEXT("每级增加 50% 基础弹容"),
+					return {Offer?FString::Printf(TEXT("弹容加基础值的 %d%%，立刻补入"),50*Gain):FString(TEXT("每级增加 50% 基础弹容")),
 						TEXT("弹容  ")+Change(Capacity,Capacity+(NextRank-Rank)*Tool(Run.Current).Capacity/2)+TEXT(" 发")};
 				}
 				case EPerk::Haste:
@@ -767,37 +780,38 @@ namespace ShiftHUD
 				case EPerk::Night:
 				{
 					const int32 Full=FMath::CeilToInt(Run.MaxHP);
-					return {Offer?TEXT("同时恢复 35 点生命"):TEXT("获得时恢复生命"),
-						TEXT("生命上限  ")+Change(Full,Full+35)};
+					return {Offer?FString::Printf(TEXT("同时恢复 %d 点生命"),35*Gain):FString(TEXT("获得时恢复生命")),
+						TEXT("生命上限  ")+Change(Full,Full+35*Gain)};
 				}
 				case EPerk::DeathBurst:
-					return {TEXT("击败敌人时炸伤周围 3 米"),TEXT("爆炸伤害  ")+Change(Rank*60,(Rank+1)*60)};
+					return {TEXT("击败敌人时炸伤周围 3 米"),TEXT("爆炸伤害  ")+Change(Rank*60,NextRank*60)};
 				case EPerk::Repair:
-					return {TEXT("过关时恢复生命"),TEXT("恢复量  ")+Change(Rank*6,(Rank+1)*6)};
+					return {TEXT("过关时恢复生命"),TEXT("恢复量  ")+Change(Rank*6,NextRank*6)};
 				case EPerk::Power:
-					return {TEXT("提高直击伤害"),Offer?FString::Printf(TEXT("加成  +%d%% → +%d%%"),Rank*15,(Rank+1)*15):
+					return {TEXT("提高直击伤害"),Offer?FString::Printf(TEXT("加成  +%d%% → +%d%%"),Rank*15,NextRank*15):
 						FString::Printf(TEXT("伤害加成  +%d%%"),Rank*15)};
 				case EPerk::Precision:
-					return {TEXT("命中白色弱点时额外增伤"),Offer?FString::Printf(TEXT("加成  +%d%% → +%d%%"),Rank*35,(Rank+1)*35):
+					return {TEXT("命中白色弱点时额外增伤"),Offer?FString::Printf(TEXT("加成  +%d%% → +%d%%"),Rank*35,NextRank*35):
 						FString::Printf(TEXT("额外加成  +%d%%"),Rank*35)};
 				case EPerk::Drone:
 					return {TEXT("跟随你，自动射击 12 米内敌人"),
-						TEXT("无人机  ")+Change(Run.DroneCount(),FMath::Min(Run.DroneCount()+1,MaxDrones))+TEXT(" 架")};
+						TEXT("无人机  ")+Change(Run.DroneCount(),NextRank)+TEXT(" 架")};
 				case EPerk::Arc:
 					return {TEXT("命中后电击 6 米内的下个敌人"),
-						TEXT("最多连跳  ")+Change(Run.ArcCount(),FMath::Min(Run.ArcCount()+1,MaxArcs))+TEXT(" 次")};
+						TEXT("最多连跳  ")+Change(Run.ArcCount(),NextRank)+TEXT(" 次")};
 				case EPerk::Thunder:
 				{
 					auto Radius=[](int32 Level){ return Points(FMath::RoundToInt(ThunderReach(Level))); };
 					auto Percent=[](int32 Level){ return FMath::RoundToInt(ThunderScale(Level)*100.f); };
 					if (!Offer || Rank==0)
 					{
-						return {TEXT("主弹命中弱点，落雷半径 ")+Radius(FMath::Max(1,Rank))+TEXT(" 米"),
-							FString::Printf(TEXT("造成主弹伤害的 %d%%"),Percent(FMath::Max(1,Rank)))};
+						const int32 Level=FMath::Max(1,NextRank);
+						return {TEXT("主弹命中弱点，落雷半径 ")+Radius(Level)+TEXT(" 米"),
+							FString::Printf(TEXT("造成主弹伤害的 %d%%"),Percent(Level))};
 					}
-					const FString Now=Radius(Rank),After=Radius(Rank+1);
+					const FString Now=Radius(Rank),After=Radius(NextRank);
 					return {TEXT("落雷半径  ")+(Now==After?Now:Now+TEXT(" → ")+After)+TEXT(" 米"),
-						FString::Printf(TEXT("主弹伤害的 %d%% → %d%%"),Percent(Rank),Percent(Rank+1))};
+						FString::Printf(TEXT("主弹伤害的 %d%% → %d%%"),Percent(Rank),Percent(NextRank))};
 				}
 				case EPerk::Turret:
 					return {TEXT("按 E 放在前方 2 米，优先打首领躯干"),
@@ -995,10 +1009,26 @@ namespace ShiftHUD
 			return FString(GroupName[Family(Id)])+TEXT("强化");
 		}
 
+		struct FOfferPrint
+		{
+			int32 Grade,Gain,Level;
+			FString Label() const
+			{
+				if (!Grade) { return FString(); }
+				return FString::Printf(TEXT("%s  +%d"),Grade==3?TEXT("黄金"):Grade==2?TEXT("白银"):TEXT("青铜"),Gain);
+			}
+			C Metal() const { return Grade==3?Gold:Grade==2?C(208,230,251):C(255,165,109); }
+		};
+		static FOfferPrint PrintOffer(const FSimulation& Run,int32 Slot)
+		{
+			const int32 Id=Run.Offer[Slot],Gain=Run.OfferGain(Slot);
+			return {Stackable(Id)?Run.OfferRanks[Slot]:0,Gain,Run.Rank(EPerk(Id))+Gain};
+		}
 		void Ticket(float A,float B,int32 Id,int32 Slot,bool On)
 		{
 			const auto& Info=Card(Id);
-			const auto Lines=CardLines(S,Id,true);
+			const auto Offer=PrintOffer(S,Slot);
+			const auto Lines=CardLines(S,Id,true,Offer.Gain);
 			const int32 Group=Family(Id);
 			const C Color=ToneFor(Id);
 			const C Back=On?Text:Paper;
@@ -1047,8 +1077,17 @@ namespace ShiftHUD
 					bRedIcon?Coral:Gold,bRedIcon?C(194,46,57):C(212,105,40),Print);
 			}
 			Key(Number(Slot+1),A+34,B+33,41,Text,Navy);
-			const FString Tag=CardTag(S,Id);
-			Bold(Tag,A+89,B+48,19,Print);
+			if (Offer.Grade)
+			{
+				Cut(A+86,B+31,130,36,Navy,4);
+				for (int32 N=0;N<Offer.Grade;++N)
+				{
+					Rect(A+96+N*6,B+51-N*4,4,7+N*4,Offer.Metal());
+				}
+				Bold(Offer.Label(),A+121,B+48,19,Offer.Metal());
+				Rect(A+238,B+130,132,4,Offer.Metal());
+			}
+			else { Bold(CardTag(S,Id),A+89,B+48,19,Print); }
 			Bold(Info.Title,A+32,B+105,FMath::Min(36.f,190.f/FCString::Strlen(Info.Title)),Navy);
 			const bool ShowDetail=!Lines.Detail.IsEmpty();
 			Type(Lines.First,A+32,B+(ShowDetail?177:191),CardTextSize(Lines.First,22,342),Print,false,false,false);
@@ -1065,7 +1104,7 @@ namespace ShiftHUD
 			}
 			else if (RankLimit(Id)>1 && RankLimit(Id)<MAX_int32)
 			{
-				const int32 Level=FMath::Min(Rank+1,RankLimit(Id));
+				const int32 Level=Offer.Level;
 				Bold(FString::Printf(TEXT("选后   %d / %d 级"),Level,RankLimit(Id)),A+33,B+286,17,Dye);
 				const int32 Pitch=FMath::Min(22,126/RankLimit(Id));
 				for (int32 K=0;K<RankLimit(Id);++K)
@@ -1073,9 +1112,9 @@ namespace ShiftHUD
 					Rect(A+168+K*Pitch,B+281,Pitch-3,9,K<Rank?Dye:K<Level?Color:Fold);
 				}
 			}
-			else if (Rank>0)
+			else if (Offer.Grade)
 			{
-				Bold(FString::Printf(TEXT("升级    %d 级   到   %d 级"),Rank,Rank+1),A+33,B+286,17,Dye);
+				Bold(FString::Printf(TEXT("选后    %d 级"),Offer.Level),A+33,B+286,17,Dye);
 			}
 			if (On)
 			{
@@ -1433,13 +1472,126 @@ namespace ShiftHUD
 			if (Fill>=3.f) { Rect(L+8+Fill-3,T+29,3,7,Text); }
 		}
 
-		void Bars()
+#if !UE_BUILD_SHIPPING
+		void GMButton(const ShiftGMPanel::FControl& Control,const FVector2D& Pointer)
 		{
-			const float L=44,T=36,B=H-126;
+			using namespace ShiftGMPanel;
+			const int32 Id=Control.Index;
+			FString Label;
+			C Hue=Blue;
+			bool Selected=false;
+			switch (Control.Action)
+			{
+				case EAction::Resume: Label=TEXT("Tab    返回靶场"); Hue=Mint; Selected=true; break;
+				case EAction::Restart: Label=TEXT("N    重新开始"); break;
+				case EAction::Exit: Label=TEXT("Q    退出"); Hue=Coral; break;
+				case EAction::Revive: Label=TEXT("Enter    满血复活"); Hue=Mint; Selected=true; break;
+				case EAction::ResetMeter: Label=TEXT("清零"); break;
+				case EAction::Equip:
+					Label=Tool(ETool(Id)).Name; Hue=Tools[Id]; Selected=Id==int32(S.Current); break;
+				case EAction::Spawn:
+					Label=Enemies[Id].Title(); Hue=Enemies[Id].Type==EKind::Boss?Violet:Text; break;
+				case EAction::Freeze:
+					Label=S.GM.bFrozen?TEXT("冻结 AI   开"):TEXT("冻结 AI   关");
+					Selected=S.GM.bFrozen; break;
+				case EAction::Infinite:
+					Label=S.GM.bInfinite?TEXT("敌人无限血   开"):TEXT("敌人无限血   关");
+					Hue=Mint; Selected=S.GM.bInfinite; break;
+				case EAction::Clear: Label=TEXT("清场"); Hue=Coral; break;
+				case EAction::Add: Label=TEXT("+"); Hue=Mint; break;
+				case EAction::Subtract: Label=TEXT("−"); break;
+				case EAction::Remove: Label=TEXT("移除"); Hue=Coral; break;
+				default: return;
+			}
+			const bool Can=Enabled(S,Control);
+			const bool On=Selected || (Can && Control.Box.IsInsideOrOn(Pointer));
+			const auto D=Control.Box.GetSize(),P=Control.Box.Min;
+			const float Font=Control.Action==EAction::Add || Control.Action==EAction::Subtract?27.f:19.f;
+			Cut(P.X,P.Y,D.X,D.Y,On?Hue:Can?Lighter:Navy,4);
+			Type(Label,P.X+D.X*.5,P.Y+D.Y*.5-1,CardTextSize(Label,Font,D.X-10),On?Navy:Can?Hue:Line,true);
+		}
+		void GMPanel()
+		{
+			using namespace ShiftGMPanel;
+			const bool Lost=S.State==EState::Defeat;
+			const FVector2D Pointer=R.Mouse(),Base=Origin(R.Layout);
+			const float L=Base.X,T=Base.Y;
+			const auto Damage=FString::Printf(TEXT("%.1f"),S.GM.Damage);
+			const auto Rate=FString::Printf(TEXT("%.1f"),S.GM.DPS());
+			Rect(0,0,W,H,Alpha(Navy,209));
+			if (Lost)
+			{
+				Cut(X-375,Y-142,750,284,Ink,10);
+				Bold(TEXT("靶场    本次倒下"),X,Y-89,33,Coral,true);
+				Type(TEXT("伤害  ")+Damage+TEXT("       DPS  ")+Rate,X,Y-32,22,Text,true);
+				Type(TEXT("复活保留武器、强化与统计，并清空场上敌人"),X,Y+12,18,Dust,true);
+			}
+			else
+			{
+				Cut(L,T,1512,832,Navy,10);
+				Cut(L,T,1512,82,Ink,10);
+				Bold(TEXT("07    训练靶场"),L+24,T+41,30,Paper);
+				Type(TEXT("GM    已暂停"),L+273,T+41,20,Mint);
+				Type(Resources(),L+481,T+41,18,Text);
+				Rect(L+406,T+102,2,700,Lighter);
+				Type(TEXT("总伤害"),L+24,T+109,17,Dust);
+				Type(TEXT("DPS"),L+155,T+109,17,Dust);
+				Bold(Damage,L+24,T+143,CardTextSize(Damage,25,121),Gold);
+				Bold(Rate,L+155,T+143,CardTextSize(Rate,25,118),Mint);
+				Type(FString::Printf(TEXT("%.1f 秒"),S.GM.Seconds),L+338,T+164,16,Dust,true);
+				Type(TEXT("武器"),L+24,T+193,19,Blue);
+				Type(TEXT("准星前放置"),L+24,T+299,19,Blue);
+				Type(FString::Printf(TEXT("场上 %d"),S.Remaining()),L+326,T+299,17,Dust,true);
+				Type(TEXT("敌人状态"),L+24,T+602,19,Blue);
+				Type(R.GMStatus,L+25,T+783,CardTextSize(R.GMStatus,18,362),Gold);
+				Bold(FString::Printf(TEXT("强化    %d 项"),CardCount),L+422,T+108,21,Text);
+				Type(TEXT("当前等级 / 上限"),L+623,T+108,17,Dust);
+				int32 Focus=INDEX_NONE;
+				for (int32 Id=0;Id<CardCount;++Id)
+				{
+					const auto At=Base+Row(Id);
+					const bool Hovering=FBox2D(At,At+FVector2D(348,51)).IsInsideOrOn(Pointer);
+					const int32 Rank=S.Rank(EPerk(Id)),Limit=RankLimit(Id);
+					if (Hovering) { Focus=Id; }
+					Cut(At.X,At.Y,348,51,Hovering?Lighter:Ink,4);
+					const C Symbol=SymbolTone(Id);
+					PrintSprite(Artwork(Id),At.X+6,At.Y+8,2,Symbol,Mix(Symbol,Ink,.44f),Print);
+					const FString Title=Card(Id).Title;
+					Type(Title,At.X+46,At.Y+25,CardTextSize(Title,19,84),Rank?Text:Dust);
+					const FString Copies=Limit==MAX_int32?Number(Rank):FString::Printf(TEXT("%d/%d"),Rank,Limit);
+					Type(Copies,At.X+159,At.Y+25,CardTextSize(Copies,17,52),Rank?Mint:Dust,true);
+				}
+				Perforate(L+425,T+768,1060,Line,13);
+				if (Focus!=INDEX_NONE)
+				{
+					const FCard& Info=Card(Focus);
+					Bold(Info.Title,L+425,T+796,19,SymbolTone(Focus));
+					Type(Info.FirstLine,L+572,T+796,CardTextSize(Info.FirstLine,18,406),Text);
+					Type(Info.SecondLine,L+1001,T+796,CardTextSize(Info.SecondLine,18,473),Dust);
+				}
+			}
+			Visit(R.Layout,Lost,[&](const FControl& Control){ GMButton(Control,Pointer); });
+		}
+		void GMMeter(float L,float T)
+		{
+			Cut(L,T,289,83,Alpha(Navy,226),6);
+			Key(TEXT("Tab"),L+11,T+12,52,Navy,Mint);
+			Type(TEXT("靶场"),L+37,T+60,16,Mint,true);
+			const FString Damage=FString::Printf(TEXT("伤害    %.1f"),S.GM.Damage);
+			const FString DPS=FString::Printf(TEXT("DPS    %.1f"),S.GM.DPS());
+			Type(Damage,L+80,T+23,CardTextSize(Damage,19,202),Text);
+			Type(DPS,L+80,T+57,CardTextSize(DPS,19,202),Gold);
+			Cut(W-342,T,298,51,Alpha(Navy,226),6);
+			Type(FString::Printf(TEXT("%.1f 秒"),S.GM.Seconds),W-327,T+25,18,Dust);
+			Type(FString::Printf(TEXT("敌人  %d"),S.Remaining()),W-210,T+25,18,Text);
+			Key(TEXT("P"),W-90,T+10,33,Dust);
+		}
+#endif
+		void StageMeter(float L,float T,C Slate)
+		{
 			const bool Endless=S.IsEndless();
 			const bool BossRoom=IsBossRoom(S.Room);
 			const C Accent=Endless?Gold:BossRoom?Violet:ZoneColor[ArenaIndex(S.Room)];
-			const C Slate=Alpha(Navy,226);
 			Cut(L,T,289,83,Slate,6);
 			Cut(L,T,76,83,Accent,6);
 			Rect(L+67,T,10,83,Accent);
@@ -1462,6 +1614,17 @@ namespace ShiftHUD
 			const FString Score=FString::Printf(TEXT("%06d"),S.Stats.Score);
 			Type(Score,W-158,T+24,Score.Len()>8?16:Score.Len()>6?19:23,Text,true);
 			Key(TEXT("P"),W-90,T+10,33,Dust);
+		}
+
+		void Bars()
+		{
+			const float L=44,T=36,B=H-126;
+			const C Slate=Alpha(Navy,226);
+#if !UE_BUILD_SHIPPING
+			if (S.GM.bActive) { GMMeter(L,T); }
+			else
+#endif
+			{ StageMeter(L,T,Slate); }
 
 			// Keep health and shield in the same corner and on independent tracks.
 			const C Vital=S.HP<S.MaxHP*.28f?Red:Mint;
@@ -1533,7 +1696,8 @@ namespace ShiftHUD
 
 		// All tests use the same 1600 x 900 design units as the fixed HUD. Lock the
 		// reticle, captions and danger cues before placing transient labels.
-		TArray<FBox2f,TInlineAllocator<64>> Occupied;
+		using FReservations=TArray<FBox2f,TInlineAllocator<64>>;
+		FReservations Occupied;
 		bool Book(float A,float B,float HalfW,float HalfH,bool bFixed=false)
 		{
 			const FVector2f Center(A,B), Extent(HalfW,HalfH);
@@ -1607,19 +1771,29 @@ namespace ShiftHUD
 		}
 
 		TArray<FVector2f,TInlineAllocator<8>> AttackBearings;
+		static FVector2f CueAnchor(FVector2f Mid,FVector2f Axis,bool bDanger,bool bLegend)
+		{
+			const FVector2f At=Mid+Axis*(Mid-FVector2f(68,205));
+			const FBox2f Guard=LegendBounds().ExpandBy(bDanger?26.f:14.f);
+			if (!bLegend || !Guard.IsInsideOrOn(At)) { return At; }
+			// Move a left-edge cue towards the reticle without changing its bearing.
+			return Mid+(At-Mid)*((Mid.X-Guard.Max.X-4.f)/(Mid.X-At.X));
+		}
+
 		void DirectionCue(const FParcel& P,bool bDanger)
 		{
 			const FVector2f Axis=Bearing(S.Input,P.Center());
 			if (Axis.IsNearlyZero() || AttackBearings.ContainsByPredicate([&](const FVector2f& V)
 				{ return (Axis-V).SizeSquared()<.016f; })) { return; }
 			const float DX=Axis.X,DY=Axis.Y;
+			const FVector2f Anchor=CueAnchor(FVector2f(X,Y),Axis,bDanger,S.Playing());
 			float A=0,B=0;
 			bool Placed=false;
 			// A line on the floor must not swallow the only rear attack warning.
 			for (const float Inset:{0.f,24.f,48.f,72.f,-24.f,-50.f})
 			{
-				A=X+DX*(X-68-Inset);
-				B=Y+DY*(Y-205-Inset);
+				A=Anchor.X-DX*Inset;
+				B=Anchor.Y-DY*Inset;
 				const float Half=bDanger?26.f:13.f;
 				const FBox2f Area(FVector2f(A-14,B-Half),FVector2f(A+14,B+Half));
 				if (!OtherParcel(INDEX_NONE,Area) && Book(A,B,14,Half)) { Placed=true; break; }
@@ -2371,18 +2545,22 @@ namespace ShiftHUD
 			return FBox2f(FVector2f(28,143),FVector2f(232,143+LegendPitch*LegendRows+3));
 		}
 
-		void BattleKeys()
+		static void LayoutBattleKeys(const FSimulation& Run,FReservations& Reserved,TFunctionRef<void(int32,float,float)> DrawRow)
 		{
-			if (!S.Playing()) { return; }
+			if (!Run.Playing()) { return; }
+			// The entire legend is fixed HUD. Moving silhouettes and transient labels never remove rows.
 			const FBox2f Box=LegendBounds();
-			const float L=Box.Min.X,T=Box.Min.Y;
-			// Reserve each line separately so a projected warning can keep its
-			// place without displacing the rest of the legend or the target's HP.
+			Reserved.Add(Box);
 			for (int32 I=0;I<LegendRows;++I)
 			{
-				const float B=T+17+I*LegendPitch;
-				const FBox2f Row(FVector2f(L,B-17),FVector2f(Box.Max.X,B+17));
-				if (OtherParcel(INDEX_NONE,Row) || !Book(L+102,B,102,17)) { continue; }
+				DrawRow(I,Box.Min.X,Box.Min.Y+17+I*LegendPitch);
+			}
+		}
+
+		void BattleKeys()
+		{
+			LayoutBattleKeys(S,Occupied,[this](int32 I,float L,float B)
+			{
 				Cut(L,B-16,204,32,Alpha(Navy,188),3);
 				if (I<ActionRows)
 				{
@@ -2392,7 +2570,7 @@ namespace ShiftHUD
 					Type(CombatKeys[I].Action,L+100,B,17,Text);
 				}
 				else { Type(I==ActionRows?TEXT("打空自动换弹"):TEXT("击中白色弱点增伤"),L+15,B,17,I==ActionRows?Dust:Text); }
-			}
+			});
 		}
 
 		void World()
@@ -2460,10 +2638,10 @@ namespace ShiftHUD
 			if (R.Flash>0) { Rect(0,0,W,H,Alpha(Blue,R.Flash*132)); }
 			ReserveFloorSignals();
 			Occupied.Append(FloorSignals);
+			BattleKeys();
 			DropWarning(bReloadVisible);
 			Targets(Aim);
 			HitNumbers();
-			BattleKeys();
 			if (bReloadVisible) { ReloadMeter(Reload); }
 
 			const C AimColor=bReach && !bCannotHit?Gold:Text;
@@ -2493,6 +2671,9 @@ namespace ShiftHUD
 
 		void Draw()
 		{
+#if !UE_BUILD_SHIPPING
+			if (S.GM.bActive && R.bGMPanel) { GMPanel(); return; }
+#endif
 			if (R.Intro.Active()) { FirstConnection(); }
 			else if (R.bInspecting) { Shelf(); }
 			else if (S.State==EState::Lobby) { Lobby(); }
@@ -2558,6 +2739,61 @@ bool FShiftStoryLayout::RunTest(const FString&)
 			FString(FHUD::CombatKeys[5].Key)==TEXT("R") && Legend.GetSize().Y>=7*FHUD::LegendPitch+34);
 		TestTrue(TEXT("left legend avoids room panel, reticle and player vitals"),
 			Legend.Min.X>0 && Legend.Min.Y>127 && Legend.Max.X<Layout.X*.5-280 && Legend.Max.Y<Layout.Y-286);
+	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftBattleKeyLayout,"PixelShift.Feedback.BattleKeyOverlap",
+	EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+
+bool FShiftBattleKeyLayout::RunTest(const FString&)
+{
+	using FHUD=ShiftHUD::FPress;
+	FSimulation Run;
+	const auto Legend=FHUD::LegendBounds();
+	FHUD::FReservations Reserved;
+	for (EState State:{EState::Lobby,EState::Cleared,EState::Choice,EState::Defeat,EState::Victory,EState::Fight,EState::Between})
+	{
+		Run.State=State;
+		const bool Visible=State==EState::Fight || State==EState::Between;
+		Reserved.Reset();
+		Reserved.Add(Legend.ExpandBy(10.f)); // A projected attack crossing all eight rows.
+		int32 Rows=0;
+		FHUD::LayoutBattleKeys(Run,Reserved,[&](int32 Index,float L,float B)
+		{
+			TestTrue(TEXT("each prompt keeps its original row"),Index==Rows && L==Legend.Min.X &&
+				B==Legend.Min.Y+17+Rows*FHUD::LegendPitch);
+			++Rows;
+		});
+		TestEqual(TEXT("combat and wave breaks keep all six bindings and both notes"),Rows,Visible?8:0);
+		TestEqual(TEXT("only a visible legend reserves space"),Reserved.Num(),Visible?2:1);
+	}
+	Run.State=EState::Fight;
+	Reserved.Reset();
+	FHUD::LayoutBattleKeys(Run,Reserved,[](int32,float,float){});
+	FHUD::FSilhouette Enemy{1,FBox2f(FVector2f(150,260),FVector2f(230,370)),FBox2f(ForceInit),{}};
+	FHUD::FColumn Stack;
+	Stack.Owner=&Enemy;
+	Stack.Anchor=Enemy.Body.GetCenter();
+	FShiftLabel Hit{};
+	Hit.Size=30.f;
+	Hit.Copy=TEXT("116");
+	Stack.Add(Hit);
+	const auto Clear=[&](const FBox2f& Area)
+	{
+		return !Reserved.ContainsByPredicate([&](const FBox2f& Box){ return Box.Intersect(Area); });
+	};
+	FHUD::FPlacement Place;
+	TestTrue(TEXT("hit numbers move around the legend when a monster passes behind it"),
+		!Clear(Enemy.Body) && FHUD::ChoosePlacement(Stack,nullptr,false,1600,900,Clear,Place) && !Legend.Intersect(Place.Area));
+	const FVector2f Mid(800,450),Axis(-.8f,-.6f);
+	for (bool Danger:{false,true})
+	{
+		const auto Original=FHUD::CueAnchor(Mid,Axis,Danger,false);
+		const auto Moved=FHUD::CueAnchor(Mid,Axis,Danger,true);
+		TestTrue(TEXT("left arrows clear the controls and keep their original bearing"),
+			Legend.IsInsideOrOn(Original) && Moved.X>Legend.Max.X+(Danger?26.f:14.f) &&
+			(Moved-Mid).GetSafeNormal().Equals((Original-Mid).GetSafeNormal(),.0001f));
 	}
 	return true;
 }
@@ -2981,4 +3217,96 @@ bool FShiftDenseInventory::RunTest(const FString&)
 	}
 	return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftGradeText,"PixelShift.Feedback.DraftQuality",
+	EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FShiftGradeText::RunTest(const FString&)
+{
+	using FHUD=ShiftHUD::FPress;
+	const TCHAR* Quality[]={TEXT("青铜"),TEXT("白银"),TEXT("黄金")};
+	for (int32 Id=0;Id<CardCount;++Id)
+	{
+		const auto Perk=EPerk(Id);
+		for (int32 Slot=0;Slot<3;++Slot)
+		{
+			for (int32 Before:{0,FMath::Min(19,RankLimit(Id)-1)})
+			{
+				FSimulation Run;
+				Run.State=EState::Choice;
+				if (Perk>=EPerk::SummonPower) { Run.Owned.Add(int32(EPerk::Drone)); }
+				if (Before>0)
+				{
+					Run.Owned.Add(Id);
+					Run.ExtraRanks[Id]=Before-1;
+					if (Perk==EPerk::Night) { Run.HP=Run.MaxHP=120+35*Before; }
+				}
+				Run.Offer[Slot]=Id;
+				Run.OfferRanks[Slot]=Stackable(Id)?Slot+1:1;
+				const auto Print=FHUD::PrintOffer(Run,Slot);
+				const int32 Expected=FMath::Min(Slot+1,RankLimit(Id)-Before);
+				TestTrue(TEXT("badge preserves grade but prints effective gain"),
+					Print.Gain==Expected && Print.Level==Before+Expected &&
+					(Stackable(Id)?Print.Label()==FString::Printf(TEXT("%s  +%d"),Quality[Slot],Expected):Print.Label().IsEmpty()));
+				const auto Offer=FHUD::CardLines(Run,Id,true,Print.Gain);
+				TestTrue(TEXT("all offers fit the ticket text area"),
+					FHUD::CardTextSize(Offer.First,22,342)>=15.f && FHUD::CardTextSize(Offer.Second,22,342)>=15.f &&
+					FHUD::CardTextSize(Offer.Detail,21,342)>=15.f);
+				TestTrue(TEXT("preview and actual choice agree without stacking one-offs"),
+					Run.Rank(Perk)==Before && Run.Choose(Slot) && Run.Rank(Perk)==Print.Level);
+			}
+		}
+	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftGradePreview,"PixelShift.Feedback.GradePreviews",
+	EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FShiftGradePreview::RunTest(const FString&)
+{
+	using FHUD=ShiftHUD::FPress;
+	FSimulation Run;
+	auto Gold=[&](EPerk Perk)
+	{
+		const int32 Id=int32(Perk);
+		Run.Offer[1]=Id;
+		Run.OfferRanks[1]=3;
+		return FHUD::CardLines(Run,Id,true,FHUD::PrintOffer(Run,1).Gain);
+	};
+	TestTrue(TEXT("multi-rank life and recovery"),Gold(EPerk::Night).First.Contains(TEXT("105")) &&
+		Gold(EPerk::Night).Second.Contains(TEXT("120 → 225")) && Gold(EPerk::Repair).Second.Contains(TEXT("0 → 18")));
+	TestTrue(TEXT("multi-rank magazine"),Gold(EPerk::Magazine).First.Contains(TEXT("150%")) &&
+		Gold(EPerk::Magazine).Second.Contains(TEXT("18 → 45")));
+	TestTrue(TEXT("damage and explosion"),Gold(EPerk::Power).Second.Contains(TEXT("+45%")) &&
+		Gold(EPerk::Precision).Second.Contains(TEXT("+105%")) && Gold(EPerk::DeathBurst).Second.Contains(TEXT("180")));
+	TestTrue(TEXT("the first three levels of thunder and trail"),Gold(EPerk::Thunder).First.Contains(TEXT("3.35")) &&
+		Gold(EPerk::Thunder).Second.Contains(TEXT("90%")) && Gold(EPerk::Trail).First.Contains(TEXT("4.0")) &&
+		Gold(EPerk::Trail).Second.Contains(TEXT("38")));
+	Run.Current=ETool::Gemini;
+	TestTrue(TEXT("gold primary coin grows by three ranks"),Gold(EPerk::HeavyShot).Detail.Contains(TEXT("2.6 → 6.5")));
+	for (auto Perk:{EPerk::Drone,EPerk::Turret,EPerk::Arc})
+	{
+		TestTrue(TEXT("three ranks on starter builds"),Gold(Perk).Second.Contains(TEXT("0 → 3")));
+	}
+	Run.Owned.Add(int32(EPerk::Drone));
+	for (auto Perk:{EPerk::SummonPower,EPerk::SummonHaste,EPerk::SummonBounce})
+	{
+		const int32 Id=int32(Perk);
+		TestTrue(TEXT("summon artwork is unique and tagged as offensive"),ShiftHUD::Family(Id)==1 &&
+			&ShiftHUD::Artwork(Id)!=&ShiftHUD::Artwork(int32(EPerk::Drone)) &&
+			&ShiftHUD::Artwork(Id)!=&ShiftHUD::Artwork(int32(EPerk::Turret)));
+		const int32 PerLevel=Perk==EPerk::SummonPower?25:Perk==EPerk::SummonHaste?20:1;
+		for (int32 Current=0;Current<RankLimit(Id);++Current)
+		{
+			if (Current==1) { Run.Owned.Add(Id); }
+			Run.ExtraRanks[Id]=FMath::Max(0,Current-1);
+			const int32 NewRank=FMath::Min(Current+3,RankLimit(Id));
+			TestTrue(TEXT("actual summon upgrades use remaining room"),
+				Gold(Perk).Second.Contains(FString::Printf(TEXT("%d → %d"),Current*PerLevel,NewRank*PerLevel)));
+			const auto Owned=FHUD::CardLines(Run,Id,false);
+			TestFalse(TEXT("inspecting a summon does not preview an upgrade"),Owned.Second.Contains(TEXT("→")));
+		}
+	}
+	return true;
+}
+
 #endif

@@ -13,6 +13,11 @@ import re
 import struct
 import sys
 
+if __package__:
+    from .check_language import check_buff_table
+else:
+    from check_language import check_buff_table
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DOC = ROOT / 'Docs/PixelShift'
@@ -24,13 +29,14 @@ DESIGN = {
     'concept': ('故事与核心体验', '开场对话、首次连接、三种结算与第一波选择'),
     'kit': ('武器与水龙卷', '弹道、弱点、击退、贯穿与截停演示'),
     'reload': ('换弹时间轴', '对照主动换弹和打空后的十种情况'),
-    'perks': ('强化与选牌练习', '按局号试选和对照弹道对称分布'),
+    'perks': ('强化表与品质', '31 张强化、等级上限、品质与召唤物权重'),
     'direct-perks': ('组合与阵型', '弹道与流派的九种组合和三种遭遇'),
     'level': ('战役地图与无尽', '切换场地、波次、阵容和武器建议'),
     'enemies': ('敌人与首领', '攻击起手、预警、范围与反击时机'),
     'balance': ('伤害与战斗预算', '连射与续航、逐关生命、计分与空投概率'),
     'presentation': ('画面与声音', '界面操作、双人对话、命中与危险预警'),
     'long-term': ('重玩与复盘', '同一局号重试、换武器与继续无尽'),
+    'gm': ('GM 训练靶场', '增删强化、改用武器、放怪、冻结 AI、无限血和 DPS 统计'),
 }
 # Immutable past evidence is embedded in the handbook so clean checkouts can rebuild it
 # even when the local Saved/ directory is absent. Do not import discarded builds.
@@ -58,7 +64,8 @@ ARCHIVE = {
 NUMERIC = ('ShiftBalance.h', 'ShiftRules.h', 'ShiftRules.cpp', 'ShiftCombat.cpp', 'ShiftMovement.cpp',
            'ShiftPerks.cpp', 'ShiftFormations.cpp', 'ShiftLinks.cpp', 'ShiftVortex.cpp',
            'ShiftPatterns.cpp', 'ShiftCoin.h', 'ShiftEncounter.cpp', 'ShiftSupplies.cpp', 'ShiftSpace.cpp', 'ShiftCharge.cpp', 'ShiftRewards.cpp',
-           'ShiftIntro.h', 'ShiftIntro.cpp')
+           'ShiftIntro.h', 'ShiftIntro.cpp', 'ShiftGM.cpp', 'ShiftGMPanel.h', 'ShiftDodge.cpp',
+           'ShiftBossArt.h')
 
 
 def check(ok, message):
@@ -192,9 +199,9 @@ def game_data():
     check(len(weapons) == 3 and len(units) == 9, 'Update weapon or enemy layout')
     cards = strings(group(r'FCard Deck\[\] = \{(.*?)\};', cpp))[::3]
     perks = [s.strip() for s in group(r'enum class EPerk : uint8\s*\{(.*?)\};', h).split(',')]
-    check(len(cards) == len(perks) == 28, 'Update the card library')
+    check(len(cards) == len(perks) == 31, 'Update the card library')
     stack = re.findall(r'EPerk::(\w+)', group(r'constexpr int32 RankLimit\(.*?switch.*?\{(.*?)\}', h))
-    check(len(stack) == 22, 'Update the rank limits in the handbook')
+    check(len(stack) == 25, 'Update the rank limits in the handbook')
     check(values['MaxHeavy'] == 20 and values['MaxSplits'] == 10,
           'Update Heavy Shot and Split Shot limits in the design summary')
     check(values['SplitLength'] == 400 and values['SplitAngle'] == 14 and
@@ -224,7 +231,31 @@ def game_data():
     tips = [(perks.index(a), perks.index(c), tip) for a, c, tip in re.findall(
         r'EPerk::(\w+),EPerk::(\w+),TEXT\("([^"]+)"\)', group(r'FPair Tips\[\]=\{(.*?)\};', cpp))]
     article = read_page('perks')
-    check(f"20:{int(values['MaxTurrets'])}," in article, 'Update the turret limit in the draft')
+    errors = []
+    check_buff_table(article, h, cpp, errors)
+    check(not errors, '\n'.join(errors))
+    links = re.sub(r'\s+', '', read(RULES / 'ShiftLinks.cpp'))
+    check([values[k] for k in ('MaxSummonPower', 'MaxSummonHaste', 'MaxSummonBounce')] == [5, 5, 3]
+          and 'doubleBest=600.*600.;' in links, 'Update summon rank limits and bounce range')
+    compact_header = re.sub(r'\s+', '', h)
+    check('1.f+.25f*Rank(EPerk::SummonPower)' in compact_header and
+          '1.f+.20f*Rank(EPerk::SummonHaste)' in compact_header and
+          'JumpDamage*=.5f;' in links,
+          'Sync summon damage, attack rate and bounce attenuation in the design chapters')
+    check('id="summonStats"' in read_page('balance') and 'id="dodge"' in read_page('presentation'),
+          'Add summon and dash rules to the handbook')
+    moves = re.findall(r'\b\w+\b', group(r'enum class EBossMove\s*:\s*uint8\s*\{([^}]+)\}', h))
+    move_table = group(r'<table id="bossMoves">.*?<tbody>(.*?)</tbody>', read_page('enemies'))
+    check(moves[0] == 'None' and len(moves) - 1 == move_table.count('<tr>') == 8,
+          'Update the visual attack table for three bosses')
+    gm_page = read_page('gm')
+    check(all(x in plain(gm_page) for x in
+              ('PlayGM.cmd', '-PixelGM', '冻结 AI', '敌人无限血', '移除', 'DPS', '清零', *units, '重压机', '终班监工')),
+          'Check the training room and its enemy list')
+    gm_summary = group(r'<div class="leadrow" id="gm">(.*?)<div class="chapters">', read(TEMPLATE / 'main.html.in'))
+    for text in (gm_page, gm_summary):
+        check('<kbd>Tab</kbd> 返回靶场' in text and '<kbd>Tab</kbd> 打开' in text and 'F2' not in plain(text),
+              'Sync the Tab toggle in both the GM guide and the handbook summary')
     by_id = {int(k): body for k, body in re.findall(r'<article id="card-(\d+)">(.*?)</article>', article, re.S)}
     dt = [(int(a), int(c), tip) for a, c, tip in re.findall(
         r'<dt data-pair="(\d+) (\d+)">.*?</dt><dd>(.*?)。</dd>', article)]
@@ -281,10 +312,10 @@ def weapon_cards(weapons):
 
 
 def card_library(names, articles):
-    groups = {'弹道': [5, 6, 7, 8, 9], '流派': [19, 10, 20], '范围与移动': [11, 16, 17, 18, 27],
+    groups = {'弹道': [5, 6, 7, 8, 9], '召唤物': [19, 20, 28, 29, 30], '范围与移动': [10, 11, 16, 17, 18, 27],
               '火力': [0, 1, 13, 14, 22, 23, 24], '生存': [2, 3, 4, 12, 15, 21, 25, 26]}
     check(sorted(sum(groups.values(), [])) == list(range(len(names))), 'Revise card categories')
-    tabs = '<button data-filter="全部" aria-pressed="true">全部 28</button>'
+    tabs = f'<button data-filter="全部" aria-pressed="true">全部 {len(names)}</button>'
     cards = []
     for group_name, ids in groups.items():
         tabs += f'<button data-filter="{group_name}" aria-pressed="false">{group_name} {len(ids)}</button>'
@@ -296,7 +327,8 @@ def card_library(names, articles):
             tag = {5: '最多 10 束侧弹', 6: '最多 20 级', 8: '最多穿 5 只', 9: '最多弹 5 只',
                    10: '最多 5 跳', 16: '最多 6 片', 17: '最多 5 级', 19: '最多 5 架', 20: '最多 10 座',
                    21: '最多 3 级', 22: '最多 3 级', 23: '最多 4 级', 24: '最多 5 级',
-                   25: '最多 3 级', 26: '最多 3 级', 27: '最多 3 级'}.get(
+                   25: '最多 3 级', 26: '最多 3 级', 27: '最多 3 级',
+                   28: '最多 5 级', 29: '最多 5 级', 30: '最多 3 级'}.get(
                 i, '可升级' if '可升级' in body else '单次')
             text = ''.join(f'<p>{html.escape(plain(p))}</p>' for p in paras)
             cards.append(f'''<article class="perk" data-type="{group_name}" id="card-{i}">
@@ -523,6 +555,10 @@ def build():
                weapons=weapons, hits=[t for _, _, t in tips[:9]])
     heavy_max = 1 + v['HeavyStep'] * v['MaxHeavy']
     fields = dict(CSS=read(TEMPLATE/'handbook.css'), JS=read(TEMPLATE/'handbook.js'),
+                   NCARDS=len(cards), STACKABLE=sum('可升级' in a for a in articles.values()),
+                   NCHAPTERS=len(DESIGN),
+                   BUFFTABLE=group(r'(<table id="buffTable">.*?</table>)', read_page('perks')),
+                   BOSSMOVES=group(r'(<table id="bossMoves">.*?</table>)', read_page('enemies')),
                   SITE=pack(read(DOC/'site.css')), DATA=pack(pages), EVIDENCE=pack(evidence),
                   SOURCES=pack(hashes), CFG=pack(cfg), CHAPTERS=chapters, SHELVES=shelves,
                   CARDS=library_html, FILTERS=filters, COMBOS=combos, OTHERS=others, KEYS=keys,

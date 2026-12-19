@@ -192,8 +192,9 @@ namespace ShiftDraftTests
 				if (!TestTrue(TEXT("a neutral pick is available"),Slot<3)) { return false; }
 				const int32 Id=S.Offer[Slot];
 				const int32 Previous=S.Rank(EPerk(Id));
+				const int32 Gain=S.OfferGain(Slot);
 				if (!TestTrue(TEXT("each pick applies exactly once"),S.Choose(Slot) &&
-					S.Rank(EPerk(Id))==Previous+1 && Pulses(S,EPulse::Pick)==Page)) { return false; }
+					S.Rank(EPerk(Id))==Previous+Gain && Pulses(S,EPulse::Pick)==Page)) { return false; }
 				TestTrue(TEXT("each page has a distinct permanent ledger slot"),
 					(Page==1?S.Stats.Cards[Room]:S.Stats.BossCards[Room/5])==Id);
 				TestTrue(TEXT("the same clear cannot award recovery, points or completion twice"),
@@ -261,7 +262,9 @@ namespace ShiftDraftTests
 					}
 					else
 					{
-						TestEqual(TEXT("an upgrade immediately has owned weight"),Next.DraftWeight(EPerk(Pick)),16);
+						const bool bSummon=Pick==int32(EPerk::Drone) || Pick==int32(EPerk::Turret) ||
+							(Pick>=int32(EPerk::SummonPower) && Pick<=int32(EPerk::SummonBounce));
+						TestEqual(TEXT("an upgrade immediately has owned weight"),Next.DraftWeight(EPerk(Pick)),bSummon?32:16);
 						bRepeatedUpgrade|=bRepeated;
 					}
 					// Keep the original priority condition eligible when testing that it is no longer forced.
@@ -284,13 +287,16 @@ namespace ShiftDraftTests
 	{
 		FSimulation S;
 		S.Start(235,ETool::Tide);
+		int32 ExpectedRanks=0;
 		for (int32 Pick=0;Pick<2;++Pick)
 		{
-			if (!TestTrue(TEXT("both opening choices"),OpenPage(S) && S.Choose(0))) { return false; }
+			if (!TestTrue(TEXT("both opening choices"),OpenPage(S))) { return false; }
+			ExpectedRanks+=S.OfferGain(0);
+			if (!TestTrue(TEXT("opening gain"),S.Choose(0) && RankCount(S)==ExpectedRanks)) { return false; }
 		}
 		for (int32 Room=0;Room<CampaignRooms;++Room)
 		{
-			if (Room==14) { TestEqual(TEXT("eighteen upgrades before the final boss"),RankCount(S),18); }
+			if (Room==14) { TestEqual(TEXT("eighteen picks before the final boss"),Pulses(S,EPulse::Pick),18); }
 			if (IsBossRoom(Room)) { S.bBossDown=true; S.BossFlags=7; }
 			else if (Room>0)
 			{
@@ -301,15 +307,18 @@ namespace ShiftDraftTests
 			}
 			if (!TestTrue(TEXT("the expected room opens a reward"),S.Room==Room && OpenPage(S))) { return false; }
 			const int32 First=S.Offer[0];
+			ExpectedRanks+=S.OfferGain(0);
 			if (!TestTrue(TEXT("the first pick is recorded"),S.Choose(0) && S.Stats.Cards[Room]==First)) { return false; }
 			if (IsBossRoom(Room))
 			{
 				const int32 Second=S.Offer[1];
+				ExpectedRanks+=S.OfferGain(1);
 				if (!TestTrue(TEXT("the second pick never overwrites the first"),S.BossPick==2 && S.Choose(1) &&
 					S.Stats.Cards[Room]==First && S.Stats.BossCards[Room/5]==Second)) { return false; }
 			}
+			TestEqual(TEXT("all grades were applied exactly once"),RankCount(S),ExpectedRanks);
 		}
-		if (!TestTrue(TEXT("twenty upgrades at victory"),S.CanStartEndless() && RankCount(S)==20)) { return false; }
+		if (!TestTrue(TEXT("twenty picks at victory"),S.CanStartEndless() && Pulses(S,EPulse::Pick)==20)) { return false; }
 		const FSimulation Before=S;
 		if (!TestTrue(TEXT("endless preserves run resources"),S.StartEndless() && S.IsEndless() &&
 			S.HP==Before.HP && S.Shield==Before.Shield && S.Count()==Before.Count() &&

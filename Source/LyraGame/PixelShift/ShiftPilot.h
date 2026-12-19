@@ -23,7 +23,7 @@ struct FShiftPilot
 	void PerkDraft(FPixelRun& Run);
 	void PerkEvents(const FPixelRun& Run);
 	void RememberIntermission(const FPixelRun& Run);
-	void CheckResume(FPixelRun& Run,int32 Chosen);
+	void CheckResume(FPixelRun& Run,int32 Chosen,int32 Gain=0);
 	void FilmPerk(const FPixelRun& Run);
 	void Tap(FPixelRun& Run,FKey Key,bool bRelease=false);
 	void Capture(const FString& Label);
@@ -69,8 +69,10 @@ struct FShiftPilot
 	int32 ArcAge=INDEX_NONE, BlastAge=INDEX_NONE;
 	int32 VisibleArcAge=INDEX_NONE, VisibleBlastAge=INDEX_NONE, OverlapAge=INDEX_NONE;
 	int32 PreferredRoute=INDEX_NONE;
-	// Cards 16..20 and 27. Reflected damage is not a freeze event.
-	int32 RouteAges[6]={INDEX_NONE,INDEX_NONE,INDEX_NONE,INDEX_NONE,INDEX_NONE,INDEX_NONE};
+	// Cards 16..20 and 27..30. Log a summon bounce separately from the original shot.
+	int32 RouteAges[9]={INDEX_NONE,INDEX_NONE,INDEX_NONE,INDEX_NONE,INDEX_NONE,INDEX_NONE,INDEX_NONE,INDEX_NONE,INDEX_NONE};
+	int32 SummonSamples=0;
+	float SummonDamage=0.f;
 	int32 FrostProcs=0;
 	bool bGrowth=false;
 	bool bDodge=false;

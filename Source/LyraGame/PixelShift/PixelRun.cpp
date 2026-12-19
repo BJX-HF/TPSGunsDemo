@@ -6,6 +6,8 @@
 #include "ShiftPilot.h"
 #include "ShiftShowcase.h"
 #include "ShiftLens.h"
+#include "ShiftDodge.h"
+#include "ShiftGMPanel.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -30,6 +32,11 @@ FPixelRun::FPixelRun(APixelShiftStage& Stage) : Scene(Stage), Depot(*Stage.Depot
 	if (FParse::Param(FCommandLine::Get(),TEXT("PixelPilot")) || FParse::Param(FCommandLine::Get(),TEXT("PixelDesk")))
 	{
 		Pilot=MakeShared<FShiftPilot>();
+	}
+	else if (!GIsAutomationTesting && !FApp::IsUnattended() && ShiftGMPanel::Requested(FCommandLine::Get()))
+	{
+		bGMRequested=true;
+		Intro=FShiftIntro(FString());
 	}
 	else if (!GIsAutomationTesting)
 	{
@@ -116,6 +123,13 @@ void FPixelRun::EnterMenu(bool Menu)
 
 void FPixelRun::OpenDecision()
 {
+#if !UE_BUILD_SHIPPING
+	if (Sim.GM.bActive)
+	{
+		ToggleGMPanel(true);
+		return;
+	}
+#endif
 	EnterMenu(true);
 	Music(Sim.WonOrLost()?NAME_None:MusicCue);
 	if (Track.IsValid()) { Track->SetVolumeMultiplier(bMuted?0.f:.15f); }
@@ -192,7 +206,14 @@ void FPixelRun::Start(ETool Id,int32 Seed)
 	bAssisted=bAuto||bAssist;
 	Elapsed=0;
 #if !UE_BUILD_SHIPPING
-	if (!ShowcaseTake || !ShowcaseTake->Prepare(Sim,Seed))
+	bGMPanel=false;
+	if (bGMRequested || Sim.InGM())
+	{
+		Sim.StartGM(Seed,Id);
+		bGMRequested=true;
+		GMStatus.Reset();
+	}
+	else if (!ShowcaseTake || !ShowcaseTake->Prepare(Sim,Seed))
 #endif
 	{
 		Sim.Start(Seed,Id);
@@ -229,6 +250,99 @@ void FPixelRun::OpenIntro()
 	Sfx(TEXT("StoryConnect"),.26f);
 }
 
+#if !UE_BUILD_SHIPPING
+void FPixelRun::ToggleGMPanel(bool bOpen)
+{
+	if (!Sim.GM.bActive || bGMPanel==bOpen) { return; }
+	if (bOpen)
+	{
+		bGMRequested=false;
+		// Freeze the last gameplay ray before the panel releases mouse capture.
+		if (Player.IsValid() && Hero.IsValid() && Sim.Playing())
+		{
+			Sim.Input=GetInput();
+			Sim.Input.bFire=false;
+		}
+		GMStatus.Reset();
+	}
+	bGMPanel=bOpen;
+	Pause(bOpen);
+}
+
+bool FPixelRun::GMInput(FKey Key,EInputEvent Event)
+{
+	using namespace ShiftGMPanel;
+	const bool Click=Key==EKeys::LeftMouseButton;
+	if (Click && bBlockGMClick)
+	{
+		// Closing a modal by mouse must not turn its trailing click into a shot.
+		if (Event==IE_Pressed) { bBlockGMClick=false; }
+		else { return true; }
+	}
+	if (HandleToggle(Sim,Key,Event,[this]()
+	{
+		if (bGMPanel) { bBlockGMClick=false; }
+		ToggleGMPanel(!bGMPanel);
+	})) { return true; }
+	if (!bGMPanel) { return false; }
+	if (Event==IE_Released) { return Click; }
+	if (Event!=IE_Pressed && !(Click && Event==IE_DoubleClick)) { return true; }
+	const bool Lost=Sim.State==EState::Defeat;
+	FControl Hit;
+	if (Click) { Hit=Pick(Layout,Lost,Mouse()); }
+	else if (Key==EKeys::Q) { Hit.Action=EAction::Exit; }
+	else if (Key==EKeys::N) { Hit.Action=EAction::Restart; }
+	else if (Key==EKeys::Enter) { Hit.Action=Lost?EAction::Revive:EAction::Resume; }
+	if (!Enabled(Sim,Hit)) { return true; }
+	if (Hit.Action==EAction::Exit)
+	{
+		UKismetSystemLibrary::QuitGame(&Scene,Player.Get(),EQuitPreference::Quit,false);
+		return true;
+	}
+	if (Hit.Action==EAction::Restart)
+	{
+		bBlockGMClick=Click;
+		Start(Sim.StartingTool,Sim.Seed);
+		return true;
+	}
+	if (Hit.Action==EAction::Resume)
+	{
+		bBlockGMClick=Click;
+		ToggleGMPanel(false);
+		return true;
+	}
+	const bool Success=Apply(Sim,Hit);
+	if (!Success)
+	{
+		GMStatus=Hit.Action==EAction::Spawn?TEXT("放置失败，请换个位置或清场"):TEXT("当前无法执行");
+		return true;
+	}
+	GMStatus.Reset();
+	if (Hit.Action==EAction::Spawn)
+	{
+		const auto& Enemy=Enemies[Hit.Index];
+		GMStatus=FString::Printf(TEXT("已放置  %s    场上 %d"),Enemy.Title(),Sim.Remaining());
+		// A fixed boss also needs the same pawn collision as in the campaign.
+		if (Enemy.Type==EKind::Boss) { SyncBossFootprints(); }
+	}
+	if (Hit.Action==EAction::Clear || Hit.Action==EAction::Revive)
+	{
+		ResetAssistSelection();
+		SyncBossFootprints();
+		ClearFX();
+		GMStatus=TEXT("已清场");
+	}
+	if (Hit.Action==EAction::Equip) { ResetAssistSelection(); }
+	if (Hit.Action==EAction::Revive)
+	{
+		bBlockGMClick=Click;
+		ToggleGMPanel(false);
+		Music(TEXT("Shift"));
+	}
+	return true;
+}
+#endif
+
 void FPixelRun::Activate(int32 Which)
 {
 	if (!bReady || Which<0 || Which>2 || bPause || Intro.Active()) { return; }
@@ -256,6 +370,9 @@ void FPixelRun::Activate(int32 Which)
 		const bool bInRoom=Sim.InWaveDraft();
 		const bool bBuild=Sim.BuildDraft();
 		const int32 Perk=Sim.Offer[Which];
+#if !UE_BUILD_SHIPPING
+		const int32 Gain=Sim.OfferGain(Which);
+#endif
 		const int32 BossPick=Sim.BossPick;
 		const int32 ClearedZone=Sim.Room+1;
 		if (Sim.Choose(Which))
@@ -272,7 +389,7 @@ void FPixelRun::Activate(int32 Which)
 			{
 				if (Sim.State==EState::Victory) { OpenDecision(); }
 #if !UE_BUILD_SHIPPING
-				if (Pilot) { Pilot->CheckResume(*this,Perk); }
+				if (Pilot) { Pilot->CheckResume(*this,Perk,Gain); }
 #endif
 				return;
 			}
@@ -289,7 +406,7 @@ void FPixelRun::Activate(int32 Which)
 			}
 			EnterMenu(false);
 #if !UE_BUILD_SHIPPING
-			if (Pilot) { Pilot->CheckResume(*this,Perk); }
+			if (Pilot) { Pilot->CheckResume(*this,Perk,Gain); }
 #endif
 			const int32 Rank=Sim.Rank(EPerk(Perk));
 			if (bInRoom)
@@ -372,6 +489,11 @@ bool FPixelRun::HandleKey(FKey Key,EInputEvent Event)
 {
 	if (!bReady) { return false; }
 #if !UE_BUILD_SHIPPING
+	if (Sim.GM.bActive)
+	{
+		const bool Handled=GMInput(Key,Event);
+		if (Handled || bGMPanel) { return Handled; }
+	}
 	if (ShowcaseTake && ShowcaseTake->IsLive())
 	{
 		if (Key==EKeys::F8)
@@ -559,6 +681,7 @@ FInput FPixelRun::GetInput() const
 	FInput Controls;
 	Controls.Hero=Hero->GetActorLocation();
 	Controls.HeroYaw=Hero->GetActorRotation().Yaw;
+	Controls.bDodging=Shift::Dodge::Active(Hero.Get());
 	FRotator Angles;
 	Player->GetPlayerViewPoint(Controls.View,Angles);
 	Controls.Ray=Angles.Vector();
@@ -742,7 +865,11 @@ void FPixelRun::Tick(float Dt)
 		Hero=Player->GetPawn();
 		if (!Hero.IsValid()) { return; }
 		bReady=true;
-		ShowLobby();
+#if !UE_BUILD_SHIPPING
+		if (bGMRequested || Sim.InGM()) { Start(ETool::Falcon,740711); }
+		else
+#endif
+		{ ShowLobby(); }
 		UE_LOG(LogTemp,Display,TEXT("PixelShift READY pawn=%s startup=%.3f"),*GetNameSafe(Hero.Get()),Life);
 	}
 	if (!bReady || !Hero.IsValid()) { return; }
@@ -766,7 +893,14 @@ void FPixelRun::Tick(float Dt)
 	if (!Pilot && !FApp::IsUnattended())
 	{
 		const bool Now=FApp::HasFocus();
-		if (!Now && bFocused && !bMenu && Sim.Playing()) { Pause(true); }
+		if (!Now && bFocused && !bMenu && Sim.Playing())
+		{
+#if !UE_BUILD_SHIPPING
+			if (Sim.GM.bActive) { ToggleGMPanel(true); }
+			else
+#endif
+			{ Pause(true); }
+		}
 		bFocused=Now;
 	}
 	if (bFrozen || bPause) { return; }
@@ -827,6 +961,8 @@ void FPixelRun::Tick(float Dt)
 	}
 	Present(Dt);
 #if !UE_BUILD_SHIPPING
+	// Let the pawn, gear and follow camera settle before pausing in the range.
+	if (bGMRequested && Sim.InGM() && StartDelay<=0.f) { ToggleGMPanel(true); }
 	if (ShowcaseTake) { ShowcaseTake->AfterFrame(*this); }
 #endif
 }

@@ -788,6 +788,64 @@ namespace ShiftLetterpress
 		".....h..w..h....."
 		"........w........", 17, 17};
 
+	// The twin lenses identify the two summons, the upper symbol identifies the upgrade.
+	inline constexpr FSprite SummonPower{
+		".........a......."
+		"........aha......"
+		".......ahwwa....."
+		"......ahwwwwa...."
+		"..g..ahwwwwwwa..."
+		"..h.ahhawwwaaab.."
+		".....bbawwabb...."
+		".......awab....g."
+		".......bbb......."
+		"....wwwww........"
+		"...wwwhwww......."
+		"..awnnnnnwa......"
+		".ganwenwenag....."
+		".ganeeneenag....."
+		"..bnnngnnnb......"
+		"...baaaaab......."
+		"....bcccb........", 17, 17};
+
+	inline constexpr FSprite SummonHaste{
+		"...aw....aw......"
+		"...ahw...ahw....."
+		"....ahw...ahw...."
+		"gaa..ahw...ahw..."
+		"......ahw...ahw.."
+		"..aaaa.ahw...ahw."
+		"......ahw...ahw.."
+		".....ahb...ahb..."
+		"....ahb...ahb...."
+		"....wwwww........"
+		"...wwwhwww......."
+		"..awnnnnnwa......"
+		".ganwenwenag....."
+		".ganeeneenag....."
+		"..bnnngnnnb......"
+		"...baaaaab......."
+		"....bcccb........", 17, 17};
+
+	inline constexpr FSprite SummonBounce{
+		"..ggg.........aa."
+		".gwwwg.......awha"
+		".gwhhg......ahaab"
+		"..ggg.a....ah.bb."
+		"..ah..ah..ah....."
+		"..ah...ah.h......"
+		"...ah...ggg......"
+		"...ah..gwwg......"
+		"....a...gg......."
+		"....wwwww........"
+		"...wwwhwww......."
+		"..awnnnnnwa......"
+		".ganwenwenag....."
+		".ganeeneenag....."
+		"..bnnngnnnb......"
+		"...baaaaab......."
+		"....bcccb........", 17, 17};
+
 	inline constexpr FSprite SupplyChute{
 		"......aaaaa......"
 		"....aahhhhhaa...."

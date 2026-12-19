@@ -40,7 +40,7 @@ namespace Shift
 		const FFlight* Flight,const FVector* Origin,bool bTick,EPerkSource PerkSource,int32 EffectId,ELink Link,ESupply Supply)
 	{
 		if (!To.Alive() || Amount<=0) { return; }
-		const float Applied=FMath::Min(Amount,To.HP);
+		const float Applied=AppliedDamage(To,Amount);
 		Stats.Damage+=Applied;
 		if (Link==ELink::Fork) { ++Stats.ForkHits; Stats.ForkDamage+=Applied; }
 		if (Link==ELink::Splash) { ++Stats.SplashHits; Stats.SplashDamage+=Applied; }
@@ -49,7 +49,13 @@ namespace Shift
 			Stats.BossDamage+=Applied;
 			if (Type==EPulse::Core) { ++Stats.BossCoreHits; Stats.BossCoreDamage+=Applied; }
 		}
-		To.HP=FMath::Max(0.f,To.HP-Amount);
+#if !UE_BUILD_SHIPPING
+		if (GM.bActive) { GM.Damage+=Applied; }
+		if (!GM.bActive || !GM.bInfinite)
+#endif
+		{
+			To.HP=FMath::Max(0.f,To.HP-Amount);
+		}
 		// Ticks should neither restart the hit animation nor cut short another impact.
 		const bool bQuiet=bTick || PerkSource==EPerkSource::Trail;
 		To.Flash=bQuiet?FMath::Max(To.Flash,.022f):.082f;
@@ -92,12 +98,12 @@ namespace Shift
 		Stats.BossKills+=bBoss;
 		if (bBoss)
 		{
-			bBossDown=true;
+			bBossDown=!InGM();
 			// The lethal shot or a support tick can run after an older boss flight
 			// has already stepped. Expire it before this frame's removal pass.
 			for (FFlight& F:Flights)
 			{
-				if (!F.PlayerCast() && F.Sender==EKind::Boss) { F.Life=0; }
+				if (!F.PlayerCast() && F.Sender==EKind::Boss && (!InGM() || F.SenderId==To.Id)) { F.Life=0; }
 			}
 		}
 		auto& Kill=Event(EPulse::Kill,To.Center(),bBoss?2.8f:1.f,To.Id,To.Type);
@@ -123,7 +129,7 @@ namespace Shift
 		{
 			if (!P.Alive() || FVector::DistSquared(P.Center(),Center)>300.*300. || !Visible(Center,P.Center())) { continue; }
 			++Stats.BurstHits;
-			Stats.BurstDamage+=FMath::Min(P.HP,Amount);
+			Stats.BurstDamage+=AppliedDamage(P,Amount);
 			Impact(P,Amount,EPulse::Burst,P.Center(),Device,nullptr,&Center);
 		}
 	}
@@ -150,7 +156,7 @@ namespace Shift
 			if (!Target) { break; }
 			Visited.Add(Target->Id);
 			++Stats.ArcHits;
-			Stats.ArcDamage+=FMath::Min(Target->HP,Amount);
+			Stats.ArcDamage+=AppliedDamage(*Target,Amount);
 			const FVector Contact=Target->Center();
 			Impact(*Target,Amount,EPulse::Burst,Contact,Device,&Flight,&Center);
 			Center=Contact;
@@ -162,19 +168,19 @@ namespace Shift
 	float FSimulation::HitDirect(FParcel& To,ETool Which,const FVector& At,bool bCore,float Damage,const FFlight* Flight,bool bTick)
 	{
 		if (!To.Alive()) { return 0.f; }
-		const float Before=To.HP;
-		if (Flight && Flight->bSecondary)
+		const bool bSide=Flight && Flight->bSecondary;
+		const float HitAmount=Direct(Damage,To,bCore && !bSide);
+		const float Applied=AppliedDamage(To,HitAmount);
+		if (bSide)
 		{
 			++Stats.SecondaryHits;
-			Impact(To,Direct(Damage,To,false),EPulse::Hit,At,Which,Flight,nullptr,bTick);
-			const float Dealt=Before-To.HP;
-			Stats.SecondaryDamage+=Dealt;
-			return Dealt;
+			Impact(To,HitAmount,EPulse::Hit,At,Which,Flight,nullptr,bTick);
+			Stats.SecondaryDamage+=Applied;
+			return Applied;
 		}
 		Stats.Hits[int32(Which)]++;
 		Stats.Criticals+=bCore;
-		Impact(To,Direct(Damage,To,bCore),bCore?EPulse::Core:EPulse::Hit,At,Which,Flight,nullptr,bTick);
-		const float Applied=Before-To.HP;
+		Impact(To,HitAmount,bCore?EPulse::Core:EPulse::Hit,At,Which,Flight,nullptr,bTick);
 		if (bCore && Flight && !Flight->bBounced && !Flight->Pierced() && !bTick && Has(EPerk::Thunder))
 		{
 			ThunderAt(To,At,*Flight);
@@ -195,7 +201,7 @@ namespace Shift
 
 	void FSimulation::Hurt(float Amount,EKind Source,const FVector& Where,int32 InstigatorId)
 	{
-		if (Protection>0 || State!=EState::Fight || HP<=0 || !Remaining()) { return; }
+		if (Input.bDodging || Protection>0 || State!=EState::Fight || HP<=0 || !Remaining()) { return; }
 		if (bBarrierReady)
 		{
 			bBarrierReady=false;
@@ -218,6 +224,9 @@ namespace Shift
 		if (Source==EKind::Whale && Room<UE_ARRAY_COUNT(Stats.WhaleDamage)) { Stats.WhaleDamage[Room]+=Applied; }
 		Stats.DamageTaken+=Applied;
 		const float Used=FMath::Min(Shield,Loss);
+#if !UE_BUILD_SHIPPING
+		if (GM.bActive) { GM.GrantedShield=FMath::Max(0.f,GM.GrantedShield-Used); }
+#endif
 		Shield-=Used;
 		HP=FMath::Max(0.f,HP-(Loss-Used));
 		Protection=.62f;
@@ -592,6 +601,12 @@ namespace Shift
 			const float Paused=FMath::Min(F.Delay,Dt);
 			F.Delay-=Paused;
 			Dt-=Paused;
+			if (F.Delay<=0 && F.bFollowup)
+			{
+				auto& Released=Event(EPulse::Bee,F.Pos,0,F.SenderId,F.Sender);
+				Released.BossMove=F.BossMove;
+				Released.bFollowup=true;
+			}
 			if (Dt<=0) { return; }
 		}
 		if (F.Type==EShot::Wave)
@@ -604,7 +619,8 @@ namespace Shift
 		{
 			if (F.Life<=0)
 			{
-				Event(EPulse::Land,F.Landing,DangerRadius,F.Id,F.Sender);
+				auto& Landing=Event(EPulse::Land,F.Landing,DangerRadius,F.Id,F.Sender,F.LaunchAxis);
+				Landing.BossMove=F.BossMove;
 				if (FVector::DistSquared2D(Input.Hero,F.Landing)<FMath::Square(DangerRadius))
 				{
 					Hurt(F.Damage,F.Sender,F.Pos,F.SenderId);
@@ -678,21 +694,31 @@ namespace Shift
 		}
 		else
 		{
+			const auto Contact=[this,&F](const FVector& Point)
+			{
+				if (F.BossMove==EBossMove::None) { return; }
+				auto& Touch=Event(EPulse::BossContact,Point,0.f,F.Id,F.Sender,F.Velocity.GetSafeNormal());
+				Touch.BossMove=F.BossMove;
+				Touch.bFollowup=F.bFollowup;
+			};
 			for (const FBlock& Wall:Boxes)
 			{
 				float T=0;
 				if (TraceBlock(F.Pos,Next,Wall,8,T))
 				{
-					Event(EPulse::Miss,F.Pos);
+					if (F.BossMove!=EBossMove::None) { Contact(F.Pos+F.Velocity.GetSafeNormal()*T); }
+					else { Event(EPulse::Miss,F.Pos); }
 					F.Life=0; return;
 				}
 			}
 			const FVector Offset=Next-Input.Hero;
 			if (Offset.SizeSquared2D()<62.*62. && FMath::Abs(Offset.Z)<102)
 			{
+				Contact(Next);
 				Hurt(F.Damage,F.Sender,F.Landing,F.SenderId);
 				F.Life=0; return;
 			}
+			if (Next.Z<=0) { Contact(Next); }
 		}
 		F.Pos=Next;
 		if (F.Pos.Z<=0 || FMath::Abs(F.Pos.X)>2300 || FMath::Abs(F.Pos.Y)>2100) { F.Life=0; }

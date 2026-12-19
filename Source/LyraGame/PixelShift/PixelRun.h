@@ -69,7 +69,8 @@ struct FShiftBurst
 	enum class EForm : uint8
 	{
 		Ring, Fragment, Launch, Contact, Wake, Pierce, Bounce,
-		Arc, Block, Blast, SplashHit, Fracture, Hurt, PerkHit, Thunder, Spread, Intercept, BlastZone, PulseZone, Dispel, CoinSplash
+		Arc, Block, Blast, SplashHit, Fracture, Hurt, PerkHit, Thunder, Spread, Intercept, BlastZone, PulseZone, Dispel, CoinSplash,
+		BossImpact
 	};
 	FVector Pos=FVector::ZeroVector;
 	FVector Velocity=FVector::ZeroVector;
@@ -87,6 +88,7 @@ struct FShiftBurst
 	TArray<FVector> Path;
 	bool bSecondary=false;
 	Shift::EPerkSource PerkSource=Shift::EPerkSource::None;
+	Shift::EBossMove BossMove=Shift::EBossMove::None;
 };
 
 // One frame's clipped footprint, shared by world effects and HUD avoidance.
@@ -168,6 +170,24 @@ struct FPixelRun
 		return FTransform(Face,Drop.Pos+FVector(0,0,67.+FMath::Sin(S.Age*3.4f)*4.));
 	}
 	void UpdateStageProps(float Dt);
+	void SyncBossFootprints();
+	template<typename T,typename Add,typename Remove>
+	static void ReconcileFootprints(const Shift::FSimulation& State,TMap<int32,T>& Current,Add&& Create,Remove&& Destroy)
+	{
+		for (auto It=Current.CreateIterator();It;++It)
+		{
+			if (!State.Mobs.ContainsByPredicate([Id=It.Key()](const Shift::FParcel& P)
+				{ return P.Id==Id && P.Type==Shift::EKind::Boss && P.Alive(); }))
+			{
+				Destroy(It.Value());
+				It.RemoveCurrent();
+			}
+		}
+		for (const auto& P:State.Mobs)
+		{
+			if (P.Type==Shift::EKind::Boss && P.Alive() && !Current.Contains(P.Id)) { Current.Add(P.Id,Create(P)); }
+		}
+	}
 	void UpdateCrew(float Dt);
 	void AddCargo(const Shift::FBlock& Block,int32 Arena,bool bDisplay);
 	FTransform Grip() const;
@@ -211,7 +231,7 @@ struct FPixelRun
 	Shift::FSimulation Sim;
 	TArray<USceneComponent*> Site;
 	TArray<UBoxComponent*> Volumes;
-	UCapsuleComponent* BossFootprint=nullptr;
+	TMap<int32,UCapsuleComponent*> BossFootprints;
 	TArray<UStaticMeshComponent*> Cargo;
 	TMap<int32,FShiftRig> Rigs;
 	TMap<int32,FShiftRig> Airdrops;
@@ -233,6 +253,12 @@ struct FPixelRun
 	TSharedPtr<FShiftPilot> Pilot;
 #if !UE_BUILD_SHIPPING
 	TSharedPtr<FShiftShowcase> ShowcaseTake;
+	bool bGMRequested=false;
+	bool bGMPanel=false;
+	bool bBlockGMClick=false;
+	FString GMStatus;
+	void ToggleGMPanel(bool bOpen);
+	bool GMInput(FKey Key,EInputEvent Event);
 #endif
 	TSharedPtr<FShiftStoryArt> StoryArt;
 	FShiftIntro Intro{TEXT("PixelShiftFirstVisit")};

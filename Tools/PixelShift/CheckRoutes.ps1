@@ -1,9 +1,9 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)][string]$WindowsRoot,
-    [ValidateRange(1,9995)][int]$Start=1460,
+    [ValidateRange(1,9992)][int]$Start=1460,
     [ValidateRange(720,2160)][int]$Height=900,
-    [ValidateSet(16,17,18,19,27)][int[]]$Cards=@(16,17,18,19,27),
+    [ValidateSet(16,17,18,19,27,28,29,30)][int[]]$Cards=@(16,17,18,19,27,28,29,30),
     [ValidateSet(8,9,10)][int]$Weapon=8,
     [switch]$AuditOnly
 )
@@ -12,11 +12,12 @@ $Root=(Resolve-Path -LiteralPath "$PSScriptRoot\..\..").Path
 $Dir=(Resolve-Path -LiteralPath $WindowsRoot).Path
 $Logs=Join-Path $Root 'Saved\PixelShift'
 $Width=[int][math]::Round(16*$Height/9)
-$Names=@('orbit','trail','thunder','drone','frost')
-$Seeds=@(710130,710109,710001,710112,710162)
+$Names=@('orbit','trail','thunder','drone','frost','summonPower','summonHaste','summonBounce')
+# PixelShift.Perks.NaturalOffers: Heavy Shot, Turret, Turret upgrade, target card.
+$Seeds=@(710456,712251,712164,711093,710752,710205,710411,710214)
 $Rows=@()
 foreach ($Card in $Cards) {
-    $Index=if ($Card -eq 27) {4} else {$Card-16}
+    $Index=if ($Card -ge 27) {$Card-27+4} else {$Card-16}
     $Id=$Start+$Index
     $Name=$Names[$Index]
     $Seed=$Seeds[$Index]
@@ -50,7 +51,17 @@ foreach ($Card in $Cards) {
         $Freeze=$Hit.Groups[4].Value
     } else {
         $Hit=[regex]::Match($Text,"PixelShift ROUTE_HIT card=$Card room=(\d+) age=([\d.]+) effect=(-?\d+) who=(\d+) amount=([\d.]+) onscreen=1")
-        $Summary=[regex]::Match($Text,"PixelShift ROUTES .*?\b$($Name)_hits=(\d+) $($Name)_damage=([\d.]+)")
+        if ($Card -ge 28) {
+            $Summary=[regex]::Match($Text,"PixelShift SUMMON route=$Card hits=(\d+) damage=([\d.]+)")
+            $Proof=switch ($Card) {
+                28 {'link=0 power=1\.25 speed=1\.00'}
+                29 {'link=0 power=1\.00 speed=1\.20'}
+                30 {'link=4 power=1\.00 speed=1\.00'}
+            }
+            if (!$Hit.Success -or $Text -notmatch ([regex]::Escape($Hit.Value)+' '+$Proof)) {throw "Invalid summon event $File"}
+        } else {
+            $Summary=[regex]::Match($Text,"PixelShift ROUTES .*?\b$($Name)_hits=(\d+) $($Name)_damage=([\d.]+)")
+        }
         if (!$Hit.Success -or !$Summary.Success -or [int]$Summary.Groups[1].Value -le 0 -or [double]$Summary.Groups[2].Value -le 0) {
             throw "No verified damage $File"
         }

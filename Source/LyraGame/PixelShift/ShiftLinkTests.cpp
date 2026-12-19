@@ -177,6 +177,17 @@ namespace ShiftLinkTests
 		Tick(Multi);
 		TestTrue(TEXT("a fork never spends one of the normal full-strength jumps"),Multi.Stats.ArcHits==2 &&
 			Multi.Stats.ForkHits==0 && Multi.Stats.ArcDamage==2*Tool(Multi.Current).Base*Balance::ArcScale);
+		FSimulation Player=Setup(EPerk::Arc);
+		Player.Owned.Add(int32(EPerk::SplitShot));
+		for (int32 I=0;I<5;++I) { Place(Player,520.+160.*I,0.); }
+		FSimulation Enhanced=Player;
+		Enhanced.Owned.Append({int32(EPerk::SummonPower),int32(EPerk::SummonHaste),int32(EPerk::SummonBounce)});
+		Tick(Player);
+		Tick(Enhanced);
+		TestTrue(TEXT("summon cards alone cannot change player shots or arc chains"),
+			Player.Stats.ForkHits==1 && Player.Stats.ArcHits==2 && Player.Stats.ArcDamage==Enhanced.Stats.ArcDamage &&
+			Player.Stats.Damage==Enhanced.Stats.Damage && Player.Interval()==Enhanced.Interval() &&
+			!Linked(Enhanced,ELink::SummonBounce));
 		return true;
 	}
 

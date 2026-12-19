@@ -53,6 +53,7 @@ namespace ShiftShowcaseDeckPrivate
 			// Choose validates starter slots and rank limits, then applies the real perk.
 			const int32 Slot=Preview.StarterPage()?(Perk==P::Arc?1:Perk==P::Turret?2:0):0;
 			Preview.Offer[Slot]=int32(Perk);
+			Preview.OfferRanks[Slot]=1; // These authored builds list individual levels.
 			if (!Preview.Choose(Slot)) { return false; }
 		}
 		return Preview.Room==Deck.Room && Preview.State==EState::Fight && Preview.Full();

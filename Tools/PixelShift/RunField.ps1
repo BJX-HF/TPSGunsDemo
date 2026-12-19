@@ -6,7 +6,7 @@ param(
     [ValidateRange(1,999999)][int]$Seed=710001,
     [ValidateRange(0,2)][int]$Tool=0,
     [ValidateSet(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,21,22,23,24,25,26)][int]$Opening=6,
-    [ValidateSet(-1,10,16,17,18,19,20,27)][int]$Route=-1,
+    [ValidateSet(-1,10,16,17,18,19,20,27,28,29,30)][int]$Route=-1,
     [ValidateRange(0,50)][int]$Endless=0,
     [ValidateRange(720,2160)][int]$Height=900,
     [ValidateRange(24,120)][int]$Rate=60,

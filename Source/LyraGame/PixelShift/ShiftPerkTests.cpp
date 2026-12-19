@@ -260,7 +260,10 @@ namespace ShiftPerkTests
 		S.Delay=0;
 		Run(S);
 		S.Offer[0]=int32(EPerk::Night);
+		S.OfferRanks[0]=3;
+		const float LifeBefore=S.MaxHP;
 		if (!TestTrue(TEXT("a normal card transition preserves the same turret"),S.Choose(0) && S.Room==2 &&
+			S.Rank(EPerk::Night)==3 && S.MaxHP==LifeBefore+105.f &&
 			S.Turrets.Num()==1 && S.Turrets[0].Id==First.Id && S.Turrets[0].Pos==First.Pos)) { return false; }
 		S.Mobs.Reset();
 		S.Input.Hero=FVector(0,0,92);

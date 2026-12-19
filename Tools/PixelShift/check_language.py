@@ -25,6 +25,7 @@ DECK = (
     ("Turret", "自动炮台"), ("Leech", "吸血"), ("Frenzy", "狂暴"),
     ("Magazine", "弹匣扩容"), ("Haste", "攻速提升"), ("Thorns", "尖刺护盾"),
     ("ShieldOrb", "护盾球"), ("Frost", "霜冻弹"),
+    ("SummonPower", "召唤火力"), ("SummonHaste", "召唤攻速"), ("SummonBounce", "召唤跳弹"),
 )
 COMBOS = {(5, 6), (5, 7), (6, 7), (6, 8), (6, 9), (8, 9), (6, 16), (6, 17), (6, 18), (1, 19), (1, 20), (10, 18)}
 COMBOS.update((shot, route) for shot in (5, 6, 7) for route in (19, 10, 20))
@@ -129,8 +130,67 @@ def check_damage_examples(errors):
             errors.append(f"reload.html: expected {key} = {expected}")
 
 
+def check_buff_table(html, header, rules, errors):
+    """Match the reader-facing table, not the archived draft simulator, to the C++ deck."""
+    pools = {}
+    for key, title in (("Effects", "效果"), ("Offense", "火力"), ("Defense", "生存")):
+        match = re.search(rf"\b{key}\s*\[\s*\]\s*=\s*\{{([^}}]+)\}}", rules)
+        for perk in re.findall(r"EPerk::(\w+)", match[1] if match else ""):
+            if perk in pools:
+                errors.append(f"ShiftRules: duplicate pool for {perk}")
+            pools[perk] = title
+    limits = re.search(r"constexpr int32 RankLimit\([^)]*\).*?switch[^{]+\{(.*?)default:", header, re.S)
+    cases = re.findall(r"((?:\s*case EPerk::\w+:)+)\s*return (\w+);", limits[1]) if limits else []
+    caps = {}
+    for group, key in cases:
+        value = re.search(rf"\b{key}\s*=\s*(\d+)", header)
+        if not value and key != "MAX_int32":
+            errors.append(f"ShiftRules: unknown cap {key}")
+            continue
+        for perk in re.findall(r"EPerk::(\w+)", group):
+            caps[perk] = int(value[1]) if value else 0
+    if set(pools) != {key for key, _ in DECK} or len(caps) != 25:
+        errors.append("ShiftRules: check card groups and 25 upgradeable cards")
+    def rows(key):
+        t = re.search(fr'<table id="{key}">.*?<tbody>(.*?)</tbody>', html, re.S)
+        return re.findall(r'<tr([^>]*)>(.*?)</tr>', t[1], re.S) if t else []
+
+    def cells(body):
+        return [visible_text(v) for v in re.findall(r"<t[hd]\b[^>]*>(.*?)</t[hd]>", body, re.S)]
+
+    table = rows("buffTable")
+    if len(table) != len(DECK):
+        errors.append(f"perks.html: expected {len(DECK)} rows in buffTable")
+    for i, ((attributes, body), (key, name)) in enumerate(zip(table, DECK)):
+        fields = dict(re.findall(r'data-([\w-]+)="([^"]+)"', attributes))
+        level = caps.get(key, 1)
+        title = "不限" if level == 0 else "单次" if level == 1 else f"{level} 级"
+        gain = "无" if level == 1 else "+1 / +2 / +3"
+        summon = key in ("Drone", "Turret", "SummonPower", "SummonHaste", "SummonBounce")
+        group_name = pools.get(key, "") + (" · 召唤" if summon else "")
+        cols = cells(body)
+        if (fields != {"id": str(i), "pool": pools.get(key), "cap": str(level)}
+                or cols[:4] != [name, group_name, title, gain] or len(cols) != 5
+                or not cols[4] or f'href="#card-{i}"' not in body):
+            errors.append(f"perks.html: check #{i} {name} pool, level cap, quality, effect and link")
+    if [cells(body) for _, body in rows("qualityOdds")] != [
+            ["青铜", "60%", "+1"], ["白银", "30%", "+2"], ["黄金", "10%", "+3"]]:
+        errors.append("perks.html: check the bronze, silver and gold odds")
+    if [cells(body)[1:] for _, body in rows("draftWeights")] != [
+            ["4", "16"], ["1", "单次"], ["8", "32"]]:
+        errors.append("perks.html: check base and summon draft weights")
+    live = re.sub(r"\s+", "", rules)
+    for term in ("Weight=Has(Perk)?16:Perk==EPerk::SeekingShot?1:4;", "return2*Weight;",
+                 "returnbUpgrade?0:Weight;", "Has(EPerk::Drone)||Has(EPerk::Turret)",
+                 "if(!Stackable(Offer[Slot]))", "Quality.RandRange(1,10)",
+                 "Roll<=6?1:Roll<=9?2:3", "FMath::Clamp(RemainingRanks,0,3)"):
+        if term not in live:
+            errors.append(f"ShiftRules: check live draft weights, quality and capped gain for {term}")
+    return caps
+
+
 def check_draft(html, errors):
-    """Compare the practice draw and its ordered combination hints with the game."""
+    """Check current cards and draft rules separately from the preserved practice page."""
     rules = (SRC / "ShiftRules.cpp").read_text("utf-8-sig")
     ids = {key: i for i, (key, _) in enumerate(DECK)}
     pools = {}
@@ -141,29 +201,31 @@ def check_draft(html, errors):
     for prefix, expected in (("constprojectiles=", pools["Projectile"]),
                              ("conststarterBuilds=", pools["StarterBuilds"]),
                              ("constopeningEffects=", pools["OpeningEffects"]),
-                             ("constgroups=", [pools["Effects"], pools["Offense"], pools["Defense"]])):
+                             ("constgroups=", [[i for i in pools[key] if i is not None and i < 28]
+                                               for key in ("Effects", "Offense", "Defense")])):
         if prefix + json.dumps(expected, separators=(",", ":")) + ";" not in compact:
             errors.append(f"perks.html: check draft pool {prefix} against ShiftRules")
     if (pools["Projectile"] != [5, 6, 7, 8, 9] or pools["StarterBuilds"] != [19, 10, 20] or
             any(i in pools["OpeningEffects"] for i in range(16, len(DECK)))):
         errors.append("Check first-wave projectiles and first-room effect cards")
     header = (SRC / "ShiftRules.h").read_text("utf-8-sig")
-    limits = re.search(r"constexpr int32 RankLimit\([^)]*\).*?switch[^{]+\{(.*?)default:", header, re.S)
-    cases = re.findall(r"((?:\s*case EPerk::\w+:)+)\s*return (\w+);", limits[1]) if limits else []
-    caps = {name: cap for group, cap in cases for name in re.findall(r"EPerk::(\w+)", group)}
-    repeats = [ids[name] for name in caps if name in ids]
+    caps = check_buff_table(html, header, rules, errors)
+    # The old practice widget intentionally contains only the original 28 cards.
+    repeats = [ids[name] for name in caps if name in ids and ids[name] < 28]
     listed = re.search(r"stackable=\[([\d,]+)\]", compact)
     if not listed or sorted(map(int, listed[1].split(","))) != sorted(repeats):
         errors.append("perks.html: repeatable card IDs differ from ShiftRules")
-    for name, key in caps.items():
-        cap = re.search(rf"\b{key}\s*=\s*(\d+)", header)
-        shown = re.search(rf"[{{,]{ids[name]}:(\d+)[,}}]", compact.split("constlimit=")[-1].split(";")[0])
-        if (key == "MAX_int32" and shown) or (key != "MAX_int32" and (not cap or not shown or cap[1] != shown[1])):
-            errors.append(f"perks.html: check {name} level cap")
+    demo_limits = compact.split("constlimit=")[-1].split(";")[0]
+    for name, cap in caps.items():
+        if name not in ids or ids[name] >= 28:
+            continue
+        shown = re.search(rf"[{{,]{ids[name]}:(\d+)[,}}]", demo_limits)
+        if (cap == 0 and shown) or (cap and (not shown or cap != int(shown[1]))):
+            errors.append(f"perks.html: check {name} practice level cap")
     # The room-5 guarantee applies only to the initial deal of the first reward.
     # Check the live rule text independently of the preserved practice widget.
     source = re.sub(r"\s+", "", rules)
-    if "returnHas(Perk)?16:Perk==EPerk::SeekingShot?1:4;" not in source or "returnranks[id]?16:id===7?1:4;" not in compact:
+    if "returnranks[id]?16:id===7?1:4;" not in compact:
         errors.append("Check repeat and seeking draft weights")
     boss = re.search(r"if\(Room==(\d+)&&bRegularClear\).*?if\(Held==(\d+)\)\{Pick\(Projectile,true\);", source)
     if (not boss or boss.groups() != ("4", "1") or "if(Next.IsEmpty()){Pick(Effects);}" not in source or
@@ -204,7 +266,7 @@ def check_docs(cards, errors):
             errors.append(f"{name}: check wording: {', '.join(found)}")
         if path == guide:
             for phrase in ("腰射", "R 只换弹", "红蜂", "继续无尽", "辅助瞄准", "水龙卷",
-                           "旋转护刃", "火焰脚印", "弱点落雷", "支援机", "自动炮台", "连锁闪电", "28 张通用", "换弹倒计时",
+                           "旋转护刃", "火焰脚印", "弱点落雷", "支援机", "自动炮台", "连锁闪电", "31 张通用", "25 张能升级", "闪避动作生效期间无敌", "换弹倒计时",
                            "第 5 关", "第二种弹道", "常规牌池", "武器卡", "按 F", "保留强化", "最多 10 座"):
                 if phrase not in page:
                     errors.append(f"{name} missing {phrase}")

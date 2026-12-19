@@ -19,17 +19,20 @@ namespace Shift
 		const bool bHeavy=Has(EPerk::HeavyShot);
 		const bool bFirst=!Arc || (!Arc->Pierced() && Arc->VortexContacts.Num()<=1);
 		if (bFirst && Has(EPerk::SeekingShot)) { InterceptBolt(Origin,Device,Source,EffectId); }
-		if ((!bSplit && !bHeavy) || (Arc && Struck.Num()<2)) { return; }
+		const int32 Jumps=Arc?0:Rank(EPerk::SummonBounce);
+		if ((!bSplit && !bHeavy && !Jumps) || (Arc && Struck.Num()<2)) { return; }
+		TArray<int32,TInlineAllocator<16>> Linked;
 		const float Extra=Amount*SplitDamageScale;
 		const auto Apply=[&](FParcel& Victim,const FVector& Start,ELink Link)
 		{
 			if (!Arc)
 			{
+				if (Jumps) { Linked.Add(Victim.Id); }
 				PerkHit(Victim,Extra,Source,Start,EffectId,Link);
 				return;
 			}
 			++Stats.ArcHits;
-			Stats.ArcDamage+=FMath::Min(Victim.HP,Extra);
+			Stats.ArcDamage+=AppliedDamage(Victim,Extra);
 			Impact(Victim,Extra,EPulse::Burst,Victim.Center(),Device,Arc,&Start,false,Source,EffectId,Link);
 		};
 		const double AreaSq=FMath::Square(double(SplashReach));
@@ -64,6 +67,31 @@ namespace Shift
 				if (FVector::DistSquared(Contact,At)>AreaSq || !Visible(Contact,At)) { continue; }
 				Apply(P,Contact,ELink::Splash);
 			}
+		}
+
+		// Keep the original fork and splash targets. Each remaining hop starts
+		// at the previous contact, even when that victim died on impact.
+		FVector From=Contact;
+		float JumpDamage=Amount;
+		for (int32 Jump=0;Jump<Jumps;++Jump)
+		{
+			FParcel* Next=nullptr;
+			double Best=600.*600.;
+			for (FParcel& P:Mobs)
+			{
+				if (!P.Alive() || Struck.Contains(P.Id) || Linked.Contains(P.Id)) { continue; }
+				const FVector At=P.Center();
+				const double Distance=FVector::DistSquared(From,At);
+				if (Distance>Best || (Next && Distance==Best && P.Id>Next->Id) || !Visible(From,At)) { continue; }
+				Next=&P;
+				Best=Distance;
+			}
+			if (!Next) { break; }
+			Linked.Add(Next->Id);
+			JumpDamage*=.5f;
+			const FVector To=Next->Center();
+			PerkHit(*Next,JumpDamage,Source,From,EffectId,ELink::SummonBounce);
+			From=To;
 		}
 	}
 

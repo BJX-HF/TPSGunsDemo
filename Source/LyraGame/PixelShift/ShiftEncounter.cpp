@@ -45,6 +45,13 @@ namespace Shift
 		// A failed placement stays in the budget. Retrying is preferable to embedding a
 		// body in the player or placing a stationary boss against a cargo wall.
 		if (!bPlaced) { return false; }
+		InitMob(Type,Position,Random);
+		return true;
+	}
+
+	void FSimulation::InitMob(EKind Type,FVector Position,FRandomStream& Random)
+	{
+		const bool bBoss=Type==EKind::Boss;
 		FParcel& P=Mobs.AddDefaulted_GetRef();
 		P.Type=Type;
 		if (bBoss) { P.BossForm=EBossForm(FMath::Clamp(Room/5,0,2)); }
@@ -61,7 +68,6 @@ namespace Shift
 		++SpawnIndex;
 		++Stats.Spawned;
 		Stats.PeakLive=FMath::Max(Stats.PeakLive,Mobs.Num());
-		return true;
 	}
 
 	void FSimulation::ReleaseBatch(bool bFirst)
@@ -291,7 +297,7 @@ namespace Shift
 				}
 			}
 		}
-		if (State==EState::Fight && (Remaining()==0 || (Mobs.IsEmpty() && HoldingFirstBatch()))) { NextBatch(); return; }
+		if (!InGM() && State==EState::Fight && (Remaining()==0 || (Mobs.IsEmpty() && HoldingFirstBatch()))) { NextBatch(); return; }
 		if (State==EState::Fight && !HoldingFirstBatch() && !Pending.IsEmpty() && (Age>=NextBatchAt || Mobs.IsEmpty())) { ReleaseBatch(false); }
 		TickSupplies(Dt);
 		if (Count()==0 && Refill<=0 && Wait<=0) { Reload(true); }
@@ -309,13 +315,20 @@ namespace Shift
 		for (auto& F:Flights)
 		{
 			if (State!=EState::Fight) { break; }
+#if !UE_BUILD_SHIPPING
+			if (GM.bActive && GM.bFrozen && !F.PlayerCast()) { continue; }
+#endif
 			if (bBossDown && !F.PlayerCast() && F.Sender==EKind::Boss) { F.Life=0; continue; }
 			AdvanceFlight(F,Dt);
 		}
 		if (State==EState::Fight) { TickPerks(); }
+#if !UE_BUILD_SHIPPING
+		if (GM.bActive && GM.Damage>0.) { GM.Seconds+=Dt; }
+#endif
 		if (State==EState::Defeat) { EndActions(); return; }
 		Flights.RemoveAll([](const FFlight& F){return F.Life<=0;});
 		Mobs.RemoveAll([](const FParcel& P){return !P.Alive();});
+		if (InGM()) { return; }
 		CheckBoss();
 		if (Mobs.IsEmpty() && (Pending.IsEmpty() || HoldingFirstBatch())) { NextBatch(); }
 	}
@@ -331,7 +344,8 @@ namespace Shift
 		F.Pos=P.Core();
 		F.Landing=F.Pos;
 		// Fan spreads sideways in world space, retaining the height difference to the player.
-		F.Velocity=(P.Target-P.Core()).GetSafeNormal().RotateAngleAxis(Angle,FVector::UpVector)*
+		F.BossMove=P.BossMove();
+		F.Velocity=P.BoltAxis(Angle)*
 			(P.Type==EKind::Boss?Balance::BossBoltSpeed:Balance::BoltSpeed);
 		F.Damage=Balance::AttackDamage[int32(P.Type)];
 		F.Life=F.Span=5.f;
@@ -345,6 +359,8 @@ namespace Shift
 		F.Sender=P.Type;
 		F.SenderId=P.Id;
 		F.Type=EShot::Drop;
+		F.BossMove=P.BossMove();
+		if (P.Type==EKind::Boss) { F.LaunchAxis=P.DropAxis(); }
 		F.Pos=P.Base()+FVector(0,0,Kind(P.Type).Height-24);
 		F.Landing=FVector(FMath::Clamp(Landing.X,-1770.,1770.),FMath::Clamp(Landing.Y,-1570.,1570.),4);
 		F.Life=F.Span=P.Type==EKind::Boss?Balance::BossDropFlight:Balance::DropFlight;

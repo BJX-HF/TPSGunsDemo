@@ -49,7 +49,7 @@ namespace Shift
 			{TEXT("近距增伤"),TEXT("直击9米内的敌人"),TEXT("伤害提高35%")},
 			{TEXT("快速连射"),TEXT("射击间隔缩短22%"),TEXT("换弹时间缩短15%")},
 			{TEXT("过关护盾"),TEXT("立即获得30点护盾"),TEXT("每过一关再得15点")},
-			{TEXT("生命提升"),TEXT("生命上限增加35点"),TEXT("同时恢复35点生命")},
+			{TEXT("生命提升"),TEXT("每级生命上限增加35点"),TEXT("每级同时恢复35点生命")},
 			{TEXT("伤害减免"),TEXT("受到的伤害减少18%"),TEXT("对护盾和生命都有效")},
 			{TEXT("分叉弹"),TEXT("每级多1束侧弹，最多10束"),TEXT("向外画弧，4米后平行飞行")},
 			{TEXT("大号弹"),TEXT("每级尺寸+50%，不增加伤害"),TEXT("双曜的溅射范围也会扩大")},
@@ -73,7 +73,10 @@ namespace Shift
 			{TEXT("攻速提升"),TEXT("每级攻速+15%，最多5级"),TEXT("只加快自己的射击")},
 			{TEXT("尖刺护盾"),TEXT("受伤时反击攻击者"),TEXT("反伤为实扣的3/6/9倍")},
 			{TEXT("护盾球"),TEXT("击杀掉球率8%/12%/16%"),TEXT("靠近拾取，恢复5点护盾")},
-			{TEXT("霜冻弹"),TEXT("直击有3%/5%/7%概率"),TEXT("冻结普通敌人1.2秒")}
+			{TEXT("霜冻弹"),TEXT("直击有3%/5%/7%概率"),TEXT("冻结普通敌人1.2秒")},
+			{TEXT("召唤火力"),TEXT("每级召唤伤害提高25%"),TEXT("支援机和炮台生效")},
+			{TEXT("召唤攻速"),TEXT("每级召唤攻速提高20%"),TEXT("支援机和炮台生效")},
+			{TEXT("召唤跳弹"),TEXT("每级多弹向1个敌人"),TEXT("6米内，每跳保留50%伤害")}
 		};
 		static_assert(UE_ARRAY_COUNT(Deck)==CardCount);
 		static_assert(CardCount<=32);
@@ -306,7 +309,37 @@ namespace Shift
 	int32 FSimulation::DraftWeight(EPerk Perk) const
 	{
 		if (Rank(Perk)>=RankLimit(int32(Perk))) { return 0; }
-		return Has(Perk)?16:Perk==EPerk::SeekingShot?1:4;
+		const int32 Weight=Has(Perk)?16:Perk==EPerk::SeekingShot?1:4;
+		const bool bSupport=Perk==EPerk::Drone || Perk==EPerk::Turret;
+		const bool bUpgrade=Perk==EPerk::SummonPower || Perk==EPerk::SummonHaste || Perk==EPerk::SummonBounce;
+		if (!bSupport && !bUpgrade) { return Weight; }
+		if (Has(EPerk::Drone) || Has(EPerk::Turret)) { return 2*Weight; }
+		return bUpgrade?0:Weight;
+	}
+
+	void FSimulation::RollRanks()
+	{
+		// Separate the opening, starter and clear pages in room zero, and both boss rewards.
+		// Slot-local streams keep one-off cards from shifting another card's quality.
+		const uint32 Page=FirstWaveDraft()?1u:BuildDraft()?2u:BossPick==2?3u:0u;
+		const uint32 Deal=HashCombine(uint32(Seed)^0x52414e4bu,uint32(Room),Page,uint32(Rerolls));
+		for (int32 Slot=0;Slot<int32(UE_ARRAY_COUNT(Offer));++Slot)
+		{
+			OfferRanks[Slot]=1;
+			if (!Stackable(Offer[Slot])) { continue; }
+			FRandomStream Quality{int32(HashCombine(Deal,uint32(Slot)))};
+			const int32 Roll=Quality.RandRange(1,10);
+			OfferRanks[Slot]=Roll<=6?1:Roll<=9?2:3;
+		}
+	}
+
+	int32 FSimulation::OfferGain(int32 Slot) const
+	{
+		if (Slot<0 || Slot>=int32(UE_ARRAY_COUNT(Offer))) { return 0; }
+		const int32 Id=Offer[Slot];
+		if (Id<0 || Id>=CardCount) { return 0; }
+		const int32 RemainingRanks=RankLimit(Id)-Rank(EPerk(Id));
+		return FMath::Clamp(OfferRanks[Slot],0,FMath::Clamp(RemainingRanks,0,3));
 	}
 
 	void FSimulation::BeginDraft()
@@ -326,6 +359,7 @@ namespace Shift
 		{
 			// Unlike a normal page, the unchosen starter builds remain fresh in the pool.
 			for (int32 I=0;I<OfferCount;++I) { Offer[I]=int32(StarterBuilds[I]); }
+			RollRanks();
 			return;
 		}
 
@@ -333,7 +367,7 @@ namespace Shift
 		static constexpr EPerk Effects[]={EPerk::SplitShot,EPerk::HeavyShot,EPerk::SeekingShot,EPerk::Pierce,EPerk::Bounce,EPerk::Arc,EPerk::DeathBurst,
 			EPerk::Orbit,EPerk::Trail,EPerk::Thunder,EPerk::Drone,EPerk::Turret,EPerk::Frost};
 		static constexpr EPerk Offense[]={EPerk::Fast,EPerk::Close,EPerk::Power,EPerk::Precision,
-			EPerk::Frenzy,EPerk::Magazine,EPerk::Haste};
+			EPerk::Frenzy,EPerk::Magazine,EPerk::Haste,EPerk::SummonPower,EPerk::SummonHaste,EPerk::SummonBounce};
 		static constexpr EPerk Defense[]={EPerk::Foam,EPerk::Night,EPerk::Cover,EPerk::Barrier,EPerk::Repair,
 			EPerk::Leech,EPerk::Thorns,EPerk::ShieldOrb};
 		static_assert(UE_ARRAY_COUNT(Effects)+UE_ARRAY_COUNT(Offense)+UE_ARRAY_COUNT(Defense)==CardCount);
@@ -427,6 +461,7 @@ namespace Shift
 			Offer[i]=Next[i];
 			SeenMask|=1u<<Offer[i];
 		}
+		RollRanks();
 	}
 
 	bool FSimulation::FirstWaveDraft() const
@@ -466,10 +501,9 @@ namespace Shift
 	{
 		if (State!=EState::Choice || Which<0 || Which>=int32(UE_ARRAY_COUNT(Offer))) { return false; }
 		const int32 Id=Offer[Which];
-		const bool bOrdinary=Id>=0 && Id<CardCount;
-		if (!bOrdinary || (StarterPage() && Id!=int32(StarterBuilds[Which])) ||
-			Rank(EPerk(Id))>=RankLimit(Id)) { return false; }
-		ApplyCard(Id);
+		const int32 Gain=OfferGain(Which);
+		if (Gain<=0 || !DraftWeight(EPerk(Id)) || (StarterPage() && Id!=int32(StarterBuilds[Which]))) { return false; }
+		ApplyCard(Id,Gain);
 		return true;
 	}
 
@@ -508,26 +542,29 @@ namespace Shift
 		{
 			switch (EPerk(Candidate))
 			{
-			case EPerk::SplitShot: return TEXT("再多一束侧弹");
-			case EPerk::HeavyShot: return Current==ETool::Gemini?TEXT("尺寸和溅射半径再加基础值的50%"):TEXT("尺寸再加基础值的50%");
-			case EPerk::Pierce: return TEXT("再多穿一个敌人");
-			case EPerk::Bounce: return TEXT("再多弹一个敌人");
-			case EPerk::Trail: return TEXT("每跳加8点，火路更宽更久");
-			case EPerk::Orbit: return TEXT("再多一片护刃");
-			case EPerk::Leech: return TEXT("每秒回血上限再加2点");
-			case EPerk::Frenzy: return TEXT("每发攻速增幅再加2%");
-			case EPerk::Magazine: return TEXT("再加基础弹容的50%");
-			case EPerk::Haste: return TEXT("攻速再提高15%");
-			case EPerk::Thorns: return TEXT("再反弹3倍实扣伤害");
-			case EPerk::ShieldOrb: return TEXT("护盾球掉率再加4%");
-			case EPerk::Frost: return TEXT("冻结概率再加2%");
+			case EPerk::SplitShot: return TEXT("每级多一束侧弹");
+			case EPerk::HeavyShot: return Current==ETool::Gemini?TEXT("每级尺寸和溅射半径+基础值的50%"):TEXT("每级尺寸+基础值的50%");
+			case EPerk::Pierce: return TEXT("每级多穿一个敌人");
+			case EPerk::Bounce: return TEXT("每级多弹一个敌人");
+			case EPerk::Trail: return TEXT("每级每跳加8点，火路更宽更久");
+			case EPerk::Orbit: return TEXT("每级多一片护刃");
+			case EPerk::Leech: return TEXT("每级每秒回血上限加2点");
+			case EPerk::Frenzy: return TEXT("每升一级，每发攻速增幅加2%");
+			case EPerk::Magazine: return TEXT("每级加基础弹容的50%");
+			case EPerk::Haste: return TEXT("每级攻速提高15%");
+			case EPerk::Thorns: return TEXT("每级多反弹3倍实扣伤害");
+			case EPerk::ShieldOrb: return TEXT("每升一级，护盾球掉率加4%");
+			case EPerk::Frost: return TEXT("每升一级，冻结概率加2%");
+			case EPerk::SummonPower: return TEXT("每级召唤基础伤害加25%");
+			case EPerk::SummonHaste: return TEXT("每级召唤攻速提高20%");
+			case EPerk::SummonBounce: return TEXT("每级召唤弹多跳一次");
 			default: break;
 			}
 		}
-		if (Candidate==int32(EPerk::Drone) && Has(EPerk::Drone)) { return TEXT("再带一架支援机"); }
-		if (Candidate==int32(EPerk::Arc) && Has(EPerk::Arc)) { return TEXT("闪电再跳向一个敌人"); }
-		if (Candidate==int32(EPerk::Turret) && Has(EPerk::Turret)) { return TEXT("同时多摆一座炮台"); }
-		if (Candidate==int32(EPerk::Thunder) && Has(EPerk::Thunder)) { return TEXT("落雷增加20%主弹伤害"); }
+		if (Candidate==int32(EPerk::Drone) && Has(EPerk::Drone)) { return TEXT("每级多带一架支援机"); }
+		if (Candidate==int32(EPerk::Arc) && Has(EPerk::Arc)) { return TEXT("每级闪电多跳一个敌人"); }
+		if (Candidate==int32(EPerk::Turret) && Has(EPerk::Turret)) { return TEXT("每级多摆一座炮台"); }
+		if (Candidate==int32(EPerk::Thunder) && Has(EPerk::Thunder)) { return TEXT("每级落雷增加20%主弹伤害"); }
 		for (const FPair& Hint:Tips)
 		{
 			if ((Candidate==int32(Hint.Left) && Has(Hint.Right)) ||
@@ -536,15 +573,15 @@ namespace Shift
 		return TEXT("");
 	}
 
-	void FSimulation::ApplyCard(int32 Id)
+	void FSimulation::GrantRanks(int32 Id,int32 Gain)
 	{
+		if (Id<0 || Id>=CardCount || Gain<=0) { return; }
+		const int32 Before=Rank(EPerk(Id));
+		Gain=FMath::Min(Gain,RankLimit(Id)-Before);
+		if (Gain<=0) { return; }
 		const int32 OldCapacity=Capacity();
-		const int32 Existing=Owned.IndexOfByKey(Id);
-		if (Existing!=INDEX_NONE)
-		{
-			++ExtraRanks[Id];
-			Owned.RemoveAt(Existing);
-		}
+		ExtraRanks[Id]=Before+Gain-1;
+		Owned.RemoveSingle(Id);
 		Owned.Add(Id);
 		Stats.DroneCount=DroneCount();
 		Stats.ArcCount=ArcCount();
@@ -552,9 +589,14 @@ namespace Shift
 		Stats.BuildRank=BuildRank();
 		if (Id==int32(EPerk::Foam)) { Restore(30); }
 		if (Id==int32(EPerk::Barrier)) { bBarrierReady=true; }
-		if (Id==int32(EPerk::Night)) { MaxHP+=35; HP+=35; }
+		if (Id==int32(EPerk::Night)) { MaxHP+=35.f*Gain; HP+=35.f*Gain; }
 		// Keep the number already spent, even in the middle of a reload.
 		if (Id==int32(EPerk::Magazine)) { Count()+=Capacity()-OldCapacity; }
+	}
+
+	void FSimulation::ApplyCard(int32 Id,int32 Gain)
+	{
+		GrantRanks(Id,Gain);
 		Event(EPulse::Pick);
 		if (InWaveDraft())
 		{

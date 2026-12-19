@@ -18,8 +18,23 @@
 
 using namespace Shift;
 
+namespace
+{
+	constexpr int32 PilotRouteIndex(int32 Card)
+	{
+		if (Card>=int32(EPerk::Orbit) && Card<=int32(EPerk::Turret)) { return Card-int32(EPerk::Orbit); }
+		if (Card>=int32(EPerk::Frost) && Card<CardCount) { return 5+Card-int32(EPerk::Frost); }
+		return INDEX_NONE;
+	}
+	constexpr int32 PilotRouteId(int32 Index)
+	{
+		return Index<5?Index+int32(EPerk::Orbit):Index-5+int32(EPerk::Frost);
+	}
+}
+
 FShiftPilot::FShiftPilot()
 {
+	static_assert(PilotRouteIndex(CardCount-1)+1==UE_ARRAY_COUNT(RouteAges));
 	const TCHAR* Args=FCommandLine::Get();
 	bDesk=FParse::Param(Args,TEXT("PixelDesk"));
 	bPhotos=!FParse::Param(Args,TEXT("NoPhotos"));
@@ -38,8 +53,7 @@ FShiftPilot::FShiftPilot()
 	FParse::Value(Args,TEXT("PixelRoute="),PreferredRoute);
 	bGrowth=FParse::Param(Args,TEXT("PixelGrowth"));
 	bDodge=FParse::Param(Args,TEXT("PixelDodge"));
-	if (PreferredRoute!=int32(EPerk::Arc) && PreferredRoute!=int32(EPerk::Frost) &&
-		(PreferredRoute<int32(EPerk::Orbit) || PreferredRoute>int32(EPerk::Turret))) { PreferredRoute=INDEX_NONE; }
+	if (PreferredRoute!=int32(EPerk::Arc) && PilotRouteIndex(PreferredRoute)==INDEX_NONE) { PreferredRoute=INDEX_NONE; }
 	if (PreferredRoute==int32(EPerk::Arc)) { bGrowth=true; }
 	FParse::Value(Args,TEXT("PixelEndless="),EndlessGoal);
 	EndlessGoal=FMath::Clamp(EndlessGoal,0,50);
@@ -213,7 +227,7 @@ void FShiftPilot::RememberIntermission(const FPixelRun& R)
 	Hold.bObserved=true;
 }
 
-void FShiftPilot::CheckResume(FPixelRun& R,int32 Chosen)
+void FShiftPilot::CheckResume(FPixelRun& R,int32 Chosen,int32 Gain)
 {
 	// Compare actual pawn and camera controls across the entire menu, not
 	// just FSimulation::Input, which could itself have been reset on entry.
@@ -224,13 +238,13 @@ void FShiftPilot::CheckResume(FPixelRun& R,int32 Chosen)
 	const double SpeedDelta=FVector::Dist(H.Speed,R.Hero->GetVelocity());
 	const auto Turn=(R.Player->GetControlRotation()-H.Look).GetNormalized();
 	const bool bPose=ShiftCm<.01 && SpeedDelta<.01 && Turn.IsNearlyZero(.05) && Now.Equals(S.Input.Hero,.01);
-	const bool bHP=Chosen==int32(EPerk::Night) ? S.MaxHP>H.MaxHP && FMath::IsNearlyEqual(S.HP-H.HP,S.MaxHP-H.MaxHP,.0001f) :
+	const bool bHP=Chosen==int32(EPerk::Night) ? S.MaxHP==H.MaxHP+35.f*Gain && FMath::IsNearlyEqual(S.HP-H.HP,S.MaxHP-H.MaxHP,.0001f) :
 		S.MaxHP==H.MaxHP && S.HP==H.HP;
 	const bool bShield=Chosen==int32(EPerk::Foam) ? S.Shield>=H.Shield : S.Shield==H.Shield;
 	const bool bHold=S.State==EState::Choice || S.State==EState::Victory;
 	const bool bReady=R.bMenu==bHold && R.HeldMovement.IsValid()==bHold && R.Hero->GetMovementComponent() &&
 		R.Hero->GetMovementComponent()->IsComponentTickEnabled()!=bHold;
-	const int32 Added=Chosen==int32(EPerk::Magazine)?Tool(S.Current).Capacity/2:0;
+	const int32 Added=Chosen==int32(EPerk::Magazine)?Tool(S.Current).Capacity*Gain/2:0;
 	const bool bLoad=S.Count()==H.Count+Added && S.Refill==H.Refill && S.Wait==H.Wait && S.Protection==H.Protection;
 	const bool bValid=H.bObserved && bPose && bHP && bShield && bReady && bLoad;
 	UE_LOG(LogTemp,Display,TEXT("PixelShift RESUME from=%d wave=%d to=%d card=%d pos=%s drift=%.4f velocity=%.4f turn=%.4f hp=%.3f/%.3f shield=%.3f/%.3f ammo=%d/%d reload=%.4f/%.4f wait=%.4f/%.4f protection=%.4f/%.4f ready=%d pose=%d ok=%d"),
@@ -279,6 +293,7 @@ void FShiftPilot::Stop(FPixelRun& R,const TCHAR* Reason,const FSimulation* Compl
 		Run.DroneCount(),Run.ArcCount(),Run.TurretCount(),S.Deployments,S.TurretHits,S.TurretDamage);
 	UE_LOG(LogTemp,Display,TEXT("PixelShift ROUTES orbit_hits=%d orbit_damage=%.2f trail_hits=%d trail_damage=%.2f thunder_hits=%d thunder_damage=%.2f drone_hits=%d drone_damage=%.2f frost_procs=%d"),
 		S.OrbitHits,S.OrbitDamage,S.TrailHits,S.TrailDamage,S.ThunderHits,S.ThunderDamage,S.DroneHits,S.DroneDamage,FrostProcs);
+	UE_LOG(LogTemp,Display,TEXT("PixelShift SUMMON route=%d hits=%d damage=%.2f"),PreferredRoute,SummonSamples,SummonDamage);
 	for (int32 Index=0;Index<UE_ARRAY_COUNT(S.Attacks);++Index)
 	{
 		UE_LOG(LogTemp,Display,TEXT("PixelShift FOE kind=%d attacks=%d hits=%d damage=%.1f"),Index,S.Attacks[Index],S.AttackHits[Index],double(S.AttackDamage[Index]));
@@ -344,7 +359,7 @@ void FShiftPilot::ObserveArena(const FPixelRun& R)
 			UE_LOG(LogTemp,Display,TEXT("PixelShift RED_ORDER age=%.3f foe=%d source=%d first=%d"),
 				S.Age,int32(E.Source),int32(E.PerkSource),S.bRushFirst);
 		}
-		if (E.What==EPulse::Burst && E.Amount>0.f && OnScreen(E.Pos))
+		if (E.What==EPulse::Burst && E.Link==ELink::None && E.Amount>0.f && OnScreen(E.Pos))
 		{
 			if (E.PerkSource==EPerkSource::Turret && OnScreen(E.End))
 			{ Capture(FString::Printf(TEXT("crew_sentry_%d"),S.Turrets.Num())); }
@@ -816,11 +831,13 @@ static int32 PilotPick(const FSimulation& S,int32 Preferred=INDEX_NONE)
 		EPerk::Thunder,EPerk::Barrier,EPerk::Drone,EPerk::Cover,EPerk::Close,EPerk::DeathBurst,
 		EPerk::Arc,EPerk::Turret,EPerk::Orbit,EPerk::Trail,EPerk::Pierce,EPerk::Bounce,
 		EPerk::SeekingShot,EPerk::Repair,EPerk::Night,EPerk::Power,EPerk::Precision,
-		EPerk::Frenzy,EPerk::Leech,EPerk::Haste,EPerk::Magazine,EPerk::Frost,EPerk::ShieldOrb,EPerk::Thorns};
+		EPerk::Frenzy,EPerk::Leech,EPerk::Haste,EPerk::Magazine,EPerk::Frost,EPerk::ShieldOrb,EPerk::Thorns,
+		EPerk::SummonPower,EPerk::SummonHaste,EPerk::SummonBounce};
+	static_assert(UE_ARRAY_COUNT(Fresh)==CardCount);
 	static constexpr EPerk Repeat[]={EPerk::Power,EPerk::Night,EPerk::Arc,EPerk::Drone,EPerk::Turret,
 		EPerk::Thunder,EPerk::DeathBurst,EPerk::Repair,EPerk::Precision,EPerk::SplitShot,EPerk::HeavyShot,
 		EPerk::Pierce,EPerk::Bounce,EPerk::Orbit,EPerk::Trail,EPerk::Leech,EPerk::Frenzy,EPerk::Magazine,
-		EPerk::Haste,EPerk::Thorns,EPerk::ShieldOrb,EPerk::Frost};
+		EPerk::Haste,EPerk::Thorns,EPerk::ShieldOrb,EPerk::Frost,EPerk::SummonPower,EPerk::SummonHaste,EPerk::SummonBounce};
 	int32 Slot=0, Best=-1;
 	for (int32 I=0;I<3;++I)
 	{
@@ -859,16 +876,17 @@ void FShiftPilot::PerkDraft(FPixelRun& R)
 	}
 	if (R.Elapsed<=1.60f) { return; }
 	const bool bNatural=!bGrowth && ((PreferredRoute>=int32(EPerk::Orbit) && PreferredRoute<=int32(EPerk::Drone)) ||
-		PreferredRoute==int32(EPerk::Frost));
+		PreferredRoute>=int32(EPerk::Frost));
 	// Match NaturalOffers by identity, including seeds where the upgrade
 	// appears in the first slot instead of the third.
 	const int32 Slot=PilotPick(S,bNatural && S.Room==0?int32(EPerk::Turret):PreferredRoute);
 	const int32 Selected=S.Offer[Slot];
 	const int32 Rank=S.Rank(EPerk(Selected));
+	const int32 Gain=S.OfferGain(Slot);
 	UE_LOG(LogTemp,Display,TEXT("PixelShift DRAFT after=%d available=%d/%d/%d selected=%d preferred=%d"),
 		S.Room+1,S.Offer[0],S.Offer[1],S.Offer[2],Selected,PreferredRoute);
 	Tap(R,Slot==0?EKeys::One:(Slot==1?EKeys::Two:EKeys::Three));
-	if (S.Rank(EPerk(Selected))!=Rank+1) { Stop(R,TEXT("PERK_SELECT_FAIL")); return; }
+	if (Gain<1 || S.Rank(EPerk(Selected))!=Rank+Gain) { Stop(R,TEXT("PERK_SELECT_FAIL")); return; }
 	bWasFiring=false;
 }
 
@@ -999,7 +1017,22 @@ void FShiftPilot::PerkEvents(const FPixelRun& R)
 				Capture(TEXT("fx_route27_00"));
 			}
 		}
-		if (E.What==EPulse::Burst && E.PerkSource>=EPerkSource::Orbit && E.PerkSource<=EPerkSource::Turret)
+		if (E.What==EPulse::Burst && E.Amount>0 && PreferredRoute>=int32(EPerk::SummonPower) &&
+			S.Has(EPerk(PreferredRoute)) && (E.PerkSource==EPerkSource::Drone || E.PerkSource==EPerkSource::Turret) &&
+			E.Link==(PreferredRoute==int32(EPerk::SummonBounce)?ELink::SummonBounce:ELink::None))
+		{
+			++SummonSamples;
+			SummonDamage+=E.Amount;
+			const int32 Slot=PilotRouteIndex(PreferredRoute);
+			if (RouteAges[Slot]==INDEX_NONE && OnScreen(E.Pos))
+			{
+				UE_LOG(LogTemp,Display,TEXT("PixelShift ROUTE_HIT card=%d room=%d age=%.3f effect=%d who=%d amount=%.2f onscreen=1 link=%d power=%.2f speed=%.2f"),
+					PreferredRoute,S.Room+1,E.EffectTime,E.EffectId,E.Who,E.Amount,int32(E.Link),S.SummonScale(),S.SummonSpeed());
+				RouteAges[Slot]=0;
+				Capture(FString::Printf(TEXT("fx_route%d_00"),PreferredRoute));
+			}
+		}
+		if (E.What==EPulse::Burst && E.Link==ELink::None && E.PerkSource>=EPerkSource::Orbit && E.PerkSource<=EPerkSource::Turret)
 		{
 			const int32 Index=int32(E.PerkSource)-1;
 			if (Index>=0 && Index<int32(UE_ARRAY_COUNT(RouteAges)) && RouteAges[Index]==INDEX_NONE)
@@ -1107,7 +1140,7 @@ void FShiftPilot::TraceArt(const FPixelRun& R)
 			case EPulse::Fire: Name=TEXT("cast"); break;
 			case EPulse::Hit: Name=TEXT("hit"); break;
 			case EPulse::Core: Name=TEXT("core"); break;
-			case EPulse::Burst: Name=E.Supply==ESupply::Blast?TEXT("blast"):E.Link==ELink::Fork?TEXT("fork"):TEXT("splash"); break;
+			case EPulse::Burst: Name=E.Link==ELink::SummonBounce?TEXT("summon_bounce"):E.Supply==ESupply::Blast?TEXT("blast"):E.Link==ELink::Fork?TEXT("fork"):TEXT("splash"); break;
 			case EPulse::Intercept: Name=E.Supply==ESupply::Pulse?TEXT("purge"):TEXT("intercept"); break;
 			case EPulse::Explosion: Name=TEXT("explosion"); break;
 			case EPulse::Kill: Name=TEXT("break"); break;
@@ -1279,11 +1312,11 @@ void FShiftPilot::Tick(FPixelRun& R,float Dt)
 		Follow(SteerAge,TEXT("steer"));
 		for (int32 Id=0;Id<int32(UE_ARRAY_COUNT(RouteAges));++Id)
 		{
-			if (RouteAges[Id]>=0 && RouteAges[Id]<19) { Follow(RouteAges[Id],*FString::Printf(TEXT("route%d"),Id==5?int32(EPerk::Frost):Id+int32(EPerk::Orbit))); }
+			if (RouteAges[Id]>=0 && RouteAges[Id]<19) { Follow(RouteAges[Id],*FString::Printf(TEXT("route%d"),PilotRouteId(Id))); }
 		}
 		if (!bGrowth && PreferredRoute>=int32(EPerk::Orbit) && Mode==TEXT("Perk") && S.Room>=2)
 		{
-			const int32 RouteIndex=PreferredRoute==int32(EPerk::Frost)?5:PreferredRoute-int32(EPerk::Orbit);
+			const int32 RouteIndex=PilotRouteIndex(PreferredRoute);
 			const bool bShown=RouteAges[RouteIndex]>=19;
 			const bool bShowBoth=PreferredRoute!=int32(EPerk::Drone) || Taken.Contains(TEXT("fx_drone_bee")) || S.Room>=4;
 			if (bShown && bShowBoth) { Stop(R,TEXT("ROUTE")); return; }
@@ -1417,12 +1450,13 @@ void FShiftPilot::Tick(FPixelRun& R,float Dt)
 				const int32 Slot=bBuild?BuildSlot:(RequestedSlot>=0 && RequestedSlot<3?RequestedSlot:PilotPick(S,Opening));
 				const int32 CardId=S.Offer[Slot];
 				const EPerk Pick=EPerk(CardId);
-				const int32 NextRank=S.Rank(Pick)+1;
-				const int32 NextCount=S.Owned.Num()+(NextRank==1?1:0);
+				const int32 Gain=S.OfferGain(Slot);
+				const int32 NextRank=S.Rank(Pick)+Gain;
+				const int32 NextCount=S.Owned.Num()+(S.Has(Pick)?0:1);
 				const int32 BuildRank=bBuild && (Pick==EPerk::Drone || Pick==EPerk::Arc || Pick==EPerk::Turret)?NextRank:0;
-				const float NextHP=Pick==EPerk::Night?HP+35.f:HP;
+				const float NextHP=Pick==EPerk::Night?HP+35.f*Gain:HP;
 				const float NextShield=Pick==EPerk::Foam?FMath::Min(Shield+30.f,60.f):Shield;
-				const int32 NextAmmo=Pick==EPerk::Magazine?Count+Shift::Tool(Tool).Capacity/2:Count;
+				const int32 NextAmmo=Pick==EPerk::Magazine?Count+Gain*Shift::Tool(Tool).Capacity/2:Count;
 				if (bBuild)
 				{
 					UE_LOG(LogTemp,Display,TEXT("PixelShift BUILD_OFFER available=%d/%d/%d selected=%d tool=%d"),

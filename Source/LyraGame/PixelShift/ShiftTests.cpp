@@ -37,7 +37,8 @@ namespace ShiftTests
 	static bool IsFirepowerCard(int32 Id)
 	{
 		return Id==int32(EPerk::Close) || Id==int32(EPerk::Fast) || Id==int32(EPerk::Power) ||
-			Id==int32(EPerk::Precision) || Id==int32(EPerk::Frenzy) || Id==int32(EPerk::Magazine) || Id==int32(EPerk::Haste);
+			Id==int32(EPerk::Precision) || Id==int32(EPerk::Frenzy) || Id==int32(EPerk::Magazine) || Id==int32(EPerk::Haste) ||
+			Id==int32(EPerk::SummonPower) || Id==int32(EPerk::SummonHaste) || Id==int32(EPerk::SummonBounce);
 	}
 
 	static bool IsDefenseCard(int32 Id)
@@ -87,6 +88,14 @@ namespace ShiftTests
 		int32 Total=0;
 		for (int32 Id:S.Owned) { Total+=S.Rank(EPerk(Id)); }
 		return Total;
+	}
+
+	static int32 CampaignPicks(const FStats& Stats)
+	{
+		int32 Picks=int32(Stats.OpeningCard!=INDEX_NONE)+int32(Stats.BuildCard!=INDEX_NONE);
+		for (int32 Id:Stats.Cards) { Picks+=Id!=INDEX_NONE; }
+		for (int32 Id:Stats.BossCards) { Picks+=Id!=INDEX_NONE; }
+		return Picks;
 	}
 
 	static bool ChooseOpeningCard(FSimulation& S,int32 Slot,int32 BuildSlot=2)
@@ -158,7 +167,7 @@ namespace ShiftTests
 			TestTrue(TEXT("first draft has a free redraw but no contract"),
 				S.CanReroll() && S.RerollCost()==0 && S.Tickets==1 && S.Rerolls==0 && !S.CanRequest());
 			const int32 Capacity=S.Capacity();
-			const float ExpectedHP=86.f+(Selected==int32(EPerk::Night)?35.f:0.f);
+			const float ExpectedHP=86.f+(Selected==int32(EPerk::Night)?35.f*S.OfferGain(Slot):0.f);
 			TestTrue(TEXT("one card becomes immediately owned"),S.Choose(Slot) &&
 				S.Owned.Num()==1 && S.Owned[0]==Selected && S.Stats.OpeningCard==Selected);
 			const int32 ExpectedCount=1+S.Capacity()-Capacity;
@@ -178,7 +187,7 @@ namespace ShiftTests
 				!S.CanRequest() && S.Tickets==1 && S.Rerolls==0 &&
 				S.Offer[0]==int32(EPerk::Drone) && S.Offer[1]==int32(EPerk::Arc) && S.Offer[2]==int32(EPerk::Turret));
 			const int32 Build=S.Offer[Slot];
-			const int32 ExpectedRank=1+int32(Build==Selected);
+			const int32 ExpectedRank=S.Rank(EPerk(Build))+S.OfferGain(Slot);
 			const int32 Unique=1+int32(Build!=Selected);
 			TestTrue(TEXT("only the selected build is granted"),S.Choose(Slot) && S.Stats.BuildCard==Build &&
 				S.BuildRank()==ExpectedRank && S.Owned.Num()==Unique && S.Stats.BuildTime>S.Stats.IntroTime &&
@@ -199,8 +208,9 @@ namespace ShiftTests
 					IsOrdinaryCard(CardId) && CardId!=S.Offer[0] && CardId!=S.Offer[1] && CardId!=S.Offer[2] &&
 					Reroll.CanRequest() && Reroll.CanReroll());
 			}
-			TestTrue(TEXT("one optional upgrade at the first regular station"),Upgrade>=0 &&
-				S.CanReroll() && S.CanRequest() && S.Choose(Upgrade) && S.BuildRank()==ExpectedRank+1 && S.Owned.Num()==Unique);
+			const int32 UpgradeGain=S.OfferGain(Upgrade);
+			TestTrue(TEXT("one optional upgrade at the first regular station"),UpgradeGain>0 &&
+				S.CanReroll() && S.CanRequest() && S.Choose(Upgrade) && S.BuildRank()==ExpectedRank+UpgradeGain && S.Owned.Num()==Unique);
 		}
 		return true;
 	}
@@ -333,7 +343,8 @@ namespace ShiftTests
 				const int32 Id=S.Offer[Slot];
 				if (!IsOrdinaryCard(Id)) { ++Failures; break; }
 				const int32 Before=S.Rank(EPerk(Id));
-				Failures+=!S.Choose(Slot) || S.Rank(EPerk(Id))!=Before+1 || S.Stats.Cards[Room]!=Id;
+				const int32 Gain=S.OfferGain(Slot);
+				Failures+=!S.Choose(Slot) || S.Rank(EPerk(Id))!=Before+Gain || S.Stats.Cards[Room]!=Id;
 			}
 		}
 		TestEqual(TEXT("ten thousand seeds, three reroll stations and four pick policies"),Failures,0);
@@ -343,7 +354,7 @@ namespace ShiftTests
 		{
 			for (int32 Id=0;Id<CardCount;++Id)
 			{
-				const bool bUnlocked=!IsEffectCard(Id) || Id<=int32(EPerk::DeathBurst);
+				const bool bUnlocked=Id<int32(EPerk::SummonPower) && (!IsEffectCard(Id) || Id<=int32(EPerk::DeathBurst));
 				TestEqual(TEXT("each slot can hold every unlocked card and no later cards"),Counts[Id]>0,bUnlocked);
 			}
 			const int32 Rare=Counts[int32(EPerk::SeekingShot)];
@@ -597,9 +608,8 @@ namespace ShiftTests
 		for (int32 Room=0;Room<CampaignRooms;++Room)
 		{
 			if (!TestTrue(TEXT("the campaign enters its next room"),S.Room==Room && S.State==EState::Fight)) { return false; }
-			if (Room==CampaignRooms-1) { TestEqual(TEXT("eighteen picks before the final room"),PurchasedRanks(S),18); }
+			if (Room==CampaignRooms-1) { TestEqual(TEXT("eighteen picks before the final room"),CampaignPicks(S.Stats),18); }
 			S.HP=25.f;
-			float BeforeClear=S.HP;
 			if (IsBossRoom(Room))
 			{
 				const int32 BossIndex=S.Mobs.IndexOfByPredicate([](const FParcel& Parcel) { return Parcel.Type==EKind::Boss; });
@@ -607,8 +617,6 @@ namespace ShiftTests
 				S.Mobs[BossIndex].HP=1;
 				FireAtBoss(S);
 				if (!TestTrue(TEXT("boss defeated before cleanup"),S.bBossDown)) { return false; }
-				BeforeClear=S.HP; // A purchased leech may heal on the killing shot.
-				FinishWaveForDraft(S);
 			}
 			else
 			{
@@ -619,8 +627,10 @@ namespace ShiftTests
 					S.Delay=0;
 					S.Tick(.02f,S.Input);
 				}
-				FinishWaveForDraft(S);
 			}
+			// Support fire on wave entry and the boss killing shot can both leech before the clear.
+			const float BeforeClear=S.HP;
+			FinishWaveForDraft(S);
 			const bool bFinal=Room==CampaignRooms-1;
 			if (!TestTrue(TEXT("all clears offer an upgrade before changing rooms or winning"),
 				S.State==EState::Choice && S.BossPick==int32(IsBossRoom(Room)))) { return false; }
@@ -631,31 +641,34 @@ namespace ShiftTests
 				S.Tickets==1 && S.Rerolls==0 && S.CanReroll() && S.RerollCost()==0);
 			const int32 First=S.Offer[0];
 			const int32 Before=PurchasedRanks(S);
+			const int32 FirstGain=S.OfferGain(0);
 			if (!TestTrue(TEXT("first choice is applied and recorded"),
-				S.Choose(0) && S.Stats.Cards[Room]==First && PurchasedRanks(S)==Before+1)) { return false; }
+				S.Choose(0) && S.Stats.Cards[Room]==First && PurchasedRanks(S)==Before+FirstGain)) { return false; }
 			if (IsBossRoom(Room))
 			{
 				if (!TestTrue(TEXT("first reward leaves another free selection before any transition"),
 					S.State==EState::Choice && S.Room==Room && S.BossPick==2 && !S.CanStartEndless() &&
 					S.Tickets==1 && S.Rerolls==0 && S.CanRequest()==!bFinal)) { return false; }
 				const int32 Second=S.Offer[1];
+				const int32 SecondGain=S.OfferGain(1);
 				if (!TestTrue(TEXT("boss reward records both choices without overwriting the first"),
 					S.Choose(1) && S.Stats.Cards[Room]==First && S.Stats.BossCards[Room/5]==Second &&
-					PurchasedRanks(S)==Before+2 && !S.BossPick)) { return false; }
+					PurchasedRanks(S)==Before+FirstGain+SecondGain && !S.BossPick)) { return false; }
 				AddInfo(FString::Printf(TEXT("Room %d picks %d and %d, total ranks %d"),Room+1,First,Second,PurchasedRanks(S)));
 			}
 		}
-		TestEqual(TEXT("twenty picks after both final rewards"),PurchasedRanks(S),20);
+		TestEqual(TEXT("twenty picks after both final rewards"),CampaignPicks(S.Stats),20);
 		TestTrue(TEXT("only the final boss completes the campaign"),S.State==EState::Victory && S.Room==CampaignRooms-1);
 		TestEqual(TEXT("three confirmed boss kills"),S.Stats.BossKills,3);
 		const auto Build=S.Owned;
+		const int32 TotalRanks=PurchasedRanks(S);
 		const int32 Score=S.Stats.Score;
 		const float LastRoomTime=S.Stats.Seconds[CampaignRooms-1];
 		const int32 RemainingAmmo=S.Count();
 		const float RemainingHP=S.HP;
 		TestTrue(TEXT("victory can continue into endless"),S.StartEndless());
 		TestTrue(TEXT("endless starts at wave one with the same weapon and cards"),S.IsEndless() && S.Room==CampaignRooms &&
-			S.EndlessWave()==1 && S.Current==ETool::Falcon && S.Owned==Build && PurchasedRanks(S)==20);
+			S.EndlessWave()==1 && S.Current==ETool::Falcon && S.Owned==Build && PurchasedRanks(S)==TotalRanks);
 		TestTrue(TEXT("endless preserves score and current resources"),S.Stats.Score==Score && S.Count()==RemainingAmmo && S.HP==RemainingHP);
 		FinishWaveForDraft(S);
 		TestTrue(TEXT("endless has one wave before its next upgrade"),S.State==EState::Choice);
@@ -700,15 +713,17 @@ namespace ShiftTests
 	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftExtendedRanks,"PixelShift.Perks.ExtendedRanks",Flags)
 	bool FShiftExtendedRanks::RunTest(const FString&)
 	{
-		constexpr int32 Caps[]={3,3,4,5,3,3,3};
+		constexpr int32 Caps[]={3,3,4,5,3,3,3,5,5,3};
 		static_assert(int32(EPerk::Leech)==21 && CardCount==21+UE_ARRAY_COUNT(Caps));
 		int32 Upgradable=0;
 		for (int32 Id=0;Id<CardCount;++Id) { Upgradable+=Stackable(Id); }
-		TestEqual(TEXT("twenty-two of the twenty-eight cards support upgrades"),Upgradable,22);
+		TestEqual(TEXT("twenty-five of the thirty-one cards support upgrades"),Upgradable,25);
 		for (int32 Id=int32(EPerk::Leech);Id<CardCount;++Id)
 		{
 			FSimulation S;
 			S.Start(91500+Id,ETool::Tide);
+			const bool bSummonUpgrade=Id>=int32(EPerk::SummonPower);
+			if (bSummonUpgrade) { S.Owned.Add(int32(EPerk::Turret)); }
 			const int32 Limit=Caps[Id-int32(EPerk::Leech)];
 			TestEqual(TEXT("new card has its assigned limit"),RankLimit(Id),Limit);
 			for (int32 Level=0;Level<=Limit;++Level)
@@ -716,9 +731,10 @@ namespace ShiftTests
 				S.State=EState::Choice;
 				S.Wave=1;
 				S.Offer[0]=Id;
-				TestEqual(TEXT("unowned, held and capped draw tickets"),S.DraftWeight(EPerk(Id)),Level==Limit?0:Level?16:4);
+				const int32 Tickets=(Level==Limit?0:Level?16:4)*(bSummonUpgrade?2:1);
+				TestEqual(TEXT("unowned, held and capped draw tickets"),S.DraftWeight(EPerk(Id)),Tickets);
 				TestEqual(TEXT("a stale page cannot exceed the limit"),S.Choose(0),Level<Limit);
-				TestTrue(TEXT("the upgrade stays on one inventory entry"),S.Owned.Num()==1 &&
+				TestTrue(TEXT("the upgrade stays on one inventory entry"),S.Owned.Num()==1+int32(bSummonUpgrade) &&
 					S.Rank(EPerk(Id))==FMath::Min(Level+1,Limit));
 			}
 		}
@@ -731,7 +747,7 @@ namespace ShiftTests
 			Towers.Offer[0]=int32(EPerk::Turret);
 			TestTrue(TEXT("each turret upgrade unlocks one slot without deploying it"),
 				Towers.Choose(0) && Towers.TurretCount()==Level && Towers.Stats.TurretCount==Level &&
-				Towers.Turrets.IsEmpty() && Towers.DraftWeight(EPerk::Turret)==(Level<10?16:0));
+				Towers.Turrets.IsEmpty() && Towers.DraftWeight(EPerk::Turret)==(Level<10?32:0));
 		}
 		TestEqual(TEXT("turret purchases cap at ten"),RankLimit(int32(EPerk::Turret)),10);
 		FSimulation Life;
@@ -933,7 +949,7 @@ namespace ShiftTests
 			S.Start(Seed,ToolId);
 			TestFalse(TEXT("a fight cannot grant any card"),S.Choose(At));
 			if (!TestTrue(TEXT("a common projectile can appear in any slot"),ChooseOpeningCard(S,At) &&
-				S.Stats.OpeningCard==int32(Perk) && S.Rank(Perk)==1)) { return false; }
+				S.Stats.OpeningCard==int32(Perk) && S.Rank(Perk)>=1 && S.Rank(Perk)<=3)) { return false; }
 			for (int32 Room=0;Room<3;++Room)
 			{
 				S.Wave=1;
@@ -949,9 +965,10 @@ namespace ShiftTests
 				}
 				const int32 Choice=S.Offer[0];
 				const int32 Before=S.Rank(Perk);
+				const int32 Gain=Choice==int32(Perk)?S.OfferGain(0):0;
 				if (!TestTrue(TEXT("a common choice preserves the selected weapon and contract"),
 					S.Choose(0) && S.Current==ToolId && S.bExpress==(At==Room))) { return false; }
-				TestEqual(TEXT("only the selected card upgrades"),S.Rank(Perk),Before+int32(Choice==int32(Perk)));
+				TestEqual(TEXT("only the selected card upgrades"),S.Rank(Perk),Before+Gain);
 				TestFalse(TEXT("no second regular pick"),S.Choose(1));
 				TestTrue(TEXT("one choice, one room"),S.Room==Room+1 && S.Stats.Cards[Room]==Choice);
 			}
@@ -1014,10 +1031,12 @@ namespace ShiftTests
 			ChooseOpeningCard(S,0) && S.Has(EPerk::SeekingShot))) { return false; }
 		FinishWaveForDraft(S);
 		S.Offer[0]=int32(EPerk::Arc);
+		S.OfferRanks[0]=1;
 		TestTrue(TEXT("first arc pick grants rank one"),S.Choose(0) && S.Rank(EPerk::Arc)==1 && S.Stats.Cards[0]==int32(EPerk::Arc));
 		S.Wave=1;
 		FinishWaveForDraft(S);
 		S.Offer[0]=int32(EPerk::Power);
+		S.OfferRanks[0]=1;
 		TestTrue(TEXT("another card moves to the top of the build"),S.Choose(0) && S.Owned.Last()==int32(EPerk::Power));
 		S.Wave=1;
 		FinishWaveForDraft(S);
@@ -1026,6 +1045,7 @@ namespace ShiftTests
 		S.Offer[0]=int32(EPerk::SeekingShot);
 		TestFalse(TEXT("a homing card cannot apply the permanent damage cost twice"),S.Choose(0));
 		S.Offer[0]=int32(EPerk::Arc);
+		S.OfferRanks[0]=1;
 		TestTrue(TEXT("a repeat raises its rank and updates recency"),Stackable(int32(EPerk::Arc)) && S.Choose(0) &&
 			S.Rank(EPerk::Arc)==2 && S.Owned.Num()==4 && S.Owned.Last()==int32(EPerk::Arc));
 		TestEqual(TEXT("room ledger preserves the second copy even when ownership is deduplicated"),
@@ -1133,8 +1153,10 @@ namespace ShiftTests
 	bool FShiftPerkDeal::RunTest(const FString&)
 	{
 		struct FRoute { int32 Seed; EPerk Target; int32 Slot; };
-		constexpr FRoute Routes[]={{710130,EPerk::Orbit,1},{710109,EPerk::Trail,1},
-			{710001,EPerk::Thunder,0},{710112,EPerk::Drone,2},{710162,EPerk::Frost,0}};
+		// Each seed naturally offers bronze at all four selected slots.
+		constexpr FRoute Routes[]={{710456,EPerk::Orbit,2},{712251,EPerk::Trail,2},
+			{712164,EPerk::Thunder,0},{711093,EPerk::Drone,1},{710752,EPerk::Frost,1},
+			{710205,EPerk::SummonPower,0},{710411,EPerk::SummonHaste,1},{710214,EPerk::SummonBounce,0}};
 		for (const FRoute& Route:Routes)
 		for (const ETool ToolId:{ETool::Falcon,ETool::Gemini,ETool::Tide})
 		{
@@ -1143,7 +1165,8 @@ namespace ShiftTests
 			const int32 Slot=Route.Slot;
 			S.Start(Route.Seed,ToolId);
 			if (!TestTrue(TEXT("take the large opening projectile and the turret starter"),
-				ChooseOpeningCard(S,OpeningSlotFor(Route.Seed,EPerk::HeavyShot),2) && S.Has(EPerk::HeavyShot))) { return false; }
+				ChooseOpeningCard(S,OpeningSlotFor(Route.Seed,EPerk::HeavyShot),2) &&
+				S.Rank(EPerk::HeavyShot)==1 && S.TurretCount()==1)) { return false; }
 			FinishWaveForDraft(S);
 			if (!TestTrue(TEXT("upgrade the turret on the first clear"),
 				S.Choose(OfferSlotFor(S,EPerk::Turret)) && S.Room==1 && S.TurretCount()==2)) { return false; }
@@ -1192,7 +1215,7 @@ namespace ShiftTests
 					Natural|=1u<<S.Owned.Last();
 				}
 			}
-			if (!TestTrue(TEXT("all campaign rewards precede endless"),S.State==EState::Victory && PurchasedRanks(S)==20)) { return false; }
+			if (!TestTrue(TEXT("all campaign rewards precede endless"),S.State==EState::Victory && CampaignPicks(S.Stats)==20)) { return false; }
 			const auto Owned=S.Owned;
 			if (!TestTrue(TEXT("all natural choices survive entry to endless"),S.StartEndless() && S.Owned==Owned)) { return false; }
 			for (int32 I=0;I<12;++I)
@@ -1207,7 +1230,7 @@ namespace ShiftTests
 			}
 		}
 		constexpr uint32 LateMask=(1u<<CardCount)-(1u<<int32(EPerk::Orbit));
-		TestEqual(TEXT("all late effects and all seven additions can be picked naturally"),Natural&LateMask,LateMask);
+		TestEqual(TEXT("all late effects and support upgrades can be picked naturally"),Natural&LateMask,LateMask);
 
 		FSimulation Full;
 		Full.Start(17,ETool::Falcon);
@@ -1837,6 +1860,15 @@ namespace ShiftTests
 		int32 DodgeMoves=0, PickupMoves=0, PickupShots=0;
 		int32 PreferredFrom=0, PreferredPick=0, PreferredId=INDEX_NONE, HitsBeforePick=0;
 		float NextTurretAttempt=0;
+		int32 ExpectedRanks=0;
+
+		bool ChooseForTrial(int32 Slot)
+		{
+			const int32 Gain=OfferGain(Slot);
+			if (!Choose(Slot)) { return false; }
+			ExpectedRanks+=Gain;
+			return true;
+		}
 
 		int32 PreferredHits() const
 		{
@@ -1928,8 +1960,8 @@ namespace ShiftTests
 		{
 			const int32 ClearedRooms=S.State==EState::Victory?CampaignRooms:S.Room;
 			const int32 IntroPicks=int32(M.OpeningCard!=INDEX_NONE)+int32(M.BuildCard!=INDEX_NONE);
-			if (S.BossPick!=0 || (ClearedRooms>0 && IntroPicks!=2) ||
-				PurchasedRanks(S)!=IntroPicks+ClearedRooms+ClearedRooms/5) { return false; }
+			if (S.BossPick!=0 || (ClearedRooms>0 && IntroPicks!=2) || PurchasedRanks(S)!=S.ExpectedRanks ||
+				CampaignPicks(M)!=IntroPicks+ClearedRooms+ClearedRooms/5) { return false; }
 			for (int32 Room=0;Room<CampaignRooms;++Room)
 			{
 				const bool bCleared=Room<ClearedRooms;
@@ -2098,7 +2130,7 @@ namespace ShiftTests
 			for (int32 Slot=0;Slot<UE_ARRAY_COUNT(Run.Offer);++Slot)
 			{
 				if (Run.Offer[Slot]!=Profile.PreferredRound) { continue; }
-				if (Run.Choose(Slot))
+				if (Run.ChooseForTrial(Slot))
 				{
 					if (!Run.PreferredPick)
 					{
@@ -2116,7 +2148,7 @@ namespace ShiftTests
 			{
 				if (Run.Offer[Slot]!=Profile.TargetPerk) { continue; }
 				if (!Run.PerkOfferedRoom) { Run.PerkOfferedRoom=Room; }
-				if ((Profile.bBuildRoute || (Room>=2 && !Run.PerkAcquiredRoom)) && Run.Choose(Slot))
+				if ((Profile.bBuildRoute || (Room>=2 && !Run.PerkAcquiredRoom)) && Run.ChooseForTrial(Slot))
 				{
 					if (!Run.PerkAcquiredRoom) { Run.PerkAcquiredRoom=Room; }
 					return;
@@ -2126,7 +2158,7 @@ namespace ShiftTests
 		}
 		const int32 Slot=TrialOfferSlot(Run,Preference);
 		const int32 Chosen=Run.Offer[Slot];
-		if (Run.Choose(Slot) && Chosen==Profile.TargetPerk && !Run.PerkAcquiredRoom) { Run.PerkAcquiredRoom=Room; }
+		if (Run.ChooseForTrial(Slot) && Chosen==Profile.TargetPerk && !Run.PerkAcquiredRoom) { Run.PerkAcquiredRoom=Room; }
 	}
 
 	static void ChooseTrialBuild(FTrialRun& Run,const FTrial& Profile)
@@ -2145,7 +2177,7 @@ namespace ShiftTests
 				break;
 			}
 		}
-		if (Run.Choose(Slot) && bTarget && Run.Stats.BuildCard==Profile.TargetPerk) { Run.PerkAcquiredRoom=1; }
+		if (Run.ChooseForTrial(Slot) && bTarget && Run.Stats.BuildCard==Profile.TargetPerk) { Run.PerkAcquiredRoom=1; }
 	}
 
 	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftTrialPolicy,"PixelShift.Perks.TrialPolicy",Flags)
@@ -2396,7 +2428,7 @@ namespace ShiftTests
 			{
 				if (S.FirstWaveDraft())
 				{
-					if (S.Choose(Profile.OpeningSlot) && Profile.bBuildRoute && Profile.TargetPerk!=INDEX_NONE &&
+					if (S.ChooseForTrial(Profile.OpeningSlot) && Profile.bBuildRoute && Profile.TargetPerk!=INDEX_NONE &&
 						S.Stats.OpeningCard==Profile.TargetPerk)
 					{
 						S.PerkOfferedRoom=S.PerkAcquiredRoom=1;

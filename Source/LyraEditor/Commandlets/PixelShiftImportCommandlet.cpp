@@ -428,7 +428,7 @@ int32 UPixelShiftImportCommandlet::Main(const FString& Params)
 		UE_LOG(LogPixelImport,Error,TEXT("Failed to build portrait surfaces"));
 		return 20;
 	}
-	for (const TCHAR* Group : {TEXT("Signals"),TEXT("Cast"),TEXT("Port"),TEXT("Crew")})
+	for (const TCHAR* Group : {TEXT("Signals"),TEXT("Cast"),TEXT("Port"),TEXT("Crew"),TEXT("BossFX")})
 	{
 		if (!Wants(Group)) { continue; }
 		if (bPartial && !FPaths::FileExists(SourceDir/(FString(Group)+TEXT(".json")))) { continue; }

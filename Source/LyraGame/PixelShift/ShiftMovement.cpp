@@ -8,6 +8,9 @@ namespace Shift
 
 	void FSimulation::PushParcel(FParcel& P,const FVector& Direction,float Strength)
 	{
+#if !UE_BUILD_SHIPPING
+		if (GM.bActive && GM.bFrozen) { return; }
+#endif
 		// A dash follows a locked warning line. Do not teleport the actor off
 		// that line for one frame, then snap back to its previous trajectory.
 		if (!P.Alive() || P.Type==EKind::Boss || P.Act==EAct::Lunge) { return; }
@@ -85,6 +88,9 @@ namespace Shift
 	{
 		P.SinceHit+=Dt;
 		P.Flash=FMath::Max(0.f,P.Flash-Dt);
+#if !UE_BUILD_SHIPPING
+		if (GM.bActive && GM.bFrozen) { return; }
+#endif
 		if (P.FrozenLeft>0)
 		{
 			P.FrozenLeft-=Dt;
@@ -264,7 +270,7 @@ namespace Shift
 				P.NoProgress=0;
 				P.Action(EAct::Tell,Windup);
 				if (bWhale) { NextWhaleAt=Age+(Room<3?Windup+Balance::DropFlight+.34f:1.15f); }
-				Event(EPulse::Telegraph,P.Center(),Windup,P.Id,P.Type,P.Target);
+				Event(EPulse::Telegraph,P.Center(),Windup,P.Id,P.Type,P.Target).BossMove=P.BossMove();
 				return;
 			}
 		}

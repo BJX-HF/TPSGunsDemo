@@ -30,7 +30,7 @@ namespace Shift
 	void FSimulation::PerkHit(FParcel& Target,float Amount,EPerkSource Source,const FVector& Origin,int32 EffectId,ELink Link)
 	{
 		if (!Target.Alive() || Amount<=0.f) { return; }
-		const float Applied=FMath::Min(Target.HP,Amount);
+		const float Applied=AppliedDamage(Target,Amount);
 		switch (Source)
 		{
 			case EPerkSource::Orbit: ++Stats.OrbitHits; Stats.OrbitDamage+=Applied; break;
@@ -162,7 +162,8 @@ namespace Shift
 
 	void FSimulation::TickSupport()
 	{
-		const float PeriodScale=Has(EPerk::Fast)?.78f:1.f;
+		const float PeriodScale=(Has(EPerk::Fast)?.78f:1.f)/SummonSpeed();
+		const float Power=SummonScale();
 		const int32 Companions=DroneCount();
 		TArray<int32,TInlineAllocator<MaxDrones>> Claimed;
 		for (int32 Slot=0;Slot<Companions;++Slot)
@@ -191,7 +192,7 @@ namespace Shift
 			{
 				Claimed.Add(Target->Id);
 				DroneReady[Slot]=Age+Balance::DronePeriod*PeriodScale;
-				SupportShot(*Target,EPerkSource::Drone,Origin,Slot,Balance::DroneDamage);
+				SupportShot(*Target,EPerkSource::Drone,Origin,Slot,Balance::DroneDamage*Power);
 			}
 		}
 
@@ -232,7 +233,7 @@ namespace Shift
 			if (Target)
 			{
 				T.Ready=Age+Balance::TurretPeriod*PeriodScale;
-				SupportShot(*Target,EPerkSource::Turret,T.Muzzle(),T.Id,Balance::TurretDamage);
+				SupportShot(*Target,EPerkSource::Turret,T.Muzzle(),T.Id,Balance::TurretDamage*Power);
 			}
 		}
 	}

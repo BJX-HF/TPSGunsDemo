@@ -1,5 +1,6 @@
 #include "PixelRun.h"
 #include "ShiftThreatMap.h"
+#include "ShiftGMPanel.h"
 #include "ShiftLens.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -272,4 +273,161 @@ bool FShiftDropPresentation::RunTest(const FString&)
 		S.Full() && !S.Has(EPerk::Magazine) && S.ShieldOrbs.IsEmpty());
 	return true;
 }
+
+#if !UE_BUILD_SHIPPING
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftSandboxLayout,"PixelShift.Feedback.GMPanelLayout",
+	EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FShiftSandboxLayout::RunTest(const FString&)
+{
+	using namespace ShiftGMPanel;
+	TestTrue(TEXT("only an explicit standalone development option requests the sandbox"),
+		Requested(TEXT("-game -PixelGM -windowed")) && !Requested(TEXT("-game")) && !Requested(TEXT("-PixelGMTest")) &&
+		!Requested(TEXT("-PixelGM -PixelPilot")) && !Requested(TEXT("-PixelDesk -PixelGM")) &&
+		!Requested(TEXT("-PixelGM -PixelShowcase=2")));
+	for (const auto Frame:{FVector2D(1280,720),FVector2D(1600,900),FVector2D(2560,1080),FVector2D(1280,1024),FVector2D(3840,2160)})
+	{
+		const double Unit=FMath::Min(Frame.X/1600.,Frame.Y/900.);
+		const auto Layout=Frame/Unit;
+		for (bool Defeat:{false,true})
+		{
+			TArray<FBox2D> Rectangles;
+			Visit(Layout,Defeat,[&](const FControl& Button)
+			{
+				const auto& B=Button.Box;
+				TestTrue(TEXT("control fits screen and remains at least 32px high at 720p"),
+					B.Min.X>0 && B.Min.Y>0 && B.Max.X<Layout.X && B.Max.Y<Layout.Y && B.GetSize().Y*Unit>=32.);
+				TestFalse(TEXT("no ambiguous menu hits"),Rectangles.ContainsByPredicate(
+					[&B](const FBox2D& Existing){return B.Intersect(Existing);}));
+				const auto Hit=Pick(Layout,Defeat,(B.GetCenter()*Unit)/Unit);
+				TestTrue(TEXT("paint and hit test share coordinates"),Hit.Action==Button.Action && Hit.Index==Button.Index);
+				Rectangles.Add(B);
+			});
+			TestEqual(TEXT("all actions, all ranks and only the intended defeat actions"),Rectangles.Num(),Defeat?3:21+3*CardCount);
+			TestTrue(TEXT("an empty corner never issues an action"),Pick(Layout,Defeat,Origin(Layout)).Action==EAction::None);
+		}
+	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftSandboxToggle,"PixelShift.Feedback.GMPanelToggle",
+	EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FShiftSandboxToggle::RunTest(const FString&)
+{
+	using namespace ShiftGMPanel;
+	FSimulation Run;
+	bool Open=false;
+	const auto Input=[&](const FKey& Key,EInputEvent Event=IE_Pressed)
+	{
+		return HandleToggle(Run,Key,Event,[&](){ Open=!Open; });
+	};
+	Run.Start(740711,ETool::Falcon);
+	TestFalse(TEXT("campaign assist keeps Tab"),Input(EKeys::Tab));
+	Run.State=EState::Choice;
+	TestFalse(TEXT("campaign redraw keeps Tab"),Input(EKeys::Tab));
+	Run.StartGM(740711,ETool::Falcon);
+	TestTrue(TEXT("Tab opens the panel"),Input(EKeys::Tab) && Open);
+	for (EInputEvent Event:{IE_Repeat,IE_DoubleClick,IE_Released})
+	{
+		TestTrue(TEXT("holding or releasing Tab keeps the panel open"),Input(EKeys::Tab,Event) && Open);
+	}
+	TestTrue(TEXT("next press resumes the range"),Input(EKeys::Tab) && !Open);
+	TestTrue(TEXT("no second toggle or assist input on release"),
+		Input(EKeys::Tab,IE_Repeat) && Input(EKeys::Tab,IE_Released) && !Open);
+	TestTrue(TEXT("F2 no longer toggles GM"),!Input(EKeys::F2) && !Open);
+	TestTrue(TEXT("alternate pause keys still work"),Input(EKeys::P) && Open && Input(EKeys::Escape) && !Open);
+	Run.State=EState::Defeat;
+	Open=true;
+	TestTrue(TEXT("Tab cannot dismiss the defeat panel"),Input(EKeys::Tab) && Open);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftSandboxActions,"PixelShift.Feedback.GMPanelActions",
+	EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FShiftSandboxActions::RunTest(const FString&)
+{
+	using namespace ShiftGMPanel;
+	const FVector2D Layout(1600,900);
+	FSimulation Run;
+	const auto Click=[&](EAction Action,int32 Index=INDEX_NONE)
+	{
+		FControl Selected;
+		Visit(Layout,Run.State==EState::Defeat,[&](const FControl& Item)
+		{
+			if (Item.Action==Action && Item.Index==Index) { Selected=Pick(Layout,Run.State==EState::Defeat,Item.Box.GetCenter()); }
+		});
+		return Apply(Run,Selected);
+	};
+	Run.Start(740711,ETool::Falcon);
+	const int32 Size=Run.Remaining();
+	TestTrue(TEXT("GM controls have no effect in a campaign"),!Click(EAction::Add,5) && !Click(EAction::Clear) &&
+		!Click(EAction::Spawn,0) && !Click(EAction::Infinite) && Run.Remaining()==Size && Run.Owned.IsEmpty());
+	Run.StartGM(740711,ETool::Falcon);
+	TestTrue(TEXT("empty range without a first wave"),Run.Remaining()==0 && Run.Playing());
+	for (int32 Id=0;Id<CardCount;++Id)
+	{
+		TestTrue(TEXT("rank button grants one copy"),Click(EAction::Add,Id) && Run.Rank(EPerk(Id))==1);
+		TestEqual(TEXT("one-offs cannot stack"),Click(EAction::Add,Id),Stackable(Id));
+		TestTrue(TEXT("rank decrement does not cross zero"),Click(EAction::Subtract,Id) &&
+			Run.Rank(EPerk(Id))==int32(Stackable(Id)));
+		TestTrue(TEXT("remove clears all remaining ranks"),Click(EAction::Add,Id) && Click(EAction::Remove,Id) &&
+			!Run.Has(EPerk(Id)) && !Click(EAction::Subtract,Id) && !Click(EAction::Remove,Id));
+	}
+	for (int32 ToolIndex:{1,2,0})
+	{
+		TestTrue(TEXT("select another gun, fill that gun, current button inactive"),
+			Click(EAction::Equip,ToolIndex) && int32(Run.Current)==ToolIndex && Run.Full() && !Click(EAction::Equip,ToolIndex));
+	}
+	TestTrue(TEXT("switches and build"),Click(EAction::Freeze) && Click(EAction::Infinite) &&
+		Click(EAction::Add,int32(EPerk::Drone)) && Click(EAction::Add,int32(EPerk::SummonPower)));
+	Run.GM.Damage=230.; Run.GM.Seconds=2.;
+	for (int32 Index=0;Index<int32(UE_ARRAY_COUNT(Enemies));++Index)
+	{
+		const auto& Enemy=Enemies[Index];
+		if (!TestTrue(TEXT("each enemy can be placed from the panel"),Click(EAction::Spawn,Index))) { return false; }
+		const auto& P=Run.Mobs.Last();
+		TestTrue(TEXT("correct form at gameplay crosshair"),P.Type==Enemy.Type && P.BossForm==Enemy.Form &&
+			FString(P.DisplayName())==Enemy.Title() && P.Pos.X>Run.Input.Hero.X);
+		TestTrue(TEXT("clear preserves damage and knobs"),Click(EAction::Clear) && Run.Mobs.IsEmpty() &&
+			Run.GM.DPS()==115. && Run.GM.bFrozen && Run.GM.bInfinite);
+	}
+	Run.HP=0; Run.State=EState::Defeat;
+	TestTrue(TEXT("revive keeps build and stats"),Click(EAction::Revive) && Run.State==EState::Fight && Run.HP==Run.MaxHP &&
+		Run.DroneCount()==1 && Run.SummonScale()==1.25f && Run.GM.Damage==230.);
+	TestTrue(TEXT("meter reset leaves switches alone"),Click(EAction::ResetMeter) && Run.GM.Seconds==0. &&
+		Run.GM.Damage==0. && Run.GM.DPS()==0. && Run.GM.bInfinite && Run.GM.bFrozen);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftSandboxFootprints,"PixelShift.Feedback.GMFootprints",
+	EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FShiftSandboxFootprints::RunTest(const FString&)
+{
+	using namespace Shift;
+	FSimulation Run;
+	Run.StartGM(740711,ETool::Tide);
+	Run.Boxes.Reset();
+	TMap<int32,int32> Live;
+	int32 Created=0,Removed=0;
+	const auto Refresh=[&]()
+	{
+		FPixelRun::ReconcileFootprints(Run,Live,[&](const FParcel& P){ ++Created; return P.Id; },[&](int32){ ++Removed; });
+	};
+	for (auto Form:{EBossForm::Sorter,EBossForm::Press,EBossForm::Overlord})
+	{
+		if (!TestTrue(TEXT("place each of three bosses"),Run.GMSpawn(EKind::Boss,Form))) { return false; }
+		Refresh();
+	}
+	Refresh();
+	TestTrue(TEXT("one collider per boss"),Live.Num()==3 && Created==3 && Removed==0);
+	const int32 Middle=Run.Mobs[1].Id;
+	Run.Mobs[1].HP=0;
+	Run.Mobs.Swap(0,2);
+	Refresh();
+	TestTrue(TEXT("only the defeated boss loses its collider"),Created==3 && Removed==1 && Live.Num()==2 && !Live.Contains(Middle));
+	Run.GMClear();
+	Refresh();
+	TestTrue(TEXT("clear leaves no invisible blockers"),Live.IsEmpty() && Removed==3);
+	return true;
+}
+#endif
 #endif

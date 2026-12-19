@@ -353,7 +353,8 @@ void FPixelRun::ClearRoom()
 	DroppedTool.Reset();
 	for (auto* C:Site) { C->DestroyComponent(); }
 	Site.Reset(); Cargo.Reset(); Volumes.Reset(); Showcase.Reset();
-	BossFootprint=nullptr;
+	for (auto& Pair:BossFootprints) { Pair.Value->DestroyComponent(); }
+	BossFootprints.Reset();
 	ClearFX();
 }
 
@@ -439,6 +440,35 @@ void FPixelRun::AddCargo(const FBlock& B,int32 Arena,bool bDisplay)
 	Site.Add(Collision);
 }
 
+// Bosses are stationary. Keep each blocking capsule until its own owner dies,
+// including simultaneous targets in the development range. Never index by mob order.
+void FPixelRun::SyncBossFootprints()
+{
+	ReconcileFootprints(Sim,BossFootprints,[this](const FParcel& Station)
+	{
+		// The fixed kiosk has a floating skirt. Walking through the centre
+		// lets an upward shoulder view sit directly underneath the mesh.
+		// Keep the round footprint stable while the art turns and bobs.
+		const float Radius=Kind(Station.Type).Radius+20.f;
+		auto* Footprint=NewObject<UCapsuleComponent>(&Scene);
+		Footprint->SetMobility(EComponentMobility::Movable);
+		Footprint->SetupAttachment(Scene.GetRootComponent());
+		// The vertical side, not the sloped end caps, spans the walk and jump.
+		Footprint->InitCapsuleSize(Radius,Radius+260.f);
+		Footprint->SetRelativeLocation(Station.Pos+FVector(0,0,240));
+		Footprint->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+		Footprint->SetCollisionObjectType(ECC_WorldDynamic);
+		Footprint->SetCollisionResponseToAllChannels(ECR_Ignore);
+		Footprint->SetCollisionResponseToChannel(ECC_Pawn,ECR_Block);
+		Footprint->CanCharacterStepUpOn=ECB_No;
+		Footprint->SetCanEverAffectNavigation(false);
+		Footprint->SetGenerateOverlapEvents(false);
+		Footprint->SetHiddenInGame(true);
+		Footprint->RegisterComponent();
+		return Footprint;
+	},[](UCapsuleComponent* Old){ Old->DestroyComponent(); });
+}
+
 void FPixelRun::BuildRoom(int Room,bool bDisplay)
 {
 	ClearRoom();
@@ -451,32 +481,7 @@ void FPixelRun::BuildRoom(int Room,bool bDisplay)
 	UE_LOG(LogTemp,Display,TEXT("PixelShift ARENA zone=%d mesh=%s display=%d"),Room+1,*ZoneMesh,bDisplay);
 	const TArray<FBlock> Blocks=bDisplay?Shift::Layout(0):Sim.Boxes;
 	for (const auto& B:Blocks) { AddCargo(B,Arena,bDisplay); }
-	if (const FParcel* Station=Sim.Boss(); Station && !bDisplay)
-	{
-		// The fixed kiosk has a floating skirt. Walking through the centre
-		// lets an upward shoulder view sit directly underneath the mesh.
-		// Keep the round footprint stable while the art turns and bobs.
-		const float Radius=Kind(Station->Type).Radius+20.f;
-		auto* Footprint=NewObject<UCapsuleComponent>(&Scene);
-		Footprint->SetMobility(EComponentMobility::Movable);
-		Footprint->SetupAttachment(Scene.GetRootComponent());
-		// The vertical side, not the sloped end caps, spans the walk and jump.
-		Footprint->InitCapsuleSize(Radius,Radius+260.f);
-		Footprint->SetRelativeLocation(Station->Pos+FVector(0,0,240));
-		Footprint->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
-		Footprint->SetCollisionObjectType(ECC_WorldDynamic);
-		Footprint->SetCollisionResponseToAllChannels(ECR_Ignore);
-		Footprint->SetCollisionResponseToChannel(ECC_Pawn,ECR_Block);
-		Footprint->CanCharacterStepUpOn=ECB_No;
-		Footprint->SetCanEverAffectNavigation(false);
-		Footprint->SetGenerateOverlapEvents(false);
-		Footprint->SetHiddenInGame(true);
-		Footprint->RegisterComponent();
-		BossFootprint=Footprint;
-		// Keep Volumes aligned with the destructible cargo list. ClearRoom
-		// independently owns the footprint and tears it down on every exit.
-		Site.Add(Footprint);
-	}
+	if (!bDisplay) { SyncBossFootprints(); }
 	auto Accent = [this](FVector At,FColor Color,float Power,float Range)
 	{
 		auto* Light=NewObject<UPointLightComponent>(&Scene);
@@ -519,13 +524,7 @@ void FPixelRun::BuildRoom(int Room,bool bDisplay)
 void FPixelRun::UpdateStageProps(float Dt)
 {
 	if (Sim.State==EState::Lobby) { return; }
-	if (BossFootprint && !Sim.Boss())
-	{
-		// Guards can survive their boss. They must not inherit an invisible
-		// obstacle in the middle of the arena during cleanup.
-		BossFootprint->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		BossFootprint=nullptr;
-	}
+	if (!BossFootprints.IsEmpty()) { SyncBossFootprints(); }
 	for (auto It=Airdrops.CreateIterator();It;++It)
 	{
 		if (!Sim.Supplies.ContainsByPredicate([Id=It.Key()](const FSupply& Drop){return Drop.Id==Id;}))

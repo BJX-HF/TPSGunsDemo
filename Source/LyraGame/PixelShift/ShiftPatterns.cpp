@@ -22,12 +22,27 @@ namespace Shift
 		return BossForm==EBossForm::Press?Shots%3==1:!IsShockRing() && PatternIndex()%2!=0;
 	}
 
+	EBossMove FParcel::BossMove() const
+	{
+		if (Type!=EKind::Boss) { return EBossMove::None; }
+		if (IsLowSweep()) { return EBossMove::PressSweep; }
+		if (IsShockRing()) { return EBossMove::OverlordRing; }
+		if (BossForm==EBossForm::Sorter) { return IsDropAttack()?EBossMove::SorterRow:EBossMove::SorterFan; }
+		if (BossForm==EBossForm::Press) { return IsDropAttack()?EBossMove::PressLine:EBossMove::PressFan; }
+		return IsDropAttack()?EBossMove::OverlordCross:EBossMove::OverlordFan;
+	}
+
+	FVector FParcel::DropAxis() const
+	{
+		if (BossForm==EBossForm::Sorter) { return FVector::CrossProduct(FVector::UpVector,Heading()); }
+		if (BossForm==EBossForm::Overlord && PatternIndex()%4==3) { return Heading().RotateAngleAxis(45.,FVector::UpVector); }
+		return Heading();
+	}
+
 	TArray<FVector> FParcel::DropTargets() const
 	{
 		TArray<FVector> Points;
 		if (!IsDropAttack()) { return Points; }
-		const FVector Forward=Heading();
-		const FVector Across(-Forward.Y,Forward.X,0);
 		const FVector Center(FMath::Clamp(Target.X,-1770.,1770.),FMath::Clamp(Target.Y,-1570.,1570.),4);
 		Points.Add(Center);
 		if (Type!=EKind::Boss) { return Points; }
@@ -40,14 +55,9 @@ namespace Shift
 				if (FMath::Abs(Point.X)<=1770. && FMath::Abs(Point.Y)<=1570.) { Points.Add(Point); }
 			}
 		};
-		if (BossForm==EBossForm::Sorter) { Pair(Across); }
-		else if (BossForm==EBossForm::Press) { Pair(Forward); }
-		else
-		{
-			const double Twist=PatternIndex()%4==3?45.:0.;
-			Pair(Forward.RotateAngleAxis(Twist,FVector::UpVector));
-			Pair(Across.RotateAngleAxis(Twist,FVector::UpVector));
-		}
+		const FVector Axis=DropAxis();
+		Pair(Axis);
+		if (BossForm==EBossForm::Overlord) { Pair(FVector::CrossProduct(FVector::UpVector,Axis)); }
 		return Points;
 	}
 
@@ -65,11 +75,13 @@ namespace Shift
 		const double Radius=Offset.Size2D();
 		const float Clear=LowReach(P,Bearing);
 		if (Radius>Clear) { return; }
+		FVector Axis;
+		double Along;
 		if (P.IsLowSweep())
 		{
 			const float Yaw=P.SweepYaw(P.Progress());
-			const FVector Axis=FRotator(0,Yaw,0).Vector();
-			const double Along=FMath::Clamp(FVector::DotProduct(Offset,Axis),0.,double(LowReach(P,Yaw)));
+			Axis=FRotator(0,Yaw,0).Vector();
+			Along=FMath::Clamp(FVector::DotProduct(Offset,Axis),0.,double(LowReach(P,Yaw)));
 			if ((Offset-Axis*Along).SizeSquared2D()>FMath::Square(LowHalfWidth)) { return; }
 		}
 		else
@@ -77,8 +89,11 @@ namespace Shift
 			const float Ring=P.RingRadius(P.Progress());
 			if (Ring>Clear || FMath::Abs(Radius-Ring)>LowHalfWidth ||
 				FMath::Abs(FMath::FindDeltaAngleDegrees(P.GapYaw(),Bearing))<=RingGapHalfAngle) { return; }
+			Axis=FRotator(0,Bearing,0).Vector();
+			Along=Ring;
 		}
 		P.bHitPlayer=true;
+		Event(EPulse::BossContact,P.Origin+Axis*Along+FVector(0,0,LowHeight),0,P.Id,P.Type,Axis).BossMove=P.BossMove();
 		Hurt(P.IsLowSweep()?Balance::LowSweepDamage:Balance::ShockRingDamage,P.Type,P.Origin,P.Id);
 	}
 
@@ -91,7 +106,7 @@ namespace Shift
 			P.bHitPlayer=false;
 			P.Action(EAct::Cast,P.IsLowSweep()?Balance::LowSweepDuration:ShockRingRange/ShockRingSpeed);
 			++Stats.Attacks[int32(P.Type)];
-			Event(EPulse::Dash,P.Origin,P.Span,P.Id,P.Type,P.Target);
+			Event(EPulse::Dash,P.Origin,P.Span,P.Id,P.Type,P.Target).BossMove=P.BossMove();
 			TickLowAttack(P);
 			return;
 		}
@@ -100,41 +115,74 @@ namespace Shift
 			for (const FVector& Point:P.DropTargets()) { SpawnDrop(P,Point); }
 			return;
 		}
-		const bool bRage=(BossFlags&2)!=0;
-		if (P.BossForm==EBossForm::Sorter)
+		for (const FBossRay& Ray:P.BossRays((BossFlags&2)!=0))
+		{
+			SpawnBolt(P,Ray.Yaw);
+			if (Ray.bFollowup)
+			{
+				Flights.Last().Delay=PressFollowupDelay;
+				Flights.Last().bFollowup=true;
+			}
+		}
+		Event(EPulse::Bee,P.Core(),0,P.Id,P.Type).BossMove=P.BossMove();
+	}
+
+	// One pattern list for the warning spokes and the actual muzzle directions.
+	FBossRays FParcel::BossRays(bool bRage) const
+	{
+		FBossRays Rays;
+		if (Type!=EKind::Boss || IsDropAttack() || IsLowSweep() || IsShockRing()) { return Rays; }
+		if (BossForm==EBossForm::Sorter)
 		{
 			const int32 Fan=bRage?3:2;
-			for (int32 I=-Fan;I<=Fan;++I) { SpawnBolt(P,10.5f*I); }
+			for (int32 I=-Fan;I<=Fan;++I) { Rays.Add({10.5f*I}); }
 		}
-		else if (P.BossForm==EBossForm::Press)
+		else if (BossForm==EBossForm::Press)
 		{
 			// Two offset salvos leave a central seam, then a second volley down the seam.
-			const float Offset=P.Shots%3==0?1.f:-1.f;
+			const float Offset=Shots%3==0?1.f:-1.f;
 			for (int32 I=0;I<(bRage?4:3);++I)
 			{
-				SpawnBolt(P,Offset*(9.f+I*9.f));
-				SpawnBolt(P,-Offset*(9.f+I*9.f));
+				Rays.Add({Offset*(9.f+I*9.f)});
+				Rays.Add({-Offset*(9.f+I*9.f)});
 			}
-			SpawnBolt(P,0.f);
-			Flights.Last().Delay=.24f;
-			for (const float Side:{-1.f,1.f})
-			{
-				SpawnBolt(P,Side*13.5f);
-				Flights.Last().Delay=.24f;
-			}
+			for (const float Angle:{0.f,-13.5f,13.5f}) { Rays.Add({Angle,true}); }
 		}
 		else
 		{
 			// Alternate which side of the facing direction has a wide escape lane.
-			const float Sign=P.PatternIndex()%4==0?1.f:-1.f;
+			const float Sign=PatternIndex()%4==0?1.f:-1.f;
 			const int32 Count=bRage?20:16;
 			for (int32 I=0;I<Count;++I)
 			{
 				if (I==1 || I==2) { continue; }
-				SpawnBolt(P,Sign*I*(360.f/Count));
+				Rays.Add({Sign*I*(360.f/Count)});
 			}
 		}
-		Event(EPulse::Bee,P.Core(),0,P.Id,P.Type);
+		return Rays;
+	}
+
+	FVector FParcel::BoltAxis(float YawOffset) const
+	{
+		return (Target-Core()).GetSafeNormal().RotateAngleAxis(YawOffset,FVector::UpVector);
+	}
+
+	float FSimulation::BoltReach(const FVector& From,const FVector& UnitAxis) const
+	{
+		const float Reach=Runway(From,UnitAxis,5.f*Balance::BossBoltSpeed,8.f);
+		return UnitAxis.Z<-.0001?FMath::Min(Reach,float(-From.Z/UnitAxis.Z)):Reach;
+	}
+
+	void FSimulation::BossRayEnds(const FParcel& P,TArray<FVector>& Out) const
+	{
+		Out.Reset();
+		if (!P.Alive() || P.Act!=EAct::Tell) { return; }
+		const FVector From=P.Core();
+		for (const FBossRay& Ray:P.BossRays((BossFlags&2)!=0))
+		{
+			const FVector Axis=P.BoltAxis(Ray.Yaw);
+			Out.Add(From+Axis*BoltReach(From,Axis));
+		}
 	}
 
 	void FSimulation::FormCharge(FParcel& Leader)
