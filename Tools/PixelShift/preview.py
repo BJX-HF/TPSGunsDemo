@@ -32,7 +32,7 @@ CUTS = [
     ('ArtTide', None, 0, None),
     ('ArtBox', None, 0, None),
     ('Perk8', 'Choice', 0, None),
-    ('Perk8', 'Personal', 0, None),
+    ('Perk8', 'Upgrade', 0, None),
     ('Perk9', 'Opening', 0, None),
     ('Perk10', 'Platform', 0, None),
     ('Perk10', 'Machine', 0, None),

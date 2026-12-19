@@ -6,7 +6,8 @@ namespace Shift::CoinMotion
 {
 	// The original Blender coin is also the one sitting in the left or
 	// right cradle. Let it clear the rim before opening up in flight.
-	constexpr float MaxScale=4.f;
+	constexpr float LaunchScale=4.f;
+	constexpr float MaxScale=4.f*LaunchScale;
 	constexpr float BaseRadius=3.4f;
 	constexpr float PushTime=.165f;
 
@@ -17,7 +18,7 @@ namespace Shift::CoinMotion
 
 	inline float Scale(float Travel,bool bShelf=false)
 	{
-		return FMath::Lerp(1.f,MaxScale,Bloom(Travel,bShelf));
+		return FMath::Lerp(LaunchScale,MaxScale,Bloom(Travel,bShelf));
 	}
 
 	inline FQuat Rotation(float Travel,float Side,bool bShelf=false)

@@ -16,6 +16,7 @@ namespace ShiftExpressTests
 	static void FinishStop(FSimulation& S)
 	{
 		S.Wave=WavesInRoom(S.Room)-1;
+		S.Pending.Reset();
 		S.Mobs.Reset();
 		S.Tick(.02f,S.Input);
 	}
@@ -82,6 +83,8 @@ namespace ShiftExpressTests
 			S.Start(740711,ETool::Falcon);
 			S.bRequest=true;
 			S.Enter(2);
+			S.Pending.Reset();
+			S.bDisableSupplies=true;
 			S.Boxes.Reset();
 			S.Mobs.Reset();
 			const int32 Red=Target(S,EKind::Rush,0);
@@ -112,6 +115,8 @@ namespace ShiftExpressTests
 		S.Start(740711,ETool::Falcon);
 		S.bRequest=true;
 		S.Enter(2);
+		S.Pending.Reset();
+		S.bDisableSupplies=true;
 		S.Boxes.Reset();
 		S.Mobs.Reset();
 		const int32 Red=Target(S,EKind::Rush,0);

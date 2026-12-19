@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows 试玩包与资源清单 · 像素邮港</title>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<main id="top">
+<nav aria-label="文档导航">
+  <a href="../index.html">像素邮港</a>
+  <a href="index.html">实机验收</a>
+  <a href="play.html">试玩指南</a>
+  <a href="build.html">构建记录</a>
+</nav>
+<header>
+  <p class="eyebrow">05　/　Windows 试玩</p>
+  <h1>Windows 试玩包与资源清单</h1>
+  <p class="lead">对外试玩统一交付 Win64 Shipping ZIP。完整解压后双击根目录的 <code>像素邮港.exe</code>，保留同目录下的 <code>Engine</code> 和 <code>TPSGunsDemo</code>。</p>
+</header>
+<div class="actions">
+  <a class="button" href="#size">体积基线</a>
+  <a href="#content">包内资源</a>
+  <a href="#build">重建试玩包</a>
+  <a href="#verify">发包验收</a>
+</div>
+
+<section aria-labelledby="size">
+  <h2 id="size">体积基线</h2>
+  <p>以下为 2026 年 12 月 15 日的 DirectK 文件实测。按十进制 MB 计算，1 MB 等于 1,000,000 字节。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">压缩包</th><th scope="col">下载体积</th><th scope="col">内容</th></tr></thead>
+      <tbody>
+        <tr><td>PixelShift-20261215-Win64.zip</td><td>1,353.1 MB</td><td>游戏加项目资料。文档、截图和视频占 363.8 MB，美术源文件占 29.6 MB。</td></tr>
+        <tr><td>PixelShift-DirectK-Win64-AudioFix.zip</td><td>959.2 MB</td><td>仅含旧版游戏。主内容容器占 514.9 MB，CEF 浏览器运行时占 171.1 MB。</td></tr>
+        <tr><td>像素邮港-Win64-试玩.zip</td><td>410.4 MB</td><td>DirectL 的离线试玩包。解压后 558.8 MB，84 个文件。比含资料的旧包小 69.7%，比旧纯游戏包小 57.2%。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>DirectL 用 UE 5.9 完成 Shipping 编译、烘焙和暂存。内容容器及索引合计 332.2 MB，原有 140 个 PixelShift 资产、39 个声音资源和 41 个瑟瑞斯包通过清单核对。ZIP 的 84 个文件通过完整性检查。</p>
+  <p>从带中文及空格的目录启动解压版。DirectX 12 和 DirectX 11 均能进大厅、分别用三把武器开局、发送开火和换弹输入、返回大厅和正常退出。Windows 音频会话在大厅和各局内均检测到信号。此次记录来自脚本操作与音频电平。</p>
+</section>
+
+<section aria-labelledby="content">
+  <h2 id="content">包内资源</h2>
+  <div class="grid">
+    <article>
+      <h3>试玩 ZIP</h3>
+      <p>包含游戏启动器、运行库、已烘焙内容和第三方声明。文档、预览视频、截图、开发工具、源码、美术源文件、调试符号和本地存档均在试玩 ZIP 之外。构建日志与校验清单留在构建输出目录。</p>
+    </article>
+    <article>
+      <h3>烘焙入口</h3>
+      <p>以 <code>L_PixelShift</code>、<code>B_PixelShift</code>、<code>DA_07</code>、运行配置和明确列出的运行时包为入口，由 UE 追踪地图、角色和游戏内容的依赖。运行仍需 <code>ShooterCore</code> 提供角色、输入和库存组件。</p>
+    </article>
+  </div>
+  <p>试玩规则排除 Lyra 示例地图、探索模式、俯视竞技场、测试关和路径追踪降噪插件。Win64 保留 DirectX 11 与 DirectX 12，移除 Vulkan 着色器和启动影片，分发英语及简体中文资源。线下试玩流程也省略网页登录专用的 CEF 和 EpicWebHelper。今后加入网页或网页登录时，先调整 <code>includeBrowserRuntime</code> 并复测。</p>
+  <h3>新增和替换美术</h3>
+  <ol>
+    <li>将 Blender、贴图源图、未压缩音频和宣传素材留在 <code>SourceArt</code> 或文档媒体目录。游戏使用导入后的 UE 资产。</li>
+    <li>通过地图、体验配置或 <code>DA_07</code> 引用实际使用的资源。若资源只能由代码路径或配置字符串加载，更新 <code>Tools/PixelShift/PlaytestRules.json</code> 的 <code>runtimePackages</code>，或补充相应的 <code>runtimeConfig</code> 配置段。</li>
+    <li>替换美术后核对引用并重新烘焙。给角色、武器、关卡或声音换路径时，同步更新 <code>requiredCookedPackages</code> 中的检查项。新增必需资产组时登记到 <code>requiredAssetGroupsWhenPresent</code>。声音、Crew 角色和 Signals 特效模型均已登记，脚本会逐项检查这些资源是否进入实际容器。</li>
+    <li>检查旧样例或迭代资产是否仍被体验、组件、材质实例或音效引用。确认引用关系后更新规则或移除废弃引用，让烘焙结果反映实际内容。</li>
+  </ol>
+</section>
+
+<section aria-labelledby="build">
+  <h2 id="build">重建试玩包</h2>
+  <p>在项目根目录用 PowerShell 7 运行一键脚本。脚本使用 <code>E:\UE_5.9</code> 的 UE 5.9.0 Preview 2（Build <code>5.9.0-60738873</code>），自动复制隔离项目并执行 Shipping 构建。</p>
+  <pre><code>&amp; .\Tools\PixelShift\PackagePlaytest.ps1</code></pre>
+  <p>成品 ZIP、SHA-256 和构建日志写入 <code>Saved/PixelShift/Release</code> 下的新版本目录。临时副本默认建在 <code>Saved/PixelShift/PackageWork</code>，成功后自动清理。出错时保留临时目录和日志，便于定位问题。可用 <code>-Version DirectS</code> 指定版本前缀，用 <code>-WorkDirectory</code> 指定临时目录。</p>
+</section>
+
+<section aria-labelledby="verify">
+  <h2 id="verify">发包验收</h2>
+  <p>日常构建自动核对实际 IoStore 的必备和排除资产，以及交付 ZIP 的 SHA-256。首次验证脚本或需要复查启动时，加 <code>-VerifyStartup</code>，脚本会逐文件核对解压结果、离屏启动中文入口并确认 Shipping 子进程运行 18 秒。验证范围为启动。</p>
+</section>
+<footer>
+  <a href="index.html">实机验收</a>
+  <a href="play.html">试玩指南</a>
+  <a href="#top">回到页首 ↑</a>
+  <span>像素邮港　/　Win64</span>
+</footer>
+</main>
+</body>
+</html>

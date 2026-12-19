@@ -47,7 +47,9 @@ BOXES = (
     ((-420,0,570,290,90), (470,-900,380,250,180), (470,900,380,250,0)),
     ((-450,-865,380,230,180), (-450,865,380,230,0)),
 )
-SEALS = (
+# Legacy close-up props for the Blender turntable. In the game, supplies
+# land at runtime and never have pre-painted landing spaces.
+DISPLAY_CRATES = (
     ((-130,160),(365,-240)), ((-230,-520),(205,380),(-725,-895)),
     ((85,-445),(85,445),(860,0)), ((70,-690),(70,690)),
 )
@@ -309,32 +311,43 @@ def boundaries(root=F):
 
 
 def deck():
-    """Quiet 3 m expansion joints, rivets, wet patches and inset storm drains."""
+    """Brushed panels in the traffic lane, darker steel beneath the rail lamps."""
     model("Deck")
     r=Random(70517)
     b=F.b
-    b(0,0,-32, 3600,3200,60, "#3D505F")
-    slab=("#879DA6", "#8DA1AA", "#8399A5", "#859AA3", "#8A9EA8")
+    b(0,0,-32, 3600,3200,60, "#384D5E")
+    # Three values at the same colour temperature. The surface catches the
+    # local lamps. The centre is neutral underneath moving colour and shadows.
+    panels=(
+        ("#607B8F","#668193","#637C90","#627D8E","#607D90"),
+        ("#728C9E","#748F9E","#708B9C","#758D9B","#708A9D"),
+        ("#7D95A4","#8098A5","#7A93A3","#7F96A3","#7C95A1"),
+    )
+    rain=(("#526F85","#58768B"),("#617F93","#628296"),("#6A879A","#708E9F"))
     for i in range(-6,6):
         for j in range(-5,5):
             x,y = i*300+150, j*320+160
-            b(x,y,-6, 297,317,12,r.choice(slab))
+            inset=min(i+6,5-i,j+5,4-j,2)
+            b(x,y,-6, 297,317,12,r.choice(panels[inset]))
             if (i+j)%3==0:
                 for t in SIDES:
-                    F.paint(x+t*130,y+t*140,14,10,"#586F7F",.13)
-                    F.paint(x+t*130,y+t*140,7,5,"#A4B6BB",.21)
-            if r.random()<.35:
+                    F.paint(x+t*130,y+t*140,14,10,"#4E677B",.13)
+                    F.paint(x+t*130,y+t*140,7,5,"#91A9B4",.21)
+            if r.random()<(.58,.34,.12)[inset]:
                 # Connected pixel edges, no tilted cards above the walking plane.
-                p=F.at(x+r.randrange(-29,30),y+r.randrange(-37,38),yaw=r.choice((0,90)))
-                length=r.randrange(76,183)
-                color=r.choice(("#758F9F","#7893A3","#7B98A9","#7D95A4"))
+                p=F.at(x+r.randrange(-25,26),y+r.randrange(-25,26),yaw=r.choice((0,90)))
+                length=r.randrange(94,177)
+                color=r.choice(rain[inset])
                 y0=0
                 steps=r.choice((3,4,5,6))
                 for k in range(steps):
                     reach=.34+.65*sin(pi*(k+.4)/steps)
-                    y0+=r.randrange(-18,19)
+                    y0=max(-25,min(25,y0+r.randrange(-18,19)))
                     p.paint(17*(k-steps/2),y0,17,length*reach,color,.16)
-                p.paint(17*(steps/2)+20,y0-12,11,37,color,.18)
+                    if k==steps//2:
+                        p.paint(17*(k-steps/2),y0+length*reach*.5-4,17,8,
+                                ("#718DA0","#809CAC","#89A2AF")[inset],.24)
+                p.paint(17*(steps/2)+20,y0-12,11,37,color,.16)
     for f,span in boundaries():
         f.paint(-39,0,77,span-157,DARK,.33)
         f.paint(-82,0,8,span-164,EDGE,.37)
@@ -343,8 +356,9 @@ def deck():
             y=i*(span-320)/9
             f.paint(-46,y,44,233,IRON,.44)
             f.paint(-46,y,33,216,INK,.49)
-            for j in range(-7,8):
-                f.paint(-46,y+j*14,36,6,STEEL,.58)
+            # Fewer, wider vanes preserve the grate pattern at shallow angles.
+            for j in range(-5,6):
+                f.paint(-46,y+j*19,36,9,"#6D879A",.58)
             f.paint(-106,y+116,17,6,"#D4D8C6",.58)
             f.paint(-106,y+129,17,6,"#D4D8C6",.58)
         for i in (-1,1):
@@ -427,7 +441,7 @@ def wharf():
             q(17,y,32, 32,29,85,NAVY)
             q(16,y,73, 39,38,12,DARK)
             q(16,y,81, 35,31,7,EDGE)
-            q(1,y,57, 6,16,9,COOL,.23)
+            q(1,y,57, 6,16,9,COOL,.12)
             if i==count:
                 continue
             mid=y+step/2
@@ -435,8 +449,12 @@ def wharf():
             q(56,mid,-60, 48,61,172,DARK)
             q(47,mid,-2, 43,76,19,IRON)
             q(1,mid,9, 9,79,17,INK)
-            q(-3,mid,9, 6,69,7,ICE,.41)
-            if i in (2,count-3):
+            # Frame each life ring. Between them the rail recedes, leaving
+            # a gap in the line of light at the feet of the distant actors.
+            near_ring=i in (2,count-3)
+            q(-3,mid,9, 6,69 if near_ring else 46,7,ICE if near_ring else "#77ADCF",
+              .26 if near_ring else .11)
+            if near_ring:
                 q(14,mid,42, 19,89,62,NAVY)
                 lifering(f.at(-4,mid,45))
             if i in (0,count-1):
@@ -469,11 +487,14 @@ def radial(angle,r,z=0):
 def tower(f, w, d, h, r, front, style):
     """A thin hierarchy of crown, service spine, grouped floors and dark setbacks."""
     b=f.b
-    body=r.choice(("#1E3051","#232E50","#1F3755","#294464","#2D4567") if front else
-                  ("#25375E","#324974","#2A4568","#363E67"))
-    trim=r.choice(("#314D72","#325979","#425A82","#414E76"))
-    glass=r.choice(("#68B1E5","#558AB9","#74C0E3","#6597CB","#8289D8"))
-    glow=.23 if front else .13
+    # A lighter, less saturated far tier preserves aerial perspective on
+    # machines with fog disabled. Keep the warm windows grouped, never white.
+    body=r.choice(("#1D3150","#252F51","#213756","#2A4162","#2A4064") if front else
+                  ("#384D73","#3B5479","#3A5274","#414B73"))
+    trim=r.choice(("#314D72","#325979","#425A82","#414E76") if front else
+                  ("#475C86","#485F81","#47587C","#4B5B81"))
+    glass=r.choice(("#649AC6","#5989AE","#70ADCB","#648BBC","#888FC6"))
+    glow=.155 if front else .072
     b(0,0,.495*h,d,w,h*1.01,body)
     b(d*.12,w*.222,h*.61,d*.85,w*.58,h*.87,trim)
     b(0,0,h*1.015,d*.77,w*.76,h*.07,body)
@@ -481,7 +502,7 @@ def tower(f, w, d, h, r, front, style):
         b(0,0,h*1.06,d*.32,w*.46,h*.17,trim)
         for s in SIDES:
             b(0,w*.14*s,h*1.155,39,42,h*.11,trim)
-            b(0,w*.14*s,h*1.21,54,55,49,"#E78185",.29)
+            b(0,w*.14*s,h*1.21,54,55,49,"#D48E97",.17 if front else .09)
             b(-.5*d,.41*w*s,h*.66,60,.055*w,.63*h,glass,glow)
     elif style==1:
         b(0,.39*w,h*.57,d*.54,w*.31,h*1.13,trim)
@@ -507,7 +528,7 @@ def tower(f, w, d, h, r, front, style):
             lit=r.randint(1,5-col)
             if r.random()<.7:
                 b(-d*.5,w*(-.36+.18*(col+(lit-1)*.5)),z,50,w*(lit*.18-.05),78,
-                  r.choice((glass,glass,"#E8B784")),glow*r.uniform(.58,1.25))
+                  r.choice((glass,glass,"#DCAD87")),glow*r.uniform(.58,1.25))
             else:
                 for j in range(col,col+lit):
                     b(-d*.5,w*(-.36+.18*j),z,50,w*.113,94,glass,glow)
@@ -534,17 +555,17 @@ def skyline():
                                 (147,1750,5860),(189,990,7220),(250,1570,6030),(296,1220,6200))):
         f=radial(a,21300)
         b=f.b
-        neon=("#79B0F9","#9D9AE9","#4FDACD")[i%3]
+        neon=("#78A4E2","#A49AD6","#5ABCBF")[i%3]
         b(0,0,.45*h,w,w,.9*h,DARK)
         b(0,0,.89*h,w*.81,w*.84,.18*h,NAVY)
         for s in SIDES:
-            b(-.49*w,.46*w*s,h*.56,93,78,h*.67,neon,.33)
-            b(-.47*w,.3*w*s,h*.66,105,43,h*.41,neon,.32)
+            b(-.49*w,.46*w*s,h*.56,93,78,h*.67,neon,.17)
+            b(-.47*w,.3*w*s,h*.66,105,43,h*.41,neon,.12)
         for j in range(4):
-            b(0,0,h*(.9+.021*j),w*.87,w*.93,56,neon,.24)
+            b(0,0,h*(.9+.021*j),w*.87,w*.93,56,neon,.16)
         b(0,0,h,w*.56,w*.42,.13*h,IRON)
         b(0,0,h*1.09,74,75,h*.18,neon,.29)
-        b(0,0,h*1.184,88,88,95,"#FF9A83",.37)
+        b(0,0,h*1.184,88,88,95,"#F7B19D",.21)
     # A low waterfront ribbon leaves open water before each urban block.
     for i in range(32):
         f=radial(i*11.25,14100)
@@ -552,10 +573,16 @@ def skyline():
         f.b(0,0,-90,2300,3030,320,DARK)
         f.b(0,0,h*.5,1750,2600,h,NAVY)
         f.b(0,0,h,1800,2700,87,IRON)
-        f.b(-910,0,h*.61,87,2320,90,"#77BCE4",.13)
+        # A full-width luminous stripe here cuts through the enemy silhouettes.
+        # Recessed warehouse doors alternate with short office windows.
+        f.b(-910,0,h*.46,87,2380,h*.60,"#21364F")
+        for j in (-1,0,1):
+            office=(i+j)%4==0
+            f.b(-965,775*j,h*.65,43,418 if office else 546,63,
+                "#EFB891" if office else "#73ABD1",.13 if office else .075)
         for s in SIDES:
             f.b(-990,s*1100,119,64,51,227,IRON)
-            f.b(-990,s*1100,224,74,78,52,"#EAB27A",.32)
+            f.b(-990,s*1100,224,74,78,52,"#EAB27A",.16)
         if i%3==1:
             for u in (-630,0,630):
                 f.b(91,u,h+508,262,249,1105,IRON)
@@ -567,18 +594,20 @@ def bridge(f):
     """Twin ivory pylons over a low tidal road, sagging cables and suspension rods."""
     b=f.b
     b(0,0,1015,904,22300,156,DARK)
+    # One shared foundation and crossbeam set for the two suspension faces.
+    for y in (-10300,-5700,5700,10300):
+        b(0,y,443,871,398,1246,NAVY)
+        b(0,y,100,995,652,513,DARK)
+    for y in (-4300,4300):
+        b(0,y,-27,1940,1070,406,NAVY)
+        b(0,y,155,1520,967,236,IRON)
+        b(0,y,2277,1107,275,195,STEEL)
+        b(0,y,3515,1055,270,134,STEEL)
+        b(0,y,3630,1055,270,78,STEEL)
     for s in SIDES:
         b(s*427,0,1070,104,22300,106,IRON)
-        b(s*469,0,1098,58,22300,27,ICE,.17)
-        for y in (-10300,-5700,5700,10300):
-            b(0,y,443,871,398,1246,NAVY)
-            b(0,y,100,995,652,513,DARK)
+        b(s*469,0,1098,58,22300,27,"#78BCD9",.11)
         for y in (-4300,4300):
-            b(0,y,-27,1940,1070,406,NAVY)
-            b(0,y,155,1520,967,236,IRON)
-            b(0,y,2277,1107,275,195,STEEL)
-            b(0,y,3515,1055,270,134,STEEL)
-            b(0,y,3630,1055,270,78,STEEL)
             b(s*538,y,1990,245,358,3980,STEEL)
             b(s*539,y,4019,239,325,183,IRON)
             b(s*539,y,4126,76,84,91,"#FA9876",.64)
@@ -793,19 +822,18 @@ def apron(n,root):
                 for i in range(5):
                     f.paint(73-29*i,(263+abs(2-i)*23)*s,29,19,c,.74)
                     f.paint(73-29*i,(305+abs(2-i)*23)*s,29,11,line,.71)
-    for x,y,dx,dy,yaw in (*BOXES[n-1],*((x,y,190,190,0) for x,y in SEALS[n-1])):
+    # Permanent gantry bays only. Empty golden corners looked like a real
+    # drop marker after supplies switched to airborne deliveries.
+    for x,y,dx,dy,yaw in BOXES[n-1]:
         f=root.at(x,y,0,yaw)
         for sx in SIDES:
             for sy in SIDES:
                 u,v=(dx*.5+17)*sx,(dy*.5+17)*sy
-                keycol="#E2B257" if dx==190 else "#526D82"
-                h=1.04 if dx==190 else .92
-                f.paint(u-23*sx,v,61,15,keycol,h)
-                f.paint(u,v-28*sy,15,42,keycol,h)
-                f.paint(u-65*sx,v,12,15,keycol,h)
-            if dx!=190:
-                for j in range(-3,4):
-                    f.paint((dx*.5+14)*sx,j*23,19,11,line,.9,yaw=-28)
+                f.paint(u-23*sx,v,61,15,"#526D82",.92)
+                f.paint(u,v-28*sy,15,42,"#526D82",.92)
+                f.paint(u-65*sx,v,12,15,"#526D82",.92)
+            for j in range(-3,4):
+                f.paint((dx*.5+14)*sx,j*23,19,11,line,.9,yaw=-28)
 
 
 def pier(f,w,d):
@@ -1551,7 +1579,7 @@ def stage():
     m.name="Deck · inspection"
     deckmesh.materials[0]=m
     bsdf=m.node_tree.nodes.get("Principled BSDF")
-    bsdf.inputs["Metallic"].default_value=.27
+    bsdf.inputs["Metallic"].default_value=.12
     tex=m.node_tree.nodes.new("ShaderNodeTexNoise")
     tex.location=(-760,-531)
     tex.inputs["Scale"].default_value=6
@@ -1560,8 +1588,8 @@ def stage():
     tone.location=(-491,-542)
     tone.color_ramp.elements[0].position=.36
     tone.color_ramp.elements[1].position=.64
-    tone.color_ramp.elements[0].color=(.19,.19,.19,1)
-    tone.color_ramp.elements[1].color=(.47,.47,.47,1)
+    tone.color_ramp.elements[0].color=(.26,.26,.26,1)
+    tone.color_ramp.elements[1].color=(.56,.56,.56,1)
     m.node_tree.links.new(tex.outputs[0],tone.inputs[0])
     m.node_tree.links.new(tone.outputs[0],bsdf.inputs["Roughness"])
     # Source meshes remain unscaled. Arrange instances and swap the active bay separately.
@@ -1571,7 +1599,7 @@ def stage():
     return rig
 
 
-def show_bay(rig,n,act=1):
+def show_bay(rig,n,act=1,closeup=False):
     import bpy
     for o in list(rig.objects):
         if o.get('inspection_clone',False):
@@ -1589,8 +1617,9 @@ def show_bay(rig,n,act=1):
         rig.objects.link(o)
     for x,y,dx,dy,yaw in BOXES[n-1]:
         prop(f"Cargo{n}",(x,y,0),yaw,(dx/500,dy/270,1))
-    for x,y in SEALS[n-1]:
-        prop("SealCrate",(x,y,0))
+    if closeup:
+        for x,y in DISPLAY_CRATES[n-1]:
+            prop("SealCrate",(x,y,0))
 
 
 def render(rig, names, draft=False):
@@ -1618,7 +1647,7 @@ def render(rig, names, draft=False):
         # "2-01" uses the same camera as "01" with act two geometry.
         prefix,_,view=name.rpartition("-")
         bay,p,target,lens=views[view]
-        show_bay(rig,bay,int(prefix) if prefix else 1)
+        show_bay(rig,bay,int(prefix) if prefix else 1,closeup=view=="detail")
         scene.camera.data.lens=lens
         _aim(scene.camera,p,target)
         scene.render.filepath=str(path/("port-"+name+".png"))

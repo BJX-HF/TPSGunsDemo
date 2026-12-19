@@ -26,6 +26,7 @@
 <h1>三幕夜港，四个作业区</h1>
 <p class="lead">第一幕的门架挂着船锚，第二幕的飞艇停在港口上空，第三幕能看见发电塔。15 关共用四种布局。切换下方的作业区，沿地面箭头找一条绕开货柜的路。</p>
 </header>
+<p class="note">以下图片保留初版 Blender 预览中的光照与陈列箱。新版已移除甲板上的固定补给框，<a href="districts.html#lighting">三幕灯光与地面说明</a>、下方模型规格和源文件均已更新。</p>
 <div class="bays" role="group" aria-label="按相同机位比较作业区" hidden>
 <button type="button" style="--c:#53eec8" aria-controls="bay1">01　仓库前院</button>
 <button type="button" style="--c:#70d5ff" aria-controls="bay2">02　冷藏仓库</button>
@@ -46,17 +47,17 @@
 
 <div class="table-wrap"><table>
 <caption>点布局名称可切换到相应机位。表中数字为主线关数。</caption>
-<thead><tr><th>布局</th><th>第一幕 · 船锚</th><th>第二幕 · 飞艇</th><th>第三幕 · 转子</th><th>货柜 / 黄箱</th></tr></thead>
+<thead><tr><th>布局</th><th>第一幕 · 船锚</th><th>第二幕 · 飞艇</th><th>第三幕 · 转子</th><th>图中货柜 / 黄箱</th></tr></thead>
 <tbody>
 <tr><td><a href="#bay1">仓库前院</a></td><td>1、4</td><td>8</td><td>12</td><td>2 / 2</td></tr>
 <tr><td><a href="#bay2">冷藏仓库</a></td><td>2</td><td>6、9</td><td>13</td><td>3 / 3</td></tr>
 <tr><td><a href="#bay3">货运月台</a></td><td>3</td><td>7</td><td>11、14</td><td>3 / 3</td></tr>
 <tr><td><a href="#bay4">退货总闸</a></td><td>5</td><td>10</td><td>15</td><td>2 / 2</td></tr>
 </tbody></table></div>
-<p>主线每幕第五关都在闸口迎战退货总机。通关后选择无尽，前院、冷库、月台按波次依次轮换，港区外观每四波更换一幕。布局与外观各自循环，左上角显示当前关数或波次。</p>
+<p>主线每幕第五关都在闸口迎战首领。通关后选择无尽，前院、冷库、月台按波次依次轮换，港区外观每四波更换一幕。布局与外观各自循环，左上角显示当前关数或波次。</p>
 <p class="actions"><a href="districts.html">三幕的门牌和灯色</a><a href="../03-design/level.html">逐关查看路线</a><a href="cast.html#boss">查看总机的正反面</a></p>
-<h2>为什么黄箱的四角会亮</h2>
-<p>亮角和闪电图案让玩家从任意一侧都能认出可打碎的黄箱。黄箱有 54 点耐久，破裂时给玩家补充最多 10 点护盾，并对水平距离 4.5 米内的敌人造成 90 点伤害。普通货柜固定在原处，挡住弹体。</p>
+<h2>旧版陈列箱与货柜</h2>
+<p>初版用四角灯和闪电图案区分黄箱与货柜。现行关卡使用空投补给。这里保留初版模型特写，用于对照。</p>
 <div class="pair">
 <figure><a href="port-detail.png"><img loading="lazy" width="1280" height="720" src="port-detail.png" alt="黄箱特写，亮色直角扣包住棕色立柱，两面都有菱形闪电封条"></a>
 <figcaption><b>黄箱</b>　四个朝向都能看到亮角和菱形封签。普通货柜用压筋、铰链、插销与条码区分。</figcaption></figure>
@@ -74,21 +75,21 @@
 </div>
 
 <h2 id="models">模型与复现</h2>
-<p>场景由 Blender 脚本逐块建模。船头的编号、冷罐上的雪花和地面箭头都是实体网格。所有色块带有顶点颜色和发光强度，20 个导出网格共 24,533 个体素块。其中 12 个网格分别对应三幕的四种布局，每次进场按幕次和布局选用一件。</p>
+<p>场景由 Blender 脚本逐块建模。船头的编号、冷罐上的雪花和地面箭头都是实体网格。所有色块带有顶点颜色和发光强度，20 个导出网格共 24,101 个体素块。其中 12 个网格分别对应三幕的四种布局，每次进场按幕次和布局选用一件。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>网格</th><th>方块数量</th><th>定位依据</th></tr></thead>
 <tbody>
-<tr><td>Deck</td><td>1,335</td><td>36 × 32 米，地面中心为原点。甲板最高 0.60 厘米，叠上分区工位线后最高 1.04 厘米。</td></tr>
+<tr><td>Deck</td><td>1,185</td><td>36 × 32 米，地面中心为原点。甲板最高 0.60 厘米，叠上分区工位线后最高 0.92 厘米。</td></tr>
 <tr><td>Wharf</td><td>785</td><td>护栏、救生圈、系船桩与四角照明台。海平面低于地面 1.75 米。</td></tr>
-<tr><td>Horizon</td><td>2,946</td><td>环绕一周的城市、泊船、灯塔、吊桥和风机。</td></tr>
-<tr><td>Zone1 至 Zone4</td><td>1,228 / 1,371 / 1,383 / 1,337</td><td>船锚门牌、岸边设施、箭头与工位线。</td></tr>
-<tr><td>Act2Zone1 至 Act2Zone4</td><td>1,392 / 1,535 / 1,545 / 1,499</td><td>飞艇、系留站与杏色灯带。</td></tr>
-<tr><td>Act3Zone1 至 Act3Zone4</td><td>1,534 / 1,677 / 1,687 / 1,641</td><td>发电塔、转子与薄荷色灯带。</td></tr>
+<tr><td>Horizon</td><td>3,024</td><td>环绕一周的城市、泊船、灯塔、吊桥和风机。</td></tr>
+<tr><td>Zone1 至 Zone4</td><td>1,204 / 1,335 / 1,347 / 1,313</td><td>船锚门牌、岸边设施、箭头与工位线。</td></tr>
+<tr><td>Act2Zone1 至 Act2Zone4</td><td>1,368 / 1,499 / 1,509 / 1,475</td><td>飞艇、系留站与杏色灯带。</td></tr>
+<tr><td>Act3Zone1 至 Act3Zone4</td><td>1,510 / 1,641 / 1,651 / 1,617</td><td>发电塔、转子与薄荷色灯带。</td></tr>
 <tr><td>Cargo1 至 Cargo4</td><td>344 / 440 / 332 / 332</td><td>基础外框 5 × 2.7 × 2.55 米，原点在底面中心。各工位按平面图调整长宽和朝向。</td></tr>
-<tr><td>SealCrate</td><td>190</td><td>边长 1.9 米，原点在底面中心。各区依次放置 2、3、3、2 只。</td></tr>
+<tr><td>SealCrate</td><td>190</td><td>边长 1.9 米，原点在底面中心。仅用于旧版陈列特写。</td></tr>
 </tbody></table></div>
 <p><a href="../../../SourceArt/PixelShift/Port.blend">Blender 源场景</a>　/　<a href="../../../SourceArt/PixelShift/Port.json">网格交换文件</a>　/　<a href="../../../Tools/PixelShift/port_art.py">建模和相机脚本</a>　/　<a href="../../../Tools/PixelShift/vox.py">公共建模模块</a></p>
-<p>冷藏仓库和货运月台的工位线已按实际箱位更新。逐项比较 <a href="../../../Source/LyraGame/PixelShift/ShiftRules.cpp">Layout</a> 与建模脚本，四区的 10 组货柜和 10 只黄箱均按同一坐标布置。<a href="../../../Source/LyraGame/PixelShift/ShiftStageArt.cpp">场景绘制</a>会将挡住肩后镜头的箱体暂时压低，角色和弹体仍受原碰撞范围限制。</p>
+<p>比对 <a href="../../../Source/LyraGame/PixelShift/ShiftRules.cpp">Layout</a> 与建模脚本，四区的 10 组货柜工位线与各自布局对应。实战中跨关时遇到占位的货柜会让出通道。<a href="../../../Source/LyraGame/PixelShift/ShiftStageArt.cpp">场景绘制</a>会将挡住肩后镜头的箱体暂时压低，角色和弹体仍受原碰撞范围限制。</p>
 <details><summary>在项目根目录检查或重建</summary>
 <p>只读复核 <a href="../../../Tools/PixelShift/audit_act.py">三幕网格、地面净空、箱体尺寸和地标</a>。</p>
 <pre><code>python -B Tools/PixelShift/audit_act.py</code></pre>

@@ -10,6 +10,25 @@ namespace ShiftLetterpress
 {
 	struct FSprite { const char* Data; int32 Columns; int32 Rows; };
 
+	inline constexpr FSprite ReloadArrow{
+		"...hhhh..."
+		"..hh..aa.a"
+		".hh....aaa"
+		"aa....aaaa"
+		"aa........"
+		"aa......aa"
+		"aa......aa"
+		".aa....aa."
+		"..aaaaaa.."
+		"...aaaa...", 10, 10};
+
+	inline constexpr FSprite Seconds{
+		".aaaa"
+		"aa..."
+		".aaa."
+		"...aa"
+		"aaaa.", 5, 5};
+
 	inline constexpr FSprite TitleNight{
 		".........###........"
 		"..........###......."
@@ -388,7 +407,7 @@ namespace ShiftLetterpress
 		".aaabb..........."
 		"bbb..............", 17, 17};
 
-	inline constexpr FSprite FalconPierce{
+	inline constexpr FSprite Pierce{
 		"..a...a.a...a...."
 		"..h...h.h...h...."
 		"..awhwa.awhwa...."
@@ -407,7 +426,7 @@ namespace ShiftLetterpress
 		"................."
 		".................", 17, 17};
 
-	inline constexpr FSprite GeminiBounce{
+	inline constexpr FSprite Bounce{
 		"............aaa.."
 		"...........awwwa."
 		"..........awaaabb"
@@ -425,25 +444,6 @@ namespace ShiftLetterpress
 		"awaacab.........."
 		"ahwwhab.........."
 		".abbbb...........", 17, 17};
-
-	inline constexpr FSprite TideStorm{
-		"...aaaaa..wwwwwww"
-		".ahwwwwha.waaaabw"
-		".aaaaahah.waaabbw"
-		"..bbaahbb..wbbbw."
-		".ahwwwah....whw.."
-		".bbaahha.....w..."
-		"..cbbahh....w.w.."
-		".aaahhba...w.a.w."
-		".awwaab...w.aaa.w"
-		".bahahb...waaaaaw"
-		"..baahb...wwwwwww"
-		"...ahhb.........."
-		"..awha.....a....."
-		"..aab.....awa...."
-		".ahb.......a....."
-		".ab.............."
-		"bb...............", 17, 17};
 
 	inline constexpr FSprite Arc{
 		"..aaa......whha.."
@@ -616,124 +616,194 @@ namespace ShiftLetterpress
 		".ah.....a.....ha."
 		"........a........", 17, 17};
 
+	// Thin white nacelles, paired eyes and a gold nose match the shoulder unit.
 	inline constexpr FSprite Drone{
 		"................."
-		".......www......."
-		"...h..ahhha..h..."
-		".aaaa.aaaaa.aaaa."
-		"ahwwhaaaaaaahwwha"
-		"bneenaahhhaaneenb"
-		".bbaabaaaaabaabb."
-		"...caahnnnhaac..."
-		"....abnnnnnba...."
-		"....abneeenba...."
-		"....abnewenba...."
-		"....bbneeenbb...."
-		".....bbnnnbb....."
+		"................."
+		"................."
+		"wh.............hw"
+		".wwh..wwwww..hww."
+		".aehwwwhghwwwhea."
+		".baawwwwwwwwwaab."
+		"..bbgannnnnagbb.."
+		"...cbneeneenbc..."
+		"....bneeneenb...."
+		"....bnnngnnnb...."
 		".....cbbbbbc....."
-		"......e...e......"
-		"......e...e......"
+		"......ccccc......"
+		"................."
+		"..hh.........hh.."
+		"....ee.....ee...."
+		".................",17,17};
+
+	inline constexpr FSprite Turret{
+		"...........e....."
+		".......aaabb....."
+		"......cnenenc...."
+		".....whhhhhhw...."
+		"....wwwwwwwwww..."
+		"...gacccaaacccag."
+		"...gbccaeweaccbg."
+		"...gbcaewwweacbg."
+		"...gbccaeweaccbg."
+		"....bcccaaacccb.."
+		".....bbbbbbbbb..."
+		"......ccaaacc...."
+		"..whgghhhhhggwh.."
+		".wggabbbbbbbaggw."
+		".aaacbeeeeebcaaa."
+		".bbc.ccccccc.cbb."
+		".................",17,17};
+
+	inline constexpr FSprite Leech{
+		"........h........"
+		".......hwh......."
+		".......hwa......."
+		"......hwwaa......"
+		".....hwwhaaa....."
+		"....hwwhaaaab...."
+		"...hwwhaaaaaab..."
+		"...hwhawwwaaab..."
+		"..hwhanwwwaaaab.."
+		"..hwwwwwwwwwwab.."
+		"..hawwwwwwwwwab.."
+		"..aaaanwwwnnaab.."
+		"...aaanwwwaaab..."
+		"...baaannnaabb..."
+		"....bbaaaaabb...."
+		"......bbbbb......"
 		".................", 17, 17};
 
-	// Short damage prefixes use a single ink so the glyph and number fade
-	// together. Separate silhouettes keep their meanings in grayscale.
-	inline constexpr FSprite Critical{
-		"....a...."
-		"...aaa..."
-		"...aaa..."
-		"..aaaaa.."
-		"aaaaaaaaa"
-		"..aaaaa.."
-		"...aaa..."
-		"...aaa..."
-		"....a....", 9, 9};
+	inline constexpr FSprite Frenzy{
+		".......h........."
+		".......ah........"
+		"...h...awh......."
+		"...ah.awwwa..a..."
+		"..ahh.ahgwh..ha.."
+		"..ahhaagggwa.ah.."
+		".ahgghagggghahha."
+		".ahggggagggaggga."
+		".aaaagaaaagaaaab."
+		".aa##aaaaaaa##ab."
+		".aa#ww#aaa#ww#ab."
+		".ba#www#n#www#ab."
+		"..ban##nnn##nab.."
+		"...baaaaaaaaab..."
+		"....bbaagaabb...."
+		"......bbabb......"
+		"........b........", 17, 17};
 
-	inline constexpr FSprite Pierce{
-		"..a......"
-		"..a..a..."
-		"..a..aa.."
-		"..a...aa."
-		"aaaaaaaaa"
-		"..a...aa."
-		"..a..aa.."
-		"..a..a..."
-		"..a......", 9, 9};
+	inline constexpr FSprite Magazine{
+		".............g..."
+		"...hh..hh...gwg.."
+		"...ww..ww...gwg.."
+		"...wa..wa.gggwggg"
+		"...ga..ga.gwwwwwg"
+		"...ga..ga.gggwggg"
+		"..hhhhhhhhb.gwg.."
+		"..wwwwwwwwb.gwg.."
+		"..bbbaaaabb..g..."
+		"..hganngabb......"
+		"..hganngabb......"
+		"..hganngabb......"
+		"..hganngabb......"
+		"..hganngabb......"
+		".ahhhhhhhhha....."
+		".awwwwwwwwwb....."
+		".bbbbbbbbbbb.....", 17, 17};
 
-	inline constexpr FSprite Bounce{
-		"....aaaaa"
-		".....aaaa"
-		"a.....aaa"
-		"aa...aa.a"
-		".aa.aa..a"
-		"..aaa...."
-		"...a....."
-		".aaaaa..."
-		".aaaaa...", 9, 9};
+	inline constexpr FSprite Haste{
+		"..wh.....ah......"
+		"..wwh....awh....."
+		"...wwh....awh...."
+		"....wwh....awh..."
+		"aa...wwh....awh.."
+		"......wwh....awh."
+		".aaa...wwh....awh"
+		"........wwa....aw"
+		"wwwwww..wwa....aw"
+		"........wwa....aw"
+		".aaa...wwb....awb"
+		"......wwb....awb."
+		"aa...wwb....awb.."
+		"....wwb....awb..."
+		"...wwb....awb...."
+		"..wwb....awb....."
+		"..wb.....ab......", 17, 17};
 
-	inline constexpr FSprite Lightning{
-		"....aaaa."
-		"...aaaa.."
-		"..aaaa..."
-		".aaaa...."
-		".aaaaaaa."
-		"....aaa.."
-		"...aaa..."
-		"..aaa...."
-		"..aa.....", 9, 9};
+	inline constexpr FSprite Thorns{
+		"........w........"
+		".......hwh......."
+		".w.....hwh.....w."
+		".wh..ahwwwha..hw."
+		".hwhhwwaaawwhhwh."
+		"..hwanngggnnawh.."
+		"..hwanngwgnnawb.."
+		"w.hwanngggnnawb.w"
+		"whwwannnnnnnawwhw"
+		".bahwaannnaawhab."
+		"...hwaannnaawh..."
+		"...bawaanaawab..."
+		"..whbawanawabhw.."
+		".wh..bawwwab..hw."
+		".w....bawab....w."
+		".......bwb......."
+		"........b........", 17, 17};
 
-	inline constexpr FSprite Blast{
-		".a.....a."
-		".aa.a.aa."
-		"..aaaaa.."
-		".aa...aa."
-		"aaa...aaa"
-		".aa...aa."
-		"..aaaaa.."
-		".aa.a.aa."
-		".a.....a.", 9, 9};
+	inline constexpr FSprite ShieldOrb{
+		"......hhhhh...w.."
+		"....hhwwwwhh.hwh."
+		"...hwwhaaaahwwwww"
+		"..hwwaabbbba.hwh."
+		".hwwabnnnnnba.wb."
+		".hwaannwwwnnaaab."
+		"hwhanwwwwwwwnaaab"
+		"hwanwweeewwnaaaab"
+		"hwanweeeeewnaahab"
+		"haanweeeeewnaahab"
+		".baanweeewnaaahb."
+		".baabnwewnbaaaab."
+		"..baabnwnbaaahb.."
+		"...baabnbaaahb..."
+		"....baaaaaaab...."
+		"......bbbbb......"
+		".................", 17, 17};
 
-	inline constexpr FSprite OrbitHit{
-		"..aaa...."
-		"..aaaa..."
-		"....aa..a"
-		"....a..aa"
-		"..aa.aa.."
-		"aa..a...."
-		"a..aa...."
-		"...aaaa.."
-		"....aaa..", 9, 9};
+	inline constexpr FSprite Frost{
+		"........w........"
+		".....h..w..h....."
+		".....wh.w.hw....."
+		"......hwwwh......"
+		"..wh...www...hw.."
+		"..hww...w...wwh.."
+		".hhhww..w..wwhhh."
+		".....hwhwhwh....."
+		"....aahwgwhaa...."
+		".....hwhwhwh....."
+		".hhhww..w..wwhhh."
+		"..hww...w...wwh.."
+		"..wh...www...hw.."
+		"......hwwwh......"
+		".....wh.w.hw....."
+		".....h..w..h....."
+		"........w........", 17, 17};
 
-	inline constexpr FSprite TrailHit{
-		"....a...."
-		"....aa..."
-		".a.aaa..."
-		".aa.aa.a."
-		".aaaaaaa."
-		"aaa.aaaa."
-		"aa...aaaa"
-		".aa..aaa."
-		"..aaaaa..", 9, 9};
-
-	inline constexpr FSprite ThunderHit{
-		"...aa...."
-		"....aa..."
-		"..aaaaa.."
-		"...aa...."
-		".a..a..a."
-		"....a...."
-		"aa.aaa.aa"
-		"....a...."
-		"..a...a..", 9, 9};
-
-	inline constexpr FSprite DroneHit{
-		"........."
-		"....a...."
-		"aaa...aaa"
-		".aaaaaaa."
-		"..a...a.."
-		"..a.a.a.."
-		"..a...a.."
-		"...aaa..."
-		"..a...a..", 9, 9};
-
+	inline constexpr FSprite SupplyChute{
+		"......aaaaa......"
+		"....aahhhhhaa...."
+		"...ahhwwhhwwha..."
+		"..ahhwhaahaawha.."
+		".ahhwhahhhahhwaa."
+		".ahaahhaaaahhaaa."
+		"ahaaaaabbbbaaaaab"
+		"abbbaabb.bbbaabba"
+		".w...w.....w...w."
+		"..w...w...w...w.."
+		"...w..w...w..w..."
+		"....wwwwwwwww...."
+		".....baaawab....."
+		".....baawwab....."
+		".....bwwwwwb....."
+		".....baawwab....."
+		".....bbbbbbb.....",17,17};
 }

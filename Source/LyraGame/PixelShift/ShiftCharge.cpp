@@ -21,12 +21,12 @@ void FShiftRig::DisplayCharge(const FSimulation& S,UMaterialInterface* Cursor)
 	};
 	if (S.Current==ETool::Gemini)
 	{
-		// At one, the right sign is still there. A top-up must never disturb it.
+		// With an odd capacity the last coin is on the left. Keep the remaining side lit during a refill.
 		static const FName Coins[2]={TEXT("SunL"),TEXT("SunR")};
 		static const FName Lamps[2]={TEXT("LampL"),TEXT("LampR")};
 		for (int I=0;I<2;++I)
 		{
-			const bool bReady=S.Count()>=2-I;
+			const bool bReady=CoinReady(S,I);
 			const float Phase=FMath::Clamp((Progress-.21f-.18f*I)/.60f,0.f,1.f);
 			const float T=Phase*Phase*(3-2*Phase);
 			const bool bEmerging=!bReady && T>.025f;
@@ -60,10 +60,10 @@ void FShiftRig::DisplayCharge(const FSimulation& S,UMaterialInterface* Cursor)
 		Pose(TEXT("Halo"),PoseAngle);
 		Pose(TEXT("Fin"),FRotator::ZeroRotator,FVector(-4.9*Lift-1.4*Kick,0,0));
 	}
-	const int Size=Tool(S.Current).Capacity/6;
-	const int Lit=(S.Count()+Size-1)/Size;
-	const int CompleteGroups=S.Count()/Size;
-	const float Sweep=CompleteGroups+Progress*(6-CompleteGroups);
+	// A partial sixth is still charged. Expanded magazines can hold an odd multiple of three.
+	const int Lit=LitGroups(S);
+	const float Groups=float(S.Count()*6)/S.Capacity();
+	const float Sweep=FMath::Lerp(Groups,6.f,Progress);
 	static const FName Rear[6]={TEXT("Back0"),TEXT("Back1"),TEXT("Back2"),TEXT("Back3"),TEXT("Back4"),TEXT("Back5")};
 	for (int I=0;I<6;++I)
 	{
@@ -80,7 +80,7 @@ void FShiftRig::DisplayCharge(const FSimulation& S,UMaterialInterface* Cursor)
 	Show(TEXT("Port"),S.Count()>0);
 	if (bRed)
 	{
-		const double Fraction=double(S.Count())/Tool(S.Current).Capacity;
+		const double Fraction=double(S.Count())/S.Capacity();
 		auto* Bar=Parts.FindChecked(TEXT("Signal")).Mesh;
 		Bar->SetRelativeScale3D(FVector(1,FMath::Max(.045,Fraction),1));
 		Pose(TEXT("Signal"),FRotator::ZeroRotator,FVector(0,3.055*(Fraction-1.),0));

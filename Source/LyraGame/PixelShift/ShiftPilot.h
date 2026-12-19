@@ -19,14 +19,17 @@ struct FShiftPilot
 	void ContactPass(FPixelRun& Run,float Dt);
 	void CoinPass(FPixelRun& Run,float Dt);
 	void ArtPass(FPixelRun& Run,float Dt);
-	void TraceArt(const FPixelRun& Run) const;
+	void TraceArt(const FPixelRun& Run);
 	void PerkDraft(FPixelRun& Run);
 	void PerkEvents(const FPixelRun& Run);
+	void RememberIntermission(const FPixelRun& Run);
+	void CheckResume(FPixelRun& Run,int32 Chosen);
 	void FilmPerk(const FPixelRun& Run);
 	void Tap(FPixelRun& Run,FKey Key,bool bRelease=false);
 	void Capture(const FString& Label);
 	void Stop(FPixelRun& Run,const TCHAR* Reason,const Shift::FSimulation* Completed=nullptr);
 	void Move(FPixelRun& Run,float Fwd,float Right);
+	void ReadAndMove(FPixelRun& Run,FVector Intent);
 	TSet<FString> Taken;
 	TArray<FKey> Held;
 	FString Directory;
@@ -43,18 +46,39 @@ struct FShiftPilot
 	FVector EyeOfStorm=FVector::ZeroVector;
 	bool bFilm=false,bCaptureAudio=false;
 	bool bArt=false;
-	bool bPerk=false,bCommon=false;
-	int32 Perk=INDEX_NONE,DraftStep=0;
-	int32 PersonalAge=INDEX_NONE, Observed=0,Opening=INDEX_NONE,ShotAge=INDEX_NONE;
-	bool bDraftChecked=false;
+	bool bPerk=false;
+	int32 ToolIndex=INDEX_NONE;
+	float NextPlacement=0.f;
+	int32 ChainAge=INDEX_NONE, Observed=0,Opening=INDEX_NONE,ShotAge=INDEX_NONE;
+	bool bDraftChecked=false,bBuildChecked=false;
+	float SupplyAimAt=-1.f, SupplyWaitAt=-1.f;
+	int32 SupplyFired=0, SupplyTarget=INDEX_NONE;
+	bool bSupplyOpened=false;
 	float HipFov=0, FrozenRefill=0;
 	FVector FrozenHero=FVector::ZeroVector;
 	int32 EndlessGoal=0;
+	struct FIntermission
+	{
+		int32 Zone=0, Wave=0, Count=0;
+		float HP=0, MaxHP=0, Shield=0, Refill=0, Wait=0, Protection=0;
+		FVector Location=FVector::ZeroVector, Speed=FVector::ZeroVector;
+		FRotator Look=FRotator::ZeroRotator;
+		bool bObserved=false;
+	} Intermission;
 	bool bPauseShot=false;
 	int32 ArcAge=INDEX_NONE, BlastAge=INDEX_NONE;
 	int32 VisibleArcAge=INDEX_NONE, VisibleBlastAge=INDEX_NONE, OverlapAge=INDEX_NONE;
 	int32 PreferredRoute=INDEX_NONE;
-	int32 RouteAges[4]={INDEX_NONE,INDEX_NONE,INDEX_NONE,INDEX_NONE};
+	// Cards 16..20 and 27. Reflected damage is not a freeze event.
+	int32 RouteAges[6]={INDEX_NONE,INDEX_NONE,INDEX_NONE,INDEX_NONE,INDEX_NONE,INDEX_NONE};
+	int32 FrostProcs=0;
+	bool bGrowth=false;
+	bool bDodge=false;
+	float ChooseAt=-1.f;
+	int32 Dodges=0, AvoidedWalls=0, StepsToSupply=0;
+	FVector ChosenDirection=FVector::ZeroVector;
+	int32 LastSpawned=0, LastWave=-1, LastZone=-1;
+	void ObserveArena(const FPixelRun& Run);
 	int32 SteerAge=INDEX_NONE;
 	struct FReactionSample
 	{

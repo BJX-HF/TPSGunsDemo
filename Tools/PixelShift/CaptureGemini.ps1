@@ -3,7 +3,7 @@ param(
     [string] $WindowsRoot,
     [ValidateRange(1,9998)][int] $Start=70,
     [ValidateRange(1,999999)][int] $Seed=740711,
-    [ValidateRange(5,7)][int] $TideOpening=7,
+    [ValidateSet(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,21,22,23,24,25,26)][int] $TideOpening=6,
     [ValidateSet('Coin','Shelf','ArtFalcon','ArtGemini','ArtTide','ArtFalconNear','ArtGeminiNear','ArtTideNear','ArtFree','ArtBox','Perk8','Perk9','Perk10')]
     [string[]] $Modes=@('Coin','Shelf')
 )
@@ -23,30 +23,34 @@ foreach ($Mode in $Modes) {
     $Log=Join-Path $Out "Film$Id.log"
     $Clip=Join-Path $Out "Film$Id-$Mode.mp4"
     if ((Test-Path -LiteralPath $Folder) -or (Test-Path -LiteralPath $Clip) -or (Test-Path -LiteralPath $Log)) { throw 'Choose an unused -Start.' }
-    $Personal=$Mode.StartsWith('Perk')
-    $Pass=if ($Personal) { 'Perk' } else { $Mode }
+    $PerkRun=$Mode.StartsWith('Perk')
+    $Pass=if ($PerkRun) { 'Perk' } else { $Mode }
     $ArgsList=@('-RenderOffscreen','-windowed','-ResX=1600','-ResY=900','-ForceRes','-NoVSync','-deterministic','-fps=60',
         '-unattended','-nosplash','-nopause','-NoCrashDialog',"-PixelSeed=$Seed","-PixelSet=$Id",'-PixelPilot',
         '-PixelFilm',"-PixelPass=$Pass","-abslog=""$Log""")
-    if ($Personal) { $ArgsList+="-PixelPerk=$($Mode.Substring(4))" }
-    if ($Mode -eq 'Perk10') { $ArgsList+=@('-PixelEndless=2',"-PixelOpening=$TideOpening") }
+    if ($PerkRun) { $ArgsList+="-PixelTool=$([int]$Mode.Substring(4)-8)" }
+    if ($Mode -eq 'Perk10') {
+        $ArgsList+='-PixelEndless=2'
+        if ($PSBoundParameters.ContainsKey('TideOpening')) { $ArgsList+="-PixelOpening=$TideOpening" }
+    }
     Write-Output "Rendering $Mode as take $Id"
     $Proc=& (Join-Path $PSScriptRoot 'Start-ValidationGame.ps1') -WindowsRoot $Directory -ArgumentList $ArgsList -Wait
     $Text=Get-Content -Raw -Encoding UTF8 -LiteralPath $Log
-    $Reason=if ($Mode.StartsWith('Art')) { 'ART' } elseif ($Mode -eq 'Perk10') { 'ENDLESS' } elseif ($Personal) { '(?:WON|LOST)' } else { $Mode }
+    $Reason=if ($Mode.StartsWith('Art')) { 'ART' } elseif ($Mode -eq 'Perk10') { 'ENDLESS' } elseif ($PerkRun) { '(?:WON|LOST)' } else { $Mode }
     if ($Proc.ExitCode -ne 0 -or $Text -match 'Fatal error:|: Error:|Ensure condition failed:' -or
         $Text -notmatch "PixelShift END $Reason " -or $Text -notmatch 'PixelShift FILM frames=(\d+)') {
         throw "Review $Log"
     }
     $Expected=[int]$Matches[1]
-    if ($Personal) {
-        $Need=if ($Mode -eq 'Perk10') { @('Opening','Choice','Personal','Platform','Machine','Final','Win','Endless') } else { @('Choice','Opening','Personal') }
+    if ($PerkRun) {
+        $Need=if ($Mode -eq 'Perk10') { @('Opening','Choice','Upgrade','Platform','Machine','Final','Win','Endless') } else { @('Choice','Opening','Upgrade') }
         foreach ($Section in $Need) {
             if ($Text -notmatch "PixelShift SECTION frame=\d+ part=$Section ") { throw "Missing $Section in $Log" }
         }
         $Cue=@{'Perk8'='Staple';'Perk9'='Launch';'Perk10'='Puff'}[$Mode]
         if ($Mode -eq 'Perk10' -and ($Text -notmatch "PixelShift BEGIN seed=$Seed tool=2" -or
-            $Text -notmatch "PixelShift OPENING perk=$TideOpening tool=2" -or
+            $Text -notmatch 'PixelShift OPENING perk=\d+ tool=2' -or
+            ($PSBoundParameters.ContainsKey('TideOpening') -and $Text -notmatch "PixelShift OPENING perk=$TideOpening tool=2") -or
             $Text -notmatch 'PixelShift SOUND frame=\d+ cue=Victory ' -or
             $Text -notmatch 'PixelShift ENDLESS_EXIT wave=2 .*boss=3')) {
             throw "Missing verified Tide campaign or victory audio in $Log"
@@ -64,7 +68,12 @@ foreach ($Mode in $Modes) {
         }
         if ('cast' -notin $Timeline.Event) { throw "Missing cast in $Log." }
         if ($Mode -eq 'ArtBox') {
-            if ('open' -notin $Timeline.Event) { throw "No crate break in $Log." }
+            $Openings=@($Timeline | Where-Object Event -eq 'open')
+            $Broken=@($Timeline | Where-Object Event -eq 'crate' | ForEach-Object { $_.Object })
+            if (!@($Openings | Where-Object { $_.Object -in $Broken }).Count -or
+                $Text -notmatch 'event=open [^\r\n]* supply=(?:hp|shield|blast|pulse) waveNo=(?:[2-9]|[1-9]\d+)\b') {
+                throw "No direct hit and opening after the supply-free first wave in $Log."
+            }
         } elseif ($Mode.StartsWith('ArtTide')) {
             if ('filled' -notin $Timeline.Event -or
                 ('hit' -notin $Timeline.Event -and 'core' -notin $Timeline.Event)) { throw "Check vortex in $Log" }

@@ -316,7 +316,7 @@ void FPixelRun::UpdateShelf(float Dt)
 		if (F.Type==EShot::Coin)
 		{
 			const FQuat Motion=Face.Quaternion()*CoinMotion::Rotation(Dist,F.SpinSide,true);
-			Mark(TEXT("Coin"),Point,FVector(CoinMotion::Scale(Dist,true)*Size*Fade),FColor::Transparent,Motion.Rotator());
+			Mark(TEXT("Coin"),Point,FVector(CoinMotion::Scale(Dist,true)*F.SizeScale*Size*Fade),FColor::Transparent,Motion.Rotator());
 		}
 		else if (F.Type==EShot::Wave)
 		{

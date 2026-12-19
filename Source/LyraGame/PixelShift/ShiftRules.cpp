@@ -1,4 +1,5 @@
 #include "ShiftRules.h"
+#include "ShiftBalance.h"
 
 namespace Shift
 {
@@ -15,14 +16,31 @@ namespace Shift
 	const FType& Kind(EKind Id)
 	{
 		static const FType Types[] = {
-			{TEXT("跑单仔"),TEXT("Runner"),90,55,152,FVector(44,0,60),22,378,FColor(255,132,46)},
-			{TEXT("扫码蜂"),TEXT("Bee"),115,62,122,FVector(47,0,48),25,290,FColor(255,193,44)},
-			{TEXT("投递鲸"),TEXT("Whale"),205,88,194,FVector(77,0,96),34,215,FColor(163,108,255)},
-			{TEXT("推车蟹"),TEXT("Crab"),285,100,182,FVector(76,0,95),30,265,FColor(30,240,186)},
-			{TEXT("退货总机"),TEXT("Boss"),3200,205,486,FVector(141,0,208),64,0,FColor(255,61,83)},
-			{TEXT("红蜂"),TEXT("Rush"),200,62,122,FVector(47,0,48),25,330,FColor(255,68,86)}
+			{TEXT("跑单仔"),TEXT("Runner"),Balance::Life[0],55,152,FVector(44,0,60),22,Balance::Pace[0],FColor(255,132,46)},
+			{TEXT("扫码蜂"),TEXT("Bee"),Balance::Life[1],62,122,FVector(47,0,48),25,Balance::Pace[1],FColor(255,193,44)},
+			{TEXT("投递鲸"),TEXT("Whale"),Balance::Life[2],88,194,FVector(77,0,96),34,Balance::Pace[2],FColor(163,108,255)},
+			{TEXT("推车蟹"),TEXT("Crab"),Balance::Life[3],100,182,FVector(76,0,95),30,Balance::Pace[3],FColor(30,240,186)},
+			{TEXT("退货总机"),TEXT("Boss"),Balance::Life[4],205,486,FVector(141,0,208),64,Balance::Pace[4],FColor(255,61,83)},
+			{TEXT("红蜂"),TEXT("Rush"),Balance::Life[5],62,122,FVector(47,0,48),25,Balance::Pace[5],FColor(255,68,86)},
+			{TEXT("滑轮仔"),TEXT("Skater"),Balance::Life[6],46,110,FVector(36,0,55),20,Balance::Pace[6],FColor(255,146,73)},
+			{TEXT("双管鸥"),TEXT("Fork"),Balance::Life[7],58,154,FVector(46,0,83),24,Balance::Pace[7],FColor(83,190,255)},
+			{TEXT("破门牛"),TEXT("Ram"),Balance::Life[8],94,214,FVector(76,0,119),32,Balance::Pace[8],FColor(255,70,116)}
 		};
+		static_assert(UE_ARRAY_COUNT(Types)==KindCount && UE_ARRAY_COUNT(Balance::Life)==KindCount &&
+			UE_ARRAY_COUNT(Balance::Pace)==KindCount);
 		return Types[int32(Id)];
+	}
+
+	const TCHAR* FParcel::MeshName() const
+	{
+		if (Type!=EKind::Boss || BossForm==EBossForm::Sorter) { return Kind(Type).Mesh; }
+		return BossForm==EBossForm::Press?TEXT("Press"):TEXT("Overlord");
+	}
+
+	const TCHAR* FParcel::DisplayName() const
+	{
+		if (Type!=EKind::Boss || BossForm==EBossForm::Sorter) { return Kind(Type).Name; }
+		return BossForm==EBossForm::Press?TEXT("重压机"):TEXT("终班监工");
 	}
 
 	const FCard& Card(int32 Id)
@@ -33,22 +51,29 @@ namespace Shift
 			{TEXT("过关护盾"),TEXT("立即获得30点护盾"),TEXT("每过一关再得15点")},
 			{TEXT("生命提升"),TEXT("生命上限增加35点"),TEXT("同时恢复35点生命")},
 			{TEXT("伤害减免"),TEXT("受到的伤害减少18%"),TEXT("对护盾和生命都有效")},
-			{TEXT("分叉弹"),TEXT("开火时，左右各多一发"),TEXT("侧弹各有35%基础伤害")},
-			{TEXT("大号弹"),TEXT("弹体和水龙卷变大60%"),TEXT("主弹伤害提高25%")},
-			{TEXT("追踪弹"),TEXT("弹体转向准星附近的敌人"),TEXT("不能穿墙")},
-			{TEXT("贯穿弹"),TEXT("主弹能多穿过1个敌人"),TEXT("第二次命中造成65%伤害")},
-			{TEXT("弹跳金币"),TEXT("主币命中，弹向6米内另一敌"),TEXT("弹跳一次，造成75%伤害")},
-			{TEXT("持久风暴"),TEXT("主水龙卷停留更久"),TEXT("停留时间增加0.6秒")},
-			{TEXT("连锁闪电"),TEXT("主弹命中，电击6米内另一敌"),TEXT("每级50%基础伤害")},
+			{TEXT("分叉弹"),TEXT("每级多1束侧弹，最多10束"),TEXT("向外画弧，4米后平行飞行")},
+			{TEXT("大号弹"),TEXT("每级尺寸+50%，不增加伤害"),TEXT("双曜的溅射范围也会扩大")},
+			{TEXT("追踪弹"),TEXT("全弹追踪，瞄准弱点才追弱点"),TEXT("本局子弹伤害永久降低70%")},
+			{TEXT("贯穿弹"),TEXT("每级多穿1只，最多5只"),TEXT("每次保留上次55%伤害")},
+			{TEXT("弹跳弹"),TEXT("每级多弹1只，最多5只"),TEXT("每次保留上次50%伤害")},
+			{TEXT("连锁闪电"),TEXT("击中后电向6米内另一敌"),TEXT("每级多跳1次，最多5次")},
 			{TEXT("击杀爆炸"),TEXT("击败敌人，周围3米爆炸"),TEXT("每级60伤害，爆炸不连锁")},
 			{TEXT("屏障"),TEXT("每关挡住第一次受伤"),TEXT("进入下一关时恢复")},
 			{TEXT("火力提升"),TEXT("每级直击伤害+15%"),TEXT("按基础伤害计算")},
 			{TEXT("弱点增伤"),TEXT("命中弱点时额外增伤"),TEXT("每级增加35%基础伤害")},
 			{TEXT("过关修补"),TEXT("过关时额外恢复生命"),TEXT("每级恢复6点")},
-			{TEXT("旋转护刃"),TEXT("两片护刃绕身旋转"),TEXT("碰到敌人造成38伤害")},
-			{TEXT("火焰脚印"),TEXT("移动留下1.5秒火路"),TEXT("敌人踩上每0.35秒受22伤害")},
-			{TEXT("弱点落雷"),TEXT("主弹命中弱点立刻落雷"),TEXT("周围敌人受50%主弹伤害")},
-			{TEXT("支援机"),TEXT("自动攻击12米内的敌人"),TEXT("每0.8秒攻击一次，伤害24")}
+			{TEXT("旋转护刃"),TEXT("每级多1片护刃，最多6片"),TEXT("绕身旋转，接触造成38伤害")},
+			{TEXT("火焰脚印"),TEXT("移动留下3秒火路，最多5级"),TEXT("升级提高伤害、范围和时长")},
+			{TEXT("弱点落雷"),TEXT("主弹命中弱点立刻落雷"),TEXT("升级增加伤害和范围")},
+			{TEXT("支援机"),TEXT("跟随射击12米内的敌人"),TEXT("每级多1架，最多5架")},
+			{TEXT("自动炮台"),TEXT("按E在前方架设固定炮台"),TEXT("每级多1座，最多10座")},
+			{TEXT("吸血"),TEXT("每级吸取实际伤害的0.5%"),TEXT("每级每秒最多回2点生命")},
+			{TEXT("狂暴"),TEXT("每发攻速+6%/8%/10%"),TEXT("最多4发，停火2.2秒重置")},
+			{TEXT("弹匣扩容"),TEXT("每级弹容+基础值的50%"),TEXT("立刻补入新增弹药，最多4级")},
+			{TEXT("攻速提升"),TEXT("每级攻速+15%，最多5级"),TEXT("只加快自己的射击")},
+			{TEXT("尖刺护盾"),TEXT("受伤时反击攻击者"),TEXT("反伤为实扣的3/6/9倍")},
+			{TEXT("护盾球"),TEXT("击杀掉球率8%/12%/16%"),TEXT("靠近拾取，恢复5点护盾")},
+			{TEXT("霜冻弹"),TEXT("直击有3%/5%/7%概率"),TEXT("冻结普通敌人1.2秒")}
 		};
 		static_assert(UE_ARRAY_COUNT(Deck)==CardCount);
 		static_assert(CardCount<=32);
@@ -79,39 +104,25 @@ namespace Shift
 		{
 			Result.Add({FVector(X,Y,127.5),FVector(W,H,127.5),-1});
 		};
-		auto Crate = [&Result](int32 X,int32 Y)
-		{
-			Result.Add({FVector(X,Y,95),FVector(95,95,95),54});
-		};
 		switch(ArenaIndex(Room))
 		{
 		case 0:
 			Wall(-260,-590,140,255);
 			Wall(400,520,145,275);
-			Crate(-130,160);
-			Crate(365,-240);
 			break;
 		case 1:
 			Wall(-400,440,265,135);
 			Wall(385,-405,270,135);
 			Wall(700,750,130,170);
-			Crate(-230,-520);
-			Crate(205,380);
-			Crate(-725,-895);
 			break;
 		case 2:
 			Wall(-420,0,145,285);
 			Wall(470,-900,190,125);
 			Wall(470,900,190,125);
-			Crate(85,-445);
-			Crate(85,445);
-			Crate(860,0);
 			break;
 		case 3:
 			Wall(-450,-865,190,115);
 			Wall(-450,865,190,115);
-			Crate(70,-690);
-			Crate(70,690);
 			break;
 		}
 		return Result;
@@ -121,12 +132,17 @@ namespace Shift
 	{
 		if (IsBossRoom(Room) && Type==EKind::Boss)
 		{
-			constexpr float BossHealth[]={2600,3900,5600};
-			return BossHealth[Room/5]/Kind(Type).Life;
+			return Balance::BossLife[Room/5]/Kind(Type).Life;
 		}
-		if (Room<CampaignRooms) { return 1.f+.025f*FMath::Max(Room-2,0); }
+		if (Room<CampaignRooms)
+		{
+			const float Growth=1.f+Balance::HealthPerRoom*FMath::Max(Room,0);
+			return Room>=0 && Room<5?Growth*Balance::EarlyHealthScale:Growth;
+		}
 		const float N=float(Room-CampaignRooms+1);
-		return 1.30f+.055f*N+.0015f*N*N;
+		// Anchor the endless curve to the final non-boss opponent, then accelerate.
+		return 1.f+Balance::HealthPerRoom*(CampaignRooms-1)+
+			Balance::EndlessHealthLinear*N+Balance::EndlessHealthQuadratic*N*N;
 	}
 
 	float DamageScale(int32 Room)
@@ -137,7 +153,7 @@ namespace Shift
 
 	TArray<EKind> WaveList(int32 Room,int32 Wave)
 	{
-		if (IsBossRoom(Room) && Wave==0) { return {EKind::Boss}; }
+		if (IsBossRoom(Room) && Wave==0) { return {EKind::Boss,EKind::Runner,EKind::Runner}; }
 		// Boss rows are the two reinforcement groups at 70% and 35% health.
 		struct FGroup { int32 Runners,Bees,Whales,Crabs; };
 		static constexpr FGroup Groups[][2]={
@@ -174,11 +190,28 @@ namespace Shift
 			Group=Groups[FMath::Max(Room,0)][Side];
 		}
 		TArray<EKind> Types;
-		Types.Reserve(Group.Runners+Group.Bees+Group.Whales+Group.Crabs);
+		const int32 Original=Group.Runners+Group.Bees+Group.Whales+Group.Crabs;
+		Types.Reserve(Original*3);
 		for (int32 I=0;I<Group.Runners;++I) { Types.Add(EKind::Runner); }
 		for (int32 I=0;I<Group.Bees;++I) { Types.Add(EKind::Bee); }
 		for (int32 I=0;I<Group.Whales;++I) { Types.Add(EKind::Whale); }
 		for (int32 I=0;I<Group.Crabs;++I) { Types.Add(EKind::Crab); }
+		// Preserve the original variety. The extra two thirds are primarily light melee
+		// contacts. In particular, three times the bodies must not mean triple bombardment.
+		for (int32 I=0;I<Original*2;)
+		{
+			if (I%8==0 && I+3<=Original*2)
+			{
+				Types.Append({EKind::Skater,EKind::Skater,EKind::Skater});
+				I+=3;
+				continue;
+			}
+			const bool bElite=Room>=3 && I==6 && (!IsBossRoom(Room) || Room>=9);
+			const bool bFork=Room>=1 && I%8==4;
+			Types.Add(bElite?EKind::Ram:bFork?EKind::Fork:EKind::Runner);
+			++I;
+		}
+		check(Types.Num()==Original*3);
 		return Types;
 	}
 
@@ -201,7 +234,7 @@ namespace Shift
 	{
 		*this = FSimulation();
 		Seed = InSeed;
-		Current = Initial;
+		StartingTool=Current=Initial;
 		bShowroom=bPreview;
 		Event(EPulse::Start);
 		Enter(0);
@@ -210,7 +243,6 @@ namespace Shift
 	bool FSimulation::StartEndless()
 	{
 		if (!CanStartEndless()) { return false; }
-		HP=MaxHP;
 		bRequest=false;
 		Enter(CampaignRooms);
 		return true;
@@ -221,90 +253,168 @@ namespace Shift
 		Room=FMath::Max(0,ZoneIndex);
 		Wave=0;
 		BossFlags=0;
+		BossPick=0;
 		bBossDown=false;
 		bExpress=bRequest && !IsEndless();
 		bBarrierReady=Has(EPerk::Barrier);
 		bRushFirst=false;
 		RoomStartKills=Stats.Kills;
 		bRequest=false;
-		SwitchDelay=Wait=Refill=Delay=0;
-		Protection=0;
+		// Only room clocks restart. Rebase support fire onto the next room's time line.
+		for (float& Ready:DroneReady) { Ready=FMath::Max(0.f,Ready-Age); }
+		for (FTurret& T:Turrets)
+		{
+			T.Ready=FMath::Max(0.f,T.Ready-Age);
+			T.Born-=Age;
+		}
+		TurretReady=FMath::Max(0.f,TurretReady-Age);
+		Delay=NextWhaleAt=0;
 		Age=0;
-		DroneReady=TrailTravel=0;
+		TrailTravel=0;
 		bTrailStarted=false;
 		FirePatches.Reset();
-		LastFilled=LastFire=100;
-		Boxes=Layout(Room);
 		Flights.Reset();
 		Mobs.Reset();
-		for (int32 i=0; i<3; ++i) { Ammo[i] = Tool(ETool(i)).Capacity; }
-		Input=FInput{};
-		LastHero=Input.Hero;
-		HeroVelocity=FVector::ZeroVector;
+		Pending.Reset();
+		WeaponCard.Reset();
+		PrepareArena();
 		State=EState::Fight;
 		SpawnWave();
 	}
 
-	void FSimulation::OfferCards(bool bAgain)
+	static constexpr EPerk StarterBuilds[]={EPerk::Drone,EPerk::Arc,EPerk::Turret};
+
+	int32 FSimulation::BuildRank() const
 	{
-		constexpr int32 OfferCount=UE_ARRAY_COUNT(Offer);
-		static constexpr EPerk Projectile[]={EPerk::SplitShot,EPerk::HeavyShot,EPerk::SeekingShot};
-		static_assert(UE_ARRAY_COUNT(Projectile)==OfferCount);
-		if (FirstWaveDraft())
+		for (const EPerk Perk:StarterBuilds)
 		{
-			for (int32 i=0;i<OfferCount;++i)
-			{
-				Offer[i]=int32(Projectile[i]);
-				SeenMask|=1u<<Offer[i];
-			}
+			if (Stats.BuildCard==int32(Perk)) { return Rank(Perk); }
+		}
+		return 0;
+	}
+
+	int32 OpeningId(int32 Seed,int32 Slot)
+	{
+		FSimulation Preview;
+		if (Slot<0 || Slot>=int32(UE_ARRAY_COUNT(Preview.Offer))) { return INDEX_NONE; }
+		Preview.Seed=Seed;
+		Preview.State=EState::Choice;
+		Preview.BeginDraft();
+		return Preview.Offer[Slot];
+	}
+
+	int32 FSimulation::DraftWeight(EPerk Perk) const
+	{
+		if (Rank(Perk)>=RankLimit(int32(Perk))) { return 0; }
+		return Has(Perk)?16:Perk==EPerk::SeekingShot?1:4;
+	}
+
+	void FSimulation::BeginDraft()
+	{
+		Tickets=1;
+		Rerolls=0;
+		OfferCards();
+	}
+
+	void FSimulation::OfferCards()
+	{
+		const bool bAgain=Rerolls>0;
+		constexpr int32 OfferCount=UE_ARRAY_COUNT(Offer);
+		static constexpr EPerk Projectile[]={EPerk::SplitShot,EPerk::HeavyShot,EPerk::SeekingShot,EPerk::Pierce,EPerk::Bounce};
+		static_assert(UE_ARRAY_COUNT(StarterBuilds)==OfferCount);
+		if (StarterPage())
+		{
+			// Unlike a normal page, the unchosen starter builds remain fresh in the pool.
+			for (int32 I=0;I<OfferCount;++I) { Offer[I]=int32(StarterBuilds[I]); }
 			return;
 		}
 
-		static constexpr EPerk OpeningEffects[]={EPerk::SplitShot,EPerk::HeavyShot,EPerk::SeekingShot,EPerk::Arc,EPerk::DeathBurst};
-		static constexpr EPerk Effects[]={EPerk::SplitShot,EPerk::HeavyShot,EPerk::SeekingShot,EPerk::Arc,EPerk::DeathBurst,
-			EPerk::Orbit,EPerk::Trail,EPerk::Thunder,EPerk::Drone};
-		static constexpr EPerk Offense[]={EPerk::Fast,EPerk::Close,EPerk::Power,EPerk::Precision};
-		static constexpr EPerk Defense[]={EPerk::Foam,EPerk::Night,EPerk::Cover,EPerk::Barrier,EPerk::Repair};
+		static constexpr EPerk OpeningEffects[]={EPerk::SplitShot,EPerk::HeavyShot,EPerk::SeekingShot,EPerk::Pierce,EPerk::Bounce,EPerk::Arc,EPerk::DeathBurst};
+		static constexpr EPerk Effects[]={EPerk::SplitShot,EPerk::HeavyShot,EPerk::SeekingShot,EPerk::Pierce,EPerk::Bounce,EPerk::Arc,EPerk::DeathBurst,
+			EPerk::Orbit,EPerk::Trail,EPerk::Thunder,EPerk::Drone,EPerk::Turret,EPerk::Frost};
+		static constexpr EPerk Offense[]={EPerk::Fast,EPerk::Close,EPerk::Power,EPerk::Precision,
+			EPerk::Frenzy,EPerk::Magazine,EPerk::Haste};
+		static constexpr EPerk Defense[]={EPerk::Foam,EPerk::Night,EPerk::Cover,EPerk::Barrier,EPerk::Repair,
+			EPerk::Leech,EPerk::Thorns,EPerk::ShieldOrb};
+		static_assert(UE_ARRAY_COUNT(Effects)+UE_ARRAY_COUNT(Offense)+UE_ARRAY_COUNT(Defense)==CardCount);
 		// Only the draft consumes this stream, so effects and firing cannot change the deal.
-		const uint32 DraftSalt=bAgain?1723u+uint32(Tickets)*719u:123u;
-		FRandomStream Stream(int32(uint32(Seed)+uint32(Room)*1337u+DraftSalt));
+		// Three separate decisions share room zero. Paid rolls need distinct seeds
+		// even though their free allowance is always zero.
+		const uint32 StageSalt=FirstWaveDraft()?0x4f1bbcdcu:BuildDraft()?0x85ebca6bu:BossPick==2?0xc2b2ae35u:0u;
+		const uint32 DraftSalt=123u+StageSalt+uint32(Rerolls)*0x9e3779b9u;
+		uint32 DraftSeed=uint32(Seed)+uint32(Room)*1337u+DraftSalt;
+		if (StageSalt!=0u || bAgain)
+		{
+			// A fixed offset alone leaves the stream's first draw correlated with
+			// later rooms. Mix the new decisions, preserving normal clear seeds.
+			DraftSeed=(DraftSeed^(DraftSeed>>16))*0x85ebca6bu;
+			DraftSeed=(DraftSeed^(DraftSeed>>13))*0xc2b2ae35u;
+			DraftSeed^=DraftSeed>>16;
+		}
+		FRandomStream Stream{int32(DraftSeed)};
 		TArray<int32,TInlineAllocator<OfferCount>> Next;
-		const auto Pick=[&](const auto& Pool)
+		// Draw by integer tickets without replacement. Never consume the encounter stream.
+		const auto Pick=[&](const auto& Pool,bool bNewOnly=false,int32 Except=INDEX_NONE)
 		{
 			if (Next.Num()==OfferCount) { return false; }
-			TArray<int32,TInlineAllocator<9>> Available;
-			int32 BestPriority=-1;
+			int32 Total=0;
+			struct FCandidate { int32 Id,End; };
+			TArray<FCandidate,TInlineAllocator<CardCount>> Available;
 			for (const EPerk Perk:Pool)
 			{
 				const int32 Id=int32(Perk);
+				if (Perk==EPerk::Frost && Room==0) { continue; }
+				if (Perk==EPerk::Turret && Room<2 && !Has(Perk)) { continue; }
 				const bool bOld=bAgain && (Id==Offer[0] || Id==Offer[1] || Id==Offer[2]);
-				const bool bOwned=Has(Perk);
-				if (bOld || (bOwned && !Stackable(Id)) || Next.Contains(Id)) { continue; }
-				const bool bSeen=(SeenMask & (1u<<Id))!=0;
-				const int32 Priority=bOwned?0:(bSeen?1:2);
-				if (Priority>BestPriority)
-				{
-					Available.Reset();
-					BestPriority=Priority;
-				}
-				if (Priority==BestPriority) { Available.Add(Id); }
+				const int32 Weight=DraftWeight(Perk);
+				if (!Weight || bOld || Id==Except || (bNewOnly && Has(Perk)) || Next.Contains(Id)) { continue; }
+				Total+=Weight;
+				Available.Add({Id,Total});
 			}
-			if (Available.IsEmpty()) { return false; }
-			Next.Add(Available[Stream.RandRange(0,Available.Num()-1)]);
-			return true;
+			if (!Total) { return false; }
+			const int32 Roll=Stream.RandRange(0,Total-1);
+			for (const FCandidate& CardSlot:Available)
+			{
+				if (Roll<CardSlot.End) { Next.Add(CardSlot.Id); return true; }
+			}
+			checkNoEntry();
+			return false;
 		};
 
-		// The first wave shows all three projectiles. Offer a second one after the first boss
-		// without making players wait for every new effect to appear first.
-		if (Room==4 && !bAgain)
+		const bool bRegularClear=!bAgain && BossPick!=2 && !InWaveDraft();
+		if (Room==4 && bRegularClear)
 		{
 			int32 Held=0;
 			for (const EPerk Perk:Projectile) { Held+=Has(Perk); }
-			if (Held==1) { Pick(Projectile); }
+			if (Held==1) { Pick(Projectile,true); }
 		}
-		if (Room==0) { Pick(OpeningEffects); }
+		const int32 UpgradeId=Room==0 && bRegularClear && BuildRank()>0?Stats.BuildCard:INDEX_NONE;
+		if (Room==0) { Pick(OpeningEffects,false,UpgradeId); }
 		if (Next.IsEmpty()) { Pick(Effects); }
-		Pick(Offense);
+		if (UpgradeId!=INDEX_NONE)
+		{
+			// The opening pair can grow immediately, alongside a different effect and
+			// a survival choice. Keep one draft stream draw per slot for seed stability.
+			const EPerk Upgrade[]={EPerk(UpgradeId)};
+			Pick(Upgrade);
+		}
+		// Every other clear keeps an effect and a survival choice while offering
+		// one more copy of the player's most recent build. Rerolls return to the pool.
+		if (bRegularClear && Room>=3 && Room%2==1)
+		{
+			for (int32 I=Owned.Num()-1;I>=0;--I)
+			{
+				const int32 Id=Owned[I];
+				const EPerk P=EPerk(Id);
+				if ((P==EPerk::Arc || P==EPerk::Thunder || P==EPerk::Drone || P==EPerk::Turret) &&
+					Rank(P)<RankLimit(Id) && !Next.Contains(Id))
+				{
+					Next.Add(Id);
+					break;
+				}
+			}
+		}
+		if (Next.Num()<2) { Pick(Offense); }
 		Pick(Defense);
 		while (Next.Num()<OfferCount)
 		{
@@ -321,19 +431,33 @@ namespace Shift
 
 	bool FSimulation::FirstWaveDraft() const
 	{
-		return Room==0 && Wave==0 && (State==EState::Cleared || State==EState::Choice);
+		return Room==0 && Wave==0 && Stats.OpeningCard==INDEX_NONE &&
+			(State==EState::Cleared || State==EState::Choice);
+	}
+
+	bool FSimulation::BuildDraft() const
+	{
+		return Room==0 && Wave==0 && Stats.OpeningCard!=INDEX_NONE && Stats.BuildCard==INDEX_NONE &&
+			(State==EState::Cleared || State==EState::Choice);
+	}
+
+	float FSimulation::RerollCost() const
+	{
+		return Tickets>0?0.f:FMath::Clamp(HP-1.f,0.f,10.f);
 	}
 
 	bool FSimulation::CanReroll() const
 	{
-		return State==EState::Choice && !FirstWaveDraft() && Tickets>0;
+		return State==EState::Choice && (Tickets>0 || HP>1.f);
 	}
 
 	bool FSimulation::Reroll()
 	{
 		if (!CanReroll()) { return false; }
-		--Tickets;
-		OfferCards(true);
+		if (Tickets>0) { Tickets=0; }
+		else { HP=FMath::Max(1.f,HP-RerollCost()); }
+		++Rerolls;
+		OfferCards();
 		Event(EPulse::Sort);
 		return true;
 	}
@@ -342,48 +466,68 @@ namespace Shift
 	{
 		if (State!=EState::Choice || Which<0 || Which>=int32(UE_ARRAY_COUNT(Offer))) { return false; }
 		const int32 Id=Offer[Which];
-		const bool bProjectile=Id>=int32(EPerk::SplitShot) && Id<=int32(EPerk::SeekingShot);
-		const bool bOrdinary=Id>=0 && Id<CardCount && (Id<SpecialFirst || Id>=SpecialFirst+SpecialCount);
-		if (!bOrdinary || (FirstWaveDraft() && !bProjectile) || (Owned.Contains(Id) && !Stackable(Id))) { return false; }
+		const bool bOrdinary=Id>=0 && Id<CardCount;
+		if (!bOrdinary || (StarterPage() && Id!=int32(StarterBuilds[Which])) ||
+			Rank(EPerk(Id))>=RankLimit(Id)) { return false; }
 		ApplyCard(Id);
 		return true;
 	}
 
-	int32 FSimulation::Specialization() const
-	{
-		for (const int32 Id:Owned)
-		{
-			if (Id>=SpecialFirst && Id<SpecialFirst+SpecialCount) { return Id; }
-		}
-		return INDEX_NONE;
-	}
-
-	bool FSimulation::CanSpecialize() const
-	{
-		return State==EState::Choice && !FirstWaveDraft() && Specialization()==INDEX_NONE;
-	}
-
 	const TCHAR* FSimulation::ComboHint(int32 Candidate) const
 	{
-		// The stronger interaction gets the space when two owned cards fit.
-		// Text is symmetric in pick order. No bonus exists just for owning a pair.
+		// Show one concrete action on the card. The paired rules work in either pick order.
 		struct FPair
 		{
 			EPerk Left, Right;
 			const TCHAR* Tip;
 		};
 		static constexpr FPair Tips[]={
-			{EPerk::SplitShot,EPerk::HeavyShot,TEXT("两侧的小弹也会变大")},
-			{EPerk::SplitShot,EPerk::SeekingShot,TEXT("两侧的小弹也能追踪")},
+			{EPerk::SplitShot,EPerk::Drone,TEXT("每架支援机同时多打一只")},
+			{EPerk::SplitShot,EPerk::Arc,TEXT("闪电从击中处多分一路")},
+			{EPerk::SplitShot,EPerk::Turret,TEXT("每座炮台同时多打一只")},
+			{EPerk::HeavyShot,EPerk::Drone,TEXT("支援弹会溅射周围敌人")},
+			{EPerk::HeavyShot,EPerk::Arc,TEXT("闪电在末端向四周放电")},
+			{EPerk::HeavyShot,EPerk::Turret,TEXT("炮台弹会溅射周围敌人")},
+			{EPerk::SeekingShot,EPerk::Drone,TEXT("支援机开火时能拦截来弹")},
+			{EPerk::SeekingShot,EPerk::Arc,TEXT("闪电能击碎附近一发来弹")},
+			{EPerk::SeekingShot,EPerk::Turret,TEXT("炮台开火时能拦截来弹")},
+			{EPerk::SplitShot,EPerk::HeavyShot,TEXT("每束侧弹也会变大")},
+			{EPerk::SplitShot,EPerk::SeekingShot,TEXT("主弹和侧弹各自追踪")},
 			{EPerk::HeavyShot,EPerk::SeekingShot,TEXT("大号弹也能转弯追踪")},
-			{EPerk::FalconPierce,EPerk::HeavyShot,TEXT("大号主弹也能贯穿")},
-			{EPerk::GeminiBounce,EPerk::HeavyShot,TEXT("更大的金币也能弹向下一只")},
-			{EPerk::TideStorm,EPerk::HeavyShot,TEXT("水龙卷更大，也停得更久")},
-			{EPerk::Orbit,EPerk::HeavyShot,TEXT("两片护刃也会变大")},
+			{EPerk::Pierce,EPerk::HeavyShot,TEXT("大号主弹也能贯穿")},
+			{EPerk::Bounce,EPerk::HeavyShot,TEXT("大号主弹能弹向下一只")},
+			{EPerk::Pierce,EPerk::Bounce,TEXT("先贯穿，再弹向其他敌人")},
+			{EPerk::Orbit,EPerk::HeavyShot,TEXT("绕身护刃也会变大")},
 			{EPerk::Trail,EPerk::HeavyShot,TEXT("火路也会变宽")},
-			{EPerk::Thunder,EPerk::HeavyShot,TEXT("大号主弹的落雷更强")},
-			{EPerk::Drone,EPerk::Fast,TEXT("支援机也会打得更快")}
+			{EPerk::Thunder,EPerk::HeavyShot,TEXT("大号主弹命中弱点也能落雷")},
+			{EPerk::Drone,EPerk::Fast,TEXT("每架支援机都打得更快")},
+			{EPerk::Turret,EPerk::Fast,TEXT("每座炮台都打得更快")},
+			{EPerk::Arc,EPerk::Thunder,TEXT("弱点同时触发落雷和连锁")}
 		};
+		if (Has(EPerk(Candidate)))
+		{
+			switch (EPerk(Candidate))
+			{
+			case EPerk::SplitShot: return TEXT("再多一束侧弹");
+			case EPerk::HeavyShot: return Current==ETool::Gemini?TEXT("尺寸和溅射半径再加基础值的50%"):TEXT("尺寸再加基础值的50%");
+			case EPerk::Pierce: return TEXT("再多穿一个敌人");
+			case EPerk::Bounce: return TEXT("再多弹一个敌人");
+			case EPerk::Trail: return TEXT("每跳加8点，火路更宽更久");
+			case EPerk::Orbit: return TEXT("再多一片护刃");
+			case EPerk::Leech: return TEXT("每秒回血上限再加2点");
+			case EPerk::Frenzy: return TEXT("每发攻速增幅再加2%");
+			case EPerk::Magazine: return TEXT("再加基础弹容的50%");
+			case EPerk::Haste: return TEXT("攻速再提高15%");
+			case EPerk::Thorns: return TEXT("再反弹3倍实扣伤害");
+			case EPerk::ShieldOrb: return TEXT("护盾球掉率再加4%");
+			case EPerk::Frost: return TEXT("冻结概率再加2%");
+			default: break;
+			}
+		}
+		if (Candidate==int32(EPerk::Drone) && Has(EPerk::Drone)) { return TEXT("再带一架支援机"); }
+		if (Candidate==int32(EPerk::Arc) && Has(EPerk::Arc)) { return TEXT("闪电再跳向一个敌人"); }
+		if (Candidate==int32(EPerk::Turret) && Has(EPerk::Turret)) { return TEXT("同时多摆一座炮台"); }
+		if (Candidate==int32(EPerk::Thunder) && Has(EPerk::Thunder)) { return TEXT("落雷增加20%主弹伤害"); }
 		for (const FPair& Hint:Tips)
 		{
 			if ((Candidate==int32(Hint.Left) && Has(Hint.Right)) ||
@@ -392,15 +536,9 @@ namespace Shift
 		return TEXT("");
 	}
 
-	bool FSimulation::ChooseSpecial(int32 Slot)
-	{
-		if (Slot<0 || Slot>=SpecialCount || Slot!=int32(Current) || !CanSpecialize()) { return false; }
-		ApplyCard(SpecialFirst+Slot);
-		return true;
-	}
-
 	void FSimulation::ApplyCard(int32 Id)
 	{
+		const int32 OldCapacity=Capacity();
 		const int32 Existing=Owned.IndexOfByKey(Id);
 		if (Existing!=INDEX_NONE)
 		{
@@ -408,18 +546,57 @@ namespace Shift
 			Owned.RemoveAt(Existing);
 		}
 		Owned.Add(Id);
+		Stats.DroneCount=DroneCount();
+		Stats.ArcCount=ArcCount();
+		Stats.TurretCount=TurretCount();
+		Stats.BuildRank=BuildRank();
 		if (Id==int32(EPerk::Foam)) { Restore(30); }
+		if (Id==int32(EPerk::Barrier)) { bBarrierReady=true; }
 		if (Id==int32(EPerk::Night)) { MaxHP+=35; HP+=35; }
+		// Keep the number already spent, even in the middle of a reload.
+		if (Id==int32(EPerk::Magazine)) { Count()+=Capacity()-OldCapacity; }
 		Event(EPulse::Pick);
-		if (FirstWaveDraft())
+		if (InWaveDraft())
 		{
-			Stats.OpeningCard=Id;
+			if (FirstWaveDraft())
+			{
+				Stats.OpeningCard=Id;
+				Stats.IntroTime=Stats.Time;
+			}
+			else
+			{
+				Stats.BuildCard=Id;
+				Stats.BuildRank=BuildRank();
+				Stats.BuildTime=Stats.Time;
+			}
 			bRequest=false;
 			State=EState::Between;
 			Delay=.65f;
 			return;
 		}
-		if (Room>=0 && Room<CampaignRooms) { Stats.Cards[Room]=Id; }
+		if (BossPick==2)
+		{
+			Stats.BossCards[Room/5]=Id;
+			BossPick=0;
+			if (Room==CampaignRooms-1)
+			{
+				State=EState::Victory;
+				Event(EPulse::Win);
+				return;
+			}
+		}
+		else if (Room>=0 && Room<CampaignRooms)
+		{
+			Stats.Cards[Room]=Id;
+			if (BossPick==1)
+			{
+				// Stay in Choice. The first card is now owned and participates in
+				// normal upgrade weighting on a fresh, independently rerollable page.
+				BossPick=2;
+				BeginDraft();
+				return;
+			}
+		}
 		Enter(Room+1);
 	}
 
@@ -437,29 +614,63 @@ namespace Shift
 		Event(EPulse::Switch,Input.Origin,0,Interrupted);
 	}
 
+	int32 FSimulation::Capacity(ETool Device) const
+	{
+		const int32 Base=Tool(Device).Capacity;
+		return Base+Base*Rank(EPerk::Magazine)/2;
+	}
+
+	int32 FSimulation::Capacity() const
+	{
+		return Capacity(Current);
+	}
+
+	int32 FSimulation::FrenzyCount() const
+	{
+		return LastFire<2.2f && Has(EPerk::Frenzy)?FMath::Min(FrenzyShots,4):0;
+	}
+
+	float FSimulation::FrenzyStep() const
+	{
+		const int32 Level=Rank(EPerk::Frenzy);
+		return Level>0?.04f+.02f*Level:0.f;
+	}
+
+	float FSimulation::Interval() const
+	{
+		const float Rate=1.f+.15f*Rank(EPerk::Haste)+FrenzyCount()*FrenzyStep();
+		return Tool(Current).Interval*(Has(EPerk::Fast)?.78f:1.f)/Rate;
+	}
+
 	FName FSimulation::Port() const
 	{
 		// Resolve the artist-authored pivot before the current charge is spent.
 		// The first coin leaves L, the second R. Refill always restores L.
-		if (Current==ETool::Gemini) { return Count()==1 ? TEXT("Gemini_SunR") : TEXT("Gemini_SunL"); }
+		if (Current==ETool::Gemini) { return RightCoin() ? TEXT("Gemini_SunR") : TEXT("Gemini_SunL"); }
 		return Current==ETool::Tide ? TEXT("Tide_Port") : TEXT("Falcon_Port");
 	}
 
 	void FSimulation::ResolvePort()
 	{
 		if (Current!=ETool::Gemini) { return; }
-		const auto& Side=(Count()==1 ? Input.TwinRight : Input.TwinLeft);
+		const auto& Side=RightCoin()?Input.TwinRight:Input.TwinLeft;
 		if (Side.IsSet()) { Input.Origin=Side.GetValue(); }
 	}
 
 	void FSimulation::EndActions()
 	{
+		for (FParcel& P:Mobs)
+		{
+			if (P.Type==EKind::Boss && (P.Act==EAct::Cast || P.Act==EAct::Tell)) { P.Action(EAct::Rest,.32f); }
+		}
 		FirePatches.Reset();
 		bTrailStarted=false;
 		TrailTravel=0;
 		Refill=SwitchDelay=Wait=0;
 		LastFire=LastFilled=100;
 		Flights.Reset();
+		WeaponCard.Reset();
+		ShieldOrbs.Reset();
 	}
 
 	float FSimulation::Direct(float Base,const FParcel& To,bool bCore) const
@@ -484,7 +695,7 @@ namespace Shift
 
 	int32 FSimulation::Remaining() const
 	{
-		int32 CountLive=0;
+		int32 CountLive=Pending.Num();
 		for (const auto& P:Mobs) { CountLive+=P.Alive(); }
 		return CountLive;
 	}

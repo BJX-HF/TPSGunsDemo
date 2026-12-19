@@ -24,7 +24,7 @@ namespace ShiftHUD
 			const FVector Right(-Front.Y,Front.X,0);
 			for (const auto& F:Flights)
 			{
-				if (F.Type!=EShot::Drop || F.Life<=0) { continue; }
+				if (F.Type!=EShot::Drop || F.Life<=0 || F.Delay>0) { continue; }
 				const FVector Delta=F.Landing-Input.Hero;
 				const double Dist2=Delta.SizeSquared2D();
 				if (Dist2>FMath::Square(DangerRadius*4.5f)) { continue; }

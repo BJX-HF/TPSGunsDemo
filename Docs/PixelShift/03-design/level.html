@@ -26,8 +26,8 @@
 @media(max-width:550px){.stops{gap:4px}.stops small{font-size:.77rem}.stops button{padding:8px 1px}#chart .zone{font-size:1.32rem}#endform button{padding:8px 9px}.stops small{max-width:3em;margin:3px auto 0;line-height:1.5}#wave{width:4.6rem}.rail button{padding:6px 10px}}
 @media print{#roster button{display:inline;background:none;border:none;color:#000}#campaign{display:none}}
 </style></head><body><main>
-<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">关卡设计</a><a href="../05-qa/play.html">试玩指南</a><a href="#campaign">地图</a><a href="#express">挑战</a><a href="#endless">无尽</a><a href="#roster">清单</a></nav>
-<header><p class="eyebrow">03　/　夜班退货　·　02　/　战役地图</p><h1>07 号港的 15 关</h1><p class="lead">每五关遇到一次退货总机。选一关，看看哪里能绕行、哪一波有援军，以及手上的武器该怎么用。</p></header>
+<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">关卡设计</a><a href="../05-qa/play.html">试玩指南</a><a href="#campaign">地图</a><a href="#supply">补给</a><a href="#express">挑战</a><a href="#endless">无尽</a><a href="#roster">清单</a></nav>
+<header><p class="eyebrow">03　/　夜班退货　·　02　/　战役地图</p><h1>07 号港的 15 关</h1><p class="lead">第一波打完 4 只和 12 只时各选一次强化。选一关，看敌人怎么分批进场、场地留下了哪些通路，以及三位首领各自封住了哪里。</p></header>
 <div class="deck" id="chart" data-act="0">
 <div id="campaign">
 <div class="actions"><b>选一关看路线</b><span class="small">每行一幕，橙色为首领关</span></div>
@@ -44,96 +44,130 @@
 <rect x="100" y="100" width="3600" height="3200" fill="#081c31" stroke="#537086" stroke-width="36"/>
 <rect x="100" y="100" width="3600" height="3200" fill="url(#floor)"/>
 <path d="M460 1700V410H3330V2990H460Z" stroke="#174b51" stroke-width="170" fill="none"/>
-<path d="M690 1700H3250" fill="none" stroke="#74c8b6" stroke-width="14" stroke-dasharray="45 52"/>
-<g transform="translate(1900 1700)" id="obstacles"></g><path d="M543 1590L785 1700 543 1810 587 1700Z" fill="#97f1ca" stroke="#dfedb4" stroke-width="12"/>
-</svg><figcaption><strong id="mapname"></strong><br>薄荷箭头指向开局正前方。蓝灰色是货柜，橙色是黄箱，外圈可绕行。图上方对应开局左手侧。</figcaption></figure></div>
+<g transform="translate(1900 1700)" id="obstacles"></g>
+</svg><figcaption><strong id="mapname"></strong><br>蓝灰色表示货柜，图上方对应开局左侧。第一关的箭头指示初始位置和朝向。之后站位沿用上一场。</figcaption></figure></div>
 <div><h3 id="hostiles"></h3><div id="groups"></div>
 <p class="small" id="scales"></p><p class="small">单只生命　<span id="injury"></span></p>
 <h4>这一场怎么走</h4><p id="advice"></p><p id="tip"></p><p id="recovery" class="small"></p><p class="small" id="redNote"></p></div>
 </div></div>
-<p class="small">图中场地约 36 × 32 米。数字按基础阵容计算，未计可选挑战的红蜂。配置固定，敌人的具体位置会受局号和玩家位置影响。<a href="../04-art/districts.html">看三幕港区的场景变化</a>。</p>
-<h2 id="choice">打过一波，还是打过一关？</h2>
+<p class="small">图中场地约 36 × 32 米。数字按基础阵容计算，未计可选挑战的红蜂。数字包含待入场的敌人。货柜与角色、炮台或未领补给重叠时，该货柜会让出位置。首领预设点也会避开角色与障碍。<a href="../04-art/districts.html">看三幕港区的场景变化</a>。</p>
+<h2 id="choice">第一波有两次选择</h2>
 <dl class="list">
-<dt>第一关第一波</dt><dd>打倒四只跑单仔，选分叉弹、大号弹或追踪弹。原地等约 0.65 秒进入第二波，生命、护盾、弹药和箱子状态照旧。这次不能重抽、选专属或开挑战。</dd>
-<dt>普通关</dt><dd>打完两波才过关。除第一关外，两波之间约有 1.35 秒，可以换弹和调整站位。第二波可能有敌人从身后出现。过关恢复 24 点生命，再选一项强化。</dd>
-<dt>第 5、10 关</dt><dd>集中火力打倒退货总机就能过关。剩下的援军退场，没打倒的不给分。恢复 40 点生命，再得一次重抽机会。<a href="enemies.html#boss">看首领攻击节奏</a>。</dd>
-<dt>第 5 关选牌</dt><dd>若手里恰好一种弹道，首次通用页会给你另一种弹道、火力牌和生存牌各一张。仍然三选一，改拿专属也只获得专属。重抽按常规牌池处理。<a href="perks.html#firstBoss">试三种开局</a>。</dd>
-<dt>下一关</dt><dd>弹药补满，新场地的黄箱完好。武器、强化、剩余护盾与重抽次数沿用。关末选择共 14 次，加上首波一次，进入最终关时已做出 15 次选择，重复强化按等级合并。无尽可以继续补齐，最多持有 18 种通用和 1 种当前武器专属。</dd>
-<dt>第 15 关</dt><dd>击败总机后进入胜利页。按 <kbd>Enter</kbd> 延续这一局，按 <kbd>N</kbd> 用原武器新开一局，按 <kbd>H</kbd> 回大厅重新选武器。</dd>
+<dt>先打 4 只</dt><dd>第一关从四只跑单仔开始。清掉它们，从效果、火力、生存三组各抽一张，随机排列。约 0.65 秒后继续第一波，还剩 8 只。选牌时不用重新找准星和位置。</dd>
+<dt>再打 8 只</dt><dd>第一次碰到滑轮仔。等这波共 12 只清完，先给支援机、连锁闪电和自动炮台，重抽则发常规牌。两次选牌各可免费重抽一次，之后每次花至多 10 点生命，最低留 1 点。首波两次都不能加挑战。<a href="perks.html#reroll">查看重抽规则</a>。</dd>
+<dt>第二波 15 只</dt><dd>约 0.65 秒后开始。第一关全部 27 只清完，再选一次。若在第 12 只后选了流派，首次亮出该流派升级、另一张效果牌和生存牌。否则常规抽取。</dd>
+<dt>其他普通关</dt><dd>每关两波。波间约 1.35 秒，能移动和换弹，已放下的炮台与尚未领取的空投都在原位。下一波从多个方向进场。</dd>
+<dt>首领关</dt><dd>首领先带两只跑单仔，生命降至 70% 和 35% 时各来一批援军，半血加速。击败首领后还要清完护卫和等待入场的敌人。第 5、10、15 关清场后都连续选两次强化。每次拿一张，各可免费重抽一次。第一张立即生效，第二轮重新抽牌。<a href="enemies.html#boss">看三位首领的攻击间隙</a>。</dd>
+<dt>第 5 关选牌</dt><dd>若只持有一种弹道，首次通用页会出现另一种弹道，另有火力牌和生存牌各一张。重抽回到常规牌池。<a href="perks.html#firstBoss">练习第二种弹道</a>。</dd>
+<dt>连续作战</dt><dd>原地续战，保留视角、移动速度、生命、护盾、余弹、攻击间隔、受伤保护和换弹进度。进第 15 关前共选 18 张，包括首波 2 张、普通关末 12 张、前两场首领战各 2 张。重复强化合并显示等级。<a href="reload.html#timing">看换弹时间轴</a>。</dd>
+<dt>第 15 关</dt><dd>击败终班监工并清完护卫后再选两次，累计 20 张后进入胜利页。按 <kbd>Enter</kbd> 延续这局，按 <kbd>N</kbd> 用原武器新开一局，按 <kbd>H</kbd> 回大厅重新选武器。</dd>
 </dl>
-<h2 id="express">可选挑战 · 多一只红蜂，多一笔通关分</h2>
-<p>三把武器都可以在关末选卡前按 <kbd>G</kbd> 接挑战，再按一次取消。仅下一关生效，第一波额外出现一只红蜂。过关奖励 300 分，击败红蜂本身另得 100 分。首领关可直接打倒总机拿到挑战奖励。第一关和无尽没有这项挑战。</p>
-<aside id="firstRed" class="note"><strong>第 3 关可以多拿 200 分。</strong> 在第 2 关末开启挑战。让红蜂成为第 3 关第一只被击败的敌人，再过关，挑战奖励就从 300 分升到 500 分。可以先打伤其他敌人，注意别让溅射、闪电或黄箱先击败它们。<a href="perks.html#routes">第二关末才出现的四种强化</a>也要留心。比如支援机会自己攻击最近的敌人，它先击败跑单仔，同样会失去这 200 分。<a href="balance.html#budget">算算全程接挑战的得分</a>。</aside>
+<h2 id="express">可选挑战 · 额外一只红蜂</h2>
+<p>第 1 至 14 关的关末，选牌前按 <kbd>G</kbd> 加挑战，再按一次取消。下一关的首批敌人中多一只红蜂。击败它得 100 分，清场再加 300 分。首领关也要清完护卫。第一关和无尽不出挑战红蜂。</p>
+<aside id="firstRed" class="note"><strong>第 3 关可以多拿 200 分。</strong> 在第 2 关末开启挑战。让红蜂成为第 3 关第一只被击败的敌人，再清场，这关的挑战奖励就有 500 分。其他敌人可以先受伤。无人机、炮台、脚印、溅射和连锁也能先击败其他目标，击败顺序按实际发生的时刻计算。<a href="balance.html#budget">算算全程挑战的得分</a>。</aside>
 <h2 id="endless">无尽 · 从第 1 波重新计数</h2>
-<p>继续无尽会补满生命与弹药，保留本局武器、强化、得分和局号。每波清完恢复 12 点生命，选一项强化，满弹进入下一波。可以继续拿可升级的卡。按 <kbd>Esc</kbd> 暂停后按 <kbd>H</kbd> 回大厅会结束这一局。</p>
-<p>第一波 10 只，每波增加 1 只，第 7 波起固定 16 只。之后敌人的生命和攻击仍会提高。前院、冷库、月台依次轮换，场景外观每四波换一幕。<a href="#campaign">查某一波的阵容</a>　<a href="balance.html#pace">对照增长曲线</a></p>
-<h2>黄箱何时打破？</h2>
-<p>黄色闪电箱有 54 点耐久。打破会打开一条路，给你最多 10 点护盾，并对水平距离 4.5 米内的敌人造成 90 点伤害。第一关跑单仔正好有 90 点生命。若正在用黄箱挡蜂的光块，先确认身后有空位再打破。护盾总上限 60 点。</p>
-<p>潮汐主风直击 56 点，碰到黄箱就能打破。准星看得见箱子时，若水龙卷先擦过敌人，也可能提前停下。<a href="kit.html#vortexLab">拖动位置看停点</a>。</p>
-<details><summary>强化如何改变恢复量？</summary><p>「过关修补」每级在基础恢复上再加 6 点生命，最多补到当前生命上限。「过关护盾」拿到时加 30 点护盾，以后每次过关再加 15 点。第一关首波选卡不会触发过关恢复，第 15 关直接进入胜利页。<a href="perks.html#common">查全部通用强化</a>。</p></details>
-<h2 id="roster">15 关敌人清单</h2>
-<p class="small">普通关按第一波和第二波列出。首领关先面对退货总机，两列对应生命剩 70% 和 35% 时的援军。点关名切到上面的地图。</p>
-<div class="table-wrap"><table><thead><tr><th>关卡</th><th>第一波 / 70%</th><th>第二波 / 35%</th><th>应对</th></tr></thead><tbody>
-<tr><td><button data-pick="0" type="button">1　仓库前院</button></td><td>跑单仔 × 4</td><td>跑单仔 × 3<br>扫码蜂 × 2</td><td>第一波全是跑单仔。绕开黄箱，练习边走边瞄。第二波先听蜂鸣，抬头找两只扫码蜂。</td></tr>
-<tr><td><button data-pick="1" type="button">2　冷藏仓库</button></td><td>跑单仔 × 3<br>扫码蜂 × 2<br>投递鲸 × 1</td><td>跑单仔 × 3<br>扫码蜂 × 2<br>投递鲸 × 1</td><td>紫色投递鲸第一次登场。利用冷柜挡住蜂的直射，鲸抬盖时留好横向退路。</td></tr>
-<tr><td><button data-pick="2" type="button">3　货运月台</button></td><td>跑单仔 × 2<br>扫码蜂 × 2<br>投递鲸 × 1<br>推车蟹 × 1</td><td>跑单仔 × 3<br>扫码蜂 × 2<br>投递鲸 × 1<br>推车蟹 × 2</td><td>第一只推车蟹出现。看到直线预警就侧移，让它撞在货柜上。第二波有两只，别在中路同时接两条冲锋线。</td></tr>
-<tr><td><button data-pick="3" type="button">4　分拣前场</button></td><td>跑单仔 × 5<br>扫码蜂 × 1<br>推车蟹 × 1</td><td>跑单仔 × 3<br>扫码蜂 × 3<br>投递鲸 × 1<br>推车蟹 × 1</td><td>第一波五只跑单仔逼近，退向开阔的一边。等它们靠近黄箱再打破，第二波记得抬头找蜂。</td></tr>
-<tr><td><button data-pick="4" type="button">5　退货闸口</button><br>首领 2600 生命</td><td>跑单仔 × 2<br>扫码蜂 × 1</td><td>跑单仔 × 1<br>扫码蜂 × 1<br>投递鲸 × 1</td><td>先认清总机的扇形弹道和三处落点。生命降到七成会叫援军，半血加快攻击，剩三成半时再来一批。</td></tr>
-<tr><td><button data-pick="5" type="button">6　低温库区</button></td><td>跑单仔 × 3<br>扫码蜂 × 3<br>投递鲸 × 1<br>推车蟹 × 1</td><td>跑单仔 × 4<br>扫码蜂 × 2<br>投递鲸 × 2<br>推车蟹 × 1</td><td>第二波两只鲸能把整条通路封住。绕到冷柜边看落点，打完一只再回来处理蟹。</td></tr>
-<tr><td><button data-pick="6" type="button">7　装卸平台</button></td><td>跑单仔 × 4<br>扫码蜂 × 2<br>推车蟹 × 2</td><td>跑单仔 × 3<br>扫码蜂 × 3<br>投递鲸 × 1<br>推车蟹 × 2</td><td>第一波就有两只蟹。用中央货柜分开它们，抓住一只撞停后的 1.48 秒空当。第二波再留意鲸。</td></tr>
-<tr><td><button data-pick="7" type="button">8　转运前院</button></td><td>跑单仔 × 6<br>扫码蜂 × 2<br>投递鲸 × 1</td><td>跑单仔 × 4<br>扫码蜂 × 2<br>投递鲸 × 2<br>推车蟹 × 2</td><td>开场六只跑单仔，适合把它们引到黄箱旁。第二波鲸和蟹各有两只，先离开脚下的圈再拔掉远处的鲸。</td></tr>
-<tr><td><button data-pick="8" type="button">9　霜冻库房</button></td><td>跑单仔 × 3<br>扫码蜂 × 4<br>投递鲸 × 2</td><td>跑单仔 × 4<br>扫码蜂 × 3<br>投递鲸 × 2<br>推车蟹 × 1</td><td>第一波四只蜂和两只鲸。贴着冷柜移动，避开迎面的光块。第二波多一只蟹，留一条横移通路。</td></tr>
-<tr><td><button data-pick="9" type="button">10　复检闸口</button><br>首领 3900 生命</td><td>跑单仔 × 2<br>扫码蜂 × 2</td><td>跑单仔 × 2<br>扫码蜂 × 1<br>投递鲸 × 1<br>推车蟹 × 1</td><td>第一批援军有两只蜂，先打掉暴露的那只。第二批还会加入鲸和蟹，移出落点再找总机的白色弱点。</td></tr>
-<tr><td><button data-pick="10" type="button">11　重货月台</button></td><td>跑单仔 × 4<br>扫码蜂 × 3<br>投递鲸 × 1<br>推车蟹 × 2</td><td>跑单仔 × 3<br>扫码蜂 × 3<br>投递鲸 × 2<br>推车蟹 × 3</td><td>第二波三只蟹会接连冲锋，沿外圈横移，让中央货柜截住冲锋。不要一直后退到边缘。</td></tr>
-<tr><td><button data-pick="11" type="button">12　发运广场</button></td><td>跑单仔 × 6<br>扫码蜂 × 2<br>投递鲸 × 1<br>推车蟹 × 2</td><td>跑单仔 × 5<br>扫码蜂 × 4<br>投递鲸 × 1<br>推车蟹 × 2</td><td>跑单仔和蟹会一前一后靠近。先打追得最快的，黄箱留到敌人扎堆时再用。</td></tr>
-<tr><td><button data-pick="12" type="button">13　深冷仓库</button></td><td>跑单仔 × 4<br>扫码蜂 × 4<br>投递鲸 × 2<br>推车蟹 × 1</td><td>跑单仔 × 4<br>扫码蜂 × 3<br>投递鲸 × 3<br>推车蟹 × 2</td><td>三只鲸会在第二波同时出现。绕过冷柜两头换位置，瞄准顶盖正要掀起的那一只。</td></tr>
-<tr><td><button data-pick="13" type="button">14　末班月台</button></td><td>跑单仔 × 5<br>扫码蜂 × 3<br>投递鲸 × 1<br>推车蟹 × 3</td><td>跑单仔 × 4<br>扫码蜂 × 4<br>投递鲸 × 2<br>推车蟹 × 3</td><td>两波各三只蟹。先选好绕开中央货柜的方向，第一轮冲锋结束再集中攻击停下来的蟹。</td></tr>
-<tr><td><button data-pick="14" type="button">15　退货总闸</button><br>首领 5600 生命</td><td>跑单仔 × 3<br>扫码蜂 × 2<br>投递鲸 × 1</td><td>跑单仔 × 2<br>扫码蜂 × 2<br>投递鲸 × 1<br>推车蟹 × 2</td><td>第一批援军就有鲸。总机剩三成半时再来七只援军，含两只蟹。先躲冲锋和三处落点，有空就集火总机。</td></tr>
+<p>继续无尽会保留武器、强化、得分、局号、站位和剩余资源。战斗从当前生命和弹药量继续。每波清完选一次强化，28 张强化三把武器均可使用，满级牌退出牌池。按 <kbd>Esc</kbd> 暂停后按 <kbd>H</kbd> 回大厅可结束当局。</p>
+<p>第一波 30 只，随后每波增加 3 只，第 7 波起固定 48 只，分批进场。生命和攻击仍会提高。前院、冷库、月台依次轮换，场景外观每四波换一幕。<a href="#campaign">查某一波的阵容</a>　<a href="balance.html#pace">对照增长曲线</a></p>
+<h2 id="weaponCard">本关有机会换武器</h2>
+<p>第 2 至 15 关，每关第一只敌人被击败时有 20% 概率掉一张武器卡。主线共有 14 次机会。卡面从另外两把武器中随机选一把，靠近到 1.8 米按 <kbd>F</kbd> 才会领取。普通关换波后仍在，过关清除。首领援军不会再抽一次。无尽每波单独抽一次。</p>
+<p>武器卡与安卡的空投各自判定。换武器保留强化和剩余血盾，武器按当前扩容等级带满弹药。护盾球是另一种拾取物，击杀掉落后留 12 秒，1.5 米内自动领取。满盾不会吃掉它。<a href="perks.html#fieldCard">比较两种拾取方式</a>。</p>
+<h2 id="supply">安卡的空投</h2>
+<p><strong>第一波不落伞，之后随机投放。连续两波至少一份，单波最多两份。</strong> 是否投放看上一波有没有出伞，捡没捡不影响下一波。箱子可以留在地上，场上没有数量上限。</p>
+<div class="grid">
+<article><h3>什么时候来</h3><p>整局开头的 4 只和后续 8 只同属第一波。第一波不投，所以第二波一定有。以后如果上一波已有投放，这一波就随机决定。如果上一波没投，这一波必投。连续几波都可能收到补给。</p></article>
+<article><h3>落在哪里</h3><p>看到「安卡给你送补给了」，从小伞下方找落点。安卡在地面随机选空位，避开集装箱占地和箱顶。近处没有空位就往外找。小伞正常下降约 2.4 秒。落点被占时会重新找空地。如果只有旧补给占着可用地面，新箱能和旧箱共用落点。找不到能避开货柜、敌人和炮台的地面时，安卡会等出空位再投。</p></article>
+<article><h3>可以留多久</h3><p>未开的箱子留在原位，正在降落的伞能跨波继续下降。切换关卡时，新货柜会避开这些位置。安卡不会因为旧箱多而停投，也不会用新箱替换旧箱。每波两份的上限只计算这波新出的伞。</p></article>
+</div>
+<h3>第一份补血盾，第二份能用来打敌人</h3>
+<p>第一份必为医疗箱或护盾箱。等箱子落地，生命或护盾没满时靠近至 1.48 米就能领，也可以射开。如果还有第二份，爆破箱和脉冲箱各占一半。战术箱需要自己射中才触发，满血满盾也能用，跑过箱子不会消耗它。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">箱子</th><th scope="col">生效位置</th><th scope="col">打开后</th></tr></thead><tbody>
+<tr><th scope="row">医疗箱</th><td>角色</td><td>先补 28 点生命，余量最多转为 21 点护盾。</td></tr>
+<tr><th scope="row">护盾箱</th><td>角色</td><td>先补 21 点护盾，余量补生命。护盾上限为 60 点。</td></tr>
+<tr><th scope="row">爆破箱</th><td>箱子周围</td><td>射中立即爆炸，5.5 米内无遮挡的敌人各受 260 点伤害。爆炸不会伤到自己。</td></tr>
+<tr><th scope="row">脉冲箱</th><td>角色周围</td><td>射中立即清除 8 米内的敌方光块和落点在圈内的空中包裹，推开 5.5 米内无遮挡的普通敌人。精英和首领不受击退。</td></tr>
 </tbody></table></div>
-<details><summary>设计依据与复核方法</summary><p>地图取自 <code>ShiftRules.cpp</code> 的 Layout 和 ArenaIndex。波次取自 WaveList，成长按 HealthScale 和 DamageScale 计算，首领增援、通关恢复与选牌时机按 <code>ShiftEncounter.cpp</code> 核对。地图不模拟出生点扰动、转身和追击。设计参考<a href="../02-fun/space.html">空间判断</a>和<a href="../02-fun/3d/pressure.html">立体压力</a>。</p></details>
+<p>战术箱落地后，等追兵靠近爆破箱再打。自己被包围时，打脉冲箱就能从身边打开一条退路。<a href="direct-perks.html#tactical">查看触发与范围</a>。</p><p class="small">以下为旧版示例。例子里若缺 9 点生命且没有护盾，医疗箱补足 9 点生命，再加 15 点护盾。<a href="balance.html#supplyLab">试算不同血盾下的实际收益</a>。</p>
+<details><summary>哪些时刻计为新一波？</summary><p>从整局第一波开始连续计算，跨关不重置。首领登场、生命降到 70% 和 35% 时的两批援军各算一波，进入无尽后每波接着算。同一波内补怪、暂停、选强化或重抽都不会再判定一次。</p>
+<p>第一份在波内随机时刻出现。如果本波抽中第二份，会稍后再出一把伞。清得快时，剩下的投放会提前到本波结束前。<a href="balance.html#supplyNow">查看投放概率和时间</a>。</p></details>
+<details><summary>强化如何改变恢复量？</summary><p>过关后默认保留资源。已持有的「过关修补」每级恢复 6 点生命，已有「过关护盾」每次补 15 点护盾。「过关护盾」刚选中时立即加 30 点。首波两次选牌和第 15 关的两次奖励均不结算过关恢复。第 5、10 关只在第一轮选牌前结算一次。<a href="perks.html#common">查全部通用强化</a>。</p></details>
+<h2 id="roster">15 关敌人清单</h2>
+<p class="small">普通关按第一波和第二波列出。首领关在关名下列初始阵容，右侧两列对应生命剩 70% 和 35% 时的援军。点击关名查看地图。</p>
+<div class="table-wrap"><table><thead><tr><th>关卡</th><th>第一波 / 70%</th><th>第二波 / 35%</th><th>应对</th></tr></thead><tbody>
+<tr><td><button data-pick="0" type="button">1　仓库前院</button></td><td><strong>12 只</strong><br>跑单仔 × 9<br>滑轮仔 × 3</td><td><strong>15 只</strong><br>跑单仔 × 10<br>扫码蜂 × 2<br>滑轮仔 × 3</td><td>前四只跑单仔给你试手。选完第一张强化后，第一组三只滑轮仔开始并排冲刺。第二波有两只扫码蜂，地面路线和上方射线要一起看。</td></tr>
+<tr><td><button data-pick="1" type="button">2　冷藏仓库</button></td><td><strong>18 只</strong><br>跑单仔 × 8<br>扫码蜂 × 2<br>投递鲸 × 1<br>滑轮仔 × 6<br>双管鸥 × 1</td><td><strong>18 只</strong><br>跑单仔 × 8<br>扫码蜂 × 2<br>投递鲸 × 1<br>滑轮仔 × 6<br>双管鸥 × 1</td><td>两波都有投递鲸、扫码蜂和双管鸥。蜂打直线，鸥会换边，落圈附近还得留一条能横穿的通道。</td></tr>
+<tr><td><button data-pick="2" type="button">3　货运月台</button></td><td><strong>18 只</strong><br>跑单仔 × 7<br>扫码蜂 × 2<br>投递鲸 × 1<br>推车蟹 × 1<br>滑轮仔 × 6<br>双管鸥 × 1</td><td><strong>24 只</strong><br>跑单仔 × 11<br>扫码蜂 × 2<br>投递鲸 × 1<br>推车蟹 × 2<br>滑轮仔 × 6<br>双管鸥 × 2</td><td>推车蟹第一次出现。第二波有两只，中央货柜会分开它们。看准其中一只停住的 1.22 秒。</td></tr>
+<tr><td><button data-pick="3" type="button">4　分拣前场</button></td><td><strong>21 只</strong><br>跑单仔 × 10<br>扫码蜂 × 1<br>推车蟹 × 1<br>滑轮仔 × 6<br>双管鸥 × 2<br>破门牛 × 1</td><td><strong>24 只</strong><br>跑单仔 × 10<br>扫码蜂 × 3<br>投递鲸 × 1<br>推车蟹 × 1<br>滑轮仔 × 6<br>双管鸥 × 2<br>破门牛 × 1</td><td>每波一头破门牛。它急停后会重新锁线，第一冲刚落空时别把退路留在墙角。</td></tr>
+<tr><td><button data-pick="4" type="button">5　退货闸口</button><br>退货总机<br>8,120 生命<br>跑单仔 × 2</td><td><strong>9 只</strong><br>跑单仔 × 4<br>扫码蜂 × 1<br>滑轮仔 × 3<br>双管鸥 × 1</td><td><strong>9 只</strong><br>跑单仔 × 3<br>扫码蜂 × 1<br>投递鲸 × 1<br>滑轮仔 × 3<br>双管鸥 × 1</td><td>退货总机的扇形光块和横排落圈交替出现。援军分别在七成和三成半生命时进场，最后一批还有投递鲸。</td></tr>
+<tr><td><button data-pick="5" type="button">6　低温库区</button></td><td><strong>24 只</strong><br>跑单仔 × 10<br>扫码蜂 × 3<br>投递鲸 × 1<br>推车蟹 × 1<br>滑轮仔 × 6<br>双管鸥 × 2<br>破门牛 × 1</td><td><strong>27 只</strong><br>跑单仔 × 13<br>扫码蜂 × 2<br>投递鲸 × 2<br>推车蟹 × 1<br>滑轮仔 × 6<br>双管鸥 × 2<br>破门牛 × 1</td><td>第二波有两只鲸和一头牛。先看能否从落圈的近端出去，再借冷柜拐角分开追兵。</td></tr>
+<tr><td><button data-pick="6" type="button">7　装卸平台</button></td><td><strong>24 只</strong><br>跑单仔 × 11<br>扫码蜂 × 2<br>推车蟹 × 2<br>滑轮仔 × 6<br>双管鸥 × 2<br>破门牛 × 1</td><td><strong>27 只</strong><br>跑单仔 × 12<br>扫码蜂 × 3<br>投递鲸 × 1<br>推车蟹 × 2<br>滑轮仔 × 6<br>双管鸥 × 2<br>破门牛 × 1</td><td>两波各有两只推车蟹和一头破门牛。蟹撞停会露出破绽，牛还有一次回身冲刺。</td></tr>
+<tr><td><button data-pick="7" type="button">8　转运前院</button></td><td><strong>27 只</strong><br>跑单仔 × 15<br>扫码蜂 × 2<br>投递鲸 × 1<br>滑轮仔 × 6<br>双管鸥 × 2<br>破门牛 × 1</td><td><strong>30 只</strong><br>跑单仔 × 12<br>扫码蜂 × 2<br>投递鲸 × 2<br>推车蟹 × 2<br>滑轮仔 × 9<br>双管鸥 × 2<br>破门牛 × 1</td><td>开阔地让滑轮仔更容易同时冲锋。第二波有三组，等第一组扑空，再沿货柜折回换弹。</td></tr>
+<tr><td><button data-pick="8" type="button">9　霜冻库房</button></td><td><strong>27 只</strong><br>跑单仔 × 12<br>扫码蜂 × 4<br>投递鲸 × 2<br>滑轮仔 × 6<br>双管鸥 × 2<br>破门牛 × 1</td><td><strong>30 只</strong><br>跑单仔 × 12<br>扫码蜂 × 3<br>投递鲸 × 2<br>推车蟹 × 1<br>滑轮仔 × 9<br>双管鸥 × 2<br>破门牛 × 1</td><td>第一波有四只蜂和两只鲸。冷柜能遮住迎面的光块，投递鲸的落圈会越过它。</td></tr>
+<tr><td><button data-pick="9" type="button">10　复检闸口</button><br>重压机<br>17,600 生命<br>跑单仔 × 2</td><td><strong>12 只</strong><br>跑单仔 × 5<br>扫码蜂 × 2<br>滑轮仔 × 3<br>双管鸥 × 1<br>破门牛 × 1</td><td><strong>15 只</strong><br>跑单仔 × 7<br>扫码蜂 × 1<br>投递鲸 × 1<br>推车蟹 × 1<br>滑轮仔 × 3<br>双管鸥 × 1<br>破门牛 × 1</td><td>重压机扇射后隔 0.24 秒补打中线，再用纵排落圈封路。第三招低位横扫，等亮线接近时跳过，或先绕到货柜后。</td></tr>
+<tr><td><button data-pick="10" type="button">11　重货月台</button></td><td><strong>30 只</strong><br>跑单仔 × 12<br>扫码蜂 × 3<br>投递鲸 × 1<br>推车蟹 × 2<br>滑轮仔 × 9<br>双管鸥 × 2<br>破门牛 × 1</td><td><strong>33 只</strong><br>跑单仔 × 12<br>扫码蜂 × 3<br>投递鲸 × 2<br>推车蟹 × 3<br>滑轮仔 × 9<br>双管鸥 × 3<br>破门牛 × 1</td><td>第二波有三只蟹和三只双管鸥。绕开已经锁定的冲锋带，转身时看远处的两条斜射路径。</td></tr>
+<tr><td><button data-pick="11" type="button">12　发运广场</button></td><td><strong>33 只</strong><br>跑单仔 × 15<br>扫码蜂 × 2<br>投递鲸 × 1<br>推车蟹 × 2<br>滑轮仔 × 9<br>双管鸥 × 3<br>破门牛 × 1</td><td><strong>36 只</strong><br>跑单仔 × 16<br>扫码蜂 × 4<br>投递鲸 × 1<br>推车蟹 × 2<br>滑轮仔 × 9<br>双管鸥 × 3<br>破门牛 × 1</td><td>跑单仔数量多，两波各有三组滑轮仔。把交战点留在炮台能看到的位置，或借闪电打密集队形。</td></tr>
+<tr><td><button data-pick="12" type="button">13　深冷仓库</button></td><td><strong>33 只</strong><br>跑单仔 × 13<br>扫码蜂 × 4<br>投递鲸 × 2<br>推车蟹 × 1<br>滑轮仔 × 9<br>双管鸥 × 3<br>破门牛 × 1</td><td><strong>36 只</strong><br>跑单仔 × 15<br>扫码蜂 × 3<br>投递鲸 × 3<br>推车蟹 × 2<br>滑轮仔 × 9<br>双管鸥 × 3<br>破门牛 × 1</td><td>第二波有三只鲸，落点可能封住冷柜两端。先找出更近的出口，再瞄正面弱点。</td></tr>
+<tr><td><button data-pick="13" type="button">14　末班月台</button></td><td><strong>36 只</strong><br>跑单仔 × 16<br>扫码蜂 × 3<br>投递鲸 × 1<br>推车蟹 × 3<br>滑轮仔 × 9<br>双管鸥 × 3<br>破门牛 × 1</td><td><strong>39 只</strong><br>跑单仔 × 17<br>扫码蜂 × 4<br>投递鲸 × 2<br>推车蟹 × 3<br>滑轮仔 × 9<br>双管鸥 × 3<br>破门牛 × 1</td><td>两波各三只蟹，牛会从另一条路压上。先穿出最外侧的冲锋带，再回头打撞停的目标。</td></tr>
+<tr><td><button data-pick="14" type="button">15　退货总闸</button><br>终班监工<br>26,400 生命<br>跑单仔 × 2</td><td><strong>18 只</strong><br>跑单仔 × 7<br>扫码蜂 × 2<br>投递鲸 × 1<br>滑轮仔 × 6<br>双管鸥 × 1<br>破门牛 × 1</td><td><strong>21 只</strong><br>跑单仔 × 7<br>扫码蜂 × 2<br>投递鲸 × 1<br>推车蟹 × 2<br>滑轮仔 × 6<br>双管鸥 × 2<br>破门牛 × 1</td><td>终班监工的十字落圈每轮转 45°，必须走出落点。每第四招，贴地冲击环从脚下扩散，穿过开口或跳过亮边。</td></tr>
+</tbody></table></div>
+<details><summary>阵容、补批与地图的复核方法</summary><p>地图取自 <code>ShiftRules.cpp</code> 的 Layout 和 ArenaIndex，波次取自 WaveList。每波按原预算的三倍分批进场，红蜂另加。增量以近战为主，维持原有投递鲸数量。滑轮仔预留三个同组名额，场上清空会提前补下一批，出生点放不下就稍后重试。</p><p>同屏上限和补批节奏按各测试版的 <code>ShiftBalance.h</code> 中 MaxLive、Batch、SpawnPeriod 与 <code>ShiftEncounter.cpp</code> 中 ReleaseBatch 复核。地图只显示预设地形，实际换场由 <code>ShiftSupplies.cpp</code> 的 PrepareArena 检查重叠。设计参考<a href="../02-fun/space.html">空间判断</a>和<a href="../02-fun/3d/pressure.html">立体压力</a>。</p></details>
 <div class="actions"><a class="button" href="perks.html#draftLab">练习选强化</a><a href="kit.html">选武器</a><a href="balance.html#budget">估算战斗时间</a></div>
 <script>
 (()=>{
 'use strict';
-const rooms=[["仓库前院",0,[[4,0,0,0],[3,2,0,0]],0],["冷藏仓库",1,[[3,2,1,0],[3,2,1,0]],0],["货运月台",2,[[2,2,1,1],[3,2,1,2]],0],["分拣前场",0,[[5,1,0,1],[3,3,1,1]],0],["退货闸口",3,[[2,1,0,0],[1,1,1,0]],2600],["低温库区",1,[[3,3,1,1],[4,2,2,1]],0],["装卸平台",2,[[4,2,0,2],[3,3,1,2]],0],["转运前院",0,[[6,2,1,0],[4,2,2,2]],0],["霜冻库房",1,[[3,4,2,0],[4,3,2,1]],0],["复检闸口",3,[[2,2,0,0],[2,1,1,1]],3900],["重货月台",2,[[4,3,1,2],[3,3,2,3]],0],["发运广场",0,[[6,2,1,2],[5,4,1,2]],0],["深冷仓库",1,[[4,4,2,1],[4,3,3,2]],0],["末班月台",2,[[5,3,1,3],[4,4,2,3]],0],["退货总闸",3,[[3,2,1,0],[2,2,1,2]],5600]];
-const roster=[["跑单仔",90],["扫码蜂",115],["投递鲸",205],["推车蟹",285]];
+const baseRooms=[["仓库前院",0,[[4,0,0,0],[3,2,0,0]],0],["冷藏仓库",1,[[3,2,1,0],[3,2,1,0]],0],["货运月台",2,[[2,2,1,1],[3,2,1,2]],0],["分拣前场",0,[[5,1,0,1],[3,3,1,1]],0],["退货闸口",3,[[2,1,0,0],[1,1,1,0]],8120],["低温库区",1,[[3,3,1,1],[4,2,2,1]],0],["装卸平台",2,[[4,2,0,2],[3,3,1,2]],0],["转运前院",0,[[6,2,1,0],[4,2,2,2]],0],["霜冻库房",1,[[3,4,2,0],[4,3,2,1]],0],["复检闸口",3,[[2,2,0,0],[2,1,1,1]],17600],["重货月台",2,[[4,3,1,2],[3,3,2,3]],0],["发运广场",0,[[6,2,1,2],[5,4,1,2]],0],["深冷仓库",1,[[4,4,2,1],[4,3,3,2]],0],["末班月台",2,[[5,3,1,3],[4,4,2,3]],0],["退货总闸",3,[[3,2,1,0],[2,2,1,2]],26400]];
+const roster=[["跑单仔",136],["扫码蜂",210],["投递鲸",410],["推车蟹",530],["滑轮仔",130],["双管鸥",170],["破门牛",820]];
+const bossNames=["退货总机","重压机","终班监工"];
+const redLife=400;
 const sum=a=>a.reduce((x,y)=>x+y,0);
-const counts=(a,b)=>a.map((x,i)=>x+(b?b[i]:0));
-const total=waves=>waves.reduce((a,b)=>counts(a,b),[0,0,0,0]);
+const total=waves=>waves.reduce((a,b)=>a.map((x,i)=>x+b[i]),roster.map(()=>0));
+function expand(i,wave){
+ const row=wave.concat([0,0,0]), extra=sum(wave)*2;
+ for(let k=0;k<extra;){
+  if(k%8===0&&k+3<=extra){row[4]+=3;k+=3;continue}
+  const ram=i>=3&&k===6&&(i!==4),fork=i>=1&&k%8===4;
+  row[ram?6:fork?5:0]++;k++;
+ }
+ return row;
+}
+const rooms=baseRooms.map(([name,arena,groups,hp],i)=>{
+ const waves=groups.map(g=>expand(i,g));
+ if(hp)waves.unshift([2,0,0,0,0,0,0]);
+ return [name,arena,waves,hp];
+});
 function endless(n){
- const extra=(n-1)%3, count=Math.min(16,9+n);
- const bee=Math.floor(count/4)+(extra===0), whale=Math.floor(count/6)+(extra===1), crab=Math.floor(count/6)+(extra===2);
- return [rooms[extra][0],extra,[[count-bee-whale-crab,bee,whale,crab]],0];
+ const extra=(n-1)%3,count=Math.min(16,9+n);
+ const bee=Math.floor(count/4)+(extra===0),whale=Math.floor(count/6)+(extra===1),crab=Math.floor(count/6)+(extra===2);
+ return [rooms[extra][0],extra,[expand(14+n,[count-bee-whale-crab,bee,whale,crab])],0];
 }
 function scale(i){
- const n=i-14;
- return i<15?[Math.fround(1+Math.fround(Math.fround(.025)*Math.max(0,i-2))),1+.018*Math.max(0,i-2)]:
- [Math.fround(Math.fround(Math.fround(1.30)+Math.fround(Math.fround(.055)*n))+Math.fround(Math.fround(Math.fround(.0015)*n)*n)),1.22+.035*n];
+ const n=i-14,f=Math.fround;
+ return i<15?[f(f(1+f(f(.025)*i))*(i<5?f(.70):1)),1+.018*Math.max(0,i-2)]:
+ [f(f(f(1.35)+f(f(.12)*n))+f(f(f(.012)*n)*n)),1.22+.035*n];
 }
-const life=(i,h)=>Math.floor(Math.fround(h*scale(i)[0])+.5);
+const life=(i,h)=>Math.floor(Math.fround(Math.fround(h*scale(i)[0])+.5));
 const mobLife=(i,row)=>sum(row.map((x,j)=>x*life(i,roster[j][1])));
 const num=n=>n.toLocaleString('zh-CN');
 const $=k=>document.getElementById(k);
-const plans=[[[-260,-590,140,255],[400,520,145,275],[-130,160],[365,-240]],[[-400,440,265,135],[385,-405,270,135],[700,750,130,170],[-230,-520],[205,380],[-725,-895]],[[-420,0,145,285],[470,-900,190,125],[470,900,190,125],[85,-445],[85,445],[860,0]],[[-450,-865,190,115],[-450,865,190,115],[70,-690],[70,690]]];
-const tips=["第一波全是跑单仔。绕开黄箱，练习边走边瞄。第二波先听蜂鸣，抬头找两只扫码蜂。","紫色投递鲸第一次登场。利用冷柜挡住蜂的直射，鲸抬盖时留好横向退路。","第一只推车蟹出现。看到直线预警就侧移，让它撞在货柜上。第二波有两只，别在中路同时接两条冲锋线。","第一波五只跑单仔逼近，退向开阔的一边。等它们靠近黄箱再打破，第二波记得抬头找蜂。","先认清总机的扇形弹道和三处落点。生命降到七成会叫援军，半血加快攻击，剩三成半时再来一批。","第二波两只鲸能把整条通路封住。绕到冷柜边看落点，打完一只再回来处理蟹。","第一波就有两只蟹。用中央货柜分开它们，抓住一只撞停后的 1.48 秒空当。第二波再留意鲸。","开场六只跑单仔，适合把它们引到黄箱旁。第二波鲸和蟹各有两只，先离开脚下的圈再拔掉远处的鲸。","第一波四只蜂和两只鲸。贴着冷柜移动，避开迎面的光块。第二波多一只蟹，留一条横移通路。","第一批援军有两只蜂，先打掉暴露的那只。第二批还会加入鲸和蟹，移出落点再找总机的白色弱点。","第二波三只蟹会接连冲锋，沿外圈横移，让中央货柜截住冲锋。不要一直后退到边缘。","跑单仔和蟹会一前一后靠近。先打追得最快的，黄箱留到敌人扎堆时再用。","三只鲸会在第二波同时出现。绕过冷柜两头换位置，瞄准顶盖正要掀起的那一只。","两波各三只蟹。先选好绕开中央货柜的方向，第一轮冲锋结束再集中攻击停下来的蟹。","第一批援军就有鲸。总机剩三成半时再来七只援军，含两只蟹。先躲冲锋和三处落点，有空就集火总机。"];
-const terrain=['仓库前院','冷藏仓库','货运月台','总机闸口'];
+const plans=[[[-260,-590,140,255],[400,520,145,275]],[[-400,440,265,135],[385,-405,270,135],[700,750,130,170]],[[-420,0,145,285],[470,-900,190,125],[470,900,190,125]],[[-450,-865,190,115],[-450,865,190,115]]];
+const tips=["前四只跑单仔给你试手。选完第一张强化后，第一组三只滑轮仔开始并排冲刺。第二波有两只扫码蜂，地面路线和上方射线要一起看。","两波都有投递鲸、扫码蜂和双管鸥。蜂打直线，鸥会换边，落圈附近还得留一条能横穿的通道。","推车蟹第一次出现。第二波有两只，中央货柜会分开它们。看准其中一只停住的 1.22 秒。","每波一头破门牛。它急停后会重新锁线，第一冲刚落空时别把退路留在墙角。","退货总机的扇形光块和横排落圈交替出现。援军分别在七成和三成半生命时进场，最后一批还有投递鲸。","第二波有两只鲸和一头牛。先看能否从落圈的近端出去，再借冷柜拐角分开追兵。","两波各有两只推车蟹和一头破门牛。蟹撞停会露出破绽，牛还有一次回身冲刺。","开阔地让滑轮仔更容易同时冲锋。第二波有三组，等第一组扑空，再沿货柜折回换弹。","第一波有四只蜂和两只鲸。冷柜能遮住迎面的光块，投递鲸的落圈会越过它。","重压机扇射后隔 0.24 秒补打中线，再用纵排落圈封路。第三招低位横扫，等亮线接近时跳过，或先绕到货柜后。","第二波有三只蟹和三只双管鸥。绕开已经锁定的冲锋带，转身时看远处的两条斜射路径。","跑单仔数量多，两波各有三组滑轮仔。把交战点留在炮台能看到的位置，或借闪电打密集队形。","第二波有三只鲸，落点可能封住冷柜两端。先找出更近的出口，再瞄正面弱点。","两波各三只蟹，牛会从另一条路压上。先穿出最外侧的冲锋带，再回头打撞停的目标。","终班监工的十字落圈每轮转 45°，必须走出落点。每第四招，贴地冲击环从脚下扩散，穿过开口或跳过亮边。"];
+const terrain=['仓库前院','冷藏仓库','货运月台','首领闸口'];
 const areas=['初夜港区','空运港','潮电港'];
-const extraTips=['绕开身边的黄箱。先压低天上的蜂群数量，再沿外圈移动。','投递鲸较多。不要在冷柜背后停住，看到圈就从近端绕出去。','推车蟹较多。把中央货柜当作掩护，绕到它们停下的一侧。'];
+const extraTips=['先看近处的冲锋带，再看头顶蜂群的直射。','投递鲸较多，冷柜的近端能绕出落圈。','推车蟹较多，中央货柜可分开追兵。'];
 const approaches=[
  ['赤隼','站在斜对角，把两只追兵引成一线再连射。','借冷柜边缘逐个露头打蜂，边走边换弹。','留意来回冲刺的蟹，等它停住再扫白色弱点。','保持能看见正面的距离。避开落点后回头打白色弱点。'],
- ['双曜','先打靠在一起的两只，金币落点能波及旁边的敌人。','借冷柜拉开距离，瞄准蜂的弱点。两只并排时，试试弹跳金币。','等蟹冲锋结束，把金币投向它和追兵相邻的那一边。','等援军靠近总机。先直击一只，另一只既可能吃到溅射，也可能被弹跳金币击中。'],
- ['潮汐','迎着追兵打出水龙卷。风眼触敌刹停后，横移引后排走进来。','冷柜缺口挤着跑单仔时，风会提前停下。要打后面的鲸，先侧移找一条空路。','把水龙卷打在货柜一侧的出口，退到另一侧避开冲锋。','留意援军会提前截住风。横移找空隙，等总机转向你时打正面弱点。']
+ ['双曜','先打靠在一起的两只，金币落点能波及旁边的敌人。','借冷柜拉开距离，瞄准蜂的弱点。两只并排时，试试弹跳弹。','等蟹冲锋结束，把金币投向它和追兵相邻的那一边。','等援军靠近首领。先直击一只，另一只既可能吃到溅射，也可能被弹回的金币击中。'],
+ ['潮汐','迎着追兵打出水龙卷。风眼触敌刹停后，横移引后排走进来。','冷柜缺口挤着跑单仔时，风会提前停下。要打后面的鲸，先侧移找一条空路。','把水龙卷打在货柜一侧的出口，退到另一侧避开冲锋。','留意援军会提前截住风。横移找空隙，等首领转向你时打正面弱点。']
 ];
 let chosen=0,tool=0;
-function paintMap(i,arena,hp) {
- const boxes=plans[arena].map(([x,y,w=95,h=95])=>{
-  const crate=w===95, tile='<rect x="'+(x-w)+'" y="'+(y-h)+'" width="'+w*2+'" height="'+2*h+'" stroke-width="12" stroke="'+(crate?'#ffdb8d':'#afd1db')+'" fill="'+(crate?'#fd9e51':'#577990')+'"/>';
-  return tile+(crate?'<path transform="translate('+x+' '+y+')" d="M-10 -65h56L9 -10H56L-36 75 -7 12H-54Z" fill="#fff7db"/>':'');
- }).join('');
+function paintMap(i,arena,hp){
+ const positions=plans[arena];
+ const walls=positions.map(([x,y,w,h])=>'<rect x="'+(x-w)+'" y="'+(y-h)+'" width="'+w*2+'" height="'+2*h+'" stroke-width="12" stroke="#afd1db" fill="#577990"/>').join('');
  const boss=hp?'<g transform="translate(1040 0)"><circle r="205" fill="#e46267" stroke="#ffb6a4" stroke-width="20"/><path d="M-115 -65 -45 -24 0 -102 45 -24 115 -65 89 85H-89Z" fill="#fff0ba"/></g>':'';
- $('plan').setAttribute('aria-label',terrain[arena]+'俯视图，起点在左边，共'+plans[arena].filter(b=>b.length===2).length+'个黄箱'+(hp?'，右侧是退货总机':''));
- $('obstacles').innerHTML=boxes+boss;
- $('mapname').textContent=terrain[arena]+'布局 · '+plans[arena].filter(b=>b.length===2).length+' 个黄箱';
+ const entry=i===0?'<path d="M-1357 -110L-1115 0 -1357 110 -1313 0Z" fill="#97f1ca" stroke="#dfedb4" stroke-width="12"/>':'';
+ const description=terrain[arena]+'布局 · '+positions.length+' 处货柜预设'+(hp?' · '+bossNames[Math.floor(i/5)]+' 预设点':i===0?' · 绿色箭头为开局朝向':' · 沿用上一场站位');
+ $('plan').setAttribute('aria-label',description);
+ $('obstacles').innerHTML=walls+boss+entry;
+ $('mapname').textContent=description;
 }
 function show(i){
  chosen=i;
@@ -149,14 +183,15 @@ function show(i){
  const base=total(waves);
  const [strength,harm]=scale(i);
  $('scales').textContent='普通敌人生命 ×'+(+strength.toFixed(4))+'　伤害 ×'+(+harm.toFixed(3));
- $('hostiles').textContent=(hp?'总机 '+num(hp)+' 生命，援军 ':'共 ')+sum(base)+' 只';
- $('groups').innerHTML=waves.map((r,j)=>'<div class="batch"><span>'+(hp?(j?'剩 35%':'剩 70%'):isEnd?'本波':'第 '+(j+1)+' 波')+'</span><div>'+r.map((v,k)=>v?'<span>'+roster[k][0]+' × '+v+'</span>':'').join('')+'</div></div>').join('');
+ $('hostiles').textContent=(hp?bossNames[act]+' '+num(hp)+' 生命，护卫共 ':'共 ')+sum(base)+' 只';
+ $('groups').innerHTML=waves.map((r,j)=>'<div class="batch"><span>'+(hp?['开场护卫','剩 70%','剩 35%'][j]:isEnd?'本波':'第 '+(j+1)+' 波')+'<br>'+sum(r)+' 只</span><div>'+r.map((v,k)=>v?'<span>'+roster[k][0]+' × '+v+'</span>':'').join('')+'</div></div>').join('');
  $('injury').textContent=base.map((v,k)=>v?roster[k][0]+' '+num(life(i,roster[k][1])):'').filter(Boolean).join('　');
- $('recovery').textContent=isEnd?'清场恢复 12 点生命，选一次强化，再开始下一波。':
-   i===14?'击败总机即通关。按 Enter 可满血满弹进入无尽。':
-   hp?'击败总机恢复 40 点生命，重抽次数加一，选一次强化。':
-   (i===0?'首波结束先选一项。':'')+'第二波结束恢复 24 点生命，选一次强化。';
- $('redNote').textContent=(isEnd||i===0)?'':('若接挑战，开场另有红蜂 1 只，生命 '+life(i,200)+'。过关 +300 分。'+(i===2?'本关先击败红蜂再加 200 分。':''));
+ const ready='保留生命、护盾、余弹与换弹进度。';
+ $('recovery').textContent=(isEnd?'清场选一次强化，继续下一波。':
+    i===14?'清场后连续选两张强化，再按 Enter 可继续无尽。':
+    hp?'清完首领与护卫，连续选两张强化，每次都有一次免费重抽。':
+    (i===0?'先打 4 只随机选强化，再打 8 只可选流派或重抽。':'')+'第二波清完选一次强化。')+ready;
+ $('redNote').textContent=(isEnd||i===0)?'':('若接挑战，开场另有红蜂 1 只，生命 '+life(i,redLife)+'。过关 +300 分。'+(i===2?'本关先击败红蜂再加 200 分。':''));
  paintMap(i,arena,hp);
  for(const b of document.querySelectorAll('#campaign button[data-room]')){
   b.setAttribute('aria-pressed',String(+b.dataset.room===i));

@@ -1,4 +1,5 @@
 #include "ShiftRules.h"
+#include "ShiftBalance.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
@@ -76,18 +77,86 @@ namespace ShiftSightTests
 			Fragile.Stats.Kills==1 && Fragile.Mobs.Num()==1 && Fragile.Mobs[0].Id==Runner.Id &&
 			Fragile.Mobs[0].HP==Runner.HP);
 
-		// No immunity or deletion for an attacking parcel which crosses the lens.
-		Runner.Origin=Ground+FVector(120,0,0);
-		Runner.Target=Ground-FVector(23,0,0);
-		Runner.Pos=(Runner.Origin+Runner.Target)*.5;
-		Runner.Action(EAct::Lunge,.32f);
-		Runner.Timer=.16f;
+		// A real rear attack still needs the cutaway and must still hurt.
+		Runner.Yaw=0;
+		Runner.Origin=Ground-FVector(120,0,0);
+		Runner.Target=Ground+FVector(72,0,0);
+		Runner.Pos=Runner.Origin;
+		Runner.Action(EAct::Lunge,.28f);
 		S.Mobs={Runner};
-		S.Tick(1.f/60,S.Input);
+		S.Tick(.14f,S.Input);
 		TestTrue(TEXT("the lunge is hidden but remains active"),S.Mobs.Num()==1 &&
 			S.BetweenHeroAndCamera(S.Mobs[0]) && S.Mobs[0].Act==EAct::Lunge);
-		TestEqual(TEXT("contact damage remains live"),S.HP,105.f);
+		TestEqual(TEXT("contact damage remains live"),S.HP,120.f-Balance::AttackDamage[int32(EKind::Runner)]);
 		TestEqual(TEXT("one contact only"),S.Stats.Hurt,1);
+		return true;
+	}
+
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftRunnerContact,"PixelShift.Automation.RunnerContact",
+		EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+	bool FShiftRunnerContact::RunTest(const FString&)
+	{
+		FSimulation S;
+		S.Start(740711,ETool::Falcon);
+		S.bDisableSupplies=true;
+		S.Boxes.Reset();
+		S.Pending.Reset();
+		S.Mobs.Reset();
+		const FVector Ground(S.Input.Hero.X,S.Input.Hero.Y,0);
+		for (const FVector& Offset:{FVector(330,0,0),FVector(60,104,0)})
+		{
+			FParcel& P=S.Mobs.AddDefaulted_GetRef();
+			P.Id=S.Mobs.Num();
+			P.Type=EKind::Runner;
+			P.Pos=Ground+Offset;
+			P.Pace=Kind(P.Type).Pace;
+			P.Action(EAct::Chase,1);
+		}
+		S.Tick(MaxStepSeconds,S.Input);
+		if (!TestTrue(TEXT("both runners lock their lanes"),S.Mobs.Num()==2 &&
+			S.Mobs[0].Act==EAct::Tell && S.Mobs[1].Act==EAct::Tell)) { return false; }
+		FSimulation Dodge=S;
+		const FVector Landing=S.Mobs[0].Target;
+		TestTrue(TEXT("the unobstructed lane extends past the player"),Landing.Equals(Ground-FVector(72,0,0),.01));
+
+		// One starts close enough to reach the player before the damage window.
+		// Check every substep, including recovery and a second close-range hop.
+		for (int32 Step=0;Step<480;++Step)
+		{
+			S.Tick(MaxStepSeconds,S.Input);
+			if (S.Mobs.Num()!=2) { AddError(TEXT("lost a live runner")); return false; }
+			for (const FParcel& P:S.Mobs)
+			{
+				if (P.Pos.X<=Ground.X || S.BetweenHeroAndCamera(P))
+				{
+					AddError(FString::Printf(TEXT("runner %d crossed the player or was hidden at step %d"),P.Id,Step));
+					return false;
+				}
+				if (P.Act==EAct::Lunge && P.Progress()<=.40f && P.bHitPlayer)
+				{
+					AddError(TEXT("close contact dealt damage before the active window"));
+					return false;
+				}
+			}
+			if (S.Mobs[0].Shots==2 && S.Mobs[0].Act==EAct::Chase) { break; }
+		}
+		for (const FParcel& P:S.Mobs)
+		{
+			TestTrue(TEXT("both runners land twice and resume pursuit"),P.Shots==2 && P.bHitPlayer &&
+				P.Act==EAct::Chase && P.Hop==0);
+		}
+		TestEqual(TEXT("protection still limits each pair to one hit"),S.Stats.Hurt,2);
+		TestEqual(TEXT("unchanged damage"),S.HP,S.MaxHP-2*Balance::AttackDamage[int32(EKind::Runner)]);
+
+		Dodge.Mobs.SetNum(1);
+		FInput Side=Dodge.Input;
+		Side.Hero.Y+=220;
+		for (int32 Step=0;Step<150 && !Dodge.Mobs.IsEmpty() && Dodge.Mobs[0].Act!=EAct::Rest;++Step)
+		{
+			Dodge.Tick(MaxStepSeconds,Side);
+		}
+		TestTrue(TEXT("a sidestep preserves the full committed leap"),Dodge.Stats.Hurt==0 && Dodge.Mobs.Num()==1 &&
+			Dodge.Mobs[0].Act==EAct::Rest && Dodge.Mobs[0].Pos.Equals(Landing,.01));
 		return true;
 	}
 

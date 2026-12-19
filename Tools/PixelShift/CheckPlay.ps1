@@ -75,13 +75,16 @@ foreach ($Task in $Cases) {
         throw "Verify reservation and lobby reset in $Log"
     }
     if ($Mode -eq 'Coin') {
+        # ShiftPilot logs the base CoinMotion scale before card multipliers.
+        $CoinLaunchScale=4.0
+        $CoinFullScale=4.0*$CoinLaunchScale
         $Flight=[regex]::Matches($Text,'COIN 6[1-4]_\w+ travel=([\d.]+) size=([\d.]+) pose=.*? R=(-?[\d.]+)')
         $Push=[regex]::Match($Text,'COIN settle slide=([\d.]+)')
         $Defeated=$Text -match 'COIN defeated id=\d+ damage=[1-9][\d.]*' -and $Text -match 'END COIN .*?score=[1-9]\d+ .*? H=0/1/0'
         $Shoved=$Text -match 'COIN contact hp=[\d.]+ start=' -and $Push.Success -and
             [double]$Push.Groups[1].Value -ge 95 -and [double]$Push.Groups[1].Value -le 115
-        if ($Flight.Count -ne 4 -or [double]$Flight[0].Groups[2].Value -le 1 -or
-            [double]$Flight[0].Groups[2].Value -ge 4 -or [double]$Flight[1].Groups[2].Value -ne 4 -or
+        if ($Flight.Count -ne 4 -or [double]$Flight[0].Groups[2].Value -le $CoinLaunchScale -or
+            [double]$Flight[0].Groups[2].Value -ge $CoinFullScale -or [double]$Flight[1].Groups[2].Value -ne $CoinFullScale -or
             [math]::Abs([double]$Flight[2].Groups[3].Value - [double]$Flight[1].Groups[3].Value) -lt 45 -or
             -not ($Defeated -or $Shoved) -or
             $Text -notmatch 'COIN reload remain=1 span=1\.080' -or $Text -notmatch 'RELOADS filled=1 cancelled=0') {

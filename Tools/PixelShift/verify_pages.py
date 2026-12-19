@@ -49,32 +49,47 @@ def check_preview(page):
 
 TOOLS = ('赤隼', '双曜', '潮汐')
 OPENINGS = [5, 6, 7]
+# These two dictionaries refer to the original I/J evidence archived in pressure.html.
 SPECIALS = {8: '贯穿弹', 9: '弹跳金币', 10: '持久风暴'}
 SUPPORT = {17: '旋转护刃', 18: '火焰脚印', 19: '弱点落雷', 20: '支援机'}
 PERK_METRICS = [f'{effect}_{field}' for effect in ('orbit','trail','thunder','drone')
                 for field in ('hits','damage')]
-BOSSES = {5: 2600, 10: 3900, 15: 5600}
-ENEMIES = [9, 12, 14, 15, 6, 17, 17, 19, 19, 9, 21, 23, 23, 25, 13]
+BOSSES = {5: 11600, 10: 17600, 15: 26400}
+# Non-boss counts. Boss rooms include two initial guards and two full reinforcements.
+WAVES = [(12,15), (18,18), (18,24), (21,24), (2,9,9),
+         (24,27), (24,27), (27,30), (27,30), (2,12,15),
+         (30,33), (33,36), (33,36), (36,39), (2,18,21)]
+ENEMIES = [sum(wave) for wave in WAVES]
 
 
 def check_level(page):
     assert page.locator('#campaign button[data-room]').count()==len(ENEMIES)
     assert page.is_disabled('#prev')
+    bosses = ('退货总机','重压机','终班监工')
     for room,n in enumerate(ENEMIES,1):
         button=f'#campaign button[data-room="{room-1}"]'
         page.click(button)
         assert page.get_attribute(button,'aria-pressed')=='true'
         assert page.inner_text('#zone').startswith(f'第 {room} 关')
-        assert page.locator('#groups .batch').count()==2
+        batches=page.locator('#groups .batch')
+        assert batches.count()==len(WAVES[room-1])
+        for index,expected in enumerate(WAVES[room-1]):
+            text=batches.nth(index).inner_text()
+            assert f'{expected} 只' in text and sum(map(int,re.findall(r'× (\d+)',text)))==expected
         assert page.inner_text('#hostiles').endswith(f' {n} 只')
+        assert page.locator('#obstacles rect').count() == (2,3,3,2,2,3,3,2,3,2,3,2,3,3,2)[room-1]
+        assert '保留生命、护盾、余弹与换弹进度' in page.inner_text('#recovery')
+        assert abs(float(re.search(r'×([\d.]+)',page.inner_text('#scales'))[1])-(1+.025*(room-1)))<.0001
+        if room in (10,15):
+            assert ('横扫' if room==10 else '冲击环') in page.inner_text('#advice')
         challenge=page.inner_text('#redNote')
         assert ('+300' in challenge)==(room>1) and ('再加 200' in challenge)==(room==3)
         if room in BOSSES:
-            assert f'{BOSSES[room]:,} 生命' in page.inner_text('#hostiles')
+            assert f'{bosses[room//5-1]} {BOSSES[room]:,} 生命' in page.inner_text('#hostiles')
             assert '三阶段' in page.inner_text('#region')
-            assert ('Enter' if room==15 else '40 点') in page.inner_text('#recovery')
+            assert ('Enter' if room==15 else '重抽次数加一') in page.inner_text('#recovery')
         else:
-            assert '两波' in page.inner_text('#region') and '24 点' in page.inner_text('#recovery')
+            assert '两波' in page.inner_text('#region')
     for i,tool in enumerate(TOOLS):
         page.locator('#weapons button').nth(i).click()
         assert page.inner_text('#tip').startswith(tool)
@@ -88,15 +103,33 @@ def check_level(page):
         page.click('#endbutton')
         assert page.get_attribute('#endbutton','aria-pressed')=='true'
         assert f'无尽 · 第 {wave} 波' in page.inner_text('#zone')
-        assert page.inner_text('#hostiles')==f'共 {min(16,9+wave)} 只'
-        assert page.locator('#groups .batch').count()==1 and '12 点' in page.inner_text('#recovery')
+        expected=min(48,27+wave*3)
+        assert page.inner_text('#hostiles')==f'共 {expected} 只'
+        assert sum(map(int,re.findall(r'× (\d+)',page.inner_text('#groups'))))==expected
+        assert page.locator('#groups .batch').count()==1 and '保留生命、护盾、余弹与换弹进度' in page.inner_text('#recovery')
         assert not page.inner_text('#redNote')
         scales=[float(x) for x in re.findall(r'×([\d.]+)',page.inner_text('#scales'))]
         assert len(scales)==2 and all(a>b for a,b in zip(scales,last)), (wave,scales,last)
+        assert abs(scales[0]-(1.35+.12*wave+.012*wave*wave))<.002 and abs(scales[1]-(1.22+.035*wave))<.0001
         last=scales
     assert page.is_disabled('#next')
     page.click('[data-pick="0"]')
     assert page.is_disabled('#prev') and page.get_attribute('#endbutton','aria-pressed')=='false'
+    assert '4 只选弹道' in page.inner_text('#recovery') and '8 只选流派' in page.inner_text('#recovery')
+
+
+def check_story(page):
+    lines=page.locator('#story .story-log li')
+    assert lines.count()==8 and lines.evaluate_all('a=>a.map(e=>+e.dataset.page)')==list(range(1,9))
+    assert lines.locator('b').all_inner_texts()==['瑟瑞斯','安卡希雅']*4
+    assert all(text.strip() for text in lines.locator('p').all_text_contents())
+    assert '返回主菜单' in page.inner_text('#replay')
+    assert '成交，开始测试' in page.inner_text('#replay + article')
+    assert page.locator('#vrReport + p + .table-wrap tbody tr').count()==3
+    assert not page.locator('#firstSave').evaluate('e=>e.open')
+    page.click('#firstSave summary')
+    assert 'PixelShiftFirstVisit' in page.inner_text('#firstSave')
+    page.click('#firstSave summary')
 
 
 def check_draft(page):
@@ -106,78 +139,138 @@ def check_draft(page):
         return cards.evaluate_all('buttons=>buttons.map(b=>Number(b.dataset.id))')
 
     library=page.locator('article[id^="card-"]')
-    assert library.count()==21
-    assert set(library.evaluate_all('a=>a.map(el=>el.id)'))=={f'card-{k}' for k in range(21)}
+    assert library.count()==28
+    assert set(library.evaluate_all('a=>a.map(el=>el.id)'))=={f'card-{k}' for k in range(28)}
+    assert not page.locator('#draftSpecial').count()
+    builds=[19,10,20]
+    openings=[5,6,7]
+    limits={5:10,6:10,8:5,9:5,10:5,16:6,17:5,19:5,20:10,21:3,22:3,23:4,24:5,25:3,26:3,27:3}
+    for seed,third in enumerate([7,8,8,9,9],710000):
+        page.fill('#draftSeed',str(seed))
+        page.press('#draftSeed','Tab')
+        assert ids()==[5,6,third]
+    page.fill('#draftSeed','710000')
+    page.press('#draftSeed','Tab')
     for i,tool in enumerate(TOOLS):
         page.select_option('#draftTool',str(i))
-        assert ids()==OPENINGS and page.is_disabled('#draftAgain') and page.is_disabled('#draftSpecial')
+        assert ids()==openings and page.is_disabled('#draftAgain')
         assert tool in page.inner_text('#stageName')
         assert cards.locator('b').all_inner_texts()==['分叉弹','大号弹','追踪弹']
         tracking=cards.last.inner_text()
+        assert '70%' in tracking
         if i==2:
-            assert '水龙卷' in cards.first.inner_text()
-            assert all(term in tracking for term in ('主风','首次','锁定','正面弱点','50%','小风','持续伤害'))
-        else:
-            assert '50%' not in tracking
+            assert '水龙卷' in cards.first.inner_text() and '主风' in tracking
+        cards.nth(i).click()
+        assert ids()==builds and page.is_disabled('#draftAgain')
+        assert '选流派' in page.inner_text('#stageName') and '12 只' in page.inner_text('#stageName')
         cards.nth(i).click()
         initial=ids()
+        assert initial==[[19,15,6],[10,15,6],[20,15,8]][i], initial
+        assert not page.is_disabled('#draftAgain')
         page.click('#draftAgain')
         rerolled=ids()
+        assert rerolled==[14,8+i,2], rerolled
         assert len(set(initial+rerolled))==6 and page.is_disabled('#draftAgain')
         page.click('#draftReset')
+        cards.nth(i).click()
+        assert ids()==builds
         cards.nth(i).click()
         assert ids()==initial, 'Same seed and first card must reproduce the offer'
         page.click('#draftAgain')
         assert ids()==rerolled
-        picked=[OPENINGS[i]]
+        picked=[openings[i],builds[i]]
         for room in range(1,15):
             assert f'第 {room} 关结束' in page.inner_text('#stageName')
             offered=ids()
-            assert len(set(offered))==3 and not set(offered).intersection(SPECIALS)
+            assert len(set(offered))==3 and all(0<=k<28 for k in offered)
+            assert all(picked.count(k)<limits.get(k,100 if k in (3,11,13,14,15,18) else 1) for k in offered)
             if room==1:
-                assert not set(offered).intersection(SUPPORT)
-            if room==2:
-                page.click('#draftSpecial')
-                assert ids()==[8+i] and page.is_disabled('#draftAgain')
-                assert cards.locator('b').inner_text()==SPECIALS[8+i]
-                page.click('#draftSpecial')
-                assert ids()==offered, 'Leaving the exclusive card must not redraw the offer'
-                page.click('#draftSpecial')
-            if room>2:
-                assert page.is_disabled('#draftSpecial')
+                assert not set(offered).intersection({16,17,18,19,20,27})
             if room in BOSSES:
                 assert not page.is_disabled('#draftAgain')
             pick=next((k for k in ids() if k not in picked),ids()[0])
             page.click(f'#draftCards button[data-id="{pick}"]')
             picked.append(pick)
-        assert '已选 15 次' in page.inner_text('#draftCount')
+        assert '已选 16 次' in page.inner_text('#draftCount')
         assert not ids() and '第 15 关胜利' in page.inner_text('#stageName')
         assert page.is_visible('#draftMore') and page.is_disabled('#draftAgain')
         held=page.inner_text('#draftHeld')
         page.click('#draftMore')
-        assert held==page.inner_text('#draftHeld') and page.is_disabled('#draftSpecial')
-        for wave in range(1,6):
+        assert held==page.inner_text('#draftHeld')
+        for wave in range(1,7):
             assert f'无尽第 {wave} 波' in page.inner_text('#stageName') and len(set(ids()))==3
             pick=next((k for k in ids() if k not in picked),ids()[0])
             page.click(f'#draftCards button[data-id="{pick}"]')
             picked.append(pick)
         entries=page.locator('#draftHeld span').all_inner_texts()
-        assert len(entries)==len(set(picked))==19
-        assert set(picked).intersection(SPECIALS)=={8+i}
-        assert '已选 20 次' in page.inner_text('#draftCount')
-        assert f'持有 {len(entries)} / 19 种' in page.inner_text('#draftCount')
+        assert len(entries)==len(set(picked))
+        assert '已选 22 次' in page.inner_text('#draftCount')
+        assert f'持有 {len(entries)} / 28 种' in page.inner_text('#draftCount')
         assert '×' in page.inner_text('#draftHeld')
-        assert sum(int(s.rsplit(' × ',1)[-1]) if ' × ' in s else 1 for s in entries)==20
+        assert sum(int(s.rsplit(' × ',1)[-1]) if ' × ' in s else 1 for s in entries)==22
+    for seed,start in [(710000,k) for k in openings]+[(710001,8),(710003,9)]:
+        page.fill('#draftSeed',str(seed))
+        page.press('#draftSeed','Tab')
+        page.click(f'#bossPractice [data-boss-opening="{start}"]')
+        assert '第 5 关结束' in page.inner_text('#stageName')
+        assert '第二种弹道' in page.inner_text('#draftMessage')
+        before=ids()
+        assert len(set(before)&set(range(5,10)))==1 and start not in before
+        assert not page.is_disabled('#draftAgain')
+        page.click('#draftAgain')
+        assert not set(before)&set(ids()) and '常规牌池' in page.inner_text('#draftMessage')
+    for seed,new_card in [(710001,21),(710002,25),(710003,26),(710008,27)]:
+        page.fill('#draftSeed',str(seed))
+        page.press('#draftSeed','Tab')
+        for key in [6,19]:
+            page.click(f'#draftCards [data-id="{key}"]')
+        if seed==710008:
+            page.click('#draftCards [data-id="19"]')
+            assert ids()==[27,23,26]
+        assert new_card in ids()
+    page.click('#stackMax')
+    assert '10 束' in page.inner_text('#stackShape') and '× 6' in page.inner_text('#stackShape')
+    assert '6 片' in page.inner_text('#stackOrbit')
+    assert all(term in page.inner_text('#stackTrail') for term in ('5 秒','2.13 米','54 点'))
+    chain=page.locator('#stackHits li b')
+    assert chain.count()==11 and chain.first.inner_text()=='32.5 点'
+    page.check('#stackSeek')
+    assert chain.first.inner_text()=='9.75 点'
+    page.select_option('#stackTool',index=2)
+    assert chain.first.inner_text()=='21 点' and '8.7 米' in page.inner_text('#stackDetail')
+    page.click('#stackReset')
+    assert not page.is_checked('#stackSeek') and chain.count()==3
+    page.select_option('#stackTool',index=1)
+    for rank in range(11):
+        page.fill('#sHeavy',str(rank))
+        page.fill('#sSplit',str(rank))
+        scale=1+.75*rank
+        assert page.inner_text('#stackShape').endswith(f'× {scale:g}')
+        detail=page.inner_text('#stackDetail')
+        assert f'模型的 {4*scale:g} 倍' in detail and f'为 {16*scale:g} 倍' in detail
+        assert chain.first.inner_text()==('156.25 点' if rank else '125 点')
+        angles=page.locator('#forkLines g[data-angle]').evaluate_all('a=>a.map(n=>+n.dataset.angle)')
+        assert len(set(angles))==len(angles)==rank+1 and set(angles)=={-x for x in angles}
+        assert angles[0]==(-7 if rank%2 else 0)
+        if rank<=3:
+            assert sorted(angles)==[[0],[-7,7],[-14,0,14],[-21,-7,7,21]][rank]
+    for index in (0,2):
+        page.select_option('#stackTool',index=index)
+        assert page.inner_text('#stackShape').endswith('× 6')
+    page.click('#stackReset')
     check_routes(page)
 
 
 def check_routes(page):
     # Check each recommended loadout and both sides of its range limit in 5 cm increments.
     routes=[
-        (17,1,710408,[6,0,17],105,'未命中','38 点',115),
-        (18,2,710149,[6,2,18],145,'未命中','22 点',165),
-        (19,0,710223,[6,1,19],200,'13 点','16.25 点',245),
-        (20,2,711296,[7,1,20],1000,'24 点 / 0.8 秒','24 点 / 0.624 秒',1200)]
+        (16,1,710021,[6,20,20,16],105,'未命中','38 点',110),
+        (17,2,710000,[6,20,20,17],145,'未命中','22 点',155),
+        (18,0,710001,[6,20,20,18],200,'13 点','16.25 点',245),
+        (19,2,710085,[7,19,19,1],1000,'24 点 / 0.8 秒','24 点 / 0.624 秒',1200),
+        (20,1,710007,[5,20,20,1],1250,'28 点 / 1.05 秒','28 点 / 0.819 秒',1460),
+        (10,0,710006,[6,10,10,18],540,'13 点','26 点',600)]
+    names={16:'旋转护刃',17:'火焰脚印',18:'弱点落雷',19:'支援机',20:'自动炮台',10:'连锁闪电',1:'快速连射'}
     assert page.locator('#routeTabs button').count()==len(routes)
     for route,tool,seed,picks,cm,before,after,inside in routes:
         page.click(f'#routeTabs button[data-route="{route}"]')
@@ -194,53 +287,93 @@ def check_routes(page):
         page.keyboard.press('ArrowRight')
         assert page.input_value('#routeRange')==str(inside+5)
         assert page.inner_text('#beforePair')==page.inner_text('#afterPair')=='未命中'
+        if route==20:
+            page.fill('#routeRange','3000')
+            assert page.inner_text('#afterPair')=='未命中'
+            page.check('#routeBoss')
+            assert (page.inner_text('#beforePair'),page.inner_text('#afterPair'))==(before,after)
+            assert '不触发弱点' in page.inner_text('#routeWhy')
+            page.check('#routeWall')
+            assert page.inner_text('#afterPair')=='被挡住' and '14.6 米' in page.inner_text('#routeWhy')
+            page.uncheck('#routeWall')
+            assert page.inner_text('#afterPair')==after
+        else:
+            assert page.is_hidden('#routeBoss')
         page.click('#routeStart')
         assert page.input_value('#draftTool')==str(tool) and page.input_value('#draftSeed')==str(seed)
         for n,pick in enumerate(picks,1):
-            assert f'第 {n} / 3 步' in page.inner_text('#draftGuide')
+            assert f'第 {n} / 4 步' in page.inner_text('#draftGuide')
             card=page.locator(f'#draftCards button[data-id="{pick}"]')
-            assert card.count()==1 and card.locator('b').inner_text() in page.inner_text('#draftGuide')
+            assert card.count()==1 and card.locator('b').inner_text().split(' · ')[0] in page.inner_text('#draftGuide')
             card.click()
-        assert '三张齐了' in page.inner_text('#draftGuide')
-        assert page.locator('#draftHeld span').first.inner_text()==SUPPORT[route]
+        assert '四步完成' in page.inner_text('#draftGuide')
+        assert page.locator('#draftHeld span').first.inner_text()==names[picks[-1]]
         assert '第 3 关结束' in page.inner_text('#stageName')
     page.click('#routeStart')
-    page.locator('#draftCards button').first.click()
+    page.locator('#draftCards button').last.click()
     assert page.is_hidden('#draftGuide')
 
 
 def check_budget(page):
+    assert page.input_value('#rateGun')=='1'
+    first=page.locator('#rateTable tr').first
+    for i,(tool,cap,base,boosted) in enumerate([
+            ('赤隼',18,'139.95','413.96'),('双曜',2,'140.45','446.47'),('潮汐',6,'60.54','176.26')]):
+        page.select_option('#rateGun',str(i))
+        for button,count,dps in [('rateStart',cap,base),('rateAll',3*cap,boosted)]:
+            page.click('#'+button)
+            cells=first.locator('td').all_inner_texts()
+            assert cells[:2]==[tool,f'{count} 发'] and cells[-1]==dps+' 点',cells
+            assert page.locator('#ramp b').count()==4
+    def payout():
+        return [page.inner_text('#'+k) for k in ('lifePaid','thornPaid','orbsPaid','freezePaid')]
+    assert payout()==['1.25 点','36 点','3.84 颗，折合 19.2 点盾','26.26%']
+    for key in ('leech','spike','orb','frost'):
+        page.fill('#'+key,'3')
+    page.fill('#loss','401')
+    assert payout()==['6 点','108 点','7.68 颗，折合 38.4 点盾','51.60%']
+    for key in ('loss','wound','killsP','tries'):
+        page.fill('#'+key,'0')
+    assert payout()==['0 点','0 点','0 颗，折合 0 点盾','0.00%']
     # Expected totals include the challenge enemy only in completed fights.
     assert page.is_disabled('#firstRed')
-    for rush,red_first,skip,kills,hp,score in [
-            (False,False,False,242,51589,30200), (False,False,True,214,46984,27400),
-            (True,False,False,256,54779,35800), (True,False,True,225,49469,32700),
-            (True,True,False,256,54779,36000), (True,True,True,225,49469,32900)]:
+    for rush,red_first,kills,hp,score in [
+            (False,False,732,228118,79200), (True,False,746,234768,84800),
+            (True,True,746,234768,85000)]:
         page.set_checked('#rush',rush)
         if rush:
             page.set_checked('#firstRed',red_first)
-        page.set_checked('#skip',skip)
         assert page.inner_text('#budgetScore')==f'通关 {score:,} 分'
         reward=14*300*int(rush)+200*int(red_first)
         assert page.inner_text('#ledger').endswith(f'挑战奖励 {reward:,}')
         assert f'{hp:,} 点生命' in page.inner_text('#pressure')
-        assert f'普通敌人 {kills} 只' in page.inner_text('#pressure')
+        assert f'非首领敌人 {kills} 只' in page.inner_text('#pressure')
         assert page.inner_text('#dur')==f'{hp/150/60:.1f} 分钟'
         assert page.locator('#split .cost').count()==len(ENEMIES)
         assert page.locator('#split .chief').count()==len(BOSSES)
     page.uncheck('#rush')
     assert page.is_disabled('#firstRed') and not page.is_checked('#firstRed')
     page.click('#reset')
-    assert not page.is_checked('#skip') and page.inner_text('#budgetScore')=='通关 30,200 分'
+    assert not page.is_checked('#rush') and page.inner_text('#budgetScore')=='通关 79,200 分'
     for rate in (100,150,200,250):
         page.click(f'#budget [data-baseline="{rate}"]')
         assert page.input_value('#v')==str(rate)
-        assert page.inner_text('#dur')==f'{51589/rate/60:.1f} 分钟'
+        assert page.inner_text('#dur')==f'{228118/rate/60:.1f} 分钟'
     page.focus('#v')
     page.keyboard.press('Home')
-    assert page.inner_text('#dur')=='17.2 分钟'
+    assert page.inner_text('#dur')=='76.0 分钟'
     page.click('#reset')
     assert page.input_value('#v')=='150'
+    for hp,guard,med,shield in [(111,0,(9,15),(0,18)),(58,60,(24,0),(18,0)),(120,60,(0,0),(0,0))]:
+        page.click(f'#supplyLab [data-hp="{hp}"]')
+        assert page.input_value('#supplyHP')==str(hp) and page.input_value('#supplyGuard')==str(guard)
+        for key,expected in [('#medical',med),('#shieldPack',shield)]:
+            assert tuple(map(int,re.findall(r'\+(\d+)',page.inner_text(key))))==expected
+    assert '不自动领取' in page.inner_text('#supplyDetail')
+    page.fill('#supplyGuard','0')
+    assert '护盾 +18' in page.inner_text('#medical') and '护盾 +18' in page.inner_text('#shieldPack')
+    page.fill('#supplyHP','70')
+    assert '生命 +24' in page.inner_text('#medical')
 
 
 def check_risk_gap(page):
@@ -332,7 +465,7 @@ def check_vortex(page):
         page.click(f'#vScenes [data-scene="{scene}"]')
         active=page.locator('#vScenes [aria-pressed="true"]')
         assert active.count()==1 and active.get_attribute('data-scene')==scene
-        assert page.is_checked('#vHeavy')==(scene=='edge')
+        assert page.input_value('#vHeavy')==('1' if scene=='edge' else '0')
         assert page.is_checked('#vCover')==(scene=='wall')
         for slider,value in (('#vOffset',offset),('#vDistance',distance)):
             assert page.input_value(slider)==str(value)
@@ -343,16 +476,20 @@ def check_vortex(page):
         assert page.inner_text('#vStop')==f'{stop/100:.2f} 米'
         assert page.inner_text('#vStop') in page.get_attribute('#vMap','aria-label')
         assert page.get_attribute('#vEye','cx')==page.get_attribute('#vArea','cx')==str(stop)
-        assert stop-int(page.get_attribute('#vBrake','x1'))==(50 if scene=='edge' else 60)
+        assert stop-int(page.get_attribute('#vBrake','x1'))==(35 if scene=='edge' else 60)
     # The 13.30 m target is outside the ordinary rim, even though the eye stops at the same limit.
-    page.uncheck('#vHeavy')
+    page.fill('#vHeavy','0')
     assert page.get_attribute('#vArea','r')=='145' and page.inner_text('#vStop')=='11.00 米'
     assert page.inner_text('#vRearHit')=='未命中'
-    page.check('#vHeavy')
-    assert page.get_attribute('#vArea','r')=='232' and page.inner_text('#vRearHit')=='命中'
+    page.fill('#vHeavy','1')
+    assert page.get_attribute('#vArea','r')=='217.5' and page.inner_text('#vRearHit')=='命中'
     page.focus('#vDistance')
     page.keyboard.press('End')
     assert page.inner_text('#vRearHit')=='未命中' and not active.count()
+    page.fill('#vHeavy','10')
+    # At maximum size the front target catches the vortex on its very first step.
+    assert page.get_attribute('#vArea','r')=='870' and page.inner_text('#vStop')=='0.75 米'
+    assert page.inner_text('#vFrontHit')=='命中' and page.inner_text('#vRearHit')=='未命中'
     page.click('#vScenes [data-scene="front"]')
     page.check('#vCover')
     assert active.get_attribute('data-scene')=='wall' and page.get_attribute('#vWall','visibility')=='visible'
@@ -364,12 +501,12 @@ def check_vortex(page):
 
 def check_reload(page):
     # Each case has its own flight, target and reload timeline.
-    targets={'left':'0 点','empty':'0 点','wall':'115 点','single':'64 点','weak':'47.1 点',
-             'last':'64 点','bounce':'0 点 / 21.25 点','tide':'已经消散','storm':'已经消散','dry':'已经消散'}
+    targets={'left':'85 点','empty':'85 点','wall':'210 点','single':'110 点','weak':'93.1 点',
+             'last':'110 点','bounce':'85 点 / 147.5 点','tide':'已经消散','tracking':'已经消散','dry':'已经消散'}
     assert page.locator('#case option').count()==len(targets)
     for key,result in targets.items():
         page.select_option('#case',key)
-        water=key in ('tide','storm','dry')
+        water=key in ('tide','tracking','dry')
         for fast in (True,False):
             page.set_checked('#fast',fast)
             page.focus('#distance')
@@ -391,24 +528,36 @@ def check_reload(page):
         page.click('#next')
         assert page.inner_text('#target')==state
     page.click('#next')
-    assert '36.4 点' in page.inner_text('#explain') and '34 点生命' in page.inner_text('#explain')
+    assert '36.4 点' in page.inner_text('#explain') and '43.6 点生命' in page.inner_text('#explain')
     assert page.inner_text('#status')=='换弹中'
     page.click('#reset')
     assert page.input_value('#case')=='left' and page.input_value('#scrub')=='0'
     page.click('#next')
-    assert page.input_value('#scrub')=='60' and page.inner_text('#target')=='115 点'
+    assert page.input_value('#scrub')=='60' and page.inner_text('#target')=='210 点'
     page.click('#previous')
     assert page.is_disabled('#previous')
 
 
 def check_ui_style(page):
     cards=page.locator('[data-card]').evaluate_all('nodes=>nodes.map(n=>Number(n.dataset.card))')
-    assert sorted(cards)==list(range(21)),cards
+    assert sorted(cards)==list(range(28)),cards
     inventory=page.locator('#inventory .slots button')
-    assert inventory.count()==19
+    assert inventory.count()==28
     names=inventory.all_inner_texts()
-    assert len(set(names))==19 and set(names).intersection(SPECIALS.values())=={SPECIALS[9]}
-    assert set(SUPPORT.values()).issubset(names)
+    assert len(set(names))==28 and {'贯穿弹','弹跳弹'}.issubset(names)
+    assert (set(SUPPORT.values()) | {'自动炮台'}).issubset(names)
+    for card,sprite in ((8,'Pierce'),(9,'Bounce'),(20,'Turret'),(21,'Leech'),(22,'Frenzy'),
+                        (23,'Magazine'),(24,'Haste'),(25,'Thorns'),(26,'ShieldOrb'),(27,'Frost')):
+        assert page.locator(f'[data-card="{card}"] [data-sprite="{sprite}"]').count()==1
+    assert page.locator('#inventory .slots [data-sprite="Turret"]').count()==1
+    guide=page.locator('#logic ~ dl.hit-guide')
+    assert guide.locator('svg').count()==0
+    assert guide.locator('.demo-key').all_inner_texts()==['26','43','14','63','63','60','38','38','22','13','24','28','36','13','20']
+    assert guide.locator('.demo-key').evaluate_all('nodes=>new Set(nodes.map(el=>el.style.color)).size')==15
+    assert page.locator('#starter tbody tr').evaluate_all(
+        'rows=>rows.map(row=>Array.from(row.cells).slice(1,4).map(cell=>cell.textContent))'
+    )==[['分叉弹','大号弹','追踪弹 / 贯穿弹 / 弹跳弹'],['支援机','连锁闪电','自动炮台']]
+    assert page.locator('a[href="ui-crew.html"]').count()>0 and (site/'04-art/ui-crew.html').is_file()
     for i,name in enumerate(names):
         item=inventory.nth(i)
         item.focus()
@@ -426,9 +575,9 @@ def check_ui_style(page):
         note=page.inner_text('#preview-change span')
         assert note.strip() not in ('','undefined')
         if active:
-            assert all(word in note for word in ('主水龙卷','首击','锁定','正面弱点','50%')),note
+            assert '70%' in note and (i!=2 or '主水龙卷' in note),note
         else:
-            assert '50%' not in note,note
+            assert '70%' not in note,note
 
     page.check('#mono')
     assert 'grayscale' in page.eval_on_selector('#picker','el=>getComputedStyle(el).filter')
@@ -444,7 +593,7 @@ def check_ui_style(page):
             assert buttons.nth(first+1).is_disabled() and buttons.first.get_attribute('aria-pressed')=='true'
             assert tool in page.inner_text('#preview-change b')
             assert effects[first] in page.get_attribute('#path-demo','class')
-            check_tracking(i==2 and first==2)
+            check_tracking(first==2)
             for second in range(3):
                 if second==first:
                     continue
@@ -453,7 +602,7 @@ def check_ui_style(page):
                 assert {effects[first],effects[second]}==set(classes).intersection(effects)
                 assert ('is-wind' in classes)==(i==2) and ('is-coin' in classes)==(i==1)
                 assert '＋' in page.inner_text('#preview-change b')
-                check_tracking(i==2 and 2 in (first,second))
+                check_tracking(2 in (first,second))
 
     # A manual reload leaves target health unchanged. Only a live vortex keeps ticking.
     for i,(capacity,hit,duration) in enumerate([(18,26,'1.04'),(2,125,'1.08'),(6,56,'1.35')]):
@@ -766,6 +915,7 @@ def check_sound(page):
 CURRENT_CHECKS = {
     '01-research/index.html': check_research,
     '02-fun/risk-gap.html': check_risk_gap,
+    '03-design/concept.html': check_story,
     '03-design/kit.html': check_vortex,
     '03-design/level.html': check_level,
     '03-design/perks.html': check_draft,

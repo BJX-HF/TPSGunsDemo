@@ -28,18 +28,18 @@
 </style></head><body><main>
 <nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">关卡设计</a><a href="../05-qa/play.html">试玩指南</a><a href="#quick">换弹</a><a href="#rules">按键</a></nav>
 <header><p class="eyebrow">03　/　夜班退货　·　03　/　武器与动作</p><h1>赤隼、双曜和潮汐</h1><p class="lead">选武器就是选这一局的节奏。赤隼适合边走边连射，双曜用两枚金币争取空间，潮汐让追兵自己走进水龙卷。</p></header>
-<div class="actions"><a href="#travel">命中效果</a><a href="#vortexLab">拖动敌人看停点</a><a href="#special">武器专属</a><a href="#quick">换弹时间</a><a href="#push">击退距离</a><a href="#rules">按键</a></div>
-<p class="note">大厅选一把，战斗和无尽都用它。全程腰射，左键开火。<kbd>R</kbd> 只换弹。三把武器都能在关末开启红蜂挑战。</p>
+<div class="actions"><a href="#travel">命中效果</a><a href="#coinScale">大号弹与溅射</a><a href="#coverScale">货柜碰撞</a><a href="#vortexLab">拖动敌人看停点</a><a href="#special">贯穿与弹跳</a><a href="#quick">换弹时间</a><a href="#push">击退距离</a><a href="#rules">按键</a></div>
+<p class="note">大厅决定开局武器，战斗中只有捡到武器卡才能换。全程腰射，左键开火。<kbd>R</kbd> 只换弹。三把武器都能在关末开启红蜂挑战。</p>
 <h2 id="travel">按住左键，三种不同的节奏</h2>
 <div class="table-wrap"><table><thead><tr><th>大厅选择</th><th>容量 / 间隔</th><th>基础命中</th><th>适合的站位</th></tr></thead><tbody>
 <tr><td>1　赤隼</td><td>18 发<br>0.128 秒</td><td>直击 26 点。正面命中白色弱点时为 42.9 点。</td><td>找到能看见脸的角度，边横移边瞄准。</td></tr>
-<tr><td>2　双曜</td><td>2 枚<br>0.35 秒</td><td>旋转金币直击 125 点，击退敌人。落点周围 2.6 米内其他无遮挡的敌人各受 38 点。</td><td>让目标和旁边的追兵靠近，在转角打一枚。</td></tr>
+<tr><td>2　双曜</td><td>2 枚<br>0.35 秒</td><td>旋转主币直击 125 点并击退敌人。首次落点向周围溅射，基础半径 2.6 米，其他无遮挡的敌人各受 38 点。<a href="#coinScale">大号弹同步扩大溅射半径</a>。</td><td>让目标和旁边的追兵靠近，在转角打一枚。</td></tr>
 <tr><td>3　潮汐</td><td>6 发<br>0.70 秒</td><td>主水龙卷首次碰到每个敌人时造成 56 点伤害，同一目标之后每 0.25 秒再受 36.4 点。</td><td>把水龙卷停在敌人必经的路口，或直接罩住总机。</td></tr>
 </tbody></table></div>
 <p class="small">表内按无强化、无护甲折减的基础值计算。弱点加成是 65%。游戏显示的浮动伤害会取整。</p>
 <section class="deck">
-<div class="duo"><div><p class="eyebrow">潮汐　/　水龙卷</p><h3>从人群前方打进去</h3><p>风眼朝准星飞，最远 11 米，遇墙、落地或到达目标处就停。首次碰到敌人会立即刹车，最多再走 0.6 米，约 0.067 秒内停住。停下后留在原地 1.05 秒。只有潮汐能让普通敌人移动放慢 40%，最后一次接触后持续约 0.34 秒。总机免疫减速。</p></div>
-<div><p class="eyebrow">实战示例　/　同一股水龙卷</p><h3>跑单仔追进来后，向侧面走</h3><p>第一关的跑单仔有 90 点生命。打中正面弱点能造成 92.4 点伤害，一击就能击败。打中身体扣 56 点，若它在 0.25 秒后还在风里，下一次持续伤害会扣掉剩下的 34 点。</p></div></div>
+<div class="duo"><div><p class="eyebrow">潮汐　/　水龙卷</p><h3>从人群前方打进去</h3><p>风眼朝准星飞，最远 11 米，遇墙、落地或到达目标处就停。首次碰到敌人会立即刹车，最多再走 0.6 米，约 0.067 秒内停住。停下后留在原地 1.05 秒。只有潮汐能让普通敌人移动放慢 40%，最后一次接触后持续约 0.34 秒。三位首领免疫减速。</p></div>
+<div><p class="eyebrow">旧版实战示例　/　同一股水龙卷</p><h3>把追兵留在风里</h3><p>第一关的跑单仔有 136 点生命。主水龙卷打中身体后还剩 80 点。若它留在风里，0.25 秒和 0.50 秒时各扣 36.4 点，再过 0.25 秒便会被击败。首击瞄准正面弱点能打 92.4 点，此时只需再中两次。</p></div></div>
 </section>
 <section id="vortexLab" class="deck" aria-labelledby="vTitle">
 <p class="eyebrow">潮汐　/　停点演示</p>
@@ -56,16 +56,18 @@
 <div><label for="vOffset">前排离飞行线多远 <output for="vOffset" id="vOffsetText">1.05 米</output></label><input id="vOffset" type="range" min="100" max="340" step="5" value="105"></div>
 <div><label for="vDistance">后排离出手处多远 <output for="vDistance" id="vDistanceText">9.80 米</output></label><input id="vDistance" type="range" min="740" max="1430" step="10" value="980"></div>
 </div>
-<div class="actions vSwitch"><label><input type="checkbox" id="vHeavy"> 大号弹</label><label><input type="checkbox" id="vCover"> 前排和飞行线之间有货柜</label></div>
+<div class="vControls">
+<div><label for="vHeavy">大号弹等级 <output id="vHeavyText" for="vHeavy">0 级 · 半径 1.45 米</output></label><input type="range" id="vHeavy" min="0" max="20" step="1" value="0"></div>
+<label><input type="checkbox" id="vCover"> 前排和飞行线之间有货柜</label></div>
 <figure>
 <svg id="vMap" viewBox="-90 -460 1660 840" role="img" aria-label="水龙卷擦到前排后减速，风眼停在 5.55 米，打不到后排。">
-<defs><pattern id="vGrid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 100V0H100" stroke="#304961" stroke-width="4" fill="none"/></pattern></defs>
+<defs><pattern id="vGrid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 100V0H100" stroke="#304961" stroke-width="4" fill="none"/></pattern><clipPath id="vView"><rect x="-64" y="-442" width="1590" height="708" rx="14"/></clipPath></defs>
 <rect x="-64" y="-442" width="1590" height="708" rx="14" fill="#081a2c"/>
 <rect x="-64" y="-442" width="1590" height="708" rx="14" fill="url(#vGrid)"/>
 <path d="M1100 -427V280" stroke="#a7c1d8" stroke-width="5" stroke-dasharray="14 14"/>
 <g text-anchor="middle" fill="#dbecf6" font-size="55"><text x="0" y="344">0</text><text x="400" y="344">4</text><text x="800" y="344">8</text><text x="1100" y="344">11 米</text><text x="1400" y="344">14</text></g>
 <path d="M0 0H1430" stroke="#aec4d9" stroke-width="5" stroke-dasharray="19 16"/>
-<circle id="vArea" cx="555" cy="0" r="145" fill="#1eafc2" fill-opacity=".28" stroke="#73e6fa" stroke-width="7"/>
+<circle id="vArea" clip-path="url(#vView)" cx="555" cy="0" r="145" fill="#1eafc2" fill-opacity=".28" stroke="#73e6fa" stroke-width="7"/>
 <path d="M-40 -45L23 0 -40 45Z" fill="#95f0d9"/>
 <line id="vTravel" x1="0" y1="0" x2="495" y2="0" stroke="#91f6db" stroke-width="12"/>
 <line id="vBrake" x1="495" y1="0" x2="555" y2="0" stroke="#ffb068" stroke-width="16"/>
@@ -75,96 +77,149 @@
 <g id="vFront" transform="translate(660 -105)"><circle r="52.8" fill="#a3f4ca"/><text y="19">前</text></g>
 <g id="vRear" transform="translate(980 0)"><circle r="52.8" fill="#e2c49f"/><text y="19">后</text></g>
 </g></svg>
-<figcaption>每格 1 米。橙线是刹停距离，蓝圆是停驻后的风区，货柜会挡住伤害，白点是风眼。两个小圆表示投递鲸参与接触判定的范围。风眼最远到达 11 米，风的外沿还能打到更远的敌人。</figcaption>
+<figcaption>每格 1 米。橙线是刹停距离，蓝色为停驻风区，白点是风眼。两个小圆表示投递鲸的接触范围。风眼最远飞 11 米，风的外沿还能打到更远的敌人。画框会裁掉超出边缘的风区，货柜可挡住连到目标的伤害路径。</figcaption>
 </figure>
 <div aria-live="polite" aria-atomic="true">
 <div class="readout"><span>风眼停在 <output id="vStop">5.55 米</output></span><span>前排 <output id="vFrontHit">命中</output></span><span>后排 <output id="vRearHit" data-hit="false">未命中</output></span></div>
 <p id="vReason">风的外沿先碰到前排，风眼再走 0.60 米就停住。横移绕开前排，或让后排走进风区。</p></div>
 <noscript><p>启用 JavaScript 后可以拖动站位。图中展示了前排截停的例子。</p></noscript>
 </section>
-<details><summary>这张图和战斗中的提示怎么算？</summary>
-<p>只算一股主风，风眼与两只投递鲸的中心同高。以普通风为例，风区半径为 1.45 米，再计入投递鲸身体半径 0.88 米的 60%。两者中心相距不超过 1.978 米且中间无遮挡，就能命中。大号风的半径为 2.32 米，相应的接触距离变为 2.848 米。</p>
-<p>图中按每秒 120 次计算直线路径。风眼每次前进 0.15 米，首次碰到可见敌人后最多再走 0.60 米。试试「大号风外沿」，再取消「大号弹」，就能看出同样 11 米的行程为什么有时能打到 13.30 米处的投递鲸。</p>
-<p>战斗中，提示会考虑货柜、黄箱、地面和前排刹停。若风被前排截住，就算准星能看见后面的箱子，风眼也未必碰得到箱子。分叉出来的两股小风各自判断，可能从旁边过去。辅助瞄准会考虑大号主风的半径。提示按当前位置估算，敌人移动、转弯追踪和出手角度都会改变实际结果。</p>
+<details><summary>这张图和实战的停点怎么算？</summary>
+<p>演示只计算一股主风。它和投递鲸的中心同高。未拿大号弹时风区半径为 1.45 米，再计入投递鲸身体半径 0.88 米的 60%。两者中心相距不超过 1.978 米且中间无遮挡，就能命中。一级大号风的半径为 2.175 米，相应的接触距离为 2.703 米。</p>
+<p>图中以每秒 120 次计算直线路径。风眼每步前进 0.15 米，首次碰到可见敌人后最多再走 0.60 米。点击「大号风外沿」，再把大号弹从一级调到零级，就能看出同样 11 米的行程为何有时能打到 13.30 米处的投递鲸。</p>
+<p>实战中，货柜、落地的补给箱、地面和前排都能截停水龙卷。若风被前排截住，就算准星能看见后面的箱子，风眼也未必碰得到箱子。分叉的每股小风各自判断，可能从旁边过去。辅助瞄准会考虑大号主风的半径。敌人移动、每股风各自追踪和出手角度都会改变实际落点。</p>
 </details>
+<h2 id="splitPath">分叉弹先向外画弧，再平行向前</h2>
+<p>赤隼的光弹、双曜的金币和潮汐的水龙卷都能分叉。每级多一束侧弹，最多十束。一次开火只消耗一发弹药，每束侧弹造成武器基础伤害的 35%。</p>
+<dl class="list">
+<dt>刚出手</dt><dd>以开火时的准星方向为中轴，左右对称展开。总束数为奇数时，主弹居中直飞。总束数为偶数时，主弹和第一束侧弹分别从左、右各偏 7° 射出，两束都走弧线。</dd>
+<dt>前 4 米</dt><dd>有偏角的弹体先向两侧分开，边飞边转正。每束按自己从发射点飞过的路程逐渐减小偏角，飞满 4 米时与中轴平行。弧线计入原有射程。</dd>
+<dt>4 米以后</dt><dd>各束保持已经拉开的间距，沿开火时的准星方向继续飞。远处的弹道不再越散越宽，也不会挤回正中。开火后转动镜头不改变这批弹体的方向。</dd>
+<dt>提前碰到目标</dt><dd>沿弧线实际经过的位置判定命中和遮挡。碰到敌人就按武器规则结算，货柜能挡住来弹。每股水龙卷独立刹停，主弹触发的贯穿或弹跳按接触后的方向继续。</dd>
+</dl>
+<h2 id="tracking">分叉以后，每一束追谁？</h2>
+<p>装备追踪弹后，主弹和每束侧弹按各自的发射方向独立找目标。没锁敌时照常画弧或直飞，一旦开始追敌就优先转向目标，无需等满 4 米。附近只有一只敌人时，多束可以汇到一起。两边都有敌人时，侧弹也能拐向不同目标。能否转过去，还要看角度、距离和沿途遮挡。</p>
+<dl class="list">
+<dt>瞄身体</dt><dd>每束默认追身体。敌人露出了白点，子弹也不会自行改追弱点。</dd>
+<dt>瞄白点</dt><dd>开火时准星明确对准弱点，追到这只敌人的弹体才会朝这个弱点修正方向。另选目标时只追身体。只有主弹实际命中弱点才能拿到弱点加成或触发弱点落雷。</dd>
+<dt>角度与遮挡</dt><dd>以每束自己的初始方向为中线，赤隼和双曜向两侧各找 22°，潮汐各找 38°。目标要在前方，且出手处和弹体当前位置都能看见它。距弹体 12.5 米内才开始修正方向，潮汐风眼的飞行总路程仍不超过 11 米。失去目标且没有新目标时，沿最后的方向继续飞，不会重新画弧。子弹不能穿墙。</dd>
+<dt>第一次接触</dt><dd>贯穿和弹跳仍按各自的规则寻找后续目标。潮汐主风和小风各自减速停驻，停下后只打风区里的敌人。</dd>
+</dl>
+<p>追踪弹令本局子弹伤害永久降低 70%。以双曜一级分叉为例，向左 7° 的主币打身体为 37.5 点，向右 7° 的副币打身体为 13.125 点。拿到大号弹后两枚金币一起变大，单次伤害不变。<a href="perks.html#stackLab">切换追踪和大号等级试算</a>。</p>
 <details id="guided"><summary>追踪弹和大号弹怎样影响潮汐？</summary>
-<p>水龙卷基础半径 1.45 米。拿到「大号弹」后增至 2.32 米。主水龙卷打身体的首次伤害提高到 70 点，正面弱点为 115.5 点，之后每次为 45.5 点。遇到推车蟹的外壳还要另算减伤。</p>
-<p>「追踪弹」能让水龙卷在飞行中向附近移动的目标转向。擦到前排就会刹停，此时不再追着后排走。转弯消耗飞行距离，停驻后保持原位。11 米指风眼的行程，边缘仍可能碰到更远的敌人。目标和风眼之间若有货柜挡着，伤害会被挡住。</p>
-<p>追踪主风第一次碰到锁定的敌人时，如果风区确实碰到了它清晰可见的正面弱点，首击伤害额外提高 50%。无其他强化时为 92.4 × 1.5 = 138.6 点。打到身体或背面、擦到另一只敌人、分叉小风和之后的持续伤害都没有这项加成。风停稳后才走进来的敌人也不会吃到这 50%。</p>
-<p>主水龙卷第一次接触时，正面打到白色弱点可以增伤。后续伤害不会反复触发弱点。每股主水龙卷和两侧的小水龙卷分别计算，场上最多同时保留三股主风、左右各两股小风。</p></details>
+<p>潮汐的大号弹每级增加 50% 基础尺寸。主水龙卷半径从 1.45 米增至一级 2.175 米、二级 2.90 米，十级达到 8.70 米，二十级为 15.95 米。大号弹只扩大风区，不增加伤害。无其他强化时，主风首击身体 56 点、正面弱点 92.4 点，后续每次 36.4 点。</p>
+<p>主风和分叉小风各自追踪，第一次碰到敌人就各自刹停。哪怕准星对着后排白点，先碰到的前排也不会自动算弱点。停驻后不会继续追人，贯穿与弹跳不会再找追踪目标。</p>
+<p>一旦选追踪弹，本局子弹伤害永久降低 70%。普通主风首击从 56 点变为 16.8 点，正面弱点为 27.72 点，之后每次为 10.92 点。再拿大号弹，以上数值不变。每股追踪侧风首击 5.88 点，后续每次 3.822 点。持续伤害不重复判定弱点。<a href="perks.html#stackLab">自选等级试算</a>。</p>
+<p>主风和每股分叉小风分别判断刹停与命中。大小风的停驻时间均为 1.05 秒。最多同时保留三股主风，每个分叉方向对应的副弹槽最多两股，超过上限就替换对应最早的一股。只有潮汐能让普通敌人减速，多股风重叠时刷新减速持续时间。</p></details>
 <details><summary>双曜已经瞄准，金币为什么有时没打中？</summary>
-<p>准星表示此刻的方向。金币从左右圆面依次飞出，两枚旋向相反，前 1.15 米内展开到原直径的四倍。以 34 米/秒飞过 14 米约需 0.412 秒，期间敌人可能转向或躲进货柜后。</p>
+<p>准星表示此刻的方向。金币从左右圆面依次飞出，两枚旋向相反。未强化时，前 1.15 米内由原始模型直径的四倍展开到十六倍。大号弹会在此基础上放大金币和首次溅射范围，击退距离不变。以 34 米/秒飞过 14 米约需 0.412 秒，期间敌人可能转向或躲进货柜后。</p>
 <p>赤隼普通光弹飞过同样距离约要 0.085 秒，取得追踪弹后会用约 0.18 秒，留出转向时间。潮汐风眼的速度为 18 米/秒。三种弹体都受遮挡影响。</p></details>
-<h2 id="special">过关后按 V，看当前武器的专属</h2>
+<h2 id="special">三把武器都能拿贯穿和弹跳</h2>
+<p>贯穿弹与弹跳弹都从同一个通用牌池获得。两者各能升到五级，每升一级多打一个目标。贯穿时每次保留上一次 55% 的伤害，弹跳时保留 50%。同一条路径不重复找同一只敌人。下例假定命中身体，无遮挡、无护甲和其他增伤。</p>
 <div class="grid">
-<article><h3>赤隼 · 贯穿弹</h3><p>横移几步，让两个敌人前后排成一线。主弹穿过前排后还能打中后面一个，第二次按 65% 计算，基础伤害 16.9 点。</p></article>
-<article><h3>双曜 · 弹跳金币</h3><p>主币直击后弹向 6 米内最近的另一只可见敌人。只弹一次，第二击按 75% 计算，基础伤害 93.75 点。墙和箱子能挡住金币。只有首次落点有溅射。</p></article>
-<article><h3>潮汐 · 持久风暴</h3><p>主水龙卷多停留 0.6 秒，合计 1.65 秒。打在固定不动的总机身上，换弹时也能继续伤害它。</p></article>
+<article><h3>赤隼 · 把追兵排成一列</h3><p>拿两次贯穿弹，主弹先打 26 点，再沿前方打后排。下一只受 14.3 点，第三只受约 7.87 点。</p></article>
+<article><h3>双曜 · 打散一排再弹向侧面</h3><p>第一枚主币直击 125 点。弹向 6 米内另一只可见敌人时打 62.5 点，第二次弹跳再打 31.25 点。只有初次落点会溅射。</p></article>
+<article><h3>潮汐 · 停下主风，继续打后排</h3><p>首次接触时，主风仍按原规则刹停。一级贯穿可让后排再受 30.8 点伤害。水束与风眼同时碰到同一只敌人，只结算一次初次命中。留在风里仍按 0.25 秒间隔受伤，持续伤害不会再次触发贯穿或弹跳。</p></article>
 </div>
-<p>专属一局只选一次，按 <kbd>1</kbd> 或点击居中的卡片即可。按 <kbd>Esc</kbd> 返回原来的三张通用牌。<a href="perks.html#draftLab">用局号练习</a>。</p>
+<p>同时持有两种牌时，先贯穿再弹跳。转到下一只时继续衰减。<a href="perks.html#stackLab">比较不同等级的每次命中</a>。</p>
 <h2 id="quick">有空位就能按 R，打空自动换</h2>
 <p>还有余弹时，按 <kbd>R</kbd> 就能开始换弹。打空后要先等最后一发的射击间隔结束，随后自动换弹。一次全部装满，过程中仍可移动，飞出去的攻击也能命中。</p>
-<p>换弹时看右下角的倒计时。试用台也显示剩余秒数，暂停页还能查看本次换弹总长。</p>
-<p>拿到相应的强化后，换弹时护刃仍在转，支援机仍能攻击，沿地面移动也能留下火焰脚印。<a href="perks.html#routes">试试换弹时的走位</a>。</p>
+<p>换弹时看准星下方的倒计时，右下角保留武器和弹量。试用台也显示剩余秒数，暂停页还能查看本次换弹总长。</p>
+<p>拿到相应的强化后，换弹时护刃仍在转，支援机和按 <kbd>E</kbd> 放好的炮台仍能攻击，沿地面移动也能留下火焰脚印。<a href="perks.html#routes">试试换弹时的走位</a>。</p>
 <div class="table-wrap"><table><caption>主动计时从按键开始。打空计时从最后一发射出开始，含射击间隔。数值取近似值。</caption><thead><tr><th>武器</th><th>主动换弹</th><th>打空到补满</th><th>有「快速连射」时<br>主动 / 打空到补满</th></tr></thead><tbody>
 <tr><td>赤隼</td><td>1.040 秒</td><td>1.168 秒</td><td>0.884 / 0.984 秒</td></tr>
 <tr><td>双曜</td><td>1.080 秒</td><td>1.430 秒</td><td>0.918 / 1.191 秒</td></tr>
 <tr><td>潮汐</td><td>1.350 秒</td><td>2.050 秒</td><td>1.148 / 1.694 秒</td></tr>
 </tbody></table></div>
-<p>「快速连射」缩短 22% 的射击间隔和 15% 的换弹时间。以潮汐为例，最后一发射出后要等 0.70 × 0.78 + 1.35 × 0.85 秒。装好时，带持久风暴的水龙卷可能还在转。</p>
+<p>「快速连射」缩短 22% 的射击间隔和 15% 的换弹时间。以潮汐为例，最后一发射出后要等 0.70 × 0.78 + 1.35 × 0.85 秒，约 1.694 秒后补满。</p>
 <div class="actions"><a class="button" href="reload.html#lab">拖动时间轴看十种情况</a><a href="level.html#express">看下一关挑战</a></div>
+<h2 id="coinScale">大号弹怎样扩大双曜的溅射范围？</h2>
+<p>三把武器都按同一个倍率放大。每级增加基础尺寸的 50%，最多 20 级。主弹和分叉侧弹一起变大，单发伤害、弹数与击退距离不变。</p>
+<p><strong>双曜的主币在首次落点溅射一次。</strong> 半径等于 2.6 米乘以开火时的大号弹倍率。金币飞行时自然展开，溅射半径只看开火时的强化等级。分叉副币、后续贯穿和弹跳都不会再产生溅射。</p>
+<div class="table-wrap"><table id="coinRanks"><caption>大号弹等级与双曜基础伤害。表内不计追踪、弱点、护甲或其他伤害修正。</caption><thead><tr><th scope="col">大号弹等级</th><th scope="col">三把武器的尺寸倍率</th><th scope="col">主币溅射半径</th><th scope="col">主币直击</th><th scope="col">其他目标各受</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>1 倍</td><td>2.6 米</td><td>125 点</td><td>38 点</td></tr>
+<tr><th scope="row">1</th><td>1.5 倍</td><td>3.9 米</td><td>125 点</td><td>38 点</td></tr>
+<tr><th scope="row">2</th><td>2 倍</td><td>5.2 米</td><td>125 点</td><td>38 点</td></tr>
+<tr><th scope="row">5</th><td>3.5 倍</td><td>9.1 米</td><td>125 点</td><td>38 点</td></tr>
+<tr><th scope="row">10</th><td>6 倍</td><td>15.6 米</td><td>125 点</td><td>38 点</td></tr>
+<tr><th scope="row">20</th><td>11 倍</td><td>28.6 米</td><td>125 点</td><td>38 点</td></tr>
+</tbody></table></div>
+<p>以落点到敌人身体中心的空间距离判定溅射。直击目标不再吃同一次溅射，落点和敌人之间有货柜也不会造成溅射伤害。拿到追踪弹后，每个溅射目标的基础伤害降至 11.4 点，半径不变。</p>
+<h3 id="coverScale">大号弹会更容易撞上集装箱吗？</h3>
+<p>不会。打敌人时用放大后的弹体，判断是否撞到集装箱时用未强化的大小。能从箱边飞过的弹道，拿大号弹后仍然能通过。原本会被箱子挡住的弹道依然会被挡住，放大的部分不能隔墙击中敌人。</p>
+<dl class="list">
+<dt>赤隼</dt><dd>光弹按未强化时的宽度检查货柜边缘，打中敌人的范围随强化变大。</dd>
+<dt>双曜</dt><dd>金币仍会在飞行中自然展开。检查货柜时取同一飞行位置的原始金币大小，判定敌人和溅射时才计入大号弹倍率。</dd>
+<dt>潮汐</dt><dd>风眼遇到货柜时照常停下，风区随强化变宽，货柜后的敌人不会隔墙受伤。</dd>
+</dl>
+<p>即使镜头把挡住角色的货柜暂时切低，弹道仍按原货柜检查遮挡。赤隼和双曜射击落地的<a href="level.html#supply">安卡补给箱</a>时，放大的边缘仍能打中露在外面的箱子，不能隔着货柜开箱。</p>
+<p>分叉加到一级时，两枚金币以准星为中轴，主币向左 7°，副币向右 7°。二级时主币回到中间，两侧各偏 14°。<a href="perks.html#stackLab">拖动分叉和大号等级，查看发射方向</a>。</p>
+<h2 id="exchange">武器卡 · 带着原有强化换装</h2>
+<p>第 2 关起，每关首次击败有 20% 概率掉落另外一把武器的卡片。无尽每波一次机会。靠近到 1.8 米按 <kbd>F</kbd> 领取，单纯走过仍用手上的武器。未领取的卡保留到本关或本波无尽结束。数字键与滚轮不提供战斗换装。</p>
+<div class="table-wrap"><table><caption>扩容每级增加基础弹容 50%。拿到扩容只补入新增加的部分，拾取武器卡则按新弹容装满。</caption><thead><tr><th>武器</th><th>基础</th><th>一级</th><th>二级</th><th>三级</th><th>四级</th></tr></thead><tbody>
+<tr><td>赤隼</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td></tr>
+<tr><td>双曜</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><td>潮汐</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td></tr></tbody></table></div>
+<p>换装结束旧武器的换弹，保留射击冷却、血盾和全部强化。已经出手的主币仍按发射时的倍率溅射，风眼照常停驻。支援机和炮台继续战斗。按原局重试回到开局选择。<a href="balance.html#perklab">同时比较扩容、狂暴和攻速</a>。</p>
 <h2>模型怎么显示剩余弹药？</h2>
 <dl class="list">
-<dt>赤隼</dt><dd>顶部六段灯，每用完三发熄灭一段。还剩一两发时最后一段仍亮。换弹时琥珀色亮点扫过，进度完成后恢复常亮。</dd>
-<dt>双曜</dt><dd>先从左侧发射，右侧金币保留。补一枚时只有左侧长出小金币。两边都空时，左右先后显形，进度结束两盏灯一同亮起。</dd>
-<dt>潮汐</dt><dd>六段环灯，一发对应一段。水龙卷从前端出发，后面的环灯显示余量。换弹点亮的移动光点只表示进度。</dd>
+<dt>赤隼</dt><dd>顶部六段灯，初始弹容时每用完三发熄灭一段。还剩一两发时最后一段仍亮。换弹时琥珀色亮点扫过，进度完成后恢复常亮。</dd>
+<dt>双曜</dt><dd>初始两枚时先从左侧发射，右侧金币保留。补一枚时只有左侧长出小金币。两边都空时，左右先后显形，进度结束两盏灯一同亮起。</dd>
+<dt>潮汐</dt><dd>六段环灯，初始弹容时一发对应一段。水龙卷从前端出发，后面的环灯显示余量。换弹点亮的移动光点只表示进度。</dd>
 </dl>
 <h2 id="push">金币能把敌人推开多远？</h2>
 <p>在第二关，朝满血投递鲸的身体打一枚普通主币。它还活着时，接触点会散开四道金色碎光。透过中间的空隙看它向后移动。<a href="presentation.html#feedback">看命中反馈</a>。</p>
-<p>直击时，仍活着的敌人会在约 0.165 秒内沿金币飞来的方向移动，先快后慢。无遮挡时，跑单仔最多后退 1.15 米，扫码蜂 0.96 米，红蜂 0.78 米，投递鲸 0.55 米，推车蟹 0.32 米。范围伤害把旁边的敌人向外推开，距离约为直击的 32%。</p>
-<p>碰到墙、箱子或边界会先停下。总机固定不动。跑单仔或推车蟹已亮出冲锋预警时，击退不会改变它们的路线，仍要横移躲开。<a href="enemies.html">查敌人动作</a>。</p>
+<p>直击时，仍活着的敌人会在约 0.165 秒内沿金币飞来的方向移动，先快后慢。无遮挡时，跑单仔最多后退 1.15 米，扫码蜂、滑轮仔和双管鸥各 0.96 米，红蜂 0.78 米，投递鲸 0.55 米，破门牛 0.46 米，推车蟹 0.32 米。范围伤害把旁边的敌人向外推开，距离约为直击的 32%。</p>
+<p>碰到墙、箱子或边界会先停下。三位首领固定不动。跑单仔、滑轮仔、推车蟹和破门牛已亮出冲锋预警或正在冲锋时，击退不会改变它们的路线，仍要横移躲开。<a href="enemies.html">查敌人动作</a>。</p>
 <h2 id="rules">开始、换弹和重开</h2>
-<ul><li>大厅按 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 选一把开始，战斗中只用这一把。鼠标转向，左键射击，全程腰射。数字键在选卡时仍然有效。</li>
+<ul><li>大厅按 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 选一把开始，在武器卡附近按 <kbd>F</kbd> 可以换装。鼠标转向，左键射击，全程腰射。数字键在选卡时仍然有效。</li>
 <li>大厅按 <kbd>V</kbd> 可以切换试用，按 <kbd>Enter</kbd> 带当前武器满弹开局。试用时切走会取消尚未完成的换弹，切回时沿用实际余量。</li>
-<li>打完第一波原地选卡，不补弹。进新关时补满。想换武器，先按 <kbd>Esc</kbd> 暂停再按 <kbd>H</kbd> 结束这局、回到大厅。</li></ul>
+<li>选到炮台后，按 <kbd>E</kbd> 在角色正前方 2 米放置。炮台会自行开火，换波和过关保留原位置。</li>
+<li>首波先从常规牌池抽取，再给出流派选择。两次都能重抽。两次选牌、进新关和继续无尽都保留余弹及换弹进度。想在本局换武器，可到武器卡旁按 <kbd>F</kbd>，保留强化并按新武器重算尺寸。</li></ul>
 <div class="actions"><a href="../05-qa/play.html#keys">全部按键</a><a href="presentation.html#feedback">画面与声音</a><a href="perks.html#combo">强化搭配</a><a href="balance.html#pace">战斗预算</a></div>
 <script>
 (()=>{
 'use strict';
 // Same-height fixtures from PixelShift.Direct.VortexScreen, distances in centimetres.
 const scenes={
- front:[105,980,false,false], near:[105,740,false,false], clear:[340,980,false,false],
- wall:[105,980,false,true], edge:[340,1330,true,false]
+ front:[105,980,0,false], near:[105,740,0,false], clear:[340,980,0,false],
+ wall:[105,980,0,true], edge:[340,1330,1,false]
 };
 const $=id=>document.getElementById(id);
 const buttons=document.querySelectorAll('#vScenes button');
 const meters=cm=>(cm/100).toFixed(2)+' 米';
 const step=1800/120, brake=60, maxTravel=1100;
-function predict(offset,distance,heavy,wall){
- const radius=heavy?232:145;
- const reach=radius+88*.6;
- const limit=Math.min(distance,maxTravel);
- // At every allowed offset a segment from the eye to the front whale
- // crosses the optional wall if the whale is within contact distance.
- function entry(x,y,bound){
-  if(y>reach)return Infinity;
-  const first=x-Math.sqrt(reach*reach-y*y);
-  if(first>bound)return Infinity;
-  const eye=Math.min(bound,step*Math.max(1,Math.ceil(first/step)));
-  return (x-eye)**2+y*y<=reach*reach?eye:Infinity;
+function predict(offset,distance,level,wall){
+ const radius=145*(1+level*.5), reach=radius+88*.6, limit=Math.min(distance,maxTravel);
+ // The optional wall spans x=300..1000 cm and y=-65..-45 cm. Large vortices
+ // can touch the front whale around either end, so test the actual sight line.
+ function canSeeFront(x){
+  if(!wall)return true;
+  const x1=x+(660-x)*45/offset,x2=x+(660-x)*65/offset;
+  return Math.max(x1,x2)<300||Math.min(x1,x2)>1000;
  }
- const front=wall?Infinity:entry(660,offset,limit);
- const rear=entry(distance,0,limit);
- const first=Math.min(front,rear);
- const stop=Math.min(limit,first+brake);
- return {radius,stop,start:Math.min(first,stop),frontHit:!wall&&entry(660,offset,stop)<=stop,
-         rearHit:entry(distance,0,stop)<=stop};
+ const first=Math.min(limit,step);
+ let x=first,start=limit,stop=limit,frontHit=false,rearHit=false;
+ for(;;){
+  const front=(660-x)**2+offset**2<=reach*reach&&canSeeFront(x);
+  const rear=distance-x<=reach;
+  if((front||rear)&&!frontHit&&!rearHit){
+   start=x; stop=Math.min(limit,x+brake);
+  }
+  frontHit ||= front; rearHit ||= rear;
+  if(x>=stop)break;
+  x=Math.min(stop,x+step);
+ }
+ return {radius,stop,start,frontHit,rearHit};
 }
 function render(){
  const offset=+$('vOffset').value,distance=+$('vDistance').value;
- const heavy=$('vHeavy').checked,wall=$('vCover').checked;
+ const heavy=+$('vHeavy').value,wall=$('vCover').checked;
  const result=predict(offset,distance,heavy,wall);
  const {radius,start,stop,frontHit,rearHit}=result;
+ const size=heavy+' 级 · 半径 '+(+(radius/100).toFixed(3))+' 米';
+ $('vHeavyText').textContent=size;
+ $('vHeavy').setAttribute('aria-valuetext',size);
  for(const button of buttons){
   const [y,x,big,covered]=scenes[button.dataset.scene];
   button.setAttribute('aria-pressed',String(offset===y&&distance===x&&heavy===big&&wall===covered));
@@ -201,12 +256,12 @@ for(const button of buttons){
  button.onclick=()=>{
   const [y,x,big,covered]=scenes[button.dataset.scene];
   $('vOffset').value=y;$('vDistance').value=x;
-  $('vHeavy').checked=big;$('vCover').checked=covered;
+   $('vHeavy').value=big;$('vCover').checked=covered;
   render();
  };
 }
-for(const id of ['vOffset','vDistance'])$(id).oninput=render;
-for(const id of ['vHeavy','vCover'])$(id).onchange=render;
+for(const id of ['vOffset','vDistance','vHeavy'])$(id).oninput=render;
+$('vCover').onchange=render;
 render();
 })();
 </script>

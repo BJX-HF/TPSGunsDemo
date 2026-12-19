@@ -35,13 +35,13 @@
 <option value="last">赤隼 · 打完最后一发</option>
 <option value="bounce">双曜 · 金币弹向 4 米外的敌人</option>
 <option value="tide">潮汐 · 还有弹药，主动换弹</option>
-<option value="storm">潮汐 · 延长停驻后提前换弹</option>
+<option value="tracking">潮汐 · 追踪主风和换弹</option>
 <option value="dry">潮汐 · 打空六发</option>
 </select><label><input id="fast" type="checkbox"> 快速连射</label><button type="button" id="reset">重置</button></div>
 <p id="setup">双曜第一枚金币飞出后按 R。</p>
 <div class="actions"><label for="distance">飞行距离</label><input type="range" min="2" max="28" step="1" value="14" id="distance"><output id="meters" for="distance"></output></div>
 <div class="numbers" aria-live="polite">
-<div><small>弹药</small><b id="count">1 / 2</b></div><div><small>当前动作</small><b id="status">尚未按 R</b><small id="remaining"></small></div><div><small id="targetlabel">当前目标生命</small><b id="target">115 点</b></div><div><small>换弹进度</small><b id="percent">0%</b></div>
+<div><small>弹药</small><b id="count">1 / 2</b></div><div><small>当前动作</small><b id="status">尚未按 R</b><small id="remaining"></small></div><div><small id="targetlabel">当前目标生命</small><b id="target">210 点</b></div><div><small>换弹进度</small><b id="percent">0%</b></div>
 </div>
 <div class="timeline"><div id="axis"></div><span id="pin"></span></div>
 <input type="range" min="0" max="1000" id="scrub" step="1" value="0" aria-label="拖动查看换弹时间">
@@ -50,39 +50,39 @@
 <p id="explain" aria-live="polite">拖动时间轴或选择上方的时刻。</p>
 <noscript><p>时间轴需要 JavaScript，也可以阅读下方的换弹规则。</p></noscript>
 </section>
-<p class="small">时间从发射算起，按直线距离估算到毫秒。跑单仔和扫码蜂取前三关生命。假定场上还有其他敌人，这一波不会在示例中提前结束。潮汐的距离量到首次接触位置，风眼最多行进 11 米。实机的帧间隔、目标移动和掩体会改变命中时刻。</p>
+<p class="small">时间从发射算起，按直线距离估算到毫秒。跑单仔和扫码蜂取第一关基础生命。假定场上还有其他敌人，这一波不会在示例中提前结束。潮汐的距离量到首次接触位置，追踪示例中目标留在正前方，风眼最多行进 11 米。实机的帧间隔、目标移动和掩体会改变命中时刻。</p>
 <h2 id="timing">有余弹时可以提前开始</h2>
-<p>战斗右下角和试用台会在换弹时显示剩余秒数。用默认的双曜示例试两次「下一步」。按下 <kbd>R</kbd> 时剩 1.08 秒，金币飞到 14 米外命中时剩约 0.73 秒。倒计时走完才补满。打空后的射击间隔单独计算。</p>
+<p>战斗时，准星下方的数字显示剩余秒数，数字下的横条显示换弹进度。试用台也显示剩余时间。用默认的双曜示例试两次「下一步」。按下 <kbd>R</kbd> 时剩 1.08 秒，金币飞到 14 米外命中时剩约 0.73 秒。倒计时走完才补满。打空后的射击间隔单独计算。</p>
 <dl class="list">
 <dt>还剩弹药</dt><dd>只要没装满，按 <kbd>R</kbd> 就开始换弹。示例里统一在发射后 0.060 秒按下。换弹不会改变任何命中的伤害，也不会收回已发出的攻击。</dd>
 <dt>打空了</dt><dd>等最后一发的射击间隔走完，自动换弹。双曜是 0.350 秒加 1.080 秒，潮汐是 0.700 秒加 1.350 秒。按 <kbd>R</kbd> 无法跳过这段间隔。</dd>
-<dt>换弹中</dt><dd>靠近追兵时护刃仍会旋转。沿地面移动还能留下火焰脚印。支援机照常攻击 12 米内最近的可见敌人。这些效果都不消耗弹药。<a href="perks.html#routes">试着选一组搭配</a>。</dd>
+<dt>换弹中</dt><dd>靠近追兵时护刃仍会旋转。沿地面移动还能留下火焰脚印。支援机和按 <kbd>E</kbd> 放好的炮台继续各自攻击可见敌人。这些效果都不消耗弹药。<a href="perks.html#routes">试着选一组搭配</a>。</dd>
 <dt>装满时</dt><dd>换弹进度走完，一次补到上限。双曜从左枚重新开始。战斗中如果一直按住左键，装满后就能接着射击。</dd>
 </dl>
 <h2>同一发攻击，换两个条件试试</h2>
 <div class="grid">
 <article><h3>距离变短</h3><p>把金币的距离从 14 米拖到 2 米。金币会在按键前约 1 毫秒命中。两次主动换弹都在发射后 1.140 秒结束。</p></article>
 <article><h3>勾选快速连射</h3><p>三把武器都能获得这张卡。射击间隔缩短 22%，换弹时间缩短 15%。以双曜为例，主动换弹用 0.918 秒。打空后再加 0.273 秒间隔，合计 1.191 秒。</p></article>
-<article><h3>选持久风暴</h3><p>主水龙卷停留 1.65 秒。示例里，第一关的跑单仔被卷到后留在风中至少 0.25 秒，持续伤害击败了它。即使换弹完成，风还可能留在路口。</p></article>
+<article><h3>比较追踪和普通主风</h3><p>两种主风停稳后都持续 1.05 秒。普通主风命中第一关跑单仔的身体，后续再中三次就能击败它。拿到追踪弹后，主风首击 16.8 点，四次持续伤害合计 43.68 点。换弹期间仍要留意追兵的位置。</p></article>
 </div>
-<details><summary>为什么首波选完卡，弹药还没满？</summary><p>选完第一张卡，仍在同一关，保留剩余弹药与换弹进度。第一波和第二波之间有 0.65 秒，可以趁这段时间按 <kbd>R</kbd>。过完整关进入下一关才直接补满。</p></details>
+<details><summary>换装与过关分别怎样影响换弹？</summary><p>按 F 捡武器卡会结束旧武器的换弹，新武器按当前弹容装满。普通选牌保留余弹与换弹进度，弹匣扩容只补新增弹量。这里的时间轴按基础弹容演示。<a href="balance.html#perklab">试算狂暴和攻速提升</a>。打完前四只和整波十二只的两次选牌后，各有约 0.65 秒空当，可以趁这段时间换弹。进下一关、继续无尽也沿用当前余弹和换弹进度。<a href="level.html#choice">查看连续作战规则</a>。</p></details>
 <div class="actions"><a class="button" href="kit.html#quick">比较三把武器</a><a href="perks.html#draftLab">练习选卡</a><a href="level.html#express">红蜂挑战</a></div>
 <script>
 (()=>{
 'use strict';
 const baseDamage=[26,125,56];
-const bounceScale=.75, tickScale=.65;
+const bounceScale=.5, tickScale=.65, seekingScale=.30;
 const examples={
- left:   {tool:1, ammo:2, hp:115, text:'对满血扫码蜂打出第一枚金币，发射后 60 毫秒按 R。'},
- empty:  {tool:1, ammo:1, hp:115, text:'用最后一枚金币打扫码蜂，等射击间隔结束后自动换弹。'},
- wall:   {tool:1, ammo:2, hp:115, text:'金币撞上货柜。扫码蜂在货柜后方，避开了直击和溅射。'},
- single: {tool:0, ammo:18, hp:90, text:'赤隼打一发跑单仔的身体，主动换弹。'},
- weak:   {tool:0, ammo:18, hp:90, text:'赤隼命中跑单仔的正面弱点，基础伤害乘 1.65。'},
- last:   {tool:0, ammo:1, hp:90, text:'打完赤隼最后一发。距离较远时，自动换弹可能早于命中。'},
- bounce: {tool:1, ammo:2, hp:115, text:'装上弹跳金币。主币先打第一只扫码蜂，再飞 4 米打第二只。两只相隔较远，都没有受到溅射。'},
- tide:   {tool:2, ammo:6, text:'水龙卷先擦到一只跑单仔，随后刹停。换弹时它仍会继续造成伤害。'},
- storm:  {tool:2, ammo:3, text:'拿到持久风暴，主水龙卷停住后再转 1.65 秒。'},
- dry:    {tool:2, ammo:1, text:'射出最后一股水龙卷，等间隔走完再自动换弹。'}
+ left:   {tool:1, ammo:2, hp:210, text:'对满血扫码蜂打出第一枚金币，发射后 60 毫秒按 R。'},
+ empty:  {tool:1, ammo:1, hp:210, text:'用最后一枚金币打扫码蜂，等射击间隔结束后自动换弹。'},
+ wall:   {tool:1, ammo:2, hp:210, text:'金币撞上货柜。扫码蜂在货柜后方，避开了直击和溅射。'},
+ single: {tool:0, ammo:18, hp:136, text:'赤隼打一发跑单仔的身体，主动换弹。'},
+ weak:   {tool:0, ammo:18, hp:136, text:'赤隼命中跑单仔的正面弱点，基础伤害乘 1.65。'},
+ last:   {tool:0, ammo:1, hp:136, text:'打完赤隼最后一发。距离较远时，自动换弹可能早于命中。'},
+ bounce: {tool:1, ammo:2, hp:210, text:'拿到一级弹跳弹。主币先打第一只扫码蜂，再弹向 4 米外的第二只。两只相隔较远，都没有受到溅射。'},
+ tide:   {tool:2, ammo:6, hp:136, text:'水龙卷先擦到一只跑单仔，随后刹停。假设它一直留在风里，换弹时仍会持续受伤。'},
+ tracking:{tool:2, ammo:3, hp:136, text:'拿到追踪弹后，子弹伤害永久降低 70%。主风打中身体，跑单仔一直留在风里。'},
+ dry:    {tool:2, ammo:1, hp:136, text:'射出最后一股水龙卷，等间隔走完再自动换弹。跑单仔一直留在风里。'}
 };
 const pretty=ms=>(ms/1000).toFixed(3)+' 秒';
 function plan(key,meters,fast){
@@ -94,11 +94,11 @@ function plan(key,meters,fast){
  const start=automatic?Math.round([128,350,700][tool]*(fast?.78:1)):60;
  const duration=Math.round([1040,1080,1350][tool]*(fast?.85:1));
  const end=start+duration;
- const damage=key==='wall'?0:+(baseDamage[tool]*(key==='weak'?1.65:1)).toFixed(2);
- const after=water?0:Math.max(0,+(hp-damage).toFixed(2));
+ const damage=key==='wall'?0:+(baseDamage[tool]*(key==='weak'?1.65:key==='tracking'?seekingScale:1)).toFixed(2);
+ const after=Math.max(0,+(hp-damage).toFixed(2));
  const bounced=damage*bounceScale,afterBounce=bounce?Math.max(0,hp-bounced):0;
  const stop=contact+(meters<11?67:0);
- const fade=water?stop+(key==='storm'?1650:1050):0;
+ const fade=water?stop+1050:0;
  const second=contact+Math.round(4000/34);
  const total=Math.max(end,fade,bounce?second:0);
  const points=new Map();
@@ -106,14 +106,19 @@ function plan(key,meters,fast){
  add(0,'按下左键，一次消耗一发。');
  add(start,(automatic?'射击间隔结束，自动换弹。':'按下 R 开始换弹。')+'用时 '+pretty(duration)+'。');
  if(water){
-  const tick=+(damage*tickScale).toFixed(1);
-  add(contact,'主水龙卷首次命中身体，扣掉 '+damage+' 点。跑单仔还剩 '+(90-damage)+' 点生命。');
-  add(contact+250,'持续伤害为 '+tick+' 点，实际扣除剩下的 '+(90-damage)+' 点生命，击败跑单仔。');
+  const tick=+(damage*tickScale).toFixed(2);
+  let left=after;
+  add(contact,'主水龙卷首次命中身体，扣掉 '+damage+' 点。跑单仔还剩 '+left+' 点生命。');
+  for(let t=contact+250;t<fade&&left>0;t+=250){
+   const taken=Math.min(tick,left);
+   left=+(left-taken).toFixed(2);
+   add(t,'持续伤害为 '+tick+' 点，实际扣除 '+taken+' 点。'+(left?'跑单仔还剩 '+left+' 点生命。':'击败跑单仔。'));
+  }
   add(stop,meters===11?'风眼到达 11 米上限，原地停驻。':'风眼最多再走 60 厘米，减速停住。');
-  add(fade,'这股水龙卷消散。');
+  add(fade,'水龙卷消散。'+(left?'跑单仔还剩 '+left+' 点生命。':'跑单仔已被击败。'));
  }else if(damage){
   add(contact,'主弹命中 '+damage+' 点，'+(after?'目标剩 '+after+' 点生命。':'实际扣除 '+hp+' 点，击败扫码蜂。'));
-  if(bounce)add(second,'弹跳金币击中第二只扫码蜂，造成 '+bounced+' 点伤害，它还剩 '+afterBounce+' 点生命。');
+  if(bounce)add(second,'主币弹跳击中第二只扫码蜂，造成 '+bounced+' 点伤害，它还剩 '+afterBounce+' 点生命。');
  }else add(contact,'金币撞在货柜上，敌人生命不变。');
  add(end,'补满 '+capacity+(tool===1?' 枚金币。':' 发。'));
  const phases=Array.from(points.entries()).sort((a,b)=>a[0]-b[0]);
@@ -153,7 +158,7 @@ function show(t){
 }
 function rebuild(){
  const key=$('case').value;
- const water=['tide','storm','dry'].includes(key);
+ const water=['tide','tracking','dry'].includes(key);
  $('distance').max=water?11:28;
  const meters=+$('distance').value;
  $('meters').textContent=meters+' 米';

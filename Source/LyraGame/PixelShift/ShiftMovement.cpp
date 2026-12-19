@@ -1,14 +1,17 @@
 #include "ShiftRules.h"
 #include "ShiftCoin.h"
+#include "ShiftBalance.h"
 
 namespace Shift
 {
+	static constexpr double HeroSpacingSq=110.*110.;
+
 	void FSimulation::PushParcel(FParcel& P,const FVector& Direction,float Strength)
 	{
 		// A dash follows a locked warning line. Do not teleport the actor off
 		// that line for one frame, then snap back to its previous trajectory.
 		if (!P.Alive() || P.Type==EKind::Boss || P.Act==EAct::Lunge) { return; }
-		if (P.Act==EAct::Tell && (P.Type==EKind::Crab || P.Type==EKind::Runner)) { return; }
+		if (P.Act==EAct::Tell && P.IsCharger()) { return; }
 		float Distance=96.f;
 		switch (P.Type)
 		{
@@ -16,6 +19,7 @@ namespace Shift
 			case EKind::Rush: Distance=78.f; break;
 			case EKind::Whale: Distance=55.f; break;
 			case EKind::Crab: Distance=32.f; break;
+			case EKind::Ram: Distance=46.f; break;
 			default: break;
 		}
 		const FVector Vector=Direction.GetSafeNormal2D();
@@ -64,7 +68,7 @@ namespace Shift
 				Step+=Delta.GetSafeNormal2D()*(Personal-Distance)*6;
 			}
 		}
-		if (Desired.IsNearlyZero() && FVector::DistSquared2D(P.Pos,Input.Hero)<110.*110.)
+		if (Desired.IsNearlyZero() && FVector::DistSquared2D(P.Pos,Input.Hero)<HeroSpacingSq)
 		{
 			Step+=(P.Pos-Input.Hero).GetSafeNormal2D()*140;
 		}
@@ -79,9 +83,38 @@ namespace Shift
 
 	void FSimulation::UpdateMob(FParcel& P,float Dt)
 	{
-		P.Age+=Dt;
 		P.SinceHit+=Dt;
 		P.Flash=FMath::Max(0.f,P.Flash-Dt);
+		if (P.FrozenLeft>0)
+		{
+			P.FrozenLeft-=Dt;
+			if (P.FrozenLeft>.00001f) { return; }
+			P.FrozenLeft=0;
+			P.FrostImmunity=3.f;
+			// Resume a locked lane from the actual stop. An attack which already
+			// made contact must not be rearmed by its thaw.
+			if (P.Act==EAct::Lunge)
+			{
+				P.Hop=0;
+				if (P.bHitPlayer)
+				{
+					++P.Shots;
+					P.Action(EAct::Rest,P.Type==EKind::Crab?1.22f:.46f);
+					P.Ready=Balance::Cooldown[int32(P.Type)];
+					return;
+				}
+				P.Origin=P.Pos;
+				P.Action(EAct::Tell,.35f);
+			}
+			if (P.Act==EAct::Tell)
+			{
+				P.Timer=FMath::Max(.35f,P.Timer);
+				Event(EPulse::Telegraph,P.Center(),P.Timer,P.Id,P.Type,P.Target);
+			}
+			return;
+		}
+		P.FrostImmunity=FMath::Max(0.f,P.FrostImmunity-Dt);
+		P.Age+=Dt;
 		const float MovementRate=P.SlowLeft>0?.6f:1.f;
 		P.SlowLeft=FMath::Max(0.f,P.SlowLeft-Dt);
 		P.Timer-=P.Act==EAct::Lunge?Dt*MovementRate:Dt;
@@ -94,9 +127,10 @@ namespace Shift
 		const FType& Data=Kind(P.Type);
 		const bool bBoss=P.Type==EKind::Boss, bCrab=P.Type==EKind::Crab;
 		const bool bRunner=P.Type==EKind::Runner, bWhale=P.Type==EKind::Whale;
-		const bool bBee=P.Type==EKind::Bee || P.Type==EKind::Rush;
-		const bool bFast=bBoss && (BossFlags&2)!=0;
-		const bool bDrop=bWhale || (bBoss && P.Shots%2);
+		const bool bRam=P.Type==EKind::Ram, bSkater=P.Type==EKind::Skater;
+		const bool bBee=P.Type==EKind::Bee || P.Type==EKind::Rush || P.Type==EKind::Fork;
+		const bool bDrop=P.IsDropAttack();
+		const int32 K=int32(P.Type);
 		const FVector Delta=Input.Hero-P.Pos;
 		const float D=Delta.Size2D();
 		const FVector Normal=Delta.GetSafeNormal2D();
@@ -107,72 +141,99 @@ namespace Shift
 		}
 		if (P.Act==EAct::Lunge)
 		{
-			const FVector Proposed=FMath::Lerp(P.Origin,P.Target,P.Progress());
+			// A runner finishes its hop at contact. Continuing along the lane
+			// would put it behind the player for the entire landing recovery.
+			const FVector Previous=P.Pos;
+			const FVector Proposed=bRunner && P.bHitPlayer ? P.Pos : FMath::Lerp(P.Origin,P.Target,P.Progress());
 			const bool bFree=Passable(Proposed,Data.Radius*.83f,Boxes);
 			if (bFree) { P.Pos=Proposed; }
 			P.Hop=bRunner? float(67*FMath::Sin(P.Progress()*PI)) : 0;
-			const bool bReached=FVector::DistSquared2D(Input.Hero,P.Pos)<FMath::Square(bRunner?127.:148.);
-			if (bReached && !P.bHitPlayer && (bCrab || P.Progress()>.40f) && Input.Hero.Z<210 &&
+			const double DistanceSq=FVector::DistSquared2D(Input.Hero,P.Pos);
+			if (!P.bHitPlayer && DistanceSq<FMath::Square(P.ChargeRadius()) && Input.Hero.Z<210 &&
 				Visible(P.Center(),Input.Hero))
 			{
-				Hurt(bCrab?25.f:15.f,P.Type,P.Origin);
-				P.bHitPlayer=true;
+				// At close range the body can reach the player before the damage
+				// window opens. Keep the last clear step without moving the tell.
+				if (bRunner && DistanceSq<HeroSpacingSq) { P.Pos=Previous; }
+				if (!bRunner || P.Progress()>.40f)
+				{
+					Hurt(Balance::AttackDamage[K],P.Type,P.Origin,P.Id);
+					P.bHitPlayer=true;
+				}
 			}
 			if (!bFree || P.Timer<=0)
 			{
 				P.Hop=0;
-				P.Action(EAct::Rest,bCrab?1.48f:.60f);
-				P.Ready=bCrab?2.28f:.92f;
+				++P.Shots;
+				const bool bReturnCharge=bRam && P.Shots%2;
+				P.Action(EAct::Rest,bReturnCharge?.23f:(bCrab?1.22f:.46f));
+				P.Ready=bReturnCharge?.23f:Balance::Cooldown[K];
 				P.Repath=0;
-				if (bCrab) { Event(EPulse::Land,P.Pos+FVector(0,0,16),125,P.Id,P.Type); }
+				if (bCrab || bRam) { Event(EPulse::Land,P.Pos+FVector(0,0,16),125,P.Id,P.Type); }
 			}
+			return;
+		}
+		if (P.Act==EAct::Cast)
+		{
+			TickLowAttack(P);
+			if (P.Timer>0) { return; }
+			++P.Shots;
+			P.Ready=Balance::BossCooldown[int32(P.BossForm)]*((BossFlags&2)?.78f:1.f);
+			P.Action(EAct::Rest,.32f);
 			return;
 		}
 		if (P.Act==EAct::Tell)
 		{
 			if (P.Timer>0) { return; }
-			if (bRunner || bCrab)
+			if (P.IsCharger())
 			{
 				P.bHitPlayer=false;
 				++Stats.Attacks[int32(P.Type)];
-				P.Action(EAct::Lunge,bCrab?.52f:.30f);
-				Event(EPulse::Dash,P.Pos,bCrab?1.f:.45f,P.Id,P.Type);
+				P.Action(EAct::Lunge,bCrab?.49f:bRam?.50f:bSkater?.42f:.28f);
+				Event(EPulse::Dash,P.Pos,(bCrab || bRam)?1.f:.45f,P.Id,P.Type);
 				return;
 			}
-			if (bDrop)
+			if (bBoss)
 			{
-				SpawnDrop(P,P.Target);
-				if (bBoss)
-				{
-					const FVector Offset=FVector::CrossProduct(P.Heading(),FVector::UpVector)*465;
-					SpawnDrop(P,P.Target+Offset);
-					SpawnDrop(P,P.Target-Offset);
-				}
+				BossAttack(P);
+				if (P.Act==EAct::Cast) { return; }
 			}
+			else if (bDrop) { SpawnDrop(P,P.Target); }
 			else
 			{
-				const int32 Fan=bBoss ? (bFast?3:2) : 0;
-				for (int32 i=-Fan;i<=Fan;++i) { SpawnBolt(P,10.5f*i); }
+				if (P.Type==EKind::Fork)
+				{
+					SpawnBolt(P,-6.f);
+					SpawnBolt(P,6.f);
+					P.Turn*=-1.f;
+				}
+				else { SpawnBolt(P,0.f); }
 				Event(EPulse::Bee,P.Core(),0,P.Id,P.Type);
 			}
 			P.Shots++;
-			P.Ready=bBoss ? (bFast?1.16f:1.78f) : (bBee?2.06f:3.58f);
-			P.Action(EAct::Rest,bDrop?.8f:.46f);
+			P.Ready=bBoss?Balance::BossCooldown[int32(P.BossForm)]*((BossFlags&2)?.78f:1.f):Balance::Cooldown[K];
+			P.Action(EAct::Rest,bBoss?.32f:bDrop?.8f:.42f);
 			return;
 		}
 
 		if (bSliding) { return; }
 		P.Yaw=FMath::FixedTurn(P.Yaw,float(Delta.Rotation().Yaw),Dt*(bBoss?95.f:315.f));
 		const bool bCanSee=Visible(P.Center(),Input.Hero);
-		const bool bMelee=bRunner || bCrab;
-		const bool bClose=bRunner? D<259 : (bCrab ? D<1040 : (bBee ? D<2080 : true));
-		if (P.Ready<=0 && bClose && (bCanSee || bBoss || bWhale))
+		const bool bMelee=P.IsCharger();
+		const bool bClose=bRunner?D<342:bCrab?D<1040:bRam?D<1210:bSkater?D<1260:bBee?D<2080:true;
+		if (bSkater && P.Ready<=0 && bClose && bCanSee)
 		{
-			const float Windup=bRunner?.48f:(bCrab?.86f:(bDrop?.61f:(bBoss?.90f:.73f)));
+			FormCharge(P);
+			if (P.Act==EAct::Tell) { return; }
+		}
+		if (!bSkater && P.Ready<=0 && bClose && (!bWhale || Age>=NextWhaleAt) && (bCanSee || bBoss || bWhale))
+		{
+			const float Windup=P.IsLowSweep()?Balance::LowSweepWindup:
+				P.IsShockRing()?Balance::ShockRingWindup:Balance::Windup[K];
 			// Keep the whale's landing close to the position visible at its windup.
-			const float Lead=bMelee?(bCrab?.27f:.13f):(bWhale?.12f:(bDrop?.42f:.70f));
-			const FVector Offset=(HeroVelocity*Lead).GetClampedToMaxSize2D(bMelee?105.f:265.f);
-			FVector AimPoint=Input.Hero+Offset;
+			const float Lead=bMelee?(bRunner?.32f:.29f):(bWhale?.12f:(bDrop?.42f:.70f));
+			const FVector Offset=(HeroVelocity*Lead).GetClampedToMaxSize2D(bMelee?135.f:265.f);
+			FVector AimPoint=(P.IsLowSweep() || P.IsShockRing())?Input.Hero:Input.Hero+Offset;
 			if (bDrop)
 			{
 				AimPoint.X=FMath::Clamp(AimPoint.X,-1770.,1770.);
@@ -186,7 +247,7 @@ namespace Shift
 				{
 					const FVector Axis=(Aim-P.Pos).GetSafeNormal2D();
 					const float Length=float(FVector::Dist2D(Aim,P.Pos));
-					const float Desired=bCrab?1040.f:FMath::Min(Length+30.f,290.f);
+					const float Desired=bCrab?1040.f:bRam?1280.f:FMath::Min(Length+72.f,425.f);
 					const float Free=Runway(P.Pos,Axis,Desired,Data.Radius*.83f);
 					if (Free+65.f<Length || Axis.IsNearlyZero()) { return false; }
 					AimPoint=P.Pos+Axis*Free;
@@ -202,13 +263,14 @@ namespace Shift
 				P.Yaw=(AimPoint-P.Pos).Rotation().Yaw;
 				P.NoProgress=0;
 				P.Action(EAct::Tell,Windup);
+				if (bWhale) { NextWhaleAt=Age+(Room<3?Windup+Balance::DropFlight+.34f:1.15f); }
 				Event(EPulse::Telegraph,P.Center(),Windup,P.Id,P.Type,P.Target);
 				return;
 			}
 		}
 		if (bBoss) { return; }
 		FVector Desired=FVector::ZeroVector;
-		const bool bSeek=bRunner || bCrab || (bBee && !bCanSee) || D>1620;
+		const bool bSeek=bMelee || (bBee && !bCanSee) || D>1620;
 		if (bSeek)
 		{
 			if (P.Repath<=0 || FVector::DistSquared2D(P.Pos,P.Waypoint)<FMath::Square(20.))

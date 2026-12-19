@@ -11,6 +11,8 @@ namespace ShiftPressureTests
 	static void Duel(FSimulation& S,EKind Type,FVector Pos,FVector Hero)
 	{
 		S.Start(78311,ETool::Falcon);
+		S.Pending.Reset();
+		S.bDisableSupplies=true;
 		S.Input.Hero=Hero;
 		S.Boxes.Reset();
 		S.Mobs.Reset();

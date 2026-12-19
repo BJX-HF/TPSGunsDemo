@@ -52,7 +52,7 @@ namespace Shift
 		if (FMath::Abs(P.X)>1800-Radius || FMath::Abs(P.Y)>1600-Radius) { return false; }
 		for (const auto& Box : Walls)
 		{
-			if (Box.Active() && FMath::Abs(P.X-Box.Center.X)<=Box.Half.X+Radius &&
+			if (Box.Active() && !Box.bSharedGround && FMath::Abs(P.X-Box.Center.X)<=Box.Half.X+Radius &&
 				FMath::Abs(P.Y-Box.Center.Y)<=Box.Half.Y+Radius) { return false; }
 		}
 		return true;
@@ -86,7 +86,7 @@ namespace Shift
 			float Hit=0;
 			for (const FBlock& Box : Boxes)
 			{
-				if (TraceBlock(X,Y,Box,FMath::Max(0.f,Radius-.5f),Hit)) { return false; }
+				if (!Box.bSharedGround && TraceBlock(X,Y,Box,FMath::Max(0.f,Radius-.5f),Hit)) { return false; }
 			}
 			return true;
 		};
@@ -96,7 +96,7 @@ namespace Shift
 		Nodes.Add(Goal);
 		for (const auto& B : Boxes)
 		{
-			if (!B.Active()) { continue; }
+			if (!B.Active() || B.bSharedGround) { continue; }
 			for(int32 X : {-1,1}) for(int32 Y : {-1,1})
 			{
 				const FVector Corner(B.Center.X+X*(B.Half.X+Radius+12),B.Center.Y+Y*(B.Half.Y+Radius+12),50);
@@ -171,18 +171,35 @@ namespace Shift
 		return FMath::Max(0.f,float(T-Len));
 	}
 
-	FPick FSimulation::Intersect(const FVector& From,const FVector& Dir,float Range,float Padding,bool bCamera,
+	FPick FSimulation::Intersect(const FVector& From,const FVector& Dir,float Range,FShotRadii Radii,bool bCamera,
 		const FFlight* Flight) const
 	{
 		FPick Out;
 		Out.Distance=Range;
 		if (Dir.Z<-.00001 && From.Z>0) { Out.Distance=FMath::Min(Out.Distance,float(-From.Z/Dir.Z)); }
 		const FVector End=From+Dir*Out.Distance;
+		// An enlarged edge may reach a target long before the centre reaches
+		// cover. Check the path from the actual contact, including cutaway cargo.
+		const auto Exposed=[&](float Distance,const FVector& Target,int32 Ignore=INDEX_NONE)
+		{
+			if (Radii.Target<=Radii.Cargo) { return true; }
+			const FVector Contact=From+Dir*Distance;
+			float T=0;
+			for (int32 I=0;I<Boxes.Num();++I)
+			{
+				if (I!=Ignore && TraceBlock(Contact,Target,Boxes[I],0,T)) { return false; }
+			}
+			return true;
+		};
 		for (int32 i=0;i<Boxes.Num();++i)
 		{
 			float Distance=0;
-			if (bCamera && Boxes[i].bCameraCut) { continue; }
-			if (TraceBlock(From,End,Boxes[i],Padding,Distance) && Distance<Out.Distance)
+			const FBlock& Box=Boxes[i];
+			if (bCamera && Box.bCameraCut) { continue; }
+			const bool bSupply=Box.Supply!=ESupply::None;
+			const float Padding=bSupply?Radii.Target:Radii.Cargo;
+			if (TraceBlock(From,End,Box,Padding,Distance) && Distance<Out.Distance &&
+				(!bSupply || Exposed(Distance,Box.Center,i)))
 			{
 				Out.Distance=Distance;
 				Out.Box=i;
@@ -196,7 +213,7 @@ namespace Shift
 			const FVector Center=P.Center();
 			// Two overlapping lobes follow the actual bob and hop. Empty air above the body
 			// is excluded even on the tall-eared runner.
-			const float R=Spec.Radius+Padding;
+			const float R=Spec.Radius+Radii.Target;
 			const bool bBoss=P.Type==EKind::Boss;
 			const bool bRunner=P.Type==EKind::Runner;
 			float Body=SphereAlong(From,Dir,Center,R);
@@ -205,31 +222,32 @@ namespace Shift
 				Body=FMath::Min(Body,SphereAlong(From,Dir,Center+FVector(0,0,bBoss?95:30),R*(bBoss?.78f:.82f)));
 			}
 			const bool bFront=FVector::DotProduct(P.Heading(),-Dir)>.04;
-			const float Core=bFront ? SphereAlong(From,Dir,P.Core(),Spec.Core+Padding*.6f) : FLT_MAX;
+			const float Core=bFront ? SphereAlong(From,Dir,P.Core(),Spec.Core+Radii.Target*.6f) : FLT_MAX;
 			const float Dist=FMath::Min(Body,Core);
-			if (Dist<Range && (Dist<Out.Distance || (Dist==Out.Distance && Out.Box==INDEX_NONE)))
+			if (Dist<Range && (Dist<Out.Distance || (Dist==Out.Distance && Out.Box==INDEX_NONE)) && Exposed(Dist,Center))
 			{
 				Out.Distance=Dist;
 				Out.Mob=i;
 				Out.Box=INDEX_NONE;
-				Out.bCore=Core<FLT_MAX && Core<=Dist+R;
+				// A homing path or enlarged hit volume cannot turn a body lock into a critical.
+				Out.bCore=Core<FLT_MAX && Core<=Dist+R &&
+					(!Flight || !Flight->bSeeking || Flight->CoreTarget==P.Id);
 			}
 		}
 		Out.Point=From+Dir*Out.Distance;
 		return Out;
 	}
 
-	FPick FSimulation::PierceBehind(const FFlight& Flight,float Range,float Padding) const
+	FPick FSimulation::PierceBehind(const FFlight& Flight,float Range,FShotRadii Radii) const
 	{
 		const FVector& From=Flight.PiercePoint;
 		const FVector Forward=Flight.Velocity.GetSafeNormal();
-		const FPick Straight=Intersect(From,Forward,Range,Padding,false,&Flight);
+		const FPick Straight=Intersect(From,Forward,Range,Radii,false,&Flight);
 		if (Straight.Mob>=0) { return Straight; }
 
-		// A glancing hit may redirect the flash into the back row. Test the full
-		// width against cover again, including when aiming at a hovering parcel.
+		// A redirected follow-up keeps the same target and cargo radii.
 		FPick Best=Straight;
-		double BestAlignment=FMath::Cos(FMath::DegreesToRadians(Flight.bSeeking?35.:24.));
+		double BestAlignment=FMath::Cos(FMath::DegreesToRadians(24.));
 		const float Reach=FMath::Min(Range,1200.f);
 		for (int32 Index=0;Index<Mobs.Num();++Index)
 		{
@@ -240,7 +258,7 @@ namespace Shift
 			const FVector Direction=Delta.GetSafeNormal();
 			const double Alignment=FVector::DotProduct(Direction,Forward);
 			if (Alignment<BestAlignment) { continue; }
-			const FPick Candidate=Intersect(From,Direction,Reach,Padding,false,&Flight);
+			const FPick Candidate=Intersect(From,Direction,Reach,Radii,false,&Flight);
 			if (Candidate.Mob!=Index) { continue; }
 			if (Alignment==BestAlignment && Best.Mob>=0 &&
 				(Candidate.Distance>Best.Distance || (Candidate.Distance==Best.Distance && P.Id>Mobs[Best.Mob].Id))) { continue; }
@@ -269,8 +287,10 @@ namespace Shift
 		struct FProfile { double Back,Front,Side,Height; };
 		static constexpr FProfile Profiles[]={
 			{90,46,67,158}, {107,50,115,120}, {135,89,136,202},
-			{98,95,135,181}, {139,144,317,518}, {107,50,115,120}
+			{98,95,135,181}, {139,144,317,518}, {107,50,115,120},
+			{62,50,62,116}, {75,69,102,160}, {110,108,126,224}
 		};
+		static_assert(UE_ARRAY_COUNT(Profiles)==KindCount);
 		const FProfile& Size=Profiles[int32(P.Type)];
 		const FBlock Hull={FVector((Size.Front-Size.Back)*.5,0,Size.Height*.5),
 			FVector((Size.Front+Size.Back)*.5,Size.Side,Size.Height*.5),-1.f};
@@ -289,9 +309,20 @@ namespace Shift
 
 	FVector FSimulation::SweepAxis(const FPick& Hit) const
 	{
-		const FVector Point=Mobs.IsValidIndex(Hit.Mob)?Mobs[Hit.Mob].Center():Hit.Point;
+		// An even fan is centred on the crosshair, including a graze on the
+		// side of a large enemy. Do not snap both rays towards its centre.
+		const FVector Point=SplitCount()%2==0 && Mobs.IsValidIndex(Hit.Mob)?Mobs[Hit.Mob].Center():Hit.Point;
 		const FVector Direction=(Point-Input.Origin).GetSafeNormal();
 		return Direction.IsNearlyZero()?Input.Ray:Direction;
+	}
+
+	float FSimulation::SweepReach(const FPick& Hit,const FVector& From) const
+	{
+		// The surface on the centre line can lie between the two winds.
+		// Let each ray test its own obstruction, including the edge of a crate.
+		if (SplitCount()>0 && Hit.Box!=INDEX_NONE) { return SweepRange; }
+		const FVector Goal=Mobs.IsValidIndex(Hit.Mob)?Mobs[Hit.Mob].Center():Hit.Point;
+		return FMath::Min(SweepRange,float(FVector::Distance(From,Goal)));
 	}
 
 	// Predict the straight path at the current positions. Skip empty space analytically,
@@ -347,18 +378,17 @@ namespace Shift
 	{
 		if (BetweenHeroAndCamera(P) || !Visible(Input.Hero+FVector(0,0,33),Input.Origin)) { return false; }
 		const FPick Pick=Aim();
-		const FVector Axis=SweepAxis(Pick);
-		const FVector Point=Mobs.IsValidIndex(Pick.Mob)?Mobs[Pick.Mob].Center():Pick.Point;
-		const float Reach=FMath::Min(SweepRange,float(FVector::Distance(Input.Origin,Point)));
-		const float Scale=Has(EPerk::HeavyShot)?HeavyScale:1.f;
-		if (InWave(P,Input.Origin,Axis,Reach,Scale)) { return true; }
-		if (!Has(EPerk::SplitShot)) { return false; }
-		for (const float Angle:{-SplitAngle,SplitAngle})
+		return InWaveFan(P,SweepAxis(Pick),SweepReach(Pick,Input.Origin),&Pick);
+	}
+
+	bool FSimulation::InWaveFan(const FParcel& P,const FVector& Axis,float Reach,const FPick* Pick) const
+	{
+		if (!P.Alive() || FVector::DotProduct(P.Center()-Input.Origin,Axis)<0.) { return false; }
+		if (SplitCount()==0 && !Has(EPerk::SeekingShot))
 		{
-			const FVector Side=Axis.RotateAngleAxis(Angle,FVector::UpVector);
-			if (InWave(P,Input.Origin,Side,Reach,Scale*SideWaveScale)) { return true; }
+			return InWave(P,Input.Origin,Axis,Reach,ProjectileScale());
 		}
-		return false;
+		return PredictVortex(&P,INDEX_NONE,Input.Origin,Axis,Reach,Pick);
 	}
 
 	bool FSimulation::CanReachBox(const FPick& B) const
@@ -368,8 +398,13 @@ namespace Shift
 		const FVector Anchor=Input.Hero+FVector(0,0,33);
 		const FVector From=Visible(Anchor,Input.Origin)?Input.Origin:Anchor;
 		const FVector To=B.Point-From;
+		if (SplitCount()>0)
+		{
+			const FVector Axis=From.Equals(Input.Origin)?SweepAxis(B):To.GetSafeNormal();
+			return PredictVortex(nullptr,B.Box,From,Axis,SweepRange,nullptr);
+		}
 		const float Distance=float(To.Size());
-		const float Radius=VortexBaseRadius*(Has(EPerk::HeavyShot)?HeavyScale:1.f);
+		const float Radius=VortexBaseRadius*(ProjectileScale());
 		return Distance<=SweepRange && VortexStop(*this,From,To.GetSafeNormal(),Distance,Radius)>=Distance;
 	}
 
@@ -380,9 +415,15 @@ namespace Shift
 		// When walking into a wall the hand can be inside it. Test the short arm segment first.
 		if (!Visible(Anchor,Input.Origin))
 		{
-			return Intersect(Anchor,Offset.GetSafeNormal(),Offset.Size()+1);
+			FPick Contact=Intersect(Anchor,Offset.GetSafeNormal(),Offset.Size()+1);
+			if (Contact.Mob>=0 && Contact.bCore)
+			{
+				const FPick Camera=Intersect(Input.View,Input.Ray,6800,{},true);
+				Contact.bAimedCore=Camera.Mob==Contact.Mob && Camera.bCore;
+			}
+			return Contact;
 		}
-		const FPick Camera=Intersect(Input.View,Input.Ray,6800,0,true);
+		const FPick Camera=Intersect(Input.View,Input.Ray,6800,{},true);
 		FVector ToAim=Camera.Point-Input.Origin;
 		if (FVector::DotProduct(Input.Ray,ToAim)<-5 && Camera.Mob<0)
 		{
@@ -392,7 +433,9 @@ namespace Shift
 		const FPick Line=Intersect(Input.Origin,ToAim.GetSafeNormal(),ToAim.Size()+120);
 		if (Camera.Mob>=0 && Line.Mob==Camera.Mob)
 		{
-			FPick Resolved=Line; Resolved.bCore=Camera.bCore; return Resolved;
+			FPick Resolved=Line;
+			Resolved.bAimedCore=Resolved.bCore=Camera.bCore;
+			return Resolved;
 		}
 		return Line;
 	}
@@ -430,14 +473,14 @@ namespace Shift
 		// can hide the target even when neither segment crosses a solid crate.
 		const FVector Spot=Current==ETool::Tide ? Centre : P.Core();
 		const FVector ToSpot=Spot-Input.View;
-		const FPick Camera=Intersect(Input.View,ToSpot.GetSafeNormal(),6800,0,true);
+		const FPick Camera=Intersect(Input.View,ToSpot.GetSafeNormal(),6800,{},true);
 		if (Camera.Mob!=Index) { return nullptr; }
 		const FVector ToAim=Camera.Point-Input.Origin;
 		if (Current==ETool::Tide)
 		{
 			const FVector Delta=Centre-Input.Origin;
-			const float Scale=Has(EPerk::HeavyShot)?HeavyScale:1.f;
-			return InWave(P,Input.Origin,Delta.GetSafeNormal(),float(Delta.Size()),Scale) ? &P : nullptr;
+			const FVector Axis=(SplitCount()%2?ToAim:Delta).GetSafeNormal();
+			return InWaveFan(P,Axis,float(Delta.Size())) ? &P : nullptr;
 		}
 		const FPick Line=Intersect(Input.Origin,ToAim.GetSafeNormal(),ToAim.Size()+120);
 		return Line.Mob==Index ? &P : nullptr;

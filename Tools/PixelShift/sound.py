@@ -13,6 +13,8 @@ from pathlib import Path
 import wave
 
 import numpy as np
+import impact_audio
+import story_audio
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -87,6 +89,9 @@ MUSIC = [
     Cue("Overtime", "最后一车", 24 * 240 / 144, -18, .25, .31,
         "退货总闸 · 低音反复催动同一组三音。中间改用半拍速感，结尾用短鼓填回到第一拍。", 144),
 ]
+EFFECTS += impact_audio.extra_cues(Cue)
+STORY_START = len(EFFECTS)
+EFFECTS += story_audio.extra_cues(Cue)
 CUES = EFFECTS + MUSIC
 
 
@@ -146,6 +151,8 @@ def tap(t, f):
 
 
 def sound(cue):
+    if cue.name in story_audio.KEYS:
+        return story_audio.samples(cue)
     track = np.zeros(cue.frames)
     rng = np.random.default_rng(701 + sum(ord(c) * (i + 1) for i, c in enumerate(cue.name)))
 
@@ -179,35 +186,8 @@ def sound(cue):
             air(at + delay, .035, 770, 3730, weight * level * .12)
 
     name = cue.name
-    if name == "Staple":
-        sweep(0, .087, 340, 95, 1.1, 13., .26, .0009)
-        air(.001, .046, 280, 1800, .35, .001, 8)
-        block(0, 341, .89, .061)
-        block(.003, 1363, .54, .033)
-        sweep(.004, .067, 246, 167, .44)
-        air(.001, .042, 1400, 5200, .13)
-        block(.037, 842, .34, .048)
-        block(.043, 1701, .18, .037)
-    elif name == "Launch":
-        sweep(0, .206, 212, 68, 1.18, 8., .31, .001)
-        air(0, .086, 500, 3360, .33, .002, 7)
-        block(0, 218, .74)
-        for at, freq in [(0, 166), (.037, 224)]:
-            sweep(at, .162, freq * .57, freq * 1.66, .62, 1.9, .45, .006, 24)
-            sweep(at + .023, .141, freq * 2.6, freq * 1.8, .21, 2.5, .25, .003, 16)
-        block(.046, 755, .38)
-        air(.021, .21, 260, 2270, .11, .027)
-        chime(.092, 76, .162, .10)
-    elif name == "Puff":
-        sweep(.001, .158, 370, 74, .93, 7., .42, .001)
-        air(0, .099, 510, 2820, .33, .001, 11)
-        air(0, .292, 105, 890, .52, .006, 3.3)
-        air(.004, .216, 960, 3820, .22, .018, 5.2)
-        sweep(.001, .222, 258, 87, 1.07, 4., .16, .002, 13)
-        sweep(.012, .262, 110, 310, .44, 3.5, .19, .034, 17)
-        for i, at in enumerate((.019, .081, .163)):
-            sweep(at, .091, 287+83*i, 745+145*i, .27-.048*i, 12, .07, .004)
-            air(at+.014, .132, 590+235*i, 2160+516*i, .17-.03*i, .012, 4)
+    if name in impact_audio.KEYS:
+        impact_audio.strike(name,put,air,sweep,block,chime,flurry,time,shape)
     elif name == "ClickIn":
         air(0, .081, 960, 4400, .16, .032, 1.3)
         for i in range(3):
@@ -229,28 +209,6 @@ def sound(cue):
         sweep(.01, .118, 266, 510, .23, 1.7, .14, .028)
         block(.086, 366, .67, .065)
         block(.091, 811, .34)
-    elif name == "Hit":
-        sweep(0, .085, 680, 92, 1.33, 19., .36, .0007)
-        sweep(.004, .082, 255, 130, .52, 11, .24, .001)
-        air(.001, .049, 930, 4280, .43, .001, 15)
-        block(0, 550, .66, .053)
-        block(.002, 1715, .39, .034)
-        air(0, .041, 600, 3400, .17)
-        sweep(.005, .062, 332, 196, .47)
-    elif name == "Core":
-        sweep(0, .098, 413, 94, .85, 14., .21, .001)
-        air(.001, .074, 1310, 4740, .32, .001, 19)
-        chime(.035, 94, .109, .31, .38)
-        block(0, 681, .7)
-        chime(.001, 86, .108, .45, .52)
-        chime(.023, 90, .082, .18)
-        air(0, .035, 930, 4390, .13)
-    elif name == "Arc":
-        for i, at in enumerate((0., .018, .051, .119)):
-            strength = (1., .67, .88, .59)[i]
-            air(at, .053, 1150, 4730, .32*strength, .0008, 21)
-            sweep(at, .066, 1570+300*i, 267+52*i, .75*strength, 18, .09, .001, 57)
-        sweep(.086, .125, 358, 862, .49, 8, .23, .003, 33)
     elif name == "Blast":
         sweep(.001, .364, 219, 51, 1., 6.5, .33, .002)
         sweep(.019, .248, 280, 104, .54, 10, .21, .004, 24)
@@ -307,10 +265,6 @@ def sound(cue):
         air(0, .107, 290, 1710, .26, .006, 5)
         sweep(.001, .073, 281, 437, .68, 8., .07, .008)
         sweep(.042, .076, 365, 622, .41, 9., .04, .005)
-    elif name == "Pop":
-        sweep(0, .115, 425, 131, .69, 3.6, .32)
-        flurry(.003, [(0, 287, .82), (.023, 514, .67), (.048, 731, .45),
-                      (.095, 431, .37), (.153, 841, .24)], 1.)
     elif name == "Crush":
         air(0, .145, 530, 3600, .32)
         air(.017, .306, 87, 690, .28, .018)
@@ -957,7 +911,8 @@ UE 音量 {cue.low:.2f}–{cue.high:.2f}　<a href="{link(cue)}">{cue.name}.wav<
                 f"<td>{m.width:.2f} dB</td></tr>")
 
     sections = (("攻击与换弹", 0, 7), ("击中、拆箱与生存", 7, 13),
-                ("行动信号与预告", 13, 19), ("开局、强化和结算", 19, 26), ("武器专属与强化反馈", 26, len(EFFECTS)))
+                ("行动信号与预告", 13, 19), ("开局、强化和结算", 19, 26), ("武器与强化反馈", 26, STORY_START),
+                ("VR 连接与剧情对话", STORY_START, len(EFFECTS)))
     gallery = "".join(
         f'<h3>{title}</h3><div class="grid clips">' +
         "".join(effect(cue) for cue in EFFECTS[first:last]) + "</div>"

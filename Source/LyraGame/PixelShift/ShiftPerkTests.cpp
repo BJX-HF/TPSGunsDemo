@@ -12,6 +12,8 @@ namespace ShiftPerkTests
 	{
 		FSimulation S;
 		S.Start(710014,ETool::Falcon);
+		S.Pending.Reset();
+		S.bDisableSupplies=true;
 		S.Mobs.Reset();
 		S.Boxes.Reset();
 		S.Events.Reset();
@@ -56,6 +58,7 @@ namespace ShiftPerkTests
 	bool FOrbitContact::RunTest(const FString&)
 	{
 		FSimulation S=Stage(EPerk::Orbit);
+		S.ExtraRanks[int32(EPerk::Orbit)]=1;
 		Place(S,148,0);
 		Place(S,-148,0);
 		Place(S,285,0);
@@ -105,7 +108,7 @@ namespace ShiftPerkTests
 			const FFeedback* Hit=Find(*Sim,EPerkSource::Trail);
 			TestTrue(TEXT("the footprint and impact refer to the same location and lifetime"),Hit &&
 				Hit->EffectId==Patch.Id && Hit->End.Equals(Patch.Pos,.01) &&
-				Hit->EffectTime>=Patch.Born && Hit->EffectTime<Patch.Born+TrailDuration);
+				Hit->EffectTime>=Patch.Born && Hit->EffectTime<Patch.Born+Sim->TrailLifetime());
 			TestTrue(TEXT("ground fire hits now but not through a wall or in the air"),
 				Sim->Mobs[0].HP==878.f && Sim->Mobs[2].HP==900.f && Sim->Mobs[3].HP==900.f);
 			TestEqual(TEXT("larger footprints can hit lateral targets"),Sim->Mobs[1].HP,Sim==&Heavy?878.f:900.f);
@@ -115,17 +118,203 @@ namespace ShiftPerkTests
 			Run(*Sim,22);
 			TestEqual(TEXT("one further tick"),Sim->Mobs[0].HP,856.f);
 			Run(*Sim,160);
+			TestTrue(TEXT("the patch still burns after the old 1.5 second cutoff"),!Sim->FirePatches.IsEmpty());
+			Run(*Sim,180);
 			TestTrue(TEXT("fire expires without leaving a slow"),Sim->FirePatches.IsEmpty() && Sim->Stats.SlowHits==0);
 		}
-		for (int32 Step=0;Step<25;++Step)
+		for (int32 Step=0;Step<105;++Step)
 		{
 			S.Input.Hero.X=Step%2?170:85;
 			Run(S);
 		}
-		TestEqual(TEXT("finite footprint budget"),S.FirePatches.Num(),18);
+		TestEqual(TEXT("finite footprint budget"),S.FirePatches.Num(),96);
 		S.Enter(CampaignRooms);
 		TestTrue(TEXT("a new endless wave keeps the perk but clears previous fire"),
 			S.FirePatches.IsEmpty() && S.Has(EPerk::Trail) && S.IsEndless());
+		return true;
+	}
+
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FOrbitRanks,"PixelShift.Perks.OrbitRanks",Flags)
+	bool FOrbitRanks::RunTest(const FString&)
+	{
+		for (int32 Level=1;Level<=6;++Level)
+		{
+			FSimulation S=Stage(EPerk::Orbit);
+			S.ExtraRanks[int32(EPerk::Orbit)]=Level-1;
+			for (int32 I=0;I<Level;++I)
+			{
+				const FVector Point=FRotator(0,360.*I/Level,0).Vector()*148.;
+				Place(S,Point.X,Point.Y);
+			}
+			Run(S);
+			TestTrue(TEXT("each additional blade can make an independent contact on the same step"),
+				S.OrbitCount()==Level && S.Stats.OrbitHits==Level && S.Stats.OrbitDamage==38.f*Level);
+			for (const FParcel& P:S.Mobs)
+			{
+				TestEqual(TEXT("one opening cut per target"),P.HP,862.f);
+				TestEqual(TEXT("retouch spacing follows blade count"),P.NextOrbitHit-S.Age,FMath::Min(.45f,1.08f/Level),.0001f);
+			}
+			Run(S,12);
+			TestEqual(TEXT("overlapping blades do not damage every frame"),S.Stats.OrbitHits,Level);
+			Run(S,144/Level);
+			TestTrue(TEXT("the next pass can hit even at maximum blade count"),S.Stats.OrbitHits>=Level*2);
+		}
+		return true;
+	}
+
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTrailRanks,"PixelShift.Perks.TrailRanks",Flags)
+	bool FTrailRanks::RunTest(const FString&)
+	{
+		for (int32 Level=1;Level<=5;++Level)
+		{
+			const float Time=3.f+.5f*(Level-1), Damage=22.f+8.f*(Level-1), Radius=86.f+14.f*(Level-1);
+			FSimulation S=Stage(EPerk::Trail);
+			S.ExtraRanks[int32(EPerk::Trail)]=Level-1;
+			// Ground contact includes half of the whale's 88 cm body radius.
+			Place(S,85,Radius+43,2000);
+			Place(S,85,Radius+45,2000);
+			Run(S);
+			S.Input.Hero.X=85;
+			Run(S);
+			if (!TestTrue(TEXT("each rank lays one patch with its own range and lifetime"),
+				S.FirePatches.Num()==1 && S.FirePatches[0].Radius==Radius && S.TrailLifetime()==Time)) { return false; }
+			TestTrue(TEXT("the real contact edge advances 14 cm per rank"),
+				S.Mobs[0].HP==2000.f-Damage && S.Mobs[1].HP==2000.f);
+			Run(S,44);
+			TestEqual(TEXT("the second tick gains the same eight damage per rank"),S.Stats.TrailDamage,Damage*2);
+			Run(S,FMath::RoundToInt(Time*120.f)-47);
+			TestTrue(TEXT("the patch is still dangerous just before expiry"),S.FirePatches.Num()==1 && S.Stats.TrailHits>2);
+			S.Mobs[1].Pos.Y=0;
+			Run(S);
+			TestEqual(TEXT("stepping onto the last live frame deals a real hit"),S.Mobs[1].HP,2000.f-Damage);
+			Run(S,3);
+			const float FinalDamage=S.Stats.TrailDamage;
+			Run(S,46);
+			TestTrue(TEXT("between three and five seconds the patch fully expires"),
+				S.FirePatches.IsEmpty() && S.Stats.TrailDamage==FinalDamage);
+			S.Owned.Add(int32(EPerk::HeavyShot));
+			S.ExtraRanks[int32(EPerk::HeavyShot)]=MaxHeavy-1;
+			TestEqual(TEXT("heavy size synergy applies only once"),S.TrailRadius(),1.5f*Radius);
+		}
+		return true;
+	}
+
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTurretDeployment,"PixelShift.Perks.TurretDeployment",Flags)
+	bool FTurretDeployment::RunTest(const FString&)
+	{
+		FSimulation S=Stage(EPerk::Turret);
+		S.Room=1;
+		Place(S,1400,1200,5000);
+		Run(S,12);
+		TestTrue(TEXT("ownership and movement alone do not install a turret"),S.Turrets.IsEmpty());
+		S.Input.Ray=FVector(0,.8,-.6);
+		if (!TestTrue(TEXT("E projects exactly two meters forward on the floor"),
+			S.DeployTurret() && S.Turrets.Num()==1 && S.Turrets[0].Pos.Equals(FVector(0,200,0),.01) &&
+			FMath::IsNearlyEqual(S.DeployWait(),.85f))) { return false; }
+		const FTurret First=S.Turrets[0];
+		S.Input.Ray=FVector::ForwardVector;
+		TestFalse(TEXT("a valid site cannot bypass cooldown"),S.DeployTurret());
+		Run(S,104);
+		S.Input.Ray=FVector::RightVector;
+		S.Input.Hero.X=149;
+		TestFalse(TEXT("turrets need 150 cm clearance even at capacity"),S.DeployTurret());
+		S.Input.Hero.X=0;
+		S.Input.Ray=FVector::UpVector;
+		TestFalse(TEXT("a vertical ray cannot choose a random direction"),S.DeployTurret());
+		S.Input.Ray=FVector::ForwardVector;
+		S.Input.Hero.Z=190;
+		TestFalse(TEXT("reject a placement while airborne"),S.DeployTurret());
+		S.Input.Hero=FVector(1650,0,92);
+		TestFalse(TEXT("do not clamp out-of-bounds placements into the room"),S.DeployTurret());
+		S.Input.Hero=FVector(0,0,92);
+		for (const double X:{90.,200.})
+		{
+			S.Boxes.Add({FVector(X,0,100),FVector(10,70,100),-1.f,true});
+			TestFalse(TEXT("neither the path nor the footprint can cross cargo"),S.DeployTurret());
+			S.Boxes.Reset();
+		}
+		Place(S,200,0);
+		TestFalse(TEXT("do not deploy inside an enemy"),S.DeployTurret());
+		S.Mobs.Pop();
+		S.Supplies.AddDefaulted_GetRef().Landing=FVector(200,0,43);
+		TestFalse(TEXT("do not deploy inside a supply landing"),S.DeployTurret());
+		S.Supplies.Reset();
+		S.State=EState::Choice;
+		TestFalse(TEXT("cannot install from the choice screen"),S.DeployTurret());
+		S.State=EState::Fight;
+		if (!TestTrue(TEXT("invalid requests at capacity preserve the original id, charge and location"),
+			S.Stats.Deployments==1 && S.DeployWait()==0 && S.Turrets.Num()==1 &&
+			S.Turrets[0].Id==First.Id && S.Turrets[0].Pos==First.Pos)) { return false; }
+		S.Mobs.Reset();
+		Run(S);
+		if (!TestTrue(TEXT("clearing wave one leaves the turret in place"),S.State==EState::Between &&
+			S.Turrets.Num()==1 && S.Turrets[0].Id==First.Id)) { return false; }
+		S.Input.Hero=FVector(-900,-900,92);
+		S.Delay=0;
+		Run(S);
+		TestTrue(TEXT("the second wave inherits a fixed installation"),S.Wave==1 && S.State==EState::Fight &&
+			S.Turrets.Num()==1 && S.Turrets[0].Pos==First.Pos);
+		S.Mobs.Reset();
+		S.Pending.Reset();
+		Run(S);
+		S.Delay=0;
+		Run(S);
+		S.Offer[0]=int32(EPerk::Night);
+		if (!TestTrue(TEXT("a normal card transition preserves the same turret"),S.Choose(0) && S.Room==2 &&
+			S.Turrets.Num()==1 && S.Turrets[0].Id==First.Id && S.Turrets[0].Pos==First.Pos)) { return false; }
+		S.Mobs.Reset();
+		S.Input.Hero=FVector(0,0,92);
+		TestTrue(TEXT("a legal replacement consumes the oldest only after validation"),
+			S.DeployTurret() && S.Stats.Deployments==2 && S.Turrets.Num()==1 &&
+			S.Turrets[0].Id!=First.Id && S.Turrets[0].Pos==FVector(200,0,0));
+		S.Start(411,ETool::Falcon);
+		TestTrue(TEXT("a new run clears installations and requires the card again"),S.Turrets.IsEmpty() && !S.DeployTurret());
+		return true;
+	}
+
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FDroneFormation,"PixelShift.Perks.DroneFormation",Flags)
+	bool FDroneFormation::RunTest(const FString&)
+	{
+		FSimulation S=Stage(EPerk::Drone);
+		FVector Local[MaxDrones];
+		for (int32 Count=1;Count<=MaxDrones;++Count)
+		{
+			S.ExtraRanks[int32(EPerk::Drone)]=Count-1;
+			TestEqual(TEXT("one slot per rank"),S.DroneCount(),Count);
+			S.Input.HeroYaw=0.;
+			S.Input.Ray=FVector::ForwardVector;
+			const FVector NewSlot=S.DronePoint(Count-1)-S.Input.Hero;
+			Local[Count-1]=NewSlot;
+			TestTrue(TEXT("every slot is behind the left shoulder"),NewSlot.X<0. && NewSlot.Y<0.);
+			for (int32 I=0;I<Count-1;++I)
+			{
+				TestTrue(TEXT("staggered slots leave room for the wings"),
+					FMath::Abs(NewSlot.Z-Local[I].Z)>=24. || FMath::Abs(NewSlot.Y-Local[I].Y)>=60.);
+			}
+			for (double Yaw:{0.,90.,-135.,180.})
+			{
+				S.Age+=.37f;
+				S.Input.Hero+=FVector(7,-14,3);
+				S.Input.HeroYaw=Yaw;
+				S.Input.Ray=FVector::UpVector;
+				for (int32 I=0;I<Count;++I)
+				{
+					const FVector Delta=S.DronePoint(I)-S.Input.Hero;
+					TestTrue(TEXT("time, camera, movement and upgrades preserve pawn-local slots"),
+						FRotator(0,Yaw,0).UnrotateVector(Delta).Equals(Local[I],.001));
+				}
+			}
+		}
+		S.Input.Hero=FVector(0,-1530,92);
+		S.Input.HeroYaw=0.;
+		Place(S,450,-1500);
+		Run(S);
+		TestEqual(TEXT("the arena edge alone never prevents a clear shot"),S.Stats.DroneHits,MaxDrones);
+		for (int32 I=0;I<MaxDrones;++I)
+		{
+			const FVector At=S.DronePoint(I);
+			TestTrue(TEXT("edge slots never move overhead"),At.Equals(S.Input.Hero+Local[I],.001));
+		}
 		return true;
 	}
 
@@ -140,9 +329,11 @@ namespace ShiftPerkTests
 		FSimulation Covered=S;
 		Covered.Boxes.Add({FVector(200,0,155),FVector(15,250,155),-1.f,true});
 		FSimulation Shoulder=S;
-		Shoulder.Boxes.Add({FVector(0,-40,155),FVector(12,9,90),-1.f});
+		const FVector Slot=Shoulder.DronePoint();
+		Shoulder.Boxes.Add({(Shoulder.Input.Hero+Slot)*.5,FVector(8,8,80),-1.f,true});
 		FSimulation EyeOnly=S;
-		EyeOnly.Boxes.Add({FVector(180,-76,135),FVector(25,12,120),-1.f});
+		EyeOnly.Boxes.Add({FVector(180,-65,135),FVector(25,12,120),-1.f});
+		FSimulation Alternate=EyeOnly;
 		EyeOnly.Mobs.SetNum(1);
 		FSimulation PlayerOnly=S;
 		PlayerOnly.Boxes.Add({FVector(180,-30,100),FVector(15,10,100),-1.f});
@@ -152,11 +343,16 @@ namespace ShiftPerkTests
 		TestTrue(TEXT("left shoulder is the actual beam origin"),Hit && Hit->End.Y<0 &&
 			Hit->End.Equals(S.DronePoint(),.01) && Hit->Who==S.Mobs[0].Id &&
 			S.Mobs[0].HP==876.f && S.Mobs[1].HP==900.f);
-		const FFeedback* Fallback=Find(Shoulder,EPerkSource::Drone);
-		TestTrue(TEXT("the companion and attack both move overhead beside a wall"),Fallback &&
-			Fallback->End.Equals(Shoulder.DronePoint(),.01) && FMath::Abs(Shoulder.DronePoint().Y)<.01);
+		const FFeedback* ClearShot=Find(Shoulder,EPerkSource::Drone);
+		TestTrue(TEXT("cover between player and companion neither shifts the slot nor blocks a clear shot"),
+			!Shoulder.Visible(Shoulder.Input.Hero,Slot) && Shoulder.DronePoint().Equals(Slot,.01) &&
+			ClearShot && ClearShot->End.Equals(Slot,.01) && Shoulder.Stats.DroneHits==1);
 		TestTrue(TEXT("both sight lines have to be open even if the camera cuts the wall"),
 			Covered.Stats.DroneHits==0 && EyeOnly.Stats.DroneHits==0 && PlayerOnly.Stats.DroneHits==0);
+		Run(Alternate);
+		const FFeedback* Other=Find(Alternate,EPerkSource::Drone);
+		TestTrue(TEXT("a wall blocking one target leaves the other available on the same tick"),
+			Other && Other->Who==Alternate.Mobs[1].Id && Other->End.Equals(Slot,.01));
 		Run(S,83);
 		Run(Fast,83);
 		TestTrue(TEXT("rapid fire shortens the companion interval"),S.Stats.DroneHits==1 && Fast.Stats.DroneHits==2 &&
@@ -187,9 +383,9 @@ namespace ShiftPerkTests
 			FSimulation S=Stage(EPerk::Thunder);
 			S.Current=Device;
 			Place(S,550,0);
-			Place(S,550,165);
+			Place(S,550,150);
 			Place(S,550,-165);
-			S.Boxes.Add({FVector(530,-88,95),FVector(240,12,95),-1.f,true});
+			S.Boxes.Add({FVector(530,-128,95),FVector(240,12,95),-1.f,true});
 			FSimulation Heavy=S;
 			Heavy.Owned.Add(int32(EPerk::HeavyShot));
 			FSimulation Rear=S;
@@ -199,9 +395,9 @@ namespace ShiftPerkTests
 				Run(*Sim,1,true);
 				Run(*Sim,100);
 				const bool bFront=Sim!=&Rear;
-				const float Base=Tool(Device).Base*(Sim==&Heavy?1.25f:1.f);
+				const float Base=Tool(Device).Base;
 				TestEqual(TEXT("one front strike hits its target and the visible neighbour"),Sim->Stats.ThunderHits,bFront?2:0);
-				TestEqual(TEXT("lightning inherits primary size, never the weak point multiplier"),
+				TestEqual(TEXT("both bolt contacts use half base damage regardless of projectile size or weak point bonus"),
 					Sim->Stats.ThunderDamage,bFront?Base:0.f,.01f);
 				const FFeedback* Bolt=Find(*Sim,EPerkSource::Thunder,EPulse::Thunder);
 				const FFeedback* Hit=Find(*Sim,EPerkSource::Thunder);
@@ -217,6 +413,12 @@ namespace ShiftPerkTests
 					return E.PerkSource==EPerkSource::Thunder && E.Who==Sim->Mobs[2].Id;
 				}));
 			}
+			const auto IsCore=[](const FFeedback& E) { return E.What==EPulse::Core; };
+			const FFeedback* NormalCore=S.Events.FindByPredicate(IsCore);
+			const FFeedback* HeavyCore=Heavy.Events.FindByPredicate(IsCore);
+			TestTrue(TEXT("enlarging a shot changes neither its weak point damage nor its lightning damage"),
+				NormalCore && HeavyCore && NormalCore->Amount==HeavyCore->Amount &&
+				S.Stats.ThunderDamage==Heavy.Stats.ThunderDamage);
 		}
 		FSimulation Lethal=Stage(EPerk::Thunder);
 		Place(Lethal,470,0,1.f);

@@ -56,6 +56,7 @@ public class LyraEditor : ModuleRules
 				"AnimationBlueprintLibrary",
 				"KismetCompiler",
 				"RenderCore",
+				"RHI",
 				"MeshDescription",
 				"StaticMeshDescription",
 				"MeshConversion",

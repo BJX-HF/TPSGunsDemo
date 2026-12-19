@@ -1,0 +1,182 @@
+#include "ShiftRules.h"
+#include "ShiftBalance.h"
+
+namespace Shift
+{
+	float FParcel::ChargeRadius() const
+	{
+		switch (Type)
+		{
+			case EKind::Runner: return 127.f;
+			case EKind::Crab: return 148.f;
+			case EKind::Skater: return 93.f;
+			case EKind::Ram: return 138.f;
+			default: return 0.f;
+		}
+	}
+
+	bool FParcel::IsDropAttack() const
+	{
+		if (Type!=EKind::Boss) { return Type==EKind::Whale; }
+		// Insert the ring without consuming either of the two original cross rotations.
+		return BossForm==EBossForm::Press?Shots%3==1:!IsShockRing() && PatternIndex()%2!=0;
+	}
+
+	TArray<FVector> FParcel::DropTargets() const
+	{
+		TArray<FVector> Points;
+		if (!IsDropAttack()) { return Points; }
+		const FVector Forward=Heading();
+		const FVector Across(-Forward.Y,Forward.X,0);
+		const FVector Center(FMath::Clamp(Target.X,-1770.,1770.),FMath::Clamp(Target.Y,-1570.,1570.),4);
+		Points.Add(Center);
+		if (Type!=EKind::Boss) { return Points; }
+		auto Pair=[&Points,Center](const FVector& Axis)
+		{
+			for (const double Side:{-1.,1.})
+			{
+				const FVector Point=Center+Axis*(Side*535.);
+				// Omit out-of-arena circles rather than collapsing several onto an edge.
+				if (FMath::Abs(Point.X)<=1770. && FMath::Abs(Point.Y)<=1570.) { Points.Add(Point); }
+			}
+		};
+		if (BossForm==EBossForm::Sorter) { Pair(Across); }
+		else if (BossForm==EBossForm::Press) { Pair(Forward); }
+		else
+		{
+			const double Twist=PatternIndex()%4==3?45.:0.;
+			Pair(Forward.RotateAngleAxis(Twist,FVector::UpVector));
+			Pair(Across.RotateAngleAxis(Twist,FVector::UpVector));
+		}
+		return Points;
+	}
+
+	float FSimulation::LowReach(const FParcel& P,float WorldYaw) const
+	{
+		return Runway(P.Origin+FVector(0,0,LowHeight),FRotator(0,WorldYaw,0).Vector(),
+			P.IsLowSweep()?LowSweepRange:ShockRingRange,0.f);
+	}
+
+	void FSimulation::TickLowAttack(FParcel& P)
+	{
+		if (P.bHitPlayer || Input.Hero.Z-P.Origin.Z>=LowJumpZ) { return; }
+		const FVector Offset=Input.Hero-P.Origin;
+		const float Bearing=float(Offset.Rotation().Yaw);
+		const double Radius=Offset.Size2D();
+		const float Clear=LowReach(P,Bearing);
+		if (Radius>Clear) { return; }
+		if (P.IsLowSweep())
+		{
+			const float Yaw=P.SweepYaw(P.Progress());
+			const FVector Axis=FRotator(0,Yaw,0).Vector();
+			const double Along=FMath::Clamp(FVector::DotProduct(Offset,Axis),0.,double(LowReach(P,Yaw)));
+			if ((Offset-Axis*Along).SizeSquared2D()>FMath::Square(LowHalfWidth)) { return; }
+		}
+		else
+		{
+			const float Ring=P.RingRadius(P.Progress());
+			if (Ring>Clear || FMath::Abs(Radius-Ring)>LowHalfWidth ||
+				FMath::Abs(FMath::FindDeltaAngleDegrees(P.GapYaw(),Bearing))<=RingGapHalfAngle) { return; }
+		}
+		P.bHitPlayer=true;
+		Hurt(P.IsLowSweep()?Balance::LowSweepDamage:Balance::ShockRingDamage,P.Type,P.Origin,P.Id);
+	}
+
+	void FSimulation::BossAttack(FParcel& P)
+	{
+		if (P.IsLowSweep() || P.IsShockRing())
+		{
+			// The caster owns the entire effect, including its hit latch. Removing it
+			// leaves no timer, delayed projectile or independent damage source behind.
+			P.bHitPlayer=false;
+			P.Action(EAct::Cast,P.IsLowSweep()?Balance::LowSweepDuration:ShockRingRange/ShockRingSpeed);
+			++Stats.Attacks[int32(P.Type)];
+			Event(EPulse::Dash,P.Origin,P.Span,P.Id,P.Type,P.Target);
+			TickLowAttack(P);
+			return;
+		}
+		if (P.IsDropAttack())
+		{
+			for (const FVector& Point:P.DropTargets()) { SpawnDrop(P,Point); }
+			return;
+		}
+		const bool bRage=(BossFlags&2)!=0;
+		if (P.BossForm==EBossForm::Sorter)
+		{
+			const int32 Fan=bRage?3:2;
+			for (int32 I=-Fan;I<=Fan;++I) { SpawnBolt(P,10.5f*I); }
+		}
+		else if (P.BossForm==EBossForm::Press)
+		{
+			// Two offset salvos leave a central seam, then a second volley down the seam.
+			const float Offset=P.Shots%3==0?1.f:-1.f;
+			for (int32 I=0;I<(bRage?4:3);++I)
+			{
+				SpawnBolt(P,Offset*(9.f+I*9.f));
+				SpawnBolt(P,-Offset*(9.f+I*9.f));
+			}
+			SpawnBolt(P,0.f);
+			Flights.Last().Delay=.24f;
+			for (const float Side:{-1.f,1.f})
+			{
+				SpawnBolt(P,Side*13.5f);
+				Flights.Last().Delay=.24f;
+			}
+		}
+		else
+		{
+			// Alternate which side of the facing direction has a wide escape lane.
+			const float Sign=P.PatternIndex()%4==0?1.f:-1.f;
+			const int32 Count=bRage?20:16;
+			for (int32 I=0;I<Count;++I)
+			{
+				if (I==1 || I==2) { continue; }
+				SpawnBolt(P,Sign*I*(360.f/Count));
+			}
+		}
+		Event(EPulse::Bee,P.Core(),0,P.Id,P.Type);
+	}
+
+	void FSimulation::FormCharge(FParcel& Leader)
+	{
+		// Early stages alternate the group dash and the whale's ground denial.
+		// A player should have a genuine exit after committing to a lateral dodge.
+		if (Room<3 && (Mobs.ContainsByPredicate([](const FParcel& P)
+			{ return P.Alive() && P.Act==EAct::Tell && P.Type==EKind::Whale; }) ||
+			Flights.ContainsByPredicate([](const FFlight& F){ return F.Type==EShot::Drop && F.Life>0; })))
+		{
+			Leader.Ready=.14f;
+			return;
+		}
+		const FVector Axis=(Input.Hero-Leader.Pos).GetSafeNormal2D();
+		const FVector Side(-Axis.Y,Axis.X,0);
+		const FVector Lead=(HeroVelocity*.27f).GetClampedToMaxSize2D(145.f);
+		const float Tell=Balance::Windup[int32(EKind::Skater)];
+		int32 Committed=0;
+		for (FParcel& P:Mobs)
+		{
+			if (!P.Alive() || P.Type!=EKind::Skater || P.Squad!=Leader.Squad ||
+				(P.Id!=Leader.Id && !Leader.Squad) || P.Ready>0 || P.PushLeft>0 || P.FrozenLeft>0 ||
+				(P.Act!=EAct::Chase && !(P.Act==EAct::Arrive && P.Timer<=MaxStepSeconds)) ||
+				FVector::DistSquared2D(P.Pos,Input.Hero)>1375.*1375. || !Visible(P.Center(),Input.Hero)) { continue; }
+			const float Lane=P.Squad?float((P.Id%3)-1)*145.f:0.f;
+			const FVector Aim=Input.Hero+Lead+Side*Lane;
+			const FVector Forward=(Aim-P.Pos).GetSafeNormal2D();
+			const float Length=float(FVector::Dist2D(P.Pos,Aim));
+			const float Reach=Runway(P.Pos,Forward,FMath::Min(Length+225.f,1470.f),Kind(P.Type).Radius*.83f);
+			if (Forward.IsNearlyZero() || Reach+68.f<Length) { continue; }
+			P.Origin=P.Pos;
+			P.Target=P.Pos+Forward*Reach;
+			P.Yaw=float(Forward.Rotation().Yaw);
+			P.NoProgress=0;
+			P.Action(EAct::Tell,Tell);
+			Event(EPulse::Telegraph,P.Center(),Tell,P.Id,P.Type,P.Target);
+			++Committed;
+		}
+		if (Committed>=2)
+		{
+			++Stats.GroupCharges;
+			if (Room<3) { NextWhaleAt=FMath::Max(NextWhaleAt,Age+Tell+.78f); }
+		}
+	}
+}

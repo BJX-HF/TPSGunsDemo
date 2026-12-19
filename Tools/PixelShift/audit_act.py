@@ -39,6 +39,10 @@ def audit(data):
         if name == "Deck":
             require(extent[:2] == ((-1800, 1800), (-1600, 1600)) and extent[2][1] < 1,
                     f"Deck dimensions changed: {extent}")
+            require(all(b[1] == 0 for b in blocks), "The play surface should only reflect light")
+        if name in ("Deck", "Horizon", "Wharf"):
+            unique = {tuple(b[2:]) for b in blocks}
+            require(len(unique) == len(blocks), f"{name}: overlapping copies of the same block")
         if name == "SealCrate" or name.startswith("Cargo"):
             size = (190, 190, 190) if name == "SealCrate" else (500, 270, 255)
             x, y, z = size
@@ -46,14 +50,17 @@ def audit(data):
         if not name.startswith(PREFIXES):
             continue
         # Test entire block footprints so a thin bar with both ends outside still fails.
-        inside = [z1 for (x0, x1), (y0, y1), (_, z1) in boxes
+        inside = [(b, z1) for b, ((x0, x1), (y0, y1), (_, z1)) in zip(blocks, boxes)
                   if x0 < 1780 and x1 > -1780 and y0 < 1580 and y1 > -1580]
-        require(inside and max(inside) < 1.1, f"{name} missing or obstructed deck markings")
+        top = max((z for _, z in inside), default=0)
+        require(inside and top < 1.1, f"{name} missing or obstructed deck markings")
+        require(all(b[0] != "E2B257" and b[1] == 0 for b, _ in inside),
+                f"{name}: obsolete fixed supply bay or emissive paint on the playing surface")
         landmarks = [b for b in blocks if b[0] == "DC8864" and min(b[4::3]) > 2000]
         turbines = [b for b in blocks if b[0] == "9A88D2" and min(b[4::3]) > 450]
         require(bool(landmarks) == name.startswith("Act2"), f"{name} airship mismatch")
         require(bool(turbines) == name.startswith("Act3"), f"{name} rotor mismatch")
-        print(f"{name:10} {len(blocks):5} blocks, floor max {max(inside):.3f} cm")
+        print(f"{name:10} {len(blocks):5} blocks, floor max {top:.3f} cm")
     print(f"OK: {len(parts)} meshes, {total} blocks, 3 acts x 4 arenas")
 
 

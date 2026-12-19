@@ -4,6 +4,7 @@
 #include "PixelShiftDepot.h"
 #include "PixelShiftPlayer.h"
 #include "ShiftPilot.h"
+#include "ShiftShowcase.h"
 #include "ShiftLens.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -30,6 +31,11 @@ FPixelRun::FPixelRun(APixelShiftStage& Stage) : Scene(Stage), Depot(*Stage.Depot
 	{
 		Pilot=MakeShared<FShiftPilot>();
 	}
+	else if (!GIsAutomationTesting)
+	{
+		ShowcaseTake=FShiftShowcase::Open(FCommandLine::Get());
+		if (ShowcaseTake) { Intro=FShiftIntro(FString()); }
+	}
 #endif
 	// Register the display meshes during BeginPlay while the player is still loading.
 	BuildRoom(0,true);
@@ -41,8 +47,45 @@ FPixelRun::FPixelRun(APixelShiftStage& Stage) : Scene(Stage), Depot(*Stage.Depot
 
 void FPixelRun::Finish()
 {
+	PortraitBinding.Reset();
+#if !UE_BUILD_SHIPPING
+	if (ShowcaseTake) { ShowcaseTake->StopLive(TEXT("exit")); }
+#endif
+	KeepMovement(false);
+	if (StoryVoice.IsValid()) { StoryVoice->Stop(); }
 	if (Track.IsValid()) { Track->Stop(); }
 	if (Holder.IsValid()) { Holder->SetActorHiddenInGame(false); }
+}
+
+void FPixelRun::KeepMovement(bool bHold)
+{
+	// Freeze just the movement update while choosing a card. Unlike a stop
+	// or teleport this also preserves a jump and its vertical velocity.
+	if (!bHold)
+	{
+		if (auto* Movement=HeldMovement.Get()) { Movement->SetComponentTickEnabled(true); }
+		HeldMovement.Reset();
+	}
+	else if (!HeldMovement.IsValid() && Hero.IsValid())
+	{
+		if (auto* Movement=Hero->GetMovementComponent(); Movement && Movement->IsComponentTickEnabled())
+		{
+			HeldMovement=Movement;
+			Movement->SetComponentTickEnabled(false);
+		}
+	}
+}
+
+void FPixelRun::ChangeArena()
+{
+	// Replace scenery only. The same pawn, control rotation, velocity and
+	// gameplay state continue immediately after the player's selection.
+	ResetAssistSelection();
+	// A fast clear can dispatch a parachute on the last combat step.
+	// Rebuilding the scenery must not cancel its remaining banner time.
+	const float Notice=SupplyTime;
+	BuildRoom(Sim.Room);
+	SupplyTime=Notice;
 }
 
 void FPixelRun::EnterMenu(bool Menu)
@@ -59,22 +102,41 @@ void FPixelRun::EnterMenu(bool Menu)
 		PC.SetIgnoreMoveInput(true);
 		PC.SetIgnoreLookInput(true);
 		PC.SetInputMode(FInputModeGameAndUI().SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock).SetHideCursorDuringCapture(false));
-		if (!bPause && Hero.IsValid() && Hero->GetMovementComponent()) { Hero->GetMovementComponent()->StopMovementImmediately(); }
+		if (!bPause && !HeldMovement.IsValid() && Hero.IsValid() && Hero->GetMovementComponent())
+		{
+			Hero->GetMovementComponent()->StopMovementImmediately();
+		}
 	}
 	else
 	{
+		KeepMovement(false);
 		PC.SetInputMode(FInputModeGameOnly().SetConsumeCaptureMouseDown(false));
 	}
 }
 
+void FPixelRun::OpenDecision()
+{
+	EnterMenu(true);
+	Music(Sim.WonOrLost()?NAME_None:MusicCue);
+	if (Track.IsValid()) { Track->SetVolumeMultiplier(bMuted?0.f:.15f); }
+	Record=FMath::Max(Record,Sim.Stats.Score);
+	UE_LOG(LogTemp,Display,TEXT("PixelShift STATE=%d seed=%d zone=%d hp=%.1f shield=%.1f score=%d kills=%d time=%.2f filled=%d hurt=%d taken=%.1f boxes=%d assist=%d tool=%d bosses=%d endless=%d"),
+		int32(Sim.State),Sim.Seed,Sim.Room+1,Sim.HP,Sim.Shield,Sim.Stats.Score,Sim.Stats.Kills,Sim.Stats.Time,
+		Sim.Stats.Filled,Sim.Stats.Hurt,Sim.Stats.DamageTaken,Sim.Stats.Seals,bAssisted,int32(Sim.Current),Sim.Stats.BossKills,Sim.EndlessWave());
+}
+
 void FPixelRun::ShowLobby()
 {
+#if !UE_BUILD_SHIPPING
+	if (ShowcaseTake && bStarted) { ShowcaseTake->ReturnHome(); }
+#endif
+	Intro.Cancel();
+	KeepMovement(false);
 	if (bPause) { UGameplayStatics::SetGamePaused(&Scene,false); }
 	bInspecting=false;
 	bLeftTurn=bRightTurn=false;
 	bPause=false;
 	bStarted=false;
-	bSpecialPage=false;
 	Sim=FSimulation();
 	if (Showcase.IsEmpty()) { BuildRoom(0,true); }
 	Elapsed=0;
@@ -122,20 +184,24 @@ void FPixelRun::ResetPose()
 
 void FPixelRun::Start(ETool Id,int32 Seed)
 {
+	KeepMovement(false);
 	if (bPause) { UGameplayStatics::SetGamePaused(&Scene,false); }
 	bInspecting=bLeftTurn=bRightTurn=false;
-	Initial=Id;
 	bStarted=true;
-	bSpecialPage=false;
 	bPause=false;
 	bAssisted=bAuto||bAssist;
 	Elapsed=0;
-	Sim.Start(Seed,Id);
-	BuildRoom(0);
+#if !UE_BUILD_SHIPPING
+	if (!ShowcaseTake || !ShowcaseTake->Prepare(Sim,Seed))
+#endif
+	{
+		Sim.Start(Seed,Id);
+	}
+	BuildRoom(Sim.Room);
 	ResetPose();
 	EnterMenu(false);
-	Music(TEXT("Shift"));
-	UE_LOG(LogTemp,Display,TEXT("PixelShift BEGIN seed=%d tool=%d"),Seed,int32(Id));
+	Music(IsBossRoom(Sim.Room)?TEXT("Overtime"):TEXT("Shift"));
+	UE_LOG(LogTemp,Display,TEXT("PixelShift BEGIN seed=%d tool=%d"),Seed,int32(Sim.Current));
 }
 
 void FPixelRun::Pause(bool Paused)
@@ -147,29 +213,69 @@ void FPixelRun::Pause(bool Paused)
 		UE_LOG(LogTemp,Warning,TEXT("PixelShift could not change engine pause to %d"),Paused);
 	}
 	bPause=Paused;
+#if !UE_BUILD_SHIPPING
+	if (Paused && ShowcaseTake) { ShowcaseTake->StopLive(TEXT("pause")); }
+#endif
 	EnterMenu(Paused);
 	if (Track.IsValid()) { Track->SetPaused(Paused || bMuted); }
 	Sfx(TEXT("Tap"),.4f);
 }
 
+void FPixelRun::OpenIntro()
+{
+	bInspecting=bLeftTurn=bRightTurn=false;
+	KeepMovement(true);
+	EnterMenu(true);
+	Sfx(TEXT("StoryConnect"),.26f);
+}
+
 void FPixelRun::Activate(int32 Which)
 {
-	if (!bReady || Which<0 || Which>2 || bPause) { return; }
+	if (!bReady || Which<0 || Which>2 || bPause || Intro.Active()) { return; }
 	if (Sim.State==EState::Lobby)
 	{
 		int32 Seed=FMath::RandRange(100000,999999);
 		FParse::Value(FCommandLine::Get(),TEXT("PixelSeed="),Seed);
-		Start(ETool(Which),FMath::Clamp(Seed,1,999999));
+		Seed=FMath::Clamp(Seed,1,999999);
+		// Both the lobby and "use this weapon" on the shelf arrive here.
+		// Keep the lobby simulation until the last reply, before spawning wave one.
+		bool bBypassStory=Pilot.IsValid() || FApp::IsUnattended() || GIsAutomationTesting;
+#if !UE_BUILD_SHIPPING
+		if (ShowcaseTake) { bBypassStory=false; }
+#endif
+		if (Intro.Begin(ETool(Which),Seed,bBypassStory))
+		{
+			OpenIntro();
+			return;
+		}
+		Start(ETool(Which),Seed);
 	}
 	else if (Sim.State==EState::Choice)
 	{
-		if (Elapsed<.16f || (bSpecialPage && Which!=0)) { return; }
-		const bool bInRoom=Sim.FirstWaveDraft();
-		const int32 Perk=bSpecialPage?SpecialFirst+int32(Sim.Current):Sim.Offer[Which];
-		if (bSpecialPage ? Sim.ChooseSpecial(int32(Sim.Current)) : Sim.Choose(Which))
+		if (Elapsed<.16f) { return; }
+		const bool bInRoom=Sim.InWaveDraft();
+		const bool bBuild=Sim.BuildDraft();
+		const int32 Perk=Sim.Offer[Which];
+		const int32 BossPick=Sim.BossPick;
+		const int32 ClearedZone=Sim.Room+1;
+		if (Sim.Choose(Which))
 		{
-			bSpecialPage=false;
 			Elapsed=0;
+			if (BossPick>0)
+			{
+				UE_LOG(LogTemp,Display,TEXT("PixelShift BOSS_PICK zone=%d pick=%d perk=%d state=%d"),
+					ClearedZone,BossPick,Perk,int32(Sim.State));
+			}
+			// Neither reward one nor the final victory should restore movement,
+			// respawn scenery or interrupt the current intermission.
+			if (Sim.State==EState::Choice || Sim.State==EState::Victory)
+			{
+				if (Sim.State==EState::Victory) { OpenDecision(); }
+#if !UE_BUILD_SHIPPING
+				if (Pilot) { Pilot->CheckResume(*this,Perk); }
+#endif
+				return;
+			}
 			if (bInRoom)
 			{
 				ResetAssistSelection();
@@ -178,17 +284,22 @@ void FPixelRun::Activate(int32 Which)
 			}
 			else
 			{
-				BuildRoom(Sim.Room);
-				ResetPose();
+				ChangeArena();
 				Music(IsBossRoom(Sim.Room)? TEXT("Overtime"):TEXT("Shift"));
 			}
 			EnterMenu(false);
+#if !UE_BUILD_SHIPPING
+			if (Pilot) { Pilot->CheckResume(*this,Perk); }
+#endif
 			const int32 Rank=Sim.Rank(EPerk(Perk));
-			const FString Notice=Rank>1?FString::Printf(TEXT("%s  升至 %d 级"),Card(Perk).Title,Rank)
-				:FString(TEXT("获得强化   "))+Card(Perk).Title;
-			SetMessage(Notice,FColor(103,255,213),1.5f);
 			if (bInRoom)
 			{
+				if (bBuild)
+				{
+					UE_LOG(LogTemp,Display,TEXT("PixelShift BUILD perk=%d tool=%d ammo=%d hp=%.1f shield=%.1f at=%.3f"),
+						Perk,int32(Sim.Current),Sim.Count(),Sim.HP,Sim.Shield,Sim.Stats.Time);
+					return;
+				}
 				UE_LOG(LogTemp,Display,TEXT("PixelShift OPENING perk=%d tool=%d ammo=%d hp=%.0f shield=%.0f hero=%s"),
 					Perk,int32(Sim.Current),Sim.Count(),Sim.HP,Sim.Shield,*Sim.Input.Hero.ToString());
 				return;
@@ -201,6 +312,9 @@ void FPixelRun::Activate(int32 Which)
 
 FVector2D FPixelRun::Mouse() const
 {
+#if !UE_BUILD_SHIPPING
+	if (ShowcaseTake && ShowcaseTake->Recording()) { return ShowcaseTake->Pointer; }
+#endif
 	float X=0,Y=0;
 	return Player.IsValid() && Player->GetMousePosition(X,Y) ? FVector2D(X/Unit,Y/Unit) : FVector2D(-100,-100);
 }
@@ -222,7 +336,8 @@ int32 FPixelRun::Hover() const
 	}
 	if (Sim.State==EState::Lobby && !bPause)
 	{
-		if (P.X>=-536 && P.X<=-380 && P.Y>284 && P.Y<334) { return 8; }
+		if (TrialBounds(Layout).IsInsideOrOn(P+Layout*.5)) { return 8; }
+		if (FShiftIntro::ReplayBounds(Layout).IsInsideOrOn(P+Layout*.5)) { return 11; }
 		if (P.X>=-714 && P.X<=-146 && P.Y>=-14 && P.Y<253)
 		{
 			const int32 Id=FMath::FloorToInt((P.Y+14)/89.);
@@ -233,15 +348,10 @@ int32 FPixelRun::Hover() const
 	{
 		if (P.Y>=-162 && P.Y<=153 && Idx>=0 && Idx<3 && P.X+645-430*Idx<406)
 		{
-			if (!bSpecialPage) { return Idx; }
-			return Idx==1 ? 0 : INDEX_NONE;
+			return Idx;
 		}
-		if (!Sim.FirstWaveDraft() && P.Y>199 && P.Y<283)
-		{
-			if (P.X>=-645 && P.X<-216 && Sim.CanSpecialize()) { return 3; }
-			if (P.X>=-194 && P.X<65 && !bSpecialPage && Sim.CanReroll()) { return 10; }
-			if (P.X>=87 && P.X<623 && Sim.CanRequest()) { return 4; }
-		}
+		if (Sim.CanReroll() && RerollBounds(Layout).IsInsideOrOn(P+Layout*.5)) { return 10; }
+		if (P.Y>199 && P.Y<283 && P.X>=87 && P.X<623 && Sim.CanRequest()) { return 4; }
 	}
 	if ((Sim.WonOrLost()||bPause) && P.Y>=171 && P.Y<=249)
 	{
@@ -252,9 +362,51 @@ int32 FPixelRun::Hover() const
 	return INDEX_NONE;
 }
 
+bool FPixelRun::TryReroll(FSimulation& Run,FKey Key,EInputEvent Event,int32 Hot)
+{
+	// A repeat or double-click immediately after a free draw must never buy a second one.
+	return Event==IE_Pressed && (Key==EKeys::Tab || (Key==EKeys::LeftMouseButton && Hot==10)) && Run.Reroll();
+}
+
 bool FPixelRun::HandleKey(FKey Key,EInputEvent Event)
 {
 	if (!bReady) { return false; }
+#if !UE_BUILD_SHIPPING
+	if (ShowcaseTake && ShowcaseTake->IsLive())
+	{
+		if (Key==EKeys::F8)
+		{
+			if (Event==IE_Pressed && !ShowcaseTake->LivePending()) { ShowcaseTake->StopLive(TEXT("F8")); }
+			return true;
+		}
+		// A live launch waits for the encoder before accepting a lobby choice.
+		if (ShowcaseTake->LivePending() && Key!=EKeys::Q && Event!=IE_Released) { return true; }
+	}
+#endif
+	if (Intro.BlockAfterClose(Key,Event)) { return true; }
+	if (Intro.Active() && Key!=EKeys::M && (Key!=EKeys::Q || Intro.IsReplay()))
+	{
+		const int32 Before=Intro.Page;
+		const bool bClick=Key==EKeys::LeftMouseButton;
+		const FVector2D Point=bClick?Mouse():FVector2D::ZeroVector;
+		const bool bSkip=bClick && FShiftIntro::SkipBounds(Layout).IsInsideOrOn(Point);
+		if (Intro.IsReplay() && Intro.Last() && bClick && !bSkip && !FShiftIntro::NextBounds(Layout).IsInsideOrOn(Point))
+		{
+			return true;
+		}
+		const bool bLaunch=Intro.Input(Key==EKeys::Q?EKeys::Escape:Key,Event,bSkip);
+		if (Before!=Intro.Page && StoryVoice.IsValid()) { StoryVoice->Stop(); }
+		if (!Intro.Active())
+		{
+			bFiring=bTap=false;
+			Sfx(TEXT("StoryEnd"),.24f);
+			if (bLaunch) { Start(Intro.Tool,Intro.Seed); }
+			else { KeepMovement(false); EnterMenu(true); }
+		}
+		else if (Before!=Intro.Page) { Sfx(TEXT("StoryNext"),.16f); }
+		// Movement releases still have to reach the shared player controller.
+		return Event!=IE_Released || Key==EKeys::LeftMouseButton;
+	}
 	if (bInspecting && Key!=EKeys::M && Key!=EKeys::Q) { return ShelfKey(Key,Event); }
 	if (Key==EKeys::RightMouseButton || Key==EKeys::Gamepad_LeftTrigger || Key==EKeys::Gamepad_LeftTriggerAxis) { return true; }
 	const bool bDown=Event==IE_Pressed || Event==IE_DoubleClick;
@@ -276,6 +428,7 @@ bool FPixelRun::HandleKey(FKey Key,EInputEvent Event)
 		if (Key==EKeys::M)
 		{
 			bMuted=!bMuted;
+			if (bMuted && StoryVoice.IsValid()) { StoryVoice->Stop(); }
 			if (!bMuted)
 			{
 				if (!MusicCue.IsNone()) { Music(MusicCue); }
@@ -299,13 +452,16 @@ bool FPixelRun::HandleKey(FKey Key,EInputEvent Event)
 		}
 		if (bMenu && Key==EKeys::Q)
 		{
+#if !UE_BUILD_SHIPPING
+			if (ShowcaseTake) { ShowcaseTake->StopLive(TEXT("quit")); }
+#endif
 			UKismetSystemLibrary::QuitGame(&Scene,Player.Get(),EQuitPreference::Quit,false);
 			return true;
 		}
 		if (bPause)
 		{
 			if (bBack||bConfirm) { Pause(false); }
-			else if (bNew) { Start(Initial,Sim.Seed); }
+			else if (bNew) { Start(Sim.StartingTool,Sim.Seed); }
 			else if (bHome) { ShowLobby(); }
 			return true;
 		}
@@ -318,17 +474,17 @@ bool FPixelRun::HandleKey(FKey Key,EInputEvent Event)
 					if (Sim.StartEndless())
 					{
 						Elapsed=0;
-						bSpecialPage=false;
-						BuildRoom(Sim.Room);
-						ResetPose();
+						ChangeArena();
 						EnterMenu(false);
+#if !UE_BUILD_SHIPPING
+						if (Pilot) { Pilot->CheckResume(*this,INDEX_NONE); }
+#endif
 						Music(TEXT("Shift"));
-						SetMessage(TEXT("无尽模式   第 1 波"),FColor(103,255,213),1.5f);
 						UE_LOG(LogTemp,Display,TEXT("PixelShift ENDLESS wave=%d seed=%d score=%d tool=%d perks=%d hp=%.0f ammo=%d"),
 							Sim.EndlessWave(),Sim.Seed,Sim.Stats.Score,int32(Sim.Current),Sim.Owned.Num(),Sim.HP,Sim.Count());
 					}
 				}
-				else if (bConfirm||bNew) { Start(Initial,bNew?FMath::RandRange(100000,999999):Sim.Seed); }
+				else if (bConfirm||bNew) { Start(Sim.StartingTool,bNew?FMath::RandRange(100000,999999):Sim.Seed); }
 				else if (bHome || bBack) { ShowLobby(); }
 			}
 			return true;
@@ -341,48 +497,68 @@ bool FPixelRun::HandleKey(FKey Key,EInputEvent Event)
 		}
 		if (Sim.State==EState::Choice)
 		{
-			if (Key==EKeys::V || Hot==3 || (bBack && bSpecialPage))
+			if (Event!=IE_Pressed) { return true; }
+			if (Key==EKeys::Tab || Hot==10)
 			{
-				if (Sim.CanSpecialize() && Elapsed>=.16f)
+#if !UE_BUILD_SHIPPING
+				const float Cost=Sim.RerollCost();
+#endif
+				if (TryReroll(Sim,Key,Event,Hot))
 				{
-					bSpecialPage=!bSpecialPage;
-					Sfx(TEXT("Tap"),.45f,bSpecialPage?1.14f:.91f);
-					UE_LOG(LogTemp,Display,TEXT("PixelShift CARDS page=%s tickets=%d"),
-						bSpecialPage?TEXT("personal"):TEXT("common"),Sim.Tickets);
+#if !UE_BUILD_SHIPPING
+					if (Pilot && Pilot->Intermission.bObserved && Cost>0.f)
+					{
+						Pilot->Intermission.HP=FMath::Max(1.f,Pilot->Intermission.HP-Cost);
+					}
+#endif
 				}
 				return true;
 			}
-			if (Key==EKeys::Tab || Hot==10) { if (!bSpecialPage && Sim.CanReroll()) { Sim.Reroll(); } return true; }
 			if (Key==EKeys::G || Hot==4)
 			{
 				if (Sim.CanRequest()) { Sim.bRequest=!Sim.bRequest; Sfx(TEXT("Tap")); }
 				return true;
 			}
 		}
+		if (Hot==11 && Sim.State==EState::Lobby) { Intro.BeginReplay(); OpenIntro(); return true; }
 		if ((Key==EKeys::V || Hot==8) && Sim.State==EState::Lobby) { ShowKit(); return true; }
 		if (bConfirm && Sim.State==EState::Lobby) { Activate(0); return true; }
 		const int32 Slot=Key==EKeys::One?0:(Key==EKeys::Two?1:(Key==EKeys::Three?2:Hot));
 		if (Slot>=0 && Slot<3) { Activate(Slot); return true; }
+		if (Key==EKeys::F)
+		{
+			if (Event==IE_Pressed && !bMenu && !bFrozen && Sim.PickWeapon())
+			{
+				ResetAssistSelection();
+				UE_LOG(LogTemp,Display,TEXT("PixelShift PICKUP tool=%d starting=%d ammo=%d capacity=%d"),
+					int32(Sim.Current),int32(Sim.StartingTool),Sim.Count(),Sim.Capacity());
+			}
+			return true;
+		}
+		if (Key==EKeys::E)
+		{
+			// Placement is a single press. The simulation owns the last combat pose and the replacement order.
+			if (Event==IE_Pressed && !bMenu && !bFrozen && Sim.Playing() && Sim.DeployTurret())
+			{
+				Sfx(TEXT("Tap"),.45f);
+				UE_LOG(LogTemp,Display,TEXT("PixelShift DEPLOY zone=%d wave=%d count=%d limit=%d"),Sim.Room+1,Sim.Wave+1,Sim.Turrets.Num(),Sim.TurretCount());
+			}
+			return true;
+		}
 		if (Key==EKeys::R && Sim.Playing()) { Sim.Reload(); return true; }
 	}
 	if (bLeft || bWheel || Key==EKeys::One || Key==EKeys::Two || Key==EKeys::Three ||
 		Key==EKeys::R || Key==EKeys::Tab || Key==EKeys::Escape || Key==EKeys::P || Key==EKeys::F1 ||
-		Key==EKeys::J || Key==EKeys::G || Key==EKeys::M) { return true; }
+		Key==EKeys::J || Key==EKeys::V || Key==EKeys::G || Key==EKeys::M) { return true; }
 	// Keep Lyra's movement, camera rotation and stance. Always release movement keys.
-	return (bMenu && !bUp) || Key==EKeys::Q || Key==EKeys::E || Key==EKeys::MiddleMouseButton;
-}
-
-void FPixelRun::SetMessage(const FString& Text,FColor Tint,float Duration)
-{
-	Message=Text;
-	Banner=Duration;
-	BannerColor=Tint;
+	return (bMenu && !bUp) || Key==EKeys::Q || Key==EKeys::F || Key==EKeys::E || Key==EKeys::MiddleMouseButton;
 }
 
 FInput FPixelRun::GetInput() const
 {
 	FInput Controls;
 	Controls.Hero=Hero->GetActorLocation();
+	Controls.HeroYaw=Hero->GetActorRotation().Yaw;
 	FRotator Angles;
 	Player->GetPlayerViewPoint(Controls.View,Angles);
 	Controls.Ray=Angles.Vector();
@@ -561,6 +737,8 @@ void FPixelRun::Tick(float Dt)
 	if (!Player.IsValid()) { return; }
 	if (!Hero.IsValid() || Hero.Get()!=Player->GetPawn())
 	{
+		PortraitBinding.Reset();
+		HandMesh.Reset();
 		Hero=Player->GetPawn();
 		if (!Hero.IsValid()) { return; }
 		bReady=true;
@@ -568,6 +746,19 @@ void FPixelRun::Tick(float Dt)
 		UE_LOG(LogTemp,Display,TEXT("PixelShift READY pawn=%s startup=%.3f"),*GetNameSafe(Hero.Get()),Life);
 	}
 	if (!bReady || !Hero.IsValid()) { return; }
+#if !UE_BUILD_SHIPPING
+	if (ShowcaseTake) { ShowcaseTake->BeforeFrame(*this,Dt); }
+#endif
+	Intro.Tick(FMath::Min(Dt,.10f));
+	if (Intro.Active())
+	{
+		const FName Voice=Intro.ConsumeVoice();
+		if (!Voice.IsNone()) { Sfx(Voice,Voice==TEXT("StorySiris")?.28f:.26f); }
+#if !UE_BUILD_SHIPPING
+		if (ShowcaseTake) { ShowcaseTake->AfterFrame(*this); }
+#endif
+		return;
+	}
 	UpdateGear();
 #if !UE_BUILD_SHIPPING
 	if (Pilot) { Pilot->Tick(*this,Dt); }
@@ -583,12 +774,14 @@ void FPixelRun::Tick(float Dt)
 	Dt=FMath::Min(Dt,.15f);
 	Elapsed+=Dt;
 	StartDelay-=Dt;
-	Banner=FMath::Max(0.f,Banner-Dt);
 	Reticle=FMath::Max(0.f,Reticle-Dt);
 	Flash=FMath::Max(0.f,Flash-Dt);
 	Ouch=FMath::Max(0.f,Ouch-Dt);
 	Kill=FMath::Max(0.f,Kill-Dt);
-	ShieldTime=FMath::Max(0.f,ShieldTime-Dt);
+	if (Sim.State!=EState::Choice) { SupplyTime=FMath::Max(0.f,SupplyTime-Dt); }
+	LeechFlash=FMath::Max(0.f,LeechFlash-Dt);
+	OrbFlash=FMath::Max(0.f,OrbFlash-Dt);
+	SupplyRewardTime=FMath::Max(0.f,SupplyRewardTime-Dt);
 	if (Sim.State!=EState::Lobby && StartDelay<=0)
 	{
 		const auto Before=Sim.State;
@@ -603,21 +796,23 @@ void FPixelRun::Tick(float Dt)
 		if (Before!=Sim.State)
 		{
 			Elapsed=0;
+			if (Sim.State==EState::Cleared || Sim.State==EState::Choice || Sim.State==EState::Victory)
+			{
+				KeepMovement(true);
+#if !UE_BUILD_SHIPPING
+				if (Pilot && Before!=EState::Cleared) { Pilot->RememberIntermission(*this); }
+#endif
+			}
 			if (Sim.State==EState::Choice || Sim.WonOrLost())
 			{
-				EnterMenu(true);
-				Music(Sim.WonOrLost()?NAME_None:MusicCue);
-				if (Track.IsValid()) { Track->SetVolumeMultiplier(bMuted?0.f:.15f); }
-				Record=FMath::Max(Record,Sim.Stats.Score);
-				UE_LOG(LogTemp,Display,TEXT("PixelShift STATE=%d seed=%d zone=%d hp=%.1f shield=%.1f score=%d kills=%d time=%.2f filled=%d hurt=%d taken=%.1f boxes=%d assist=%d tool=%d bosses=%d endless=%d"),
-					int32(Sim.State),Sim.Seed,Sim.Room+1,Sim.HP,Sim.Shield,Sim.Stats.Score,Sim.Stats.Kills,Sim.Stats.Time,
-					Sim.Stats.Filled,Sim.Stats.Hurt,Sim.Stats.DamageTaken,Sim.Stats.Seals,bAssisted,int32(Sim.Current),Sim.Stats.BossKills,Sim.EndlessWave());
+				OpenDecision();
 			}
 		}
 	}
 #if !UE_BUILD_SHIPPING
 	if (Pilot && Pilot->bArt) { Pilot->TraceArt(*this); }
 	if (Pilot && Pilot->bPerk) { Pilot->PerkEvents(*this); }
+	if (Pilot && bStarted && !bInspecting) { Pilot->ObserveArena(*this); }
 #endif
 	ProcessEvents();
 	// Camera accents are a one-frame cosmetic property. They cannot accumulate
@@ -631,6 +826,9 @@ void FPixelRun::Tick(float Dt)
 		}
 	}
 	Present(Dt);
+#if !UE_BUILD_SHIPPING
+	if (ShowcaseTake) { ShowcaseTake->AfterFrame(*this); }
+#endif
 }
 
 void FPixelRun::Sfx(FName Cue,float Volume,float Pitch,float Wait)
@@ -650,13 +848,18 @@ void FPixelRun::Sfx(FName Cue,float Volume,float Pitch,float Wait)
 #if !UE_BUILD_SHIPPING
 	// Offline capture uses a fixed timestep. Wall-clock audio would drift when
 	// the renderer waits for a full-resolution frame to be saved to disk.
+	if (ShowcaseTake) { ShowcaseTake->Sound(Cue,Volume,Pitch); }
 	if (Pilot && Pilot->bCaptureAudio && Pilot->FilmIndex>0 && !Pilot->bExited)
 	{
 		UE_LOG(LogTemp,Display,TEXT("PixelShift SOUND frame=%d cue=%s gain=%.4f pitch=%.4f"),
 			Pilot->FilmIndex-1,*Cue.ToString(),Volume,Pitch);
 	}
 #endif
-	UGameplayStatics::PlaySound2D(&Scene,Audio->Get(),Volume,Pitch);
+	if (Cue==TEXT("StorySiris") || Cue==TEXT("StoryAnka"))
+	{
+		StoryVoice=UGameplayStatics::SpawnSound2D(&Scene,Audio->Get(),Volume,Pitch);
+	}
+	else { UGameplayStatics::PlaySound2D(&Scene,Audio->Get(),Volume,Pitch); }
 #if !UE_BUILD_SHIPPING
 	if (FParse::Param(FCommandLine::Get(),TEXT("PixelAudioTrace")))
 	{

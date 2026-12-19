@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory)][ValidateRange(1,9999)][int]$Number,
     [string]$Path=(Join-Path $PSScriptRoot 'desk967.moves'),
     [ValidateRange(1,999999)][int]$Seed=710371,
-    [ValidateRange(1,9998)][int]$LastFrame=9998
+    [ValidateRange(1,9998)][int]$LastFrame=9998,
+    [switch]$AudioTrace
 )
 $ErrorActionPreference='Stop'
 $Root=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).Path
@@ -25,6 +26,7 @@ foreach ($Line in $Lines) {
 if ($Actions.Count -eq 0) {throw 'No input in recording'}
 $Options=@('-RenderOffscreen','-windowed','-ResX=1280','-ResY=720','-ForceRes','-NoVSync','-unattended','-nosplash',
     '-nopause','-NoCrashDialog',"-PixelSeed=$Seed","-PixelSet=$Number",'-PixelDesk',"-abslog=""$Log""",'-deterministic','-fps=120')
+if ($AudioTrace) { $Options+='-PixelAudioTrace' }
 $Process=& (Join-Path $PSScriptRoot 'Start-ValidationGame.ps1') -WindowsRoot $Win -ArgumentList $Options
 $Next=Join-Path $Folder 'move.txt'
 $Scratch=Join-Path $Folder 'move.tmp'

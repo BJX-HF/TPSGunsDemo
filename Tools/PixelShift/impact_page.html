@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>像素邮港 · 攻击与命中资产</title>
+<style>
+*{box-sizing:border-box}html{background:#10131e;color:#f4f2ec;font-family:system-ui,"Microsoft Yahei",sans-serif}
+body{max-width:1260px;margin:auto;padding:25px clamp(16px,4vw,62px) 50px}
+header,footer,.row,.line,.eyebrow{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header,footer{padding:12px 0 19px;border-bottom:1px solid #30384a}
+header strong{display:flex;align-items:center;gap:15px;letter-spacing:.12em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3vw,39px);font-weight:760;letter-spacing:.025em}
+h2{font-size:26px;line-height:1.5}p,li{font-size:14px;line-height:1.85;color:#bec9dc}
+code,.num,small,header span,.eyebrow{font:12px/1.4 Consolas,monospace;color:#9baac1;letter-spacing:.045em}
+.intro{padding:28px 0 23px}.intro p{margin-top:6px}
+b,summary{font-weight:650;color:#fff}a{color:#93ecdb;text-underline-offset:4px;text-decoration-thickness:1px}
+button{cursor:pointer;background:#212a3c;color:#edf1fe;border:1px solid #37455d;padding:10px 15px;border-radius:5px;font-size:14px;font-family:inherit;transition:background .13s}
+button:hover{background:#36445c}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:active{transform:translateY(1px)}
+#play{background:var(--accent);border-color:transparent;color:#131521;font-weight:760}#play:hover{filter:brightness(1.13)}
+article{background:#171e2d;border:1px solid #354158;display:grid;grid-template-columns:minmax(280px,1.55fr) minmax(350px,1fr);border-radius:11px;overflow:hidden}
+#view{position:relative;min-height:330px;background-color:#0c111c;background-image:linear-gradient(#738fc10b 1px,transparent 1px),linear-gradient(90deg,#738fc10b 1px,transparent 1px),radial-gradient(#202d45,transparent 77%);background-size:25px 25px,25px 25px,100% 100%;display:grid;place-items:center}
+#hero{display:block;width:100%;height:100%;position:absolute;inset:0}
+#view small{position:absolute;left:18px;top:16px}
+#view span{position:absolute;right:18px;bottom:15px;color:#98a8c2;font-size:12px}
+aside{padding:25px;display:flex;gap:11px;flex-direction:column;justify-content:center}
+.eyebrow{color:var(--accent)}#desc{min-height:52px}
+.meta{border-top:1px solid #344156;padding-top:11px;display:grid;gap:6px;font-size:13px}
+.meta code{color:#d0d9ea;font-size:13px;letter-spacing:0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.controls button{flex:1;white-space:nowrap;padding:10px 9px}
+#slow{user-select:none}.mute{font-size:12px;color:#aab8ce;display:flex;gap:10px;align-items:center;justify-content:space-between}
+input{accent-color:var(--accent);max-width:43%}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:19px 0 23px}
+nav button{border:1px solid #313a4f;text-align:left;background:#191f2f;display:grid;align-items:center;padding:11px 13px 13px;position:relative;border-radius:7px;overflow:hidden}
+nav button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 -2px var(--accent);background:#233048}
+nav button small{position:absolute;top:9px;left:10px}
+nav canvas{width:100%;height:82px}
+nav .sub{color:#9baac1;font:11px/1.5 Consolas,monospace;margin-top:3px;overflow-wrap:anywhere}
+details{border:1px solid #323f58;background:#151c29;padding:16px 20px;border-radius:6px;margin:10px 0 18px}
+summary{cursor:pointer;font-size:15px}li{padding-top:5px}li code{color:#e1ebff;letter-spacing:0}ul{margin:13px 0 3px;padding-left:20px}
+footer{border:0;color:#91a1bb;font-size:12px;flex-wrap:wrap}
+#status{color:#ffc785}#status:empty{display:none}
+@media(max-width:880px){article{grid-template-columns:1fr}#view{min-height:277px}aside{padding:20px}#desc{min-height:auto}nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:530px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav canvas{height:74px}aside{padding:15px}header span{font-size:10px}#view{min-height:230px}header strong{font-size:14px} .intro{padding:20px 0 16px}}
+</style>
+<header><strong><svg width="30" height="30" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ff875c" d="M0 7h5v2H0zM11 7h5v2h-5zM7 0h2v5H7zM7 11h2v5H7z"/><path fill="#ffe28c" d="M3 3h2v2H3zM11 3h2v2h-2zM3 11h2v2H3zM11 11h2v2h-2z"/></svg>像素邮港</strong><span>PIXEL SHIFT &nbsp; / &nbsp; FX 01–10</span></header>
+<section class="intro"><h1>攻击与命中</h1><p>选一件资产看造型，按「播放音画」听对应的单声效果。慢放只演示动作。</p></section>
+<article>
+<div id="view"><canvas id="hero" aria-label="当前像素模型的正交投影"></canvas><small id="viewLabel"></small><span>独立资产预览 · 非游戏实录</span></div>
+<aside>
+<div class="eyebrow"><span id="id"></span><span id="tag"></span></div>
+<h2 id="name"></h2>
+<p id="desc"></p>
+<div class="meta">
+<div class="line"><code id="mesh"></code><small id="dims"></small></div>
+<div class="line"><a download id="wav"></a><small id="dur"></small></div>
+</div>
+<div class="controls"><button id="play">▶ 播放音画</button><button id="slow">慢放 ×¼</button><button id="listen">只听声音</button></div>
+<label class="mute">试听音量<input id="gain" aria-label="试听音量" type="range" min="0" max="100" value="45"><output id="level">45%</output></label>
+<p id="status" role="status"></p>
+</aside></article>
+<nav id="list" aria-label="选择特效与音效"></nav>
+<details><summary>工程交接与触发条件</summary>
+<ul>
+<li>本页直接读取内嵌的 Blender 导出顶点和原始 WAV。播放时的大小、转角、时长仅供展示。模型、声音均在暂存区，尚未接入 UE。没有做试听或实机验收，后续由用户本人验收。</li>
+<li><b>已有资源</b>　<code>RushWing / SunSeal / Vortex</code> 保留原键和原点，其他十件沿用原模型。接触片在局部 YZ 平面，+X 为法线，+Z 朝上。水龙卷以风眼为原点，绕 Z 旋转。单位为厘米。保留顶点色时用 <code>FColor::Transparent</code>。</li>
+<li><b>普通命中</b>　<code>FalconSnap / GeminiChips / TideSpray</code> 替换对应的主击装饰。冲击落在真实接触点。<code>Hit</code> 用于赤隼，双曜直击与潮汐首次接触分别用 <code>GeminiImpact / TideImpact</code>。副弹、反弹与后续跳伤沿用各自轻反馈。保留环境落地声。</li>
+<li><b>重击与击败</b>　弱点用 <code>CoreBurst + Core</code> 取代普通命中。击败时 <code>BreakShards + Pop</code> 从目标散开一次。同帧多次判定不重复叠加主响。</li>
+<li><b>连锁与拦截</b>　<code>ArcFork</code> 只放在真实连锁落点，电声 <code>Arc</code> 按一次连锁播放。<code>InterceptChip + InterceptSnap</code> 只在来弹消失点收拢，不触发伤害、击败、跳字或镜头震动。</li>
+<li><b>迁入</b>　<code>Signals</code> 是完整组，声音是十个文件的增量，合入完整音库再导入。使用 UE 5.9 的 <code>-Only=Signals</code> 与 <code>-Only=Sound</code>，声音导入不加 <code>-AllowPartial</code>。合并新增的 Signals 包内检查规则，保留同期其他改动，核对 <code>DA_07</code> 和实际打包清单。七个新增模型和三个新音频键仍需运行时绑定。</li>
+</ul></details>
+<footer><span>10 件模型与 10 段单声道音效　·　PCM 16 bit / 44.1 kHz</span><a href="Impact.json">资产清单与尺寸 ↗</a></footer>
+<noscript>离线展示需要启用 JavaScript。原始文件可在 SourceArt/PixelShift 中找到。</noscript>
+<script>
+const [items,geometry,audio]=__EMBEDDED__;
+const acc=['#ff9573','#ffd66b','#72efdc','#ff9573','#ffd66b','#72efdc','#ffe28e','#e7b1ff','#85ceff','#81ffd7'];
+const $=s=>document.getElementById(s), hero=$('hero'), sq=Math.sqrt;
+let selected=3,frame=0,player=null;
+const cache=new Map(),facets=[[0,1,2,3],[4,7,6,5],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]];
+const index=i=>String(i+1).padStart(2,'0');
+const colors=(s,d)=>{const k=s+d;if(!cache.has(k)){const u=parseInt(s,16);
+cache.set(k,'rgb('+[16,8,0].map(b=>Math.round(((u>>b)&255)*d)).join(',')+')')}return cache.get(k)};
+function draw(c,i,t=null){
+ const it=items[i],vortex=i===2,mini=c!==hero;
+ const dpi=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(c.clientWidth*dpi)),h=Math.max(1,Math.round(c.clientHeight*dpi));
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ const ctx=c.getContext('2d');ctx.clearRect(0,0,w,h);
+ const still=t===null,p=still?0:1-(1-t)**3;
+ const a=(vortex?-.16:.075)+(vortex?p*4.35:0),b=vortex?.17:.045;
+ const sa=Math.sin(a),ca=Math.cos(a),sb=Math.sin(b),cb=Math.cos(b);
+ const roll=(still?0:it.previewRollDeg*(p-.25))*Math.PI/180,sr=Math.sin(roll),cr=Math.cos(roll);
+ const scale=still?1:i===9?1.3-.83*p:(i<3?.56+.48*p:.52+.66*p);
+ const dim=Math.max(...it.sizeCm.slice(1)),k=Math.min(w,h)*(mini?.75:.68)*scale/dim;
+ const opacity=still?1:Math.min(1,(1-t)*3.7);
+ const centerY=h*.5+(still?0:i===7?(t*t*.33-p*.12)*h:i===5?(1-p)*h*.13:0);
+ const faces=[];
+ for(const block of geometry[it.mesh]){
+   const points=[];
+   for(let j=2;j<26;j+=3){
+     const X=block[j],Y=block[j+1],Z=block[j+2],x=ca*X-sa*Y,y=sa*X+ca*Y,z=cb*Z+sb*x;
+     points.push([w*.5+(y*cr-z*sr)*k,centerY-(z*cr+y*sr)*k,cb*x-sb*Z])
+   }
+   for(let f=0;f<6;f++){
+     const q=facets[f].map(j=>points[j]),[u,v,m,n]=q;
+     const signed=(v[0]-u[0])*(m[1]-u[1])-(v[1]-u[1])*(m[0]-u[0]);
+     if(signed>=0)continue;
+     const level=[.65,1,.77,.96,.84,1][f];
+     faces.push([u[2]+v[2]+m[2]+n[2],q,colors(block[0],level)])
+   }
+ }
+ faces.sort((x,y)=>y[0]-x[0]);ctx.globalAlpha=opacity;ctx.lineJoin='round';ctx.lineWidth=.52;
+ for(const [,q,fill] of faces){
+   ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);
+   for(let j=1;j<4;j++)ctx.lineTo(q[j][0],q[j][1]);
+   ctx.closePath();ctx.fillStyle=ctx.strokeStyle=fill;ctx.fill();ctx.stroke();
+ }
+ ctx.globalAlpha=1;
+}
+const cards=items.map((it,i)=>{
+ const b=document.createElement('button'),can=document.createElement('canvas');
+ b.type='button';b.innerHTML='<small>'+index(i)+'</small>';b.append(can);
+ const name=document.createElement('b');name.textContent=it.name;b.append(name);
+ const sub=document.createElement('span');sub.className='sub';sub.textContent=it.mesh;b.append(sub);
+ b.onclick=()=>select(i);$('list').append(b);return [b,can]
+});
+function stop(){
+ cancelAnimationFrame(frame);if(player){player.pause();player=null}
+ $('status').textContent='';
+}
+function select(i){
+ stop();selected=i;const it=items[i];
+ document.documentElement.style.setProperty('--accent',acc[i]);
+ cards.forEach(([b],j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));
+ $('id').textContent='FX  '+index(i)+' / 10';$('name').textContent=it.name;
+ $('tag').textContent=i<3?'出手':i<6?'直接命中':'战斗反馈';
+ $('desc').textContent=it.description;$('mesh').textContent=it.mesh;
+ $('dims').textContent=it.sizeCm.map(n=>Math.round(n*10)/10).join(' × ')+' cm';
+ $('dur').textContent=it.soundMs+' ms';$('viewLabel').textContent=it.boxes+' VOXEL BLOCKS';
+ $('wav').textContent=it.cue+'.wav ↓';$('wav').download=it.cue+'.wav';
+ $('wav').href='data:audio/wav;base64,'+audio[it.cue];draw(hero,i)
+}
+function play(mode){
+ stop();const i=selected,duration=items[i].previewMs*(mode==='slow'?4:1);
+ let start;
+ function go(now){
+  start??=now;const t=(now-start)/duration;
+  if(t<1)draw(hero,i,t);else if(t<1+170/duration)hero.getContext('2d').clearRect(0,0,hero.width,hero.height);
+  else{draw(hero,i);return}
+  frame=requestAnimationFrame(go)
+ }
+ if(mode!=='slow'){
+  const p=new Audio($('wav').href);player=p;p.volume=Number($('gain').value)/100;
+  if(mode==='both')p.addEventListener('playing',()=>{if(player===p)frame=requestAnimationFrame(go)},{once:true});
+  p.play().catch(()=>{if(player===p){$('status').textContent='此处无法播放。可点上方 WAV 文件单独下载。';if(mode==='both')frame=requestAnimationFrame(go)}})
+ }else frame=requestAnimationFrame(go);
+}
+$('play').onclick=()=>play('both');$('slow').onclick=()=>play('slow');$('listen').onclick=()=>{draw(hero,selected);play('listen')};
+$('gain').oninput=e=>{$('level').textContent=e.target.value+'%';if(player)player.volume=e.target.value/100};
+function resize(){cards.forEach(([,can],i)=>draw(can,i));draw(hero,selected)}
+window.addEventListener('resize',resize);select(3);resize();
+</script>
+</html>

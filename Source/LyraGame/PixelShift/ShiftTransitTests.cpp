@@ -11,6 +11,8 @@ namespace ShiftTransitTests
 	static void Lane(FSimulation& S,ETool Device=ETool::Tide)
 	{
 		S.Start(740711,Device);
+		S.Pending.Reset();
+		S.bDisableSupplies=true;
 		S.Boxes.Reset();
 		S.Mobs.Reset();
 		for (const int32 Y:{0,850})
@@ -110,7 +112,8 @@ namespace ShiftTransitTests
 		FSimulation S;
 		Lane(S);
 		S.Mobs[0].Pos.Y=1350;
-		S.Owned={int32(EPerk::SplitShot),int32(EPerk::TideStorm)};
+		S.Owned={int32(EPerk::SplitShot)};
+		S.ExtraRanks[int32(EPerk::SplitShot)]=1;
 		TestEqual(TEXT("six charges per refill"),S.Count(),6);
 		TestEqual(TEXT("0.70 second base interval"),S.Interval(),.7f,.001f);
 		Advance(S,1,true);

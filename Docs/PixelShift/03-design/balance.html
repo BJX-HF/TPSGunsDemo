@@ -20,111 +20,273 @@
 #ledger,#pressure{margin-top:9px}
 @media(max-width:640px){.cost{grid-template-columns:6.5em 1fr 4.6em;font-size:.84rem;gap:5px}.cost i{height:8px}}
 @media print{#split .cost i{print-color-adjust:exact}}
+.p-grid,.p-ramp,.p-boxes,.p-results{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));margin:16px 0}
+.p-grid input,.p-boxes input{display:block;width:100%;margin:7px 0 0;accent-color:#93efd1}.p-grid output{float:right}
+.p-frame,.p-results>div{background:#0e2237;padding:14px;border-radius:5px}.p-frame p{margin:5px 0 0}.p-frame .p-ramp{margin:0 0 12px}
+.p-ramp i{display:block;height:7px;margin:4px 0;background:#93efd1}.p-ramp>div:last-child i{background:#ffce74}
+.p-results output{display:block;font-weight:bold;font-size:1.1rem;line-height:1.55}
+#perklab table{color:#183149}#perklab td{white-space:nowrap;background:#f5fafb}#rateTable tr:first-child td{font-weight:700;background:#bcf4e4}
+#perklab summary{color:#ffda8b;cursor:pointer}#perklab .table-wrap{overflow:auto}#perklab h3:not(:first-child){margin-top:20px}
+@media(max-width:560px){.p-grid,.p-ramp,.p-boxes,.p-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:13px}.p-grid output{display:block;float:none}.p-frame{padding:10px}.p-results>div{padding:8px}}
 </style></head><body><main>
-<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">关卡设计</a><a href="../05-qa/play.html">试玩指南</a><a href="#budget">估时</a><a href="#pace">成长</a><a href="#score">评分</a></nav>
-<header><p class="eyebrow">03　/　夜班退货　·　07　/　数值设计</p><h1>15 关的战斗预算</h1><p class="lead">总机倒下，剩余援军就会退场。先清援军能多拿多少分？把目标改成快速通关，又能省出多少时间？</p></header>
-<div class="actions"><a href="#budget">计算清场时间</a><a href="#pace">生命与伤害</a><a href="#special">武器手算</a><a href="#score">分数与恢复</a></div>
+<nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">关卡设计</a><a href="../05-qa/play.html">试玩指南</a><a href="#budget">估时</a><a href="#pace">成长</a><a href="#score">计分</a><a href="#supplyLab">补给试算</a></nav>
+<header><p class="eyebrow">03　/　夜班退货　·　07　/　数值设计</p><h1>15 关的战斗预算</h1><p class="lead">从前院到总闸，主线共 732 只非首领敌人和 3 位首领。击败首领还要清完护卫。按一局的实际输出估算战斗用时，再比较接红蜂挑战多赚多少分。</p></header>
+<div class="actions"><a href="#perklab">连发与续航试算</a><a href="#budget">计算清场时间</a><a href="#pace">生命与伤害</a><a href="#special">武器手算</a><a href="#score">分数与恢复</a></div>
+<p class="note"><strong>现行主线生命合计 215,375 点。</strong> 前五关合计 29,748 点，从第 6 关开始沿用原有生命成长。下方估时与手算示例保留旧版参数，当前各关数值见<a href="#pace">生命与攻击表</a>。</p>
 <section id="budget" class="deck" aria-labelledby="budgetHeading">
 <h3 id="budgetHeading">按平均有效伤害估算一局</h3>
 <p>试着把一场战斗里敌人实际损失的生命除以战斗秒数，再把结果填到下方。初始的每秒 150 点是示例，滑块会改变全部 15 关的估计用时。</p>
 <label for="v">每秒有效伤害　<output for="v" id="ov">150 点 / 秒</output></label>
 <div class="actions"><input type="range" id="v" min="50" max="350" value="150" step="1"><button data-baseline="100" type="button">100</button><button data-baseline="150" type="button">150</button><button data-baseline="200" type="button">200</button><button data-baseline="250" type="button">250</button></div>
-<div class="actions"><label><input type="checkbox" id="rush"> 从第 2 关起每关接挑战</label><label><input type="checkbox" id="firstRed" disabled> 第 3 关先击败红蜂</label><label><input type="checkbox" id="skip"> 首领关只打总机</label><button type="button" id="reset">重置</button></div>
+<div class="actions"><label><input type="checkbox" id="rush"> 从第 2 关起每关接挑战</label><label><input type="checkbox" id="firstRed" disabled> 第 3 关先击败红蜂</label><button type="button" id="reset">重置</button></div>
 <div id="totals" aria-live="polite">
-<div class="duo"><div>战斗估时<output id="dur">5.7 分钟</output></div><div>预计得分<output id="budgetScore">通关 30,200 分</output></div></div>
+<div class="duo"><div>战斗估时<output id="dur">25.3 分钟</output></div><div>预计得分<output id="budgetScore">通关 79,200 分</output></div></div>
 <div id="pressure"></div><div class="small" id="ledger"></div>
 </div>
 <div id="split" aria-label="各关战斗估时"></div>
-<noscript><p>下方表格可直接查询生命总量。按每秒有效伤害 150 点算，打完所有敌人约需 5.7 分钟。</p></noscript>
+<noscript><p>下方表格可直接查询生命总量。按每秒有效伤害 150 点算，打完所有敌人约需 25.3 分钟。</p></noscript>
 </section>
-<p class="small">每关估时等于计入的生命总量除以给定平均伤害。平均伤害包含移动、换弹和未命中对效率的影响。未单独推算选牌、暂停或读取时间，不能当作实机时长。三把武器都能从第 2 关起接挑战。勾选「首领关只打总机」时，首领关不计算援军和红蜂的击败分，但仍能拿到过关奖励。</p>
+<p class="small">每关估时等于计入的生命总量除以给定平均伤害。平均伤害包含移动、换弹和未命中对效率的影响。未单独推算选牌、暂停或读取时间，不能当作实机时长。三把武器都能从第 2 关起接挑战。首领关算入开场两只护卫和两批援军。下方列出了<a href="#supplyNow">现行补给与生命重抽规则</a>。</p>
 <h2 id="pace">敌人的生命和攻击如何增长？</h2>
-<p>前三关保持基础数值，主要增加新敌人。第 4 关起，每关普通敌人生命比上一关多出基础值的 2.5%，攻击多出基础值的 1.8%。三台总机分别有 2,600、3,900 和 5,600 点生命。</p>
-<div class="table-wrap"><table><caption>普通敌人数包含首领援军。生命合计包含首领，不计可选红蜂。无尽只列出几个节点。</caption><thead><tr><th>战斗</th><th>场地</th><th>普通敌人</th><th>普通生命倍率</th><th>攻击倍率</th><th>生命合计</th></tr></thead><tbody>
-<tr><td>第 1 关</td><td>仓库前院</td><td>9</td><td>× 1.000</td><td>× 1.000</td><td>860</td></tr>
-<tr><td>第 2 关</td><td>冷藏仓库</td><td>12</td><td>× 1.000</td><td>× 1.000</td><td>1,410</td></tr>
-<tr><td>第 3 关</td><td>货运月台</td><td>14</td><td>× 1.000</td><td>× 1.000</td><td>2,175</td></tr>
-<tr><td>第 4 关</td><td>分拣前场</td><td>15</td><td>× 1.025</td><td>× 1.018</td><td>2,002</td></tr>
-<tr><td>第 5 关</td><td>退货闸口 · 首领</td><td>6</td><td>× 1.050</td><td>× 1.036</td><td>3,339</td></tr>
-<tr><td>第 6 关</td><td>低温库区</td><td>17</td><td>× 1.075</td><td>× 1.054</td><td>2,571</td></tr>
-<tr><td>第 7 关</td><td>装卸平台</td><td>17</td><td>× 1.100</td><td>× 1.072</td><td>2,810</td></tr>
-<tr><td>第 8 关</td><td>转运前院</td><td>19</td><td>× 1.125</td><td>× 1.090</td><td>2,861</td></tr>
-<tr><td>第 9 关</td><td>霜冻库房</td><td>19</td><td>× 1.150</td><td>× 1.108</td><td>2,924</td></tr>
-<tr><td>第 10 关</td><td>复检闸口 · 首领</td><td>9</td><td>× 1.175</td><td>× 1.126</td><td>5,305</td></tr>
-<tr><td>第 11 关</td><td>重货月台</td><td>21</td><td>× 1.200</td><td>× 1.144</td><td>4,032</td></tr>
-<tr><td>第 12 关</td><td>发运广场</td><td>23</td><td>× 1.225</td><td>× 1.162</td><td>3,954</td></tr>
-<tr><td>第 13 关</td><td>深冷仓库</td><td>23</td><td>× 1.250</td><td>× 1.180</td><td>4,260</td></tr>
-<tr><td>第 14 关</td><td>末班月台</td><td>25</td><td>× 1.275</td><td>× 1.198</td><td>5,025</td></tr>
-<tr><td>第 15 关</td><td>退货总闸 · 首领</td><td>13</td><td>× 1.300</td><td>× 1.216</td><td>8,061</td></tr>
-<tr><td>无尽 1 波</td><td>仓库前院</td><td>10</td><td>× 1.356</td><td>× 1.255</td><td>1,743</td></tr>
-<tr><td>无尽 4 波</td><td>仓库前院</td><td>13</td><td>× 1.544</td><td>× 1.360</td><td>2,921</td></tr>
-<tr><td>无尽 7 波</td><td>仓库前院</td><td>16</td><td>× 1.758</td><td>× 1.465</td><td>3,838</td></tr>
-<tr><td>无尽 10 波</td><td>仓库前院</td><td>16</td><td>× 2.000</td><td>× 1.570</td><td>4,370</td></tr>
-<tr><td>无尽 20 波</td><td>冷藏仓库</td><td>16</td><td>× 3.000</td><td>× 1.920</td><td>6,825</td></tr>
+<p>第 1 至 5 关所有敌人生命下调 30%，包括精英、红蜂、首领与援军。第 6 关开始及无尽沿用原数值。第 4 关起每关增加 1.8% 基础攻击。三位首领分别为 8,120、17,600 和 26,400 点生命，共 52,120 点。主线不接挑战共 215,375 点生命，接满挑战为 221,515 点。</p>
+<div class="table-wrap"><table><caption>非首领敌人数含精英、首领护卫和增援。生命合计包含首领，不计可选红蜂。无尽只列出几个节点。</caption><thead><tr><th>战斗</th><th>场地</th><th>非首领</th><th>普通生命倍率</th><th>攻击倍率</th><th>生命合计</th></tr></thead><tbody>
+<tr><td>第 1 关</td><td>仓库前院</td><td>27</td><td>× 0.7000</td><td>× 1.000</td><td>2,645</td></tr>
+<tr><td>第 2 关</td><td>冷藏仓库</td><td>36</td><td>× 0.7175</td><td>× 1.000</td><td>4,120</td></tr>
+<tr><td>第 3 关</td><td>货运月台</td><td>42</td><td>× 0.7350</td><td>× 1.000</td><td>5,715</td></tr>
+<tr><td>第 4 关</td><td>分拣前场</td><td>45</td><td>× 0.7525</td><td>× 1.018</td><td>6,701</td></tr>
+<tr><td>第 5 关</td><td>退货闸口 · 首领</td><td>20</td><td>× 0.7700</td><td>× 1.036</td><td>10,567</td></tr>
+<tr><td>第 6 关</td><td>低温库区</td><td>51</td><td>× 1.1250</td><td>× 1.054</td><td>11,636</td></tr>
+<tr><td>第 7 关</td><td>装卸平台</td><td>51</td><td>× 1.1500</td><td>× 1.072</td><td>12,180</td></tr>
+<tr><td>第 8 关</td><td>转运前院</td><td>57</td><td>× 1.1750</td><td>× 1.090</td><td>13,021</td></tr>
+<tr><td>第 9 关</td><td>霜冻库房</td><td>57</td><td>× 1.2000</td><td>× 1.108</td><td>13,404</td></tr>
+<tr><td>第 10 关</td><td>复检闸口 · 首领</td><td>29</td><td>× 1.2250</td><td>× 1.126</td><td>25,240</td></tr>
+<tr><td>第 11 关</td><td>重货月台</td><td>63</td><td>× 1.2500</td><td>× 1.144</td><td>16,561</td></tr>
+<tr><td>第 12 关</td><td>发运广场</td><td>69</td><td>× 1.2750</td><td>× 1.162</td><td>17,103</td></tr>
+<tr><td>第 13 关</td><td>深冷仓库</td><td>69</td><td>× 1.3000</td><td>× 1.180</td><td>18,099</td></tr>
+<tr><td>第 14 关</td><td>末班月台</td><td>75</td><td>× 1.3250</td><td>× 1.198</td><td>20,347</td></tr>
+<tr><td>第 15 关</td><td>退货总闸 · 首领</td><td>41</td><td>× 1.3500</td><td>× 1.216</td><td>38,036</td></tr>
+<tr><td>无尽 1 波</td><td>仓库前院</td><td>30</td><td>× 1.4820</td><td>× 1.255</td><td>8,408</td></tr>
+<tr><td>无尽 4 波</td><td>仓库前院</td><td>39</td><td>× 2.0220</td><td>× 1.360</td><td>15,509</td></tr>
+<tr><td>无尽 7 波</td><td>仓库前院</td><td>48</td><td>× 2.7780</td><td>× 1.465</td><td>24,951</td></tr>
+<tr><td>无尽 10 波</td><td>仓库前院</td><td>48</td><td>× 3.7500</td><td>× 1.570</td><td>33,695</td></tr>
+<tr><td>无尽 20 波</td><td>冷藏仓库</td><td>48</td><td>× 8.5500</td><td>× 1.920</td><td>78,523</td></tr>
+<tr><td>无尽 50 波</td><td>冷藏仓库</td><td>48</td><td>× 37.3500</td><td>× 2.970</td><td>342,969</td></tr>
 </tbody></table></div>
-<p>无尽每波只打一批。第一波 10 只，第 7 波就到 16 只。之后只看数量会低估难度。第 20 波依然 16 只，普通生命倍率已达 3.0，攻击倍率为 1.92。<a href="level.html#campaign">查其他波次</a>。</p>
-<details><summary>复核算式</summary><p>主线令 k 为关号减三，负值取零。普通敌人生命倍率为 1 + 0.025 × k，攻击倍率为 1 + 0.018 × k。使用实际基础生命乘倍率后逐个取整，才计算总量。</p><p>无尽波次 n 从 1 开始。生命倍率为 1.30 + 0.055 × n + 0.0015 × n²，攻击倍率为 1.22 + 0.035 × n。第 20 波生命倍率为 3.00。阵容取 <code>ShiftRules.cpp</code> 中的 WaveList，普通敌人数由跑单仔、扫码蜂、投递鲸、推车蟹四项相加。</p></details>
+<p>无尽第一波 30 只，每波多 3 只，第 7 波达到 48 只。此后每波生命增量持续扩大。第 20 波和第 50 波都是冷藏仓库的同一份阵容，生命合计从 78,523 增至 342,969。<a href="level.html#campaign">查其他波次</a>。</p>
+<details><summary>复核算式</summary><p>主线关号 r 从 1 开始。非首领生命倍率先算 1 + 0.025 × (r − 1)，第 1 至 5 关再乘 0.70。第 5 关首领生命已单独设为 8,120 点，直接使用该值。攻击倍率为 1 + 0.018 × max(0, r − 3)。逐只乘倍率并取整，再合计生命。</p><p>无尽波次 n 从 1 开始。生命倍率为 1.35 + 0.12 × n + 0.012 × n²，攻击倍率为 1.22 + 0.035 × n。第 20 波生命倍率为 8.55。阵容取 <code>ShiftRules.cpp</code> 中的 WaveList，在基础阵容上按次序补入滑轮仔、双管鸥、破门牛与跑单仔。首领开场各有两只跑单仔护卫，两组增援另算。<a href="level.html#roster">逐关复核阵容</a>。</p></details>
+<section class="deck" id="perklab" aria-labelledby="perktitle">
+<p class="eyebrow">新增强化　/　攻击与恢复</p>
+<h3 id="perktitle">扩容和攻速，谁让下一匣打得更快？</h3>
+<p>选同一组牌，比较三把武器。第一行是大厅选的武器，另两行可用来判断捡到武器卡后会有什么变化。</p>
+<div class="actions"><label for="rateGun">当前武器</label><select id="rateGun"><option value="0">赤隼</option><option value="1" selected>双曜</option><option value="2">潮汐</option></select>
+<label><input type="checkbox" id="rateFast"> 快速连射</label>
+<button id="rateStart" type="button">无强化</button><button id="rateAll" type="button">满级连射</button></div>
+<div class="p-grid">
+<label>弹匣扩容 <output id="magRank" for="mag"></output><input id="mag" type="range" min="0" max="4" value="1"></label>
+<label>攻速提升 <output id="hasteRank" for="haste"></output><input id="haste" type="range" min="0" max="5" value="1"></label>
+<label>狂暴 <output id="frenzyRank" for="frenzy"></output><input id="frenzy" type="range" min="0" max="3" value="1"></label>
+</div>
+<div class="p-frame"><div id="ramp" class="p-ramp"></div><p id="magGain" aria-live="polite"></p></div>
+<div class="table-wrap"><table aria-label="连续射击，含自动换弹"><thead><tr><th>武器</th><th>弹容</th><th>稳定间隔</th><th>打空到补满</th><th>每秒主弹直击</th></tr></thead><tbody id="rateTable"></tbody></table></div>
+<p class="small">按主弹命中身体计算。持续按住开火，狂暴达到上限后，平均直击输出 = 每发基础伤害 × 弹容 ÷（弹容 × 射击间隔 + 换弹时间）。表中未计分叉、弱点、溅射、水龙卷后续跳伤、走位和空枪，不能用于比较三把武器的总强度。</p>
+<details><summary>为什么扩容能提高平均输出？</summary>
+<p>每一匣都要换一次弹。普通双曜每匣两枚，2 × 0.35 + 1.08 = 1.78 秒完成一轮，平均每秒直击 140.45 点。加一级扩容，3 × 0.35 + 1.08 = 2.13 秒，平均每秒 176.06 点。出手间隔相同，花在换弹上的时间占比降低了。</p>
+<p>攻速提升每级 +15%。狂暴每发再加 6%、8% 或 10%，四发后分别达到 +24%、+32% 或 +40%。两项相加后，用基础射击间隔除以 1 加总增幅。拿到快速连射，再把间隔乘 0.78、换弹乘 0.85。后三者中只有快速连射也加快支援机和炮台。</p>
+<p>狂暴从第一发射出就缩短到下一发的间隔。开火未命中也算，空匣按键不算。副弹和召唤物不额外计数。停火满 2.2 秒归零。仅看普通武器，打空至补满最长的是潮汐的 2.05 秒，正常立即续射来得及。</p></details>
+<h3 id="sustain">一秒能回多少？一波能捡多少？</h3>
+<div class="p-grid">
+<label>吸血 <output id="leechRank" for="leech"></output><input id="leech" type="range" min="0" max="3" value="1"></label>
+<label>尖刺护盾 <output id="spikeRank" for="spike"></output><input id="spike" type="range" min="0" max="3" value="1"></label>
+<label>护盾球 <output id="orbRank" for="orb"></output><input id="orb" type="range" min="0" max="3" value="1"></label>
+<label>霜冻弹 <output id="frostRank" for="frost"></output><input id="frost" type="range" min="0" max="3" value="1"></label>
+</div>
+<div class="p-boxes">
+<label>一秒实际伤害<input type="number" min="0" max="999999" id="loss" value="250"></label>
+<label>一次实际受伤<input type="number" min="0" max="999" id="wound" value="12"></label>
+<label>击败敌人数<input type="number" min="0" max="999" id="killsP" value="48"></label>
+<label>可冻结的直击次数<input type="number" min="0" max="999" id="tries" value="10"></label>
+</div>
+<div id="perksResult" class="p-results" aria-live="polite">
+<div>回复生命<output id="lifePaid"></output></div>
+<div>向来源反伤<output id="thornPaid"></output></div>
+<div>平均掉落<output id="orbsPaid"></output></div>
+<div>至少冻结一次<output id="freezePaid"></output></div>
+</div>
+<p class="small">吸血按一个完整回复窗口、有足够生命缺口计算。反击要求攻击者仍然存活。护盾球按掉落期望计算，实际能捡到多少取决于站位、时限和剩余盾量。冻结按每次都是合格的独立命中计算，已冻结、免疫期和精英首领都不计入次数。</p>
+<p><a href="perks.html#common">回到 28 张卡牌</a>　<a href="perks.html#fieldCard">武器卡如何拾取</a></p>
+</section>
 <h2 id="special">一次攻击值多少？</h2>
 <p>以下例子从无通用强化的身体命中开始计算。单次伤害按理论值列出，实际扣血最多为目标剩余生命。</p>
 <dl class="list">
-<dt>赤隼</dt><dd>一发 26 点。前三关满血跑单仔有 90 点生命，三发打身体剩 12 点，第四发击败。换成两发身体加一发正面弱点，合计 94.9 点。拿到贯穿弹，后排每次再受 16.9 点基础伤害。</dd>
-<dt>双曜</dt><dd>主币直击 125 点，足以击败前三关满血的扫码蜂。落点 2.6 米内若有两只其他敌人，且中间都无遮挡，各受 38 点。拿到弹跳金币后，主币还能弹一次，第二击为 125 × 75% = 93.75 点。两次直击加两次溅射的理论合计为 294.75 点。</dd>
-<dt>潮汐</dt><dd>主水龙卷首次命中 56 点，之后每 0.25 秒再打 36.4 点。若一只敌人留在风里，后续打中四次，合计 201.6 点。持久风暴把停驻从 1.05 秒延长到 1.65 秒。若因此多打两次，再加 72.8 点。敌人离开风区就不再受伤。</dd>
+<dt>赤隼</dt><dd>一发 26 点。第一关满血跑单仔有 136 点生命，打五发身体还剩 6 点，补一发击败。拿到贯穿弹，每穿一只保留上次 55% 的伤害。下一只挨 14.3 点，再下一只约 7.87 点。</dd>
+<dt>双曜</dt><dd>主币直击 125 点，落点 2.6 米内其他无遮挡的敌人各受 38 点。弹跳弹每弹一次保留上次 50% 伤害。第二只受 62.5 点，第三只受 31.25 点。只有第一次落点会溅射。金币飞行时会展开。<a href="kit.html#coinScale">查看现行尺寸和溅射半径</a>。</dd>
+<dt>潮汐</dt><dd>主水龙卷首次命中 56 点，之后每 0.25 秒再打 36.4 点。若一只敌人留在风里，后续打中四次，合计 201.6 点。停驻持续 1.05 秒，敌人离开风区就不再受伤。贯穿和弹跳由首次接触引出，风眼留在原处。</dd>
 </dl>
 <p>弱点直击按 1.65 倍计算。火力提升和弱点增伤分别按基础值每级再加 15% 与 35%。同时持有一级火力提升和一级弱点增伤时，弱点命中倍率为 1 + 0.65 + 0.15 + 0.35 = 2.15。近距增伤在此之后再乘 1.35。<a href="perks.html#common">查看卡片</a>。</p>
-<h3 id="guided">追踪主风为什么有时能一击击败扫码蜂？</h3>
-<p>前三关的扫码蜂有 115 点生命。潮汐主风打身体是 56 点，普通正面弱点为 56 × 1.65 = 92.4 点。拿到追踪弹，主风第一次接触它锁定的敌人，且风区碰到对方无遮挡的正面弱点时，首击再乘 1.5，达到 <b>138.6 点</b>。这里已经足够击败扫码蜂。</p>
-<p>大号主风满足相同条件，基础首击为 70 × 1.65 × 1.5 = 173.25 点。分叉小风、背面、其他目标和停稳后才走进来的敌人都没有这项加成。后续每次伤害仍为普通 36.4 点、大号 45.5 点。<a href="kit.html#guided">看追踪和刹停条件</a>。</p>
-<h3>四种额外攻击如何计算？</h3>
+<h3 id="guided">追踪弹会牺牲多少伤害？</h3>
+<p>选中后，本局子弹伤害永久降低 70%。主弹与分叉侧弹各自转向，默认追身体。开火时瞄中弱点才会追该目标的弱点。潮汐主风打身体由 56 点降到 16.8 点，正面弱点由 92.4 点降到 27.72 点，持续伤害由 36.4 点降到 10.92 点。侧弹会追踪，但只算普通命中。贯穿和弹跳延续减伤，后续攻击不再追踪。</p>
+<div class="table-wrap"><table id="seekDamage" aria-label="只拿分叉弹和追踪弹时的单次伤害"><thead><tr><th>武器</th><th>主弹身体</th><th>主弹正面弱点</th><th>每束侧弹</th><th>一级落雷</th></tr></thead><tbody>
+<tr><th scope="row">赤隼</th><td>7.8</td><td>12.87</td><td>2.73</td><td>3.9</td></tr>
+<tr><th scope="row">双曜</th><td>37.5</td><td>61.875</td><td>13.125</td><td>18.75</td></tr>
+<tr><th scope="row">潮汐</th><td>16.8</td><td>27.72</td><td>5.88</td><td>8.4</td></tr>
+</tbody></table></div>
+<p class="small">前三列按分叉加追踪、无其他增伤和护甲计算。主弹取基础伤害的 30%，正面弱点再乘 1.65。每束侧弹取基础伤害的 35% × 30%，即 10.5%。最后一列表示另拿一级弱点落雷后，主弹实际命中弱点才触发的独立伤害。潮汐表内只列首次接触。</p>
+<p>大号弹最高 20 级，三把武器的尺寸倍率均为 1 ＋ 0.5 × 等级。双曜首次溅射半径为 2.6 米 × 开火时的倍率，每级增加 1.3 米，满级为 28.6 米。基础溅射伤害为 38 点，有追踪弹时按 30% 结算为 11.4 点。大号弹不提高伤害。即使满级，追踪主风打身体仍是 16.8 点，弱点 27.72 点，后续每跳 10.92 点。<a href="kit.html#guided">看刹停条件</a>　<a href="perks.html#stackLab">试算不同叠加顺序</a>。</p>
+<h3>额外攻击如何计算？</h3>
 <dl class="list">
-<dt>旋转护刃</dt><dd>两片相隔半圈，绕身一圈用时 1.2 秒，中心距角色 1.48 米。单片接触半径从 0.39 米增至大号的 0.624 米。命中还计入敌人身体半径。每只敌人每 0.45 秒最多受一次 38 点伤害。</dd>
-<dt>火焰脚印</dt><dd>沿地面每走 0.85 米留下一片火，保留 1.5 秒，场上最多 18 片。单片半径从 0.86 米增至大号的 1.376 米。另计敌人一半的身体半径。同一敌人每 0.35 秒最多扣 22 点，火片重叠也按一次算。</dd>
-<dt>弱点落雷</dt><dd>取主弹发射时伤害的一半。赤隼、双曜、潮汐分别为 13、62.5、28 点。大号弹分别提高到 16.25、78.125、35 点。落雷范围为命中点周围 2.45 米。弱点、追踪和近距等命中加成只改变直击，雷击单独算。</dd>
-<dt>支援机</dt><dd>每次 24 点。选支援机 12 米内、玩家和支援机都能看见的最近一只。快速连射让间隔从 0.8 秒变为 0.8 × 0.78 = 0.624 秒。</dd>
+<dt>旋转护刃</dt><dd>每级多一片，最多六片，均匀分布。每圈 1.2 秒，距角色 1.48 米。单片接触半径 0.39 米，持有大号弹后为 0.585 米。碰触造成 38 点，所有刃片对同一只敌人共用最短间隔，取 0.45 秒和 1.08 秒除以片数中的较小值。六片时为 0.18 秒。</dd>
+<dt>火焰脚印</dt><dd>沿地面每走 0.85 米留下一片火，最多 96 片。一级持续 3 秒，半径 0.86 米，单跳 22 点。每升一级加 0.5 秒、0.14 米和 8 点。五级持续 5 秒，半径 1.42 米，单跳 54 点。持有大号弹后半径另乘 1.5 倍一次。命中另计敌人一半的身体半径。同一敌人每 0.35 秒最多受一次伤害。</dd>
+<dt>弱点落雷</dt><dd>取主弹发射时伤害的一半。赤隼、双曜、潮汐分别为 13、62.5、28 点。大号弹不改变落雷伤害或范围。一级范围为命中点周围 2.45 米。此后每级增加相当于主弹伤害的 20%，同时扩大 0.45 米。第六级起半径为 4.55 米，伤害仍可提高。追踪弹会先降低主弹的出手伤害，因此一级追踪主风引发的雷击为 8.4 点。弱点和近距加成只改变直击。</dd>
+<dt>支援机</dt><dd>每次 24 点。每级多一架，上限五架。支援机选择距自身 12 米内、玩家和它都能看见的敌人。同一时刻优先分开瞄准，目标只有一只时可以集火。快速连射让间隔从 0.8 秒变为 0.8 × 0.78 = 0.624 秒。</dd>
+<dt>自动炮台</dt><dd>按 <kbd>E</kbd> 在正前方 2 米放置，间隔 0.85 秒。每座每 1.05 秒打 28 点。快速连射把间隔缩短到 0.819 秒。每级可多放一座，最多 10 座。无论多远，都优先攻击首领躯干。没有首领或被墙挡住时，转打 14.6 米内的其他可见敌人。</dd>
+<dt>连锁闪电</dt><dd>每级多跳一次，上限五跳。每跳从上一个受击者周围 6 米内寻找尚未连接的目标。单跳取所选武器基础伤害的一半，赤隼、双曜、潮汐分别为 13、62.5、28 点。每跳伤害固定。</dd>
 </dl>
-<p>这四种攻击打倒敌人时照常计分，不能再触发击杀爆炸。<a href="perks.html#routes">拖动距离，比较搭配前后</a>。</p>
-<details><summary>为什么一次弹跳显示 94，记录里却只加了 90？</summary><p>弹跳命中前三关的满血跑单仔，理论伤害为 93.75 点，画面四舍五入显示 94。它只有 90 点生命，所以实际扣除 90 点。同理，潮汐先打中身体扣 56 点，下一次持续伤害只需再扣 34 点。比较输出时要用实际扣血。</p></details>
+<h3 id="turretBoss">有几座炮台能打中首领？</h3>
+<p>只看炮口到首领躯干的视线。10 座都看得见时，每轮合计 280 点。若有 3 座被挡住，余下 7 座每轮合计 196 点。玩家躲在墙后不影响炮台，首领再近也不能隔墙命中。</p>
+<div class="table-wrap"><table aria-label="炮台对首领的持续输出"><thead><tr><th>看得见首领的炮台</th><th>各打一发</th><th>普通每秒</th><th>快速连射每秒</th></tr></thead><tbody>
+<tr><th scope="row">1 座</th><td>28 点</td><td>26.67 点</td><td>34.19 点</td></tr>
+<tr><th scope="row">4 座</th><td>112 点</td><td>106.67 点</td><td>136.75 点</td></tr>
+<tr><th scope="row">7 座</th><td>196 点</td><td>186.67 点</td><td>239.32 点</td></tr>
+<tr><th scope="row">10 座</th><td>280 点</td><td>266.67 点</td><td>341.88 点</td></tr>
+</tbody></table></div>
+<p class="small">按持续开火的平均值计算。各座独立计时，不要求同一帧齐射。炮台不能触发弱点伤害或弱点落雷。<a href="perks.html#routes">比较远处的普通目标与首领</a>。</p>
+<p>这些攻击击败敌人照常计分。护刃、火路、落雷、支援机和炮台各自独立结算。连锁闪电正常跳跃击败敌人时能触发击杀爆炸，爆炸不会引发下一次爆炸。<a href="perks.html#routes">拖动距离，比较搭配前后</a>。</p>
+<h3 id="linkedDamage">弹道和流派组合后，旁边一只受多少伤害？</h3>
+<p>支援机、炮台和连锁闪电的组合溅射半径固定为 2.45 米。每次额外分路或溅射取来源伤害的 35%。例如支援机打中一只造成 24 点伤害，分叉时还能对另一只打 8.4 点。若有大号弹，命中点 2.45 米内每个额外目标也能受到 8.4 点。两种效果同时出现，同一次攻击不会重复打同一只。</p>
+<div class="table-wrap"><table><thead><tr><th>来源</th><th>一次普通命中</th><th>分路或溅射，每个额外目标</th></tr></thead><tbody>
+<tr><td>支援机</td><td>24</td><td>8.4</td></tr>
+<tr><td>自动炮台</td><td>28</td><td>9.8</td></tr>
+<tr><td>赤隼 · 单跳闪电</td><td>13</td><td>4.55</td></tr>
+<tr><td>双曜 · 单跳闪电</td><td>62.5</td><td>21.875</td></tr>
+<tr><td>潮汐 · 单跳闪电</td><td>28</td><td>9.8</td></tr>
+</tbody></table></div>
+<p>闪电完成至少一次正常跳跃后，额外分路从最初命中处发出，溅射从连跳末端发出。这两种附加攻击不会再次引起连锁或爆炸。追踪弹搭配三种流派时可拦下来弹，拦截本身没有伤害。<a href="direct-perks.html#links">查看九种组合的命中规则</a>。</p>
+<details><summary>为什么命中显示 63，实际扣血可能更少？</summary><p>双曜第一次弹跳的理论伤害为 62.5 点，跳字取整显示 63。若目标只剩 12 点生命，实际只会扣 12 点。比较输出时要用实际扣血。</p></details>
 <h2 id="score">分数与恢复</h2>
 <ul>
-<li>普通敌人、红蜂和援军各 100 分。每位首领 2,000 分。主线完整击败 242 只普通敌人和三位首领共 30,200 分。每次只打首领跳过援军，共 27,400 分。两例都未接挑战。</li>
-<li>从第 2 关到第 15 关，每次接挑战都多一只红蜂。过关另加 300 分。第 3 关先击败红蜂，再加 200 分。全部接下、每只都打倒并拿满挑战分时，共得 30,200 + 1,400 + 4,200 + 200 = 36,000 分。<a href="level.html#express">看挑战条件</a>。</li>
-<li>开局 120 点生命，护盾上限 60。普通关恢复 24 生命，第 5 和第 10 关恢复 40，第 15 关直接结算。进入无尽时补满生命。无尽每波清完恢复 12 点。</li>
-<li>「过关修补」每级额外恢复 6 点生命。「过关护盾」拿到时加 30 点，以后过关再加 15 点。黄箱单次最多补 10 点护盾。所有恢复受各自上限限制。</li>
+<li>普通敌人、精英、红蜂和护卫各 100 分。每位首领 2,000 分。不接挑战时，主线得分为 732 × 100 + 3 × 2,000 = 79,200 分。</li>
+<li>从第 2 到第 15 关，每次接挑战都多一只红蜂。过关另加 300 分。第 3 关先击败红蜂再过关，额外加 200 分。全接并拿满奖励时共得 79,200 + 1,400 + 4,200 + 200 = 85,000 分。<a href="level.html#express">看挑战条件</a>。</li>
+<li>开局生命 120、护盾 0。护盾上限 60。换波、换关和继续无尽时沿用当前资源。受伤时先减护盾，再扣生命。受伤或屏障成功格挡后有 0.62 秒保护。</li>
+<li>持有过关修补后，每级过关时恢复 6 点生命。过关护盾拿到时加 30 点护盾，之后过关加 15 点。第 5、10 关连续选两张，只在第一张前结算一次过关恢复。两次首波选择及第 15 关的两次选择均不触发过关恢复。进入新的关卡或新一波无尽，屏障重新可用。</li>
 </ul>
-<p class="note">估时只按敌人实际失去的生命计算，不计多余伤害和关间停顿。计算全清时，假定两组援军都在总机倒下前被击败。对照<a href="../05-qa/pressure.html">逐关压力记录</a>时，先看样本到达了哪些关。真人试玩和自动模拟要分开读。</p>
+<h3 id="supplyNow">生命重抽与安卡补给</h3>
+<p><b>选牌。</b> 每次选牌先免费重抽一次。此后单次消耗为当前生命减 1，最多扣 10 点，当前生命不高于 1 时不能付费。消耗不计入受伤，不扣护盾。<a href="perks.html#reroll">查看选牌过程</a>。</p>
+<h3 id="supplyRoll">什么时候空投，落下来什么？</h3>
+<p>整局第一波不投。第二波起，是否投放取决于上一波的实际投放记录。上一波没投，本波一定投。上一波投过，本波有 43% 的概率投。场上未领取的数量不参与抽取。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">上一波</th><th scope="col">本波无空投</th><th scope="col">只有恢复箱</th><th scope="col">恢复箱和战术箱各一份</th></tr></thead><tbody>
+<tr><th scope="row">没投</th><td>0%</td><td>50%</td><td>50%</td></tr>
+<tr><th scope="row">投过一份或两份</th><td>57%</td><td>21.5%</td><td>21.5%</td></tr>
+</tbody></table></div>
+<p><b>第一份。</b> 本波安排空投后，先随机选一个出伞时刻。角色生命低于上限的 60% 时，医疗箱概率为 82%，否则为 42%。其余情况是护盾箱。医疗箱优先恢复 28 点生命，余量最多转成 21 点护盾。护盾箱优先补 21 点护盾，余量恢复生命。两项都受各自上限约束。</p>
+<p><b>第二份。</b> 本波已有恢复箱时，有 50% 的概率追加一份战术箱。爆破箱和脉冲箱等概率。爆破箱从箱体向外打出半径 5.5 米、每名敌人 260 点的范围伤害。脉冲箱从角色身边清除 8 米内的敌方飞行攻击，推开 5.5 米内的普通敌人。<a href="direct-perks.html#tactical">查看遮挡和触发条件</a>。</p>
+<p>第一份计划在波内 0.6 至 2.4 秒出伞。若有第二份，计划再隔 2 至 4 秒投放。波次提前结束时，待投的箱子会提前出伞。伞正常下降约 2.4 秒。<a href="level.html#supply">查看地面落点与跨波保留</a>。</p>
+<p class="small">下方为旧版补给试算，保留原参数。当前游戏请以上方规则为准。</p>
+<section id="supplyLab" class="deck" aria-labelledby="supply-title">
+<h3 id="supply-title">一份补给实际能回多少？</h3>
+<p>拖动当前生命和护盾，比较开出两种补给时各自的实际收益。示例按初始生命上限 120、护盾上限 60 计算。</p>
+<div class="duo">
+<div><label for="supplyHP">当前生命　<output id="supplyHPNow" for="supplyHP">111 / 120</output></label><input type="range" min="1" max="120" value="111" id="supplyHP"></div>
+<div><label for="supplyGuard">当前护盾　<output id="supplyGuardNow" for="supplyGuard">0 / 60</output></label><input type="range" min="0" max="60" value="0" id="supplyGuard"></div>
+</div>
+<div class="duo" aria-live="polite">
+<div><h4>医疗箱</h4><output id="medical" for="supplyHP supplyGuard">生命 +9　护盾 +15</output></div>
+<div><h4>护盾箱</h4><output id="shieldPack" for="supplyHP supplyGuard">生命 +0　护盾 +18</output></div>
+</div>
+<p id="supplyDetail" class="small">医疗箱优先补 24 点生命，余量最多转成 18 点护盾。护盾箱优先补 18 点护盾，余量可以补生命。</p>
+<div class="actions"><button type="button" data-hp="58" data-guard="60">生命较低</button><button type="button" data-hp="111" data-guard="0">缺 9 点生命</button><button type="button" data-hp="120" data-guard="60">全部补满</button><a href="level.html#supply">查看空投规则</a></div>
+</section>
+<p class="note">估时按 <code>ShiftBalance.h</code> 基础生命及 <code>ShiftRules.cpp</code> 阵容计算。出场间隔会影响每秒有效伤害。与<a href="../05-qa/pressure.html">历史逐关压力记录</a>对照时，请先核对版本、控制方式和实际到达的关数。规则模拟与真人游玩分开记录。</p>
 <script>
 (()=>{
 'use strict';
-const rooms=[["仓库前院",0,[[4,0,0,0],[3,2,0,0]],0],["冷藏仓库",1,[[3,2,1,0],[3,2,1,0]],0],["货运月台",2,[[2,2,1,1],[3,2,1,2]],0],["分拣前场",0,[[5,1,0,1],[3,3,1,1]],0],["退货闸口",3,[[2,1,0,0],[1,1,1,0]],2600],["低温库区",1,[[3,3,1,1],[4,2,2,1]],0],["装卸平台",2,[[4,2,0,2],[3,3,1,2]],0],["转运前院",0,[[6,2,1,0],[4,2,2,2]],0],["霜冻库房",1,[[3,4,2,0],[4,3,2,1]],0],["复检闸口",3,[[2,2,0,0],[2,1,1,1]],3900],["重货月台",2,[[4,3,1,2],[3,3,2,3]],0],["发运广场",0,[[6,2,1,2],[5,4,1,2]],0],["深冷仓库",1,[[4,4,2,1],[4,3,3,2]],0],["末班月台",2,[[5,3,1,3],[4,4,2,3]],0],["退货总闸",3,[[3,2,1,0],[2,2,1,2]],5600]];
-const roster=[["跑单仔",90],["扫码蜂",115],["投递鲸",205],["推车蟹",285]];
+const baseRooms=[["仓库前院",0,[[4,0,0,0],[3,2,0,0]],0],["冷藏仓库",1,[[3,2,1,0],[3,2,1,0]],0],["货运月台",2,[[2,2,1,1],[3,2,1,2]],0],["分拣前场",0,[[5,1,0,1],[3,3,1,1]],0],["退货闸口",3,[[2,1,0,0],[1,1,1,0]],11600],["低温库区",1,[[3,3,1,1],[4,2,2,1]],0],["装卸平台",2,[[4,2,0,2],[3,3,1,2]],0],["转运前院",0,[[6,2,1,0],[4,2,2,2]],0],["霜冻库房",1,[[3,4,2,0],[4,3,2,1]],0],["复检闸口",3,[[2,2,0,0],[2,1,1,1]],17600],["重货月台",2,[[4,3,1,2],[3,3,2,3]],0],["发运广场",0,[[6,2,1,2],[5,4,1,2]],0],["深冷仓库",1,[[4,4,2,1],[4,3,3,2]],0],["末班月台",2,[[5,3,1,3],[4,4,2,3]],0],["退货总闸",3,[[3,2,1,0],[2,2,1,2]],26400]];
+const roster=[["跑单仔",136],["扫码蜂",210],["投递鲸",410],["推车蟹",530],["滑轮仔",130],["双管鸥",170],["破门牛",820]];
+const bossNames=["退货总机","重压机","终班监工"];
+const redLife=400;
 const sum=a=>a.reduce((x,y)=>x+y,0);
-const counts=(a,b)=>a.map((x,i)=>x+(b?b[i]:0));
-const total=waves=>waves.reduce((a,b)=>counts(a,b),[0,0,0,0]);
+const total=waves=>waves.reduce((a,b)=>a.map((x,i)=>x+b[i]),roster.map(()=>0));
+function expand(i,wave){
+ const row=wave.concat([0,0,0]), extra=sum(wave)*2;
+ for(let k=0;k<extra;){
+  if(k%8===0&&k+3<=extra){row[4]+=3;k+=3;continue}
+  const ram=i>=3&&k===6&&(i!==4),fork=i>=1&&k%8===4;
+  row[ram?6:fork?5:0]++;k++;
+ }
+ return row;
+}
+const rooms=baseRooms.map(([name,arena,groups,hp],i)=>{
+ const waves=groups.map(g=>expand(i,g));
+ if(hp)waves.unshift([2,0,0,0,0,0,0]);
+ return [name,arena,waves,hp];
+});
 function endless(n){
- const extra=(n-1)%3, count=Math.min(16,9+n);
- const bee=Math.floor(count/4)+(extra===0), whale=Math.floor(count/6)+(extra===1), crab=Math.floor(count/6)+(extra===2);
- return [rooms[extra][0],extra,[[count-bee-whale-crab,bee,whale,crab]],0];
+ const extra=(n-1)%3,count=Math.min(16,9+n);
+ const bee=Math.floor(count/4)+(extra===0),whale=Math.floor(count/6)+(extra===1),crab=Math.floor(count/6)+(extra===2);
+ return [rooms[extra][0],extra,[expand(14+n,[count-bee-whale-crab,bee,whale,crab])],0];
 }
 function scale(i){
- const n=i-14;
- return i<15?[Math.fround(1+Math.fround(Math.fround(.025)*Math.max(0,i-2))),1+.018*Math.max(0,i-2)]:
- [Math.fround(Math.fround(Math.fround(1.30)+Math.fround(Math.fround(.055)*n))+Math.fround(Math.fround(Math.fround(.0015)*n)*n)),1.22+.035*n];
+ const n=i-14,f=Math.fround;
+ return i<15?[f(1+f(f(.025)*i)),1+.018*Math.max(0,i-2)]:
+ [f(f(f(1.35)+f(f(.12)*n))+f(f(f(.012)*n)*n)),1.22+.035*n];
 }
-const life=(i,h)=>Math.floor(Math.fround(h*scale(i)[0])+.5);
+const life=(i,h)=>Math.floor(Math.fround(Math.fround(h*scale(i)[0])+.5));
 const mobLife=(i,row)=>sum(row.map((x,j)=>x*life(i,roster[j][1])));
 const num=n=>n.toLocaleString('zh-CN');
 const $=k=>document.getElementById(k);
-function estimate(rate,rush,redFirst,skip){
+const rateData=[['赤隼',18,.128,1.04,26],['双曜',2,.35,1.08,125],['潮汐',6,.70,1.35,56]];
+function readLevel(id){
+ const value=Number($(id).value);
+ $(id+'Rank').textContent=value?value+' 级':'未持有';
+ return value;
+}
+function rate(){
+ const mag=readLevel('mag'),haste=readLevel('haste'),frenzy=readLevel('frenzy'),fast=$('rateFast').checked;
+ const gun=+$('rateGun').value,increment=[0,.06,.08,.1][frenzy];
+ $('rateTable').replaceChildren();
+ const order=[gun,...[0,1,2].filter(i=>i!==gun)];
+ for(const i of order){
+   const [name,base,period,refill,hit]=rateData[i],cap=base*(1+mag*.5),reload=refill*(fast?.85:1);
+   const gap=k=>period*(fast?.78:1)/(1+haste*.15+increment*Math.min(k,4));
+   const sec=gap(4),row=document.createElement('tr');
+   for(const value of [name,cap+' 发',sec.toFixed(4)+' 秒',(sec+reload).toFixed(4)+' 秒',(hit*cap/(cap*sec+reload)).toFixed(2)+' 点']){
+    const el=document.createElement('td');el.textContent=value;row.append(el);
+   }
+   $('rateTable').append(row);
+   if(i!==gun)continue;
+   $('magGain').textContent=name+'弹容 '+base+' → '+cap+' 发。'+(mag?'刚升到这级会补入 '+base/2+' 发。':'')+'攻速合计 +'+Math.round((haste*.15+4*increment)*100)+'%。'+(fast?'另计快速连射。':'');
+   $('ramp').replaceChildren();
+   for(let k=1;k<=4;k++){
+     const col=document.createElement('div'),bar=document.createElement('i'),o=document.createElement('b');
+     col.append(k===4?'第 4 发起':'第 '+k+' 发后');
+     bar.style.width=100*gap(k)/period+'%';o.textContent=gap(k).toFixed(4)+' 秒';col.append(bar,o);
+     $('ramp').append(col);
+   }
+ }
+}
+function survival(){
+ const lvl=readLevel('leech'),thorns=readLevel('spike'),orb=readLevel('orb'),frost=readLevel('frost');
+ const val=k=>Math.min(+$(k).max,Math.max(0,Math.floor(+$(k).value||0)));
+ const pick=val('killsP')*[0,.08,.12,.16][orb],prob=[0,.03,.05,.07][frost];
+ const fmt=x=>String(+x.toFixed(3));
+ $('lifePaid').textContent=fmt(Math.min(val('loss')*.005*lvl,2*lvl))+' 点';
+ $('thornPaid').textContent=fmt(val('wound')*thorns*3)+' 点';
+ $('orbsPaid').textContent=fmt(pick)+' 颗，折合 '+fmt(pick*5)+' 点盾';
+ $('freezePaid').textContent=((1-(1-prob)**val('tries'))*100).toFixed(2)+'%';
+}
+for(const el of document.querySelectorAll('#perklab input,#perklab select'))el.addEventListener('input',()=>{rate();survival()});
+for(const k of ['rateStart','rateAll'])$(k).onclick=()=>{
+ const all=k==='rateAll';for(const id of ['mag','haste','frenzy'])$(id).value=all?$(id).max:0;
+ $('rateFast').checked=all;rate();
+};
+rate();survival();
+function estimate(rate,rush,redFirst){
  const costs=rooms.map(([name,arena,waves,boss],i)=>{
-  const bonus=rush&&i>0;
-  const enemies=skip&&boss?[0,0,0,0]:total(waves);
-  const red=bonus&&(!boss||!skip)?1:0;
-  const hp=mobLife(i,enemies)+boss+(red?life(i,200):0);
+  const red=Number(rush&&i>0),enemies=total(waves);
+  const hp=mobLife(i,enemies)+boss+red*life(i,redLife);
   const kills=sum(enemies)+red;
-  const award=bonus?(i===2&&redFirst?500:300):0;
+  const award=red?(i===2&&redFirst?500:300):0;
   const score=kills*100+(boss?2000:0)+award;
-  const seconds=hp/rate;
-  return {name,kills,hp,seconds,award,score,boss};
+  return {name,kills,hp,seconds:hp/rate,award,score,boss};
  });
  const all=field=>sum(costs.map(c=>c[field]));
  return {costs,hp:all('hp'),kills:all('kills'),score:all('score'),seconds:all('seconds'),award:all('award')};
@@ -133,18 +295,34 @@ function pressure(i){
  const [name,_,waves,boss]=i>=15?endless(i-14):rooms[i];
  const size=total(waves);
  const [health,damage]=scale(i);
- return {title:i<15?'第 '+(i+1)+' 关':'无尽 '+(i-14)+' 波',name,kills:sum(size),hp:mobLife(i,size)+boss,boss,health:health.toFixed(3),damage:damage.toFixed(3)};
+ return {title:i<15?'第 '+(i+1)+' 关':'无尽 '+(i-14)+' 波',name,kills:sum(size),hp:mobLife(i,size)+boss,boss,health:(+health.toFixed(4)).toFixed(4),damage:damage.toFixed(3)};
 }
+function compareSupply(){
+ const hp=+$('supplyHP').value,guard=+$('supplyGuard').value;
+ $('supplyHPNow').textContent=hp+' / 120';
+ $('supplyGuardNow').textContent=guard+' / 60';
+ const healthFirst=Math.min(120-hp,24),shieldFirst=Math.min(60-guard,18);
+ const report=(h,s)=>'生命 +'+h+'　护盾 +'+s;
+ $('medical').textContent=report(healthFirst,Math.min(60-guard,18,24-healthFirst));
+ $('shieldPack').textContent=report(Math.min(120-hp,18-shieldFirst),shieldFirst);
+ $('supplyDetail').textContent=hp===120&&guard===60?'两项都满时靠近不自动领取。射开仍会消耗补给。':
+  '医疗箱优先补 24 点生命，余量最多转成 18 点护盾。护盾箱优先补 18 点护盾，余量可以补生命。';
+}
+for(const id of ['supplyHP','supplyGuard'])$(id).addEventListener('input',compareSupply);
+for(const b of document.querySelectorAll('#supplyLab button'))b.onclick=()=>{
+ $('supplyHP').value=b.dataset.hp;$('supplyGuard').value=b.dataset.guard;compareSupply();
+};
+compareSupply();
 function budget(){
- const rush=$('rush').checked,skip=$('skip').checked;
+ const rush=$('rush').checked;
  $('firstRed').disabled=!rush;
  if(!rush)$('firstRed').checked=false;
  const redFirst=$('firstRed').checked,rate=+$('v').value;
- const q=estimate(rate,rush,redFirst,skip);
+ const q=estimate(rate,rush,redFirst);
  $('ov').textContent=rate+' 点 / 秒';
  $('dur').textContent=(q.seconds/60).toFixed(1)+' 分钟';
  $('budgetScore').textContent='通关 '+num(q.score)+' 分';
- $('pressure').textContent='合计 '+num(q.hp)+' 点生命　/　普通敌人 '+q.kills+' 只　/　首领 3 台';
+ $('pressure').textContent='合计 '+num(q.hp)+' 点生命　/　非首领敌人 '+q.kills+' 只　/　首领 3 台';
  $('ledger').textContent='击败分 '+num(q.score-q.award)+'　＋　挑战奖励 '+num(q.award);
  const max=Math.max(...q.costs.map(c=>c.seconds));
  $('split').replaceChildren();
@@ -159,8 +337,8 @@ function budget(){
   row.append(label,bar,time);$('split').append(row);
  });
 }
-$('reset').onclick=()=>{$('rush').checked=$('skip').checked=$('firstRed').checked=false;$('v').value=150;budget()};
-for(const k of ['v','rush','skip','firstRed']) $(k).addEventListener('input',budget);
+$('reset').onclick=()=>{$('rush').checked=$('firstRed').checked=false;$('v').value=150;budget()};
+for(const k of ['v','rush','firstRed']) $(k).addEventListener('input',budget);
 for(const b of document.querySelectorAll('[data-baseline]')){
  b.onclick=()=>{$('v').value=b.dataset.baseline;budget()};
 }

@@ -1,5 +1,6 @@
 #include "PixelRun.h"
 #include "ShiftCoin.h"
+#include "ShiftHarbour.h"
 
 #include "PixelShiftDepot.h"
 #include "PixelShiftPlayer.h"
@@ -32,8 +33,29 @@ namespace ShiftMotion
 
 	static float Give(EKind Type,EAct Act)
 	{
-		const float Mass=Type==EKind::Boss?.22f:(Type==EKind::Crab?.48f:(Type==EKind::Whale?.62f:1.f));
+		float Mass=1.f;
+		switch (Type)
+		{
+			case EKind::Boss: Mass=.22f; break;
+			case EKind::Ram: Mass=.42f; break;
+			case EKind::Crab: Mass=.48f; break;
+			case EKind::Whale: Mass=.62f; break;
+			case EKind::Fork: Mass=.82f; break;
+			default: break;
+		}
 		return Mass*((Act==EAct::Tell || Act==EAct::Lunge)?.32f:1.f);
+	}
+
+	enum class ERigStyle : uint8 { Plain, Parcel, Machine };
+
+	static ERigStyle RigStyle(FName Model)
+	{
+		if (Model==TEXT("Boss") || Model==TEXT("Press") || Model==TEXT("Overlord")) { return ERigStyle::Machine; }
+		for (int32 I=0;I<KindCount;++I)
+		{
+			if (Model==Kind(EKind(I)).Mesh) { return ERigStyle::Parcel; }
+		}
+		return ERigStyle::Plain;
 	}
 
 	// Keep the shell compressed while the first two frames of the hit are
@@ -58,6 +80,64 @@ namespace ShiftMotion
 		return {Snap,Spring,Flop,Lag,Squeeze,Rock};
 	}
 
+	// The visor, eyes and shell share one vertex-colour mesh. Keep the visor
+	// dark on the very first frame, including contacts during a warning.
+	struct FHitLight
+	{
+		float Trim,Shell;
+	};
+
+	static FHitLight HitLight(EKind Type,float Hit,float Tell,float Age)
+	{
+		if (Type==EKind::Boss) { return {Hit*.16f+Tell*.03f,Hit*.061f+Tell*.016f}; }
+		const float Peak=Hit*(1.f-.86f*FMath::SmoothStep(.014f,.050f,Age));
+		const float Trim=Type==EKind::Runner?.038f:(Type==EKind::Whale?.055f:.094f);
+		// Do not add two flashes on a telegraph. The moving fins, lid and
+		// ears carry the warning while the contact fades before the backswing.
+		return {FMath::Max(Peak*Trim,Tell*Trim*.39f),FMath::Max(Peak*.005f,Tell*.0015f)};
+	}
+
+	static FRotator FollowThrough(EKind Type,float Spring,float Front,float Side,float Slide)
+	{
+		if (Type!=EKind::Runner && Type!=EKind::Whale) { return FRotator::ZeroRotator; }
+		// Carry the hit through the upper silhouette. A straight-on impact
+		// still cants the ear line, without rotating the attack heading.
+		const float Hinge=FMath::Clamp(Spring*(Type==EKind::Runner?7.f:10.f),-3.5f,9.f)*(1.f-.35f*Slide);
+		return FRotator(Front*Hinge,0,(Side+.60f*Front)*Hinge);
+	}
+
+	struct FBossImpact
+	{
+		float Left,Right,Chest;
+
+		FVector Shoulder(bool bLeft,float Front) const
+		{
+			const float Pull=bLeft?Left:Right;
+			return FVector(-Front*(14.f*Pull+9.f*Chest),(bLeft?21.f:-21.f)*Pull,-15.f*Pull);
+		}
+
+		void TiltChest(float Front,float Side,FVector& Base,FRotator& Angle) const
+		{
+			Angle.Pitch+=Front*Chest*4.5f;
+			Angle.Roll+=Side*Chest*5.f;
+			Base.Z-=7.f*Chest;
+		}
+	};
+
+	// The floating cabinet has considerable mass but its shoulder hinges give
+	// immediately. The cabinet follows after one frame, then settles once.
+	static FBossImpact BossImpact(float Age,float Force,EAct Act,float Side)
+	{
+		const float Strength=FMath::Clamp(Force*.90f,0.f,1.22f);
+		const bool bBraced=Act==EAct::Tell || Act==EAct::Lunge;
+		const float Close=1.f-FMath::SmoothStep(.024f,.081f,Age)-.30f*Pulse(Age,.079f,.090f);
+		const float Pull=Strength*(bBraced?.66f:1.f)*Close;
+		// A positive impulse along local Y arrives from the left (-Y).
+		const float Bias=.40f*FMath::Clamp(Side,-1.f,1.f);
+		const float Chest=Strength*(bBraced?.32f:1.f)*(Pulse(Age,.015f,.105f)-.31f*Pulse(Age,.103f,.087f));
+		return {Pull*(.84f+Bias),Pull*(.84f-Bias),Chest};
+	}
+
 	static FTransform ShellPose(const FParcel& P,const FImpactPose& Impact,
 		FVector Base,FRotator Angle,float Squash,float Arrival,FVector EyeOffset)
 	{
@@ -75,6 +155,53 @@ namespace ShiftMotion
 		const FVector Drift=Pose.TransformPosition(Shape.Eye+EyeOffset)-Anchor;
 		Pose.AddToTranslation(Drift.GetClampedToMaxSize(Shape.Core*.32*Arrival)-Drift);
 		return Pose;
+	}
+
+	static float KeyWind(EAct Act,float Phase)
+	{
+		// Wind the key with the squad's warning clock, unwind on its dash.
+		// Both ends are whole turns, so the joints meet at either transition.
+		if (Act==EAct::Tell) { return 720.f*Phase*Phase; }
+		if (Act==EAct::Lunge) { return 720.f*FMath::Square(1.f-Phase); }
+		return 0.f;
+	}
+
+	static float CrownHeading(const FParcel& P,bool bRage)
+	{
+		// A shock ring has a fixed world-space gap. The other volleys still
+		// use the omitted rays, indexed without counting inserted rings.
+		if (P.BossForm!=EBossForm::Overlord || (P.Act!=EAct::Tell && P.Act!=EAct::Cast && P.Act!=EAct::Rest)) { return 0.f; }
+		const int32 Shot=P.Shots-int32(P.Act==EAct::Rest);
+		if (Shot<0) { return 0.f; }
+		const float Fade=P.Act==EAct::Tell?FMath::SmoothStep(0.f,.32f,P.Progress()):
+			P.Act==EAct::Rest?1.f-FMath::SmoothStep(.2f,1.f,P.Progress()):1.f;
+		if (Shot%4==3)
+		{
+			const float Gap=P.Act==EAct::Rest?(Shot/4%2?-45.f:45.f):P.GapYaw()-P.Yaw;
+			return Gap*Fade;
+		}
+		const int32 Volley=Shot-Shot/4;
+		if (Volley%2!=0) { return 0.f; }
+		return (Volley%4==0?1.f:-1.f)*(bRage?27.f:33.75f)*Fade;
+	}
+
+	static FVector GroundPivot(const FTransform& Body,const FVector& Pivot,double Floor,float Lift)
+	{
+		// Correct the height after the body has pivoted around its lens.
+		// Both wheel centres stay level even when their chassis rolls.
+		FVector Centre=Body.TransformPosition(Pivot);
+		Centre.Z=Floor+(Pivot.Z+Lift)*Body.GetScale3D().Z;
+		return Body.InverseTransformPosition(Centre);
+	}
+
+	static void GroundPart(FShiftRig& Rig,FName Piece,const FParcel& P,const FTransform& Body,
+		float Pitch,float Lift,float StepX=0,float StepY=0,float Roll=0)
+	{
+		const auto* Joint=Rig.Parts.Find(Piece);
+		if (!Joint) { return; }
+		const FVector Pivot=GroundPivot(Body,Joint->Pivot+FVector(StepX,StepY,0),P.Base().Z,Lift);
+		const FQuat Rotation=Body.GetRotation().Inverse()*FRotator(Pitch,P.Yaw,Roll).Quaternion();
+		Joint->Mesh->SetRelativeLocationAndRotation(Pivot,Rotation);
 	}
 
 	static FTransform CastPose(const FTransform& Palm,ETool ToolId,float Age)
@@ -112,6 +239,13 @@ void FShiftRig::React(const FFeedback& Event,const FVector& Origin)
 	bBladeContact=Event.PerkSource==EPerkSource::Orbit;
 	HitForce=Strength;
 	HitDirection=Direction;
+	if (Event.Source==EKind::Boss && !bRelay && Event.What==EPulse::Hit)
+	{
+		// Direct contacts carry the target centre in End. A grazing shot can
+		// hit either shoulder even when the flight is nearly straight ahead.
+		const FVector Inward=(Event.End-Event.Pos).GetSafeNormal2D();
+		HitDirection=(Direction*.32+Inward*.68).GetSafeNormal2D(UE_SMALL_NUMBER,Direction);
+	}
 	HitAge=0;
 }
 
@@ -160,9 +294,9 @@ FShiftRig FPixelRun::MakeRig(FName Model)
 	FShiftRig Rig;
 	Rig.Model=Model;
 	Rig.Root=Part(Model);
-	const bool bBoss=Model==TEXT("Boss");
-	const bool bParcel=Model==TEXT("Runner") || Model==TEXT("Bee") || Model==TEXT("Rush")
-		|| Model==TEXT("Whale") || Model==TEXT("Crab");
+	const auto Style=ShiftMotion::RigStyle(Model);
+	const bool bBoss=Style==ShiftMotion::ERigStyle::Machine;
+	const bool bParcel=Style==ShiftMotion::ERigStyle::Parcel;
 	if (bParcel) { Rig.ShellGlow=Rig.Root->CreateDynamicMaterialInstance(0); }
 	else if (!bBoss) { Rig.Glow=Rig.Root->CreateDynamicMaterialInstance(0); }
 	const FString Prefix=Model.ToString()+TEXT("_");
@@ -187,16 +321,19 @@ FShiftRig FPixelRun::MakeRig(FName Model)
 	{
 		// The shoulders occupy much more screen space than the crown. Give them
 		// a dimmer response so a sustained ripple preserves the red shell.
-		Rig.Glow=Rig.Parts.FindChecked(TEXT("Crown")).Mesh->CreateDynamicMaterialInstance(0);
-		Rig.ShellGlow=Rig.Parts.FindChecked(TEXT("ArmL")).Mesh->CreateDynamicMaterialInstance(0);
-		Rig.Parts.FindChecked(TEXT("ArmR")).Mesh->SetMaterial(0,Rig.ShellGlow);
+		if (const auto* Crown=Rig.Parts.Find(TEXT("Crown"))) { Rig.Glow=Crown->Mesh->CreateDynamicMaterialInstance(0); }
 		for (bool bLeft:{true,false})
 		{
-			const auto& Arm=Rig.Parts.FindChecked(bLeft?TEXT("ArmL"):TEXT("ArmR"));
-			auto& Claw=Rig.Parts.FindChecked(bLeft?TEXT("ClawL"):TEXT("ClawR"));
-			Claw.Pivot-=Arm.Pivot;
-			Claw.Mesh->AttachToComponent(Arm.Mesh,FAttachmentTransformRules::KeepRelativeTransform);
-			Claw.Mesh->SetRelativeLocation(Claw.Pivot);
+			const auto* Arm=Rig.Parts.Find(bLeft?TEXT("ArmL"):TEXT("ArmR"));
+			if (!Arm) { continue; }
+			if (!Rig.ShellGlow) { Rig.ShellGlow=Arm->Mesh->CreateDynamicMaterialInstance(0); }
+			else { Arm->Mesh->SetMaterial(0,Rig.ShellGlow); }
+			if (auto* Claw=Rig.Parts.Find(bLeft?TEXT("ClawL"):TEXT("ClawR")))
+			{
+				Claw->Pivot-=Arm->Pivot;
+				Claw->Mesh->AttachToComponent(Arm->Mesh,FAttachmentTransformRules::KeepRelativeTransform);
+				Claw->Mesh->SetRelativeLocation(Claw->Pivot);
+			}
 		}
 	}
 	return Rig;
@@ -206,48 +343,114 @@ void FPixelRun::ClearRoom()
 {
 	for (auto& Entry:Rigs) { Entry.Value.Reset(); }
 	Rigs.Reset();
+	for (auto& Entry:Airdrops) { Entry.Value.Reset(); }
+	Airdrops.Reset();
+	for (auto& Entry:Sentries) { Entry.Value.Reset(); }
+	Sentries.Reset();
+	for (auto& Companion:Companions) { Companion.Reset(); }
+	Companions.Reset();
 	Appliance.Reset();
+	DroppedTool.Reset();
 	for (auto* C:Site) { C->DestroyComponent(); }
 	Site.Reset(); Cargo.Reset(); Volumes.Reset(); Showcase.Reset();
+	BossFootprint=nullptr;
 	ClearFX();
+}
+
+namespace
+{
+	FName SupplyModel(ESupply Kind)
+	{
+		switch (Kind)
+		{
+			case ESupply::Health: return TEXT("SupplyHealth");
+			case ESupply::Shield: return TEXT("SupplyShield");
+			case ESupply::Blast: return TEXT("SupplyBlast");
+			case ESupply::Pulse: return TEXT("SupplyPulse");
+			case ESupply::None: break;
+		}
+		return NAME_None;
+	}
+}
+
+#if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftSupplyBindings,"PixelShift.Feedback.SupplyBindings",
+	EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+
+bool FShiftSupplyBindings::RunTest(const FString&)
+{
+	const auto* Depot=LoadObject<UPixelShiftDepot>(nullptr,TEXT("/Game/PixelShift/DA_07.DA_07"));
+	if (!TestNotNull(TEXT("Supply depot"),Depot)) { return false; }
+	const TCHAR* Names[]={TEXT("SupplyHealth"),TEXT("SupplyShield"),TEXT("SupplyBlast"),TEXT("SupplyPulse")};
+	TestTrue(TEXT("Scenery has no supply model"),SupplyModel(ESupply::None).IsNone());
+	for (int32 I=0;I<UE_ARRAY_COUNT(Names);++I)
+	{
+		const FName Model=SupplyModel(ESupply(I+1));
+		TestTrue(Names[I],Model==Names[I]);
+		for (bool bChute:{false,true})
+		{
+			const FString Piece=Model.ToString()+(bChute?TEXT("_Chute"):TEXT(""));
+			const FName Key(*Piece);
+			const auto* Mesh=Depot->Meshes.Find(Key);
+			const FVector* Pivot=Depot->Hinges.Find(Key);
+			TestTrue(*Piece,Mesh && Mesh->Get() && Mesh->Get()->GetOutermost()->GetName()==
+				FString(TEXT("/Game/PixelShift/Crew/SM_"))+Piece && Pivot && Pivot->Equals(FVector(0,0,bChute?86:0)));
+		}
+	}
+	return true;
+}
+#endif
+
+void FPixelRun::AddCargo(const FBlock& B,int32 Arena,bool bDisplay)
+{
+	// A landed package gets the same index as its simulation box. It can be
+	// shot and cuts a sight line, but must never trap a pawn on arrival.
+	if (B.Supply!=ESupply::None)
+	{
+		auto* Package=Part(SupplyModel(B.Supply));
+		Package->SetRelativeLocation(B.Center-FVector(0,0,B.Half.Z));
+		Package->SetVisibility(B.Active() && !bDisplay);
+		Cargo.Add(Package);
+		Site.Add(Package);
+		Volumes.Add(nullptr);
+		return;
+	}
+	const bool bTall=B.Half.Y>B.Half.X;
+	auto* Mesh=Part(FName(*FString::Printf(TEXT("Cargo%d"),Arena+1)));
+	Mesh->SetRelativeLocationAndRotation(FVector(B.Center.X,B.Center.Y,0),FRotator(0,bTall?90:0,0));
+	Mesh->SetRelativeScale3D(bTall ? FVector(B.Half.Y/250.,B.Half.X/135.,1) : FVector(B.Half.X/250.,B.Half.Y/135.,1));
+	Mesh->SetVisibility(B.Active() && !bDisplay);
+	Cargo.Add(Mesh);
+	Site.Add(Mesh);
+
+	UBoxComponent* Collision=NewObject<UBoxComponent>(&Scene);
+	Collision->SetMobility(EComponentMobility::Movable);
+	Collision->SetupAttachment(Scene.GetRootComponent());
+	Collision->SetBoxExtent(B.Half);
+	Collision->SetRelativeLocation(B.Center);
+	Collision->SetCollisionProfileName(TEXT("BlockAllDynamic"));
+	Collision->SetCollisionResponseToChannel(ECC_Camera,ECR_Ignore);
+	Collision->SetCanEverAffectNavigation(false);
+	Collision->SetGenerateOverlapEvents(false);
+	Collision->SetHiddenInGame(true);
+	if (bDisplay || !B.Active()) { Collision->SetCollisionEnabled(ECollisionEnabled::NoCollision); }
+	Collision->RegisterComponent();
+	Volumes.Add(Collision);
+	Site.Add(Collision);
 }
 
 void FPixelRun::BuildRoom(int Room,bool bDisplay)
 {
 	ClearRoom();
 	const int32 Arena=Shift::ArenaIndex(Room);
-	const int32 Act=Room<CampaignRooms ? Room/5 : ((Room-CampaignRooms)/4)%3;
+	const int32 Act=Shift::Harbour::ActForRoom(Room);
+	Scene.SetHarbourAct(Act);
 	const FString Suffix=FString::FromInt(Arena+1);
 	const FString ZoneMesh=Act==0 ? TEXT("Zone")+Suffix : FString::Printf(TEXT("Act%dZone%s"),Act+1,*Suffix);
 	Site.Add(Part(FName(*ZoneMesh)));
 	UE_LOG(LogTemp,Display,TEXT("PixelShift ARENA zone=%d mesh=%s display=%d"),Room+1,*ZoneMesh,bDisplay);
 	const TArray<FBlock> Blocks=bDisplay?Shift::Layout(0):Sim.Boxes;
-	for (const auto& B:Blocks)
-	{
-		const bool bTall=B.Half.Y>B.Half.X;
-		const FVector Scale=bTall ? FVector(B.Half.Y/250.,B.Half.X/135.,1) : FVector(B.Half.X/250.,B.Half.Y/135.,1);
-		auto* C=Part(B.Sealed()?FName(TEXT("SealCrate")):FName(*(TEXT("Cargo")+Suffix)));
-		C->SetRelativeLocationAndRotation(FVector(B.Center.X,B.Center.Y,0),FRotator(0,bTall?90:0,0));
-		if (!B.Sealed()) { C->SetRelativeScale3D(Scale); }
-		if (bDisplay) { C->SetVisibility(false); }
-		Cargo.Add(C);
-		Site.Add(C);
-
-		UBoxComponent* Collision=NewObject<UBoxComponent>(&Scene);
-		Collision->SetMobility(EComponentMobility::Movable);
-		Collision->SetupAttachment(Scene.GetRootComponent());
-		Collision->SetBoxExtent(B.Half);
-		Collision->SetRelativeLocation(B.Center);
-		Collision->SetCollisionProfileName(TEXT("BlockAllDynamic"));
-		Collision->SetCollisionResponseToChannel(ECC_Camera,ECR_Ignore);
-		Collision->SetCanEverAffectNavigation(false);
-		Collision->SetGenerateOverlapEvents(false);
-		Collision->SetHiddenInGame(true);
-		if (bDisplay) { Collision->SetCollisionEnabled(ECollisionEnabled::NoCollision); }
-		Collision->RegisterComponent();
-		Volumes.Add(Collision);
-		Site.Add(Collision);
-	}
+	for (const auto& B:Blocks) { AddCargo(B,Arena,bDisplay); }
 	if (const FParcel* Station=Sim.Boss(); Station && !bDisplay)
 	{
 		// The fixed kiosk has a floating skirt. Walking through the centre
@@ -269,6 +472,7 @@ void FPixelRun::BuildRoom(int Room,bool bDisplay)
 		Footprint->SetGenerateOverlapEvents(false);
 		Footprint->SetHiddenInGame(true);
 		Footprint->RegisterComponent();
+		BossFootprint=Footprint;
 		// Keep Volumes aligned with the destructible cargo list. ClearRoom
 		// independently owns the footprint and tears it down on every exit.
 		Site.Add(Footprint);
@@ -284,6 +488,7 @@ void FPixelRun::BuildRoom(int Room,bool bDisplay)
 		Light->SetAttenuationRadius(Range);
 		Light->SetSourceRadius(45);
 		Light->SetSoftSourceRadius(85);
+		Light->SetSpecularScale(Shift::Harbour::AccentSpecular);
 		Light->SetIntensityUnits(ELightUnits::Candelas);
 		Light->SetIntensity(Power);
 		Light->RegisterComponent();
@@ -314,7 +519,36 @@ void FPixelRun::BuildRoom(int Room,bool bDisplay)
 void FPixelRun::UpdateStageProps(float Dt)
 {
 	if (Sim.State==EState::Lobby) { return; }
-	for (int32 Index=0;Index<Sim.Boxes.Num() && Index<Cargo.Num();++Index)
+	if (BossFootprint && !Sim.Boss())
+	{
+		// Guards can survive their boss. They must not inherit an invisible
+		// obstacle in the middle of the arena during cleanup.
+		BossFootprint->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		BossFootprint=nullptr;
+	}
+	for (auto It=Airdrops.CreateIterator();It;++It)
+	{
+		if (!Sim.Supplies.ContainsByPredicate([Id=It.Key()](const FSupply& Drop){return Drop.Id==Id;}))
+		{
+			It.Value().Reset();
+			It.RemoveCurrent();
+		}
+	}
+	for (const FSupply& Drop:Sim.Supplies)
+	{
+		auto* Rig=Airdrops.Find(Drop.Id);
+		if (!Rig) { Rig=&Airdrops.Add(Drop.Id,MakeRig(SupplyModel(Drop.Kind))); }
+		const FVector Root=Drop.Pos-FVector(0,0,Drop.Landing.Z);
+		const float Fold=1.f-FMath::SmoothStep(.85f,1.f,Drop.Progress());
+		// Only the canopy sways. The box follows the physical descent exactly.
+		Rig->Root->SetRelativeLocation(Root);
+		Rig->Pose(TEXT("Chute"),FRotator(0,0,4.f*Fold*FMath::Sin(Drop.Life*3.5f)));
+		const FVector ToEye=Sim.Input.View-Drop.Pos;
+		const bool bVisible=ToEye.Size2D()>94. || ToEye.Z>257. || ToEye.Z<-55.;
+		if (bVisible!=Rig->Root->IsVisible()) { Rig->Root->SetVisibility(bVisible,true); }
+	}
+	while (Cargo.Num()<Sim.Boxes.Num()) { AddCargo(Sim.Boxes[Cargo.Num()],ArenaIndex(Sim.Room),false); }
+	for (int32 Index=0;Index<Sim.Boxes.Num();++Index)
 	{
 		const auto& B=Sim.Boxes[Index];
 		if (B.Active())
@@ -333,8 +567,7 @@ void FPixelRun::UpdateStageProps(float Dt)
 		if (!B.Active() && Cargo[Index]->IsVisible())
 		{
 			Cargo[Index]->SetVisibility(false);
-			Volumes[Index]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-			Volumes[Index]->RecreatePhysicsState();
+			if (auto* Collision=Volumes[Index]) { Collision->SetCollisionEnabled(ECollisionEnabled::NoCollision); }
 		}
 	}
 }
@@ -342,7 +575,7 @@ void FPixelRun::UpdateStageProps(float Dt)
 void FPixelRun::UpdateGear()
 {
 	// The retargeted body is a child actor and can arrive after the equipment.
-	// Read the final pose without changing the cosmetic mesh, sockets or anim graph.
+	// Bind this run's surface overrides once. Keep the original sockets and anim graph.
 	if (!HandMesh.IsValid())
 	{
 		TInlineComponentArray<USkeletalMeshComponent*> Meshes(Hero.Get(),true);
@@ -351,6 +584,7 @@ void FPixelRun::UpdateGear()
 			if (Mesh->GetBoneIndex(TEXT("手首_R"))!=INDEX_NONE && Mesh->GetBoneIndex(TEXT("手首_L"))!=INDEX_NONE)
 			{
 				HandMesh=Mesh;
+				PortraitBinding.Apply(*Mesh,Depot);
 				UE_LOG(LogTemp,Display,TEXT("PixelShift PALMS %s"),*GetNameSafe(Mesh->GetOwner()));
 				break;
 			}
@@ -446,6 +680,27 @@ void FPixelRun::PoseTool()
 	}
 	Appliance.Root->SetWorldTransform(ShiftMotion::CastPose(Grip(),Sim.Current,Sim.LastFire));
 	Appliance.DisplayCharge(Sim,Ink(FColor(255,159,49)));
+
+	// The pickup is a separate instance of the actual model. Never reparent
+	// the player's tool or copy its partially spent magazine onto the card.
+	if (!Sim.WeaponCard.IsSet())
+	{
+		if (DroppedTool.Root) { DroppedTool.Reset(); }
+		return;
+	}
+	const auto& Drop=Sim.WeaponCard.GetValue();
+	const FName DropID=Tool(Drop.Tool).Mesh;
+	if (DroppedTool.Model!=DropID)
+	{
+		DroppedTool.Reset();
+		DroppedTool=MakeRig(DropID);
+	}
+	const bool bNear=Sim.CanPickWeapon();
+	const FTransform Frame=PickupFrame(Sim,Drop);
+	const float Size=bNear?.94f:.79f;
+	const FVector Pivot(17,0,7);
+	DroppedTool.Root->SetWorldTransform(FTransform(Frame.GetRotation(),Frame.TransformPosition(-Pivot*Size),FVector(Size)));
+	if (DroppedTool.Glow) { DroppedTool.Glow->SetScalarParameterValue(TEXT("Flash"),bNear?.16f:.035f); }
 }
 
 void FPixelRun::PoseMob(FShiftRig& Rig,const FParcel& P)
@@ -453,6 +708,8 @@ void FPixelRun::PoseMob(FShiftRig& Rig,const FParcel& P)
 	const bool bTell=P.Act==EAct::Tell;
 	const bool bRunning=P.Act==EAct::Chase;
 	const bool bRest=P.Act==EAct::Rest;
+	// Simulation time and tell progress both stop for a frozen parcel.
+	// Only the impact flash and the brief recoil use the independent hit clock.
 	const float Time=P.Age;
 	const float Beat=FMath::Sin(P.Id+Time*14);
 	const float Breath=FMath::Sin(P.Id+Time*3.4f);
@@ -467,7 +724,7 @@ void FPixelRun::PoseMob(FShiftRig& Rig,const FParcel& P)
 	const float Lean=P.PushLeft>0?FMath::Sin(UE_PI*P.PushLeft/CoinMotion::PushTime):0.f;
 	const auto Impact=ShiftMotion::ImpactPose(Rig.HitAge,Rig.HitForce,P.Type,P.Act,Lean);
 	const float Snap=Impact.Snap,Spring=Impact.Spring,Flop=Impact.Flop,Lag=Impact.Lag,Rock=Impact.Rock;
-	const bool bRanged=P.Type!=EKind::Runner && P.Type!=EKind::Crab;
+	const bool bRanged=!P.IsCharger();
 	const float Released=bRest && bRanged?FMath::Max(0.f,P.Span-P.Timer):1.f;
 	const float Launch=ShiftMotion::Pulse(Released,0,.16f);
 	const float Charge=bTell?P.Progress():FMath::Square(FMath::Max(0.f,1.f-Released/.096f));
@@ -520,15 +777,71 @@ void FPixelRun::PoseMob(FShiftRig& Rig,const FParcel& P)
 		Rig.Pose(TEXT("ClawR"),FRotator(25*Charge+Spring*(32+13*Side),Open,-Lag*11));
 		Angle.Pitch+=bRest?-7:0;
 	}
+	else if (P.Type==EKind::Skater)
+	{
+		const float Wind=ShiftMotion::KeyWind(P.Act,P.Progress());
+		const float Drive=P.Act==EAct::Lunge?FMath::Sin(UE_PI*P.Progress()):0.f;
+		Squash-=.11f*Charge+.05f*Drive;
+		Angle.Pitch+=Charge*6.f-Drive*7.f;
+		Rig.Pose(TEXT("Key"),FRotator(Flop*17.f,Wind+Lag*28.f,Side*Lag*18.f));
+	}
+	else if (P.Type==EKind::Fork)
+	{
+		// The gull shuffles on the ground. The wings open as a pair, then
+		// snap back together on the actual two-shot release.
+		const float Open=7.f+Breath*4.f+Charge*26.f-Launch*13.f;
+		// Mirror the authored 10 degree splay back to parallel at rest,
+		// then open to the actual six-degree pair at full warning.
+		const float Converge=10.f-6.f*Charge;
+		const float Bank=bRunning?P.Turn*4.f:0.f;
+		Angle.Roll+=Bank;
+		Angle.Pitch+=Charge*5.f+Launch*6.f;
+		Rig.Pose(TEXT("WingL"),FRotator(7*Launch+Flop*17,Converge,Open*.45f+Flop*21),
+			FVector(-9*Launch,-4*Charge,0));
+		Rig.Pose(TEXT("WingR"),FRotator(7*Launch+Lag*17,-Converge,-Open*.45f-Lag*21),
+			FVector(-9*Launch,4*Charge,0));
+	}
+	else if (P.Type==EKind::Ram)
+	{
+		// Reuse each real warning for the second charge. The horns dip,
+		// the plates spread and the feet brace without yawing off the lane.
+		const float Drive=P.Act==EAct::Lunge?1.f:Charge;
+		const float Spread=6.f+Drive*18.f;
+		Squash-=Drive*.10f;
+		Angle.Pitch-=Drive*7.f;
+		const FVector Retract(-10*Snap-5*Spring,0,0);
+		Rig.Pose(TEXT("HornL"),FRotator(-16*Drive+Flop*22,-3*Drive,-Lag*9),Retract);
+		Rig.Pose(TEXT("HornR"),FRotator(-16*Drive+Lag*22,3*Drive,Flop*9),Retract);
+		for (bool bLeft:{true,false})
+		{
+			const float Sign=bLeft?-1.f:1.f;
+			const float Pull=(Snap+.48f*Spring)*(1.f-.45f*Side*Sign);
+			Rig.Pose(bLeft?TEXT("ArmL"):TEXT("ArmR"),FRotator(7*Drive+13*Spring,Sign*(Spread+8*Pull),Sign*Flop*8),
+				FVector(-14*Pull,0,-8*Pull));
+		}
+	}
 	else if (P.Type==EKind::Boss)
 	{
-		const float Tilt=6*Breath+Charge*31+Spring*24-Launch*8;
-		const float Reach=Charge*16;
-		Rig.Pose(TEXT("ArmL"),FRotator(Tilt,-Reach,-5*Breath-Flop*12),FVector(0,0,Breath*12));
-		Rig.Pose(TEXT("ArmR"),FRotator(Tilt,Reach,5*Breath+Lag*12),FVector(0,0,-Breath*12));
+		const auto Recoil=ShiftMotion::BossImpact(Rig.HitAge,Rig.HitForce,P.Act,Side);
+		Recoil.TiltChest(Front,Side,Base,Angle);
+		const bool bSecond=bRest && P.BossForm==EBossForm::Press && P.Shots%3==1;
+		const bool bCast=P.Act==EAct::Cast;
+		const float Sweep=P.IsLowSweep() && (bCast || bTell)?
+			(P.SweepYaw(bCast?P.Progress():0.f)-P.Yaw)*(bCast?1.f:Charge):0.f;
+		const float SpreadRing=bCast && P.IsShockRing()?1.f-FMath::SmoothStep(0.f,.38f,P.Progress()):0.f;
+		const float ReturnFire=bSecond?ShiftMotion::Pulse(Released,.24f,.08f):0.f;
+		const float CrossLift=bTell && P.BossForm==EBossForm::Overlord && P.IsDropAttack()?
+			12.f*FMath::Sin(2.f*UE_PI*Charge):0.f;
+		const float Tilt=6*Breath+Charge*31+Spring*24-Launch*8-ReturnFire*11;
+		const float Reach=Charge*16+SpreadRing*27;
+		Rig.Pose(TEXT("ArmL"),FRotator(Tilt+CrossLift,Sweep-Reach,-5*Breath-Flop*12-Recoil.Left*6),
+			Recoil.Shoulder(true,Front)+FVector(0,0,Breath*12));
+		Rig.Pose(TEXT("ArmR"),FRotator(Tilt-CrossLift,Sweep+Reach,5*Breath+Lag*12+Recoil.Right*6),
+			Recoil.Shoulder(false,Front)-FVector(0,0,Breath*12));
 		Rig.Pose(TEXT("ClawL"),FRotator(-Tilt*.74f,Reach,Beat*5));
 		Rig.Pose(TEXT("ClawR"),FRotator(-Tilt*.74f,-Reach,Beat*5));
-		Rig.Pose(TEXT("Crown"),FRotator(Flop*8,0,Side*Lag*9),FVector(0,0,Breath*3+Charge*21+Flop*51));
+		const float Heading=ShiftMotion::CrownHeading(P,(Sim.BossFlags&2)!=0);
+		Rig.Pose(TEXT("Crown"),FRotator(Flop*8,Heading,Side*Lag*9),FVector(0,0,Breath*3+Charge*21+Flop*51));
 		EyeOffset.X=Charge*12-Rock*12;
 		Rig.Pose(TEXT("Core"),FRotator::ZeroRotator,EyeOffset);
 	}
@@ -538,30 +851,52 @@ void FPixelRun::PoseMob(FShiftRig& Rig,const FParcel& P)
 		Angle.Pitch-=FVector::DotProduct(P.Heading(),Tilt);
 		Angle.Roll+=FVector::DotProduct(FVector::CrossProduct(FVector::UpVector,P.Heading()),Tilt);
 	}
+	Angle+=ShiftMotion::FollowThrough(P.Type,Spring,Front,Side,Lean);
 	const FTransform BodyPose=ShiftMotion::ShellPose(P,Impact,Base,Angle,Squash,Arrival,EyeOffset);
-	if (P.Type==EKind::Crab)
+	if (P.Type==EKind::Crab || P.Type==EKind::Skater)
 	{
 		// Compare two displayed poses so pivot correction cannot accumulate
 		// extra wheel rotation when the shell tips and returns in place.
 		if (Sim.State!=EState::Lobby && P.Act!=EAct::Arrive)
 		{
 			const double Travel=FVector::DotProduct(BodyPose.GetLocation()-Rig.Root->GetComponentLocation(),Forward);
-			Rig.WheelDegrees=float(FRotator::NormalizeAxis(Rig.WheelDegrees-FMath::RadiansToDegrees(Travel/34.)));
+			const double Radius=P.Type==EKind::Skater?18.:34.;
+			if (P.FrozenLeft<=0.f) { Rig.WheelDegrees=float(FRotator::NormalizeAxis(Rig.WheelDegrees-FMath::RadiansToDegrees(Travel/Radius))); }
 		}
-		Rig.Pose(TEXT("WheelL"),FRotator(Rig.WheelDegrees,0,0));
-		Rig.Pose(TEXT("WheelR"),FRotator(Rig.WheelDegrees,0,0));
+		if (P.Type==EKind::Skater)
+		{
+			ShiftMotion::GroundPart(Rig,TEXT("WheelL"),P,BodyPose,Rig.WheelDegrees,0);
+			ShiftMotion::GroundPart(Rig,TEXT("WheelR"),P,BodyPose,Rig.WheelDegrees,0);
+		}
+		else
+		{
+			Rig.Pose(TEXT("WheelL"),FRotator(Rig.WheelDegrees,0,0));
+			Rig.Pose(TEXT("WheelR"),FRotator(Rig.WheelDegrees,0,0));
+		}
+	}
+	else if (P.Type==EKind::Fork || P.Type==EKind::Ram)
+	{
+		const bool bGull=P.Type==EKind::Fork;
+		const float Step=bRunning?FMath::Sin(P.Id+Time*(bGull?15.f:8.f))*(1.f-FMath::Clamp(Snap+Spring,0.f,1.f)):0.f;
+		for (bool bLeft:{true,false})
+		{
+			const float Stride=bLeft?Step:-Step;
+			const float Lift=FMath::Max(0.f,Stride);
+			ShiftMotion::GroundPart(Rig,bLeft?TEXT("FootL"):TEXT("FootR"),P,BodyPose,bGull?0.f:Lift*9.f,Lift*(bGull?9.f:13.f),
+				Stride*(bGull?5.f:15.f),bGull?P.Turn*Stride*4.f:0.f,bGull?-P.Turn*Lift*4.f:0.f);
+		}
 	}
 	Rig.Root->SetWorldTransform(BodyPose);
-	const bool bMachine=P.Type==EKind::Boss;
 	// The primary hit lights the silhouette before the limbs spring back.
 	// Water ticks may use the small flash but never restart the pose.
 	const float Contact=FMath::Clamp((.079f-Rig.HitAge)/.054f,0.f,1.f);
 	const float Hit=Rig.ContactLight()*FMath::Max(FMath::Square(H)*.63f,FMath::Square(Contact)*FMath::Min(Rig.HitForce,1.24f));
 	const float Tell=bTell?1+Beat:0.f;
-	Rig.Glow->SetScalarParameterValue(TEXT("Flash"),Hit*(bMachine?.16f:.15f)+Tell*(bMachine?.03f:.045f));
+	const auto Light=ShiftMotion::HitLight(P.Type,Hit,Tell,Rig.HitAge);
+	if (Rig.Glow) { Rig.Glow->SetScalarParameterValue(TEXT("Flash"),Light.Trim); }
 	if (Rig.ShellGlow)
 	{
-		Rig.ShellGlow->SetScalarParameterValue(TEXT("Flash"),Hit*(bMachine?.083f:.043f)+Tell*(bMachine?.016f:.009f));
+		Rig.ShellGlow->SetScalarParameterValue(TEXT("Flash"),Light.Shell);
 	}
 }
 
@@ -589,13 +924,14 @@ void FPixelRun::Present(float Dt)
 	for (const auto& P:Visible)
 	{
 		FShiftRig* Rig=Rigs.Find(P.Id);
-		if (!Rig) { Rig=&Rigs.Add(P.Id,MakeRig(Kind(P.Type).Mesh)); }
+		if (!Rig) { Rig=&Rigs.Add(P.Id,MakeRig(P.MeshName())); }
 		PoseMob(*Rig,P);
 		Rig->HitAge=FMath::Min(1.f,Rig->HitAge+Dt);
 		const bool bShow=Sim.State==EState::Lobby || !Sim.BetweenHeroAndCamera(P);
 		if (Rig->Root->IsVisible()!=bShow) { Rig->Root->SetVisibility(bShow,true); }
 	}
 	Use=0;
+	UpdateCrew(Dt);
 	RenderSignals();
 	Trail(Dt);
 	for (int32 I=Use;I<Buffer.Num();++I)
@@ -652,22 +988,107 @@ namespace ShiftMotion
 		TestTrue(TEXT("One counter-motion then complete rest"),
 			Normal(.09f).Squeeze<0 && Return.Rock<0 && -Return.Rock<Tilt.Rock*.4f &&
 			Rest.Squeeze==0 && Rest.Rock==0 && Rest.Flop==0 && Rest.Lag==0);
-		for (EKind Type:{EKind::Runner,EKind::Bee,EKind::Rush,EKind::Whale,EKind::Crab,EKind::Boss})
+		for (const EKind Type:{EKind::Runner,EKind::Whale})
 		{
+			const auto Direct=HitLight(Type,First,0,0),Bright=HitLight(Type,1.24f,2,0);
+			const auto Arm=HitLight(Type,0,2,0),Late=HitLight(Type,First,0,.05f);
+			TestTrue(TEXT("The face stays dark even at peak contact during a warning"),
+				Direct.Trim>Direct.Shell*6 && Bright.Shell<.0063f && Bright.Trim<.07f &&
+				Bright.Trim>Direct.Trim && Arm.Trim>0 && Arm.Shell<Bright.Shell &&
+				Late.Trim<Direct.Trim*.15f && Late.Shell<Direct.Shell*.15f);
+			const auto LeanAt=[Type](float Age,float Force)
+			{
+				const auto P=ImpactPose(Age,Force,Type,EAct::Chase,0);
+				return FollowThrough(Type,P.Spring,1,0,0);
+			};
+			const auto Peak=LeanAt(.048f,First);
+			TestTrue(TEXT("Face compression leads a legible backswing without changing attack heading"),
+				LeanAt(0,First).IsZero() && Peak.Pitch>5 && Peak.Roll>3 && Peak.Yaw==0 &&
+				LeanAt(.048f,First*1.26f).Pitch>Peak.Pitch && LeanAt(.12f,First).Pitch<0 &&
+				LeanAt(.20f,First).IsZero());
+		}
+		const auto Crown=HitLight(EKind::Boss,1,1,0);
+		TestTrue(TEXT("The arm and crown retain their previous response"),
+			FMath::IsNearlyEqual(Crown.Trim,.19f) && FMath::IsNearlyEqual(Crown.Shell,.077f) &&
+			FollowThrough(EKind::Boss,1,1,0,0).IsZero());
+		for (const EBossForm Form:{EBossForm::Sorter,EBossForm::Press,EBossForm::Overlord})
+		{
+			FParcel Machine;
+			Machine.Type=EKind::Boss;
+			Machine.BossForm=Form;
+			TestTrue(TEXT("Every boss uses independent crown, arm and protected lens materials"),
+				RigStyle(FName(Machine.MeshName()))==ERigStyle::Machine);
+		}
+		FParcel Beacon;
+		Beacon.Type=EKind::Boss;
+		Beacon.BossForm=EBossForm::Overlord;
+		Beacon.Yaw=167.f;
+		for (int32 Shot=0;Shot<8;++Shot)
+		{
+			Beacon.Shots=Shot;
+			Beacon.Action(EAct::Tell,1);
+			Beacon.Timer=.2f;
+			const float Sign=Shot==0 || Shot==5?1.f:Shot==2?-1.f:0.f;
+			const float Gap=Shot==3?45.f:Shot==7?-45.f:0.f;
+			const float Heading=Sign*33.75f+Gap;
+			TestTrue(TEXT("Beacon distinguishes ring gaps, omitted rays and drops"),
+				CrownHeading(Beacon,false)==Heading && CrownHeading(Beacon,true)==Sign*27.f+Gap);
+			if (Beacon.IsShockRing())
+			{
+				Beacon.Action(EAct::Cast,3.6f);
+				TestEqual(TEXT("live gap remains aligned"),CrownHeading(Beacon,true),Gap);
+			}
+			++Beacon.Shots;
+			Beacon.Action(EAct::Rest,.32f);
+			TestTrue(TEXT("Beacon does not switch sides at release"),CrownHeading(Beacon,false)==Heading);
+		}
+		TestTrue(TEXT("Support and supply parts do not use enemy hit materials"),
+			RigStyle(TEXT("Drone"))==ERigStyle::Plain && RigStyle(TEXT("Turret"))==ERigStyle::Plain &&
+			RigStyle(TEXT("SupplyShield"))==ERigStyle::Plain && RigStyle(TEXT("SupplyHealth"))==ERigStyle::Plain &&
+			RigStyle(TEXT("SupplyBlast"))==ERigStyle::Plain && RigStyle(TEXT("SupplyPulse"))==ERigStyle::Plain);
+		TestTrue(TEXT("A skater winds and unwinds from the same squad phase"),
+			KeyWind(EAct::Tell,0)==0 && KeyWind(EAct::Tell,.5f)==180.f &&
+			KeyWind(EAct::Tell,1)==KeyWind(EAct::Lunge,0) && KeyWind(EAct::Lunge,1)==0);
+		TestTrue(TEXT("The ram braces more heavily than a skater and keeps its charge line"),
+			Give(EKind::Ram,EAct::Chase)<Give(EKind::Skater,EAct::Chase)*.5f &&
+			Give(EKind::Ram,EAct::Lunge)==Give(EKind::Ram,EAct::Tell));
+		for (int32 I=0;I<KindCount;++I)
+		{
+			const EKind Type=EKind(I);
 			FParcel Target;
 			Target.Type=Type;
 			Target.Yaw=137.f;
 			Target.Pos=FVector(85,-222,31);
 			Target.Action(EAct::Chase,1);
 			const auto& Shape=Kind(Type);
+			if (Type!=EKind::Boss)
+			{
+				TestTrue(TEXT("Every mob separates its dark face from moving lights"),
+					RigStyle(FName(Target.MeshName()))==ERigStyle::Parcel);
+			}
 			for (float Age:{0.f,.033f,.048f,.09f,.12f,.20f})
 			{
 				const auto Pose=ImpactPose(Age,1.28f*1.26f,Type,Target.Act,0.f);
 				const FVector Offset=Type==EKind::Boss?FVector(-12*Pose.Rock,0,0):FVector::ZeroVector;
-				const FRotator Lean(9*Pose.Rock,Target.Yaw,9*Pose.Rock);
-				const FTransform Body=ShellPose(Target,Pose,Target.Base(),Lean,1,1,Offset);
+				FRotator Lean(9*Pose.Rock,Target.Yaw,9*Pose.Rock);
+				Lean+=FollowThrough(Type,Pose.Spring,1,1,0);
+				FVector Base=Target.Base();
+				if (Type==EKind::Boss) { BossImpact(Age,1.28f*1.26f,Target.Act,1.f).TiltChest(1.f,1.f,Base,Lean); }
+				const FTransform Body=ShellPose(Target,Pose,Base,Lean,1,1,Offset);
 				TestTrue(TEXT("Even combined pitch and roll keep the visible lens inside the core"),
 					FVector::Dist(Body.TransformPosition(Shape.Eye+Offset),Target.Core())<=Shape.Core*.321);
+				if (Type==EKind::Skater || Type==EKind::Fork || Type==EKind::Ram)
+				{
+					const double Height=Type==EKind::Skater?18.:(Type==EKind::Fork?39.:42.);
+					for (double Side:{-1.,1.})
+					{
+						const FVector Pivot(0,34*Side,Height);
+						const FVector Ground=GroundPivot(Body,Pivot,Target.Base().Z,0);
+						const double Floor=Body.TransformPosition(Ground).Z-Height*Body.GetScale3D().Z;
+						TestTrue(TEXT("Ground contacts remain level after body compression"),
+							FMath::Abs(Floor-Target.Base().Z)<.001);
+					}
+				}
 			}
 		}
 		Rig.HitAge=.035f;
@@ -731,6 +1152,37 @@ namespace ShiftMotion
 		Rig.React(Plain,FVector::ZeroVector);
 		TestTrue(TEXT("A bounce leans away from the first recipient"),Rig.HitDirection.Equals(-FVector::RightVector));
 		TestTrue(TEXT("Boss resists displacement"),Give(EKind::Boss,EAct::Chase)<.25f);
+		const auto BossFront=[](float Age) { return BossImpact(Age,1.28f,EAct::Chase,0.f); };
+		const auto Contact=BossFront(0),Follow=BossFront(.067f),Settled=BossFront(.20f);
+		const FVector Left=Contact.Shoulder(true,1.f),Right=Contact.Shoulder(false,1.f);
+		TestTrue(TEXT("A central hit pulls both shoulders in and down on the contact frame"),
+			Left.Y>18. && Left.Z<-12. && Left.X<-10. && Right.Equals(Left*FVector(1,-1,1)) &&
+			Contact.Chest==0.f && BossFront(1.f/30).Left>.85f*Contact.Left);
+		TestTrue(TEXT("Shoulders lead the chest and recover in the same order"),
+			Follow.Left<Contact.Left*.25f && Follow.Chest>1.f && BossFront(.124f).Left<-.25f*Contact.Left &&
+			BossFront(.146f).Chest<-.25f*Follow.Chest && Settled.Left==0 && Settled.Right==0 && Settled.Chest==0);
+		const auto Warning=BossImpact(.067f,1.28f,EAct::Tell,0.f);
+		TestTrue(TEXT("Heavy contacts are stronger while the warning keeps its aim"),
+			Contact.Left>BossImpact(0,First,EAct::Chase,0.f).Left*1.4f &&
+			Warning.Chest<.35f*Follow.Chest && BossImpact(0,1.28f,EAct::Tell,0.f).Left>.6f*Contact.Left);
+		for (float Sign:{-1.f,1.f})
+		{
+			FShiftRig Machine;
+			FFeedback Edge{};
+			Edge.Source=EKind::Boss;
+			Edge.Device=ETool::Gemini;
+			Edge.What=EPulse::Hit;
+			Edge.Amount=125;
+			Edge.End=FVector(12,38,22);
+			Edge.Pos=Edge.End+FVector(123,Sign*164,0);
+			Machine.React(Edge,Edge.Pos+FVector(1000,0,0));
+			const auto Graze=BossImpact(0,Machine.HitForce,EAct::Chase,float(Machine.HitDirection.Y));
+			TestTrue(TEXT("A straight grazing shot folds the struck shoulder further than the far one"),
+				Sign<0 ? Graze.Left>Graze.Right*1.6f : Graze.Right>Graze.Left*1.6f);
+			const auto Limit=BossImpact(0,100.f,EAct::Chase,Sign);
+			TestTrue(TEXT("Even the strongest side hit leaves the shoulder outside the eye plates"),
+				FMath::Abs(Limit.Shoulder(Sign<0,1.f).Y)<32.);
+		}
 		TestTrue(TEXT("Warning and lunge retain their line"),
 			Give(EKind::Crab,EAct::Lunge)==Give(EKind::Crab,EAct::Tell) &&
 			Give(EKind::Crab,EAct::Lunge)<Give(EKind::Crab,EAct::Chase)*.4f);

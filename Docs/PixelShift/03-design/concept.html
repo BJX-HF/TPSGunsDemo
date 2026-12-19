@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>打完第一波，下一发就变 · 夜班退货</title><link rel="stylesheet" href="../site.css">
+<title>第一次连接与核心体验 · 夜班退货</title><link rel="stylesheet" href="../site.css">
 <style>
 .deck{background:var(--dark);padding:clamp(15px,2.6vw,30px);color:#e5f2fa;box-shadow:0 5px 0 #c0d8d7;margin:1em 0 1.6em;font-variant-numeric:tabular-nums}
 .deck a,.deck b,.deck strong,.deck .eyebrow,.deck output{color:#91f6db}.deck p:last-child{margin-bottom:0}.deck h3{color:#fff7db;margin:.25em 0 .7em}.deck small,.deck .small{color:#b4cce0}
@@ -11,39 +11,99 @@
 .duo{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(16px,2.5vw,28px)}.duo>*{min-width:0}.list{display:grid;grid-template-columns:minmax(6.5rem,auto) 1fr;gap:1px;background:#c9d8db;border:1px solid #c9d8db}.list>*{margin:0;padding:11px 16px;background:#fff;max-width:none}.list dt{font-weight:700;background:#e4ecea}.list kbd{white-space:nowrap}
 @media(max-width:740px){.duo{grid-template-columns:1fr}.list{grid-template-columns:1fr}.list>*{padding:9px 12px}.deck button{font-size:14px}.deck{line-height:1.7}}
 @media print{.deck{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#story,#firstVisit,#vrReport{scroll-margin-top:1.5rem}#firstSave code{overflow-wrap:anywhere}
+.story-log{margin:1.15rem 0;padding:0;list-style:none;display:grid;gap:.6rem}
+.story-log li{margin:0;padding: .72rem 1rem .8rem;box-sizing:border-box;background:#203f59;border-left:4px solid #ffcf7c;max-width:83%;justify-self:start}
+.story-log li:nth-child(even){border-left:0;border-right:4px solid #91f6db;justify-self:end;background:#153f46}
+.story-log li:nth-child(odd) b{color:#ffda95}
+.story-log li b{display:inline-block;font-size:.9rem;letter-spacing:.04em}
+.story-log li small{font-variant-numeric:tabular-nums;font-size:.78rem;margin-right:1rem}
+.story-log li p{margin:.25rem 0 0;max-width:38em;color:#fbf9ef}
+.story-log li:nth-child(even) div{text-align:right}
+#story h2{color:#fff7db;border:0;margin:.25em 0 .35em;font-size:clamp(1.4rem,3.6vw,2.05rem)}
+#story .story-meta{font-size:.91rem;max-width:none;color:#c4dce6}
+@media (max-width:600px){.story-log li{max-width:95%;padding:.55rem .7rem}.story-log li p{font-size:.94rem}}
+@media print{.story-log li,.list>dd{break-inside:avoid}}
 </style></head><body><main>
 <nav><a href="../index.html">PIXEL SHIFT</a><a href="index.html">关卡设计</a><a href="../05-qa/play.html">试玩指南</a></nav>
-<header><p class="eyebrow">03　/　夜班退货　·　01　/　核心体验</p><h1>打完第一波，下一发就变</h1><p class="lead">港口的包裹活了过来。你选一把武器，边跑边打，闯过三幕共 15 关。左键开火，命中立刻见效，<kbd>R</kbd> 只换弹。第一波结束就能选一张强化，接着在原地试出它带来的变化。</p></header>
-<section class="deck"><div class="duo"><div><p class="eyebrow">第 1 关　/　第二波</p><h3>同一批敌人，三种处理方式</h3><p>两只扫码蜂在空中蓄力，三只跑单仔从两边接近。你已经选了一把武器和第一项强化。此时还有什么值得做的选择？</p></div>
-<div><p><b>赤隼</b>　先横移把追兵聚到同一边。用分叉弹照顾侧面，主弹瞄准最前面的白色弱点。</p><p><b>双曜</b>　一枚主币打中扫码蜂的身体就能击败它。第二枚可以用来打追兵，也可以趁绕过黄箱时按 R 补满。</p><p><b>潮汐</b>　先横移绕开前排，再让追踪水龙卷迎着扫码蜂飞。若先擦到跑单仔，风会在近处刹停，正好堵住路口。</p></div></div></section>
+<header><p class="eyebrow">03　/　夜班退货　·　01　/　核心体验</p><h1>安卡希雅的 VR 测试</h1>
+<p class="lead">《夜班退货》是《尘白禁区》的非官方同人游戏。瑟瑞斯答应帮安卡希雅试玩新游戏。戴上头显，她就站在 07 号港的码头上。眼前的包裹眨了眨眼，开始追她。</p>
+<div class="actions"><a href="#story">读开场对话</a><a href="#firstVisit">首次与重播</a><a href="#vrReport">看三种结算</a><a href="#firstWave">直接看第一波</a></div></header>
+<section class="deck" id="story" aria-labelledby="story-title">
+<p class="eyebrow">07　/　首次进关　·　剧情原文</p>
+<h2 id="story-title">第一次连接 · 07 号港</h2>
+<p class="story-meta">游戏中每次只显示一句。这里可以一次读完，翻阅手册不会改变游戏的已读记录。<a href="presentation.html#storyAudio">查看对话音效的触发时机</a>。</p>
+<ol class="story-log" aria-label="瑟瑞斯与安卡希雅的八页对话">
+<li data-page="1"><div><small>01 / 08</small><b>瑟瑞斯</b></div><p>安卡？我刚戴上头显……怎么就站在码头上了？</p></li>
+<li data-page="2"><div><small>02 / 08</small><b>安卡希雅</b></div><p>欢迎来到 07 号港！这是我做的新 VR 游戏《夜班退货》。你是第一个来帮我测试的！</p></li>
+<li data-page="3"><div><small>03 / 08</small><b>瑟瑞斯</b></div><p>那个箱子刚才冲我眨了眨眼。现在它在追我。</p></li>
+<li data-page="4"><div><small>04 / 08</small><b>安卡希雅</b></div><p>咦？我昨晚只给它加了一个“自动退货”功能呀。</p></li>
+<li data-page="5"><div><small>05 / 08</small><b>瑟瑞斯</b></div><p>……它想退的货，该不会是我吧？</p></li>
+<li data-page="6"><div><small>06 / 08</small><b>安卡希雅</b></div><p>帮我跑完这十五关，看看能不能顺利通关！我在外面给你送补给。</p></li>
+<li data-page="7"><div><small>07 / 08</small><b>瑟瑞斯</b></div><p>那，测试报酬呢？</p></li>
+<li data-page="8"><div><small>08 / 08</small><b>安卡希雅</b></div><p>奶茶一杯，通关再加一份布丁！</p></li>
+</ol>
+<p class="story-meta">正式进关时，确认最后一句就开战。若从主菜单重播，最后点击「返回主菜单」回到大厅。</p>
+</section>
+<h2 id="firstVisit">看完对话，进关还是回大厅？</h2>
+<div class="duo">
+<article id="replay"><h3>只看故事</h3>
+<p>主菜单点「剧情重播」。没开始过第一局也能看。末页点击「返回主菜单」或按 <kbd>Enter</kbd>。中途点右上角「返回」或按 <kbd>Esc</kbd>，也只回大厅。重播不选武器、不开局、不改已读记录。</p>
+<p>第一次玩之前先重播一遍，之后选武器正式进关，仍会完整播放一次。</p></article>
+<article><h3>带武器开始</h3>
+<p>首次进关的最后一页是「成交，开始测试」。确认后，瑟瑞斯留在港口，安卡希雅从外面给她送补给。两人说好的奶茶和布丁，会在通关报告中再出现。</p>
+<p>读完或跳过后，随时可以从主菜单再看故事。</p></article>
+</div>
+<h3>首次正式进关的播放规则</h3>
+<dl class="list">
+<dt>只试武器</dt><dd>在试用台轮流试射三把武器，或返回大厅，都不消耗首次对话。</dd>
+<dt>首次开局</dt><dd>在大厅选定武器，或从试用台确认开始。先看两人对话，再带刚选的武器进第一关。对话期间没有敌人追击。</dd>
+<dt>翻页与跳过</dt><dd>鼠标左键、空格或 <kbd>Enter</kbd> 逐句继续。在最后一句确认「成交，开始测试」进入第一关。按 <kbd>Esc</kbd> 或点右上角「跳过」也能直接开战。</dd>
+<dt>中途退出</dt><dd>读完或主动跳过后才在本机保存已读记录。对话途中直接关闭游戏，下次正式进入时从第一句开始。</dd>
+<dt>再来一局</dt><dd>同一份本地记录下，重试、换武器新开一局或重启游戏都直接开战。想重看可点大厅的「剧情重播」，或读<a href="#story">上方原文</a>。</dd>
+</dl>
+<details id="firstSave"><summary>本机怎样记录已读？</summary>
+<p>UE 使用本地存档槽 <code>PixelShiftFirstVisit</code>，用户索引为 0。本地开发版的文件为 <code>Saved/SaveGames/PixelShiftFirstVisit.sav</code>。仅正式开局完成对话或主动跳过时写入，判断依据与开局武器、局号和通关结果无关。若写盘失败，本次运行仍记为已读，重新启动后可能再播。自动化运行和 Pilot 走独立路径，不写入玩家的已读记录。</p></details>
+<h2 id="vrReport">安卡希雅怎么回复？</h2>
+<p>通关、主线失利与无尽结束时都会看到一份「VR 测试报告」。奶茶和布丁是两人约好的测试报酬，不影响分数、血量或掉落。</p>
+<div class="table-wrap"><table aria-label="三种结算与后续选择"><thead><tr><th>结果</th><th>安卡希雅</th><th>按 Enter 后</th></tr></thead><tbody>
+<tr><th scope="row">测试通关</th><td>奶茶和布丁都给你留着。还想试试无尽模式吗？</td><td>带原有强化和剩余资源继续无尽</td></tr>
+<tr><th scope="row">本次测试结束</th><td>这次也算！奶茶照给，要再来一局吗？</td><td>用开局武器重试同一局</td></tr>
+<tr><th scope="row">无尽测试结束</th><td>这份记录，我得好好研究一下。</td><td>用开局武器从第一关重试</td></tr>
+</tbody></table></div>
+<p>三种结算都可以按 <kbd>N</kbd> 换局号，或按 <kbd>H</kbd> 回到大厅重新选武器。<a href="presentation.html#storyFlow">对照各界面的操作</a>。</p>
+<h2 id="firstWave">打完前四只，第一次选强化</h2>
+<p>你扮演瑟瑞斯，边跑边打，闯过三幕共 15 关。左键开火，命中立刻见效，<kbd>R</kbd> 只换弹。打完前四只选一张随机强化，再打八只可以选流派或重抽。每次都在原地接着打。</p>
+<section class="deck"><div class="duo"><div><p class="eyebrow">第 1 关　/　第二波</p><h3>同一批敌人，三种处理方式</h3><p>两只扫码蜂在空中蓄力，跑单仔从两边接近。你已选好一把武器、一种弹道和一个流派。此时还有什么值得做的选择？</p></div>
+<div><p><b>赤隼</b>　先横移把追兵聚到同一边。用分叉弹照顾侧面，主弹瞄准白色弱点，闪电从前排跳到邻居。</p><p><b>双曜</b>　第一枚主币打扫码蜂的正面弱点，让支援机补上最后一击。第二枚可以留给追兵，也可以趁绕过货柜时按 R 换弹。</p><p><b>潮汐</b>　先横移绕开前排，再让追踪水龙卷迎着扫码蜂飞。若先擦到跑单仔，风会在近处刹停，正好堵住路口。按 E 放下炮台，再绕到另一侧，追兵还会进入它的射程。</p></div></div></section>
 <h2>玩家在做哪些判断？</h2>
 <dl class="list">
 <dt>每一发</dt><dd>想打正面弱点，还是打到后面的人群？第一种让眼前的目标更快倒下，第二种可以同时压住别的方向。</dd>
 <dt>换弹前</dt><dd>还有余弹时，看看追兵离自己多远。继续打，还是趁绕过货柜时补满？双曜飞出去的金币仍能打中，潮汐停在路口的水龙卷仍能减慢普通敌人。</dd>
-<dt>每一波</dt><dd>黄箱可以挡住光块。打破它会炸伤周围敌人，加一点护盾，还能打开通路，但这个方向也少了一块掩护。</dd>
-<dt>过一关</dt><dd>用专属巩固打法，还是从通用卡里补短板？第 3 关要处理推车蟹，带减伤能减轻失误的代价，快速连射则有助于抓住它停住的 1.48 秒。</dd>
-<dt>打过最终关</dt><dd>在胜利页收手，带同一把武器和强化挑战无尽，或者回到大厅换一种开局。进入无尽后，敌人数量先增加，封顶后继续提高生命和伤害。</dd>
+<dt>每一波</dt><dd>第一波结束后开始留意小伞。医疗箱和护盾箱可以走近领取或射开。遇到爆破箱就把追兵往箱边带，被围住时可射击脉冲箱，从自己脚下清出一条退路。没用的箱子可以留到下一关。</dd>
+<dt>过一关</dt><dd>把已有的牌升一级，还是选个新效果补短板？第 3 关要处理推车蟹，带减伤能减轻失误的代价，快速连射则有助于抓住它停住的 1.22 秒。</dd>
+<dt>打过最终关</dt><dd>每场首领战清完护卫都能连续选两次强化。拿完最后两张后，可以在胜利页收手，带当前武器和强化挑战无尽，或者回到大厅换一种开局。进入无尽后，敌人数量先增加，封顶后继续提高生命和伤害。</dd>
 </dl>
 <h2>第一发打中，要能看到什么？</h2>
 <p>把准星放到第一只跑单仔身上，点一下左键。先看到它受压、向后仰，再回到追击姿势。撞击声应和受力同时出现。打中正面弱点时加重音。若这一发直接击败，碎片和收尾声要能让玩家马上把准星转向下一个目标。</p>
 <p>拿到连锁闪电后，下一次打中两只相邻的敌人之一，就要能沿着电光找到另一只。拿到击杀爆炸，先打倒近处的小怪，爆炸应出现在它倒下的位置。<a href="presentation.html#feedback">看各次命中的画面与声音要求</a>。</p>
-<h2>为什么第一波只有三项？</h2>
-<p>先让玩家在下一发就看到差异。分叉让火力覆盖更宽，大号更容易命中，追踪让弹体能拐弯。它们也能作用于金币和水龙卷。第二波接在原地，地形、视角和弹量都沿用，方便玩家把新效果和刚才那一发对上。</p>
-<p>第一关末再开放连锁闪电、击杀爆炸、屏障和数值成长。武器专属单独占一个页面，只有手上这把的专属会出现。想再看这一页的三张通用牌，先按 Esc 返回，重抽机会还在。</p>
-<p>只拿过一种弹道时，打过第一台总机的首次通用页会给另一种弹道留一个位置。想让分叉的小弹也拐弯，就选追踪弹。若更需要护盾，也能把这次选择留给生存牌。<a href="perks.html#firstBoss">练第五关选卡</a>。</p>
-<p>从第二关末开始，走位和瞄准也能改变打法。贴近时两片旋转护刃扫过追兵，后退时脚下留下火路。主弹瞄准白点，弱点落雷就能劈到周围一片。换弹时支援机还能替你打近处的目标。<a href="perks.html#routes">动手试四种打法</a>。</p>
-<h2>为什么一局只用一把？</h2>
-<p>大厅把风格讲清楚，试用台允许先看和试。进场后，玩家能按自己选的武器记住站位和换弹节奏。赤隼可以快速扫过不同目标，双曜总要决定第二枚往哪打，潮汐则把重点放在风眼应该停在哪里。战斗保留腰射，让玩家移动、转身和看地面的动作都在同一视野内完成。</p>
+<h2>为什么第一波分两次选？</h2>
+<p>开场先打四只，让玩家摸清武器的射速和换弹节奏。第一次选牌就随机给出效果、火力和生存各一张。玩家能选择改变攻击方式、提高火力或先补足生存能力。接下来的八只仍在第一波，站位、视角和余弹都保留。</p>
+<p>清完这波共十二只，先给支援机、连锁闪电和自动炮台。可以立即确定流派，也可以重抽去找常规强化。每次选牌都能免费重抽一次，之后继续换牌要用当前生命支付。玩家要在现在拿到的强化和下一波能带进去的生命之间作选择。<a href="perks.html#reroll">查看重抽规则</a>。</p>
+<p>只拿过一种弹道时，打过第一台总机的首次通用页会给另一种弹道留一个位置。想覆盖更多目标，可以让大号弹贯穿后排，或让主弹弹向另一侧。若更需要护盾，也能把这次选择留给生存牌。<a href="perks.html#firstBoss">练第五关选卡</a>。</p>
+<p>第二关末再尝试和走位、瞄准有关的强化。贴近时旋转护刃扫过追兵，后退时脚下留下火路。主弹瞄准白点，弱点落雷就能劈到周围一片。换弹时支援机还能替你打近处的目标。<a href="perks.html#routes">比较六种强化</a>。</p>
+<h2>什么时候值得换一把？</h2>
+<p>大厅定开局，试用台允许先看和试。第 2 关起首个击败有机会掉落武器卡。拿到之前用双曜，已经有扩容、攻速和霜冻，地上出现赤隼时，就可以保留这套牌换成长时间连射。走过去按 F 才会领取，原来的炮台也留在原地。<a href="kit.html#exchange">看一次换装</a>。进场后，玩家能按自己选的武器记住站位和换弹节奏。赤隼可以快速扫过不同目标，双曜总要决定第二枚往哪打，潮汐则把重点放在风眼应该停在哪里。战斗保留腰射，让玩家移动、转身和看地面的动作都在同一视野内完成。</p>
 <h2>参考作品影响了哪些取舍？</h2>
 <div class="table-wrap"><table><thead><tr><th>已有调研</th><th>要回答的问题</th><th>本次设计选择</th></tr></thead><tbody>
-<tr><td><a href="../01-research/action/pixel-frenzy.html">像素狂潮</a></td><td>如何让破坏改变站位？</td><td>深色港区承托亮色敌人。少量黄箱可以打碎，固定货柜保持可预期。</td></tr>
-<tr><td><a href="../01-research/rooms/neon.html">霓虹深渊</a></td><td>玩家多久能看见一次变化？</td><td>首波立即选弹体效果，让下一次左键就能验证选择。</td></tr>
-<tr><td><a href="../01-research/3d/risk-of-rain-2.html">雨中冒险 2</a></td><td>一张牌能否让一次击中同时影响另一只敌人？</td><td>连锁闪电能打到身边一只敌人。若它被电击击败，击杀爆炸可以接上，爆炸本身不会再次引起爆炸。</td></tr>
-<tr><td><a href="../01-research/horde/brotato.html">土豆兄弟</a></td><td>怎样让进攻和生存都值得选？</td><td>关末优先各出一张效果、攻击和生存卡。后期可升级的卡仍保留数值说明。</td></tr>
-<tr><td><a href="../01-research/3d/gunfire-reborn.html">枪火重生</a></td><td>专属和通用怎样分工？</td><td>每把武器只做一个专属，强化原有特色。通用卡负责改变弹道、补足伤害或生存。</td></tr>
+<tr><td><a href="../01-research/action/pixel-frenzy.html">像素狂潮</a></td><td>如何让场景参与战斗？</td><td>货柜能挡住直线攻击和爆破箱的冲击。玩家可以利用箱子的位置决定走位，自己选择射开战术箱的时机。</td></tr>
+<tr><td><a href="../01-research/rooms/neon.html">霓虹深渊</a></td><td>玩家多久能看见一次变化？</td><td>前四只打完就选强化，留在原地感受接下来八只的变化。</td></tr>
+<tr><td><a href="../01-research/3d/risk-of-rain-2.html">雨中冒险 2</a></td><td>一张牌能否让一次击中同时影响另一只敌人？</td><td>连锁闪电每升一级就多跳一次。若它被电击击败，击杀爆炸可以接上，爆炸本身不会再次引起爆炸。</td></tr>
+<tr><td><a href="../01-research/horde/brotato.html">土豆兄弟</a></td><td>怎样让进攻和生存都值得选？</td><td>关末把升级和生存放在一起选，保持新效果的出现机会。后期可升级的卡仍保留数值说明。</td></tr>
+<tr><td><a href="../01-research/3d/gunfire-reborn.html">枪火重生</a></td><td>同一张卡如何打出武器差异？</td><td>三把武器都能贯穿和弹跳。双曜首击仍然溅射，潮汐让风眼刹停，同时射出水束。</td></tr>
 <tr><td><a href="../01-research/action/side-order.html">秩序篇</a></td><td>玩家能否看懂自己已经拿过什么？</td><td>暂停和结算可查看强化，重复选择合并等级，选卡时给出能一起生效的提示。</td></tr>
 </tbody></table></div>
 <h2>试玩时怎样检验？</h2>
-<p>每版先让独立资深玩家判断出手、普通命中、重击、击败、连锁里哪一项最弱，再听他描述第一张强化改变了什么。记录来自实玩还是看图，没听过的声音留待实听。改完用相同场景复测。规则模拟另列，只用于检查数值、发牌和触发条件。</p>
+<p>获准评审时，先让独立资深玩家判断出手、普通命中、重击、击败、连锁里哪一项最弱，再听他描述第一张强化改变了什么。记录来自实玩还是看图，没听过的声音留待实听。改完用相同场景复测。规则模拟另列，只用于检查数值、发牌和触发条件。</p>
 <div class="actions"><a class="button" href="level.html#campaign">逐关查看</a><a href="perks.html#draftLab">练习选卡</a><a href="direct-perks.html">强化设计依据</a><a href="../02-fun/index.html">乐趣专题</a><a href="../05-qa/index.html">试玩与验收</a></div>
 <footer><a href="index.html">关卡设计</a><a href="../index.html">总览</a><a href="#">回到页首 ↑</a><span>夜班退货　/　2026.12</span></footer></main></body></html>

@@ -50,8 +50,11 @@ OPENING_COLUMNS = {'split': 'split_flights', 'heavy': 'heavy_flights', 'turns': 
 ENEMIES = ('跑单仔', '扫码蜂', '投递鲸', '推车蟹', '退货总机', '红蜂')
 CONFIGS = {'Development': 'LyraGame.exe', 'Shipping': 'LyraGame-Win64-Shipping.exe'}
 # Explicit provenance, never select another archive just because logs are absent.
-REUSED_COOK = {'DirectJ': 'DirectI', 'DirectK': 'DirectI'}
+REUSED_COOK = {'DirectJ': 'DirectI', 'DirectK': 'DirectI', 'DirectL': 'DirectI'}
 ART_ONLY_FILES = {Path(name) for name in ('ShiftSignals.cpp', 'ShiftStageArt.cpp', 'ShiftPilot.cpp', 'ShiftPilot.h')}
+PRESENTATION = {'DirectK': ('DirectJ', ART_ONLY_FILES),
+                'DirectL': ('DirectK', ART_ONLY_FILES | {Path(name) for name in
+                            ('PixelRun.h', 'ShiftHUD.cpp', 'ShiftFeedbackTests.cpp')})}
 
 
 def check(ok, why):
@@ -87,10 +90,12 @@ def verify_sources(stage):
     current = snapshot(SOURCE)
     changed = sorted(str(p) for p in expected.keys() | current.keys() if expected.get(p) != current.get(p))
     check(expected and not changed, f'{stage.name}/SourceRun differs from current source: {", ".join(changed)}')
-    if stage.name in ('DirectK', 'DirectKShip'):
-        baseline = snapshot(stage.parent / 'DirectJ/SourceRun')
-        check(baseline.keys() == expected.keys(), f'{stage.name}: source file list differs from DirectJ')
-        extra = {p for p in baseline if baseline[p] != expected[p]} - ART_ONLY_FILES
+    label = stage.name.removesuffix('Ship')
+    if label in PRESENTATION:
+        previous, allowed = PRESENTATION[label]
+        baseline = snapshot(stage.parent / previous / 'SourceRun')
+        check(baseline.keys() == expected.keys(), f'{stage.name}: source file list differs from {previous}')
+        extra = {p for p in baseline if baseline[p] != expected[p]} - allowed
         check(not extra, f'{stage.name}: changes outside art or Pilot files: {sorted(map(str, extra))}')
     return expected
 
@@ -360,8 +365,8 @@ def verify_assets(stage, shipping=None, require_stage=True):
             pairs = len(original)//2
             checked.append(stage.name)
         if shipping:
-            if stage.name == 'DirectK':
-                check(shipping.name == 'DirectKShip', 'DirectK: expected DirectKShip player evidence')
+            if stage.name in PRESENTATION:
+                check(shipping.name == stage.name+'Ship', f'{stage.name}: expected matching player evidence')
             player = verify_package(shipping, 'Shipping')
             check(player['fresh'] and player['cooked'] != cook['cooked'],
                   f'{shipping.name}: expected a separate, complete Shipping cook')
@@ -523,13 +528,14 @@ def verify_samples(stage):
     archive = read_archive(stage.name, stage.parent)
     check(archive.direct and archive.room_detail, f'{stage.name}: missing current timing, bounce or room counters')
     matched = 0
-    if stage.name == 'DirectK':
+    if stage.name in PRESENTATION:
+        previous, _ = PRESENTATION[stage.name]
         tables = {*SAMPLE_TITLES, 'VortexEdge', 'PerkRoutes'}
         check(len(archive.sources) == len(tables) and {name for name, _, _ in archive.sources} == tables,
-              'DirectK: expected all seven simulation exports')
-        for name, rows, hash_k in archive.sources:
-            check(hash_k == digest(stage.parent / 'DirectJ' / f'{name}.csv'),
-                  f'DirectK: {name}.csv differs from DirectJ (expected identical simulation output)')
+              f'{stage.name}: expected all seven simulation exports')
+        for name, rows, exported_hash in archive.sources:
+            check(exported_hash == digest(stage.parent / previous / f'{name}.csv'),
+                  f'{stage.name}: {name}.csv differs from {previous} (expected identical simulation output)')
             matched += rows
     # Keep the optional paired range comparison separate from the five main
     # tables. The main trials already contain a subset of its control runs.
@@ -1368,7 +1374,8 @@ def report(args, data):
                  '按局号复算每组的首次发牌与目标强化出现的关卡。最后一列只统计该强化至少一次命中并实际扣血的局数。</p>'
                  + table('优先强化 模拟局数 获得局数 造成伤害的局数', data['samples']['perks']))
     if data['samples']['matched']:
-        perks += (f'<p>DirectK 与 DirectJ 的七张模拟表共 {data["samples"]["matched"]:,} 行，'
+        previous, _ = PRESENTATION[args.stage.name]
+        perks += (f'<p>{args.stage.name} 与 {previous} 的七张模拟表共 {data["samples"]["matched"]:,} 行，'
                   '逐文件比对的 SHA-256 均相同。画面变化需另看实机记录。</p>')
     route_log = ''
     if routes:
@@ -1557,7 +1564,7 @@ def main():
                     detail += ', 720 PerkRoutes rows (144 repeated controls), acquired/hit: ' + ', '.join(
                         f'{name} {acquired}/{triggered}' for name, _, acquired, triggered in result['perks'])
                 if result['matched']:
-                    detail += f', all 7 CSVs match DirectJ by SHA-256 ({result["matched"]} rows)'
+                    detail += f', all 7 CSVs match {PRESENTATION[args.stage.name][0]} by SHA-256 ({result["matched"]} rows)'
             elif step in ('build', 'shipping'):
                 detail = f'{result["config"]} {result["files"]} files, SHA-256 {result["binary"]}'
             elif step == 'assets':

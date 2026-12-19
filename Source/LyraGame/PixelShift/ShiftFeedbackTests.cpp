@@ -47,13 +47,14 @@ bool FShiftLabels::RunTest(const FString&)
 	using namespace Shift;
 	TArray<FShiftLabel> Notes;
 	FFeedback E{EPulse::Hit,FVector::ZeroVector,FVector::ZeroVector,7,10,EKind::Runner,ETool::Tide};
-	const auto Append=[&](){ FShiftLabel::Push(Notes,E,TEXT("10"),FColor::White,20); };
+	const auto Append=[&](){ FShiftLabel::Push(Notes,E,20); };
 	for (int32 I=1;I<=5;++I)
 	{
 		E.Pos.Y=I*15;
 		Append();
 		TestEqual(TEXT("one continuous number"),Notes.Num(),1);
 		TestEqual(TEXT("increasing total"),Notes.Last().Hits,I);
+		TestEqual(TEXT("plain numeric total"),Notes.Last().Copy,FString::FromInt(10*I));
 		TestEqual(TEXT("anchored to last contact"),Notes.Last().Point.Y,E.Pos.Y);
 		Notes.Last().T+=.11f;
 	}
@@ -101,9 +102,63 @@ bool FShiftLabels::RunTest(const FString&)
 	TestTrue(TEXT("piercing a target groups separately from a direct hit with the same amount"),
 		Notes.Num()==11 && Notes.Last().bPierced && Notes.Last().Hits==1);
 	E.bPierced=false;
+	E.bSecondary=true;
+	Append();
+	TestTrue(TEXT("an equal split hit does not replace a main shot"),
+		Notes.Num()==12 && Notes.Last().bSecondary && Notes.Last().Hits==1);
+	E.bSecondary=false;
+	Append();
+	TestTrue(TEXT("the main shot retains its own run"),
+		Notes.Num()==12 && !Notes.Last().bSecondary && Notes.Last().Hits==2);
 	for (int32 I=20;I<55;++I) { E.Who=I; Append(); }
 	TestEqual(TEXT("bounded label budget"),Notes.Num(),24);
 	TestEqual(TEXT("most recent still visible"),Notes.Last().ParcelId,54);
+	Notes.Reset();
+	E.Amount=36.4f;
+	Append();
+	Append();
+	TestEqual(TEXT("two fractional impacts round once"),Notes[0].Copy,FString(TEXT("73")));
+	E.Amount=0;
+	Append();
+	TestEqual(TEXT("no zero hit or label"),Notes.Num(),1);
+	TestEqual(TEXT("only digits are emitted"),Notes[0].Copy,FString(TEXT("73")));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftDigitColors,"PixelShift.Feedback.DigitColors",
+	EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+
+bool FShiftDigitColors::RunTest(const FString&)
+{
+	using namespace Shift;
+	TArray<FShiftLabel> Notes;
+	TSet<uint32> Seen;
+	FFeedback E{EPulse::Hit,FVector::ZeroVector,FVector::ZeroVector,1,8,EKind::Runner,ETool::Tide};
+	const auto Check=[&]()
+	{
+		FShiftLabel::Push(Notes,E,18);
+		const auto& N=Notes.Last();
+		TestEqual(TEXT("every channel emits just its amount"),N.Copy,FString(TEXT("8")));
+		TestTrue(TEXT("channel hue survives projection input"),N.Ink==FShiftLabel::Tone(E));
+		Seen.Add(N.Ink.DWColor());
+	};
+	Check();
+	E.What=EPulse::Core; Check();
+	E.What=EPulse::Burst; Check();
+	E.Supply=ESupply::Blast; Check(); E.Supply=ESupply::None;
+	E.bArc=true; Check(); E.bArc=false;
+	E.bDeathBurst=true; Check(); E.bDeathBurst=false;
+	E.bVortexTick=true; Check();
+	E.bSecondary=true; Check(); E.bVortexTick=false; Check(); E.bSecondary=false;
+	E.bBounced=true; Check(); E.bBounced=false;
+	E.bPierced=true; Check(); E.bPierced=false;
+	for (const EPerkSource KindId:{EPerkSource::Orbit,EPerkSource::Trail,EPerkSource::Thunder,EPerkSource::Drone,EPerkSource::Turret,EPerkSource::Thorns})
+	{
+		E.PerkSource=KindId;
+		Check();
+	}
+	TestEqual(TEXT("all sources have a separate readout"),Notes.Num(),17);
+	TestEqual(TEXT("damage events have distinct channel colors"),Seen.Num(),17);
 	return true;
 }
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftFloorReadout,"PixelShift.Feedback.FloorReadout",
@@ -143,6 +198,78 @@ bool FShiftFloorReadout::RunTest(const FString&)
 	}
 	View.Hero.Y-=300;
 	TestEqual(TEXT("leave all zones, clear the prompt"),FThreatMap(View,Shots).First,INDEX_NONE);
+	return true;
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftExpandedMagazine,"PixelShift.Feedback.ExpandedMagazine",
+	EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+
+bool FShiftExpandedMagazine::RunTest(const FString&)
+{
+	using namespace Shift;
+	for (ETool Device:{ETool::Falcon,ETool::Gemini,ETool::Tide})
+	{
+		FSimulation S;
+		S.Start(710008,Device);
+		const int32 Id=int32(EPerk::Magazine);
+		for (int32 Level=0;Level<=MaxMagazine;++Level)
+		{
+			if (Level==1) { S.Owned.Add(Id); }
+			S.ExtraRanks[Id]=FMath::Max(0,Level-1);
+			const int32 Max=Tool(Device).Capacity*(2+Level)/2;
+			TestEqual(TEXT("weapon capacity includes the earned rounds"),S.Capacity(),Max);
+			for (int32 Fired=0;Fired<=Max;++Fired)
+			{
+				S.Count()=Max-Fired;
+				const int32 Lit=FShiftRig::LitGroups(S);
+				TestTrue(TEXT("all lights agree with fractional ammo"),Lit>=0 && Lit<=6 &&
+					Lit*Max>=6*S.Count() && (Lit-1)*Max<6*S.Count());
+				if (Device!=ETool::Gemini) { continue; }
+				for (int32 Lane=0;Lane<2;++Lane)
+				{
+					const bool Visible=S.Count()>=2 || (S.Count()==1 && Lane==Fired%2);
+					TestEqual(TEXT("last coin remains on the actual side"),FShiftRig::CoinReady(S,Lane),Visible);
+				}
+				if (S.Count()>0)
+				{
+					const FName Port=Fired%2?TEXT("Gemini_SunR"):TEXT("Gemini_SunL");
+					TestEqual(TEXT("shooting pivot follows the lit face"),S.Port(),Port);
+				}
+			}
+		}
+	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FShiftDropPresentation,"PixelShift.Feedback.DropPresentation",
+	EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+
+bool FShiftDropPresentation::RunTest(const FString&)
+{
+	using namespace Shift;
+	FSimulation S;
+	S.Start(710008,ETool::Falcon);
+	S.State=EState::Fight;
+	S.Boxes.Reset();
+	S.Input.Hero=FVector(0,0,92);
+	S.Owned.Add(int32(EPerk::Magazine));
+	const FWeaponCard Card{ETool::Gemini,FVector(120,0,0)};
+	S.WeaponCard=Card;
+	for (float Yaw:{0.f,90.f,180.f,270.f})
+	{
+		S.Input.View=Card.Pos+FRotator(0,Yaw,0).Vector()*380.+FVector(0,0,174);
+		const auto Frame=FPixelRun::PickupFrame(S,Card);
+		const FVector Center=Frame.GetLocation();
+		TestTrue(TEXT("display is anchored over the pickup"),FVector::Dist2D(Center,Card.Pos)<.01 &&
+			Center.Z>=63 && Center.Z<=71);
+		TestTrue(TEXT("the side view remains readable from every direction"),
+			FMath::Abs(FVector::DotProduct(Frame.GetRotation().GetAxisX(),(Card.Pos-S.Input.View).GetSafeNormal2D()))<.001);
+	}
+	TestTrue(TEXT("one pickup changes model, keeps upgrade and fills new magazine"),S.PickWeapon() &&
+		S.Current==ETool::Gemini && S.StartingTool==ETool::Falcon && !S.WeaponCard.IsSet() &&
+		S.Count()==3 && S.Full() && !S.PickWeapon());
+	S.Start(S.Seed,S.StartingTool);
+	TestTrue(TEXT("restarting restores the original loadout"),S.Current==ETool::Falcon &&
+		S.Full() && !S.Has(EPerk::Magazine) && S.ShieldOrbs.IsEmpty());
 	return true;
 }
 #endif

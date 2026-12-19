@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>夜班退货 · 玩法与数值手册</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<!-- Generated from source documents by Tools/PixelShift/BuildGameplayHandbook.py -->
+<a class="skip" href="#loop">跳到玩法正文</a>
+<div id="book">
+<header class="top">
+<a href="#loop" class="brand"><strong>07</strong>夜班退货 <span>／ 玩法手册</span></a>
+<div id="finder" role="search">
+<label for="q" class="visually">搜索手册</label>
+<input id="q" type="search" placeholder="搜索强化、敌人、数值或章节" autocomplete="off" aria-controls="results">
+<kbd>/</kbd>
+<div id="results" hidden></div>
+</div>
+<a href="#chapters" class="contents">全部文档 <span>↘</span></a>
+</header>
+<div class="layout">
+<nav id="nav" aria-label="快速定位">
+<small>阅读目录</small>
+<a href="#loop">01　玩法循环</a>
+<a href="#weapons">02　武器与换弹</a>
+<a href="#links">03　组合与流派</a>
+<a href="#library">04　强化图鉴</a>
+<a href="#pressure">05　阵型与怪物</a>
+<a href="#campaign">06　15 关与无尽</a>
+<a href="#resources">07　补给与计分</a>
+<a href="#controls">08　操作与反馈</a>
+<a href="#chapters">09　设计正文</a>
+<a href="#records">10　数值记录与资料</a>
+<div class="navTools"><small>常用工具</small>
+<a href="#read/03-design/perks!draftLab">按局号选牌 ↗</a>
+<a href="#read/03-design/perks!stackLab">强化叠加试算 ↗</a>
+<a href="#read/03-design/enemies!low">横扫与冲击环 ↗</a>
+<a href="#read/03-design/level!campaign">查看关卡地图 ↗</a>
+<a href="#read/03-design/balance!perklab">攻速与续航试算 ↗</a>
+<a href="#read/03-design/balance!budget">试算时长与得分 ↗</a>
+<a href="#supply">四种空投的效果 ↗</a>
+</div></nav>
+<main>
+<section id="loop">
+<div class="hero">
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<p class="over">像素邮港　 /　 夜班退货　<span>DIRECT U　·　2026.12.16</span></p>
+<h1>玩法与数值手册</h1>
+<p class="intro">《夜班退货》是《尘白禁区》的非官方同人游戏。瑟瑞斯戴上头显，来到安卡希雅制作的 07 号港。她只想帮忙测个 VR 游戏，箱子却开始追她。</p>
+<div class="actions"><a href="#read/03-design/concept!story">读开场对话</a><a href="#read/03-design/balance!perklab">试算攻速与续航</a><a href="#read/03-design/kit!coinScale">大号弹与双曜溅射</a><a href="#read/03-design/kit!exchange">武器卡换装 ↗</a></div>
+</div>
+<div class="leadrow"><h2>一局怎么推进</h2><a href="#read/03-design/concept!firstWave">看设计思路 ↗</a></div>
+<p>首次选好武器，先看瑟瑞斯和安卡希雅的八句对话。点一下、按空格或 <kbd>Enter</kbd> 继续，<kbd>Esc</kbd> 跳过。读完或跳过后本机记为已读，再次进关直接开战。只在试用台试射不消耗首次剧情。</p>
+<p><strong>只想看故事？</strong> 主菜单点「剧情重播」，最后点「返回主菜单」。重播不会开战，也不会改变首次进关记录。<a href="#read/03-design/concept!firstVisit">对照两种入口 ↗</a></p>
+<ol class="route">
+<li><small>大厅</small><b>选定一把武器</b>赤隼、双曜、潮汐三选一。全程腰射。途中可捡武器卡，保留整套强化。</li>
+<li><small>首波 · 先打 4 只</small><b>随机选强化</b>效果、火力、生存各抽一张，顺序随机。选完约 0.65 秒后原地续战。</li>
+<li><small>首波 · 再打 8 只</small><b>选流派或重抽</b>先给支援机、连锁闪电和自动炮台。可以整页换成常规牌。</li>
+<li><small>每 5 关</small><b>连选两张强化</b>清完首领和增援后连续选两次。第 15 关选完可带着整套强化进入无尽。</li>
+</ol>
+<p class="note" id="reroll"><b>每次选牌，第一次重抽免费。</b> 按 <kbd>Tab</kbd> 或点击重抽，换掉三张牌。之后每次花 10 点当前生命，最多扣到剩 1 点。护盾不抵扣。下一次选牌重新获得一次免费机会，未用的次数不累积。<a href="#read/03-design/perks!reroll">重抽与低生命规则 ↗</a></p>
+<p>换波和过关都保留位置、视角、速度、生命、护盾、余弹、换弹进度、射击间隔与受伤保护。炮台和未领补给仍在原处。清场会清除飞行物和火路。仅已选强化、补给等明确效果会恢复资源。</p>
+<div class="jump"><a href="#library">28 张强化牌</a><a href="#pressure">8 种非首领敌人</a><a href="#bosses">3 位首领</a><a href="#chapters">10 篇设计正文</a></div>
+</section>
+<section id="weapons"><p class="over">02　/　武器与换弹</p>
+<div class="leadrow"><h2>三把武器，三种出手节奏</h2><a href="#read/03-design/kit">查完整射击规则 ↗</a></div>
+<div class="three">@@ARMS@@</div>
+<p class="note" id="heavy"><b>大号弹让主弹和侧弹一起变大。</b> 三把武器每级都增加 @@HEAVYSTEP@@% 基础尺寸，20 级达到 @@HEAVYMAX@@ 倍。打敌人按放大后的弹体判断，碰集装箱仍按未强化的大小。贴着箱边能打出去的弹道依然能通过，箱后的敌人仍受遮挡保护。<a href="#read/03-design/kit!coverScale">查碰撞规则 ↗</a></p>
+<p><b>双曜主币的溅射半径等比扩大。</b> 首次落点的溅射半径为 @@COINBASE@@ 米乘以开火时的尺寸倍率，满级 @@COINMAX@@ 米。每个无遮挡的其他目标各受 @@COINHIT@@ 点基础伤害，持有追踪弹时为 @@COINSEEK@@ 点。直击目标不会再受同一次溅射。副币、后续贯穿和弹跳不追加溅射。<a href="#read/03-design/kit!coinScale">查看等级表 ↗</a></p>
+<p><b>地上的武器卡</b>　从第 2 关起，每关首次击败有 20% 概率掉一张武器卡，无尽每波一次机会。靠近到 1.8 米按 <kbd>F</kbd> 换成卡上的武器，保留强化、血盾和召唤物，新武器按当前扩容等级装满。路过不自动换，未领取的卡过关时消失。<a href="#read/03-design/perks!fieldCard">看换装细则 ↗</a></p>
+<p>左键持续开火，<kbd>R</kbd> 只换弹。主动换弹从按键时计时，打空后先等最后一发的射击间隔。快速连射将射击间隔乘 0.78，换弹时间乘 0.85。已经飞出的攻击、支援机和炮台在换弹时照常生效。</p>
+<details><summary>直击、弱点和水龙卷伤害怎么算</summary>
+<p>无减伤时，直击按弹体基础伤害计算。火力提升每级加 15%，命中正面弱点再加 65% 和每级弱点增伤的 35%，各项相加。近距增伤在 9 米内另乘 1.35。大号弹不会增加弹数、击退距离或单次伤害，弱点、落雷和持续伤害也不变。</p>
+<p>赤隼无强化弱点命中为 26 × 1.65 = 42.9。双曜直击 125，初次落点溅射另算，第一次弹跳直击为 62.5。水龙卷主风首击 56，若接下来再中四次，合计 201.6。护甲、遮挡和目标剩余生命会影响实扣。</p>
+<p>潮汐风眼最远飞 11 米，普通半径 1.45 米，一级大号半径 2.175 米，十级 8.70 米，二十级 15.95 米。碰敌后最多前进 0.6 米，约 0.067 秒内停下。普通敌人最后一次被卷到后约 0.34 秒恢复原速。只有这把武器减速，首领免疫。选追踪后，本局子弹伤害永久降低 70%。主风首击打身体 16.8 点、弱点 27.72 点，之后每跳 10.92 点。每股侧风独立追踪，首击为 5.88 点。贯穿和弹跳的后续攻击不再追踪。</p>
+</details>
+<div class="jump"><a href="#read/03-design/kit!vortexLab">拖动敌人，看水龙卷停点 ↗</a><a href="#read/03-design/reload!lab">拖动换弹时间轴 ↗</a></div>
+</section>
+<section id="links"><p class="over">03　/　组合与流派</p>
+<div class="leadrow"><h2>弹道和流派能搭出什么</h2><a href="#read/03-design/direct-perks!links">逐项看打到谁 ↗</a></div>
+<p><strong>分叉弹</strong>　光弹、金币和水龙卷都能左右对称展开。两侧弹体先向外画弧，飞满 4 米后保持间距，沿开火时的准星方向平行前进。一级两束各偏 7° 起飞，二级主弹居中直飞、两束侧弹各偏 14° 起飞。<a href="#read/03-design/kit!splitPath">查看弹道与碰撞规则 ↗</a></p>
+<p>选分叉、大号或追踪时，三条流派各有额外变化。贯穿和弹跳也能从效果组抽到，与任意流派并用。先穿后弹，每次分别保留上一击基础伤害的 55% 和 50%，同一条路径不会回头再打同一只。</p>
+<p><strong>分叉弹 ＋ 追踪弹</strong>　主弹和侧弹各自追踪。锁敌后立即向目标转弯，默认追身体。只在开火时准星对准弱点，才会追这一只的弱点。改追另一只时仍瞄身体。侧弹没有弱点增伤。本局子弹伤害永久降低 70%。<a href="#read/03-design/kit!tracking">每一束追谁 ↗</a>　<a href="#read/03-design/perks!stackLab">切换瞄准位置试算 ↗</a></p>
+<div class="matrix">@@COMBOS@@</div>
+<div class="lab">
+<h3>试算支援攻击与单跳闪电</h3>
+<div class="choices">
+<label>武器<select id="weapon"><option>赤隼</option><option>双曜</option><option>潮汐</option></select></label>
+<label>弹道<select id="shot"><option>分叉弹</option><option>大号弹</option><option>追踪弹</option></select></label>
+<label>流派<select id="path"><option>支援机</option><option>连锁闪电</option><option>自动炮台</option></select></label>
+<label>流派等级<select id="rank"></select></label>
+</div>
+<div id="scenario" aria-live="polite"></div>
+<small>附加伤害按每个满足条件的额外目标列出，未计入武器本身的直击。</small>
+<div id="bossVolley" hidden>
+<h3>炮台集火首领</h3>
+<div class="choices">
+<label>被墙挡住的炮台<select id="coveredTurrets"></select></label>
+<label>快速连射<select id="fastTurrets"><option>未持有</option><option>已持有</option></select></label>
+</div>
+<p id="bossOutput" aria-live="polite"></p>
+<small>假设已部署到当前等级上限。每座按自己的冷却开火，只计对首领躯干的直接伤害。首领不受普通射程限制，炮台不能打弱点或引发落雷。</small>
+</div>
+</div>
+<p>额外分路与溅射每次取来源伤害的 @@SECONDARY@@%，支援机、连锁闪电和自动炮台的组合溅射半径固定为 @@SPLASH@@ 米，与双曜主币的溅射分开计算。两者共用本次命中名单，不重复打同一只，也不会再引起连锁或爆炸。拦截要求来弹已在角色周围 @@RADIUS@@ 米内、确实朝角色飞来且无遮挡。冲锋和落圈仍要自己躲。</p>
+<a href="#read/03-design/balance!linkedDamage">查看五种来源的附加伤害表 ↗</a>
+<div class="three">
+<article><h3>支援机群</h3><strong>每架 @@DRONE@@ 点 / @@DP@@ 秒</strong><p>每级增加一架，最多五架。左后方固定编队，内列三架、外列两架，高低错开。贴墙不换位。12 米内优先分开打，只剩一个可见目标时集火。换弹时继续射击。</p></article>
+<article><h3>连锁闪电</h3><strong>每跳为武器基础伤害的 @@ARC@@%</strong><p>每级多跳一次，最多五跳。每跳找 6 米内没电过的可见敌人。配弱点落雷，可同时打中弱点周围的敌人。</p></article>
+<article><h3>工程师</h3><strong>每座 @@TURRET@@ 点 / @@TP@@ 秒</strong><p>按 <kbd>E</kbd> 在正前方 2 米放一座，间隔 0.85 秒。炮台留在原地，换波和过关都保留。最多 @@TOWERLIMIT@@ 座，至少相隔 1.5 米。满额后部署成功才替换最早的一座。</p><p>全场优先打首领躯干。没有首领或射线被挡时，改打 @@TOWERRANGE@@ 米内能看见的敌人。<a href="#read/03-design/balance!turretBoss">查看集火伤害 ↗</a></p></article>
+</div>
+<details><summary>另外 12 种搭配与升级优先顺序</summary>@@OTHERS@@
+<p>选卡页先说明这张牌的升级变化，再按搭配顺序显示一条提示。已满足条件的组合各自生效。连锁闪电正常跳跃击败敌人能触发击杀爆炸，爆炸本身不会继续触发爆炸。</p></details>
+</section>
+<section id="library"><p class="over">04　/　强化图鉴</p>
+<div class="leadrow"><h2>28 张牌，按效果查</h2><a href="#read/03-design/perks!draft">查看发牌与重抽规则 ↗</a></div>
+<p>28 张全部通用，22 张可升级。选过且未满级的牌，在同组抽取时权重为 16。普通新牌权重为 4，追踪弹为 1。只看到但没选的牌不会加权，满级的牌不再出现。点牌名查看详情。</p>
+<div class="jump"><a href="#read/03-design/perks!stackLab">分叉、大号、贯穿、弹跳、火路与护刃叠加试算 ↗</a><a href="#read/03-design/perks!firstBoss">练习第五关选牌 ↗</a></div>
+<div class="three">
+<article><h3>连射</h3><p>弹匣扩容每级多半匣，攻速提升每级加 15%。狂暴连续打四发达到最高攻速，停火 2.2 秒后重新起算。</p></article>
+<article><h3>恢复和反击</h3><p>吸血按实扣伤害回复。尖刺护盾在血盾受损时反击。击杀掉下的护盾球靠近自动补 5 点盾。生命提升仍可反复选。</p></article>
+<article><h3>冻结</h3><p>霜冻弹有 3%、5% 或 7% 概率冻住普通敌人 1.2 秒。解冻后 3 秒免疫。精英破门牛和首领免疫。</p></article>
+</div>
+<div class="jump"><a href="#read/03-design/balance!perklab">比较三把武器的攻速与恢复 ↗</a><a href="#read/03-design/perks!newRoutes">按局号复现首批新牌 ↗</a></div>
+<div class="filters" aria-label="筛选卡牌">@@FILTERS@@</div>
+<div class="gridcards">@@CARDS@@</div>
+<details><summary>哪里能升级、重抽或拿第二种弹道</summary>
+<ul><li>开场直接抽常规牌，牌位随机。第一波清完后先给三张流派牌，重抽回到常规牌池。若这次选了流派，第一关末优先给对应升级。两次波内选择都不能开启下关挑战。</li>
+<li>首波两次、普通关末、首领奖励的每一轮和无尽每波选牌各有一次免费重抽。重抽避开上一页三张。用完后可花生命继续，剩 1 点时只能用尚未使用的免费机会。重抽不算受击，也不消耗屏障。</li>
+<li>第 4、6、8、10、12、14 关末及无尽奇数波末，首次常规页优先补一项最近拿过且仍可升级的支援机、连锁闪电、炮台或弱点落雷。</li>
+<li>第 5 关末若只有一种弹道，首次通用页会给另一种。重抽后回常规牌池。进最终关前共选 18 张。最后一次首领战再选两张，通关共选 20 张。</li></ul>
+<a href="#read/03-design/perks!firstBoss">直接练习第五关选牌 ↗</a></details>
+</section>
+<section id="pressure"><p class="over">05　/　阵型与怪物</p>
+<div class="leadrow"><h2>同一批敌人，从哪里来</h2><a href="#read/03-design/direct-perks!fronts">查看进场规则 ↗</a></div>
+<p>第一关第二波开始，普通波每三波一组，三种阵型各出现一次。同局号顺序一致，换武器或选牌不会改变阵型。开头 12 只与首领战沿用固定安排。若货柜和角色位置挡住预设站位，就改用常规进场。</p>
+<div class="three fronts">@@EXAMPLES@@</div>
+<p class="subtle">第一关第二波示例局号　密集突进 710002　／　两翼夹击 710001　／　远近掩护 710006</p>
+<h3>分批进场</h3>
+<p>普通波和两批首领援军按基础阵容的三倍计算。先保留原阵容，再补入追兵、三只一组的滑轮仔、双管鸥与破门牛。首波最先入场的四只跑单仔是特例。</p>
+@@BATCHES@@
+<p class="subtle">每批还受可用位置和同场空位限制。进场未成功时约 0.20 秒后重试。每关总数与同场数分开计算。</p>
+<h3>非首领敌人基础值</h3><p>第 1 至 5 关的敌人生命下调 30%。表中是计算前的基础值，第一关跑单仔的实际生命为 95 点。<a href="#campaign">查逐关倍率与总生命</a>。</p>@@MOBS@@
+<p>跑单仔正面撞上站定的角色时会在身前落地。横移出预警带后，它会沿原路线扑空。两种情况下落地都停顿 0.46 秒。</p>
+<p class="subtle">第一关试算　满血、无护盾和减伤时，两只跑单仔同时撞上你，第一击触发 0.62 秒保护，只扣一次生命，120 − 12 = 108。</p>
+<p>起手从出现预警算到出手，冷却从攻击结束算起。普通光块速度为 @@BOLT@@ 米/秒。投递鲸的包裹起手后再飞 @@FLY@@ 秒，落圈半径 2.6 米。推车蟹在停顿外受到的非弱点直击为 55%。破门牛第一冲后仅歇 0.23 秒就能再找路线。</p>
+<details><summary>移速和进场时机的变化</summary><p>表中移速为基础移速。主线从第 4 关起每关增加基础值的 0.8%，至第 15 关累计 9.6%。进入无尽后每波再增加基础值的 1.2%，最多计 12 波。每只敌人出现时还会乘 0.94 至 1.045 的随机系数。普通敌人入场动作约 0.57 至 0.84 秒，滑轮仔 0.66 秒，首领 1.12 秒。入场时即可被攻击。</p></details>
+<div class="leadrow" id="bosses"><h3>首领在半血后加速</h3><a href="#read/03-design/enemies!boss">查看攻击与缺口 ↗</a></div>
+<div class="three">@@BOSSES@@</div>
+<p>各带两只跑单仔。生命剩 70% 和 35% 时分别叫来增援。常规射击与落圈起手 @@BWAIT@@ 秒，光块速度 @@BBOLT@@ 米/秒、基础伤害 @@BHIT@@ 点，落圈飞行 @@BFLY@@ 秒、基础伤害 @@BDROP@@ 点。击败首领后它发出的攻击消失，仍要清完援军。</p>
+<p class="note" id="bossRewards"><strong>首领战清场后连续选两次强化。</strong> 第 5、10、15 关每轮各选一张，各有一次免费重抽。拿到第一张后，第二轮按新的持有等级从常规牌池抽取。两轮之间不会重复计分或触发过关恢复。第 5、10 关保留下关挑战开关，第 15 关选完两张再结算。<a href="#read/03-design/perks!bossRewards">两轮发牌细则 ↗</a></p>
+<p><strong>低位攻击可以跳，落圈需要走出去。</strong> 第 10 关横扫预警 @@SWEEPWAIT@@ 秒，扫过 110° 用时 @@SWEEPTIME@@ 秒，基础伤害 @@SWEEPHIT@@ 点。第 15 关冲击环预警 @@RINGWAIT@@ 秒，以每秒 9 米向外推，留出 60° 缺口，基础伤害 @@RINGHIT@@ 点。货柜能挡住这两种低位攻击。<a href="#read/03-design/enemies!low">看预警与反击窗口 ↗</a></p>
+</section>
+<section id="campaign"><p class="over">06　/　战役与无尽</p>
+<div class="leadrow"><h2>15 关的战斗预算</h2><a href="#read/03-design/level!roster">逐波查敌种和数量 ↗</a></div>
+<p>主线共 @@COUNT@@ 只非首领敌人和 3 位首领，合计 @@HEALTH@@ 点生命。下表未计可选红蜂。点击关名打开对应地图。首领关先列开场三只，再列两批援军。</p>
+<div class="ledger">@@LEDGER@@</div>
+<p>主线关号 r 从 1 起算。非首领生命倍率为 1 + 0.025 × (r − 1)，第 1 至 5 关再乘 0.70，包含精英、红蜂和增援。逐只取整后相加。第 5 关首领已单独降到 8,120 点。第 6 关起与无尽的生命不变。主线攻击倍率为 1 + 0.018 × max(0, r − 3)。</p>
+<div class="lab">
+<h3>无尽每波有多强</h3>
+<label for="endwave">输入无尽波次　<input type="number" id="endwave" value="7" min="1" max="999" step="1"></label>
+<div class="quickwave"><button data-wave="1">第 1 波</button><button data-wave="7">第 7 波</button><button data-wave="20">第 20 波</button><button data-wave="50">第 50 波</button></div>
+<output id="endout" aria-live="polite"></output>
+<small>从 n = 1 起，数量为 30 + 3 × (n − 1)，第 7 波到达 48 只上限。生命倍率为 1.35 + 0.12n + 0.012n²，攻击倍率为 1.22 + 0.035n。这里可查前 999 波。游戏不设该上限。</small>
+</div>
+<p>第 15 关两次选牌完成后，在胜利页按 <kbd>Enter</kbd> 带着当前武器、强化、分数和剩余资源进入无尽。前院、冷库、月台依次轮换，每波结束可再选一次。</p>
+<div class="jump"><a href="#read/03-design/level!endless">无尽地图与敌种 ↗</a><a href="#read/03-design/balance!budget">换算每秒伤害与战斗时间 ↗</a></div>
+</section>
+<section id="resources"><p class="over">07　/　补给与计分</p>
+<div class="leadrow"><h2>安卡的空投和角色恢复</h2><a href="#read/03-design/level!supply">落点和跨关规则 ↗</a></div>
+<div class="twocol">
+<article><h3>角色与恢复</h3><p>初始生命 120，护盾 0，上限 60。护盾优先承伤。受伤或屏障挡下一击后保护 0.62 秒。伤害减免作用于生命和护盾。</p><p>过关修补每级补 6 点生命。过关护盾拿到时加 30，之后过关补 15。第 5、10 关只在第一轮奖励前恢复一次。首波两选和第 15 关两轮奖励均不触发过关恢复。无尽每波结束结算。</p></article>
+<article><h3>第一波不投，之后随机</h3><p>第二波一定有。之后，上一波没投，本波必投。上一波投过，本波有 @@SUPPLY@@% 的机会再投。可以连续收到，也不会连续两波落空。</p><p>每波最多两份。第一份给医疗箱或护盾箱，另有 @@EXTRA@@% 的机会再投一个战术箱。没捡的箱子数量不限，跨关保留，也不会让安卡停投。</p></article>
+</div>
+<h3 id="supply">四种箱子，什么时候开</h3>
+<p>空投随机落在地面，避开集装箱。落地后，医疗箱和护盾箱可以靠近领取或射开。战术箱要自己射中才会触发，满血满盾也能用。<a href="#read/03-design/direct-perks!tactical">查战术箱的作用范围 ↗</a></p>
+<div class="scroll" role="region" aria-label="安卡的四种空投" tabindex="0">
+<table><thead><tr><th scope="col">箱子</th><th scope="col">怎么开</th><th scope="col">效果</th></tr></thead><tbody>
+<tr><th scope="row">医疗箱</th><td>缺血或缺盾时靠近到 1.48 米内，也可射开</td><td>先补 @@MED@@ 点生命，余量最多转为 @@SHIELD@@ 点护盾。</td></tr>
+<tr><th scope="row">护盾箱</th><td>靠近领取或射开</td><td>先补 @@SHIELD@@ 点护盾，余量补生命。</td></tr>
+<tr><th scope="row">爆破箱</th><td>认准橙色爆星，等追兵靠近箱子再打</td><td>以箱子为中心，@@BLASTRANGE@@ 米内无遮挡的敌人各受 @@BLASTDAMAGE@@ 点伤害。自己不受伤。</td></tr>
+<tr><th scope="row">脉冲箱</th><td>认准蓝紫色同心波，被包围或快被击中时打</td><td>以角色为中心，清除 @@PULSERANGE@@ 米内的敌方飞弹和落点在圈内的空中包裹，推开 @@PUSHRANGE@@ 米内无遮挡的普通敌人。</td></tr>
+</tbody></table></div>
+<details><summary>出伞时间、随机落点和箱子概率</summary>
+<p>整局第一波的 4 只和 8 只算同一波。跨关连续计数，首领开场与两批援军各算一波，无尽也接着算。补怪、选牌和重抽不重复抽空投。</p>
+<p>安排投放的波次，第一份随机在 @@DROPMIN@@ 至 @@DROPMAX@@ 秒出伞，若有第二份，再隔 @@EXTRAMIN@@ 至 @@EXTRAMAX@@ 秒。清场快时提前发完。小伞正常下降约 @@FALL@@ 秒。落点被占会重新找空地。若可用地面全被旧补给占满，新旧箱可共用落点，仍会避开货柜。换波后，已出伞的箱子能继续落地。</p>
+<p>角色生命低于上限六成时，第一份有 82% 的概率是医疗箱，否则为 42%。其余是护盾箱。第二份在爆破和脉冲中等概率选择。<a href="#read/03-design/balance!supplyRoll">查看投放概率表 ↗</a></p></details>
+<h3>红蜂挑战与分数</h3>
+<p>普通敌人和红蜂每只 100 分，首领每位 2,000 分。基础通关 <strong>@@SCORE@@ 分</strong>。第 1 至 14 关末选牌前按 <kbd>G</kbd>，下一关开场多一只红蜂，清场再得 300 分。第 3 关若红蜂最先被击败，过关另加 200 分。14 次挑战全部完成且拿到首杀，主线共 <strong>@@MAXSCORE@@ 分</strong>。</p>
+</section>
+<section id="controls"><p class="over">08　/　操作与反馈</p>
+<div class="leadrow"><h2>从大厅到结算</h2><a href="#read/03-design/presentation!feedback">查看音画设计 ↗</a></div>
+@@KEYS@@
+<p>主线通关、主线失利、无尽结束时都会收到「VR 测试报告」。安卡希雅对这三种结果各有一句回复。<a href="#read/03-design/concept!vrReport">查看三种结算 ↗</a></p>
+<p class="note">换弹计时显示在准星下方，右下角保留武器与弹药。关卡最左侧在实战和换批期间显示<a href="#read/03-design/presentation!fieldKeys">操作图例</a>，其中 <kbd>Shift</kbd> 闪避也列在暂停页。预警通过动作、范围、方向与声音表达。伤害跳字只显示数字并用颜色区分来源。空投消息为“安卡给你送补给了”。</p>
+<p>出手看弹道。普通命中看受压、后仰与回弹，撞击声与受力同拍。弱点命中给重音，击败动作要和普通命中分清。分路、溅射和连锁只连接实际目标。拦截在来弹消失处显示碎片。持续伤害减轻重复闪光和撞击声。</p>
+</section>
+<section id="chapters"><p class="over">09　/　正文与交互工具</p>
+<h2>10 篇设计正文</h2>
+<p>打开后可在本文件内切换章节，练习选牌、查看地图和试算数值。示例和试算保留各自版本，弹体尺寸、溅射、选牌、重抽和空投以本页现行规则为准。网页中的操作不会改动游戏进度。</p>
+<div class="chapters">@@CHAPTERS@@</div>
+</section>
+<section id="records"><p class="over">10　/　依据与归档</p>
+<h2>现行版本与历史对照</h2>
+<div class="twocol">
+<article><h3>Direct U　·　大号弹与双曜溅射</h3>
+<p>三把武器统一为每级加 @@HEAVYSTEP@@% 基础尺寸。集装箱按原大小判断碰撞。双曜主币溅射半径跟随开火时的尺寸倍率，基础伤害和击退距离不变。</p>
+<p>装备双曜时，选卡页显示升级前后的金币尺寸与主币溅射半径。背包显示当前值。飞行中换武器，已经射出的主币保留出手时的半径。</p>
+<p>2026 年 12 月 16 日，UE 5.9 编译成功。9 组无画面功能测试共 177 项，首轮全部通过，无遗漏、失败或带警告通过的用例。新增 9 项覆盖集装箱擦边与正撞、隔墙遮挡、连携、主币 0 至 20 级的溅射边界、近身命中、换装和溅射范围显示。</p>
+<p>60 份编译输入与归档一致。编译日志另有一条 Fab 插件依赖声明警告。未实机检查画面或试听，未跑平衡模拟，未打包。</p>
+<a href="#heavy">查看大号弹规则 ↗</a></article>
+<article class="past"><h3>Direct T　·　安卡的空投</h3>
+<p>第一波不落伞，之后随机投放。每两波至少一份，每波最多两份。落点在地面，避开集装箱。场上未领数量不限。第一份恢复生命或护盾，第二份是能射开的爆破箱或脉冲箱。</p>
+<p>战斗左侧图例和暂停页增加了 <kbd>Shift</kbd> 闪避提示。默认使用左 <kbd>Shift</kbd> 键。</p>
+<p>2026 年 12 月 16 日，UE 5.9 编译成功。9 组无画面功能测试共 168 项，首轮全部通过，无遗漏、失败或带警告通过的用例。新增 10 项覆盖短波、无尽、落点、两种战术箱的触发与范围、补给资源和闪避映射。</p>
+<p>58 份编译输入与归档一致。新增的四个箱体和降伞模型已导入。编译日志另有一条 Fab 插件依赖声明警告。未实机检查画面或试听，未跑平衡模拟，未打包。</p>
+<a href="#supply">查看四种箱子 ↗</a></article>
+<article class="past"><h3>Direct S　·　弹道、选牌与前五关</h3>
+<p>分叉弹先向两侧画弧，飞满 4 米后沿开火时的准星方向平行前进。追踪弹锁敌后优先追敌。三把武器共用这条规则，侧弹数量和伤害不变。<a href="#read/03-design/kit!splitPath">查阅分叉规则 ↗</a></p>
+<p>开局从常规牌池抽三张，每次选牌可免费重抽一次，之后每次最多花 10 点生命，至少保留 1 点。安卡每波投放机会从 38% 提到 43%，医疗箱从 24 提到 28 点，护盾箱从 18 提到 21 点。</p>
+<p>前五关全体敌人生命下调 30%。三场首领战清场后都能连续选两张，各有一次免费重抽。主线通关共选 20 张。</p>
+<p>2026 年 12 月 16 日，UE 5.9 编译成功。9 组无画面功能测试共 158 项，复测全部通过，无遗漏、失败或带警告通过的用例。新增 15 项覆盖分叉路径与碰撞、追踪接管、首领奖励、生命重抽和空投。</p>
+<p>首轮有一项首领奖励测试只记录了最后一抽。修正测试的累计判断后复跑全部用例。两轮的 56 份编译输入中，仅选牌测试文件有变化。未进行实机画面、听感或平衡模拟验收。</p></article>
+<article class="past"><h3>Direct R　·　弹体尺寸与追踪</h3><p>大号弹最多 20 级，只增大弹体，不增加伤害。装备追踪弹后，主弹和每束分叉副弹各自追踪。默认追身体，开火时瞄准弱点才会追该目标的弱点。<a href="#read/03-design/balance!seekDamage">逐项查看伤害 ↗</a></p>
+<p>2026 年 12 月 16 日，UE 5.9 编译成功。9 组无画面功能测试共 143 项，全部通过，无遗漏、失败或带警告通过的用例。新增六项覆盖分叉追踪、弱点选择、切换目标、掩体遮挡、大号弹与追踪搭配，以及拾取大号弹后的尺寸和伤害。</p>
+<p>53 份编译输入与归档一致。本轮功能验证未包含实机画面、听感或批量平衡模拟。</p></article>
+<article class="past"><h3>Direct Q　·　VR 测试</h3><p>首次进关对话、主菜单重播、<a href="#read/03-design/presentation!storyAudio">五种对话音效</a>、左侧操作图例和三种测试报告。<a href="#read/03-design/presentation!storyFlow">界面与操作说明 ↗</a></p>
+<p>2026 年 12 月 16 日，UE 5.9 编译成功。9 组无画面功能测试共 137 项，全部通过，无遗漏、失败或带警告通过的用例。新增五项分别检查首次进关、剧情重播、对话操作、界面布局和音效触发。</p>
+<p>52 份编译输入与归档一致。五段剧情音效已加入 DA_07 并通过加载检查。手册已核对八页原文、三种回复和音效时长。未实机检查画面或试听，未制作新试玩包。</p></article>
+<article class="past"><h3>Direct P　·　上版记录</h3><p>新增七张强化，生命提升沿用原卡。武器卡换装、双曜放大、对称分叉、十座炮台与首领索敌已接入。</p><p>2026 年 12 月 16 日，UE 5.9 编译成功，9 组无画面功能测试 132 项全部通过，无失败或带警告通过的用例。48 份编译输入与归档一致。输出和概率为公式试算，未做实玩、听感、视觉检查、批量平衡模拟或打包。</p></article>
+<article class="past"><h3>M2b　·　旧版脚本数据</h3><p>10 表共 6,144 行。常规脚本 864 局中，718 局到达第 3 关，其中 602 局在该关结束。另有主动走位并拾取补给的 144 局，73 局进入第 5 关，47 局通过该关。</p><p>样本来自不同控制策略，且早于本次组合和阵型更新。不能用来推算当前玩家通关率。</p><a href="#read/archive/DirectM2b/rounds">筛选历史局号与流派 ↗</a></article>
+</div>
+<h3>《雨中冒险》物品和流派研究</h3>
+<p>以《雨中冒险 2》为主，含 255 条物品与装备记录、31 种流派、28 个状态与触发窗口、16 个视频和 58 个资料链接。从流派查核心道具与替代选项，或从道具反查打法。正文可离线阅读，视频和外部来源点击后联网打开。</p>
+<div class="jump"><a href="#read/01-research/risk-builds!routes">流派拆解 ↗</a><a href="#read/01-research/risk-builds!catalog">物品与装备 ↗</a><a href="#read/01-research/risk-builds!clips">视频参考 ↗</a><a href="#read/01-research/risk-builds!sources">资料来源 ↗</a></div>
+<h3>关联资料库</h3>
+<p>选题研究与历史数据按原版本保存。现行规则以手册前八节的规则说明和设计正文为准。演示、试算和历史样本按各自版本保留。文中外部原始出处需联网，少量项目原始文件需在工作区打开。</p>
+<div class="jump"><a href="#read/02-fun/risk-gap">同一把武器，下一局怎样变 ↗</a><a href="#read/01-research/3d/risk-of-rain-2">雨中冒险 2 ↗</a><a href="#read/01-research/rooms/neon">霓虹深渊 ↗</a><a href="#read/01-research/horde/brotato">土豆兄弟 ↗</a></div>
+@@SHELVES@@
+<details id="sources"><summary>版本依据与同步方式</summary>
+<p>当前版为 Direct U。玩法变更时，同步更新 <code>Docs/PixelShift/03-design/</code> 对应规则正文和手册摘要，再从项目根目录运行以下命令。主 HTML 可单独复制到其他设备，用现代浏览器打开。</p>
+<pre>python Tools/PixelShift/BuildGameplayHandbook.py
+python Tools/PixelShift/BuildGameplayHandbook.py --check</pre>
+<p>数值和卡面取自 <code>ShiftBalance.h</code>、<code>ShiftRules.h</code> 与 <code>ShiftRules.cpp</code>。生成时核对 28 张卡、21 条搭配、15 关阵容和生命总量。生成检查还会比对相关规则源码的内容指纹。规则变更时核对总设计摘要与正文，示例仅在用户明确要求时更新。历史报告保留旧版口径。</p>
+<p>Direct U 的编译及功能测试记录见 <code>Saved/PixelShift/DirectU/Editor.log</code> 和 <code>Saved/PixelShift/DirectU/Core/index.json</code>。同目录的 <code>Registered.txt</code>、<code>BeforeBuild.sha256</code> 与 <code>SourceRun/</code> 可核对测试清单和编译输入。</p>
+<p>Direct T 的编译、导入与功能测试记录在 <code>Saved/PixelShift/DirectT/</code>。查看 <code>Editor.log</code>、<code>Import.log</code> 和 <code>Core/index.json</code>。可用 <code>Registered.txt</code> 核对测试清单，使用 <code>BeforeBuild.sha256</code> 和 <code>SourceRun/</code> 核对源码。</p>
+<p>Direct S 的编译记录见 <code>Saved/PixelShift/DirectS/Editor.log</code>，最终测试结果见 <code>Saved/PixelShift/DirectS/Core/index.json</code>。同目录的 <code>First/</code> 保留首轮记录。</p>
+<p>Direct R 的编译记录见 <code>Saved/PixelShift/DirectR/Editor.log</code>，功能测试明细见 <code>Saved/PixelShift/DirectR/Core/index.json</code>。</p>
+<p>Direct Q 的本地验证记录为 <code>Saved/PixelShift/DirectQ/Editor.log</code> 和 <code>Saved/PixelShift/DirectQ/Core/index.json</code>。对话音效清单及导入记录位于同目录的 <code>Audio/Story.json</code> 和 <code>Audio/Imported.json</code>。上一版记录保留在 <code>Saved/PixelShift/DirectP/</code>。历史表格与报告共 @@HIST@@ 篇，较大的交互表在打开时离线解压。</p>
+</details>
+</section>
+<footer>夜班退货　/　07 号港　·　玩法与数值手册 <a href="#loop">回到开头 ↑</a></footer>
+</main>
+</div>
+</div>
+<div id="reader" hidden>
+<div class="toolbar">
+<button id="back">← 返回手册</button>
+<div><small id="kind"></small><b id="reading"></b></div>
+<select id="toc" aria-label="切换文章"></select>
+</div>
+<iframe title="手册正文" id="chapter"></iframe>
+</div>
+<noscript><p>已展示静态速查表。请启用 JavaScript 阅读内嵌章节并操作试算工具。</p></noscript>
+<script id="configuration" type="application/json">@@CFG@@</script>
+<script id="sources-sha256" type="application/json">@@SOURCES@@</script>
+<script id="skin" type="application/json">@@SITE@@</script>
+<script id="evidence" type="application/json">@@EVIDENCE@@</script>
+<script id="library-data" type="application/json">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>战斗界面示意 · 夜班退货</title>
+<link rel="stylesheet" href="../site.css">
+<style>
+:root{--night:#081025;--panel:#12213e;--pale:#fffbe9;--ticket:#fff4d6;--mint:#64f6c8;--aqua:#71dbff;--gold:#ffcb47;--alarm:#ff5e4d;--iris:#d3b4ff}
+nav{margin-bottom:1.15rem}
+header{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.5rem;padding-bottom:1rem}
+header h1{margin:.1em 0;font-size:clamp(1.85rem,4vw,3rem)}
+header .eyebrow{margin:0}header>p{max-width:25em;color:#47606a;margin:0;line-height:1.7}
+h2{display:flex;align-items:baseline;gap:.6em}
+h2 span{font:800 .69em/1.5 var(--mono);color:var(--teal)}
+h3{font-size:1.07rem;margin-block:1.2em .45em}
+.stage,.demo{background:var(--night);color:var(--pale);margin:0;break-inside:avoid}
+.stage{border-bottom:5px solid var(--mint)}
+.demo{padding:clamp(.9rem,2vw,1.5rem)}
+.switch{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.switch button,.action{min-height:44px;padding:.46em 1.05em;border:0;border-radius:0;color:var(--pale);background:#213b5a;font-weight:bold}
+.switch button:enabled:hover,.action:enabled:hover{background:var(--aqua);color:var(--night)}
+.switch button[aria-pressed=true]{color:var(--night);background:var(--ticket);box-shadow:inset 0 -4px 0 var(--gold)}
+.stage .switch{padding:14px 18px}
+.stage .note-label{margin-left:auto;font:600 .8rem var(--mono);color:var(--mint)}
+.stage figcaption{padding:.95rem 1.25rem;color:#deecfd;min-height:5.2em;margin:0;line-height:1.75;font-size:.98rem}
+.stage figcaption b{color:var(--mint);margin-right:.6rem}
+.scene{position:relative;overflow:hidden;height:clamp(320px,41vw,455px);isolation:isolate;font-size:clamp(12px,1.4vw,16px);background:#18315b}
+.scene .port,.scene .road{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.scene .road{z-index:-1}
+.scene .mob{position:absolute;left:50%;top:51%;width:clamp(88px,16vw,165px);transform:translate(-50%,-50%)}
+.scene .mob svg{display:block;width:100%}
+.scene .buddy{left:25%;top:45%;width:10%;min-width:58px}
+.scene .bracket{position:absolute;left:50%;top:-15%;transform:translateX(-50%);width:56%;height:7%;min-height:7px;background:var(--night);border:2px solid var(--night)}
+.bracket:before{content:"";display:block;background:var(--gold);height:100%;width:72%}
+.reticle{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);width:44px;height:44px;filter:drop-shadow(1px 1px 0 #13213f)}
+.hud{background:#081025ed;font-weight:700;position:absolute;line-height:1.35;padding:.6em .87em;font-variant-numeric:tabular-nums;clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 4px,4px 4px)}
+.count{left:3%;top:6%}.count b{color:var(--mint);margin-right:.55em}
+.key-strip{position:absolute;left:2%;top:21%;display:grid;gap:2px;font-size:clamp(11px,1.1vw,14px);line-height:1.45;color:var(--pale)}
+.key-strip span{padding:2px 8px;background:#081025d9}
+.key-strip b{display:inline-block;min-width:4.5em;color:var(--mint)}
+@media(max-width:730px){.key-strip{top:23%;font-size:11px}.key-strip span{padding:1px 4px}.scene:not([data-scene=aim]) .key-strip span:nth-child(-n+4){visibility:hidden}}
+.scene .hp{bottom:6%;left:3%;color:var(--mint)}
+.scene .hp:after{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--mint) 90%,#2d435e 90%);margin-top:5px}
+.scene .ammo{bottom:6%;right:3%}
+.scene .ammo b{margin-right:8px;color:var(--gold)}
+.scene .hp .px{margin-right:.45em;vertical-align:-.17em}
+.scene .incoming:before{content:"";width:18px;height:18px;border:solid var(--alarm);border-width:4px 4px 0 0;position:absolute;transform:rotate(45deg);left:calc(50% + 70px);top:-76px;filter:drop-shadow(1px 1px 0 #081025)}
+.alarm{bottom:calc(115% + 4px);left:50%;transform:translateX(-50%);padding:.04em .48em;font:900 1.4em var(--mono);background:var(--gold);color:var(--night);border:3px solid var(--night);position:absolute}
+.incoming{position:absolute;bottom:19%;left:50%;transform:translateX(-50%);color:var(--alarm);font-size:1.5em}
+.scene .pickup{position:absolute;right:11%;top:43%;width:11%;max-width:98px;min-width:58px}
+.scene .supply-msg{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);width:min(14em,70%);height:auto}
+[data-only]{display:none}
+.scene[data-scene="aim"] [data-only~="aim"],.scene[data-scene="danger"] [data-only~="danger"],.scene[data-scene="impact"] [data-only~="impact"],.scene[data-scene="guards"] [data-only~="guards"]{display:block}
+.scene:not([data-scene=aim]) .supply-msg{display:none}
+.scene[data-scene=danger] .buddy .alarm{background:var(--alarm)}
+.scene[data-scene=impact] .mob:not(.buddy) svg{transform:translateY(2%) rotate(-4deg) scale(1.07,.92);filter:brightness(1.17)}
+.damage{position:absolute;left:61%;top:17%;font-size:1.22em;line-height:1.35}
+.damage>span,.example{display:flex;align-items:center;justify-content:center}.damage>span,.example,.incoming{margin-top:3px;font-weight:900;font-variant-numeric:tabular-nums;text-shadow:-1px -1px #081025,1px -1px #081025,-1px 1px #081025,1px 1px #081025}
+.damage>span:first-child{font-size:1.36em;color:#ffc635;justify-content:center}
+.px{display:inline-block;vertical-align:middle;width:1.12em;height:1.12em;flex:none}
+.damage>span:nth-child(2){color:var(--iris)}
+.damage>span:nth-child(3){color:#f2f983}
+.damage>span:nth-child(4){color:#ff99c2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 2.5rem}
+.two>div{min-width:0}
+.annotate{display:grid;grid-template-columns:150px 1fr;gap:.4rem 1rem;border-top:1px solid #bccbce;padding:.85rem 0;line-height:1.75}
+.annotate strong{color:#0c5456}.annotate p{margin:0}
+.info{display:flex;align-items:center;gap:.8rem;color:#264a51;line-height:1.75;margin-top:1rem;font-size:.93rem}
+.info .px{width:38px;height:38px;padding:6px;background:var(--panel)}
+#supply-demo{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 2rem}
+#supply-demo .switch{grid-column:1/-1}
+#supply-demo .switch .px{margin-right:7px}
+#supply-demo label{display:flex;justify-content:space-between;align-items:center;margin:.75em 0 .2em}
+#supply-demo input{background:transparent;margin:0;display:block;min-height:26px}
+#supply-demo output{color:var(--mint)}
+#supply-demo .readout{background:#152d49;padding:1rem 1.1rem;align-self:center}
+#supply-demo .readout p{margin-bottom:.6rem;line-height:1.6}
+.meters{display:flex;flex-direction:column;gap:10px;margin:1em 0}
+.meters>div{height:10px;width:100%;background:#3b5271}
+.meters i{display:block;width:var(--extent);height:100%;background:var(--mint)}
+.meters div+div i{background:var(--aqua)}
+#gain{display:flex;gap:.45em;flex-wrap:wrap;min-height:2em;align-items:center}
+#gain b{background:var(--night);color:var(--mint);padding:.15em .7em}#gain b .px{margin-right:.6em;vertical-align:-.2em}
+#gain .shield{color:var(--aqua)}
+#outcome{font:700 1.1rem/1.5 var(--mono);color:var(--pale)}
+#explain{margin:0;color:#d8e7f2;font-size:.9rem}
+.route-demo{display:grid;grid-template-columns:minmax(285px,1fr) 1.55fr;gap:1.5rem}
+.route-demo .switch{grid-column:1/-1}
+.route-demo .switch button .px{margin-right:7px}.switch button[aria-pressed=true] .px{background:var(--night);width:1.44em;height:1.44em;padding:.14em}
+.ticket{align-self:start;padding:12px 12px 19px;background:var(--ticket);color:var(--night);border-block:5px dashed #d7bf8f}
+.ticket header{background:var(--aqua);padding:12px 15px;display:flex;align-items:center;flex-wrap:nowrap;gap:8px}
+.ticket h3{margin:0;line-height:1.5;font-size:1.8rem}
+.ticket header small{color:var(--panel);font-weight:bold}
+.ticket header svg{width:86px;height:78px;background:#12213e;padding:6px}
+.ticket p,.ticket strong{display:block;padding:0 10px;text-wrap:balance;margin:.75em 0 0}
+.ticket strong{font-size:1.15rem;line-height:1.55;color:#115a7d}
+.ticket #limit{margin:14px 10px 0;padding-top:10px;border-top:2px dashed #d1bf94;font-weight:700;color:#355168;font-size:.95rem}
+.rank-panel{display:flex;flex-direction:column;justify-content:center;gap:.85em}
+.rank-panel p{margin:0;line-height:1.75;font-size:.97rem;color:#d6e6f5}
+.rank-panel p strong,.rank-panel b{color:var(--mint)}
+.rank-panel .action{color:var(--night);background:var(--gold)}
+.rank-panel .action:disabled{cursor:default;background:#334968;color:#c2dbed}
+#rank-list{display:flex;gap:7px;flex-wrap:wrap}
+#rank-list button{color:var(--pale);background:#223858;border:1px solid #52728c;min-height:43px;min-width:42px;padding:.2em .74em;border-radius:0;font-weight:700}
+#rank-list button[aria-pressed="true"]{color:var(--night);background:var(--mint)}
+.row-legend{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-block:1.5rem}
+.row-legend article{display:flex;align-items:center;gap:.85rem;padding:15px;background:#12213e;color:var(--pale)}
+.row-legend article>svg{width:42px;height:42px;padding:4px;flex-shrink:0;background:var(--night)}
+.row-legend article p{line-height:1.6;margin:0;font-size:.92rem}
+.row-legend article b{display:block;color:var(--mint)}
+.boss-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:1rem 0}
+.boss-strip>div{display:flex;align-items:center;background:var(--night);color:var(--pale);padding:1rem .85rem;gap:1em}
+.boss-strip .px{color:var(--gold);width:32px;height:32px}
+.boss-strip b,.boss-strip small{display:block}.boss-strip small{color:var(--iris)}
+@media(max-width:940px){.row-legend{grid-template-columns:1fr 1fr}.damage{left:64%}.route-demo{gap:1.1rem}.stage .note-label{margin-left:0}}
+@media(max-width:730px){.two,.route-demo,#supply-demo{grid-template-columns:1fr}.boss-strip{grid-template-columns:1fr}
+.scene .incoming:before{left:calc(50% + 51px);top:-50px;width:12px;height:12px}
+.stage .switch{padding:12px}.stage .switch button{flex:1 1 40%;padding:.4rem .2rem}.stage .note-label{display:block;width:100%;text-align:center;padding-top:3px}
+.scene[data-scene=aim] .count{display:none}
+.damage{left:69%;top:22%}.scene .pickup{right:7%}
+.scene .buddy{left:17%;top:45%;min-width:52px}
+#supply-demo .switch button{flex:1;padding:.45em}.stage figcaption{min-height:8.5em}
+.route-demo .switch button{flex:1 1 42%;padding:.35em}.annotate{grid-template-columns:1fr}
+.ticket h3{font-size:1.5rem}.rank-panel{gap:.6em}.row-legend{gap:.5rem}.row-legend article{display:block;padding:10px}.row-legend article>svg{margin-bottom:4px}
+#rank-list button{min-width:34px;padding:.12em .57em}
+}
+@media print{.scene,.demo,.stage,.ticket,.boss-strip,.row-legend{print-color-adjust:exact;-webkit-print-color-adjust:exact}.switch{display:none}.stage figcaption{min-height:initial}}
+</style>
+</head>
+<body><main>
+<nav><a href="../index.html">夜班退货</a><a href="ui-style.html">界面风格规范</a><a href="#priority">预警</a><a href="#supply">补给</a><a href="#paths">三种流派</a><a href="#impact">命中</a><a href="#boss">护卫</a><a href="#review">复测</a></nav>
+<header><div><p class="eyebrow">PIXEL SHIFT　/　DIRECT Q　/　战斗界面</p><h1>这一击，先看哪里？</h1></div>
+<p>关卡面板下方列出基础操作。“空格 跳跃”和“R 换弹”之间显示“Shift 闪避”，暂停页也能查看。遇到敌人、危险预警、血条或伤害数字时，重叠的提示行暂时收起。<a href="ui-style.html#connection">查看首次连接和剧情重播</a>。</p></header>
+<figure class="stage" id="scene-board">
+<div class="switch" role="group" aria-label="切换战斗界面示意">
+<button type="button" data-mode="aim" aria-pressed="true">瞄准与空投</button>
+<button type="button" data-mode="danger" aria-pressed="false">冲锋预警</button>
+<button type="button" data-mode="impact" aria-pressed="false">四行命中</button>
+<button type="button" data-mode="guards" aria-pressed="false">清理护卫</button>
+<span class="note-label">布局示意 · 非实机截图</span>
+</div>
+<div class="scene" data-scene="aim" aria-hidden="true">
+<svg class="port" viewBox="0 0 1080 448" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+<defs>
+<linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#102749"/><stop offset="1" stop-color="#395e88"/></linearGradient>
+<pattern id="slats" width="22" height="74" patternUnits="userSpaceOnUse"><rect width="22" height="74" fill="#133859"/><rect width="4" height="74" fill="#265875"/><rect x="17" width="5" height="74" fill="#0b243b"/></pattern>
+<pattern id="windows" width="32" height="21" patternUnits="userSpaceOnUse"><rect width="32" height="21" fill="#142843"/><rect x="2" y="4" width="15" height="4" fill="#427098"/><rect x="18" y="4" width="9" height="4" fill="#183857"/></pattern>
+<g id="container"><rect width="211" height="87" fill="#0b2037"/><rect x="4" y="5" width="202" height="77" fill="url(#slats)"/><rect x="1" width="208" height="5" fill="#3b6784"/><rect y="80" width="211" height="5" fill="#142d45"/><path fill="#ffd580" d="M9 8h19v5H9zM179 8h19v5h-19z"/></g>
+</defs>
+<rect width="1080" height="300" fill="url(#dusk)"/>
+<path fill="#dfeddd" d="M772 37h22v5h9v7h6v9h4v21h-4v8h-7v6h-8v4h-22v-4h-10v-6h-6v-8h-4V58h4v-9h6v-7h10z"/>
+<path stroke="#8ddce0" stroke-width="3" d="M308 61h5M184 47h4M669 50h4M384 115h4M578 39h3M511 91h5M861 119h4M917 67h4M245 96h4"/>
+<path fill="#253d5a" d="M0 130h100V98h125v27h72v49h59v-30h59v-34h35v17h28v40h144v-21h107v-33h99v29h123V70h103v110h26v88H0z"/>
+<path fill="url(#windows)" d="M0 90h126v89h72v-33h54v68h80v-50h57v33h111v-9h108v-40h40v-23h41v59h29v-35h118v-38h57v50h187v98H0z"/>
+<path fill="#12304d" stroke="#46728c" stroke-width="5" d="M121 204V64h222v12H158v128h-19V76h-6v128zM879 216V87H690v11h164v118z"/>
+<path fill="none" stroke="#0d2541" stroke-width="4" d="M158 66l66-53 95 53M225 11v53M844 91l-57-53-70 53M787 38v53M718 96v36h-8"/>
+<rect x="0" y="243" width="1080" height="49" fill="#0b2037"/>
+<path stroke="#9bc9cd" stroke-width="6" d="M0 248h1080"/>
+<path stroke="#5d9cb8" stroke-width="6" stroke-dasharray="30 48" d="M0 258h1080"/>
+<rect y="277" width="1080" height="171" fill="#365677"/>
+<path stroke="#203c5d" stroke-width="2" d="M0 300h1080M0 338h1080M0 411h1080M99 448l281-171m12 171 111-171m209 171L582 277m402 171L712 277"/>
+<path stroke="#668599" stroke-width="5" d="M0 283h1080M267 448l175-171m421 171L650 277"/>
+<use href="#container" x="-52" y="203"/><use href="#container" x="45" y="118"/><use href="#container" x="162" y="203"/>
+<use href="#container" x="741" y="199"/><use href="#container" x="943" y="113"/><use href="#container" x="937" y="199"/>
+</svg>
+<svg class="road" data-only="danger" viewBox="0 0 1080 448" preserveAspectRatio="none">
+<path d="M509 279L311 448H604L571 279z" fill="#ff6b3d" fill-opacity=".24" stroke="#ff5e4d" stroke-width="5"/>
+<path d="M248 233L4 448H230L285 233z" fill="#ff544c" fill-opacity=".13" stroke="#ffc93b" stroke-width="5"/>
+<path d="M540 285L488 448M266 240L126 448" fill="none" stroke="#ffb65f" stroke-dasharray="23 13" stroke-width="5"/>
+<ellipse cx="816" cy="310" rx="163" ry="47" stroke="#ffcf37" stroke-width="6" fill="none" stroke-dasharray="34 6"/>
+</svg>
+<svg class="road" data-only="impact" viewBox="0 0 1080 448" preserveAspectRatio="none">
+<path d="M605-6L513 93H551L540 213" fill="none" stroke="#9a72df" stroke-width="14"/><path d="M605-6L513 93H551L540 213" fill="none" stroke="white" stroke-width="6"/>
+<path d="M537 208L429 171L441 197L376 191L333 220L269 206" fill="none" stroke="#71dbff" stroke-width="6"/>
+</svg>
+<div class="mob">
+<div class="alarm" data-only="danger">!</div><div class="bracket"></div>
+<svg viewBox="0 0 100 104" shape-rendering="crispEdges">
+<ellipse cx="51" cy="99" rx="48" ry="5" fill="#162a46"/>
+<g id="racer">
+<path fill="#1b243e" d="M15 20h70v10h8v39h-8v18h-9v10H59V87H40v10H23V86H14V70H7V31h8z"/>
+<path fill="#ff8453" d="M13 26H4V11h11V4h9v22h51V4h9v7h11v15H84v9h7v30H8V35h5z"/>
+<path fill="#ffcf67" d="M13 25h72v7H13zM16 6h6v12h-6zM77 6h6v12h-6z"/>
+<path fill="#712f4d" d="M8 59h83v10H8zM3 48h7v9H3zM89 48h8v9h-8z"/>
+<path fill="#141f3c" d="M18 34h64v5h5v19H12V39h6z"/>
+<path fill="#fffbe9" d="M21 39h9v4h8v9H26v-4h-5zM70 39h8v9h-5v4H61v-9h9z"/>
+<path fill="#63e2ec" d="M37 52h26v16H37zM24 74h51v4H24z"/>
+<path fill="#fffbe9" d="M43 54h14v12H43zM21 83h18v7H21zM61 83h17v7H61z"/>
+<path fill="#ffb946" d="M2 69h13v10H2zM85 69h13v10H85z"/>
+</g>
+</svg>
+</div>
+<div class="mob buddy" data-only="danger impact guards"><div class="alarm" data-only="danger">!</div><div class="bracket"></div><svg viewBox="0 0 100 104"><use href="#racer"/></svg></div>
+<svg class="reticle" viewBox="0 0 44 44" shape-rendering="crispEdges"><path stroke="#081025" stroke-width="5" d="M1 22h10m22 0h10M22 1v10m0 22v10"/><path stroke="#ffcb47" stroke-width="3" d="M1 22h10m22 0h10M22 1v10m0 22v10"/><rect x="20" y="20" width="4" height="4" fill="#081025"/></svg>
+<div class="hud count"><b id="room">03</b><span id="left">剩 6 个</span></div>
+<div class="key-strip"><span><b>鼠标</b>瞄准</span><span><b>左键</b>射击</span><span><b>WASD</b>移动</span><span><b>空格</b>跳跃</span><span><b>R</b>换弹</span><span>打空自动换弹</span><span>击中白色弱点增伤</span></div>
+<img class="supply-msg" src="img/ui-style/anka-notice.svg" width="400" height="96" alt="安卡给你送补给了">
+<div class="pickup" data-only="aim"><svg viewBox="0 0 80 118" shape-rendering="crispEdges"><path fill="#64f6c8" d="M4 55V34h7V25h8v-6h12v-5h18v5h12v6h8v9h7v21h-9v-4H48v4H32v-4H13v4z"/><path fill="#f7ffe9" d="M32 14h16v7h6v30H26V21h6z"/><path stroke="#fffbe9" stroke-width="2" d="M6 54l22 33M73 54L52 87M26 50l9 36M54 50l-9 36"/><path fill="#081025" d="M20 83h40v33H20zM26 48h28v28H26z"/><path fill="#64f6c8" d="M37 51h6v22h-6zM29 59h22v6H29zM23 87h34v24H23z"/><path stroke="white" stroke-width="4" d="M40 91v16M32 99h16"/></svg></div>
+
+<div class="damage" data-only="impact"><span>92</span><span>28</span><span>24</span><span>28</span></div>
+<div class="incoming" data-only="danger">−12</div>
+<div class="hud hp"><svg role="img" aria-label="生命" class="px" data-sprite="Heart" viewBox="0 0 13 11" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#081025" d="M2 0h3v1h-3zM8 0h3v1h-3zM1 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM11 1h1v1h-1zM0 2h1v1h-1zM6 2h1v1h-1zM12 2h1v1h-1zM0 3h1v1h-1zM12 3h1v1h-1zM0 4h1v1h-1zM12 4h1v1h-1z"/><path fill="#fffbe9" d="M2 1h2v1h-2zM8 1h1v1h-1zM1 2h2v1h-2zM1 3h1v1h-1z"/><path fill="#64f6c8" d="M4 1h1v1h-1zM9 1h2v1h-2zM3 2h3v1h-3zM7 2h4v1h-4zM2 3h9v1h-9zM1 4h10v1h-10zM3 5h7v1h-7zM4 6h5v1h-5zM5 7h3v1h-3zM6 8h1v1h-1z"/><path fill="#277680" d="M11 2h1v1h-1zM11 3h1v1h-1zM11 4h1v1h-1zM1 5h2v1h-2zM10 5h2v1h-2zM2 6h2v1h-2zM9 6h2v1h-2zM3 7h2v1h-2zM8 7h2v1h-2zM4 8h2v1h-2zM7 8h2v1h-2zM5 9h3v1h-3zM6 10h1v1h-1z"/></svg>108 / 120</div>
+<div class="hud ammo"><b>潮汐</b>04 / 06</div>
+</div>
+<figcaption id="scene-explain" aria-live="polite"><b>先看目标。</b>准星扫过时，敌人头顶只有小血条。安卡在准星上方通知空投，场中用加号或盾牌提示类型。</figcaption>
+</figure>
+<p class="small">本页用手绘矢量场景和项目点阵图案演示信息层级。画面经过简化，示例不计入实机验收。<a href="ui-style.html#live">对照旧版截图</a></p>
+<section id="priority">
+<h2><span>01</span>先留出撤离的路</h2>
+<div class="annotate"><strong>准星扫过</strong><p>普通敌人头顶保留小血条。辅助选中用四个蓝角，受潮汐影响时条下多一条蓝线。红蜂用红色血条。名字和攻击说明留在场外。</p></div>
+<div class="annotate"><strong>敌人准备出手</strong><p>蓄力时显示黄底叹号，进入冲锋转红。滑轮仔可能三只同时锁线。破门牛可以重新瞄准再冲一次，躲开第一条线后还要看新的预警。双管鸥横移时留意两发斜射。</p></div>
+<div class="annotate"><strong>挨打之后</strong><p>红色箭头表示来袭方向，准星下方的红色负数表示伤害。受击和失败时都省去来源名称。</p></div>
+<div class="annotate"><strong>危险范围重叠</strong><p>冲锋路线按八段、落圈边缘按二十段投影。敌人血条、伤害数字和补给图标依次避让。地面边界给出实际范围。人在落区内时，准星外一段短弧朝向最先落下的圆心。越接近落地，弧越短，颜色由黄转红。贴近中心时左右各一小段。弧线表示来袭方向，不能据此判断另一侧安全。所有位置都挤满时，补给图标暂时收起。</p></div>
+</section>
+<section id="supply">
+<h2><span>02</span>安卡给你送补给了</h2>
+<p>第一波的前 4 只和后 8 只都没有空投。第二波开始，上一波没有投放，这一波就必投。上一波投过，这一波有 43% 的概率再投。换关、首领增援和无尽都沿用这条规则。选牌和重抽不算新波次。</p><p>有空投的波次最多投两份。开波后 0.6 至 2.4 秒先投一份恢复箱，有 50% 的概率再隔 2 至 4 秒追加一个战术箱，爆破和脉冲各占一半。若提前清完本波，尚未出伞的补给在波末提前投放。落点随机选在避开所有货柜的地面，优先考虑视线和距离。空中和地面的未领补给都跨波、跨关保留，不限数量，新箱不会替换旧箱。</p><p>屏幕正中偏上方显示“安卡给你送补给了”约 1.7 秒。伞正常缓降约 2.4 秒，落点被占就另找地面，找不到安全位置才稍等。补给类型用图标区分，不增加战斗文字。</p><p><strong>战术箱</strong>　落地后必须直接射中箱子才会触发。路过不会领取，也不显示恢复数字。橙色爆星表示爆破，对箱子周围 5.5 米内没有遮挡的敌人造成 260 点伤害。蓝紫色同心波表示脉冲，以玩家为中心清除 8 米内的敌方弹体，并推开 5.5 米内没有遮挡的普通敌人。</p><p><strong>恢复箱</strong>　落地后可靠近拾取或射开。生命补给为 28 点，护盾补给为 21 点。下方滑块和算例保留旧版数值，只演示溢出时的转补顺序。</p>
+<div class="demo" id="supply-demo">
+<div class="switch" role="group" aria-label="空投类型"><button type="button" data-supply="health" aria-pressed="true"><svg role="img" aria-label="生命空投" class="px" data-sprite="SupplyChute" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#64f6c8" d="M6 0h5v1h-5zM4 1h2v1h-2zM11 1h2v1h-2zM3 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM7 3h2v1h-2zM10 3h2v1h-2zM14 3h1v1h-1zM1 4h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM14 4h2v1h-2zM1 5h1v1h-1zM3 5h2v1h-2zM7 5h4v1h-4zM13 5h3v1h-3zM0 6h1v1h-1zM2 6h5v1h-5zM11 6h5v1h-5zM0 7h1v1h-1zM4 7h2v1h-2zM12 7h2v1h-2zM16 7h1v1h-1zM6 12h3v1h-3zM10 12h1v1h-1zM6 13h2v1h-2zM10 13h1v1h-1zM6 15h2v1h-2zM10 15h1v1h-1z"/><path fill="#d8fff0" d="M6 1h5v1h-5zM4 2h2v1h-2zM8 2h2v1h-2zM12 2h1v1h-1zM3 3h2v1h-2zM6 3h1v1h-1zM9 3h1v1h-1zM13 3h1v1h-1zM2 4h2v1h-2zM5 4h1v1h-1zM7 4h3v1h-3zM11 4h2v1h-2zM2 5h1v1h-1zM5 5h2v1h-2zM11 5h2v1h-2zM1 6h1v1h-1z"/><path fill="#fffbe9" d="M6 2h2v1h-2zM10 2h2v1h-2zM5 3h1v1h-1zM12 3h1v1h-1zM4 4h1v1h-1zM13 4h1v1h-1zM1 8h1v1h-1zM5 8h1v1h-1zM11 8h1v1h-1zM15 8h1v1h-1zM2 9h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM4 11h9v1h-9zM9 12h1v1h-1zM8 13h2v1h-2zM6 14h5v1h-5zM8 15h2v1h-2z"/><path fill="#277680" d="M7 6h4v1h-4zM16 6h1v1h-1zM1 7h3v1h-3zM6 7h2v1h-2zM9 7h3v1h-3zM14 7h2v1h-2zM5 12h1v1h-1zM11 12h1v1h-1zM5 13h1v1h-1zM11 13h1v1h-1zM5 14h1v1h-1zM11 14h1v1h-1zM5 15h1v1h-1zM11 15h1v1h-1zM5 16h7v1h-7z"/></svg>生命补给</button><button type="button" data-supply="shield" aria-pressed="false"><svg role="img" aria-label="护盾空投" class="px" data-sprite="Shield" viewBox="0 0 11 11" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#081025" d="M0 0h11v1h-11zM0 1h1v1h-1zM10 1h1v1h-1zM0 2h1v1h-1zM10 2h1v1h-1zM0 3h1v1h-1zM10 3h1v1h-1zM0 4h1v1h-1zM10 4h1v1h-1zM0 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM9 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM5 10h1v1h-1z"/><path fill="#fffbe9" d="M1 1h7v1h-7zM1 2h1v1h-1zM1 3h1v1h-1zM1 4h1v1h-1z"/><path fill="#71dbff" d="M8 1h2v1h-2zM2 2h7v1h-7zM2 3h6v1h-6zM2 4h6v1h-6zM1 5h6v1h-6zM2 6h4v1h-4zM3 7h3v1h-3zM4 8h1v1h-1z"/><path fill="#277680" d="M9 2h1v1h-1zM8 3h2v1h-2zM8 4h2v1h-2zM7 5h3v1h-3zM6 6h3v1h-3zM6 7h2v1h-2zM5 8h2v1h-2zM5 9h1v1h-1z"/></svg>护盾补给</button></div>
+<div><strong>拖动滑块，试算本次拾取</strong>
+<label for="hp">拾取前的生命 <output id="hp-read" for="hp">108 / 120</output></label><input type="range" id="hp" min="1" max="120" value="108">
+<label for="sp">拾取前的护盾 <output id="sp-read" for="sp">46 / 60</output></label><input type="range" id="sp" min="0" max="60" value="46">
+</div>
+<div class="readout" role="status" aria-live="polite" aria-atomic="true">
+<p id="gain"><b><svg role="img" aria-label="生命" class="px" data-sprite="Heart" viewBox="0 0 13 11" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#081025" d="M2 0h3v1h-3zM8 0h3v1h-3zM1 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM11 1h1v1h-1zM0 2h1v1h-1zM6 2h1v1h-1zM12 2h1v1h-1zM0 3h1v1h-1zM12 3h1v1h-1zM0 4h1v1h-1zM12 4h1v1h-1z"/><path fill="#fffbe9" d="M2 1h2v1h-2zM8 1h1v1h-1zM1 2h2v1h-2zM1 3h1v1h-1z"/><path fill="#64f6c8" d="M4 1h1v1h-1zM9 1h2v1h-2zM3 2h3v1h-3zM7 2h4v1h-4zM2 3h9v1h-9zM1 4h10v1h-10zM3 5h7v1h-7zM4 6h5v1h-5zM5 7h3v1h-3zM6 8h1v1h-1z"/><path fill="#277680" d="M11 2h1v1h-1zM11 3h1v1h-1zM11 4h1v1h-1zM1 5h2v1h-2zM10 5h2v1h-2zM2 6h2v1h-2zM9 6h2v1h-2zM3 7h2v1h-2zM8 7h2v1h-2zM4 8h2v1h-2zM7 8h2v1h-2zM5 9h3v1h-3zM6 10h1v1h-1z"/></svg>+12</b><b class="shield"><svg role="img" aria-label="护盾" class="px" data-sprite="Shield" viewBox="0 0 11 11" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#081025" d="M0 0h11v1h-11zM0 1h1v1h-1zM10 1h1v1h-1zM0 2h1v1h-1zM10 2h1v1h-1zM0 3h1v1h-1zM10 3h1v1h-1zM0 4h1v1h-1zM10 4h1v1h-1zM0 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM9 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM5 10h1v1h-1z"/><path fill="#fffbe9" d="M1 1h7v1h-7zM1 2h1v1h-1zM1 3h1v1h-1zM1 4h1v1h-1z"/><path fill="#71dbff" d="M8 1h2v1h-2zM2 2h7v1h-7zM2 3h6v1h-6zM2 4h6v1h-6zM1 5h6v1h-6zM2 6h4v1h-4zM3 7h3v1h-3zM4 8h1v1h-1z"/><path fill="#277680" d="M9 2h1v1h-1zM8 3h2v1h-2zM8 4h2v1h-2zM7 5h3v1h-3zM6 6h3v1h-3zM6 7h2v1h-2zM5 8h2v1h-2zM5 9h1v1h-1z"/></svg>+12</b></p>
+<div id="outcome">生命 120 / 120　护盾 58 / 60</div>
+<div class="meters" aria-hidden="true"><div><i id="hp-meter" style="--extent:100%"></i></div><div><i id="sp-meter" style="--extent:96.67%"></i></div></div>
+<p id="explain">先恢复生命，剩余额度转为护盾。</p></div>
+</div>
+<div class="two"><div><h3>薄荷绿加号</h3><p>优先恢复 28 点生命。剩余部分最多转成 21 点护盾。旧版算例中只缺 12 点生命，剩下 12 点补进护盾。</p></div>
+<div><h3>蓝色盾牌</h3><p>优先补 21 点护盾，剩余部分补生命。两项都满时，靠近不会领取。左下角只显示实得数值，持续约 1.25 秒。增量为零的行不显示。</p></div></div>
+<p class="small">示例固定生命上限为 120、护盾上限为 60。游戏中生命上限随强化变化。玩家的站位、生命、护盾和余弹在过波、换关和进入无尽时接续。过关修补和过关护盾每次清关只结算一次，第 15 关不触发这两项恢复。</p>
+</section>
+<section id="paths">
+<h2><span>03</span>第一波两次选牌，流派可以重抽</h2>
+<p>先击败 4 只，从<a href="ui-style.html#first-shots">随机强化</a>中选一张。再击败 8 只，首次展示三张流派牌。按 <kbd>1</kbd> 让支援机跟随射击，按 <kbd>2</kbd> 让闪电在敌群中跳跃，按 <kbd>3</kbd> 选择自动炮台，之后按 <kbd>E</kbd> 在前方布设。两次选择都在原地完成，第二次选完进入第二波。每次选牌都能按 <kbd>Tab</kbd> 免费重抽一次，之后每次最多扣 10 点生命，最低保留 1 点。重抽流派牌会换成普通随机牌。</p>
+<p>只有第二次选牌实际选到这三种流派之一，第一关末才会保证出现对应升级。下方前三项按游戏按键排序，第四项弱点落雷是后续可选的强化。点选一项，再选择当前等级，比较下一次升级带来的变化。</p>
+<div class="demo route-demo" id="routes">
+<div class="switch" aria-label="选择流派与强化" role="group">
+<button type="button" data-route="drone" aria-pressed="true"><svg role="img" aria-label="机群" class="px" data-sprite="Drone" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M0 3h1v1h-1zM16 3h1v1h-1zM1 4h2v1h-2zM6 4h5v1h-5zM14 4h2v1h-2zM4 5h3v1h-3zM10 5h3v1h-3zM4 6h9v1h-9z"/><path fill="#d8fff0" d="M1 3h1v1h-1zM15 3h1v1h-1zM3 4h1v1h-1zM13 4h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM2 14h2v1h-2zM13 14h2v1h-2z"/><path fill="#64f6c8" d="M1 5h1v1h-1zM15 5h1v1h-1zM2 6h2v1h-2zM13 6h2v1h-2zM5 7h1v1h-1zM11 7h1v1h-1z"/><path fill="#71dbff" d="M2 5h1v1h-1zM14 5h1v1h-1zM6 8h2v1h-2zM9 8h2v1h-2zM6 9h2v1h-2zM9 9h2v1h-2zM4 15h2v1h-2zM11 15h2v1h-2z"/><path fill="#ffcb47" d="M8 5h1v1h-1zM4 7h1v1h-1zM12 7h1v1h-1zM8 10h1v1h-1z"/><path fill="#277680" d="M1 6h1v1h-1zM15 6h1v1h-1zM2 7h2v1h-2zM13 7h2v1h-2zM4 8h1v1h-1zM12 8h1v1h-1zM4 9h1v1h-1zM12 9h1v1h-1zM4 10h1v1h-1zM12 10h1v1h-1zM6 11h5v1h-5z"/><path fill="#12213e" d="M6 7h5v1h-5zM5 8h1v1h-1zM8 8h1v1h-1zM11 8h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM5 10h3v1h-3zM9 10h3v1h-3z"/><path fill="#245165" d="M3 8h1v1h-1zM13 8h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM6 12h5v1h-5z"/></svg>支援机</button>
+<button type="button" data-route="arc" aria-pressed="false"><svg role="img" aria-label="连锁" class="px" data-sprite="Arc" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#71dbff" d="M2 0h3v1h-3zM14 0h1v1h-1zM1 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM2 2h2v1h-2zM10 2h2v1h-2zM1 3h1v1h-1zM9 3h1v1h-1zM2 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM5 5h1v1h-1zM11 5h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM6 7h1v1h-1zM10 7h3v1h-3zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM13 10h3v1h-3zM6 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM13 12h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM2 15h2v1h-2zM1 16h1v1h-1z"/><path fill="#fffbe9" d="M11 0h1v1h-1zM3 1h2v1h-2zM1 2h1v1h-1zM4 2h1v1h-1zM9 4h1v1h-1zM8 5h1v1h-1zM8 6h6v1h-6zM7 7h2v1h-2zM10 9h1v1h-1zM9 10h1v1h-1zM7 11h1v1h-1zM14 11h2v1h-2zM6 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM5 13h1v1h-1zM4 14h1v1h-1z"/><path fill="#d8fff0" d="M12 0h2v1h-2zM2 1h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM2 3h3v1h-3zM10 3h2v1h-2zM10 4h1v1h-1zM9 5h2v1h-2zM9 7h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM9 9h1v1h-1zM8 10h1v1h-1zM8 11h1v1h-1zM13 11h1v1h-1zM7 12h1v1h-1zM6 13h1v1h-1zM12 13h3v1h-3z"/><path fill="#277680" d="M5 1h1v1h-1zM14 1h1v1h-1zM5 2h1v1h-1zM13 2h1v1h-1zM5 3h1v1h-1zM12 3h1v1h-1zM3 4h2v1h-2zM12 4h1v1h-1zM4 5h1v1h-1zM14 6h1v1h-1zM13 7h1v1h-1zM7 8h2v1h-2zM7 9h1v1h-1zM16 11h1v1h-1zM16 12h1v1h-1zM15 13h1v1h-1zM13 14h2v1h-2zM2 16h1v1h-1z"/></svg>连锁闪电</button>
+<button type="button" data-route="turret" aria-pressed="false"><svg role="img" aria-label="炮台" class="px" data-sprite="Turret" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#71dbff" d="M11 0h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM7 7h1v1h-1zM11 7h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM6 14h5v1h-5z"/><path fill="#ffcb47" d="M7 1h3v1h-3zM4 5h1v1h-1zM8 5h3v1h-3zM14 5h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM6 7h1v1h-1zM12 7h1v1h-1zM7 8h1v1h-1zM11 8h1v1h-1zM8 9h3v1h-3zM8 11h3v1h-3zM4 13h1v1h-1zM12 13h1v1h-1zM1 14h3v1h-3zM13 14h3v1h-3z"/><path fill="#bb6f21" d="M10 1h2v1h-2zM4 6h1v1h-1zM14 6h1v1h-1zM4 7h1v1h-1zM14 7h1v1h-1zM4 8h1v1h-1zM14 8h1v1h-1zM4 9h1v1h-1zM14 9h1v1h-1zM5 10h9v1h-9zM5 13h7v1h-7zM5 14h1v1h-1zM11 14h1v1h-1zM1 15h2v1h-2zM14 15h2v1h-2z"/><path fill="#704620" d="M6 2h1v1h-1zM12 2h1v1h-1zM5 5h3v1h-3zM11 5h3v1h-3zM5 6h2v1h-2zM12 6h2v1h-2zM5 7h1v1h-1zM13 7h1v1h-1zM5 8h2v1h-2zM12 8h2v1h-2zM5 9h3v1h-3zM11 9h3v1h-3zM6 11h2v1h-2zM11 11h2v1h-2zM4 14h1v1h-1zM12 14h1v1h-1zM3 15h1v1h-1zM5 15h7v1h-7zM13 15h1v1h-1z"/><path fill="#12213e" d="M7 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1z"/><path fill="#fffbe9" d="M5 3h1v1h-1zM12 3h1v1h-1zM4 4h10v1h-10zM9 6h1v1h-1zM8 7h3v1h-3zM9 8h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM1 13h1v1h-1zM15 13h1v1h-1z"/><path fill="#ffdfa7" d="M6 3h6v1h-6zM3 12h1v1h-1zM6 12h5v1h-5zM14 12h1v1h-1z"/><path fill="#ffcb47" d="M3 5h1v1h-1zM15 5h1v1h-1zM3 6h1v1h-1zM15 6h1v1h-1zM3 7h1v1h-1zM15 7h1v1h-1zM3 8h1v1h-1zM15 8h1v1h-1zM4 12h2v1h-2zM11 12h2v1h-2zM2 13h2v1h-2zM13 13h2v1h-2z"/></svg>自动炮台</button>
+<button type="button" data-route="thunder" aria-pressed="false"><svg role="img" aria-label="落雷" class="px" data-sprite="Thunder" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#d3b4ff" d="M7 0h1v1h-1zM10 0h1v1h-1zM8 1h1v1h-1zM8 2h1v1h-1zM9 3h1v1h-1zM5 4h1v1h-1zM13 4h1v1h-1zM5 5h1v1h-1zM8 5h2v1h-2zM2 6h1v1h-1zM6 6h1v1h-1zM14 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM13 7h1v1h-1zM8 8h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM0 11h4v1h-4zM5 11h1v1h-1zM11 11h1v1h-1zM13 11h4v1h-4zM6 12h1v1h-1zM10 12h1v1h-1zM3 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM2 14h1v1h-1zM14 14h1v1h-1zM1 15h1v1h-1zM8 15h1v1h-1zM15 15h1v1h-1zM8 16h1v1h-1z"/><path fill="#d8fff0" d="M8 0h1v1h-1zM9 1h1v1h-1zM9 2h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM15 6h1v1h-1zM2 7h1v1h-1zM14 7h1v1h-1zM8 9h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM6 11h1v1h-1zM10 11h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM4 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM3 14h1v1h-1zM13 14h1v1h-1zM2 15h1v1h-1zM14 15h1v1h-1z"/><path fill="#fffbe9" d="M9 0h1v1h-1zM10 1h1v1h-1zM10 2h2v1h-2zM11 3h2v1h-2zM7 4h6v1h-6zM6 5h2v1h-2zM8 6h1v1h-1zM8 7h1v1h-1zM8 10h1v1h-1zM7 11h3v1h-3zM8 12h1v1h-1z"/><path fill="#277680" d="M11 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1zM14 4h1v1h-1zM10 5h4v1h-4zM9 6h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM8 14h1v1h-1z"/><path fill="#245165" d="M14 5h1v1h-1z"/></svg>弱点落雷</button></div>
+<div class="ticket" id="preview-card" role="status" aria-live="polite" aria-atomic="true">
+<header><div><small id="route-class">跟随射击</small><h3 id="card-name">支援机</h3></div><div id="route-icon"><svg role="img" aria-label="机群" class="px" data-sprite="Drone" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M0 3h1v1h-1zM16 3h1v1h-1zM1 4h2v1h-2zM6 4h5v1h-5zM14 4h2v1h-2zM4 5h3v1h-3zM10 5h3v1h-3zM4 6h9v1h-9z"/><path fill="#d8fff0" d="M1 3h1v1h-1zM15 3h1v1h-1zM3 4h1v1h-1zM13 4h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM2 14h2v1h-2zM13 14h2v1h-2z"/><path fill="#64f6c8" d="M1 5h1v1h-1zM15 5h1v1h-1zM2 6h2v1h-2zM13 6h2v1h-2zM5 7h1v1h-1zM11 7h1v1h-1z"/><path fill="#71dbff" d="M2 5h1v1h-1zM14 5h1v1h-1zM6 8h2v1h-2zM9 8h2v1h-2zM6 9h2v1h-2zM9 9h2v1h-2zM4 15h2v1h-2zM11 15h2v1h-2z"/><path fill="#ffcb47" d="M8 5h1v1h-1zM4 7h1v1h-1zM12 7h1v1h-1zM8 10h1v1h-1z"/><path fill="#277680" d="M1 6h1v1h-1zM15 6h1v1h-1zM2 7h2v1h-2zM13 7h2v1h-2zM4 8h1v1h-1zM12 8h1v1h-1zM4 9h1v1h-1zM12 9h1v1h-1zM4 10h1v1h-1zM12 10h1v1h-1zM6 11h5v1h-5z"/><path fill="#12213e" d="M6 7h5v1h-5zM5 8h1v1h-1zM8 8h1v1h-1zM11 8h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM5 10h3v1h-3zM9 10h3v1h-3z"/><path fill="#245165" d="M3 8h1v1h-1zM13 8h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM6 12h5v1h-5z"/></svg></div></header>
+<p id="card-first">跟随你，自动射击 12 米内敌人</p><strong id="card-value">无人机　0 → 1 架</strong><div id="limit">选后 1 / 5 级</div>
+</div>
+<div class="rank-panel">
+<div><b>当前等级</b><div id="rank-list" aria-label="设定当前等级" role="group"></div></div>
+<p id="now">尚未获得这项强化。</p><p id="play-note"></p>
+<div class="switch"><button class="action" id="take" type="button">试选这张卡</button><button id="reset" type="button">从未持有开始</button></div>
+</div></div>
+<p class="small">这里可以跨局比较卡片。游戏里选牌只会看到有效的升级，满级后该卡退出候选。暂停页和已有清单只显示当前效果。选过的类型再次升级时，角标增加，种类数不变。<a href="ui-style.html#inventory">检查 21 项清单</a></p>
+<div class="row-legend">
+<article><svg role="img" aria-label="支援机" class="px" data-sprite="Drone" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M0 3h1v1h-1zM16 3h1v1h-1zM1 4h2v1h-2zM6 4h5v1h-5zM14 4h2v1h-2zM4 5h3v1h-3zM10 5h3v1h-3zM4 6h9v1h-9z"/><path fill="#d8fff0" d="M1 3h1v1h-1zM15 3h1v1h-1zM3 4h1v1h-1zM13 4h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM2 14h2v1h-2zM13 14h2v1h-2z"/><path fill="#64f6c8" d="M1 5h1v1h-1zM15 5h1v1h-1zM2 6h2v1h-2zM13 6h2v1h-2zM5 7h1v1h-1zM11 7h1v1h-1z"/><path fill="#71dbff" d="M2 5h1v1h-1zM14 5h1v1h-1zM6 8h2v1h-2zM9 8h2v1h-2zM6 9h2v1h-2zM9 9h2v1h-2zM4 15h2v1h-2zM11 15h2v1h-2z"/><path fill="#ffcb47" d="M8 5h1v1h-1zM4 7h1v1h-1zM12 7h1v1h-1zM8 10h1v1h-1z"/><path fill="#277680" d="M1 6h1v1h-1zM15 6h1v1h-1zM2 7h2v1h-2zM13 7h2v1h-2zM4 8h1v1h-1zM12 8h1v1h-1zM4 9h1v1h-1zM12 9h1v1h-1zM4 10h1v1h-1zM12 10h1v1h-1zM6 11h5v1h-5z"/><path fill="#12213e" d="M6 7h5v1h-5zM5 8h1v1h-1zM8 8h1v1h-1zM11 8h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM5 10h3v1h-3zM9 10h3v1h-3z"/><path fill="#245165" d="M3 8h1v1h-1zM13 8h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM6 12h5v1h-5z"/></svg><p><b>无人机群</b>每级多 1 架，最多 5 架。能分散射击，也能集火。</p></article>
+<article><svg role="img" aria-label="逐跳电弧" class="px" data-sprite="Arc" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#71dbff" d="M2 0h3v1h-3zM14 0h1v1h-1zM1 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM2 2h2v1h-2zM10 2h2v1h-2zM1 3h1v1h-1zM9 3h1v1h-1zM2 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM5 5h1v1h-1zM11 5h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM6 7h1v1h-1zM10 7h3v1h-3zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM13 10h3v1h-3zM6 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM13 12h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1zM2 15h2v1h-2zM1 16h1v1h-1z"/><path fill="#fffbe9" d="M11 0h1v1h-1zM3 1h2v1h-2zM1 2h1v1h-1zM4 2h1v1h-1zM9 4h1v1h-1zM8 5h1v1h-1zM8 6h6v1h-6zM7 7h2v1h-2zM10 9h1v1h-1zM9 10h1v1h-1zM7 11h1v1h-1zM14 11h2v1h-2zM6 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM5 13h1v1h-1zM4 14h1v1h-1z"/><path fill="#d8fff0" d="M12 0h2v1h-2zM2 1h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM2 3h3v1h-3zM10 3h2v1h-2zM10 4h1v1h-1zM9 5h2v1h-2zM9 7h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM9 9h1v1h-1zM8 10h1v1h-1zM8 11h1v1h-1zM13 11h1v1h-1zM7 12h1v1h-1zM6 13h1v1h-1zM12 13h3v1h-3z"/><path fill="#277680" d="M5 1h1v1h-1zM14 1h1v1h-1zM5 2h1v1h-1zM13 2h1v1h-1zM5 3h1v1h-1zM12 3h1v1h-1zM3 4h2v1h-2zM12 4h1v1h-1zM4 5h1v1h-1zM14 6h1v1h-1zM13 7h1v1h-1zM7 8h2v1h-2zM7 9h1v1h-1zM16 11h1v1h-1zM16 12h1v1h-1zM15 13h1v1h-1zM13 14h2v1h-2zM2 16h1v1h-1z"/></svg><p><b>连锁闪电</b>每级多 1 跳，最多 5 跳。每次选择 6 米内的另一个目标。</p></article>
+<article><svg role="img" aria-label="固定炮台" class="px" data-sprite="Turret" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#71dbff" d="M11 0h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM7 7h1v1h-1zM11 7h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM6 14h5v1h-5z"/><path fill="#ffcb47" d="M7 1h3v1h-3zM4 5h1v1h-1zM8 5h3v1h-3zM14 5h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM6 7h1v1h-1zM12 7h1v1h-1zM7 8h1v1h-1zM11 8h1v1h-1zM8 9h3v1h-3zM8 11h3v1h-3zM4 13h1v1h-1zM12 13h1v1h-1zM1 14h3v1h-3zM13 14h3v1h-3z"/><path fill="#bb6f21" d="M10 1h2v1h-2zM4 6h1v1h-1zM14 6h1v1h-1zM4 7h1v1h-1zM14 7h1v1h-1zM4 8h1v1h-1zM14 8h1v1h-1zM4 9h1v1h-1zM14 9h1v1h-1zM5 10h9v1h-9zM5 13h7v1h-7zM5 14h1v1h-1zM11 14h1v1h-1zM1 15h2v1h-2zM14 15h2v1h-2z"/><path fill="#704620" d="M6 2h1v1h-1zM12 2h1v1h-1zM5 5h3v1h-3zM11 5h3v1h-3zM5 6h2v1h-2zM12 6h2v1h-2zM5 7h1v1h-1zM13 7h1v1h-1zM5 8h2v1h-2zM12 8h2v1h-2zM5 9h3v1h-3zM11 9h3v1h-3zM6 11h2v1h-2zM11 11h2v1h-2zM4 14h1v1h-1zM12 14h1v1h-1zM3 15h1v1h-1zM5 15h7v1h-7zM13 15h1v1h-1z"/><path fill="#12213e" d="M7 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1z"/><path fill="#fffbe9" d="M5 3h1v1h-1zM12 3h1v1h-1zM4 4h10v1h-10zM9 6h1v1h-1zM8 7h3v1h-3zM9 8h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM1 13h1v1h-1zM15 13h1v1h-1z"/><path fill="#ffdfa7" d="M6 3h6v1h-6zM3 12h1v1h-1zM6 12h5v1h-5zM14 12h1v1h-1z"/><path fill="#ffcb47" d="M3 5h1v1h-1zM15 5h1v1h-1zM3 6h1v1h-1zM15 6h1v1h-1zM3 7h1v1h-1zM15 7h1v1h-1zM3 8h1v1h-1zM15 8h1v1h-1zM4 12h2v1h-2zM11 12h2v1h-2zM2 13h2v1h-2zM13 13h2v1h-2z"/></svg><p><b>自动炮台</b>每级多 1 个位置，最多 10 座。按 E 在前方 2 米布设，跨波保留。满额后只在新位置合法时替换最早的一座。</p></article>
+<article><svg role="img" aria-label="垂直落雷" class="px" data-sprite="Thunder" viewBox="0 0 17 17" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#d3b4ff" d="M7 0h1v1h-1zM10 0h1v1h-1zM8 1h1v1h-1zM8 2h1v1h-1zM9 3h1v1h-1zM5 4h1v1h-1zM13 4h1v1h-1zM5 5h1v1h-1zM8 5h2v1h-2zM2 6h1v1h-1zM6 6h1v1h-1zM14 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM13 7h1v1h-1zM8 8h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM0 11h4v1h-4zM5 11h1v1h-1zM11 11h1v1h-1zM13 11h4v1h-4zM6 12h1v1h-1zM10 12h1v1h-1zM3 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM2 14h1v1h-1zM14 14h1v1h-1zM1 15h1v1h-1zM8 15h1v1h-1zM15 15h1v1h-1zM8 16h1v1h-1z"/><path fill="#d8fff0" d="M8 0h1v1h-1zM9 1h1v1h-1zM9 2h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM15 6h1v1h-1zM2 7h1v1h-1zM14 7h1v1h-1zM8 9h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM6 11h1v1h-1zM10 11h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM4 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM3 14h1v1h-1zM13 14h1v1h-1zM2 15h1v1h-1zM14 15h1v1h-1z"/><path fill="#fffbe9" d="M9 0h1v1h-1zM10 1h1v1h-1zM10 2h2v1h-2zM11 3h2v1h-2zM7 4h6v1h-6zM6 5h2v1h-2zM8 6h1v1h-1zM8 7h1v1h-1zM8 10h1v1h-1zM7 11h3v1h-3zM8 12h1v1h-1z"/><path fill="#277680" d="M11 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1zM14 4h1v1h-1zM10 5h4v1h-4zM9 6h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM8 14h1v1h-1z"/><path fill="#245165" d="M14 5h1v1h-1z"/></svg><p><b>弱点落雷</b>每级多 20% 主弹伤害。半径每级增加 45 厘米，封顶 4.55 米。</p></article>
+</div>
+</section>
+<section id="impact">
+<h2><span>04</span>看清受力，再读四行数字</h2>
+<p>出手时看飞向，接触时看敌人外壳受压、后仰、回弹。撞击声应与受力同拍。普通命中用白字，最初放大 25%，到 0.16 秒时收回。弱点重击用金色大字。击败时给碎块留出位置。闪电用斜折线标出下一个受击者。</p>
+<div class="two"><div>
+<h3>同一目标的一次读数</h3>
+<div class="demo" style="display:grid;grid-template-columns:auto 1fr;gap:5px 1rem;align-items:center;background:#233c5d;font-size:.94rem">
+<span class="example" style="color:#ffc635">92</span><span>潮汐正面弱点，首击 92.4</span>
+<span class="example" style="color:#d3b4ff">28</span><span>一级落雷，56 的一半</span>
+<span class="example" style="color:#f2f983">24</span><span>支援机命中，柠檬黄</span>
+<span class="example" style="color:#ff99c2">28</span><span>炮台命中，粉红色</span>
+</div>
+<p class="small">假设目标仍存活，四个来源在相邻时刻打中它。两次 28 分开显示。连锁闪电若打到另一名敌人，数字就跟着另一名敌人走。</p>
+</div><div><h3>目标移动时，数字也跟着走</h3>
+<p>同一目标的数字排成一列，最新主弹优先。来源相同、间隔不足 0.24 秒的连续命中，先加伤害再取整。例如两次 26 合为 52。水龙卷持续伤害与火路用轻反馈，避免压过主弹。</p>
+<p>数字先尝试上一帧位置，附近受挡时小幅挪动。放不下四行时减少次要行。目标消失后，数字固定在最后接触点并淡出。保留眼睛、头肩、白色弱点、准星、血条与危险线的空间。首领两侧受挡时，优先往头顶挪。</p></div></div>
+</section>
+<section id="boss">
+<h2><span>05</span>首领倒下后，看还剩几名护卫</h2>
+<div class="boss-strip"><div><svg role="img" aria-label="退货总机" class="px" data-sprite="Crown" viewBox="0 0 17 11" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M2 0h1v1h-1zM8 0h1v1h-1zM14 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM15 1h1v1h-1zM6 2h1v1h-1zM5 3h1v1h-1zM5 4h1v1h-1zM7 6h3v1h-3zM8 7h1v1h-1zM3 10h11v1h-11z"/><path fill="#ffcb47" d="M2 1h1v1h-1zM8 1h1v1h-1zM14 1h1v1h-1zM2 2h1v1h-1zM7 2h3v1h-3zM13 2h2v1h-2zM2 3h1v1h-1zM6 3h4v1h-4zM12 3h3v1h-3zM2 4h2v1h-2zM6 4h5v1h-5zM12 4h3v1h-3zM2 5h13v1h-13zM4 6h3v1h-3zM10 6h3v1h-3zM2 7h1v1h-1zM5 7h3v1h-3zM9 7h2v1h-2zM13 7h2v1h-2zM3 8h11v1h-11z"/><path fill="#bb6f21" d="M3 3h1v1h-1zM10 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM2 6h2v1h-2zM13 6h2v1h-2zM3 7h2v1h-2zM11 7h2v1h-2zM3 9h11v1h-11z"/></svg><div><small>第 5 关</small><b>退货总机</b></div></div><div><svg role="img" aria-label="重压机" class="px" data-sprite="Crown" viewBox="0 0 17 11" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M2 0h1v1h-1zM8 0h1v1h-1zM14 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM15 1h1v1h-1zM6 2h1v1h-1zM5 3h1v1h-1zM5 4h1v1h-1zM7 6h3v1h-3zM8 7h1v1h-1zM3 10h11v1h-11z"/><path fill="#ffcb47" d="M2 1h1v1h-1zM8 1h1v1h-1zM14 1h1v1h-1zM2 2h1v1h-1zM7 2h3v1h-3zM13 2h2v1h-2zM2 3h1v1h-1zM6 3h4v1h-4zM12 3h3v1h-3zM2 4h2v1h-2zM6 4h5v1h-5zM12 4h3v1h-3zM2 5h13v1h-13zM4 6h3v1h-3zM10 6h3v1h-3zM2 7h1v1h-1zM5 7h3v1h-3zM9 7h2v1h-2zM13 7h2v1h-2zM3 8h11v1h-11z"/><path fill="#bb6f21" d="M3 3h1v1h-1zM10 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM2 6h2v1h-2zM13 6h2v1h-2zM3 7h2v1h-2zM11 7h2v1h-2zM3 9h11v1h-11z"/></svg><div><small>第 10 关</small><b>重压机</b></div></div><div><svg role="img" aria-label="终班监工" class="px" data-sprite="Crown" viewBox="0 0 17 11" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fffbe9" d="M2 0h1v1h-1zM8 0h1v1h-1zM14 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM15 1h1v1h-1zM6 2h1v1h-1zM5 3h1v1h-1zM5 4h1v1h-1zM7 6h3v1h-3zM8 7h1v1h-1zM3 10h11v1h-11z"/><path fill="#ffcb47" d="M2 1h1v1h-1zM8 1h1v1h-1zM14 1h1v1h-1zM2 2h1v1h-1zM7 2h3v1h-3zM13 2h2v1h-2zM2 3h1v1h-1zM6 3h4v1h-4zM12 3h3v1h-3zM2 4h2v1h-2zM6 4h5v1h-5zM12 4h3v1h-3zM2 5h13v1h-13zM4 6h3v1h-3zM10 6h3v1h-3zM2 7h1v1h-1zM5 7h3v1h-3zM9 7h2v1h-2zM13 7h2v1h-2zM3 8h11v1h-11z"/><path fill="#bb6f21" d="M3 3h1v1h-1zM10 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM2 6h2v1h-2zM13 6h2v1h-2zM3 7h2v1h-2zM11 7h2v1h-2zM3 9h11v1h-11z"/></svg><div><small>第 15 关</small><b>终班监工</b></div></div></div>
+<p>顶部血条下的三道刻线表示三个生命阈值。70% 和 35% 处会有增援，50% 时进入狂暴。首领先倒下时，顶部血条收起。左上角显示剩余护卫数，包括还没进场的护卫，最后一名倒下才清关。第 5、10、15 关清场后连续选两次强化，第一张立即生效，第二轮按新等级重新发牌。两轮各有一次免费重抽，第 15 关选完第二张才通关。</p>
+<p>左上角的关卡剩余数同样包含待进场敌人。每波分批进入，眼前的敌人数可以少于剩余数。看到空地，先看左上角再决定是否趁空档换弹。</p>
+</section>
+<section id="review">
+<h2><span>06</span>复测时保留哪些证据</h2>
+<ol>
+<li>分别以 1280 × 720 和 1600 × 900 扫过密集敌人。开启和关闭辅助，核对血条、角标、预警、方向箭头和伤害数字，检查头顶无敌人姓名。</li>
+<li>记录一次多敌人冲锋与落圈重叠，再记录同一位置有补给的画面。检查场中补给图标会否盖住危险线。比较恢复箱拾取前后的读数，验证只报告实际增量。分别经过和直接射中两种落地战术箱，确认经过时不触发，射中后效果中心正确，左下角不出现恢复数字。</li>
+<li>盯住首领，连续拍下普通命中、重击、叠加支援、击败和护卫接续。逐帧检查数字位置与四行上限，确认无底盒、倍数、来源文字和前缀图标。追随一个踩到火路的敌人，确认转身后数字仍属于它。</li>
+<li>让独立玩家先评出手、普通命中、重击、击败和连锁中最弱的一项。实玩与看图分栏记录，音效另做试听，修改后用同一情境对照。</li>
+</ol>
+<p class="small">规则依据　<a href="../../../Source/LyraGame/PixelShift/ShiftHUD.cpp">界面与数字</a> · <a href="../../../Source/LyraGame/PixelShift/ShiftHUDIcons.h">点阵图案</a> · <a href="../../../Source/LyraGame/PixelShift/ShiftSupplies.cpp">空投</a> · <a href="../../../Source/LyraGame/PixelShift/ShiftPerks.cpp">支援与落雷</a> · <a href="../../../Source/LyraGame/PixelShift/ShiftCombat.cpp">连锁与伤害</a> · <a href="../../../Source/LyraGame/PixelShift/ShiftBalance.h">平衡参数</a></p>
+</section>
+<footer><a href="ui-style.html">界面风格规范</a><a href="index.html">美术与声音</a><a href="#scene-board">回到示意图 ↑</a><span>夜班退货 · DirectQ · 2026.12</span></footer>
+</main>
+<script>
+(()=>{
+ const by=id=>document.getElementById(id);
+ const choose=(query,current)=>document.querySelectorAll(query).forEach(el=>el.setAttribute('aria-pressed',el===current?'true':'false'));
+ const captions={
+  aim:['03','剩 6 个','先看目标。','准星扫过时，敌人头顶只有小血条。安卡在准星上方通知空投，场中用加号或盾牌提示类型。'],
+  danger:['07','剩 8 个','先离开危险线。','黄叹号表示敌人准备出手，红叹号表示已经冲锋。红箭头指向来袭方向，负数表示伤害。若补给图标压住预警，先收起图标。'],
+  impact:['10','剩 5 个','先认主击。','金色 92 显示在主位。浅紫落雷、柠檬黄支援、粉红炮台分别占一行。同一数值可以来自两种不同的攻击。'],
+  guards:['10','剩 3 个护卫','继续清理。','顶部血条收起，剩余数仍在左上角。示例中场上两名，另有一名还没进场，按剩余三名显示。']
+ };
+ document.querySelectorAll('[data-mode]').forEach(btn=>btn.onclick=()=>{
+   choose('[data-mode]',btn);
+   const key=btn.dataset.mode;
+   const [room,left,head,body]=captions[key];
+   document.querySelector('.scene').dataset.scene=key;
+   by('room').textContent=room;
+   by('left').textContent=left;
+   const lead=document.createElement('b');
+   lead.textContent=head;
+   by('scene-explain').replaceChildren(lead,body);
+ });
+ const gains={health:document.querySelector('#gain svg'),shield:document.querySelector('#gain .shield svg')};
+ let kind='health';
+ function supply(){
+  const hp=+by('hp').value,sp=+by('sp').value,med=kind==='health';
+  const first=Math.min(med?120-hp:60-sp,med?24:18);
+  const gainHP=med?first:Math.min(18-first,120-hp);
+  const gainSP=med?Math.min(24-first,18,60-sp):first;
+  const life=hp+gainHP,shield=sp+gainSP;
+  by('hp-read').textContent=hp+' / 120';
+  by('sp-read').textContent=sp+' / 60';
+  by('gain').replaceChildren();
+  for(const [label,gain,cls] of [['生命',gainHP,'health'],['护盾',gainSP,'shield']]){
+    if(!gain) continue;
+    const tag=document.createElement('b');
+   tag.setAttribute('aria-label',label+' +'+gain);
+   tag.append(gains[cls].cloneNode(true),'+'+gain);
+    tag.className=cls;
+    by('gain').append(tag);
+  }
+  const full=!(gainHP||gainSP);
+   if(full) by('gain').replaceChildren();
+  by('outcome').textContent='生命 '+life+' / 120　护盾 '+shield+' / 60';
+  by('hp-meter').style.setProperty('--extent',life/120*100+'%');
+  by('sp-meter').style.setProperty('--extent',shield/60*100+'%');
+  by('explain').textContent=full?'靠近时保留补给，受伤后再来。':med?'先恢复生命，剩余额度可转为护盾。':'先补护盾，剩余额度可转为生命。';
+ }
+ document.querySelectorAll('[data-supply]').forEach(btn=>btn.onclick=()=>{kind=btn.dataset.supply;choose('[data-supply]',btn);supply()});
+ by('hp').oninput=by('sp').oninput=supply;
+ supply();
+ const routes={
+  drone:['无人机群','支援机','跟随你，自动射击 12 米内敌人','无人机','架',5,'有多个可见目标时，尽量分开攻击。每架基础伤害 24，间隔 0.8 秒。快速连射会让整队打得更快。'],
+  arc:['闪电强化','连锁闪电','命中后电击 6 米内的下个敌人','最多连跳','次',5,'每一跳都找新的可见目标，每跳造成武器基础伤害的 50%。只有一个敌人时，电弧没有下一个落点。'],
+  thunder:['闪电强化','弱点落雷','主弹命中弱点，落雷半径 2.45 米','伤害','%',0,'落雷可以波及原目标和附近敌人。示例展示前七级，半径从第六级起保持 4.55 米，之后仍可提高伤害。'],
+  turret:['炮台强化','自动炮台','按 E 在前方放置固定炮台','炮台上限','座',10,'炮台优先瞄准全场可见的首领躯干，只造成普通伤害。箱墙挡住首领时，转向 14.6 米内可见的普通敌人。每座基础伤害 28，射击间隔 1.05 秒。']
+ };
+ let active='drone',rank=0;
+ function render(){
+   const [category,name,first,unit,suffix,max,note]=routes[active];
+   const capped=max&&rank>=max,level=rank+(capped?0:1);
+   const formula=active==='thunder';
+   const sampleEnd=formula&&rank===7;
+   const radius=n=>n?Math.min(455,245+45*(n-1))/100:0;
+   const percent=n=>n?50+20*(n-1):0;
+   const icon=document.querySelector('[data-route="'+active+'"] svg').cloneNode(true);
+   by('route-icon').replaceChildren(icon);
+   by('card-name').textContent=name;
+   by('route-class').textContent=(!rank&&({drone:'跟随射击',arc:'连跳清群',turret:'沿路布防'})[active])||category;
+   document.querySelector('.ticket header').style.background=active==='drone'?'var(--mint)':active==='turret'?'var(--gold)':'var(--aqua)';
+   by('card-value').style.color=active==='drone'?'#076455':active==='turret'?'#984011':'#0f5693';
+   by('card-first').textContent=first;
+   by('card-value').textContent=unit+'　'+rank+(capped?'':' → '+level)+' '+suffix;
+   by('limit').textContent=capped?'已满级，选牌时不再出现':'选后 '+level+' / '+max+' 级';
+   by('now').textContent=rank?'当前 '+unit+' '+rank+' '+suffix+'。':'尚未获得这项强化。';
+   if(formula){
+     if(rank>0){
+       const a=radius(rank),b=radius(level);
+       by('card-first').textContent='落雷半径　'+a+(a===b?'':' → '+b)+' 米';
+     }
+     by('card-value').textContent='主弹伤害的 '+(rank?percent(rank)+'% → ':'')+percent(level)+'%';
+     by('limit').textContent='选后 '+level+' 级';
+     if(rank) by('now').textContent='当前半径 '+radius(rank)+' 米，造成主弹伤害的 '+percent(rank)+'%。';
+     if(sampleEnd){
+       by('card-value').textContent='主弹伤害的 '+percent(rank)+'%';
+       by('limit').textContent='当前 '+rank+' 级，游戏中仍可升级';
+     }
+   }
+   by('play-note').textContent=note;
+   by('take').disabled=!!capped||sampleEnd;
+   by('take').textContent=capped?'已满级':sampleEnd?'已到示例末级':'试选这张卡';
+   choose('#rank-list button',by('rank-list').children[rank]);
+ }
+ function setRoute(btn){
+   choose('[data-route]',btn);
+   active=btn.dataset.route;
+   rank=0;
+   by('rank-list').replaceChildren();
+   for(let i=0;i<=(routes[active][5]||7);i++){
+     const b=document.createElement('button');
+     b.type='button';
+     b.textContent=String(i);
+     b.setAttribute('aria-label',i?'当前 '+i+' 级':'尚未获得');
+     b.onclick=()=>{rank=i;render()};
+     by('rank-list').append(b);
+   }
+   render();
+ }
+ document.querySelectorAll('[data-route]').forEach(btn=>btn.onclick=()=>setRoute(btn));
+ by('take').onclick=()=>{rank++;render()};
+ by('reset').onclick=()=>{rank=0;render()};
+ setRoute(document.querySelector('[data-route]'));
+})();
+</script>
+</body>
+</html>

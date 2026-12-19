@@ -10,6 +10,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from audit_cast import export_fbx, verify_part
 from build_effects import NAMES, check_effect
+from impact_fx import CONTACT, check_contact
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'SourceArt' / 'PixelShift'
@@ -23,7 +24,7 @@ def check():
     meshes = {o.name:o for o in SCENE.objects if o.type == 'MESH'}
     assert len(items) == len(manifest['meshes'])
     assert items.keys() == {'Chip','DottedRing','Radius','Glint','Bolt','Mail',
-                            'SunSeal','RushWing','Vortex'} | NAMES
+                            'SunSeal','RushWing','Vortex'} | NAMES | CONTACT
     assert items.keys() == meshes.keys()
     sizes = {'RushWing':(4,40,16), 'SunSeal':(4,130,130)}
     count = 0
@@ -31,6 +32,7 @@ def check():
         blocks = list(verify_part(part, meshes[name]))
         count += len(blocks)
         check_effect(name, part, blocks)
+        check_contact(name, part, blocks)
         if name == 'Vortex':
             assert part['pivot'] == [0,0,0]
             assert 90 <= len(blocks) <= 125

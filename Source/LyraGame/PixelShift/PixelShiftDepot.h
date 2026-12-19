@@ -9,6 +9,22 @@ class UMaterialInterface;
 class USoundWave;
 class UStaticMesh;
 
+/** Authored responses for a named cosmetic material slot, baked from Portrait.json. */
+USTRUCT()
+struct FShiftPortraitFinish
+{
+	GENERATED_BODY()
+
+	UPROPERTY() FLinearColor StyleA=FLinearColor::Transparent;
+	UPROPERTY() FLinearColor StyleB=FLinearColor::Transparent;
+	UPROPERTY() FLinearColor StyleC=FLinearColor::Transparent;
+	UPROPERTY() FLinearColor StyleD=FLinearColor::Transparent;
+	UPROPERTY() float Diffuse=1.f;
+	UPROPERTY() float Roughness=.62f;
+	UPROPERTY() float Specular=.5f;
+	UPROPERTY() float Metallic=0.f;
+};
+
 /** One hard reference from the map keeps the Blender parts and the original soundtrack cookable. */
 UCLASS()
 class LYRAGAME_API UPixelShiftDepot : public UDataAsset
@@ -19,6 +35,7 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Pixel Shift") TMap<FName, FVector> Hinges;
 	UPROPERTY(VisibleAnywhere, Category = "Pixel Shift") TMap<FName, TObjectPtr<USoundWave>> Sounds;
 	UPROPERTY(VisibleAnywhere, Category = "Pixel Shift") TMap<FName, TObjectPtr<UMaterialInterface>> Surfaces;
+	UPROPERTY(VisibleAnywhere, Category = "Pixel Shift") TMap<FName, FShiftPortraitFinish> PortraitFinishes;
 
 #if WITH_EDITOR
 	static bool ConfigureExperience(UObject* Defaults);

@@ -1,0 +1,79 @@
+{
+  "displayName": "像素邮港",
+  "map": "/Game/Maps/L_PixelShift",
+  "includeBrowserRuntime": false,
+  "cultures": ["en", "zh-Hans"],
+  "disabledPlugins": [
+    "ShooterMaps",
+    "ShooterExplorer",
+    "ShooterTests",
+    "TopDownArena",
+    "NNEDenoiser"
+  ],
+  "runtimePackages": [
+    "/Game/System/Experiences/B_PixelShift",
+    "/Game/PixelShift/DA_07",
+    "/Game/DefaultGameData",
+    "/ShooterCore/ShooterCore"
+  ],
+  "runtimeConfig": {
+    "DefaultEngine.ini": [
+      "/Script/Engine.Engine",
+      "/Script/EngineSettings.GameMapsSettings",
+      "/Script/Engine.UserInterfaceSettings",
+      "/Script/Engine.AudioSettings"
+    ],
+    "DefaultGame.ini": [
+      "/Script/LyraGame.LyraAssetManager",
+      "/Script/LyraGame.LyraUIManagerSubsystem",
+      "/Script/LyraGame.LyraUIMessaging",
+      "/Script/CommonLoadingScreen.CommonLoadingScreenSettings",
+      "/Script/CommonInput.CommonInputSettings",
+      "/Script/CommonUI.CommonUISettings",
+      "/Script/LyraGame.LyraAudioSettings"
+    ],
+    "DefaultGameplayTags.ini": [
+      "/Script/GameplayTags.GameplayTagsSettings"
+    ],
+    "Windows/WindowsGame.ini": [
+      "CommonInputPlatformSettings_Windows CommonInputPlatformSettings"
+    ]
+  },
+  "excludedDirectories": [
+    "/Game/System/FrontEnd",
+    "/Game/System/DefaultEditorMap"
+  ],
+  "excludedMaps": [
+    "/ShooterCore/Maps/L_ShooterPerf"
+  ],
+  "requiredAssetGroupsWhenPresent": [
+    {"contentDirectory": "PixelShift/Sound", "fileFilter": "A_*.uasset"},
+    {"contentDirectory": "PixelShift/Signals", "fileFilter": "SM_*.uasset"},
+    {"contentDirectory": "PixelShift/Crew", "fileFilter": "SM_*.uasset"},
+    {"contentDirectory": "PixelShift/Port", "fileFilter": "SM_*.uasset"}
+  ],
+  "requiredCookedPackages": [
+    "/Game/Characters/Siris_Youyou/Blueprints/B_Siris_PlayerAppearance",
+    "/Game/Characters/Siris_Youyou/Mesh/SK_Siris_Youyou",
+    "/Game/PixelShift/Cast/SM_Falcon",
+    "/Game/PixelShift/Cast/SM_Gemini",
+    "/Game/PixelShift/Cast/SM_Tide",
+    "/Game/PixelShift/Sound/A_Lobby",
+    "/Game/PixelShift/Sound/A_Shift",
+    "/Game/PixelShift/Sound/A_Overtime",
+    "/Game/PixelShift/Sound/A_StoryConnect",
+    "/Game/PixelShift/Sound/A_StorySiris",
+    "/Game/PixelShift/Sound/A_StoryAnka",
+    "/Game/PixelShift/Sound/A_StoryNext",
+    "/Game/PixelShift/Sound/A_StoryEnd",
+    "/Game/PixelShift/Crew/SM_SupplyBlast",
+    "/Game/PixelShift/Crew/SM_SupplyBlast_Chute",
+    "/Game/PixelShift/Crew/SM_SupplyPulse",
+    "/Game/PixelShift/Crew/SM_SupplyPulse_Chute",
+    "/Game/PixelShift/Surfaces/M_ShiftPort",
+    "/Game/PixelShift/Surfaces/M_ShiftSky",
+    "/Game/PixelShift/Surfaces/M_ShiftPortrait",
+    "/Game/PixelShift/Surfaces/M_ShiftWater",
+    "/Game/PixelShift/Surfaces/M_ShiftDeck"
+  ]
+}
